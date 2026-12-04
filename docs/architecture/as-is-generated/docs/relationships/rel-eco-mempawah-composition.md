@@ -18,7 +18,7 @@ title: "Rel Eco Mempawah Composition"
         </tr>
         <tr>
             <th>Description</th>
-            <td>Ekosistem data Mempawah As-Is mencakup Bank Oneda, lampiran dataset OPD, dan JDIH Mempawah</td>
+            <td>Ekosistem data Mempawah As-Is mencakup Bank Oneda, lampiran dataset OPD, JDIH Mempawah, aset mikro SE2026/Wilkerstat, serta layanan analitik harga TPID dan aturan HET/HAP</td>
         </tr>
         </tbody>
     </table>

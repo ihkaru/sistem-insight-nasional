@@ -23,14 +23,21 @@ This documentation is generated from the **CALM Architecture-as-Code** model.
 - [Badan Informasi Geospasial / BIG (nat-geospatial-authority)](nodes/actor-big-pusat.md)
 - [Kementerian Keuangan (nat-fiscal-authority)](nodes/actor-kemenkeu-pusat.md)
 - [Kementerian Desa PDT (nat-village-ministry)](nodes/actor-kemendes-pusat.md)
+- [Kementerian Perdagangan RI / Ditjen PDN (nat-trade-ministry)](nodes/actor-kemendag-pusat.md)
+- [Badan Pangan Nasional / Bapanas (nat-food-agency)](nodes/actor-bapanas-pusat.md)
+- [Bank Indonesia dan Forum TPIP / TPID (nat-central-bank)](nodes/actor-bank-indonesia-tpid.md)
 - [BPS Provinsi Kalimantan Barat (prov-61-bps)](nodes/actor-bps-kalbar.md)
 - [Diskominfo Provinsi Kalimantan Barat (prov-61-walidata)](nodes/actor-walidata-kalbar.md)
+- [Disperindag dan ESDM Prov. Kalbar (prov-61-disperindag-esdm)](nodes/actor-disdag-kalbar.md)
 - [BPS Kabupaten Mempawah (kab-6102-bps)](nodes/actor-bps-mempawah.md)
 - [Diskominfo Kabupaten Mempawah (kab-6102-walidata)](nodes/actor-walidata-mempawah.md)
 - [Bapperida Kabupaten Mempawah (kab-6102-koordinator-daerah)](nodes/actor-bapperida-mempawah.md)
 - [OPD Produsen Data Kab. Mempawah - 23 OPD (kab-6102-opd-produsen-data)](nodes/actor-opd-mempawah.md)
 - [Kecamatan Walidata Pendukung - 9 Kec (kab-6102-walidata-pendukung-kecamatan)](nodes/actor-kecamatan-mempawah.md)
 - [Pemdes dan Kelurahan Kab. Mempawah - 60 Desa dan 7 Kelurahan (desa-6102-pemdes)](nodes/actor-pemdes-mempawah.md)
+- [TPID Kabupaten Mempawah (kab-6102-tpid)](nodes/actor-tpid-mempawah.md)
+- [Petugas Pencatat Harga Pasar Mempawah (kab-6102-enumerator-pasar)](nodes/actor-petugas-pasar-mempawah.md)
+- [Pelaku Usaha Distribusi Bapokting Mempawah (kab-6102-pelaku-usaha-bapokting)](nodes/actor-pelaku-usaha-bapokting.md)
 - [WebAPI BPS (webapi.bps.go.id)](nodes/sys-webapi-bps.md)
 - [INDAH — Indonesia Data Hub (indah.bps.go.id)](nodes/sys-indah-bps.md)
 - [ROMANTIK v3 (romantik.web.bps.go.id)](nodes/sys-romantik-bps.md)
@@ -48,6 +55,11 @@ This documentation is generated from the **CALM Architecture-as-Code** model.
 - [Bank Oneda / Satu Data Kab. Mempawah (satudata.mempawahkab.go.id)](nodes/sys-bank-oneda-mempawah.md)
 - [Lampiran Dataset Heterogen OPD (XLSX/CSV/XLS)](nodes/data-mempawah-files.md)
 - [JDIH Kabupaten Mempawah (jdih.mempawahkab.go.id)](nodes/sys-jdih-mempawah.md)
+- [SP2KP Kementerian Perdagangan (sp2kp.kemendag.go.id)](nodes/sys-sp2kp-kemendag.md)
+- [SISP Kemendag / Verifikasi Geo-Tag Pasar (Permendag 3/2023)](nodes/sys-sisp-kemendag.md)
+- [INATRADE-OSS Pelaporan Distribusi Bapokting (Permendag 41/2025)](nodes/sys-inatrade-oss.md)
+- [Layanan Analitik Harga TPID Mempawah (harga / harga-api.dvlpid.my.id)](nodes/sys-tpid-harga-mempawah.md)
+- [Acuan Regulasi HET HAP dan Referensi KBKI COICOP-10](nodes/data-aturan-het-hap.md)
 - [Ekosistem Data Daerah Kab. Mempawah (As-Is)](nodes/eco-mempawah-as-is.md)
 
 ## Relationships
@@ -76,11 +88,21 @@ This documentation is generated from the **CALM Architecture-as-Code** model.
 - [Rel Big Operates Jign](relationships/rel-big-operates-jign.md)
 - [Rel Kemenkeu Operates Sikd](relationships/rel-kemenkeu-operates-sikd.md)
 - [Rel Walidata Kalbar Operates Portal](relationships/rel-walidata-kalbar-operates-portal.md)
+- [Rel Kemendag Operates Sp2kp And Inatrade](relationships/rel-kemendag-operates-sp2kp-and-inatrade.md)
+- [Rel Bapanas Sets Het Hap](relationships/rel-bapanas-sets-het-hap.md)
+- [Rel Pelaku Usaha Reports Inatrade And Surveyed](relationships/rel-pelaku-usaha-reports-inatrade-and-surveyed.md)
+- [Rel Petugas Pasar Inputs Sp2kp And Sisp](relationships/rel-petugas-pasar-inputs-sp2kp-and-sisp.md)
+- [Rel Disdag Kalbar Verifies Sp2kp](relationships/rel-disdag-kalbar-verifies-sp2kp.md)
+- [Rel Sp2kp To Tpid Harga Service](relationships/rel-sp2kp-to-tpid-harga-service.md)
+- [Rel Tpid Harga Uses Het Hap](relationships/rel-tpid-harga-uses-het-hap.md)
+- [Rel Tpid Bi Bps Coordinates Mempawah](relationships/rel-tpid-bi-bps-coordinates-mempawah.md)
+- [Rel Sp2kp Metadata Bridges Bps Standards](relationships/rel-sp2kp-metadata-bridges-bps-standards.md)
 
 ## Flows
 - [Alur As-Is Publikasi Data Sektoral OPD ke Bank Oneda](flows/flow-as-is-publikasi-opd.md)
 - [Alur Paralel As-Is DSSD di SIPD-RI Modul e-Walidata (Risiko Input Ganda)](flows/flow-as-is-dssd-sipd-ewalidata.md)
 - [Alur As-Is Pembinaan Statistik Sektoral (SPESIAL) &amp; Penilaian EPSS](flows/flow-as-is-pembinaan-epss-spesial.md)
+- [Alur As-Is Pemantauan Pasar SP2KP dan Koordinasi TPID Kab. Mempawah](flows/flow-as-is-sp2kp-dan-tpid-inflasi.md)
 
 ## Metadata
 <div class="table-container">
@@ -94,7 +116,7 @@ This documentation is generated from the **CALM Architecture-as-Code** model.
         <tbody>
         <tr>
             <th>Version</th>
-            <td>0.3.0-as-is-complete</td>
+            <td>0.4.0-as-is-sp2kp-tpid-complete</td>
         </tr>
         <tr>
             <th>Verified Date</th>

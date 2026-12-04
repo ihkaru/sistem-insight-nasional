@@ -29,6 +29,18 @@ Dokumen ini memetakan seluruh sumber konteks (regulasi PDF resmi, teks terkurasi
 | `Perban-BPS-4-2019-NSPK-Statistik-Sektoral-Pemda.pdf` | `peraturan.bpk.go.id/Details/171676` | 1,4 MB | Terunduh & diekstrak |
 | `Perban-BPS-4-2020-Juknis-Standar-Data-Statistik.pdf` | `peraturan.go.id/id/perka-bps-no-4-tahun-2020` | 630 KB | Terunduh & diekstrak |
 | `Perban-BPS-3-2022-EPSS.pdf` | `peraturan.go.id/id/perka-bps-no-3-tahun-2022` | 3,3 MB | Terunduh & diekstrak |
+| `UU-7-2014-Perdagangan.pdf` | `peraturan.bpk.go.id/Details/38584` | 406 KB | Terunduh & diekstrak |
+| `UU-18-2012-Pangan.pdf` | `peraturan.bpk.go.id/Details/39100` | 439 KB | Terunduh & diekstrak |
+| `PP-5-2020-Sistem-Informasi-Perdagangan.pdf` | `peraturan.bpk.go.id/Download/121553/PP%20Nomor%205%20Tahun%202020.pdf` | 707 KB | Terunduh & diekstrak |
+| `PP-29-2021-Penyelenggaraan-Perdagangan.pdf` | `peraturan.bpk.go.id/Details/161870` | 5,3 MB | Terunduh & diekstrak |
+| `Perpres-71-2015-Bapokting.pdf` | `peraturan.bpk.go.id/Details/41814` | 460 KB | Terunduh & diekstrak |
+| `Perpres-59-2020-Perubahan-Bapokting.pdf` | `peraturan.bpk.go.id/Details/136174` | 928 KB | Terunduh & diekstrak |
+| `Perpres-66-2021-Badan-Pangan-Nasional.pdf` | `peraturan.bpk.go.id/Details/175819` | 1,0 MB | Terunduh & diekstrak |
+| `Keppres-23-2017-TPIN.pdf` | `peraturan.bpk.go.id/Details/57419` | 4,0 MB | Terunduh & diekstrak |
+| `Permendag-3-2023-Juknis-Dekonsentrasi-PDN.pdf` | `peraturan.bpk.go.id/Download/295261` | 3,5 MB | Terunduh & diekstrak |
+| `Permendag-18-2024-Minyak-Goreng-Rakyat.pdf` | `peraturan.bpk.go.id/Details/296850` | 1,4 MB | Terunduh & diekstrak |
+| `Permendag-41-2025-Pelaporan-Distribusi-Bapokting.pdf` | `peraturan.bpk.go.id/Details/337417` | 2,0 MB | Terunduh & diekstrak |
+| `Perbadan-Bapanas-12-2024-HAP-Pangan.pdf` | `peraturan.bpk.go.id/Details/306096` | 505 KB | Terunduh & diekstrak |
 | `Perban-BPS-10-2023-Standar-Data-Statistik.pdf` | `peraturan.go.id/id/peraturan-bps-no-10-tahun-2023` | 105 KB | Terunduh & diekstrak |
 | `Perban-BPS-5-2020-Petunjuk-Teknis-Metadata-Statistik.pdf` | `data.go.id` / `satudata.mubakab.go.id` (96 hal) | 2,7 MB | Terunduh & diekstrak |
 | `Kepka-BPS-846-2024-Standar-Data-Statistik-Nasional.pdf` | `peraturan.bpk.go.id/Details/322381` (248 hal) | 4,1 MB | Terunduh & diekstrak |
@@ -64,6 +76,8 @@ Dokumen ini memetakan seluruh sumber konteks (regulasi PDF resmi, teks terkurasi
 | `TRN-NAT-03` | Sosialisasi SDSN Kepka 996/2025 & Kamus JSON SDSN | `2026-02-18-Sosialisasi-SDSN-Kepka-996-2025-Setia-Pramana.pdf` (4,5 MB) + 3 berkas JSON SDSN (`klasifikasi.json`, `konsep.json`, `standar_data.json`, total 5,0 MB) | [`05-standar-teknis-interoperabilitas/sds/`](../05-standar-teknis-interoperabilitas/sds/) |
 | `TRN-NAT-04` | Materi Interviu, LK EPSS, & LK TPSS 2026 | `2026-07-03-Paparan-Persiapan-Interviu-EPSS.pdf` (4,8 MB), `LK-Draf-Analisis-Hasil-EPSS-2026.xlsx` (80 KB), & `LK-Dasar-Hitung-TPSS-Rekalibrasi.xlsx` (704,5 KB) | [`01-nasional/materi-pelatihan/raw/epss-2026/`](../01-nasional/materi-pelatihan/raw/epss-2026/) |
 | `ECO-NAT-01` | Peta Ekosistem Platform SDI & SPBE | WebAPI BPS, INDAH, ROMANTIK v3, SPESIAL, SIMBATIK, DTSEN, SIPD-RI e-Walidata (DSSD), JIGN BIG, SIKD Kemenkeu, Prodeskel & SDGs Desa | [`05-standar-teknis-interoperabilitas/ekosistem-platform-sdi-nasional.md`](../05-standar-teknis-interoperabilitas/ekosistem-platform-sdi-nasional.md) |
+| `REG-SP2KP-01` | Regulasi Pembentuk SP2KP, Bapokting, & TPID | Silsilah `UU 7/2014`, `UU 18/2012`, `PP 5/2020`, `PP 29/2021`, `Perpres 71/2015`, `Perpres 59/2020`, `Perpres 66/2021`, `Keppres 23/2017`, `Permendag 3/2023 & 41/2025`, HET/HAP | [`01-nasional/regulasi/sp2kp-bapokting-dan-tpid.md`](../01-nasional/regulasi/sp2kp-bapokting-dan-tpid.md) |
+| `AUD-SP2KP-01` | Audit API SP2KP Kemendag & Repo `harga` / `harga-api` | Katalog endpoint publik vs `401` Kong `api-sp2kp.kemendag.go.id`, sampel `Pasar Sebukit Rama (517)`, `KBKI`/`COICOP-10`, & analisis kode `ihkaru/harga` + `harga-front` | [`05-standar-teknis-interoperabilitas/sp2kp-kemendag-dan-harga-api.md`](../05-standar-teknis-interoperabilitas/sp2kp-kemendag-dan-harga-api.md) |
 | `STD-QAL-01` | Alur Pemeriksaan Estimasi & RSE | Aturan ambang `RSE <= 25%`, `25-50%`, `>50% NA` & batas `CI` publikasi BPS Mempawah | [`05-standar-teknis-interoperabilitas/alur-pemeriksaan-estimasi-dan-rse.md`](../05-standar-teknis-interoperabilitas/alur-pemeriksaan-estimasi-dan-rse.md) |
 | `ARC-01` | Prinsip EA, Risiko, & Visualisasi As-Is | 8 Prinsip EA, 12 Risiko, diagram Mermaid kurasi, & 61 SVG `calm docify` | [`../../architecture/03-as-is-visual-diagrams.md`](../../architecture/03-as-is-visual-diagrams.md) |
 | `AUD-PROV-01` | Audit CKAN Satu Data Kalbar | Audit `data.kalbarprov.go.id` (15.204 dataset, 25 organisasi, 332 kecocokan `mempawah`) | [`02-provinsi/61-kalimantan-barat/README.md`](../02-provinsi/61-kalimantan-barat/README.md) |

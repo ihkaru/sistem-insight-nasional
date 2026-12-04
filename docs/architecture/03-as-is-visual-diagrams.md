@@ -6,7 +6,7 @@ Dokumen ini menyajikan representasi visual **kondisi As-Is saat ini** agar dapat
 
 ## 1. Peta Ekosistem As-Is 6 Tingkat (Nasional hingga Desa/Kelurahan)
 
-Diagram berikut memetakan **14 pemeran lintas tingkat pemerintahan** dan **14 sistem/platform utama** yang berjalan secara paralel pada kondisi saat ini (*As-Is*), beserta titik gesekan utama (*pain points*).
+Diagram berikut memetakan **21 pemeran lintas tingkat pemerintahan** dan **21 sistem/layanan/aset data utama** (termasuk ekosistem SDI, SIPD e-Walidata, `SP2KP Kemendag`, `INATRADE-OSS`, `TPID Intelligence Core / harga-api`, `SE2026 FASIH/IPAS`, & kerangka spasial `Wilkerstat 2026_1`) yang berjalan secara paralel pada kondisi saat ini (*As-Is*), beserta titik gesekan utama (*pain points*).
 
 ```mermaid
 flowchart TB
@@ -146,7 +146,34 @@ sequenceDiagram
 
 ---
 
-## 4. Peta Transisi Menuju Horizon Regulasi & Arsitektur Target (Konsep Awal Sebelum Desain To-Be)
+## 4. Alur Proses As-Is 3: Pemantauan Pasar SP2KP & Koordinasi TPID Inflasi Mempawah
+
+Memvisualisasikan alur `flow-as-is-sp2kp-dan-tpid-inflasi` berbasis `UU 7/2014`, `PP 5/2020`, `Keppres 23/2017`, `Permendag 3/2023`, `Permendag 41/2025`, serta ambang **HET/HAP** (`Kepka Bapanas 299/2025`, `Perbadan 12/2024`, `Permendag 18/2024`), sekaligus memperlihatkan celah keterputusan (*As-Is silo gap*) terhadap data stok `INATRADE`, usaha `SE2026`, dan rumah tangga rentan `DTSEN`.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor PU as "Pelaku Usaha Bapokting Mempawah"
+    actor ENUM as "Petugas Pasar Sebukit Rama (pasar_id 517)"
+    participant INATRADE as "INATRADE-OSS (Permendag 41/2025)"
+    participant SP2KP as "SP2KP & SISP Kemendag"
+    participant DISDAG as "Disperindag Kalbar & Ditjen PDN"
+    participant HARGA as "TPID Engine (harga-api / As-Is 503)"
+    actor TPID as "TPID Mempawah, BI, Bapperida, & BPS"
+
+    PU-->>INATRADE: Lapor distribusi & stok bulanan (tgl 15 via SSO OSS, terpisah dari SP2KP)
+    ENUM->>PU: Catat harga transaksi harian 3 pedagang di Pasar Sebukit Rama
+    ENUM->>SP2KP: Input SP2KP sebelum 11.00 WIB + alasan gejolak >=5% & geo-tag SISP
+    DISDAG->>SP2KP: Verifikasi berjenjang (status_verifikasi_1..2) pada 33 pasar Kalbar
+    SP2KP-->>HARGA: Cron tarik /trx/harga-harian publik (kode KBKI & COICOP-10) + strip PII user
+    Note over HARGA: Evaluasi HET Zona 2 Kalbar, HAP 9 komoditas, CV volatilitas 90d, & cuaca regional
+    HARGA-->>TPID: Brief top-movers & sinyal deviasi HET/HAP (status layanan As-Is: 503/offline)
+    Note over TPID,INATRADE: Celah Makro-Mikro: Harga pasar tunggal (pasar_id 517) belum tersambung ke stok INATRADE, SE2026, & DTSEN
+```
+
+---
+
+## 5. Peta Transisi Menuju Horizon Regulasi & Arsitektur Target (Konsep Awal Sebelum Desain To-Be)
 
 Diagram berikut merangkum bagaimana model **As-Is** yang sudah lengkap dipetakan saat ini berhadapan dengan horizon perubahan hukum masa depan sebelum kita menyusun spesifikasi **To-Be** dalam FINOS CALM.
 

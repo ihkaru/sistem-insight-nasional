@@ -80,6 +80,39 @@
       "systems": ["sid.kemendesa.go.id"]
     },
     {
+      "entity_id": "nat-trade-ministry",
+      "level": "nasional",
+      "role_in_sdi": "Penyelenggara Sistem Informasi Perdagangan Nasional, Pemantauan Pasar Bapokting (SP2KP), & Pelaporan Distribusi INATRADE-OSS",
+      "current_name": "Kementerian Perdagangan RI / Ditjen Perdagangan Dalam Negeri (Kemendag)",
+      "short_name": "Kemendag",
+      "status": "active",
+      "valid_from": "2014-03-11",
+      "legal_basis": ["UU No. 7 Tahun 2014", "PP No. 5 Tahun 2020", "PP No. 29 Tahun 2021", "Permendag No. 3 Tahun 2023", "Permendag No. 18 Tahun 2024", "Permendag No. 41 Tahun 2025"],
+      "systems": ["sp2kp.kemendag.go.id", "api-sp2kp.kemendag.go.id", "inatrade.kemendag.go.id"]
+    },
+    {
+      "entity_id": "nat-food-agency",
+      "level": "nasional",
+      "role_in_sdi": "Regulator Stabilisasi Pasokan & Harga Pangan 9 Komoditas Strategis (HAP & HET Beras)",
+      "current_name": "Badan Pangan Nasional (Bapanas)",
+      "short_name": "Bapanas",
+      "status": "active",
+      "valid_from": "2021-07-29",
+      "legal_basis": ["UU No. 18 Tahun 2012", "Perpres No. 66 Tahun 2021", "Perbadan No. 12 Tahun 2024", "Kepka Bapanas No. 299 Tahun 2025"],
+      "systems": ["badanpangan.go.id"]
+    },
+    {
+      "entity_id": "nat-central-bank",
+      "level": "nasional",
+      "role_in_sdi": "Wakil Ketua I TPIP & Wakil Ketua TPID Provinsi/Kabupaten/Kota Pengendali Inflasi",
+      "current_name": "Bank Indonesia (TPIP & Kantor Perwakilan Wilayah Kalbar)",
+      "short_name": "BI",
+      "status": "active",
+      "valid_from": "2017-08-08",
+      "legal_basis": ["Keppres No. 23 Tahun 2017"],
+      "systems": ["hargapangan.id"]
+    },
+    {
       "entity_id": "prov-61-bps",
       "level": "provinsi",
       "jurisdiction_codes": { "kemendagri": "61", "bps": "6100" },
@@ -97,6 +130,16 @@
       "current_name": "Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat",
       "status": "active",
       "systems": ["data.kalbarprov.go.id"]
+    },
+    {
+      "entity_id": "prov-61-disperindag-esdm",
+      "level": "provinsi",
+      "jurisdiction_codes": { "kemendagri": "61", "bps": "6100" },
+      "role_in_sdi": "Pelaksana Dekonsentrasi Perdagangan Dalam Negeri, Verifikator Provinsi SP2KP, & Anggota TPID Prov. Kalbar",
+      "current_name": "Dinas Perindustrian, Perdagangan, Energi dan Sumber Daya Mineral Provinsi Kalimantan Barat",
+      "status": "active",
+      "legal_basis": ["PP No. 5 Tahun 2020", "Permendag No. 3 Tahun 2023", "Keppres No. 23 Tahun 2017"],
+      "systems": ["sp2kp.kemendag.go.id"]
     },
     {
       "entity_id": "kab-6102-bps",
@@ -157,6 +200,38 @@
       "current_name": "Organisasi Perangkat Daerah (OPD) Kabupaten Mempawah",
       "status": "active",
       "notes": "Daftar 23 OPD terverifikasi dari CKAN organization_list satudata.mempawahkab.go.id per 2026-12-04."
+    },
+    {
+      "entity_id": "kab-6102-tpid",
+      "level": "kabupaten-kota",
+      "jurisdiction_codes": { "kemendagri": "61.02", "bps": "6104" },
+      "role_in_sdi": "Forum Pengendalian Inflasi Daerah & Stabilisasi Harga/Pasokan Bapokting Kabupaten Mempawah",
+      "current_name": "Tim Pengendalian Inflasi Daerah (TPID) Kabupaten Mempawah",
+      "short_name": "TPID Mempawah",
+      "status": "active",
+      "legal_basis": ["Keppres No. 23 Tahun 2017 Pasal 5", "Perpres No. 71 Tahun 2015", "PP No. 5 Tahun 2020"],
+      "systems": ["harga.dvlpid.my.id", "harga-api.dvlpid.my.id", "sp2kp.kemendag.go.id"],
+      "notes": "Diketuai Bupati, Wakil Ketua Pejabat Kantor Perwakilan BI, dengan anggota lintas OPD (Disperindagnaker, Distan KPKP, Bapperida, Setda Bagian Ekonomi, BPS)."
+    },
+    {
+      "entity_id": "kab-6102-enumerator-pasar",
+      "level": "kabupaten-kota",
+      "jurisdiction_codes": { "kemendagri": "61.02", "bps": "6104" },
+      "role_in_sdi": "Petugas Pemantau, Pengumpul, & Pelapor Harga Harian Pasar Rakyat ke SP2KP & SISP",
+      "current_name": "Petugas Pencatat Harga Pasar Disperindagnaker Kab. Mempawah (Pasar Sebukit Rama)",
+      "status": "active",
+      "legal_basis": ["Permendag No. 3 Tahun 2023"],
+      "systems": ["sp2kp.kemendag.go.id"]
+    },
+    {
+      "entity_id": "kab-6102-pelaku-usaha-bapokting",
+      "level": "kabupaten-kota",
+      "jurisdiction_codes": { "kemendagri": "61.02", "bps": "6104" },
+      "role_in_sdi": "Wajib Lapor Distribusi & Stok Bapokting (Distributor/Subdistributor/Agen/Gudang TDG) & Unit Usaha SE2026",
+      "current_name": "Pelaku Usaha Distribusi Bapokting & Pedagang Pasar Kabupaten Mempawah",
+      "status": "active",
+      "legal_basis": ["UU No. 7 Tahun 2014", "PP No. 5 Tahun 2020 Pasal 8", "Permendag No. 41 Tahun 2025"],
+      "systems": ["inatrade.kemendag.go.id"]
     },
     {
       "entity_id": "desa-6102-pemdes",

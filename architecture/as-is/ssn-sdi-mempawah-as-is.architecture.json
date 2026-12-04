@@ -1,11 +1,11 @@
 {
   "$schema": "https://calm.finos.org/release/1.3/meta/calm.json",
   "unique-id": "sistem-insight-nasional-mempawah-as-is",
-  "name": "Ekosistem Statistik Nasional & Satu Data Indonesia — Kondisi As-Is Lengkap (Studi Kasus Kab. Mempawah)",
-  "description": "Model arsitektur kondisi berjalan (As-Is) menyeluruh dari ekosistem Sistem Statistik Nasional (SSN), Satu Data Indonesia (SDI), SPBE, SIPD e-Walidata, Geospasial, Keuangan Negara, dan Data Desa lintas tingkatan (Nasional -> Provinsi Kalbar -> Kab. Mempawah -> 9 Kecamatan -> 23 OPD -> 67 Desa/Kelurahan) sebagai fondasi sebelum perancangan arsitektur To-Be.",
+  "name": "Ekosistem Statistik Nasional, Satu Data Indonesia, SP2KP, dan TPID — Kondisi As-Is Lengkap (Studi Kasus Kab. Mempawah)",
+  "description": "Model arsitektur kondisi berjalan (As-Is) menyeluruh dari ekosistem Sistem Statistik Nasional (SSN), Satu Data Indonesia (SDI), SPBE, SIPD e-Walidata, SP2KP Kemendag dan TPID (inflasi pangan Bapokting), Geospasial, Keuangan Negara, dan Data Desa lintas tingkatan (Nasional -> Provinsi Kalbar -> Kab. Mempawah -> 9 Kecamatan -> 23 OPD -> 67 Desa/Kelurahan) sebagai fondasi sebelum perancangan arsitektur To-Be.",
   "metadata": [
     {
-      "version": "0.3.0-as-is-complete",
+      "version": "0.4.0-as-is-sp2kp-tpid-complete",
       "verified-date": "2026-12-04",
       "case-study": "Kabupaten Mempawah (Kemendagri 61.02 / BPS 6104)",
       "actor-registry": "docs/references/00-index/actor-registry.json",
@@ -47,8 +47,34 @@
           "requirement-url": "https://sistem-insight-nasional.local/standards/sdi-compliance-requirement.json",
           "config": {
             "legalBasis": "Kebijakan Keamanan Akses & Perbup Mempawah No. 71/2020 Pasal 17",
-            "principles": ["Gunakan CKAN JSON API /api/3/action/*", "Gunakan publik JSON DSSD SIPD (public_dssd_tabel)", "Suntikkan BPS_WEBAPI_KEY via env/secret manager", "Dilarang bypass WAF HTML", "Ekspor resmi operator untuk sistem ber-login (SIPD input/SPESIAL)"],
+            "principles": ["Gunakan CKAN JSON API /api/3/action/*", "Gunakan publik JSON DSSD SIPD (public_dssd_tabel)", "Gunakan endpoint publik SP2KP Kemendag dan buang atribut PII user pemverifikasi", "Suntikkan BPS_WEBAPI_KEY via env/secret manager", "Dilarang bypass WAF HTML", "Ekspor resmi operator untuk sistem ber-login (SIPD input/SPESIAL/SP2KP privat)"],
             "enforcementStatus": "enforced"
+          }
+        }
+      ]
+    },
+    "sp2kp-tiered-verification-and-het-hap-monitoring": {
+      "description": "Tata kelola pelaporan harian SP2KP sebelum pukul 11.00 waktu setempat, verifikasi berjenjang (status_verifikasi_1..3), penjelasan deviasi >= 5%, pemantauan HET/HAP, dan kewajiban laporan distribusi bulanan Bapokting.",
+      "requirements": [
+        {
+          "requirement-url": "https://sistem-insight-nasional.local/standards/sdi-compliance-requirement.json",
+          "config": {
+            "legalBasis": "UU No. 7/2014, PP No. 5/2020, Permendag No. 3/2023, Permendag No. 18/2024, Permendag No. 41/2025, Perbadan No. 12/2024, Kepka Bapanas No. 299/2025",
+            "principles": ["Batas input harian bapok 11.00 WIB dan mingguan banting 13.00 WIB", "Verifikasi berjenjang Provinsi dan Ditjen PDN", "Penandaan alasan gejolak harian >= 5 persen", "Evaluasi selisih harga terhadap HET Zona 2 Kalbar dan HAP Konsumen"],
+            "enforcementStatus": "partial-as-is"
+          }
+        }
+      ]
+    },
+    "statistical-guardrail-and-kbki-coicop-bridging": {
+      "description": "Guardrails anti-halusinasi analitik (RSE, DEFF, break-in-series, bias pasar tunggal Pasar Sebukit Rama) serta penyelarasan klasifikasi baku KBKI dan COICOP-10 menuju jembatan Makro-Mikro.",
+      "requirements": [
+        {
+          "requirement-url": "https://sistem-insight-nasional.local/standards/sdi-compliance-requirement.json",
+          "config": {
+            "legalBasis": "Kepka BPS No. 846/2024, Kepka BPS No. 996/2025, Modul Romantik v3, & Kerangka Kualitas TPID Mempawah",
+            "principles": ["Batasi klaim kausalitas tanpa pembanding pasar Kalbar dan data distribusi", "Jaga ambang RSE <= 25 persen pada inferensi survei", "Gunakan kode KBKI dan COICOP-10 SP2KP sebagai jembatan semantik menuju SE2026 dan DTSEN"],
+            "enforcementStatus": "partial-as-is"
           }
         }
       ]
@@ -92,6 +118,24 @@
       "description": "Pengelola pendataan pembangunan desa dan SDGs Desa tingkat nasional."
     },
     {
+      "unique-id": "actor-kemendag-pusat",
+      "node-type": "actor",
+      "name": "Kementerian Perdagangan RI / Ditjen PDN (nat-trade-ministry)",
+      "description": "Penyelenggara Sistem Informasi Perdagangan Nasional (PP 5/2020), pengelola API dan portal SP2KP, pelaporan distribusi INATRADE-OSS (Permendag 41/2025), serta penetap HET Minyakita (Permendag 18/2024)."
+    },
+    {
+      "unique-id": "actor-bapanas-pusat",
+      "node-type": "actor",
+      "name": "Badan Pangan Nasional / Bapanas (nat-food-agency)",
+      "description": "LPNK pengendali 9 komoditas pangan strategis (Perpres 66/2021), penetap HAP (Perbadan 12/2024 dan 6/2024), serta penetap HET Beras per zona (Kepka Bapanas 299/2025)."
+    },
+    {
+      "unique-id": "actor-bank-indonesia-tpid",
+      "node-type": "actor",
+      "name": "Bank Indonesia dan Forum TPIP / TPID (nat-central-bank)",
+      "description": "Wakil Ketua I TPIP dan Wakil Ketua TPID Provinsi/Kabupaten/Kota sesuai Keppres 23/2017 untuk koordinasi pengendalian inflasi 4K."
+    },
+    {
       "unique-id": "actor-bps-kalbar",
       "node-type": "actor",
       "name": "BPS Provinsi Kalimantan Barat (prov-61-bps)",
@@ -102,6 +146,12 @@
       "node-type": "actor",
       "name": "Diskominfo Provinsi Kalimantan Barat (prov-61-walidata)",
       "description": "Walidata tingkat Provinsi Kalimantan Barat pengelola data.kalbarprov.go.id."
+    },
+    {
+      "unique-id": "actor-disdag-kalbar",
+      "node-type": "actor",
+      "name": "Disperindag dan ESDM Prov. Kalbar (prov-61-disperindag-esdm)",
+      "description": "Pelaksana dekonsentrasi perdagangan dalam negeri (Permendag 3/2023), verifikator berjenjang SP2KP tingkat provinsi (33 titik pasar Kalbar), dan anggota TPID Provinsi Kalbar."
     },
     {
       "unique-id": "actor-bps-mempawah",
@@ -138,6 +188,24 @@
       "node-type": "actor",
       "name": "Pemdes dan Kelurahan Kab. Mempawah - 60 Desa dan 7 Kelurahan (desa-6102-pemdes)",
       "description": "Ujung tombak produsen data akar rumput di 9 kecamatan dan Agen Statistik binaan Program Desa Cantik serta pengisi Prodeskel/SDGs Desa."
+    },
+    {
+      "unique-id": "actor-tpid-mempawah",
+      "node-type": "actor",
+      "name": "TPID Kabupaten Mempawah (kab-6102-tpid)",
+      "description": "Tim Pengendalian Inflasi Daerah Kabupaten Mempawah (Keppres 23/2017 Ps. 5) yang mengoordinasikan Disperindagnaker, Distan KPKP, Bapperida, Setda Ekonomi, BI, dan BPS untuk stabilisasi harga dan pasokan bapokting."
+    },
+    {
+      "unique-id": "actor-petugas-pasar-mempawah",
+      "node-type": "actor",
+      "name": "Petugas Pencatat Harga Pasar Mempawah (kab-6102-enumerator-pasar)",
+      "description": "Petugas survei pasar harian Disperindagnaker di Pasar Sebukit Rama Mempawah (pasar_id 517, 3 pedagang) yang menginput SP2KP sebelum pukul 11.00 WIB dan mengunggah kertas kerja geo-tagging SISP."
+    },
+    {
+      "unique-id": "actor-pelaku-usaha-bapokting",
+      "node-type": "actor",
+      "name": "Pelaku Usaha Distribusi Bapokting Mempawah (kab-6102-pelaku-usaha-bapokting)",
+      "description": "Distributor, subdistributor, agen, pemilik gudang TDG, dan pedagang pasar wajib lapor distribusi bulanan via INATRADE-OSS (Permendag 41/2025) serta bagian populasi usaha SE2026."
     },
     {
       "unique-id": "sys-webapi-bps",
@@ -310,6 +378,68 @@
       "description": "Portal produk hukum daerah (Perda/Perbup/Kepbup) yang dikelola Bagian Hukum Setda Mempawah (HTML terlindungi WAF aaPanel)."
     },
     {
+      "unique-id": "sys-sp2kp-kemendag",
+      "node-type": "system",
+      "name": "SP2KP Kementerian Perdagangan (sp2kp.kemendag.go.id)",
+      "description": "Sistem Pemantauan Pasar dan Kebutuhan Pokok nasional (PP 5/2020) berbasis SPA Nuxt 3 dan Kong API Gateway (41 komoditas, 101 varian ber-kode KBKI/COICOP-10, 33 pasar Kalbar, pasar_id 517 Pasar Sebukit Rama Mempawah, verifikasi 3 lapis). Sebagian endpoint laporan masih ber-token 401.",
+      "interfaces": [
+        {
+          "unique-id": "if-sp2kp-web",
+          "url": "https://sp2kp.kemendag.go.id"
+        },
+        {
+          "unique-id": "if-sp2kp-api-public",
+          "url": "https://api-sp2kp.kemendag.go.id"
+        }
+      ]
+    },
+    {
+      "unique-id": "sys-sisp-kemendag",
+      "node-type": "webclient",
+      "name": "SISP Kemendag / Verifikasi Geo-Tag Pasar (Permendag 3/2023)",
+      "description": "Aplikasi Sistem Informasi Sarana Perdagangan untuk unggah kertas kerja pantauan dan absensi geo-tagging petugas pasar sebagai bukti verifikasi pemantauan SP2KP.",
+      "interfaces": [
+        {
+          "unique-id": "if-sisp-web",
+          "url": "https://sisp.kemendag.go.id"
+        }
+      ]
+    },
+    {
+      "unique-id": "sys-inatrade-oss",
+      "node-type": "system",
+      "name": "INATRADE-OSS Pelaporan Distribusi Bapokting (Permendag 41/2025)",
+      "description": "Sistem elektronik pelaporan bulanan stok dan realisasi distribusi Bapokting oleh pelaku usaha terintegrasi SSO Sistem OSS paling lambat tanggal 15 bulan berikutnya.",
+      "interfaces": [
+        {
+          "unique-id": "if-inatrade-portal",
+          "url": "https://inatrade.kemendag.go.id"
+        }
+      ]
+    },
+    {
+      "unique-id": "sys-tpid-harga-mempawah",
+      "node-type": "service",
+      "name": "Layanan Analitik Harga TPID Mempawah (harga / harga-api.dvlpid.my.id)",
+      "description": "Platform TPID Intelligence Core (Laravel 11 + Quasar Vue 3) penarik harian /trx/harga-harian Pasar Sebukit Rama (pasar_id 517), Google Sheets historis, cuaca 7 hari (WeatherService), kalibrasi HET/HAP (het.csv), dan ringkasan AI (/api/tpid/report/*). Status observasi As-Is per 2026-12-04: layanan host publik offline (HTTP 503).",
+      "interfaces": [
+        {
+          "unique-id": "if-tpid-harga-ui",
+          "url": "https://harga.dvlpid.my.id"
+        },
+        {
+          "unique-id": "if-tpid-harga-api",
+          "url": "https://harga-api.dvlpid.my.id/api"
+        }
+      ]
+    },
+    {
+      "unique-id": "data-aturan-het-hap",
+      "node-type": "data-asset",
+      "name": "Acuan Regulasi HET HAP dan Referensi KBKI COICOP-10",
+      "description": "Matriks batas atas HET Beras Zona 2 Kalbar (Kepka Bapanas 299/2025), HET Minyakita (Permendag 18/2024), HAP 9 komoditas pangan (Perbadan 12/2024 dan 6/2024), serta tabel crosswalk KBKI/COICOP-10 SP2KP ke IPH/SBH dan KBLI SE2026."
+    },
+    {
       "unique-id": "eco-mempawah-as-is",
       "node-type": "ecosystem",
       "name": "Ekosistem Data Daerah Kab. Mempawah (As-Is)",
@@ -319,7 +449,7 @@
   "relationships": [
     {
       "unique-id": "rel-eco-mempawah-composition",
-      "description": "Ekosistem data Mempawah As-Is mencakup Bank Oneda, lampiran dataset OPD, dan JDIH Mempawah",
+      "description": "Ekosistem data Mempawah As-Is mencakup Bank Oneda, lampiran dataset OPD, JDIH Mempawah, aset mikro SE2026/Wilkerstat, serta layanan analitik harga TPID dan aturan HET/HAP",
       "relationship-type": {
         "composed-of": {
           "container": "eco-mempawah-as-is",
@@ -328,7 +458,9 @@
             "data-mempawah-files",
             "sys-jdih-mempawah",
             "sys-se2026-fasih-ipas",
-            "data-wilkerstat-mempawah-2026"
+            "data-wilkerstat-mempawah-2026",
+            "sys-tpid-harga-mempawah",
+            "data-aturan-het-hap"
           ]
         }
       }
@@ -599,6 +731,115 @@
           "nodes": ["sys-portal-sdi-kalbar"]
         }
       }
+    },
+    {
+      "unique-id": "rel-kemendag-operates-sp2kp-and-inatrade",
+      "description": "Menyelenggarakan Sistem Informasi Perdagangan Nasional (SP2KP, SISP, dan INATRADE-OSS) serta verifikasi tingkat pusat (PP 5/2020, Permendag 3/2023, Permendag 41/2025)",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-kemendag-pusat",
+          "nodes": ["sys-sp2kp-kemendag", "sys-sisp-kemendag", "sys-inatrade-oss", "data-aturan-het-hap"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-bapanas-sets-het-hap",
+      "description": "Menetapkan HAP dan HET Beras berbasis zonasi (Perpres 66/2021, Perbadan 12/2024, Kepka Bapanas 299/2025) sebagai pemicu stabilisasi pasokan dan harga",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-bapanas-pusat",
+          "nodes": ["data-aturan-het-hap", "sys-sp2kp-kemendag"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-pelaku-usaha-reports-inatrade-and-surveyed",
+      "description": "Menyampaikan laporan distribusi bulanan Bapokting paling lambat tanggal 15 melalui INATRADE-OSS (terpisah dari pelaporan harga eceran SP2KP) dan menjadi sampel pantauan pedagang pasar",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-pelaku-usaha-bapokting",
+          "nodes": ["sys-inatrade-oss", "actor-petugas-pasar-mempawah"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-petugas-pasar-inputs-sp2kp-and-sisp",
+      "description": "Menginput harga transaksi harian Pasar Sebukit Rama (pasar_id 517) sebelum pukul 11.00 WIB ke SP2KP (beserta catatan gejolak >= 5%) dan mengunggah kertas kerja geo-tagging ke SISP",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-petugas-pasar-mempawah",
+          "nodes": ["sys-sp2kp-kemendag", "sys-sisp-kemendag"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-disdag-kalbar-verifies-sp2kp",
+      "description": "Melakukan verifikasi berjenjang SP2KP tingkat provinsi pada 33 pasar Kalbar dan menyampaikan laporan triwulanan/analisis gejolak ke Ditjen PDN Kemendag",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-disdag-kalbar",
+          "nodes": ["sys-sp2kp-kemendag", "sys-sisp-kemendag", "actor-tpid-mempawah"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-sp2kp-to-tpid-harga-service",
+      "description": "Cron sp2kp:update-data menarik JSON publik /trx/harga-harian (pasar_id 517) dari Kong API SP2KP ke layanan analitik TPID Mempawah (As-Is saat ini host harga-api sedang 503/offline)",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "sys-sp2kp-kemendag",
+            "interfaces": ["if-sp2kp-api-public"]
+          },
+          "destination": {
+            "node": "sys-tpid-harga-mempawah",
+            "interfaces": ["if-tpid-harga-api"]
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-tpid-harga-uses-het-hap",
+      "description": "Layanan TPID Mempawah menyandingkan harga pasar aktual SP2KP terhadap plafon HET/HAP serta menghitung CV volatilitas 90 hari",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "data-aturan-het-hap"
+          },
+          "destination": {
+            "node": "sys-tpid-harga-mempawah",
+            "interfaces": ["if-tpid-harga-api"]
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-tpid-bi-bps-coordinates-mempawah",
+      "description": "TPID Mempawah, Bank Indonesia, Bapperida, dan BPS Mempawah memantau tren inflasi/IPH serta mengonsumsi hasil analitik SP2KP (belum tersambung otomatis ke SE2026 maupun DTSEN pada kondisi As-Is)",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-tpid-mempawah",
+          "nodes": ["actor-bank-indonesia-tpid", "actor-bapperida-mempawah", "actor-bps-mempawah", "actor-opd-mempawah", "sys-tpid-harga-mempawah", "sys-sp2kp-kemendag"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-sp2kp-metadata-bridges-bps-standards",
+      "description": "Varian komoditas SP2KP membawa kode KBKI dan COICOP-10 baku BPS yang berpotensi menjadi jembatan Makro IHK/IPH dan Mikro SE2026 (belum diotomatisasi pada kondisi As-Is)",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "sys-sp2kp-kemendag",
+            "interfaces": ["if-sp2kp-api-public"]
+          },
+          "destination": {
+            "node": "sys-webapi-bps",
+            "interfaces": ["if-webapi-bps-rest"]
+          }
+        }
+      }
     }
   ],
   "flows": [
@@ -684,7 +925,44 @@
         {
           "relationship-unique-id": "rel-bps-mempawah-pembinaan-and-spesial",
           "sequence-number": 3,
-          "description": "BPS Mempawah membina 23 OPD & Desa Cantik, merekam bukti ke SPESIAL, serta mendampingi penilaian EPSS"
+          "description": "BPS Mempawah membina 23 OPD dan Desa Cantik, merekam bukti ke SPESIAL, serta mendampingi penilaian EPSS"
+        }
+      ]
+    },
+    {
+      "unique-id": "flow-as-is-sp2kp-dan-tpid-inflasi",
+      "name": "Alur As-Is Pemantauan Pasar SP2KP dan Koordinasi TPID Kab. Mempawah",
+      "description": "Alur operasional harian pemantauan harga Pasar Sebukit Rama (pasar_id 517) melalui SP2KP/SISP hingga analitik HET/HAP dan rapat TPID Kabupaten Mempawah.",
+      "transitions": [
+        {
+          "relationship-unique-id": "rel-pelaku-usaha-reports-inatrade-and-surveyed",
+          "sequence-number": 1,
+          "description": "Pedagang pasar disurvei harian oleh petugas pasar, sementara pelaku usaha distribusi melapor stok bulanan terpisah ke INATRADE-OSS"
+        },
+        {
+          "relationship-unique-id": "rel-petugas-pasar-inputs-sp2kp-and-sisp",
+          "sequence-number": 2,
+          "description": "Petugas pencatat harga menginput data transaksi ke SP2KP sebelum 11.00 WIB dan mengunggah kertas kerja geo-tag SISP (Permendag 3/2023)"
+        },
+        {
+          "relationship-unique-id": "rel-disdag-kalbar-verifies-sp2kp",
+          "sequence-number": 3,
+          "description": "Disperindag Kalbar dan Ditjen PDN melakukan verifikasi berjenjang (status_verifikasi_1..2) dan memantau deviasi >= 5%"
+        },
+        {
+          "relationship-unique-id": "rel-sp2kp-to-tpid-harga-service",
+          "sequence-number": 4,
+          "description": "Layanan analitik TPID Mempawah (harga-api) menarik JSON publik /trx/harga-harian dari API SP2KP (status As-Is saat ini 503/offline)"
+        },
+        {
+          "relationship-unique-id": "rel-tpid-harga-uses-het-hap",
+          "sequence-number": 5,
+          "description": "Sistem mengecek kepatuhan HET Zona 2 Kalbar / HAP serta menghitung volatilitas CV dan konteks cuaca regional"
+        },
+        {
+          "relationship-unique-id": "rel-tpid-bi-bps-coordinates-mempawah",
+          "sequence-number": 6,
+          "description": "TPID Mempawah, Bank Indonesia, dan BPS mengevaluasi sinyal IPH/inflasi untuk menentukan operasi pasar (masih terpisah dari SE2026/DTSEN)"
         }
       ]
     }
