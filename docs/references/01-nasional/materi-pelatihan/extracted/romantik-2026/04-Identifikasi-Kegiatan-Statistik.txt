@@ -1,0 +1,454 @@
+                                                             PEMBINAAN
+                                                             STATISTIK
+                   BADAN PUSAT STATISTIK                     SEKTORAL
+
+
+
+
+IDENTIFIKASI
+KEGIATAN
+STATISTIK
+Disampaikan dalam Pelatihan Rekomendasi Kegiatan Statistik
+2026
+
+
+
+
+                 Direktorat Diseminasi, Pemberdayaan,
+                 dan Evaluasi Penyelenggaraan Statistik
+            TUJUAN PEMBELAJARAN
+
+Setelah mengikuti kelas mengenai Identifikasi kegiatan
+statistik, peserta diharapkan mampu:
+1. Memahami konsep kegiatan statistik
+2. Memahami cara mengidentifikasi kegiatan statistik
+3. Memahami cara penamaan kegiatan statistik
+KONSEP              KEGIATAN STATISTIK                  1/3
+
+
+
+  UU Nomor 16 tahun 1997 tentang Statistik
+
+ Kegiatan Statistik adalah tindakan yang meliputi     Karakteristik Kegiatan Statistik
+ upaya penyediaan dan penyebarluasan data,
+ upaya pengembangan ilmu statistik, dan upaya
+ yang mengarah pada berkembangnya Sistem
+                                                     Menghasilkan suatu statistik
+ Statistik Nasional.
+
+ Statistik adalah data yang diperoleh dengan
+                                                     Mencakup keseluruhan tahapan proses bisnis
+ cara pengumpulan, pengolahan, penyajian, dan
+                                                     statistik
+ analisis serta sebagai sistem yang mengatur
+                                                     • Pengumpulan, pengolahan, penyajian, dan
+ keterkaitan antar unsur dalam penyelenggaraan
+                                                       analisis; atau
+ statistik.
+                                                     • Identifikasi kebutuhan, Perancangan,
+                                                       implementasi rancangan, Pengumpulan,
+ Kegiatan statistik bertujuan untuk menyediakan        Pengolahan, Analisis, Diseminasi, Evaluasi
+ data statistik yang lengkap, akurat, dan mutakhir
+ dalam rangka mewujudkan Sistem Statistik
+ Nasional yang andal, efektif, dan efisien guna
+ mendukung pembangunan nasional
+KONSEP                  KEGIATAN STATISTIK                     2/3
+
+
+
+            KEGIATAN ADMINISTRASI                              KEGIATAN STATISTIK
+
+
+
+➢ Tujuan: untuk mencatat dan mengelola data       ➢ Tujuan: untuk mengumpulkan, mengolah, dan
+  sebagai bagian dari operasional suatu             menganalisis data agar bisa digunakan dalam
+  program/kegiatan.                                 pengambilan keputusan, perencanaan dan
+                                                    evaluasi.
+➢ Output: data individual
+                                                  ➢ Output: mikro data dan data
+➢ Contoh:                                           agregrat/indikator statistik
+  ▪ Pencatatan data kepegawaian
+                                                  ➢ Contoh:
+  ▪ Registrasi KTP/SIM/Pasport
+                                                    ▪ Survei sosial ekonomi nasional
+  ▪ Registrasi peserta rapat
+                                                    ▪ Kompilasi data kepegawaian
+➢ Fungsi: Untuk keperluan dokumentasi,              ▪ Kompilasi data registrasi penduduk
+  pelaporan atau operasional lainnya dari suatu
+  kegiatan.                                       ➢ Fungsi: untuk menyajikan gambaran umum
+                                                    tentang suatu fenomena atau kondisi.
+KONSEP                  KEGIATAN STATISTIK                           3/3
+
+                                       Hubungan Antara
+                            Kegiatan Administrasi & Kegiatan Statistik
+
+
+
+      KEGIATAN ADMINISTRASI                                                     KEGIATAN STATISTIK
+
+
+
+Pencatatan dan pengelolaan catatan                                         Pengumpulan data, pengolahan,
+ administrasi berupa data individual                                              analisis data
+                                         Data administrasi sebagai
+                                         input dalam kegiatan
+                                         statistik
+        Data Administrasi                                                          Data statistik
+     (Dataset/data individual)                                                 (data mikro dan data
+                                                                             agregrat/indikator statistik)
+
+
+Untuk dokumentasi, pelaporan atau                                          Untuk pengambilan keputusan,
+       operasional lainnya                                                  perencanaan, dan evaluasi
+ TAHAPAN                       KEGIATAN STATISTIK
+
+
+Generic Statistical Business
+Process Model (GSBPM)
+ Suatu kerangka kerja standar
+ internasional yang digunakan untuk
+ menjelaskan serangkaian proses bisnis
+ yang dibutuhkan untuk menghasilkan
+ statistik.
+
+ Bersifat fleksibel dan tidak kaku,
+ dengan tahapan yang saling terkait
+ dalam proses bisnis statistik.
+
+ Alur sub-proses tidak harus berurutan
+ dan dimungkinkan adanya iterasi
+
+ Merupakan sebuah matriks
+ sehingga terdapat banyak
+ kemungkinan urutan sub-
+ proses
+                                         Catatan: Garis merah (     ) merupakan
+                                         contoh alur dari suatu kegiatan statistik
+       CARA PENGUMPULAN DATA
+
+Sensus/Pendataan Lengkap
+Pencacahan semua unit populasi untuk memperoleh karakteristik populasi
+pada saat tertentu.
+                                                                          Pada aplikasi romantik ver 3 hanya ada 3
+Survei
+                                                                          cara pengumpulan data yang dicakup:
+Pencacahan sampel/sebagian unit populasi untuk memperkirakan
+                                                                          1. Pendataan Lengkap
+karakteristik populasi pada saat tertentu.
+                                                                          2. Survei
+                                                                          3. Kompilasi Produk Administrasi
+Kompilasi Produk Administrasi
+Pengumpulan, pengolahan, penyajian, dan analisis data yang didasarkan
+pada catatan administrasi yang ada pada pemerintah dan/atau masyarakat.
+
+
+Cara Lain sesuai Perkembangan TI
+Cara lain sesuai perkembangan teknologi merupakan metode pengumpulan
+data statistik yang memanfaatkan kemajuan teknologi informasi dan
+komunikasi sebagai cara pengumpulan data alternatif di luar mekanisme
+sensus, survei, dan kompilasi produk administratif konvensional.
+KOMPILASI                    PRODUK ADMINISTRASI
+
+cara pengumpulan, pengolahan, penyajian, dan analisis data yang didasarkan pada catatan administrasi
+         yang ada pada pemerintah dan atau masyarakat. (UU No.16/1997 tentang Statistik)
+
+
+
+                                       RUANG LINGKUP
+
+
+         Sumber Data                         Tahapan                            Hasil
+
+
+  Berupa data sekunder yang        Tahapan kegiatan                Menghasilkan data/indikator
+  terdiri atas:                    mencakup proses bisnis          statistik baru, yaitu hasil
+  • catatan administrasi (baik     statistik mulai dari            perhitungan atau tabulasi dari
+     manual maupun                 persiapan/perencanaan,          dataset, berupa jumlah, rata-
+     elektronik)                   pengumpulan data,
+                                                                   rata, persentase, rasio, proporsi
+  • hasil kegiatan statistik       pengolahan data, analisis,
+     lainnya.                      dan diseminasi hasil.           dll.
+        PENULISAN NAMA                                      KEGIATAN STATISTIK
+
+Standardisasi penulisan nama kegiatan statistik bertujuan       Hal-hal yang perlu diperhatikan dalam penulisan nama
+untuk memberikan gambaran menyeluruh mengenai                   kegiatan statistik:
+pelaksanaan kegiatan                                            1.   Dalam pengumpulan data dengan cara pencacahan lengkap,
+                                                                     penamaan judul kegiatan dapat menggunakan istilah “Pendataan”
+                                                                     maupun “Pencacahan”.
+                                                                2. Dalam pengumpulan data dengan cara Kompilasi Produk Administrasi,
+                                                                   penamaan judul kegiatan dapat menggunakan “Kompilasi Data”.
+      Format penulisan judul kegiatan statistik                 3. Hindari penulisan judul berupa: Penghitungan, Analisis, Agregasi,
+   [cara pengumpulan data] + [komponen utama                       Updating. Karena bukan merupakan cara pengumpulan data.
+  kegiatan] + [cakupan wilayah/ruang lingkup] +                 4. Penamaan kegiatan sensus hanya dilakukan di BPS. Kegiatan lain dapat
+              [komponen tambahan]                                  menggunakan pencacahan atau pendataan.
+                                                                5. Penulisan judul kegiatan tidak mencakup tahun kegiatan. Tahun
+                                                                   kegiatan ditulis pada kotak terpisah. Kecuali untuk nama kegiatan
+                                                                   lanjutan atau kegiatan persiapan (pilot), maka penulisan tahun kegiatan
+                                                                   di lekatkan pada nama kegiatan.
+                                                                6. Jika ditemukan nama kegiatan statistik yang tidak sesuai format karena
+                                                                   sesuai dengan nama kegiatan dianggaran, maka nama kegiatan
+                                                                   dianggaran dapat dijelaskan di latar belakang.
+                                                                7. Penulisan judul kegiatan yang mengandung kata bahasa Inggris dapat
+                                                                   menggunakan padanannya dalam bahasa Indonesia jika ada. Jika
+                                                                   menggunakan kata bahasa Inggris, maka penjelasan lengkap dalam
+                                                                   Bahasa Indonesia dituliskan pada latar belakang
+         PENULISAN NAMA                                         KEGIATAN STATISTIK
+
+
+Contoh yang sesuai:
+
+1. Kompilasi Data Alumni Pengembangan Kompetensi Aparatur Sipil Negara (ASN) Nasional.
+   Judul tersebut mencakup cara pengumpulan data [Kompilasi Data], komponen utama kegiatan [Alumni Pengembangan Kompentensi
+   Aparatur Sipil Negara (ASN)], serta ruang lingkup atau cakupan wilayah [Nasional].
+
+2. Kompilasi Data Pendidikan di Kabupaten Solok;
+   Judul tersebut mencakup cara pengumpulan data [Kompilasi Data], komponen utama kegiatan [Pendidikan], serta ruang lingkup atau
+   cakupan wilayah [di Kabupaten Solok].
+
+3. Survei Industri Kecil dan Menengah (IKM) Kabupaten Pesisir Selatan
+   Judul tersebut mencakup cara pengumpulan data [Survei], komponen utama kegiatan [Industri Kecil dan Menengah (IKM)], serta ruang
+   lingkup atau cakupan wilayah [Kabupaten Pesisir Selatan].
+
+4. Pendataan Lengkap Prasarana dan Sarana Kepemudaan di 16 Provinsi pada 48 Kabupaten/Kota di Indonesia
+   Judul tersebut mencakup cara pengumpulan data [Pendataan Lengkap] atau mencacah seluruh populasi, komponen utama kegiatan
+   [Prasarana dan Sarana Kepemudaan], serta ruang lingkup atau cakupan wilayah [di 48 kabupaten/kota yang tersebar di 16 Provinsi di
+   Indonesia].
+        PENULISAN NAMA                  KEGIATAN STATISTIK
+Contoh yang kurang tepat:
+                            1. Penulisan cara
+                               pengumpulan data
+                               seharusnya “Kompilasi
+                               Data”
+                            2. Cakupan wilayah/ruang
+                               lingkup belum ada
+                            3. Tahun kegiatan tidak
+                               perlu dicantumkan
+
+
+                            Nama kegaitan sebaiknya:
+                            “Kompilasi Data
+                            Pengunjung Wisata di
+                            Kabupaten Pekalongan”
+                                                          1. Penulisan cara pengumpulan data seharusnya
+                             1. Penulisan cara               “Kompilasi Data”
+                                pengumpulan data          2. Tidak perlu mencantumkan kata “persentase”
+                                seharusnya “Kompilasi     3. Tidak boleh disingkat
+                                Data”
+                             2. Tahun kegiatan tidak
+                                perlu dicantumkan         Nama kegaitan sebaiknya:
+                                                          “Kompilasi Data Aparatur Sipil Negara Fungsional
+                                                          Teknis Kabupaten Blora”
+                             Nama kegaitan sebaiknya:
+                             “Kompilasi Data Pariwisata
+                             Kabupaten Gayo Lues”
+                                                                                                  CONTOH
+    CONTOH                   KASUS #1                                                           KURANG TEPAT
+
+Tidak ada indikator Statistik yang dihasilkan                      Penulisan cara pengumpulan     data
+                                                                   belum sesuai
+
+
+
+
+                                                                Berdasarkan isian latar belakang,
+                                                                tujuan, dan isian lainnya, belum terlihat
+                                                                adanya indikator statistik yang
+                                                                dihasilkan.
+
+
+
+
+                  https://romantik.web.bps.go.id/rekomendasi-
+                 terbit/QlFDcW1TNFZITDdkb2tiWmNDVUpyUT09
+                                                                                   CONTOH
+    CONTOH                   KASUS #2                                            KURANG TEPAT
+
+
+Tidak ada indikator Statistik yang dihasilkan
+                                                 https://romantik.web.bps.go.id/rekomendasi-
+                                                terbit/ZHBHbXg5MXNiVXIyRDBtcmhPNGJ4dz09
+
+
+
+
+                                                   Penulisan cara
+                                                   pengumpulan    data belum
+                                                   sesuai
+
+
+
+                                                 Berdasarkan isian latar belakang,
+                                                 tujuan, dan isian lainnya, belum terlihat
+                                                 adanya indikator statistik yang
+                                                 dihasilkan.
+                                                                                                       CONTOH
+     CONTOH                    KASUS #3                                                              KURANG TEPAT
+
+
+Kegiatan dari Instansi Pusat
+
+
+
+
+        https://romantik.web.bps.go.id/rekomendasi-
+       terbit/cDV2aE5BdG1xTm51a2R3dmsya1A0Zz09
+                                                       https://romantik.web.bps.go.id/rekomendasi-
+                                                      terbit/M2QvRUYzdGJETG9yb0JuK0orNjdGQT09
+CONTOH             KASUS #3                       https://sid.kemendesa.go.id/
+
+
+
+
+    https://romantik.web.bps.go.id/rekomendasi-
+  terbit/RW56T1ZyZzA1TVVJZWd5VU9nRVZWQT09
+       CONTOH                       KASUS #3
+Untuk kegiatan di daerah yang berasal dari instansi pusat:
+
+1. Perlu kehatian-hatian dalam menentukan apakah kegiatan
+   tersebut merupakan kegiatan statistik pemda. Pastikan syarat
+   kegiatan statistik terpenuhi
+2. Jika pemda hanya melakukan pengumpulan data, kemudian
+   melakukan penyajian dari output yang dihasilkan melalui suatu
+   sistem/aplikasi yang dibangun dan dikelola oleh instansi pusat
+   tanpa ada pengolahan lebih lanjut untuk menghasilkan indikator
+   statistik, maka pemda tersebut tidak perlu mengajukan
+   rekomendasi, karena cukup diajukan oleh instansi pusat.
+3. Jika pemda mengolah kembali output yang diperoleh dari sistem
+   seperti pada poin 2 dan menghasilkan indikator statistik baru
+   maka pemda tersebut dapat mengajukan rekomendasi dengan
+   indikator yang dihasilkan berupa indikator tambahan (bukan
+   default yang dikeluarkan oleh instansi pusat)
+
+
+
+         Kegiatan Pemda yang terindikasi duplikasi dengan
+         kegiatan instansi pusat tidak dapat diberikan surat
+                            rekomendasi
+                                                                                                                      CONTOH
+           CONTOH                   KASUS #4                                                                        KURANG TEPAT
+
+
+     Kegiatan dari Instansi Pusat
+
+
+
+
+                            Cara pengumpulan   data dan penulisan
+https://romantik.web.bp     nama kegiatan tidak sesuai .
+  s.go.id/rekomendasi-
+terbit/Mmkvbml0d1BHd        Tanggal penyelenggaraan      setelah
+TNCQXIyQ2UrVDluQT09         tanggal rilis hasil kegiatan instansi pusat .   https://romantik.web.bps.go.id/rekomendasi-
+                            Kegiatan ini terindikasi kegiatan statistik     terbit/Y1FQYnVaSlYzNVMvUWFYcEd6L1lRZz09
+                            instansi pusat .
+                                                                                                   CONTOH SESUAI
+     CONTOH                     KASUS #5
+Kegiatan Penilaian
+
+                                               Menghasilkan suatu indikator statistik
+
+
+
+
+                                                   Cut-off mulai kegiatan kompilasi adalah setelah selesai
+                                                   penilaian mandiri. Proses kroscek dan verifikasi bukti
+                                                   dukung oleh tim penilai masuk sebagai tahap cleansing
+                                                   data
+
+
+
+
+ https://romantik.web.bps.go.id/rekomendasi-
+terbit/MU82aWZXcmpPMitIZVhqLzg2SnRVQT09
+                                                                                                                    CONTOH SESUAI
+    CONTOH                    KASUS #6
+Kegiatan yang menggunakan lebih dari 1 sumber data
+
+
+
+
+                                   Cara pengumpulan data
+                                   menggunakan yang dominan
+                                   dilakukan dalam kegiatan statistik
+                                   tersebut
+
+
+
+
+                                                                        Info Produsen: pelaksanaan AN bagi peserta didik
+                                                                        dilaksanakan pada bulan Oktober-November, yang mana
+                                                                        peserta didik akan menerima instrumen AN, survei karakter,
+                                                                        dan sulingjar.
+
+                                                                        Selama proses pelaksanaan AN ini dilakukan kompilasi
+                                                                        data hasil pelaksanaan asesmen
+
+        https://romantik.web.bps.go.id/rekomendasi-
+       terbit/S1BHNjUvVlkwMldMZTRtWHFvY204QT09
+                                                                             CONTOH
+    CONTOH              KASUS #7                                           KURANG TEPAT
+
+
+                                       https://romantik.web.bps.go.id/rekomendasi-
+Perkembangan TI vs Kompromin           terbit/SG5TTGRYcU9HTEhlSlpsR2sxOU1vQT09
+
+
+
+                                   • Berdasarkan tujuan, variable yang dikumpulkan, dan
+                                     isian lainnya, kegiatan ini terindikasi menggunakan
+                                     cara pengumpulan data kompromin
+                                   • Kompilasi Produk Administrasi dengan menggunakan
+                                     sistem/aplikasi, data pada sistem/aplikasi
+                                     digunakan sebagai sumber data, maka tahap
+                                     pengumpulan data adalah dimulai dari proses
+                                     penarikan data dari sistem/aplikasi.
+                                   • Untuk kasus penghimpunan menggunakan sistem
+                                     atau aplikasi yang secara realtime menyajikan hasil
+                                     pengolahan data, maka batasan frekuensi
+                                     penyelenggaraan kegiatannya dapat didekati
+                                     dengan waktu pemanfaatan data untuk perumusan
+                                     kebijakan atau pemenuhan tugas pokok dan fungsi
+                                     penyelenggara kegiatan statistik. Misalnya dalam
+                                     rentang bulanan, tahunan, dan lain sebagainya
+                                                                                                  CONTOH SESUAI
+     CONTOH                     KASUS         #8
+                                                                             Catatan pemeriksa:
+
+Pendataan Lengkap vs Kompromin
+
+
+
+
+                                                                              Catatan produsen:
+
+
+
+                                              Penjelasan produsen data
+                                              dapat diterima karena ada
+                                              statistical purpose saat tim
+                                              inspektur jembatan melakukan
+                                              pemutakhiran data kondisi
+                                              jalan
+
+
+https://romantik.web.bps.go.id/rekomendasi-
+terbit/bjN3TEtJU2JDa1pPUExydC9tL2dGUT09
+                                                                                                     CONTOH SESUAI
+    CONTOH                KASUS             #9
+Kegiatan Statistik dengan Tujuan utama Permodelan
+
+
+
+
+                                                             • Untuk kegiatan statistik yang tujuan utamaya untuk
+                                                               permodelan, selain indikator yang dianalisis deskriptif,
+                                                               indikator statistik juga dapat berupa nilai penduga
+                                                               parameter yang dihasilkasn
+
+
+
+
+                                                      https://romantik.web.bps.go.id/rekomendasi-
+                                                    terbit/bW56TGppL2dTWUZETXNlUFNWUllHdz09
+Terima
+ Kasih
+

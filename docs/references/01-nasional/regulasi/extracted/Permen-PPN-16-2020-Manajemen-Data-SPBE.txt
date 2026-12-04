@@ -1,0 +1,628 @@
+                                  -1-
+
+
+
+
+                                SALINAN
+  PERATURAN MENTERI PERENCANAAN PEMBANGUNAN NASIONAL/
+      KEPALA BADAN PERENCANAAN PEMBANGUNAN NASIONAL
+                       REPUBLIK INDONESIA
+                      NOMOR 16 TAHUN 2020
+                               TENTANG
+ MANAJEMEN DATA SISTEM PEMERINTAHAN BERBASIS ELEKTRONIK
+
+
+
+             DENGAN RAHMAT TUHAN YANG MAHA ESA
+
+
+        MENTERI PERENCANAAN PEMBANGUNAN NASIONAL/
+      KEPALA BADAN PERENCANAAN PEMBANGUNAN NASIONAL,
+
+
+
+
+Menimbang   : bahwa untuk melaksanakan ketentuan Pasal 49 ayat (5)
+              Peraturan Presiden Nomor 95 Tahun 2018 tentang Sistem
+              Pemerintahan     Berbasis   Elektronik,   perlu    menetapkan
+              Peraturan      Menteri      Perencanaan           Pembangunan
+              Nasional/Kepala     Badan        Perencanaan      Pembangunan
+              Nasional tentang Manajemen Data Sistem Pemerintahan
+              Berbasis Elektronik;
+
+
+Mengingat   : 1. Pasal 17 ayat (3) Undang-Undang Dasar Negara Republik
+                 Indonesia Tahun 1945;
+              2. Undang-Undang       Nomor      39   Tahun   2008    tentang
+                 Kementerian     Negara    (Lembaran     Negara     Republik
+                 Indonesia   Tahun      2008    Nomor    166,     Tambahan
+                 Lembaran Negara Republik Indonesia Nomor 4916);
+                                    -2-
+
+
+              3. Peraturan Presiden Nomor 65 Tahun 2015 tentang
+                 Kementerian      Perencanaan     Pembangunan       Nasional,
+                 (Lembaran Negara Republik Indonesia Tahun 2015
+                 Nomor 112);
+              4. Peraturan Presiden Nomor 66 Tahun 2015 tentang
+                 Badan Perencanaan Pembangunan Nasional (Lembaran
+                 Negara Republik Indonesia Tahun 2015 Nomor 113)
+                 sebagaimana telah diubah dengan Peraturan Presiden
+                 Nomor     20    Tahun     2016   tentang   Perubahan   atas
+                 Peraturan Presiden Nomor 66 Tahun 2015 tentang
+                 Badan Perencanaan Pembangunan Nasional (Lembaran
+                 Negara Republik Indonesia Tahun 2016 Nomor 43);
+              5. Peraturan Presiden Nomor 95 Tahun 2018 tentang
+                 Sistem Pemerintahan Berbasis Elektronik (Lembaran
+                 Negara Republik Indonesia Tahun 2018 Nomor 182);
+              6. Peraturan Presiden Nomor 39 Tahun 2019 tentang Satu
+                 Data Indonesia (Lembaran Negara Republik Indonesia
+                 Tahun 2019 Nomor 112);
+              7. Peraturan       Menteri     Perencanaan      Pembangunan
+                 Nasional/Kepala Badan Perencanaan Pembangunan
+                 Nasional Nomor 14 Tahun 2020 tentang Organisasi dan
+                 Tata Kerja Kementerian Perencanaan Pembangunan
+                 Nasional/Badan Perencanaan Pembangunan Nasional
+                 (Berita Negara Republik Indonesia Tahun 2020 Nomor
+                 1564).
+
+
+
+
+                             MEMUTUSKAN:
+Menetapkan   : PERATURAN        MENTERI     PERENCANAAN       PEMBANGUNAN
+              NASIONAL/KEPALA BADAN PERENCANAAN PEMBANGUNAN
+              NASIONAL       TENTANG        MANAJEMEN        DATA     SISTEM
+              PEMERINTAHAN BERBASIS ELEKTRONIK.
+                       -3-
+
+
+                      BAB I
+
+              KETENTUAN UMUM
+
+                      Pasal 1
+Dalam Peraturan Menteri ini yang dimaksud dengan:
+
+1.   Sistem    Pemerintahan          Berbasis    Elektronik    yang
+     selanjutnya disingkat SPBE adalah penyelenggaraan
+     pemerintahan yang memanfaatkan teknologi informasi
+     dan komunikasi untuk memberikan layanan kepada
+     Pengguna SPBE.
+2.   Manajemen SPBE adalah serangkaian proses untuk
+     mencapai penerapan SPBE yang efektif, efisien, dan
+     berkesinambungan,          serta     layanan    SPBE      yang
+     berkualitas.
+3.   Data adalah catatan atas kumpulan fakta atau
+     deskripsi berupa angka, karakter, simbol, gambar,
+     peta, tanda, isyarat, tulisan, suara, dan/atau bunyi,
+     yang merepresentasikan keadaan sebenarnya atau
+     menunjukkan suatu ide, objek, kondisi, atau situasi.
+4.   Metadata adalah informasi dalam bentuk struktur dan
+     format    yang    baku     untuk     menggambarkan        Data,
+     menjelaskan Data, serta memudahkan pencarian,
+     penggunaan, dan pengelolaan informasi Data.
+5.   Interoperabilitas Data adalah kemampuan Data untuk
+     dibagipakaikan antarsistem elektronik yang saling
+     berinteraksi.
+6.   Data Referensi adalah komponen yang mendiskripsikan
+     substansi       data     yang      berupa   spesifikasi    dan
+     kategorisasi, dan ketentuan mengenai data, serta
+     mengintergrasikannya dengan domain arsitektur SPBE
+     yang lain.
+7.   Kode Referensi adalah tanda berisi karakter yang
+     mengandung atau menggambarkan makna, maksud,
+     atau norma tertentu sebagai rujukan identitas Data
+     yang bersifat unik.
+                      -4-
+
+
+8.   Data Induk adalah Data yang merepresentasikan objek
+     dalam   proses      bisnis    pemerintah       sesuai    dengan
+     Peraturan Presiden tentang Satu Data Indonesia.
+9.   Satu Data Indonesia adalah kebijakan tata kelola Data
+     pemerintah untuk menghasilkan data yang akurat,
+     mutakhir, terpadu, dan dapat dipertanggungjawabkan
+     serta mudah untuk diakses dan dibagipakaikan antar
+     Instansi Pusat dan Instansi Daerah melalui pemenuhan
+     Standar Data, Metadata, kaidah Interoperabilitas Data
+     dan menggunakan Kode Referensi dan Data Induk.
+10. Produsen Data adalah unit pada Instansi Pusat dan
+     Instansi Daerah yang menghasilkan Data berdasarkan
+     kewenangan     sesuai        dengan    ketentuan    peraturan
+     perundang-undangan.
+11. Pengguna Data adalah Instansi Pusat, Instansi Daerah,
+     perseorangan, kelompok orang, atau badan hukum
+     yang menggunakan Data.
+12. Manajemen Data adalah proses pengelolaan data
+     mencakup perencanaan, pengumpulan, pemeriksaan
+     dan penyebarluasan yang dilakukan secara efektif dan
+     efisien sehingga diperoleh data yang akurat, mutakhir,
+     dan terintegrasi.
+13. Arsitektur Data adalah model yang mengatur dan
+     menentukan jenis data yang dikumpulkan, disimpan,
+     dikelola, dan diintegrasikan dalam SPBE.
+14. Manajemen Arsitektur Data adalah rangkaian proses
+     untuk menetapkan dan menyebarluaskan komponen
+     Arsitektur Data.
+15. Manajemen Data Referensi adalah rangkaian proses
+     perencanaan,        pengumpulan,         pemeriksaan       dan
+     penyebarluasan Data Referensi.
+16. Manajemen Basis Data adalah proses pengelolaan
+     kumpulan data yang disimpan di pusat Data Nasional.
+17. Manajemen       Kualitas      Data     adalah    proses   untuk
+     memastikan Data yang dihasilkan dan dikelola secara
+     elektronik memenuhi prinsip Satu Data Indonesia.
+                   -5-
+
+
+18. Pembina Data adalah Instansi Pusat yang diberi
+    kewenangan melakukan pembinaan terkait Data atau
+    Instansi Daerah yang diberikan penugasan untuk
+    melakukan pembinaan terkait Data.
+19. Walidata adalah unit pada Instansi Pusat dan Instansi
+    Daerah yang melaksanakan kegiatan pengumpulan,
+    pemeriksaan, dan pengelolaan Data yang disampaikan
+    oleh Produsen Data, serta menyebarluaskan Data.
+20. Forum Satu Data Indonesia adalah forum yang terdiri
+    atas Pembina Data dan Walidata dan yang menjadi
+    sarana   komunikasi,    koordinasi       dan   pengambilan
+    kesepakatan    mengenai        pengelolaan     Satu    Data
+    Indonesia.
+21. Daftar Data adalah usulan Data yang disampaikan oleh
+    Walidata sebagai bahan penyusunan Data prioritas
+    dalam Forum Satu Data Indonesia.
+22. Pusat Data Nasional adalah sekumpulan pusat Data
+    yang digunakan secara bagi pakai oleh Instansi Pusat
+    dan   Pemerintah     Daerah,    saling    terhubung,   dan
+    digunakan untuk penempatan sistem elektronik dan
+    komponen      terkait    lainnya     untuk       keperluan
+    penempatan,       penyimpanan,       pengolahan,       dan
+    pemulihan Data.
+23. Portal Satu Data Indonesia adalah media bagi pakai
+    Data di tingkat nasional yang dapat diakses melalui
+    pemanfaatan teknologi informasi dan komunikasi.
+24. Menteri adalah Menteri Perencanaan Pembangunan
+    Nasional/Kepala Badan Perencanaan Pembangunan
+    Nasional.
+25. Kementerian     Perencanaan        adalah      Kementerian
+    Perencanaan          Pembangunan           Nasional/Badan
+    Perencanaan Pembangunan Nasional.
+                       -6-
+
+
+                     Pasal 2
+(1)   Peraturan Menteri ini dimaksudkan sebagai pedoman
+      bagi Instansi Pusat dan Pemerintah Daerah dalam
+      melaksanakan Manajemen Data SPBE.
+(2)   Pelaksanaan Manajemen Data SPBE di Instansi Pusat
+      dan Pemerintah Daerah sebagaimana dimaksud pada
+      ayat (1) dilaksanakan melalui perangkat penyelenggara
+      Satu Data Indonesia sesuai tugas dan kewenangannya.
+(3)   Selain dilaksanakan melalui perangkat penyelenggara
+      Satu    Data    Indonesia,         Manajemen   Data    SPBE
+      sebagaimana dimaksud pada ayat (2) juga dapat
+      dilaksanakan melalui perangkat organisasi Instansi
+      Pusat dan Pemerintah Daerah.
+
+
+
+                     Pasal 3
+(1)   Manajemen Data SPBE bertujuan untuk menjamin
+      terwujudnya Data yang akurat, mutakhir, terintegrasi,
+      dan    dapat   diakses      sebagai    dasar   perencanaan,
+      pelaksanaan,           evaluasi,      dan      pengendalian
+      pembangunan nasional.
+(2) Manajemen Data SPBE sebagaimana dimaksud pada
+      ayat (1) dilaksanakan dengan sasaran agar Instansi
+      Pusat dan Pemerintah Daerah:
+      a. mampu memahami kebutuhan Data;
+      b. mendapatkan,          menyimpan,      melindungi,    dan
+           memastikan integritas Data;
+      c.   meningkatkan kualitas Data secara terus menerus;
+           dan
+      d. memaksimalkan penggunaan Data dan hasil yang
+           efektif dari penggunaan Data.
+                       -7-
+
+
+
+
+                  Pasal 4
+Manajemen data SPBE dilaksanakan melalui serangkaian
+proses pengelolaan:
+a.    Arsitektur Data;
+b.    Data Induk dan Data Referensi;
+c.    Basis Data; dan
+d.    Kualitas Data.
+
+
+
+                   BAB II
+
+      MANAJEMEN ARSITEKTUR DATA
+
+                  Pasal 5
+(1)   Manajemen Arsitektur Data sebagaimana dimaksud
+      dalam Pasal 4 huruf a terdiri atas komponen utama
+      berupa spesifikasi Data dan ketentuan Data.
+(2)   Spesifikasi Data sebagaimana dimaksud pada ayat (1)
+      terdiri atas format dan struktur baku untuk Data
+      Induk dan Data Referensi.
+(3)   Ketentuan Data sebagaimana dimaksud pada ayat (1)
+      mencakup tata cara perencanaan, pengumpulan,
+      pemeriksaan dan penyebarluasan spesifikasi Data.
+
+
+
+                  Pasal 6
+Manajemen Arsitektur Data sebagaimana dimaksud dalam
+Pasal 5 ayat (1) disusun untuk:
+a.    menyediakan Data yang berkualitas tinggi;
+b.    mengidentifikasi dan mendefinisikan kebutuhan Data;
+      dan
+c.    merancang struktur dan rencana untuk memenuhi
+      kebutuhan Data saat ini dan kebutuhan Data jangka
+      panjang.
+
+
+
+                  Pasal 7
+Kegiatan Manajemen Arsitektur Data meliputi:
+                       -8-
+
+
+a.    penyusunan dan penetapan;
+b.    penyebarluasan; dan
+c.    reviu.
+
+
+                    Pasal 8
+(1)   Menteri    mengoordinasikan       penyusunan    Arsitektur
+      Data SPBE sebagaimana dimaksud dalam Pasal 7
+      huruf a.
+(2)   Menteri menugaskan Koordinator Forum Satu Data
+      Indonesia tingkat pusat untuk mengoordinasikan
+      pembahasan Arsitektur Data SPBE dalam Forum Satu
+      Data Indonesia tingkat pusat.
+(3)   Arsitektur Data SPBE sebagaimana dimaksud pada
+      ayat (1) disusun dengan mengacu pada Arsitektur
+      SPBE Nasional, serta memerhatikan:
+      a.   Rencana Induk SPBE Nasional; dan
+      b.   Rencana      Pembangunan         Jangka    Menengah
+           Nasional.
+(4)   Koordinator Forum Satu Data Indonesia tingkat pusat
+      menyampaikan Arsitektur Data SPBE yang telah
+      disepakati dalam Forum Satu Data Indonesia kepada
+      Menteri.
+(5)   Menteri menyampaikan Arsitektur Data SPBE kepada
+      menteri          yang         menyelenggarakan urusan di
+      bidang pendayagunaan aparatur negara dan reformasi
+      birokrasi untuk ditetapkan sesuai ketentuan peraturan
+      perundang-undangan.
+
+
+                        Pasal 9
+(1)   Berdasarkan      Arsitektur    Data   SPBE     yang   telah
+      ditetapkan sebagaimana dimaksud dalam Pasal 8 ayat
+      (5), Instansi Pusat dan Pemerintah Daerah menyusun:
+      a.   Arsitektur Data SPBE tingkat instansi, untuk
+           Instansi Pusat; dan
+                     -9-
+
+
+      b.   Arsitektur Data SPBE tingkat Daerah, untuk
+           Pemerintah Daerah.
+(2)   Untuk menyelaraskan rancangan Arsitektur Data SPBE
+      tingkat instansi dan Arsitektur Data SPBE tingkat
+      Daerah    dengan     Arsitektur   Data   SPBE   Nasional,
+      Instansi Pusat dan Pemerintah Daerah berkoordinasi
+      dengan Kementerian Perencanaan.
+(3)   Kementerian Perencanaan memberikan rekomendasi
+      perbaikan terhadap usulan Arsitektur Data SPBE
+      tingkat instansi dan Arsitektur Data SPBE tingkat
+      Daerah.
+(4)   Arsitektur Data SPBE tingkat instansi dan Arsitektur
+      Data SPBE tingkat Daerah yang telah diselaraskan
+      dengan Arsitektur Data SPBE Nasional sebagaimana
+      dimaksud pada ayat (2), ditetapkan oleh:
+      a.   Pimpinan Instansi untuk Arsitektur Data SPBE
+           tingkat instansi; dan
+      b.   Kepala Daerah untuk Arsitektur Data SPBE
+           tingkat Daerah.
+
+
+
+                     Pasal 10
+(1) Penyebarluasan Arsitektur Data SPBE sebagaimana
+      dimaksud dalam Pasal 7 huruf b dilaksanakan melalui
+      Portal Satu Data Indonesia.
+(2) Kementerian Perencanaan melalui Sekretariat Satu
+      Data tingkat pusat menyebarluaskan Arsitektur Data
+      SPBE melalui Portal Satu Data Indonesia.
+(3) Walidata menyebarluaskan Arsitektur Data SPBE
+      tingkat instansi melalui Portal Satu Data Indonesia.
+
+
+
+                     Pasal 11
+(1)   Reviu Arsitektur Data SPBE sebagaimana dimaksud
+      dalam Pasal 7 huruf c dilakukan sebagai bagian dari
+      reviu terhadap Arsitektur SPBE Nasional.
+                        -10-
+
+
+   (2)   Koordinator Forum Satu Data Indonesia tingkat pusat
+         mengoordinasikan reviu terhadap Arsitektur Data
+         SPBE dalam Forum Satu Data Indonesia tingkat pusat.
+   (3)   Arsitektur Data SPBE dilakukan reviu pada paruh
+         waktu pelaksanaan Arsitektur SPBE Nasional dan
+         tahun    terakhir    pelaksanaan    atau   sewaktu-waktu
+         sesuai dengan kebutuhan.
+
+
+
+                       BAB III
+
+MANAJEMEN DATA INDUK DAN DATA REFERENSI
+
+                      Pasal 12
+   Manajemen Data Induk dan Data Referensi sebagaimana
+   dimaksud dalam Pasal 4 huruf b dilaksanakan untuk
+   menyediakan Data yang:
+   a.    sesuai struktur dan format baku yang ditentukan;
+   b.    dapat dijadikan acuan untuk menghasilkan Data
+         yang akurat, mutakhir dan dapat dibagipakaikan; dan
+   c.    menghindari duplikasi.
+
+
+
+                      Pasal 13
+   Kegiatan Manajemen Data Induk dan Data Referensi
+   meliputi:
+   a.    perencanaan;
+   b.    pengumpulan;
+
+   c.    pemeriksaan;
+   d.    penyebarluasan; dan
+   e.    pembaruan.
+
+
+
+                      Pasal 14
+  (1)    Perencanaan     Data    Induk      dan   Data   Referensi
+         sebagaimana dimaksud dalam Pasal 13 huruf a
+         dilaksanakan oleh Forum Satu Data Indonesia tingkat
+         pusat berdasarkan:
+         a.    Daftar Data;
+                     -11-
+
+
+      b.   usulan Pembina Data; dan
+      c.   arahan Dewan Pengarah Satu Data Indonesia.
+(2)   Pengumpulan      Data    Induk   dan   Data   Referensi
+      sebagaimana dimaksud dalam Pasal 13 huruf b
+      dilakukan oleh Walidata dalam Forum Satu Data
+      Indonesia tingkat pusat.
+(3)   Pemeriksaan     Data    Induk    dan   Data   Referensi
+      sebagaimana dimaksud dalam Pasal 13 huruf c
+      dilakukan oleh Forum Satu Data Indonesia tingkat
+      Pusat untuk memastikan:
+      a.   kesesuaian dengan struktur dan format baku;
+      b.   kesesuaian dengan Daftar Data tahun berikutnya;
+           dan
+      c.   tidak terjadi duplikasi.
+(4)   Data Induk dan Data Referensi disepakati dalam
+      Forum Satu Data Indonesia tingkat pusat.
+(5)   Data Induk dan Data Referensi yang telah disepakati
+      sebagaimana dimaksud pada ayat (4) disampaikan
+      oleh Koordinator Forum Satu Data Indonesia kepada
+      Dewan Pengarah Satu Data Indonesia.
+(6)   Menteri menetapkan Data Induk dan Data Referensi
+      yang telah disepakati sebagaimana dimaksud pada
+      ayat (5).
+(7)   Penyebarluasan Data Induk dan Data Referensi
+      sebagaimana dimaksud dalam Pasal 13 huruf d
+      dilakukan oleh Walidata melalui Portal Satu Data
+      Indonesia.
+(8)   Pembaruan      Data     Induk    dan   Data   Referensi
+      sebagaimana dimaksud dalam Pasal 13 huruf e
+      diperbarui sesuai kebutuhan.
+(9)   Koordinator Forum Satu Data Indonesia tingkat pusat
+      mengoordinasikan pembaruan Data Induk dan Data
+      Referensi sebagaimana dimaksud pada ayat (8) dalam
+      Forum Satu Data Indonesia tingkat pusat.
+                       -12-
+
+
+                     Pasal 15
+(1)   Kegiatan Manajemen Data Induk dan Data Referensi
+      sebagaimana dimaksud dalam Pasal 13, dilaksanakan
+      selaras dengan perumusan dan penyepakatan Kode
+      Referensi sebagaimana dimaksud dalam Peraturan
+      Presiden tentang Satu Data Indonesia.
+(2)   Koordinator Forum Satu Data Indonesia tingkat pusat
+      merumuskan        kebijakan        teknis     dalam        rangka
+      penyelarasan     manajemen         Data     Induk    dan    Data
+      Referensi      dengan     Kode     Referensi    sebagaimana
+      dimaksud pada ayat (1).
+
+
+
+                     BAB IV
+
+          MANAJEMEN BASIS DATA
+
+                     Pasal 16
+(1)   Manajemen Basis Data sebagaimana dimaksud dalam
+      Pasal 4 huruf c dilaksanakan untuk menyediakan Basis
+      Data yang:
+      a. menjamin      penyimpanan        Data      yang     akurat,
+         mutakhir dan dapat dibagipakaikan di Pusat Data
+         Nasional;
+      b. menjamin ketersediaan akses Data yang terus
+         menerus; dan
+      c. menjaga keamanan Data dari akses yang tidak sesuai
+         ketentuan     tata     kelola   Data      atau    peraturan
+         perundang-undangan terkait pengelolaan Data.
+(2)   Kegiatan Manajemen Basis Data sebagaimana dimaksud
+      pada ayat (1) mencakup:
+      a. mendefinisikan kebutuhan Walidata dan Produsen
+         Data untuk Basis Data;
+      b. mengelola Basis Data di Pusat Data Nasional;
+      c. melakukan       pemeriksaan        Basis     Data       untuk
+         kesesuaian dengan prinsip Satu Data Indonesia;
+      d. menyebarluaskan Basis Data melalui Portal Satu
+         Data Indonesia;
+                         -13-
+
+
+       e. membuat cadangan dan distribusi Basis Data; dan
+       f.   merencanakan dan mengelola perbaruan Basis Data.
+(3)    Ketentuan penyimpanan data di Pusat Data Nasional
+       sebagaimana dimaksud pada ayat (2) huruf b diatur oleh
+       menteri yang menyelenggarakan urusan pemerintahan
+       di bidang komunikasi dan informatika.
+
+
+
+                      BAB V
+
+            MANAJEMEN KUALITAS DATA
+
+                     Pasal 17
+  Manajemen Kualitas Data sebagaimana dimaksud dalam
+  Pasal 4 huruf d dilaksanakan untuk menjamin Data yang
+  dihasilkan Produsen Data yang:
+  a.    memenuhi prinsip Satu Data Indonesia; dan
+  b. diperbarui sesuai dengan jadwal pemutakhiran data.
+
+
+                     Pasal 18
+
+  Kegiatan Manajemen Kualitas Data sebagaimana dimaksud
+  dalam Pasal 17 melingkupi kegiatan untuk:
+  a. mengembangkan              dan   mempromosikan       kesadaran
+        kualitas Data;
+  b. menentukan persyaratan kualitas Data;
+  c. menetapkan profil, analisis, dan nilai kualitas Data;
+  d. menentukan matriks kualitas Data;
+  e. menentukan aturan bisnis kualitas Data;
+  f.    menguji dan memvalidasi persyaratan kualitas Data;
+  g. menetapkan          dan     mengevaluasi   tingkat     layanan
+        kualitas Data; dan
+  h. mengukur        dan    memantau      kualitas   Data    secara
+        berkelanjutan.
+
+
+                         Pasal 19
+  Kegiatan Manajemen Kualitas Data sebagaimana
+  dimaksud dalam Pasal 17 dilaksanakan melalui tahapan:
+                        -14-
+
+
+      a. perencanaan;
+      b. pemeriksaan; dan
+      c. penilaian.
+
+
+
+                        Pasal 20
+(1)    Perencanaan Kualitas Data sebagaimana dimaksud
+       dalam Pasal 19 huruf a dilaksanakan oleh Forum Satu
+       Data Indonesia tingkat pusat.
+(2)    Perencanaan Kualitas Data sebagaimana dimaksud pada
+       ayat (1) dilakukan dengan menyepakati Daftar Data,
+       Data prioritas dan jadwal pemutakhiran Data.
+(3)    Pemeriksaan Kualitas Data sebagaimana dimaksud
+       dalam Pasal 19 huruf b dilaksanakan dengan memeriksa
+       kesesuaian Data dengan:
+      a.    prinsip Satu Data Indonesia; dan
+      b.    ketepatan jadwal pemutakhiran Data.
+(4)    Pemeriksaan Kualitas Data sebagaimana dimaksud pada
+       ayat (3) dilaksanakan oleh:
+       a.   Walidata, termasuk Walidata Pendukung, untuk
+            Data yang termasuk dalam Daftar Data; dan
+       b.   Walidata dan Pembina Data, untuk Data yang
+            masuk dalam Data prioritas.
+(5)    Penilaian Kualitas Data sebagaimana dimaksud dalam
+       Pasal 19 huruf c dilaksanakan oleh tim koordinasi SPBE
+       atau unit kerja di Instansi Pusat dan Pemerintah Daerah
+       yang bidang tugasnya terkait dengan SPBE.
+(6)    Penilaian Kualitas Data sebagaimana dimaksud pada
+       ayat (5) dilaksanakan untuk menilai kinerja Produsen
+       Data dan Walidata dalam pengelolaan data, sebagai
+       bagian dari pemantauan dan evaluasi terhadap SPBE.
+                          -15-
+
+
+                      BAB VI
+                    PENDANAAN
+
+                      Pasal 21
+
+Segala pendanaan yang diperlukan dalam pelaksanaan
+Peraturan   Menteri        ini   dibebankan   kepada      Anggaran
+Pendapatan dan Belanja Negara, dan/atau sumber pendanaan
+lain   sesuai     dengan     ketentuan   peraturan     perundang-
+undangan.
+
+
+
+                      BAB VII
+
+            KETENTUAN PENUTUP
+
+                      Pasal 22
+
+Peraturan       Menteri    ini   mulai   berlaku   pada    tanggal
+diundangkan.
+                                   -16-
+
+
+               Agar   setiap   orang      mengetahuinya,      memerintahkan
+               pengundangan Peraturan Menteri ini dengan penempatannya
+               dalam Berita Negara Republik Indonesia.
+
+
+
+
+                                           Ditetapkan di Jakarta
+                                           pada tanggal 21 Desember 2020
+
+
+                                           MENTERI            PERENCANAAN
+                                           PEMBANGUNAN           NASIONAL/
+                                           KEPALA BADAN PERENCANAAN
+                                           PEMBANGUNAN             NASIONAL
+                                           REPUBLIK INDONESIA,
+                                                       ttd.
+                                                SUHARSO MONOARFA
+
+
+Diundangkan di Jakarta
+pada tanggal 22 Desember 2020
+
+
+DIREKTUR JENDERAL
+PERATURAN PERUNDANG-UNDANGAN
+KEMENTERIAN HUKUM DAN HAK ASASI MANUSIA
+REPUBLIK INDONESIA,
+        ttd.
+WIDODO EKATJAHJANA
+
+
+
+
+BERITA NEGARA REPUBLIK INDONESIA TAHUN 2020 NOMOR 1573
+
+
+
+                                    Salinan sesuai dengan aslinya,
+                                    Kepala Biro Hukum,
+
+
+
+
+                                    RR. Rita Erawati
+

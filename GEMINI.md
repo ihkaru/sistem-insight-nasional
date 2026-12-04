@@ -1,0 +1,59 @@
+# GEMINI.md — Sistem Insight Nasional
+
+> **Aturan Portabilitas:** Dokumen ini bersifat *self-contained* di dalam repositori. Dilarang mencantumkan path mesin lokal di luar repositori ini maupun kredensial/API key apa pun.
+
+---
+
+## 1. Misi & Formula Inti Sistem
+
+Repositori ini adalah pusat arsitektur dan rekayasa bagi **Sistem Insight Nasional** — sistem berbasis AI Coding Agent yang memanfaatkan **Sistem Statistik Nasional (SSN)** Indonesia dan ekosistem **Satu Data Indonesia (SDI)** lintas tingkatan (**Nasional -> Provinsi -> Kabupaten/Kota -> OPD/Dinas -> Desa/Kelurahan**) untuk menghasilkan **insight yang actionable dan dapat diukur** dengan instrumen evaluasi berjalan (seperti **EPSS / Indeks Pembangunan Statistik** dan **GSBPM**).
+
+**Studi Kasus Awal:** **Kabupaten Mempawah** (`Kemendagri: 61.02` | `BPS: 6104`), Provinsi Kalimantan Barat (`61` / `6100`), dipimpin oleh Arsitek Sistem dari **BPS Kabupaten Mempawah** (Koordinator Pembinaan Statistik Sektoral 2027), guna membuktikan nilai nyata data sektoral OPD sehingga setiap OPD terdorong memperbaiki kualitas, ketepatan waktu, dan proses bisnis statistiknya.
+
+**Formula Inti:**
+```text
+SDMX & WebAPI BPS + Portal Satu Data (CKAN) + Konteks Pakar Lapangan + Guardrails FINOS CALM + Coding Agent
+    ──► Insight Actionable Terpercaya + Umpan Balik Perbaikan Proses Bisnis Statistik (GSBPM / EPSS)
+```
+
+---
+
+## 2. Tata Kelola Konteks & Fleksibilitas Pemeran
+
+1. **Single Source of Truth Konteks:** Seluruh regulasi, hasil ekstraksi PDF/scanned PDF, slide pelatihan, transkrip video, hasil riset API, dan catatan pakar lapangan dikelola di [`docs/references/`](docs/references/README.md).
+2. **Ketahanan Terhadap Perubahan Wilayah & Kelembagaan:**
+   - Pemekaran wilayah (provinsi/kabkot/kecamatan/desa baru), perubahan nomenklatur dinas/kecamatan (contoh: *Kec. Siantan -> Kec. Jongkat*, *Bappeda -> Bapperida*), maupun perubahan kelembagaan tingkat nasional (mis. melalui **RUU Statistik**) **tidak boleh mematahkan struktur folder maupun ID arsitektur**.
+   - Semua referensi dan model arsitektur wajib memakai `entity_id` kanonis dari [`docs/references/00-index/actor-registry.json`](docs/references/00-index/actor-registry.json), bukan nama tampilan yang bersifat temporal.
+
+---
+
+## 3. Guardrails Arsitektur-sebagai-Kode (FINOS CALM)
+
+Sebelum menulis atau mengubah kode implementasi layanan/konektor apa pun, coding agent **WAJIB**:
+1. Membaca Prinsip Arsitektur Enterprise (`EA-01`–`EA-08`) di [`docs/architecture/01-enterprise-architecture-principles.md`](docs/architecture/01-enterprise-architecture-principles.md) dan Register Risiko Tingkat Tinggi (`RISK-01`–`RISK-12`) di [`docs/architecture/02-high-level-risks-and-mitigations.md`](docs/architecture/02-high-level-risks-and-mitigations.md).
+2. Membaca definisi skill dan prompt resmi di `.agents/skills/calm/SKILL.md` (atau `.claude/skills/calm/SKILL.md`).
+3. Memeriksa model arsitektur berjalan di `architecture/` (As-Is lengkap: `architecture/as-is/ssn-sdi-mempawah-as-is.architecture.json`) serta merancang perubahan pada model CALM (node, interface, relationship, flow, control, timeline) terlebih dahulu.
+4. Menjalankan verifikasi wajib (**Exit Gate**):
+   - `bun run calm:validate` (harus lulus tanpa error maupun warning pada mode `--strict`).
+   - `bun run calm:docify` untuk menjaga dokumentasi arsitektur tetap sinkron dengan model JSON.
+
+---
+
+## 4. Arsitektur Implementasi Kode (Ketika Fase Coding Dimulai)
+
+- **Gaya Arsitektur:** **Vertical Slice Architecture (VSA)** + **SOLID** + **Enterprise Integration Patterns (EIP)** di bawah `src/features/<slice_name>/` (untuk konektor CKAN, adaptor WebAPI BPS/SDMX, normalizer tabular, injeksi konteks pakar, dan generator insight).
+- **Batas Antar-Slice:** Impor silang langsung antar-slice dilarang; komunikasi antar-slice hanya melalui Domain Events / Message Bus / Shared Core Contracts.
+- **Runtime & Keamanan:**
+  - Gunakan **Bun** (`bun install`, `bun run ...`, `bun test`).
+  - Dilarang menyematkan `BPS_WEBAPI_KEY` atau kredensial lain ke dalam repositori; gunakan *environment variable* / secret manager saat runtime.
+  - Dilarang mem-bypass WAF/anti-bot pada portal HTML (seperti JDIH atau halaman web CKAN); selalu gunakan endpoint JSON resmi atau dokumen terkurasi dari operator manusia.
+
+---
+
+## 5. Peta Jalan Implementasi Bernomor (*Numbered Roadmap*)
+
+Perjalanan sistem ini dikelola melalui fase-fase bernomor di **[`docs/roadmap/README.md`](docs/roadmap/README.md)** (dirancang skalabel hingga ratusan fase `PH-0001`..`PH-0100+`).
+Setiap fase memisahkan secara eksplisit peran eksekutor:
+- **`[HUMAN]`** — Pekerjaan koordinasi antar-manusia, kebijakan, pengumpulan dokumen fisik/internal, wawancara pakar, pembinaan OPD, dan validasi keputusan.
+- **`[AGENT]`** — Pekerjaan otonom coding agent: ekstraksi dokumen, audit API, pemodelan CALM, penulisan konektor/test, normalisasi data, dan sintesis draf insight.
+- **`[HYBRID]`** — Kolaborasi manusia (memberi konteks pakar & sign-off) + coding agent (kompilasi analisis & verifikasi bukti).

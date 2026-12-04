@@ -1,0 +1,80 @@
+# Register Risiko Tingkat Tinggi & Mitigasi (*High-Level Risk Register*)
+
+Dokumen ini mengidentifikasi risiko-risiko strategis, hukum, metodologis, teknis, dan kelembagaan yang berpotensi menggagalkan pencapaian misi **Sistem Insight Nasional**, beserta strategi mitigasi arsitektural dan operasionalnya.
+
+---
+
+## Matriks Ringkas Risiko
+
+| ID | Kategori | Risiko Utama | Dampak | Peluang | Pemilik Mitigasi |
+|---|---|---|---|---|---|
+| `RISK-01` | Birokrasi / Operasional | Kelelahan OPD akibat input ganda lintas aplikasi (SIPD e-Walidata, Bank Oneda, INDAH, ROMANTIK, SPESIAL) | Tinggi | Tinggi | `[HYBRID]` Walidata + Pembina + Agent |
+| `RISK-02` | Kelembagaan | Ego sektoral & keengganan OPD berbagi data karena takut data kualitas rendahnya terlihat buruk | Tinggi | Sedang | `[HUMAN]` BPS + Bapperida + Forum SDI |
+| `RISK-03` | Keberlanjutan SDM | Mutasi/rotasi pejabat & operator OPD (hilangnya *tacit knowledge* menjelang/pasca 2027) | Tinggi | Tinggi | `[HYBRID]` Dokumentasi repo + kaderisasi |
+| `RISK-04` | Evolusi Regulasi | Perubahan mandat/nomenklatur pasca pengesahan **UU SDI (Okt 2026)**, **RUU Statistik**, & **Inpres 4/2025 (DTSEN)** | Tinggi | Tinggi | `[AGENT]` Actor Registry + CALM Timeline |
+| `RISK-05` | Hukum & Privasi | Kebocoran data mikro individu / pelanggaran **UU PDP (27/2022)** & kerahasiaan statistik (**UU 16/1997**) | Kritis | Sedang | `[AGENT]` SDC + Local Processing + CALM Controls |
+| `RISK-06` | Kualitas Data Hulu | Data CKAN heterogen (`XLSX`/`CSV` berubah kolom tiap tahun, tanpa satuan/kode wilayah baku) | Tinggi | Tinggi | `[AGENT]` Normalizer + Quality Scorecard |
+| `RISK-07` | Metodologi & AI | Halusinasi AI, salah tafsir *break in series*, & generalisasi ilegal survei nonprobabilitas / sampel kecil | Kritis | Tinggi | `[HYBRID]` Pakar Lapangan + Guardrails RSE/DEFF |
+| `RISK-08` | Integrasi Teknis | Sistem pemerintah tertutup / tanpa API publik (SIPD e-Walidata, SPESIAL) atau portal ber-WAF (`aaPanel`) | Sedang | Tinggi | `[HYBRID]` Jalur resmi ekspor + API publik |
+| `RISK-09` | Keamanan Siber | Kebocoran `BPS_WEBAPI_KEY` atau kredensial internal ke repositori Git | Kritis | Rendah | `[AGENT]` Env/Secret Manager + Pre-commit scan |
+| `RISK-10` | Ketergantungan AI | *Vendor lock-in* pada satu model/penyedia AI atau perubahan kualitas output model | Sedang | Sedang | `[AGENT]` Model-agnostic specs & test suite |
+| `RISK-11` | Adopsi Kebijakan | *"So What?" Failure*: insight terlalu generik sehingga tidak dipakai Bupati/Kepala OPD | Tinggi | Sedang | `[HYBRID]` Co-design pertanyaan RPJMD/DPA |
+| `RISK-12` | Akuntabilitas Dampak | Gagal membuktikan dampak terukur sistem terhadap skor **IPS EPSS** dan **TPSS SPESIAL** | Tinggi | Sedang | `[AGENT]` Baseline tracking & metrik IPS/TPSS |
+
+---
+
+## Rincian Analisis & Rencana Mitigasi per Risiko
+
+### 1. Risiko Tata Kelola, Birokrasi, & SDM
+
+- **`RISK-01` — Kelelahan OPD (*Multi-Portal Fatigue*):**
+  - *Skenario:* Operator OPD harus mengisi data yang mirip ke **SIPD e-Walidata (Kemendagri)**, **Bank Oneda CKAN (Diskominfo)**, **INDAH/ROMANTIK/SPESIAL (BPS)**.
+  - *Mitigasi:* Jangan menambah portal input baru bagi OPD. Sistem ini membaca langsung dari portal yang sudah diisi OPD (CKAN + ekspor terstandar SIPD e-Walidata) dan secara otomatis menghasilkan draf *MS-Keg/Var/Ind*, KAK, serta Bab Analisis Publikasi untuk meringankan beban operator (sesuai strategi *live workspace* PSS 2026).
+
+- **`RISK-02` — Keengganan OPD Berbagi Data (*Defensiveness*):**
+  - *Skenario:* OPD menahan data karena khawatir kekurangan data mereka terekspos.
+  - *Mitigasi:* Gunakan narasi pembinaan yang konstruktif (*"membantu OPD tampil unggul di EPSS dan membenarkan kebutuhan anggaran/program OPD berbasis data"*). Mulai dari **2 Lokus Emas 2028 (BPKAD & DPMPTSPKUKM)** dan OPD bervolume data tinggi (`Dinkes-PPKB`, `Dinas Pertanian`) untuk menciptakan *success story* nyata terlebih dahulu.
+
+- **`RISK-03` — Hilangnya Konteks Lapangan akibat Mutasi SDM:**
+  - *Skenario:* Saat koordinator atau operator kunci dimutasi pada 2027–2028, seluruh konteks anomali data dan SOP hilang.
+  - *Mitigasi:* Seluruh konteks pakar, profil OPD, surat/SK, dan alasan keputusan arsitektur disimpan persisten di `docs/references/` dan `docs/roadmap/` (bukan di ingatan pribadi atau grup WhatsApp semata).
+
+### 2. Risiko Hukum, Regulasi, & Privasi
+
+- **`RISK-04` — Perubahan Kerangka Hukum Nasional (UU SDI, RUU Statistik, DTSEN):**
+  - *Skenario:* Pengesahan **UU Satu Data Indonesia (6 Oktober 2026)** tentang Data Dasar Nasional (DDN), pengimplementasian **Inpres 4/2025 (DTSEN)**, dan pembahasan lanjutan **RUU Statistik** mengubah pembagian peran/klasifikasi statistik resmi.
+  - *Mitigasi:* Terapkan `EA-06` (*entity_id* stabil di `actor-registry.json`, pemisahan klasifikasi data Terbuka/Terbatas/Tertutup, serta *calm timeline* untuk melacak transisi As-Is -> Regulasi Baru -> To-Be).
+
+- **`RISK-05` — Pelindungan Data Pribadi & Kerahasiaan Statistik (`UU 27/2022` & `UU 16/1997`):**
+  - *Skenario:* Data individu/by-name-by-address (DTSEN, pasien RSUD/Dinkes, penerima bansos) bocor ke log, Git, atau API LLM eksternal, atau tabel agregat terlalu rinci sehingga identitas responden bisa ditebak.
+  - *Mitigasi:* Terapkan **FINOS CALM Security Controls** pada batas sistem: (a) hanya data agregat/terbuka yang boleh masuk ke mesin sintesis narasi eksternal; (b) modul *Statistical Disclosure Control* (ambang minimum responden per sel); (c) jalur pemrosesan lokal terisolasi untuk data sensitif.
+
+### 3. Risiko Kualitas Data, Metodologi Statistik, & AI
+
+- **`RISK-06` — Data Mentah Heterogen di Portal CKAN:**
+  - *Skenario:* Dari audit 426 dataset Mempawah (`3.915` resource), format tersebar di `XLSX`, `CSV`, `xlsx`, `csv`, dan `XLS`, tanpa DataStore SQL dan dengan struktur kolom yang bervariasi antar tahun.
+  - *Mitigasi:* Bangun `tabular-normalizer` deterministik dengan *schema inference* + *unit test* per format OPD, serta publikasikan *Data Quality Scorecard* agar OPD memperbaiki template di tahun berikutnya.
+
+- **`RISK-07` — Halusinasi AI & Kesalahan Inferensi Statistik:**
+  - *Skenario:* Coding Agent menyimpulkan kenaikan angka akibat perubahan definisi/cakupan sebagai lonjakan kasus nyata, atau mengagregasi/mendisagregasi sampel survei tanpa memperhatikan **RSE**, **DEFF**, dan sifat **nonprobability sampling**.
+  - *Mitigasi:* Terapkan `EA-04`: injeksi wajib `statistical-guardrails` (aturan RSE ABS/StatCan dari modul Romantik v3) + verifikasi wajib dengan catatan `pakar-lapangan/` + peninjauan `[HYBRID]` oleh statistisi BPS/OPD sebelum publikasi resmi.
+
+### 4. Risiko Teknis & Keamanan
+
+- **`RISK-08` — Ketiadaan API Publik pada Sistem Tertentu (SIPD e-Walidata / SPESIAL) & WAF HTML:**
+  - *Skenario:* Beberapa portal pemerintah (SIPD-RI, SPESIAL, SIMBATIK) memerlukan login SSO/Pemda dan tidak membuka API publik bebas token, sedangkan HTML JDIH/CKAN memakai WAF `aaPanel`.
+  - *Mitigasi:* Pisahkan dalam model CALM antara **integrasi API otomatis** (`satudata.mempawahkab.go.id/api/3/action/*`, `data.kalbarprov.go.id/api/3/action/*`, `webapi.bps.go.id`, endpoint SDMX) dengan **antarmuka ekspor/impor resmi oleh operator berwenang** (`[HUMAN]` mengekspor CSV/XLSX dari SIPD e-Walidata/SPESIAL sesuai hak akses -> `[AGENT]` memproses lokal).
+
+- **`RISK-09` — Kebocoran Kredensial API Key:**
+  - *Mitigasi:* Wajibkan injeksi `BPS_WEBAPI_KEY` dan token lain melalui *environment variable* / secret manager saat runtime, serta larang keras penyimpanan secret di `GEMINI.md`, JSON CALM, maupun kode.
+
+- **`RISK-10` — *Vendor Lock-in* Model AI:**
+  - *Mitigasi:* Kontrak antar-modul dan aturan guardrails ditulis sebagai spesifikasi & tes deterministik di repositori (`VSA` + `FINOS CALM`), bukan bergantung pada prompt tertutup satu penyedia.
+
+### 5. Risiko Adopsi & Pengukuran Dampak
+
+- **`RISK-11` — *Insight* Tidak Terpakai oleh Pengambil Keputusan:**
+  - *Mitigasi:* Sebelum menyusun kode analitik, lakukan *co-design* pertanyaan keputusan nyata bersama Kepala OPD/Bapperida/Bupati (terkait target RPJMD/RKPD/DPA) dan sajikan bukti angka + sumber + opsi intervensi terukur.
+
+- **`RISK-12` — Dampak Terhadap EPSS & Pembinaan 2027 Tidak Terukur:**
+  - *Mitigasi:* Kunci metrik baseline (`IPS 2026 = 2,558`, `10 indikator Nilai 1`, `TPSS TW III = 67,71%`, `426 dataset CKAN`) sejak hari pertama sehingga setiap kemajuan pada 2027–2028 (menuju `IPS >= 3,970` & `TPSS >= 99,09`) dapat diaudit secara kuantitatif.

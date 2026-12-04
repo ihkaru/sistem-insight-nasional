@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema_version": "1.0.0",
+  "last_verified": "2026-12-04",
+  "governance_principles": {
+    "immutable_ids": "entity_id tidak boleh diubah meskipun nomenklatur instansi, kode wilayah, atau payung hukum (mis. RUU Statistik) mengalami revisi.",
+    "temporal_validity": "Setiap entri mendukung valid_from, valid_to, status (active|proposed|superseded|merged|split), dan supersedes/replaced_by.",
+    "multi_code_mapping": "Satu wilayah administratif dapat memiliki kode Kemendagri dan kode BPS yang berbeda (contoh: Kab. Mempawah = Kemendagri 61.02, BPS 6104)."
+  },
+  "actors": [
+    {
+      "entity_id": "nat-stat-authority",
+      "level": "nasional",
+      "role_in_sdi": "Pembina Data Statistik & Penyelenggara Statistik Dasar",
+      "current_name": "Badan Pusat Statistik (BPS RI)",
+      "short_name": "BPS",
+      "status": "active",
+      "valid_from": "1997-05-19",
+      "legal_basis": ["UU No. 16 Tahun 1997", "Perpres No. 39 Tahun 2019"],
+      "aliases": ["Biro Pusat Statistik (pre-1997)"],
+      "future_evolution_watch": {
+        "watch_item": "RUU tentang Statistik (Prolegnas Prioritas 2025-2026)",
+        "potential_impact": "Penguatan kewenangan akuisisi data, potensi penataan ulang klasifikasi Statistik Resmi Negara (SRN) vs Non-SRN, serta kemungkinan pembentukan Dewan Statistik Nasional."
+      },
+      "systems": ["webapi.bps.go.id", "indah.bps.go.id", "romantik.web.bps.go.id", "sirusa.bps.go.id", "silastik.bps.go.id"]
+    },
+    {
+      "entity_id": "nat-sdi-coordinator",
+      "level": "nasional",
+      "role_in_sdi": "Koordinator & Sekretariat Satu Data Indonesia Tingkat Pusat",
+      "current_name": "Kementerian PPN / Bappenas",
+      "short_name": "Bappenas",
+      "status": "active",
+      "valid_from": "2019-06-12",
+      "legal_basis": ["Perpres No. 39 Tahun 2019", "Permen PPN No. 17 Tahun 2020", "Permen PPN No. 18 Tahun 2020"],
+      "systems": ["data.go.id"]
+    },
+    {
+      "entity_id": "nat-home-affairs",
+      "level": "nasional",
+      "role_in_sdi": "Pembina Satu Data Pemerintahan Dalam Negeri & Kode Wilayah Administrasi",
+      "current_name": "Kementerian Dalam Negeri (Kemendagri)",
+      "short_name": "Kemendagri",
+      "status": "active",
+      "valid_from": "2024-01-01",
+      "legal_basis": ["Permendagri No. 5 Tahun 2024 tentang SDPDN", "Permendagri No. 70 Tahun 2019 tentang SIPD"],
+      "systems": ["sipd-ri.kemendagri.go.id", "prodeskel.binapemdes.kemendagri.go.id"]
+    },
+    {
+      "entity_id": "nat-geospatial-authority",
+      "level": "nasional",
+      "role_in_sdi": "Pembina Data Geospasial Tingkat Pusat (Kebijakan Satu Peta & JIGN)",
+      "current_name": "Badan Informasi Geospasial (BIG)",
+      "short_name": "BIG",
+      "status": "active",
+      "valid_from": "2011-04-21",
+      "legal_basis": ["UU No. 4 Tahun 2011 tentang Informasi Geospasial", "Perpres No. 39 Tahun 2019"],
+      "systems": ["tanahair.indonesia.go.id"]
+    },
+    {
+      "entity_id": "nat-fiscal-authority",
+      "level": "nasional",
+      "role_in_sdi": "Pembina Data Keuangan Negara Tingkat Pusat",
+      "current_name": "Kementerian Keuangan (Kemenkeu)",
+      "short_name": "Kemenkeu",
+      "status": "active",
+      "valid_from": "2019-06-12",
+      "legal_basis": ["Perpres No. 39 Tahun 2019"],
+      "systems": ["djpk.kemenkeu.go.id"]
+    },
+    {
+      "entity_id": "nat-village-ministry",
+      "level": "nasional",
+      "role_in_sdi": "Pengelola Data Pembangunan & SDGs Desa Nasional",
+      "current_name": "Kementerian Desa dan Pembangunan Daerah Tertinggal (Kemendes)",
+      "short_name": "Kemendes",
+      "status": "active",
+      "legal_basis": ["UU No. 6 Tahun 2014 tentang Desa"],
+      "aliases": ["Kementerian Desa, Pembangunan Daerah Tertinggal, dan Transmigrasi"],
+      "systems": ["sid.kemendesa.go.id"]
+    },
+    {
+      "entity_id": "prov-61-bps",
+      "level": "provinsi",
+      "jurisdiction_codes": { "kemendagri": "61", "bps": "6100" },
+      "role_in_sdi": "Pembina Data Statistik Tingkat Provinsi",
+      "current_name": "BPS Provinsi Kalimantan Barat",
+      "status": "active",
+      "parent_entity_id": "nat-stat-authority",
+      "systems": ["kalbar.bps.go.id"]
+    },
+    {
+      "entity_id": "prov-61-walidata",
+      "level": "provinsi",
+      "jurisdiction_codes": { "kemendagri": "61", "bps": "6100" },
+      "role_in_sdi": "Walidata Tingkat Provinsi",
+      "current_name": "Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat",
+      "status": "active",
+      "systems": ["data.kalbarprov.go.id"]
+    },
+    {
+      "entity_id": "kab-6102-bps",
+      "level": "kabupaten-kota",
+      "jurisdiction_codes": { "kemendagri": "61.02", "bps": "6104" },
+      "role_in_sdi": "Pembina Data Statistik & Koordinator Pembinaan Statistik Sektoral Kab. Mempawah",
+      "current_name": "BPS Kabupaten Mempawah",
+      "status": "active",
+      "parent_entity_id": "prov-61-bps",
+      "aliases": ["BPS Kabupaten Pontianak (historis sebelum perubahan nama menjadi Kab. Mempawah)"],
+      "systems": ["mempawahkab.bps.go.id"]
+    },
+    {
+      "entity_id": "kab-6102-walidata",
+      "level": "kabupaten-kota",
+      "jurisdiction_codes": { "kemendagri": "61.02", "bps": "6104" },
+      "role_in_sdi": "Walidata Tingkat Kabupaten Mempawah",
+      "current_name": "Dinas Komunikasi dan Informatika Kabupaten Mempawah",
+      "status": "active",
+      "legal_basis": ["Perbup Mempawah No. 70 Tahun 2020", "Perbup Mempawah No. 71 Tahun 2020"],
+      "systems": ["satudata.mempawahkab.go.id"]
+    },
+    {
+      "entity_id": "kab-6102-koordinator-daerah",
+      "level": "kabupaten-kota",
+      "jurisdiction_codes": { "kemendagri": "61.02", "bps": "6104" },
+      "role_in_sdi": "Koordinator Forum Satu Data Kabupaten Mempawah",
+      "current_name": "Badan Perencanaan Pembangunan, Riset, dan Inovasi Daerah Kabupaten Mempawah",
+      "short_name": "Bapperida (eks-Bappeda)",
+      "status": "active",
+      "aliases": ["Badan Perencanaan Pembangunan Daerah (slug CKAN: badan-perencanaan-pembangunan-daerah)"],
+      "legal_basis": ["Perbup Mempawah No. 70 Tahun 2020"]
+    },
+    {
+      "entity_id": "kab-6102-sekda-hukum",
+      "level": "kabupaten-kota",
+      "jurisdiction_codes": { "kemendagri": "61.02", "bps": "6104" },
+      "role_in_sdi": "Pengelola Dokumentasi & Produk Hukum Daerah (JDIH)",
+      "current_name": "Bagian Hukum Sekretariat Daerah Kabupaten Mempawah",
+      "status": "active",
+      "systems": ["jdih.mempawahkab.go.id"]
+    },
+    {
+      "entity_id": "kab-6102-walidata-pendukung-kecamatan",
+      "level": "kabupaten-kota",
+      "jurisdiction_codes": { "kemendagri": "61.02.01-61.02.18", "bps": "6104*" },
+      "role_in_sdi": "Walidata Pendukung Tingkat Kecamatan (menjembatani desa/kelurahan dan Walidata kabupaten)",
+      "current_name": "Pemerintah Kecamatan se-Kabupaten Mempawah (9 Kecamatan)",
+      "status": "active",
+      "parent_entity_id": "kab-6102-walidata",
+      "legal_basis": ["Perbup Mempawah No. 70 Tahun 2020 Pasal 7 ayat (2)", "Perbup Mempawah No. 71 Tahun 2020 Pasal 14 & 15"]
+    },
+    {
+      "entity_id": "kab-6102-opd-produsen-data",
+      "level": "opd-dinas",
+      "jurisdiction_codes": { "kemendagri": "61.02", "bps": "6104" },
+      "role_in_sdi": "Produsen Data Sektoral Tingkat Kabupaten (23 Organisasi Terdaftar di Bank Oneda)",
+      "current_name": "Organisasi Perangkat Daerah (OPD) Kabupaten Mempawah",
+      "status": "active",
+      "notes": "Daftar 23 OPD terverifikasi dari CKAN organization_list satudata.mempawahkab.go.id per 2026-12-04."
+    },
+    {
+      "entity_id": "desa-6102-pemdes",
+      "level": "desa-kelurahan",
+      "jurisdiction_codes": { "kemendagri": "61.02.*", "bps": "6104*" },
+      "role_in_sdi": "Ujung Tombak Produsen Data Akar Rumput & Agen Statistik Desa Cantik",
+      "current_name": "Pemerintah Desa (60 Desa) & Kelurahan (7 Kelurahan) di 9 Kecamatan Kab. Mempawah",
+      "status": "active",
+      "legal_basis": ["UU No. 6 Tahun 2014 tentang Desa", "Kepka BPS tentang Program Desa Cantik"]
+    },
+    {
+      "entity_id": "sys-coding-agent-engine",
+      "level": "lintas-level",
+      "role_in_sdi": "Mesin Sintesis Insight Actionable Berbasis Data + Konteks Pakar + Guardrails CALM",
+      "current_name": "Agentic Insight Engine (Coding Agent + Expert Context)",
+      "status": "proposed",
+      "notes": "Komponen target utama repositori sistem-insight-nasional."
+    }
+  ]
+}

@@ -1,0 +1,780 @@
+                BADAN PUSAT STATISTIK
+
+
+
+
+Pemeriksaan dan
+Penyusunan
+Rekomendasi
+Disampaikan pada Pelatihan Rekomendasi Kegiatan Statistik
+2026
+
+
+
+
+            Direktorat Diseminasi,
+            Pemberdayaan, dan Evaluasi
+            Penyelenggaraan Statistik
+        TUJUAN PEMBELAJARAN
+Setelah mengikuti kelas mengenai pemeriksaan dan
+penyusunan surat rekomendasi, peserta diharapkan                         MEMAHAMI PEMERIKSAAN UMUM
+mampu:                                                                    Memahami pemeriksaan umum terhadap
+                                                                          kegiatan statistik sektoral yang diajukan
+                                                                          rekomendasinya.
+
+
+                                                       MEMAHAMI PEMERIKSAAN FORMULIR                                  01
+                                                       Memahami pemeriksaan setiap rincian
+                                                       formulir rekomendasi yang masuk
+
+
+
+                                      MEMAHAMI CATATAN PEMERIKSAAN                                    02
+                                      Memahami pelaksanaan penyampaian hasil
+                                      pemeriksaan formulir rekomendasi
+
+
+
+                      MEMAHAMI PENYUSUNAN REKOMENDASI                            03
+                      Menyusun saran dan masukan dalam
+                      penyelenggaraan kegiatan statistik
+
+
+
+                                                              04
+                            OUTLINE PEMBAHASAN
+
+         1                            2                               3                              4
+   Pemeriksaan Umum            Pemeriksaan Formulir              Hasil Pemeriksaan              Catatan Rekomendasi
+Pemeriksaan Umum Kegiatan     Pemeriksaan isian formulir      Catatan hasil pemeriksaan,       Catatan dari BPS dalam
+     Statistik Sektoral     rekomendasi kegiatan statistik   serta tanggapan atau catatan   pelaksanaan kegiatan statistik
+                                                                  dari produsen data         yang telah ditetapkan layak
+PEMERIKSAAN UMUM
+     PEMERIKSAAN UMUM
+                                                                 DUPLIKASI
+                                                                 Data yang akan dikumpulkan dan dihasilkan
+                                                                 dalam kegiatan statistik sektoral belum tersedia
+                                                           02    atau belum pernah dikumpulkan melalui
+     RUANG LINGKUP                                               kegiatan lain dengan output (indikator yang
+     Mengacu pada konsep kegiatan statistik                      dihasilkan), metode, tahun pelaksanaan, dan
+     mencakup:                                                   cakupan wilayah yang sama.
+                                                                 (Kepka BPS Nomor 7 Tahun 2000)
+     • Menghasilkan statistik baru
+01
+     • Mencakup seluruh proses bisnis
+       penyelenggaraan statistik
+     • Dilaksanakan oleh Kementerian, Lembaga, dan
+       Pemerintah daerah*                                         PROSES BISNIS BERKUALITAS
+                                                                  Upaya peningkatan kualitas penyelenggaraan
+     *sekretariat daerah, sekretariat Dewan Perwakilan
+                                                                  statistik sektoral, antara lain:
+     Rakyat Daerah (DPRD), inspektorat, dinas, dan badan
+                                                            03    • Kesesuaian variabel dan tujuan kegiatan
+                                                                  • Kesesuaian rancangan dengan proses bisnis
+                                                                     statistik
+        PEMERIKSAAN UMUM
+Suatu rancangan kegiatan statistik sektoral dikatakan “layak” jika:
+
+•     Tidak duplikasi, artinya pada Romantik, Sirusa, maupun portal lain tidak ditemukan ada kegiatan statistik
+      yang sama dengan yang sedang diajukan. Kesamaan rancangan ditinjau dari kesamaan tujuan (indikator
+      yang dihasilkan), cara pengumpulan data, cakupan wilayah, metode penelitian, dan rancangan sampel.
+
+•     Variabel yang digunakan sesuai dengan tujuan kegiatan atau rancangan output. informasi statistik sebagai
+      output kegiatan statistik perlu tersedia pada perincian tujuan guna pengecekan konsistensi variabel yang
+      dikumpulkan.
+
+•     Rancangan akhir/final yang diajukan sesuai dengan catatan pemeriksaan.
+
+
+
+          Pemeriksaan secara lengkap tetap perlu dilakukan untuk seluruh pengajuan rekomendasi, termasuk
+                untuk kegiatan yang telah memperoleh rekomendasi periode tahun sebelumnya.
+PEMERIKSAAN
+  FORMULIR
+      Identitas Kegiatan Statistik
+
+Judul Kegiatan
+                                     Format Penulisan Judul
+     [Cara pengumpulan data] + [komponen utama kegiatan] + [cakupan wilayah/ruang lingkup] +
+                                     [Komponen Tambahan]
+
+
+Beberapa hal yang perlu diperhatikan dalam pemeriksaan judul
+kegiatan, adalah:
+• Konsistensi judul dengan “cara pengumpulan data”
+• Untuk Kegiatan dengan cara pengumpulan data kompilasi produk
+  administrasi, judul kegiatan dapat menggunakan “Kompilasi Data”
+  atau “Kompilasi” tanpa menambahkan produk administrasi dalam
+  penulisan judul kegiatan
+• Judul kegiatan tidak mencakup tahun kegiatan, kecuali tahun
+  merupakan bagian tidak terpisahkan dari komponen utama kegiatan
+• Penamaan judul kegiatan, tidak harus sama dengan nama
+  penganggaran kegiatan terkait.
+          Identitas Kegiatan Statistik
+
+Tahun Kegiatan
+
+ Tahun kegiatan diperiksa kesesuaian dengan isian rencana jadwal kegiatan, dengan beberapa poin perhatian,
+ yaitu:
+ • Tahun kegiatan mengikuti jadwal pelaksanaan lapangan/pengumpulan data.
+ • Jika pengumpulan data dilakukan lintas tahun, maka mengacu pada waktu teknis yang dominan
+   (pengumpulan, pengolahan, analisis, dan penyajian datanya).
+        Identitas Kegiatan Statistik
+
+Cara Pengumpulan Data
+
+
+  Cara pengumpulan data dirinci menjadi:
+  ✓ Pendataan Lengkap,
+  ✓ Survei, dan
+  ✓ Kompilasi Produk Administrasi.
+
+
+
+ Catatan:
+ Pelaksanaan Kegiatan statistik sektoral dengan cara pengumpulan
+ kompilasi produk administrasi harus menghasilkan suatu indikator baru
+ dalam pelaksanaannya, dan tidak termasuk kegiatan yang hanya
+ mengkompilasi data dan menyajikan dalam suatu publikasi tanpa adanya
+ indikator baru yang dihasilkan.
+          Identitas Kegiatan Statistik
+
+Kasus Batas Pada Penggunaan Sistem/Aplikasi
+
+                                  PEMANFAATAN SISTEM ATAU APLIKASI TERTENTU
+
+
+
+
+  Pendataan Lengkap/Survei                                  Kompilasi Produk Administrasi
+  Jika secara tujuan dibangun aplikasi atau sistem adalah   Jika secara tujuan dibangun aplikasi atau sistem
+  sebagai alat bantu pengumpulan data lapangan, atau        adalah sebagai alat menghimpun data administrasi,
+  memang memiliki statistical purpose.                      tanpa ada tujuan kegiatan statistik.
+  Tujuan dibangun sistem adalah untuk penyelenggaraan       Ada atau tidak ada kegiatan statistik, sistem
+  kegiatan statistik                                        disediakan sebagai alat registrasi atau penghimpunan
+                                                            data list
+           Blok I dan Blok II
+
+Blok I Penyelenggara                                             Blok II Penanggungjawab
+• Instansi penyelenggara: harus sesuai dengan                •   Unit Eselon Penanggungjawab harus terisi lengkap
+  nomenklatur peraturan perundang-undangan                   •   Isian eselon penanggungjawab adalah Unit kerja
+  yang berlaku.                                                  bukan jabatan atau pejabat yang terkait
+• Nama instansi tidak boleh disingkat atau                   •   Penanggungjawab teknis harus terisi lengkap.
+  menggunakan akronim
+• Alamat instansi harus terisi dengan lengkap
+
+
+
+
+                       Jika terjadi perubahan nama penyelenggara kegiatan statistik sektoral karena
+                    adanya Susunan Organisasi dan Tata Kerja (SOTK) baru, maka petugas layanan
+                    dapat mengarahkan pengguna layanan untuk memperbaharui profil akun pada
+                    Romantik.
+           Blok III Perencanaan dan Persiapan
+
+Latar Belakang Kegiatan
+• Latar belakang salah satunya harus berisi mengenai latar belakang pelaksanaan kegiatan statistik.
+• Penjelasan mengenai nama penganggaran, nama branding, atau nama lain yang bukan sesuai dengan format
+  judul kegiatan dapat dijelaskan dalam latar belakang kegiatan
+• Sering ditemukan penulisan latar belakang hanya mengacu pada kegiatan penganggaran (KAK anggaran),
+  belum mengarah kegiatan statistik
+
+
+
+    Beberapa hal yang perlu masuk dalam latar
+    belakang misalnya terkait dasar hukum
+    pelaksanaan, urgensi kebutuhan data,
+    kondisi saat ini, dan pentingnya
+    pelaksanaan kegiatan statistik
+          Blok III Perencanaan dan Persiapan
+Tujuan Kegiatan
+ Beberapa hal yang perlu diperhatikan dalam pemeriksaan tujuan kegiatan:
+ •   Keterkaitan dan konsistensi isian antara tujuan kegiatan dengan judul, latar belakang, variabel yang dikumpulkan,
+     serta referensi waktu variabel.
+
+ •   Tujuan kegiatan harus memuat informasi mengenai indikator baru yang akan dihasilkan. Fungsinya adalah untuk
+     memeriksa konsistensi dengan variabel yang dikumpulkan.
+
+ •   Pemeriksaan kesesuaian metode penelitian kegiatan statistik sektoral dengan tujuan yang akan dicapai, sesuai dengan
+     kaidah statistik yang berlaku.
+      Blok III Perencanaan dan Persiapan
+
+Tujuan Kegiatan
+
+
+
+
+                                           Tujuan kegiatan administrasi
+
+                                           Tujuan kegiatan statistik
+        Blok III Perencanaan dan Persiapan
+Rencana Jadwal Kegiatan
+✓ Pastikan kegiatan statistik belum dilaksanakan pengumpulan data (pelaksanaan lapangan), dimana tahap pelatihan petugas masuk
+  dalam periode pelaksanaan lapangan tersebut.
+
+✓ Jika kegiatan sudah masuk dalam periode pelaksanaan lapangan, maka pengajuan rekomendasi tidak dapat dilanjutkan.
+
+✓ Untuk kegiatan yang dilaksanakan dengan periode kurang dari tahunan, misalnya semesteran dan triwulanan, maka jadwal mengacu
+  pada salah satu periode yang akan dimintakan rekomendasi dan dapat berlaku selama satu tahun kegiatan selama tidak terjadi
+  perubahan pelaksanaan kegiatan. Keberlakuan surat tersebut dapat disampaikan pada catatan surat rekomendasi.
+
+
+
+
+                                                                                 Rekomendasi merupakan proses
+                                                                                 yang dilaksanakan pada tahap
+                                                                                 perencanaan/persiapan
+         Blok III Perencanaan dan Persiapan
+
+Rencana Jadwal Kegiatan
+✓ Satu rangkaian kegiatan statistik secara utuh mengacu pada proses bisnis statistik (GSBPM), dimana minimal
+  berdasarkan periode diseminasi datanya.
+
+✓ Periksa konsistensi isian rencana jadwal dengan frekuensi penyelenggaraan kegiatan.
+
+✓ Periksa urutan waktu setiap tahapan, jika ditemukan jadwal tumpang tindih dan tidak wajar dari segi proses bisnis
+  perlu diberikan catatan hasil pemeriksaan.
+           Blok III Perencanaan dan Persiapan
+
+Variabel (karakteristik) yang dikumpulkan
+                                                                                             Definisi
+                 Nama Variabel
+                                                            • Definisi harus memberikan penjelasan mengenai variabel, serta
+ Nama variabel tidak disingkat, serta tidak                   menunjukkan cakupan dan/atau batasan yang jelas dari variabel
+ mengandung satuan, tempat, atau disagregasi.                 tersebut.
+ Contoh:
+  •Jenis Kelamin                                            • Definisi data dapat disusun dengan merujuk pada definisi resmi,
+  •Skala Usaha                                                definisi konsep, atau Kamus Besar Bahasa Indonesia (KBBI).
+  •Pendidikan                                               • Definisi ditulis tanpa menggunakan kata “adalah” dan langsung
+                                                              menjelaskan
+
+
+
+
+                             Referensi waktu
+Referensi waktu adalah batasan waktu pada variabel yang ditanyakan dari
+waktu pelaksanaan kegiatan statistik.
+Contoh: suatu variabel disurvei untuk kondisi pada setahun yang lalu, maka
+periode enumerasi adalah setahun yang lalu.
+          Blok III Perencanaan dan Persiapan
+
+  Variabel (karakteristik) yang dikumpulkan
+
+Variabel seharusnya dapat memenuhi tujuan yang akan dicapai,
+dalam hal ini penghimpunan variabel dilakukan untuk menjawab
+tujuan kegiatan statistik.
+
+
+
+
+             Variabel yang dikumpulkan belum memuat            Definisi seharusnya menggambarkan penjelasan
+             informasi yang dapat menjawab tujuan kegiatan:    mengenai batasan dan cakupan variabel yang
+                                                               digunakan, contoh: “Banyaknya kegiatan pendidikan
+             menghimpun statistik Pendidikan dan pelatihan
+                                                               dan pelatihan yang diselenggarakan di lingkungan
+                                                               BPSDM”
+        Blok III Perencanaan dan Persiapan
+
+Variabel (karakteristik) yang dikumpulkan
+                                                                             Pertanyaan dalam
+ • Untuk penghimpunan data dengan kuesioner,                                     Kuesioner
+   idealnya seluruh variabel yang diteliti diinput
+   sebagai variabel yang dikumpulkan (kecuali
+   untuk identitas yang tidak diolah lebih lanjut).
+   Atau dapat diisikan variabel utama yang
+   digunakan untuk menyusun indikator yang
+   dihasilkan.
+ • Untuk penghimpunan data dengan lembar
+   kerja (LK), variabel dapat ditunjukkan pada
+   kolom-kolom rincian yang dikumpulkan
+
+
+
+
+                                                         Pengisian dalam
+                                                      Formulir Rekomendasi
+         Blok IV Desain Kegiatan
+
+Frekuensi Penyelenggaraan (kegiatan dilakukan)
+➢ Jika merupakan kegiatan berulang, ditanyakan berapa frekuensi penyelenggaraan kegiatan statistiknya.
+➢ Frekuensi   penyelenggaraan    mengacu    pada   satu   proses    bisnis   statistik   secara   utuh,   mulai   dari
+  perencanaan/persiapan sampai dengan diseminasi dan evaluasi kegiatan
+➢ Isian Frekuensi Penyelenggara harus konsisten dengan rencana jadwal kegiatan. Misal untuk kegiatan dengan
+  frekuensi semesteran, maka rencana jadwal mengacu pada satu periode semester I atau II pada tahun pelaksanaan.
+           Blok IV Desain Kegiatan
+
+Tipe Pengumpulan Data
+
+➢ Tipe Pengumpulan Data diisikan untuk kegiatan statistik dengan cara pengumpulan data Pendataan Lengkap dan
+  Survei
+➢ Jika Kegiatan ini dilakukan secara berulang dan melibatkan sampel yang sama pada setiap periodenya, maka tipe
+  pengumpulan data adalah Longitudinal Panel
+➢ Jika kegiatan dilakukan untuk menghasilkan data yang menggambarkan kondisi pada suatu waktu tertentu, maka
+  isian tipe pengumpulan data adalah cross sectional
+          Blok IV Desain Kegiatan
+
+ Cakupan Wilayah Pengumpulan Data
+
+• Cakupan wilayah pengumpulan data seluruh Indonesia
+  juga mencakup kegiatan dengan skala nasional.
+• Jika penelitian dilakukan dengan pendataan lengkap
+  seluruh populasi, walau tidak di setiap wilayah
+  administratif tetap dituliskan seluruh wilayah Indonesia.
+  Sama halnya untuk kegiatan yang dilakukan di luar
+  negeri.
+• Jika pilihan wilayah kegiatan merupakan satuan lain
+  misalnya UPT, maka cukup dituliskan wilayah provinsi
+  dan atau kabupaten/kota di mana tersedianya UPT
+  tersebut
+       Blok IV Desain Kegiatan
+
+Metode Pengumpulan Data
+
+
+
+
+• Metode pengumpulan data minimal terisi “pengumpulan data sekunder” untuk kegiatan statistik dengan
+ cara pengumpulan data kompilasi produk administrasi
+• Periksa kesesuaian atau konsistensi isian metode pengumpulan data dengan sarana pengumpulan data,
+ serta variabel yang dikumpulkan. Misalnya dengan metode wawancara, maka isian sarana pengumpulan data
+ adalah PAPI, CAPI, atau CATI; misalnya metode adalah wawancara maka variabel yang dikumpulkan adalah
+ yang bisa langsung diperoleh dari wawancara, dan lain sebagainya.
+       Blok IV Desain Kegiatan
+
+Sarana Pengumpulan Data
+• Cek konsistensi isian antara sarana pengumpulan data dengan metode dan cara pengumpulan data.
+• Jika pengumpulan data dilakukan dengan bantuan sistem informasi berbasis aplikasi atau sistem tertentu, maka
+  sarana diisi dengan: “Lainnya:” dan kemudian dituliskan nama sistem atau aplikasi dalam isian tersebut.
+         Blok V Desain Sampel (SURVEI)
+Jenis Rancangan Sampel
+• Jenis single stage dilakukan dengan pengambilan sampel hanya satu tahap langsung pada unit populasi
+• Dalam multistage, pemilihan sampel untuk masing-masing tahap bisa sama ataupun berbeda. Jenis rancangan
+  multistage dipilih jika dilakukan beberapa tahap dalam melakukan pemilihan sampel
+• Periksa kesesuaian isian dengan metode pemilihan sampel tahap terakhir, kerangka sampel tahap terakhir,
+  fraksi sampel keseluruhan, dan unit sampel yang digunakan.
+         Blok V Desain Sampel (SURVEI)
+
+Metode Pemilihan Sampel Tahap Terakhir
+Metode sampel yang diisikan untuk rancangan sampel multistage adalah tahap terakhir, jadi misalnya di tahap 1 dan
+2 dilakukan pemilihan secara probabilitas, namun di tahap 3 non probabilitas maka dipilih isian non propabilitas
+sampel.
+
+
+Metode Sampel
+• Pilihan metode sampel yang digunakan baik probabilitas maupun nonprobabilitas harus terisi salah satu rincian, dan
+  periksa kesesuaiannya dengan isian lain.
+• Jika dinilai ada ketidak-konsistenan isian dalam metode sampel yang digunakan, dapat meminta konfirmasi dan
+  penjelasan dalam pemilihan sampel kepada produsen data yang mengajukan rekomendasi.
+• Saran dan masukan yang mengacu pada keilmuan statistik dapat disampaikan kepada penyelenggara kegiatan
+  statistik.
+         Blok V Desain Sampel (SURVEI)
+
+Kerangka Sampel Tahap Akhir
+• Area frame adalah pemilihan sampel menurut area yang ada, sedangkan list frame merupakan
+  kerangka sampel dalam bentuk list dataset. Contoh list frame: sampel usaha/perusahaan,
+  rumah tangga, list stakeholder, dan lain sebagainya
+• Kerangka sampel yang diisikan adalah kerangka sampel tahap terakhir saja, tidak mencakup
+  tahap-tahap awal untuk sampel yang dipilih secara multi-stage.
+                                                                                Kerangka sampel dan fraksi sampel
+                                                                                keseluruhan hanya diisikan jika
+Fraksi Sampel Keseluruhan                                                       merupakan survei dengan metode
+                                                                                pemilihan sampel probabilitas
+• Fraksi sampel keseluruhan untuk sampel yang dipilih secara multistage,
+  maka fraksi sampel keseluruhan adalah hasil perkalian fraksi sampel pada
+  setiap tahap pemilihan sampelnya.
+• Secara umum rumus penghitungan fraksi sampel adalah jumlah sampel
+  dibagi dengan jumlah populasinya atau n/N.
+• Perlu dilakukan pengecekan kesesuaian isian fraksi sampel dengan jumlah
+  responden pada pelaksanaan kegiatan statistik
+       Blok V Desain Sampel (SURVEI)
+
+Nilai Perkiraan Sampling Error Variabel Utama
+Perkiraan sampling error yang dituliskan merujuk pada perkiraan error variabel pokok yang digunakan untuk
+dasar hitung jumlah sampel. Semakin tinggi perkiraan sampling error, akan berisiko pada rendahnya akurasi
+estimasi yang dihasilkan.
+
+                                                              Nilai perkiraan sampling error hanya
+                                                              diisikan jika merupakan survei dengan
+                                                              metode pemilihan sampel probabilitas
+
+
+
+
+Unit Sampel
+Unit sampel adalah unit terkecil dari populasi yang akan
+diambil sebagai sampel.
+          Blok V Desain Sampel (SURVEI)
+
+ Unit Observasi
+• Unit observasi adalah unit pengamatan yang digunakan pada pengumpulan data, atau entitas/subyek tempat
+  melekatnya karakteristik yang diamati
+• Unit observasi dapat sama dan dapat berbeda dengan unit analisis, misalnya unit observasi adalah rumah tangga
+  namun unit analisis adalah terkait dengan penduduk. Namun dalam beberapa kegiatan statistik unit observasi dan
+  unit analisis adalah rumah tangga.
+
+
+
+ Jumlah Responden
+• Jumlah responden adalah jumlah dari unit sampling terkecil yang tertulis dalam
+  isian unit sampel.
+• Jumlah responden ini digunakan untuk melihat kesesuaian isian dengan jumlah
+  petugas, waktu pelaksanaan lapangan, dan kecukupan sampel untuk tingkat
+  penyajian hasil analisis yang diharapkan dari kegiatan statistik.
+       Blok VI. Pengumpulan Data
+1   Periksa isian Apakah Melakukan Uji Coba (Pilot Study)
+
+
+
+
+    a. Untuk kegiatan survei dan pendataan lengkap, jika
+       tidak melakukan uji coba, maka dapat diberi catatan
+       perbaikan seperti:
+
+       “Sebelum digunakan sebagai instrumen pengumpulan
+       data, sebaiknya kuesioner dilakukan uji coba terlebih
+       dahulu dengan melibatkan pegawai internal instansi
+       terkait sebagai responden."
+    b. Jika tidak melakukan uji coba, sedangkan Sarana
+       Pengumpulan Data terisi CAPI dan/atau CAWI,
+
+
+                                                               2   Periksa isian Metode Pemeriksaan Kualitas
+                                                                   Pengumpulan Data. Jika rincian Jumlah
+        maka pemeriksa dapat memberikan saran bahwa                Petugas terisi, maka rincian Metode
+        bentuk uji coba dapat dilakukan pada sarana                Pemeriksaan Kualitas Pengumpulan Data
+        pengumpulan data yang menggunakan sistem aplikasi.         minimal terisi “Supervisi”.
+ Blok VI. Pengumpulan Data
+
+3    Jika Sarana Pengumpulan Data terisi selain
+                                                  5   Periksa kesesuaian antara isian Variabel (Karakteristik) yang
+     PAPI, CAPI, dan/atau CATI, maka pertanyaan       Dikumpulkan dan Metode Pengumpulan Data pada kegiatan
+     terkait petugas atau rincian berikut tidak       statistik ini dengan Persyaratan Pendidikan Terendah
+     ditanyakan                                       Petugas Pengumpul Data.
+     ▪ Petugas Pengumpul Data,
+     ▪ Persyaratan Pendidikan Terendah Petugas,
+     ▪ Jumlah Petugas, dan
+     ▪ Apakah Melakukan Pelatihan Petugas.
+
+
+4 Periksa kewajaran isian Jumlah Petugas.
+                                                       Apabila persyaratan pendidikan petugas terlalu rendah (misal
+                                                       SMP), sedangkan variabel yang dikumpulkan tergolong sulit dan
+                                                       metode pengumpulan data secara wawancara langsung, maka
+                                                       perlu diberi catatan pemeriksaan terkait risiko rendahnya
+    Periksa kewajaran dan kecukupan komposisi          kualitas data yang dikumpulkan.
+    jumlah petugas antara pengawas dan
+    pengumpul data.
+         Blok VI. Pengumpulan Data
+6                                                                7   Periksa isian rincian “Apakah Melakukan Pelatihan Petugas?”.
+    Periksa kesesuaian antara Rencana Jadwal Kegiatan,
+    khususnya tanggal “Pelaksanaan lapangan”, Metode                 Khusus kegiatan statistik yang menerapkan Metode
+    Pengumpulan Data, Jumlah Responden, dan Jumlah Petugas.          Pengumpulan Data secara “Wawancara”, atau “Pengamatan
+                                                                     (observasi)”, maka diharuskan adanya pelatihan petugas.
+
+
+
+
+                                                                                               •   Ketidakpahaman       petugas
+                                                                                                   pengumpulan data karena tidak
+                                                                                                   ada pelatihan petugas sangat
+                                                                                                   berisiko   pada    rendahnya
+                                                                                                   kualitas      data      yang
+    •   Jika jumlah petugas terlalu sedikit, waktu pelaksanaan
+                                                                                                   dikumpulkan.
+        lapangan terlalu singkat, jumlah responden besar, dan
+        metode pengumpulan data secara wawancara, maka perlu          •   Bentuk pelatihan petugas yang dimaksud bisa berupa
+        diberi catatan hasil pemeriksaan terkait kewajarannya.            pelatihan petugas di tempat pelatihan, briefing materi
+    •   Idealnya, beban petugas sesuai dengan metode                      pengumpulan data atau pun pengarahan, baik secara
+        pengumpulan data dan waktu yang tersedia.                         formal maupun informal.
+       Blok VII. Pengolahan dan Analisis
+
+1                                                          2
+    Periksa isian Tahapan Pengolahan.                          Pada kegiatan dengan cara pengumpulan
+                                                               kompilasi produk administrasi,
+    Salah satu upaya untuk menjaga kualitas data yang          pengumpulan data yang menggunakan
+    dihasilkan, misalnya dengan melakukan konfirmasi           lembar kerja dapat termasuk dalam proses
+    terkait proses penyahihan/validasi data pada tahapan       input data (data entry) pada tahapan
+    pengolahan.                                                pengolahan.
+    Blok VII. Pengolahan dan Analisis
+3
+    Jika Tahapan Pengolahan semua terisi “Tidak”, maka pemeriksa
+    dapat memberikan catatan sebagai saran perbaikan.
+
+                                            ▪ Tahapan pengolahan data “Penyuntingan (Editing)”
+                                              diperlukan jika terdapat ketidakwajaran/ inkonsistensi hasil
+                                              konfirmasi ke responden.
+                                            ▪ Tahapan pengolahan data “Penyandian (Coding)”
+                                              diperlukan untuk memudahkan input data, dengan
+                                              memberikan kode-kode pada rincian pertanyaan.
+                                            ▪ Perlu dipastikan apabila kegiatan ini tidak melakukan
+                                              tahapan pengolahan data “Input Data (Data Entry)”.
+                                            ▪ Tahapan pengolahan data “Penyahihan (Validation)”
+    Sesuai dengan tahapan GSBPM               diperlukan sebagai salah satu cara menjaga kualitas data
+    maka pada tahap pengolahan                yang dihasilkan.
+    minimal harus ada salah satu yang
+    terisi “Ya”.
+    Blok VII. Pengolahan dan Analisis
+4
+    Periksa kesesuaian isian Metode Analisis (P.7.2) dengan Cara Pengumpulan Data
+    dan Metode Pemilihan Sampel Tahap Terakhir (P.5.2)
+
+           ▪ Jika isian Metode Analisis (P.7.2) adalah “Analisis Deskriptif”, maka isian Metode
+             Pemilihan Sampel Tahap Terakhir (P.5.2) boleh terisi “Sampel Probabilitas”
+             (kode 1) atau pun “sampel Nonprobabilitas” (kode 2). Dan semua Cara
+             Pengumpulan Data dapat menggunakan “Analisis Deskriptif”.
+           ▪ Jika Metode Analisis (P.7.2) terisi “Analisis Inferensia”, maka perlu dilakukan
+             konfirmasi bentuk inferensia yang dilakukan.
+           ▪ Jika Metode Analisis (P.7.2) terisi “Analisis Inferensia” dan Cara Pengumpulan
+             Data adalah “Survei”, maka Metode Pemilihan Sampel Tahap Terakhir (P.5.2)
+             harus terisi “Sampel Probabilitas” (kode 1) dan Blok V Desain Sampel harus
+             terisi.
+     Blok VIII. Diseminasi Hasil
+1
+    Periksa isian salah satu item Produk Kegiatan
+    yang Tersedia untuk Umum terisi “Ya”.
+    Jika tidak ada produk yang tersedia untuk umum,   2
+                                                          Jika data mikro/raw data tersedia untuk
+    perlu konfirmasi kepada penyelenggara.
+                                                          umum, perlu dikonfirmasi bagaimana proses
+                                                          penjaminan kerahasian data individu yang
+                                                          dilakukan.
+        Blok IX. Berkas Pendukung
+Beberapa berkas pendukung yang dapat digunakan untuk mendukung pemeriksaan rekomendasi
+
+
+                            Kuesioner kegiatan survei atau dummy table kegiatan kompilasi dapat digunakan untuk
+           Kuesioner /
+                            memastikan variabel yang akan dikumpulkan serta kesesuaiannya dengan isian pada formulir
+          Dummy table       rekomendasi dan tujuan kegiatan yang ingin dicapai.
+
+
+                            Pedoman kegiatan atau KAK dapat digunakan untuk mengetahui secara keseluruhan
+         Pedoman, KAK       proses bisnis penyelenggaraan kegiatannya, termasuk metodologi statistik yang
+                            digunakan, sebagai pelengkap yang belum terjelaskan dalam formulir rekomendasi.
+
+
+                            Output kegiatan sebelumnya dapat digunakan sebagai dokumen pembanding
+        Output kegiatan
+                            untuk memastikan kesesuaiannya dengan indikator yang akan dihasilkan.
+         sebelumnya
+
+
+
+                            Dalam dokumen regulasi biasanya tersedia informasi indikator statistik
+            Regulasi
+                            yang akan dihasilkan, variabel penyusunnya, dan seterusnya.
+HASIL PEMERIKSAAN
+ Status Hasil Pemeriksaan
+ Rancangan Kegiatan Statistik Sektoral
+  LAYAK      Semua hasil pemeriksaan (umum dan formulir) mengarah pada kriteria layak (tepat dan sesuai).
+
+
+
+             • Terjadi duplikasi kegiatan (di Romantik dan Sirusa ada kegiatan statistik sektoral yang sama
+DITOLAK        dengan yang diajukan, khususnya dari segi tujuan (indikator yang dihasilkan), cara pengumpulan
+               data, cakupan wilayah, metode penelitian, dan rancangan sampel.
+             • Kegiatan statistik sektoral pada tahap pelaksanaan lapangan/pengumpulan data sedang atau
+               sudah berlangsung.
+             • Terdapat proses kegiatan statistik yang tidak dilaksanakan, misalnya: pengolahan yang
+               disyaratkan sama sekali tidak dilakukan dan tidak ada pemeriksaan dan pengawasan.
+             • Perbaikan rancangan tidak dilakukan hingga 90 hari kalender setelah catatan pemeriksaan
+               disampaikan (ditolak otomatis secara sistem).
+
+
+
+DIBATALKAN   Usulan rancangan dibatalkan oleh penyelenggara.
+           Kriteria                    LAYAK
+
+Beberapa contoh pemenuhan kriteria layak pada rancangan kegiatan statistik sektoral:
+
+  Penyelenggara kegiatan         Sesuai dengan ruang lingkup pengajuan rekomendasi.
+
+
+  Tidak terjadi duplikasi        Tidak ada rancangan yang sama dari sisi tujuan (indikator yang dihasilkan), cara
+  kegiatan                       pengumpulan data, cakupan wilayah, metode penelitian, dan rancangan sampel.
+
+                                 Pengajuan Rekomendasi Kegiatan Statistik (Romantik) harus dilakukan sebelum jadwal
+  Rangkaian proses bisnis        pelaksanaan lapangan atau pada tahap persiapan. Jika kegiatan lapangan sudah
+                                 berlangsung, maka pengajuan rancangan akan ditolak.
+
+
+  Pemeriksaan data yang          Variabel yang dikumpulkan berkaitan dengan tujuan kegiatan atau sesuai dengan indikator
+  digunakan (termasuk kualitas   yang tercantum pada rincian tujuan kegiatan.
+  data)
+
+
+ Tahapan pengolahan data
+ sesuai prosedur                 Minimal ada yang terisi “Ya”.
+       Kriteria                     DITOLAK/TIDAK LAYAK
+
+Beberapa contoh pengajuan rekomendasi dengan kriteria ditolak/tidak layak:
+
+
+1       Ruang lingkup kegiatan tidak sesuai
+
+
+                                                                             Kompilasi data tanpa ada output indikator
+         Kegiatan registrasi/ pencatatan administrasi
+                                                                                           statistik baru
+
+     Contoh alasan:                                                    Contoh alasan:
+
+     Terima kasih telah mengajukan rekomendasi kegiatan                Terima kasih telah mengajukan rekomendasi
+     statistik. Setelah dilakukan pemeriksaan terhadap                 kegiatan statistik. Setelah dilakukan pemeriksaan
+     berkas pendukung dan isian formulir rekomendasi                   terhadap berkas pendukung dan isian formulir
+     kegiatan statistik, diketahui bahwa kegiatan ini bukan            rekomendasi kegiatan statistik, diketahui bahwa
+     kegiatan statistik sektoral melainkan kegiatan                    kegiatan kompilasi data ini bukan kegiatan statistik
+     pencatatan administrasi atau registrasi. Sehingga,                sektoral yang tercakup dalam lingkup layanan
+     kegiatan ini tidak termasuk ruang lingkup dalam                   rekomendasi.
+     pengajuan rekomendasi.
+Kriteria                  DITOLAK/TIDAK LAYAK
+
+Beberapa contoh pengajuan dengan kriteria ditolak/tidak layak:
+
+
+                                                                 3       Pelaksanaan kegiatan statistik sektoral
+2                Duplikasi kegiatan
+                                                                                sedang/sudah berjalan
+
+    Contoh alasan:                                                   Contoh alasan:
+
+    Berdasarkan hasil pemeriksaan pada berkas                        Berdasarkan hasil pemeriksaan diketahui bahwa
+    pendukung diketahui bahwa data “Jumlah                           pelaksanaan lapangan kegiatan statistik sektoral
+    Perpustakaan Sekolah/Madrasah di Indonesia”                      ini telah berlangsung. Sehingga, pengajuan
+    yang menjadi output dari kegiatan "Kompilasi Data                rekomendasi ini dinyatakan “ditolak”.
+    Jumlah Perpustakaan Sekolah/Madrasah di
+    Indonesia tahun 2024", telah tercantum dalam
+    Baseline Data pada kegiatan Rekomendasi
+    “Kompilasi Data Perpustakaan di Indonesia".
+    Sehingga, output kegiatan ini telah tersedia dan
+    tidak perlu diselenggarakan kegiatan statistik
+    tersendiri.
+CATATAN REKOMENDASI
+  KEGIATAN STATISTIK
+      SEKTORAL
+Tiga bagian
+
+Catatan       Poin penting pemeriksaan
+
+Rekomendasi
+
+               Penerapan proses bisnis
+                 statistik terstandar
+
+
+
+
+                Penyerahan hasil dan
+                 metadata statistik
+   Penjelasan                             Poin penting pemeriksaan
+
+Poin penting pemeriksaan dapat berupa:
+
+
+
+      Catatan perbaikan yang tidak ditindaklanjuti oleh
+      produsen data dalam formulir rekomendasi.
+
+
+
+
+       Saran untuk perbaikan pelaksanaan kegiatan
+       statistik sektoral yang harusnya ada dalam
+       rangkaian kegiatan.
+
+
+
+       Saran pengembangan pelaksanaan kegiatan
+       statistik sektoral sesuai dengan tujuan kegiatan
+       yang akan dicapai.
+Contoh Catatan                                     Poin penting pemeriksaan
+
+1         Survei / Rancangan Sampel
+
+    Untuk melakukan estimasi, hasil survei harus memperhatikan kecukupan sampel (minimum
+    sample size) sesuai dengan tingkat estimasi yang diharapkan. Pada umumnya, estimasi
+    dilakukan dengan metode sampel probabilitas (probability sampling) yaitu teknik
+    pengambilan sampel yang menerapkan setiap unit dalam populasi memiliki kesempatan atau
+    peluang untuk terpilih dalam sampel. Untuk dapat menerapkan teknik probability sampling,
+    diperlukan ketersediaan kerangka sampel.
+
+
+
+
+    2              Pelatihan Petugas
+
+        Salah satu tahapan survei yang sangat penting adalah kesamaan pemahaman petugas pada seluruh
+        konsep definisi yang digunakan dalam instrumen serta metodologi yang digunakan dalam survei. Oleh
+        karena itu, perlu adanya standar pelaksanaan pelatihan petugas yang seragam di setiap wilayah,
+        misalkan adanya jadwal pelatihan dan jam pelajaran yang standar sesuai dengan materi pembelajaran
+        yang akan disampaikan. Pelatihan petugas bisa berupa briefing.
+    Contoh Catatan                                    Poin penting pemeriksaan
+
+3                 Kualitas Data
+
+    Sebagai bagian dari langkah penting dalam penjaminan kualitas data, disarankan adanya
+    supervisi/penyelia/pengawas terutama pengawasan pada tahap pengumpulan data yang
+    menggunakan metode wawancara.
+
+
+
+    4             Saran Pengembangan
+
+        Sebagai upaya mencapai tujuan dalam mendukung penyediaan basis data untuk pengembangan
+        kebijakan di instansi ini, indikator statistik yang dihasilkan ke depannya disarankan untuk
+        dikembangkan dengan mempertimbangkan variabel-variabel lain yang relevan dengan rekomendasi
+        kebijakan.
+
+
+        5     Untuk kegiatan yang mempublikasikan data mikro
+
+            Mengingat salah satu penyajian hasil kegiatan statistik ini dalam bentuk data mikro sebagai produk yang
+            tersedia untuk umum, perlu diterapkan ketentuan perlindungan kerahasiaan dan pembatasan
+            informasi dalam penyajian maupun diseminasi agar data individu dan informasi yang dapat
+            mengidentifikasi responden tidak terekspos.
+      Contoh Catatan                                      Poin penting pemeriksaan
+
+5                 Penyajian Data
+
+    • Dalam penyajian data perlu dicantumkan informasi mengenai istilah-istilah spesifik yang digunakan. Hal tersebut
+      bertujuan untuk memberikan pemahaman kepada pengguna data dan memperjelas batasan-batasan indikator yang
+      dihasilkan.
+
+    • Hasil kegiatan statistik disarankan untuk disajikan dalam berbagai bentuk visualisasi yang dilengkapi dengan hasil
+      analisis untuk memberikan insight dan memudahkan pengguna dalam memahami informasi yang disajikan.
+
+    • Hasil kegiatan statistik disarankan untuk disajikan dalam berbagai media penyajian data, seperti publikasi, website,
+      booklet, dan seterusnya, untuk memudahkan aksesibilitas bagi pengguna data.
+
+    • Dalam penyajian data, disarankan untuk indikator statistik yang dihasilkan dapat disajikan dalam berbagai format
+      data, seperti CSV, XLSX, JSON, atau format lainnya, sehingga dapat mendukung kemudahan interoperabilitas dan
+      pengolahan lebih lanjut oleh pengguna data.
+
+    • Dalam penyajian data yang menggunakan sampel non probabilitas, disarankan mencantumkan informasi jumlah
+      sampel yang digunakan pada setiap output yang disajikan ke publik (tabel/grafik/publikasi/infografis) sebagai
+      bentuk transparansi atas keterwakilan sampel yang digunakan.
+      Contoh Catatan                                      Poin penting pemeriksaan
+
+
+
+6     Pengumpulan dan pengolahan Data
+
+    • Mengingat kegiatan ini memanfaatkan data dari berbagai sumber, disarankan agar konsep, klasifikasi, cakupan,
+      dan periode referensi data antar-sumber diperhatikan dan diselaraskan dalam proses kompilasi. Hal ini
+      diperlukan agar data yang berasal dari sumber yang berbeda dapat dikompilasi secara konsisten dan menghasilkan
+      statistik yang dapat menggambarkan indikator statistik yang dihasilkan secara tepat.
+
+    • Kegiatan statistik ini berupa kompilasi data dari berbagai sumber data, sehingga perlu diperhatikan konsistensi data
+      yang dikompilasi dari masing-masing komponen, termasuk cakupan, struktur, dan periode referensi data, agar
+      dapat digunakan secara terpadu dalam proses pengolahan dan analisis.
+
+    • Dalam pengolahan dan penyajian data, perlu diperhatikan konsistensi penggunaan referensi waktu setiap
+      variabel. Perbedaan periode tersebut perlu dijelaskan secara tepat agar tidak menimbulkan kekeliruan dalam
+      interpretasi hasil statistik.
+ BADAN PUSAT STATISTIK
+
+
+
+
+TERIMA KASIH
+

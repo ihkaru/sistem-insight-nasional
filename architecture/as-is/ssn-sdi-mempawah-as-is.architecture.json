@@ -1,0 +1,664 @@
+{
+  "$schema": "https://calm.finos.org/release/1.3/meta/calm.json",
+  "unique-id": "sistem-insight-nasional-mempawah-as-is",
+  "name": "Ekosistem Statistik Nasional & Satu Data Indonesia — Kondisi As-Is Lengkap (Studi Kasus Kab. Mempawah)",
+  "description": "Model arsitektur kondisi berjalan (As-Is) menyeluruh dari ekosistem Sistem Statistik Nasional (SSN), Satu Data Indonesia (SDI), SPBE, SIPD e-Walidata, Geospasial, Keuangan Negara, dan Data Desa lintas tingkatan (Nasional -> Provinsi Kalbar -> Kab. Mempawah -> 9 Kecamatan -> 23 OPD -> 67 Desa/Kelurahan) sebagai fondasi sebelum perancangan arsitektur To-Be.",
+  "metadata": [
+    {
+      "version": "0.2.0-as-is-complete",
+      "verified-date": "2026-12-04",
+      "case-study": "Kabupaten Mempawah (Kemendagri 61.02 / BPS 6104)",
+      "actor-registry": "docs/references/00-index/actor-registry.json",
+      "ea-principles": "docs/architecture/01-enterprise-architecture-principles.md",
+      "risk-register": "docs/architecture/02-high-level-risks-and-mitigations.md"
+    }
+  ],
+  "controls": {
+    "sdi-four-pillars": {
+      "description": "Kepatuhan 4 prinsip Satu Data Indonesia (Standar Data, Metadata, Interoperabilitas, Kode Referensi) sesuai UU SDI (Okt 2026), Perpres 39/2019, Permendagri 5/2024, dan Perbup Mempawah 70-71/2020.",
+      "requirements": [
+        {
+          "requirement-url": "https://sistem-insight-nasional.local/standards/sdi-compliance-requirement.json",
+          "config": {
+            "legalBasis": "UU SDI (Okt 2026), Perpres No. 39/2019, Permendagri No. 5/2024, & Perbup Mempawah No. 70-71/2020",
+            "principles": ["Standar Data Statistik", "Metadata MS-Keg/Var/Ind", "Interoperabilitas", "Kode Referensi Kemendagri/BPS"],
+            "enforcementStatus": "partial-as-is"
+          }
+        }
+      ]
+    },
+    "privacy-uu-pdp-and-disclosure-control": {
+      "description": "Kepatuhan klasifikasi data (Terbuka/Terbatas/Tertutup), pelindungan data pribadi (UU 27/2022), kerahasiaan statistik (UU 16/1997), dan kontrol kerahasiaan DTSEN (Inpres 4/2025).",
+      "requirements": [
+        {
+          "requirement-url": "https://sistem-insight-nasional.local/standards/sdi-compliance-requirement.json",
+          "config": {
+            "legalBasis": "UU No. 27/2022 (PDP), UU No. 16/1997 (Statistik), UU No. 14/2008 (KIP), & Inpres No. 4/2025 (DTSEN)",
+            "principles": ["Pemisahan data Terbuka/Terbatas/Tertutup", "Larangan paparan PII/data mikro", "Statistical Disclosure Control (EPSS 30302)"],
+            "enforcementStatus": "enforced"
+          }
+        }
+      ]
+    },
+    "non-bypass-waf-and-secret-hygiene": {
+      "description": "Akses API hanya melalui jalur resmi terdokumentasi tanpa bypass WAF/anti-bot dan tanpa hardcode API key di repo.",
+      "requirements": [
+        {
+          "requirement-url": "https://sistem-insight-nasional.local/standards/sdi-compliance-requirement.json",
+          "config": {
+            "legalBasis": "Kebijakan Keamanan Akses & Perbup Mempawah No. 71/2020 Pasal 17",
+            "principles": ["Gunakan CKAN JSON API /api/3/action/*", "Suntikkan BPS_WEBAPI_KEY via env/secret manager", "Dilarang bypass WAF HTML", "Ekspor resmi operator untuk sistem ber-login (SIPD/SPESIAL)"],
+            "enforcementStatus": "enforced"
+          }
+        }
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "unique-id": "actor-bps-pusat",
+      "node-type": "actor",
+      "name": "BPS RI (nat-stat-authority)",
+      "description": "Penyelenggara Statistik Dasar, Pembina Data Statistik nasional, dan pengelola DTSEN (UU 16/1997, Perpres 39/2019, Inpres 4/2025, dalam proses revisi RUU Statistik)."
+    },
+    {
+      "unique-id": "actor-bappenas-sdi",
+      "node-type": "actor",
+      "name": "Kementerian PPN / Bappenas (nat-sdi-coordinator)",
+      "description": "Koordinator dan Sekretariat Satu Data Indonesia tingkat pusat."
+    },
+    {
+      "unique-id": "actor-kemendagri-pusat",
+      "node-type": "actor",
+      "name": "Kementerian Dalam Negeri (nat-home-affairs)",
+      "description": "Pembina Satu Data Pemerintahan Dalam Negeri (Permendagri 5/2024), pengelola SIPD-RI e-Walidata (Permendagri 70/2019), Prodeskel, dan kode wilayah administrasi."
+    },
+    {
+      "unique-id": "actor-big-pusat",
+      "node-type": "actor",
+      "name": "Badan Informasi Geospasial / BIG (nat-geospatial-authority)",
+      "description": "Pembina Data Geospasial tingkat pusat dan penyelenggara Kebijakan Satu Peta / JIGN (UU 4/2011)."
+    },
+    {
+      "unique-id": "actor-kemenkeu-pusat",
+      "node-type": "actor",
+      "name": "Kementerian Keuangan (nat-fiscal-authority)",
+      "description": "Pembina Data Keuangan Negara tingkat pusat pengelola SIKD / DJPK."
+    },
+    {
+      "unique-id": "actor-kemendes-pusat",
+      "node-type": "actor",
+      "name": "Kementerian Desa PDT (nat-village-ministry)",
+      "description": "Pengelola pendataan pembangunan desa dan SDGs Desa tingkat nasional."
+    },
+    {
+      "unique-id": "actor-bps-kalbar",
+      "node-type": "actor",
+      "name": "BPS Provinsi Kalimantan Barat (prov-61-bps)",
+      "description": "Pembina Data Statistik dan koordinator wilayah BPS Provinsi Kalimantan Barat (kode 61 / 6100)."
+    },
+    {
+      "unique-id": "actor-walidata-kalbar",
+      "node-type": "actor",
+      "name": "Diskominfo Provinsi Kalimantan Barat (prov-61-walidata)",
+      "description": "Walidata tingkat Provinsi Kalimantan Barat pengelola data.kalbarprov.go.id."
+    },
+    {
+      "unique-id": "actor-bps-mempawah",
+      "node-type": "actor",
+      "name": "BPS Kabupaten Mempawah (kab-6102-bps)",
+      "description": "Pembina Data Statistik daerah dan Koordinator Pembinaan Statistik Sektoral 2027 Kabupaten Mempawah (kode 61.02 / 6104)."
+    },
+    {
+      "unique-id": "actor-walidata-mempawah",
+      "node-type": "actor",
+      "name": "Diskominfo Kabupaten Mempawah (kab-6102-walidata)",
+      "description": "Walidata Kabupaten Mempawah pengelola Bank Oneda dan administrator Walidata SIPD e-Walidata (Perbup 70 & 71/2020, SK TPI EPSS 2026)."
+    },
+    {
+      "unique-id": "actor-bapperida-mempawah",
+      "node-type": "actor",
+      "name": "Bapperida Kabupaten Mempawah (kab-6102-koordinator-daerah)",
+      "description": "Koordinator & Sekretariat ex-officio Forum Satu Data Kabupaten Mempawah (eks-Bappeda) serta pengguna data DSSD di SIPD untuk RPJMD/RKPD."
+    },
+    {
+      "unique-id": "actor-opd-mempawah",
+      "node-type": "actor",
+      "name": "OPD Produsen Data Kab. Mempawah - 23 OPD (kab-6102-opd-produsen-data)",
+      "description": "Produsen data sektoral kabupaten yang saat ini menghadapi input paralel ke Bank Oneda (426 dataset / 3.915 resource), SIPD e-Walidata, ROMANTIK, dan INDAH."
+    },
+    {
+      "unique-id": "actor-kecamatan-mempawah",
+      "node-type": "actor",
+      "name": "Kecamatan Walidata Pendukung - 9 Kec (kab-6102-walidata-pendukung-kecamatan)",
+      "description": "Walidata Pendukung per Perbup Mempawah No. 70/2020 Pasal 7 ayat (2) yang membantu pemeriksaan dan penyebarluasan data antar level desa dan kabupaten."
+    },
+    {
+      "unique-id": "actor-pemdes-mempawah",
+      "node-type": "actor",
+      "name": "Pemdes dan Kelurahan Kab. Mempawah - 60 Desa dan 7 Kelurahan (desa-6102-pemdes)",
+      "description": "Ujung tombak produsen data akar rumput di 9 kecamatan dan Agen Statistik binaan Program Desa Cantik serta pengisi Prodeskel/SDGs Desa."
+    },
+    {
+      "unique-id": "sys-webapi-bps",
+      "node-type": "service",
+      "name": "WebAPI BPS (webapi.bps.go.id)",
+      "description": "Layanan RESTful API resmi BPS RI untuk menarik tabel dinamis, variabel, dan indikator strategis per domain wilayah (0000, 6100, 6104).",
+      "interfaces": [
+        {
+          "unique-id": "if-webapi-bps-rest",
+          "url": "https://webapi.bps.go.id/v1/api/list"
+        }
+      ]
+    },
+    {
+      "unique-id": "sys-indah-bps",
+      "node-type": "system",
+      "name": "INDAH — Indonesia Data Hub (indah.bps.go.id)",
+      "description": "Sistem pengelolaan Standar Data Statistik Nasional (SDSN) dan pelaporan metadata MS-Keg, MS-Var, MS-Ind yang selaras menuju SDMX.",
+      "interfaces": [
+        {
+          "unique-id": "if-indah-web",
+          "url": "https://indah.bps.go.id"
+        }
+      ]
+    },
+    {
+      "unique-id": "sys-romantik-bps",
+      "node-type": "system",
+      "name": "ROMANTIK v3 (romantik.web.bps.go.id)",
+      "description": "Aplikasi rekomendasi kegiatan statistik sektoral (SLA 30 hari kerja, auto-reject 90 hari, kewajiban Surat Komitmen & unggah hasil maks 30 hari).",
+      "interfaces": [
+        {
+          "unique-id": "if-romantik-web",
+          "url": "https://romantik.web.bps.go.id"
+        }
+      ]
+    },
+    {
+      "unique-id": "sys-spesial-bps",
+      "node-type": "system",
+      "name": "SPESIAL BPS (spesial.web.bps.go.id)",
+      "description": "Sistem Pembinaan Statistik Sektoral: rekam surat tugas, min. 6 RK per lokus, bukti fisik pembinaan, Monev Smt 1-2, TPSS, dan 21 kelompok aliran data.",
+      "interfaces": [
+        {
+          "unique-id": "if-spesial-web",
+          "url": "https://spesial.web.bps.go.id"
+        }
+      ]
+    },
+    {
+      "unique-id": "sys-epss-bps",
+      "node-type": "system",
+      "name": "SIMBATIK / Sistem EPSS BPS (epss.bps.go.id)",
+      "description": "Sistem evaluasi maturitas statistik sektoral (5 Domain, 19 Aspek, 38 Indikator -> skor IPS; baseline Mempawah 2026 = 2,558).",
+      "interfaces": [
+        {
+          "unique-id": "if-epss-portal",
+          "url": "https://epss.bps.go.id"
+        }
+      ]
+    },
+    {
+      "unique-id": "sys-dtsen-bps",
+      "node-type": "database",
+      "name": "DTSEN — Data Tunggal Sosial & Ekonomi Nasional (Inpres 4/2025)",
+      "description": "Basis data tunggal sosial-ekonomi nasional hasil integrasi Regsosek, DTKS, P3KE, dan Dukcapil yang dikelola BPS dengan akses terbatas/tertutup."
+    },
+    {
+      "unique-id": "sys-sipd-ewalidata",
+      "node-type": "system",
+      "name": "SIPD-RI Modul e-Walidata (sipd-ri.kemendagri.go.id)",
+      "description": "Sistem Kemendagri untuk pengisian Data Statistik Sektoral Daerah (DSSD) oleh OPD, Walidata, dan Bapperida sebagai dasar RPJMD/RKPD (Permendagri 70/2019 & 5/2024).",
+      "interfaces": [
+        {
+          "unique-id": "if-sipd-ewalidata-web",
+          "url": "https://sipd-ri.kemendagri.go.id"
+        }
+      ]
+    },
+    {
+      "unique-id": "sys-prodeskel-sdgs",
+      "node-type": "system",
+      "name": "Prodeskel & SDGs Desa (Kemendagri & Kemendes)",
+      "description": "Sistem pendataan profil perkembangan desa/kelurahan dan data mikro SDGs Desa tingkat akar rumput.",
+      "interfaces": [
+        {
+          "unique-id": "if-prodeskel-web",
+          "url": "https://prodeskel.binapemdes.kemendagri.go.id"
+        }
+      ]
+    },
+    {
+      "unique-id": "sys-jign-big",
+      "node-type": "system",
+      "name": "JIGN / Ina-Geoportal BIG (tanahair.indonesia.go.id)",
+      "description": "Jaringan Informasi Geospasial Nasional & Simpul Jaringan Daerah di bawah pembinaan BIG."
+    },
+    {
+      "unique-id": "sys-sikd-kemenkeu",
+      "node-type": "system",
+      "name": "SIKD / Portal DJPK Kemenkeu (djpk.kemenkeu.go.id)",
+      "description": "Sistem Informasi Keuangan Daerah & transfer ke daerah di bawah pembinaan Kemenkeu."
+    },
+    {
+      "unique-id": "sys-portal-sdi-nasional",
+      "node-type": "system",
+      "name": "Portal Satu Data Indonesia Nasional (data.go.id)",
+      "description": "Portal agregasi data pemerintah nasional yang dikelola Sekretariat SDI Kementerian PPN/Bappenas.",
+      "interfaces": [
+        {
+          "unique-id": "if-sdi-nasional-portal",
+          "url": "https://data.go.id"
+        }
+      ]
+    },
+    {
+      "unique-id": "sys-portal-sdi-kalbar",
+      "node-type": "system",
+      "name": "Portal Satu Data Prov. Kalbar (data.kalbarprov.go.id)",
+      "description": "Portal CKAN native Provinsi Kalimantan Barat dengan ekstensi datastore dan datapush aktif.",
+      "interfaces": [
+        {
+          "unique-id": "if-kalbar-ckan-api",
+          "url": "https://data.kalbarprov.go.id/api/3/action"
+        }
+      ]
+    },
+    {
+      "unique-id": "sys-bank-oneda-mempawah",
+      "node-type": "system",
+      "name": "Bank Oneda / Satu Data Kab. Mempawah (satudata.mempawahkab.go.id)",
+      "description": "Portal data terbuka Kab. Mempawah di atas Laravel 13.29.0 dengan CKAN 2.9.7-satudata-compat API (426 dataset, 3.915 resource, 23 OPD, tanpa DataStore SQL).",
+      "interfaces": [
+        {
+          "unique-id": "if-mempawah-ckan-api",
+          "url": "https://satudata.mempawahkab.go.id/api/3/action"
+        },
+        {
+          "unique-id": "if-mempawah-web-portal",
+          "url": "https://satudata.mempawahkab.go.id"
+        }
+      ]
+    },
+    {
+      "unique-id": "data-mempawah-files",
+      "node-type": "data-asset",
+      "name": "Lampiran Dataset Heterogen OPD (XLSX/CSV/XLS)",
+      "description": "3.915 berkas tabular unggahan 23 OPD pada Bank Oneda (XLSX 1.840, CSV 1.818, csv 122, xlsx 119, XLS 16) yang skema kolomnya heterogen dan belum terhubung ke SDMX."
+    },
+    {
+      "unique-id": "sys-jdih-mempawah",
+      "node-type": "webclient",
+      "name": "JDIH Kabupaten Mempawah (jdih.mempawahkab.go.id)",
+      "description": "Portal produk hukum daerah (Perda/Perbup/Kepbup) yang dikelola Bagian Hukum Setda Mempawah (HTML terlindungi WAF aaPanel)."
+    },
+    {
+      "unique-id": "eco-mempawah-as-is",
+      "node-type": "ecosystem",
+      "name": "Ekosistem Data Daerah Kab. Mempawah (As-Is)",
+      "description": "Batas lingkup sistem data berjalan di Kabupaten Mempawah sebelum integrasi Agentic Insight Engine."
+    }
+  ],
+  "relationships": [
+    {
+      "unique-id": "rel-eco-mempawah-composition",
+      "description": "Ekosistem data Mempawah As-Is mencakup Bank Oneda, lampiran dataset OPD, dan JDIH Mempawah",
+      "relationship-type": {
+        "composed-of": {
+          "container": "eco-mempawah-as-is",
+          "nodes": [
+            "sys-bank-oneda-mempawah",
+            "data-mempawah-files",
+            "sys-jdih-mempawah"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-pemdes-to-kecamatan",
+      "description": "Mengirimkan data profil desa/kelurahan dan kompilasi administrasi akar rumput secara berjenjang ke Kecamatan (Walidata Pendukung)",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-pemdes-mempawah",
+          "nodes": ["actor-kecamatan-mempawah"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-pemdes-to-prodeskel-sdgs",
+      "description": "Menginput data profil desa dan pemutakhiran SDGs Desa secara terpisah dari portal Bank Oneda",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-pemdes-mempawah",
+          "nodes": ["sys-prodeskel-sdgs"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-kecamatan-to-walidata",
+      "description": "Membantu Walidata memeriksa kesesuaian data tingkat kecamatan/desa dan meneruskannya ke OPD serta Bank Oneda",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-kecamatan-mempawah",
+          "nodes": ["actor-walidata-mempawah", "actor-opd-mempawah"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-pemdes-to-opd",
+      "description": "Menyetorkan data lapangan desa dan kelurahan ke OPD pengampu urusan terkait",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-pemdes-mempawah",
+          "nodes": ["actor-opd-mempawah"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-opd-to-romantik",
+      "description": "Mengajukan rancangan survei/kompromin untuk mendapat Rekomendasi Kegiatan Statistik BPS (melalui persetujuan Walidata)",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-opd-mempawah",
+          "nodes": ["sys-romantik-bps"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-opd-to-indah",
+      "description": "Melaporkan Standar Data dan metadata MS-Keg, MS-Var, MS-Ind (sebagian OPD masih belum lengkap)",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-opd-mempawah",
+          "nodes": ["sys-indah-bps"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-opd-to-bank-oneda",
+      "description": "Mengunggah 426 dataset sektoral (XLSX/CSV/XLS) ke portal Bank Oneda",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-opd-mempawah",
+          "nodes": ["sys-bank-oneda-mempawah"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-opd-to-sipd-ewalidata",
+      "description": "Menginput ulang Data Statistik Sektoral Daerah (DSSD) ke modul e-Walidata SIPD-RI (duplikasi beban kerja dengan Bank Oneda)",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-opd-mempawah",
+          "nodes": ["sys-sipd-ewalidata"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-walidata-operates-bank-oneda-and-sipd",
+      "description": "Memeriksa dan memvalidasi dataset pada Bank Oneda serta melakukan approval DSSD di SIPD e-Walidata",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-walidata-mempawah",
+          "nodes": ["sys-bank-oneda-mempawah", "sys-sipd-ewalidata", "sys-epss-bps"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-bapperida-consumes-sipd-and-forum",
+      "description": "Mengoordinasikan Forum Satu Data Kab. Mempawah dan menarik DSSD dari SIPD e-Walidata untuk perencanaan RPJMD/RKPD",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-bapperida-mempawah",
+          "nodes": ["actor-walidata-mempawah", "actor-bps-mempawah", "sys-sipd-ewalidata"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-bank-oneda-stores-files",
+      "description": "Menyajikan 3.915 file lampiran dataset OPD melalui endpoint download dan API CKAN compat",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "sys-bank-oneda-mempawah",
+            "interfaces": ["if-mempawah-ckan-api"]
+          },
+          "destination": {
+            "node": "data-mempawah-files"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-mempawah-to-kalbar-harvest",
+      "description": "Menghubungkan katalog data tingkat kabupaten ke portal Satu Data Provinsi Kalbar",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "sys-bank-oneda-mempawah",
+            "interfaces": ["if-mempawah-ckan-api"]
+          },
+          "destination": {
+            "node": "sys-portal-sdi-kalbar",
+            "interfaces": ["if-kalbar-ckan-api"]
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-kalbar-to-nasional-harvest",
+      "description": "Menyinergikan katalog data provinsi ke Portal Satu Data Indonesia Nasional",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "sys-portal-sdi-kalbar",
+            "interfaces": ["if-kalbar-ckan-api"]
+          },
+          "destination": {
+            "node": "sys-portal-sdi-nasional",
+            "interfaces": ["if-sdi-nasional-portal"]
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-sipd-to-sdi-nasional",
+      "description": "Interoperabilitas data DSSD Kemendagri dengan Portal Satu Data Indonesia (berjalan bertahap / belum sinkron penuh ke Bank Oneda)",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "sys-sipd-ewalidata",
+            "interfaces": ["if-sipd-ewalidata-web"]
+          },
+          "destination": {
+            "node": "sys-portal-sdi-nasional",
+            "interfaces": ["if-sdi-nasional-portal"]
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-bps-pusat-operates-systems",
+      "description": "Mengoperasikan WebAPI BPS, INDAH, ROMANTIK v3, SPESIAL, SIMBATIK EPSS, dan DTSEN",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-bps-pusat",
+          "nodes": ["sys-webapi-bps", "sys-indah-bps", "sys-romantik-bps", "sys-spesial-bps", "sys-epss-bps", "sys-dtsen-bps"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-bps-mempawah-pembinaan-and-spesial",
+      "description": "Membina 23 OPD & Desa Cantik, memproses rekomendasi Romantik, memantau aliran data 21 kelompok di SPESIAL (target TPSS 99,09), serta mendampingi EPSS",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-bps-mempawah",
+          "nodes": ["actor-opd-mempawah", "actor-pemdes-mempawah", "sys-spesial-bps", "sys-epss-bps", "sys-romantik-bps"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-bps-kalbar-coordinates-mempawah",
+      "description": "Mengoordinasikan pembinaan statistik, pleno harmonisasi EPSS, dan pemantauan TPSS regional terhadap BPS Kab. Mempawah",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-bps-kalbar",
+          "nodes": ["actor-bps-mempawah", "sys-epss-bps"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-bappenas-operates-sdi",
+      "description": "Mengelola Portal Satu Data Indonesia dan Forum SDI Tingkat Pusat",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-bappenas-sdi",
+          "nodes": ["sys-portal-sdi-nasional"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-kemendagri-operates-sipd-prodeskel",
+      "description": "Mengelola SIPD-RI modul e-Walidata dan Prodeskel secara nasional",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-kemendagri-pusat",
+          "nodes": ["sys-sipd-ewalidata", "sys-prodeskel-sdgs"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-kemendes-operates-sdgs",
+      "description": "Mengelola pendataan SDGs Desa tingkat nasional",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-kemendes-pusat",
+          "nodes": ["sys-prodeskel-sdgs"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-big-operates-jign",
+      "description": "Membina standar data geospasial dan mengelola JIGN / Satu Peta",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-big-pusat",
+          "nodes": ["sys-jign-big"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-kemenkeu-operates-sikd",
+      "description": "Membina data keuangan negara dan mengelola SIKD / DJPK",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-kemenkeu-pusat",
+          "nodes": ["sys-sikd-kemenkeu"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-walidata-kalbar-operates-portal",
+      "description": "Mengelola Portal Satu Data Provinsi Kalimantan Barat",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-walidata-kalbar",
+          "nodes": ["sys-portal-sdi-kalbar"]
+        }
+      }
+    }
+  ],
+  "flows": [
+    {
+      "unique-id": "flow-as-is-publikasi-opd",
+      "name": "Alur As-Is Publikasi Data Sektoral OPD ke Bank Oneda",
+      "description": "Alur berjalan pengumpulan data dari desa/kecamatan/OPD hingga rilis 3.915 file XLSX/CSV di Bank Oneda (belum terhubung ke mesin insight otomatis).",
+      "transitions": [
+        {
+          "relationship-unique-id": "rel-pemdes-to-kecamatan",
+          "sequence-number": 1,
+          "description": "Desa/kelurahan menyetor kompilasi data akar rumput melalui Kecamatan (Walidata Pendukung)"
+        },
+        {
+          "relationship-unique-id": "rel-kecamatan-to-walidata",
+          "sequence-number": 2,
+          "description": "Kecamatan membantu verifikasi awal dan meneruskan ke OPD/Walidata"
+        },
+        {
+          "relationship-unique-id": "rel-opd-to-romantik",
+          "sequence-number": 3,
+          "description": "OPD mengajukan rancangan kegiatan statistik ke ROMANTIK v3 (maks 30 hari kerja sebelum pengumpulan data)"
+        },
+        {
+          "relationship-unique-id": "rel-opd-to-bank-oneda",
+          "sequence-number": 4,
+          "description": "OPD mengunggah berkas XLSX/CSV/XLS ke portal Bank Oneda"
+        },
+        {
+          "relationship-unique-id": "rel-walidata-operates-bank-oneda-and-sipd",
+          "sequence-number": 5,
+          "description": "Diskominfo sebagai Walidata memeriksa dan mempublikasikan dataset"
+        },
+        {
+          "relationship-unique-id": "rel-bank-oneda-stores-files",
+          "sequence-number": 6,
+          "description": "Bank Oneda menyediakan unduhan resource berkas dan metadata CKAN compat"
+        }
+      ]
+    },
+    {
+      "unique-id": "flow-as-is-dssd-sipd-ewalidata",
+      "name": "Alur Paralel As-Is DSSD di SIPD-RI Modul e-Walidata (Risiko Input Ganda)",
+      "description": "Alur pengisian Data Statistik Sektoral Daerah (DSSD) oleh OPD ke SIPD e-Walidata secara paralel terhadap Bank Oneda dan INDAH.",
+      "transitions": [
+        {
+          "relationship-unique-id": "rel-opd-to-sipd-ewalidata",
+          "sequence-number": 1,
+          "description": "OPD menginput DSSD ke modul e-Walidata SIPD-RI (sering menjadi pekerjaan ganda di luar unggahan Bank Oneda)"
+        },
+        {
+          "relationship-unique-id": "rel-walidata-operates-bank-oneda-and-sipd",
+          "sequence-number": 2,
+          "description": "Walidata Diskominfo memverifikasi kesesuaian isian DSSD pada e-Walidata"
+        },
+        {
+          "relationship-unique-id": "rel-bapperida-consumes-sipd-and-forum",
+          "sequence-number": 3,
+          "description": "Bapperida menarik data DSSD untuk penyusunan dokumen perencanaan RPJMD/RKPD"
+        },
+        {
+          "relationship-unique-id": "rel-sipd-to-sdi-nasional",
+          "sequence-number": 4,
+          "description": "Sinkronisasi bertahap dari SIPD e-Walidata menuju Portal Satu Data Indonesia"
+        }
+      ]
+    },
+    {
+      "unique-id": "flow-as-is-pembinaan-epss-spesial",
+      "name": "Alur As-Is Pembinaan Statistik Sektoral (SPESIAL) & Penilaian EPSS",
+      "description": "Alur berjalan pembinaan oleh BPS Mempawah (TPSS -> SPESIAL) dan evaluasi kematangan OPD di SIMBATIK EPSS (IPS baseline 2026 = 2,558).",
+      "transitions": [
+        {
+          "relationship-unique-id": "rel-bps-kalbar-coordinates-mempawah",
+          "sequence-number": 1,
+          "description": "BPS Prov. Kalbar mengoordinasikan target TPSS, pleno EPSS, dan harmonisasi wilayah ke BPS Mempawah"
+        },
+        {
+          "relationship-unique-id": "rel-bapperida-consumes-sipd-and-forum",
+          "sequence-number": 2,
+          "description": "Forum Satu Data Kab. Mempawah menyepakati daftar data prioritas dan lokus pembinaan"
+        },
+        {
+          "relationship-unique-id": "rel-bps-mempawah-pembinaan-and-spesial",
+          "sequence-number": 3,
+          "description": "BPS Mempawah membina 23 OPD & Desa Cantik, merekam bukti ke SPESIAL, serta mendampingi penilaian EPSS"
+        }
+      ]
+    }
+  ]
+}

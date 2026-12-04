@@ -1,0 +1,628 @@
+                  BADAN PUSAT STATISTIK
+
+
+
+
+Aplikasi
+Romantik
+Versi 3
+Disampaikan dalam Pelatihan Rekomendasi
+Kegiatan Statistik 2026
+
+
+
+
+               Direktorat Diseminasi,
+               Pemberdayaan, dan Evaluasi
+               Penyelenggaraan Statistik
+Outline
+
+#1   Pengantar
+     Aplikasi Romantik
+
+#2   Akses dan Navigasi
+     Aplikasi Romantik
+
+#3   Pengajuan Formulir
+     Aplikasi Romantik
+
+#4   Ruang Kerja Walidata
+     Aplikasi Romantik
+
+#5   Ruang Kerja BPS
+     Aplikasi Romantik
+     PENGANTAR
+#1   APLIKASI ROMANTIK
+    APA SAJA YANG BISA DILAKUKAN?
+
+    SATU SIKLUS LAYANAN          Ajukan                                Tindak lanjuti
+
+                            Rancangan kegiatan                     Catatan, perbaikan, dan
+
+Rancangan                   statistik sektoral secara
+                            daring.
+                                                                   tahapan layanan.
+
+
+lebih terarah.
+Layanan                                                 ROMANTIK
+lebih terlacak.                  Kelola dokumen                        Pantau layanan
+
+                            Surat rekomendasi,                     Walidata dan BPS
+Dari mengajukan kegiatan    komitmen, dan hasil                    melihat progres
+sampai memantau hasilnya.   kegiatan.                              pengajuan.
+      APA SAJA YANG BERUBAH?
+
+
+
+NAVIGASI BARU                                    FORMULIR BERTAHAP
+Sidebar, tampilan responsif, dan pilihan tema.   Pengisian, validasi, dan pemulihan isian.
+
+
+
+
+RUANG KERJA WALIDATA                             PENCARIAN & MONEV
+Telaah, monitoring, dan persetujuan akun.        Cari cepat, pantau layanan, dan susun laporan.
+  SIAPA MELAKUKAN APA?
+
+
+                                          ✓
+
+
+
+Produsen Data                       Walidata                 Admin Walidata                            BPS
+
+Menyiapkan kegiatan                Menelaah binaan            Mengelola kewenangan               Memproses layanan
+
+
+                              Seluruh fungsi Produsen Data
+   Isi rancangan                                              Seluruh fungsi Walidata            Periksa dan sahkan
+                                   Telaah pengajuan
+ Perbaiki pengajuan                                           Persetujuan pengguna              Terbitkan rekomendasi
+                                    Berikan catatan
+Sampaikan dokumen                                            Kelola pengguna/instansi              Pantau layanan
+                                  Pantau tindak lanjut
+
+
+
+
+                      Tombol tindakan mengikuti peran, cakupan, dan penugasan pada pengajuan.
+  CARA MEMBACA STATUS
+
+BELUM DIKIRIM                     LAYANAN BERLANGSUNG                                   PROSES BERAKHIR
+
+                                 Telaah Walidata
+    Draft                                                      Perbaikan                   Rekomendasi terbit
+                                        ↓
+                                 Pemeriksaan BPS              Walidata / BPS
+                                                                                                     Ditolak
+Masih disiapkan                         ↓
+                                 Pengesahan BPS                  Pengaju
+ oleh pengaju.
+                                                             menindaklanjuti
+                                        ↓                                                       Dibatalkan
+                                                                 catatan.
+                                  Penerbitan BPS
+
+
+
+
+                 Pengesahan masih tahap layanan. Surat tersedia setelah proses penerbitan selesai.
+CAKUPAN WALIDATA DAN PEMBINA DATA
+
+
+        PEMERINTAH DAERAH                             KEMENTERIAN / LEMBAGA
+
+
+          Walidata Pemda                                      Walidata K/L
+ Dinas yang ditetapkan, umumnya Kominfo         Unit kerja Walidata dari induk K/L yang sama
+
+
+
+
+        Dinas-dinas daerah                  Unit kerja pusat              Instansi vertikal
+Produsen Data dalam wilayah kewenangannya     Di bawah induk K/L         Berkedudukan di daerah
+
+
+
+                                            Walidata dan Unit Kerja Pusat: Pembina Data
+                                            adalah BPS Pusat.
+BPS sesuai kewenangan wilayah               Instansi vertikal: Walidata mengikuti induk K/L;
+                                            Pembina Data adalah BPS di wilayahnya.
+     AKSES DAN NAVIGASI
+#2   APLIKASI ROMANTIK
+      MASUK ROMANTIK
+
+
+
+
+Integrasi satu pintu masuk
+✓ Produsen data dan Walidata bisa menggunakan Login with Google /
+  Email & Password
+✓ BPS bisa menggunakan SSO Pegawai / Email & Password
+     MELENGKAPI PROFIL
+
+
+
+
+✓ Periksa identitas dan informasi kontak.
+✓ Pastikan instansi, terutama untuk unit kerja pusat dan instansi vertikal.
+✓ Simpan profil dan perhatikan pemberitahuan berikutnya jika ada.
+PERSETUJUAN AKUN
+
+                AKUN SUDAH TERDAFTAR
+
+
+
+
+Menunggu
+persetujuan
+Admin Walidata
+instansi.
+ 1Periksa instansi dan keterangan di layar.
+
+ 2   Admin Walidata/BPS menelaah sesuai cakupan.
+
+3    Ikuti arahan bila ditolak.
+   WALIDATA DAN ADMIN WALIDATA
+
+Peran Walidata menjadi dasar. Kewenangan admin diberikan melalui persetujuan.
+
+
+
+   ✓   WALIDATA                       KEWENANGAN ADMIN             ADMIN WALIDATA
+
+
+
+  Telaah pengajuan
+                           +     Administrasi pengguna
+                                                         =    Fungsi Walidata
+  Pantau pengajuan               dan instansi sesuai          + administrasi yang
+  binaan                         cakupan                      disetujui
+
+
+
+  JALUR
+                     Surat tugas resmi     Ajukan hak admin   Telaah admin BPS
+  PERSETUJUAN
+    PENGAJUAN ADMIN WALIDATA
+
+
+
+
+✓ Periksa ketersedian kuota admin walidata.
+✓ Unggah surat tugas/penunjukan resmi: PDF, maksimal 2 MB.
+✓ Kirim dan pantau hasil persetujuan dari BPS.
+AREA KERJA
+
+Produsen Data              Walidata                 Internal BPS
+
+
+    MENU UTAMA                 MENU UTAMA               MENU UTAMA
+      Draft                       Pemeriksaan             Masuk
+
+      Diproses                    Monitoring              Diproses
+
+      Selesai                     Riwayat                 Selesai
+
+                                  Approval*               Monev
+
+
+
+
+                 *Approval khusus Admin Walidata.
+    PENCARIAN CEPAT (Ctrl+K)
+
+
+
+
+✓ Buka pencarian dari tombol Cari atau pintasan Ctrl+K.
+✓ Ketik nama menu, judul rekomendasi, pengguna, atau instansi.
+✓ Hasil mengikuti hak akses akun.
+    TABEL
+
+
+
+
+✓ Gunakan pencarian dan filter untuk mencari data
+✓ Perhatikan kolom aksi dan informasi halaman
+✓ Geser tabel ke kanan jika diperlukan
+     PENGAJUAN FORMULIR
+#3   APLIKASI ROMANTIK
+     MEMULAI PENGAJUAN REKOMENDASI
+
+
+
+
+✓ Klik Ajukan Rekomendasi.
+✓ Lengkapi blok identitas untuk menyimpan pengajuan sebagai draft.
+✓ Pengajuan yang belum dikirim dikelola melalui menu Draft.
+     FITUR PADA FORMULIR
+
+
+
+
+✓ Gunakan navigasi langkah untuk berpindah dan meninjau isian.
+✓ Autosave lokal, petunjuk, dan validasi membantu proses pengisian.
+✓ Manfaatkan impor variabel, unggah berkas, dan ringkasan sebelum mengirim.
+     SIMPAN KE SERVER
+
+
+
+
+✓ Klik Simpan & Lanjut atau Simpan & Kembali untuk menyimpan langkah.
+✓ Gunakan penanda langkah untuk meninjau bagian lain sesuai alur.
+✓ Pengajuan tetap draft sampai tindakan Kirim Pengajuan berhasil.
+     AUTOSAVE DAN PEMULIHAN ISIAN
+1. Cadangan di perangkat                           2. Pulihkan atau gunakan server
+
+
+
+
+✓ Isian yang sedang diketik dicadangkan otomatis   ✓ Saat ditawarkan, pilih Pulihkan untuk memakai
+di browser yang sama.                              isian lokal yang belum tersimpan.
+✓ Cadangan lokal membantu saat halaman             ✓ Pilih Gunakan Isian Server untuk kembali memakai
+tertutup atau terlewat menyimpan.                  data dari server.
+✓ Tetap gunakan tombol simpan; berkas unggahan     ✓ Setelah dipulihkan, periksa isian dan simpan
+tidak masuk cadangan lokal.                        kembali.
+      PETUNJUK PENGISIAN
+
+
+
+
+✓ Arahkan penunjuk ke ikon ? untuk membaca petunjuk isian.
+✓ Tanda wajib, contoh isian, dan editor teks membantu melengkapi jawaban.
+✓ Data instansi pada blok penyelenggara mengikuti profil; periksa sumber datanya bila tidak sesuai.
+     ISIAN SESUAI PILIHAN
+
+
+
+
+✓ Blok Sampel ditampilkan untuk kegiatan survei.
+✓ Pilihan sebelumnya menentukan kolom lanjutan yang perlu dilengkapi.
+✓ Contohnya pada rincian frekuensi kegiatan berulang, wilayah, dan metode sampel.
+      JADWAL PELAKSANAAN LAPANGAN
+
+
+
+
+✓ Pengajuan rekomendasi harus pada rentang Perencanaan.
+✓ Batas pengajuan baru mengikuti standar waktu layanan satker pemroses.
+✓ Sabtu, Minggu, libur nasional, dan cuti bersama tidak diperhitungkan dalam waktu layanan.
+      IMPOR DAN KELOLA VARIABEL
+1. Impor dari templat                   2. Periksa hasil impor               3. Kelola dan simpan
+
+
+
+
+✓ Klik Unduh Template Excel, lalu isi   ✓ Baris hasil impor ditambahkan di   ✓ Gunakan Tambah Variabel untuk
+nama, definisi, dan referensi waktu.    bawah data yang sudah terisi.        menambah isian secara manual.
+
+✓ Klik Impor Variabel dan pilih         ✓ Baris kosong dilewati; periksa     ✓ Ubah isi baris atau hapus
+berkas XLSX atau CSV.                   kelengkapan dan kemungkinan          variabel yang keliru, lalu periksa
+                                        duplikasi.                           nomor baris.
+✓ Periksa pemberitahuan jumlah
+variabel yang berhasil dimasukkan.      ✓ Setelah sesuai, klik Simpan &      ✓ Lengkapi nama, definisi, dan
+                                        Lanjut untuk menyimpan ke server.    referensi waktu sebelum
+                                                                             menyimpan.
+      VALIDASI DAN TINJAU FIELD
+
+
+
+
+✓ Baca ringkasan kesalahan yang muncul pada form.
+✓ Klik Tinjau Field untuk menuju kolom atau baris yang perlu diperbaiki.
+✓ Perbaiki isian yang ditandai, lalu simpan kembali.
+     UNGGAH BERKAS PENDUKUNG
+
+
+
+
+✓ Pilih berkas PDF, DOCX, XLSX, atau ZIP, maksimal 5 MB per berkas.
+✓ Klik Unggah dan pastikan berkas muncul dalam daftar.
+✓ Gunakan lihat/unduh atau hapus untuk memeriksa berkas yang terlampir.
+     TINJAU DAN KIRIM PENGAJUAN
+1. Tinjau ringkasan                                  2. Kirim dan pantau
+
+
+
+
+✓ Buka Ringkasan setelah bagian wajib dan berkas     ✓ Klik Kirim Pengajuan setelah ringkasan sesuai dan
+lengkap.                                             tindakan tersedia.
+✓ Periksa seluruh isian; gunakan Cetak Resume bila   ✓ Baca hasil pengiriman, lalu pantau melalui menu
+diperlukan.                                          Diproses.
+✓ Kembali ke langkah terkait untuk mengubah isian    ✓ Bila diperlukan, koordinasikan persetujuan
+sebelum mengirim.                                    Walidata agar masuk pemeriksaan BPS.
+     PANTAU PENGAJUAN
+
+
+
+
+✓ Buka Diproses dan cari kegiatan yang telah dikirim.
+✓ Baca tahap pengajuan dan hasil telaah Walidata pada daftar.
+✓ Buka detail untuk melihat catatan, petugas, dan riwayat.
+TANGGAPI DAN KIRIM PERBAIKAN
+                        1. Tanggapi catatan
+
+                        ✓ Periksa sumber catatan:
+                        Walidata atau BPS.
+
+                        ✓ Perbarui isian dan lampiran, lalu
+                        tuliskan tanggapan perbaikan.
+
+                        ✓ Gunakan riwayat catatan untuk
+                        melihat pemeriksaan sebelumnya.
+
+
+                        2. Tinjau dan kirim ulang
+
+                        ✓ Perbarui isian sesuai catatan
+                        Walidata atau BPS, lalu lengkapi
+                        tanggapan.
+                        ✓ Simpan Tanggapan menyimpan
+                        catatan; kirim kembali melalui
+                        Konfirmasi.
+                        ✓ Periksa hasil pengiriman dan
+                        pantau tahap berikutnya di
+                        Diproses.
+      BATAS WAKTU PERBAIKAN
+
+
+
+
+✓ Lebih dari 30 hari: peringatan agar pengajuan perbaikan segera ditindaklanjuti.
+✓ Lebih dari 90 hari: pengajuan perbaikan ditutup otomatis oleh sistem.
+✓ Klik Perbaiki Pengajuan, lengkapi perbaikan dan tanggapan, lalu kirim ulang.
+      PENILAIAN DAN SURAT REKOMENDASI
+
+
+
+
+✓ Cari pengajuan yang selesai dengan hasil rekomendasi terbit.
+✓ Isi penilaian layanan jika diminta aplikasi.
+✓ Buka atau unduh surat rekomendasi, lalu periksa nomor dan identitasnya.
+      KOMITMEN DAN HASIL KEGIATAN
+1. Unggah surat komitmen
+
+
+
+
+2. Unggah hasil kegiatan
+
+
+
+
+✓ Unggah surat komitmen yang ditandatangani pada pengajuan terkait.
+✓ Sampaikan hasil kegiatan setelah keluaran tersedia: PDF, maksimal 10 MB.
+✓ Periksa dokumen melalui pratinjau; ketiga jenis dokumen memiliki fungsi berbeda.
+     RUANG KERJA WALIDATA
+#4   APLIKASI ROMANTIK
+     BERANDA WALIDATA
+
+
+
+
+✓ Baca ringkasan pemeriksaan, monitoring, dan riwayat dalam cakupan binaan.
+✓ 30 hari adalah peringatan; lebih dari 90 hari ditutup otomatis pada tahap perbaikan.
+✓ Walidata memantau dan berkoordinasi dengan pengaju untuk menindaklanjuti perbaikan.
+     PEMERIKSAAN WALIDATA
+
+
+
+
+✓ Pantau pengajuan dalam cakupan wilayah atau instansi binaan.
+✓ Gunakan filter Dinas/Unit Kerja jika diperlukan.
+✓ Secara default filter tahun pengajuan akan menampilkan semua tahun.
+PEMERIKSAAN DAN PERBAIKAN WALIDATA
+                      Telaah dan kirim catatan
+
+
+
+
+                      ✓ Klik Perlu Perbaikan, isi Uraian
+                        Catatan Masukan / Perbaikan pada
+                        dialog.
+                      ✓ Klik Kirim Catatan ke Produsen Data
+                        jika pengajuan memerlukan
+                        perbaikan.
+
+                      ✓ Klik Setujui Pengajuan jika tidak
+                        ada yang perlu diperbaiki
+                      ✓ Klik Tolak Pengajuan dan
+                        masukkan alasan jika pengajuan
+                        tidak sesuai
+     MONITORING PENGAJUAN
+
+
+
+
+✓ Semua Monitoring memuat proses yang masih berjalan dalam cakupan.
+✓ Perbaikan dari Walidata menunggu tindak lanjut pengaju.
+✓ Tahap BPS mencakup pemeriksaan, perbaikan BPS, pengesahan, dan penerbitan.
+     RIWAYAT WALIDATA
+
+
+
+
+✓ Riwayat memuat pengajuan yang selesai ditelaah Walidata.
+✓ Baca hasilnya: Diproses BPS, Rekomendasi Terbit, Ditolak, atau Dibatalkan.
+✓ Gunakan riwayat untuk menelusuri keputusan dan perkembangan pengajuan.
+      PERSETUJUAN PENGGUNA
+
+
+
+
+✓ Buka Walidata → Approval menggunakan akun Admin Walidata.
+✓ Periksa identitas pemohon dan keterkaitan instansi.
+✓ Setujui bila sesuai atau tolak dengan alasan, lalu pemohon mengikuti hasilnya.
+      PENGELOLAAN PENGGUNA
+
+
+
+
+✓ Buka Data Master → Pengguna dan periksa keterkaitan instansinya.
+✓ Admin Walidata menjalankan tindakan administrasi yang diizinkan.
+✓ Jika keterkaitan berakhir, pengguna dapat dikeluarkan dan perlu mengajukan instansi kembali.
+      PENGELOLAAN INSTANSI
+
+
+
+
+✓ Buka Data Master → Instansi, lalu periksa tingkat, wilayah, dan induk instansi.
+✓ Admin Walidata mengelola instansi binaan sesuai kewenangan.
+✓ Admin Walidata daerah tidak mengampu instansi vertikal.
+     RUANG KERJA BPS
+#5   APLIKASI ROMANTIK
+PERAN INTERNAL BPS
+
+    PERAN                                                 FUNGSI
+
+                 •   Melihat daftar rekomendasi kegiatan statistik
+Pegawai
+                 •   Melihat laporan rekomendasi kegiatan statistik
+                 •   Memproses pengajuan rekomendasi
+                 •   Membuat dan mengirim catatan pemeriksaan
+Petugas
+                 •   Membuat catatan rekomendasi
+                 •   Mengunggah dan menerbitkan surat rekomendasi
+                 •   Mengelola data pengguna
+                 •   Mengelola master instansi
+Admin            •   Melakukan persetujuan perpindahan instansi pengguna
+                 •   Mengubah status pengajuan rekomendasi kegiatan statistik
+                 •   Mendelegasikan pengajuan rekomendasi secara manual
+                 •   Mendelegasikan pengajuan rekomendasi secara manual
+Supervisor
+                 •   Memeriksa dan menyetujui catatan rekomendasi
+
+
+
+  Tindak lanjut hanya oleh petugas yang ditugaskan. Admin mengganti petugas bila diperlukan.
+     BERANDA BPS
+
+
+
+
+✓ Baca ringkasan Masuk, Diproses, dan Selesai.
+✓ Periksa peringatan batas waktu layanan pada pengajuan berjalan.
+✓ Petugas yang ditugaskan mendapat Periksa; pengguna lain sesuai cakupan mendapat Lihat.
+      ANTREAN PENGAJUAN
+
+
+
+
+✓ Masuk untuk pengajuan yang menunggu penanganan;
+✓ Diproses untuk tahap aktif.
+✓ Selesai untuk hasil akhir dan dokumen terkait.
+✓ Gunakan pencarian, filter, dan informasi tanggal untuk memilih pengajuan.
+     PENUGASAN PETUGAS
+
+
+
+
+✓ Admin memilih pengajuan dan petugas yang menangani.
+✓ Tindak lanjut mengikuti petugas yang ditugaskan, termasuk pengambilan pemeriksaan bila
+  diizinkan.
+✓ Jika berhalangan, admin memilih Ubah Petugas selama pengajuan masih berjalan.
+      CATATAN PEMERIKSAAN
+
+
+
+
+✓ Petugas yang ditugaskan meninjau formulir dan lampiran pengajuan.
+✓ Isi Formulir Catatan Pemeriksaan, kemudian klik Simpan sbg Draft.
+✓ Periksa catatan dan riwayat sebelum mengirim tindak lanjut perbaikan.
+     KEPUTUSAN DAN PENGESAHAN
+
+
+
+
+✓ Gunakan Perbaikan jika masih memerlukan revisi.
+✓ Jika tidak dilanjutkan, lakukan penolakan dengan alasan.
+✓ Jika memenuhi, lanjutkan Pengesahan dan periksa nomor serta persetujuannya.
+      SURAT DAN PENERBITAN
+
+
+
+
+✓ Susun atau unduh draf, lalu selesaikan penandatanganan sesuai tata kerja layanan.
+✓ Unggah surat yang ditandatangani dan pastikan nomor rekomendasi tersedia.
+✓ Jalankan penerbitan akhir agar pengajuan selesai dan rekomendasi terbit.
+     SIMULASI PENGISIAN
+
+
+
+
+✓ Gunakan mode simulasi untuk latihan atau pendampingan BPS.
+✓ Pilih contoh rekomendasi yang dapat diakses untuk mengisi awal simulasi.
+✓ Isian berada dalam sesi simulasi; gunakan Reset untuk memulai contoh baru.
+      ADMINISTRASI LAYANAN
+
+
+
+
+✓ Admin mengelola pengguna dan petugas sesuai cakupan.
+✓ Periksa permohonan Admin Walidata beserta surat tugas, lalu putuskan sesuai hasil verifikasi.
+✓ Kelola instansi dengan hierarki pusat/daerah dan kewenangan yang tepat.
+     DASHBOARD MONEV
+
+
+
+
+✓ Pilih periode dan cakupan yang tersedia.
+✓ Baca indikator ringkasan dan distribusi status.
+✓ Gunakan cakupan yang sama saat membandingkan, lalu telusuri pengajuan terkait.
+     WAKTU LAYANAN
+
+
+
+
+✓ Buka Monev → Waktu Layanan dan atur filter pemantauan.
+✓ Periksa durasi dan pengajuan yang memerlukan tindak lanjut.
+✓ Baca batas layanan menurut pengaturan wilayah dan kalender kerja.
+      HASIL REKOMENDASI
+
+
+
+
+✓ Buka Monev → Hasil Rekomendasi.
+✓ Periksa surat rekomendasi, surat komitmen, dan hasil kegiatan.
+✓ Gunakan filter dokumen belum lengkap, lalu buka pengajuan terkait.
+     KINERJA PETUGAS
+
+
+
+
+✓ Kinerja Petugas membantu membaca penanganan layanan oleh petugas.
+✓ Melihat jumlah pengajuan yang sedang diproses oleh petugas.
+✓ Melihat beban kerja bulanan setiap petugas.
+     FEEDBACK LAYANAN
+
+
+
+
+✓ Feedback Layanan menampilkan penilaian, kritik, dan saran pengguna.
+✓ Menampilkan rata-rata penilaian keseluruhan layanan.
+✓ Bandingkan periode/cakupan yang sama dan telusuri rincian untuk evaluasi layanan.
+      LAPORAN
+
+
+
+
+✓ Pilih Satker Pemroses, Instansi Penyelenggara, atau Petugas Layanan.
+✓ Pada Satker, tentukan Tingkat Satker atau Per Satker, lalu periode dan cakupan.
+✓ Periksa subtotal/total dan gunakan ekspor yang disediakan.
+     AKSES RAW DATA
+
+
+
+
+✓ Buka Raw Data dari laporan, lalu pilih periode dan cakupan sesuai hak akses.
+✓ Tinjau kolom dan hasil sebelum mengunduh.
+✓ Gunakan ekspor untuk pengolahan lanjutan dan cantumkan periode serta cakupannya.
+ BADAN PUSAT STATISTIK
+
+
+
+
+TERIMA KASIH
+

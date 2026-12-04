@@ -1,0 +1,2006 @@
+                BADAN PUSAT STATISTIK
+
+
+
+
+Desain Survei
+Disampaikan dalam Pelatihan Rekomendasi
+Kegiatan Statistik 2026
+
+
+
+
+             Direktorat Metodologi Statistik dan
+             Sains Data
+Outline
+     Kegiatan Statistik & GSBPM
+#1   Cara pengumpulan data dan proses bisnis statistik
+                                                                      TUJUAN PEMBELAJARAN
+
+
+                                                                  Memahami desain survei: konsep,
+     Konsep Dasar Metodologi Survei
+#2   Populasi, unit, dan kerangka sampel
+                                                              1
+                                                                  metode, dan ukuran kualitas indikator
+
+
+     Metode Sampling                                              Mampu memberikan rekomendasi
+#3   Probabilitas, PPS, alokasi strata, alur memilih metode   2   desain survei atas rancangan kegiatan
+                                                                  statistik sektoral
+
+     Jumlah Sampel & Penimbang
+#4   Langkah menghitung, kritik rumus Slovin, weight
+
+
+     Kualitas Indikator
+#5   Sampling error, RSE, design effect, isian R.5.6
+
+
+     Desain Survei BPS
+#6   Praktik BPS dan studi kasus Susenas
+
+
+     Contoh Kasus Rekomendasi
+#7   Delapan rekomendasi terbit dan latihan
+
+
+
+
+                                                                                                          2
+     KEGIATAN STATISTIK
+#1   & GSBPM
+          CARA PENGUMPULAN DATA
+          KEGIATAN STATISTIK
+                                                                                     KOMPILASI PRODUK
+            SENSUS                                  SURVEI                                                                  CARA LAIN SESUAI TI
+                                                                                       ADMINISTRASI
+
+
+                                                                              Pengumpulan, pengolahan,
+Pencacahan semua unit                  Pencacahan sampel/sebagian                                                     Pemanfaatan internet dan
+                                                                              penyajian, dan analisis data
+populasi untuk memperoleh              unit populasi untuk                                                            media sosial, mis. data
+                                                                              berdasarkan catatan
+karakteristik populasi pada saat       memperkirakan karakteristik                                                    registrasi akun media sosial dan
+                                                                              administrasi pada pemerintah
+tertentu.                              populasi pada saat tertentu.                                                   big data mining.
+                                                                              dan/atau masyarakat.
+
+
+
+
+                              Pada survei, cara memilih sampel menentukan apakah hasilnya dapat digeneralisasi
+
+
+Probability sampling                                                          Nonprobability sampling
+• Sampel dipilih secara random dengan kaidah peluang                          • Sampel dipilih secara nonrandom, tidak menggunakan kaidah peluang
+• Hasil dapat digunakan untuk pendugaan (estimasi)/generalisasi               • Hasil tidak dapat digunakan untuk pendugaan/generalisasi terhadap
+  terhadap populasi                                                             populasi
+• Dapat dilakukan analisis deskriptif dan inferensia                          • Analisis hanya berupa profiling/deskriptif dari unit sampel yang
+                                                                                berpartisipasi
+
+
+Statistik sektoral dapat diperoleh melalui survei, kompilasi produk administrasi, dan cara lain. Apa pun caranya, penyelenggaraan perlu mengikuti GSBPM
+agar menghasilkan data berkualitas. Di Romantik: Blok V (Desain Sampel) hanya diisi bila cara pengumpulan datanya Survei.
+
+
+                                                                                                                                                          4
+           PROSES BISNIS STATISTIK
+           MERUJUK PADA GSBPM
+                                                                                                                               7
+1 Specify Needs           2 Design             3 Build             4 Collect         5 Process         6 Analyse                             8 Evaluate
+                                                                                                                          Disseminate
+
+
+
+                                                                                     GSBPM (Generic Statistical Business Process Model) ditetapkan UNECE
+Design — desain survei disusun di fase ini. Pengajuan rekomendasi ke BPS dilakukan
+pada periode perencanaan/persiapan, sebelum pengumpulan data.
+                                                                                     dan diadopsi National Statistics Office (NSO) di dunia sebagai acuan
+                                                                                     tahapan kegiatan statistik.
+
+
+              MANFAAT GSBPM                                              KARAKTERISTIK                                 MUARA: KUALITAS DATA
+
+
+
+• Mengelola kegiatan statistik menjadi                                                                              Relevansi               Akurasi
+  lebih mudah                                            Tidak bersifat linier
+                                                         Alur sub-proses tidak harus berurutan dan
+• Menjadi framework penyelenggaraan
+                                                         dimungkinkan adanya iterasi.
+  kegiatan statistik
+                                                         Berbentuk matriks                                                                Koherensi &
+• Mendokumentasikan proses bisnis                                                                                  Aksesibilitas
+                                                                                                                                        Keterbandingan
+  statistik                                              Terdapat banyak kemungkinan urutan sub-
+• Mengefisienkan biaya dan sumber daya                   proses, mis. 5.6 Calculate weights dan 5.7
+  lainnya                                                Calculate aggregates kembali merujuk
+                                                         rancangan di fase Design.                            Aktualitas & Tepat
+• Menghasilkan data berkualitas                                                                                                         Interpretabilitas
+                                                                                                                   Waktu
+
+
+
+                                                                                                                                                            5
+     KONSEP DASAR
+#2   METODOLOGI SURVEI
+         SURVEI DAN ALASAN
+         MENGGUNAKAN SAMPEL
+                SURVEI                        MENGAPA SAMPLING?             KEUNTUNGAN                     KELEMAHAN
+
+
+Metode pengumpulan data untuk                                                                            Penyajian sampai
+mendapatkan informasi dari sebagian                                                                      wilayah kecil tidak
+                                          1     Sumber daya terbatas   1   Menghemat biaya           1
+elemen/unit dalam populasi.                                                                              terpenuhi bila sampel
+                                                                                                         terbatas
+
+
+
+                                                                                                         Variabel rare case
+                                                Waktu yang tersedia        Mempercepat
+                                          2                            2                             2   (jarang terjadi/proporsi
+                                                terbatas                   penyajian hasil survei
+                                                                                                         kecil) sulit disajikan
+
+
+
+                                                                                                         Perubahan sangat kecil
+                                                Pengamatan kadang          Cakupan materi lebih          antarperiode sulit
+                                          3                            3                             3
+                                                bersifat merusak           luas                          diukur, kecuali dengan
+                                                                                                         panel survey
+
+   Populasi N = 36 → sampel n = 12
+   Karakteristik sampel dipakai untuk           Mustahil mengamati                                       Angka statistik
+  memperkirakan karakteristik populasi.   4     seluruh anggota        4   Nonsampling error kecil   4   mengandung sampling
+                                                populasi                                                 error
+
+
+
+                                                                                                                                    7
+            POPULASI, TARGET POPULASI,
+            ELEMEN DAN KARAKTERISTIK
+                   POPULASI                                     POPULASI TARGET                             ELEMEN & KARAKTERISTIK
+
+
+
+  Agregasi seluruh elemen yang ditentukan           Subpopulasi dari elemen dalam populasi         Elemen (elementary unit): unit untuk
+  menurut isi, unit, cakupan, dan waktu.            yang indikatornya akan dicari.                 mendapatkan informasi, mis. individu, rumah
+                                                                                                   tangga, perusahaan.
+  Contoh: semua penduduk yang bertempat             Contoh Susenas: populasinya semua rumah
+  tinggal dalam rumah tangga di Kota Depok          tangga dan penduduk; untuk indikator tingkat   Karakteristik: ciri atau sifat yang dimiliki
+  pada Desember 2022.                               partisipasi sekolah, populasi targetnya        elemen, mis. penghasilan, pengeluaran,
+                                                    penduduk usia sekolah.                         jumlah anggota rumah tangga.
+  Dibedakan menjadi finite dan infinite
+  population; praktiknya survei fokus pada finite   Satu survei dapat memiliki beberapa            Nilainya dihitung sebagai rata-rata, total,
+  population.                                       populasi target, tergantung pertanyaannya.     rasio, proporsi, atau persentase.
+
+
+
+
+Dari sampel ke populasi
+
+
+       STATISTIK                                          ESTIMATOR                                        PARAMETER
+
+
+                                                     Statistik yang digunakan untuk
+  Nilai karakteristik yang diperoleh dari                                                             Nilai karakteristik yang diperoleh dari
+                                                     melakukan pendugaan terhadap nilai
+  hasil survei (sampel).                                                                              hasil sensus (seluruh populasi).
+                                                     parameter.
+
+
+
+                                                                                                                                                  8
+            UNIT SAMPLING, OBSERVASI,
+            DAN ANALISIS
+                 UNIT SAMPLING                                       UNIT OBSERVASI                                                UNIT ANALISIS
+
+
+                                                     Unit tempat informasi diperoleh, baik
+  Unit yang dijadikan dasar penarikan sampel,                                                                     Unit yang digunakan pada tahap tabulasi
+                                                     langsung maupun melalui responden
+  berupa elemen atau kumpulan elemen                                                                              data, berupa elemen atau kumpulan elemen.
+                                                     tertentu.
+  (klaster).
+                                                                                                                  Tidak selalu sama dengan unit observasi.
+                                                     Bisa sama dengan elemen (rumah tangga:
+  Elemen: rumah tangga, perusahaan, sekolah.                                                                      Misal: observasi pada rumah tangga, analisis
+                                                     keadaan tempat tinggal).
+  Klaster: kumpulan rumah tangga pada                                                                             pada rumah tangga atau anggota rumah
+                                                     Bisa individu yang mewakili (kepala rumah
+  wilayah tertentu — EA, RT/RW (SLS), desa.                                                                       tangga.
+                                                     tangga menjawab untuk anggotanya).
+
+
+       Formulir: R.5.7 Unit sampel                        Formulir: R.5.8 Unit observasi                                Formulir: R.7.3 Unit analisis
+
+
+
+Contoh pada survei rumah tangga
+
+
+ Satuan Lingkungan Setempat                     Rumah tangga                               Kepala rumah tangga                         Anggota rumah tangga
+   unit sampling tahap 1 (klaster)          unit sampling tahap akhir                      unit observasi / responden                           unit analisis
+
+
+
+
+Survey period: periode saat data dikumpulkan.
+                                                                            Reference period — mis. seminggu atau 3 bulan
+Reference period: periode yang dirujuk oleh data; bergantung pada                                                                                Survey period
+                                                                                               terakhir
+tujuan survei.
+
+
+                                                                                                                                                                 9
+         KERANGKA SAMPEL
+         (SAMPLING FRAME)
+Kerangka sampel adalah daftar atau representasi unit populasi yang menjadi dasar penarikan sampel. Kerangka harus bersesuaian dengan unit
+sampling: bila unit samplingnya rumah tangga, kerangkanya daftar rumah tangga; bila perusahaan, daftar perusahaan.
+
+
+
+                TIGA KRITERIA                        Area frame                                                 CAKUPAN KERANGKA
+                                                     • Pembagian geografis: provinsi, kabupaten,
+                                                       kecamatan, hingga SLS
+         Lengkap
+  01     Mencakup seluruh target populasi.
+                                                     • Umumnya dipakai pada tahap awal pemilihan
+                                                       sampel
+                                                     • Biasanya dibangun dari data sensus terakhir
+                                                                                                            Target                    Kerangka
+                                                                                                                         tercakup
+                                                                                                           populasi                    sampel
+         Akurat
+  02     Tanpa entitas yang duplikat atau keliru.
+
+
+         Terkini                                     List frame
+  03     Mencerminkan kondisi saat survei
+         berlangsung.                                • Daftar langsung unit target populasi (rumah
+                                                       tangga, keluarga, individu, usaha)               Undercoverage: unit target yang tidak
+                                                     • Cocok untuk survei yang membutuhkan              ada di kerangka → berpeluang nol terpilih.
+                                                       informasi mendalam                               Overcoverage: unit di kerangka yang
+ Kerangka yang baik menjamin validitas estimasi      • Makin lama sejak sensus/pemutakhiran, makin      bukan target (pindah/tutup, pindah,
+ dan mencegah bias                                     tidak akurat                                     ganda).
+ undercoverage/overcoverage.
+
+
+
+                                                                                                                                                     10
+     METODE
+#3   SAMPLING
+              TAHAPAN
+              DESAIN SURVEI
+1                              2                        3                          4                          5                        6
+                                      Menentukan            Menentukan unit
+ Menentukan tujuan                                                                      Menentukan            Menghitung jumlah              Melakukan
+                                     populasi yang            sampling &
+      survei                                                                           metode sampling         & alokasi sampel            pemilihan sampel
+                                       dicakup              sampling frame
+
+
+
+                      TUJUAN SURVEI                                DOMAIN, POPULASI & FRAME                           METODE & UKURAN SAMPEL
+                         langkah 1                                          langkah 2–3                                        langkah 4–6
+
+
+                                                            • Domain = area of interest, daerah yang
+                                                              akan diestimasi                                 • Jumlah sampel ditentukan presisi, indikator,
+    • Mendefinisikan data dan informasi yang                                                                    anggaran, banyaknya domain, dan kualitas
+                                                            • Cakupan harus mewakili populasi sasaran
+      dibutuhkan                                                                                                data
+                                                              secara akurat
+    • Fokus pada hasil yang dapat mendukung                                                                   • Metode sampling menentukan
+                                                            • Kesalahan cakupan menimbulkan bias
+      keputusan strategis                                                                                       pelaksanaan lapangan; dipengaruhi
+                                                            • Identifikasi: apakah sampling frame               tujuan, frame, dan stratifikasi
+                                                              tersedia?
+
+
+Posisi desain sampel dalam alur pelaksanaan survei
+
+                                      Moda &         Kuesioner &
+                                                                            Pendataan            Pengolahan          Penghitungan
+      Tujuan survei                  kerangka         pemilihan                                                                              Analisis data
+                                                                             lapangan               data                weight
+                                      sampel           sampel
+
+
+                                                                                                                                                               12
+      PRINSIP DAN PERTIMBANGAN
+      MEMILIH METODE SAMPLING
+        PRINSIP SAMPLING THEORY                                DUA EFISIENSI                      TANTANGAN SAMPLING
+
+
+                                                 Sampling efficiency
+    Validitas                                    • Menjadi alat untuk menjawab tujuan    • Sampling frame yang lengkap tidak
+1   Desain sampling harus menjamin estimasi        survei                                  tersedia
+    yang valid dari parameter populasi.          • Presisi dan akurasi yang baik         • Tingkat nonresponse tinggi
+                                                 • Menjamin keterwakilan unit populasi   • Biaya logistik dan waktu pelaksanaan
+                                                                                         • Populasi yang heterogen
+                                                                                         • Selection bias
+
+    Statistical regularity
+2   Sampel yang diambil secara random
+    secara rata-rata menyerupai karakteristik                ditimbang bersama
+    populasi.                                                                                    STRATEGI POPULASI BESAR
+                                                 Cost efficiency
+                                                 • Dapat diterapkan (applicable) di
+                                                   lapangan                              • Multistage, cluster, stratified, dan
+                                                 • Meminimalkan biaya survei               kombinasinya
+    Optimisasi                                   • Menyeimbangkan beban petugas dan      • Jumlah dan alokasi sampel yang
+3   Pada margin of error tertentu, sumber daya     waktu pencacahan                        optimum
+    minimum; atau pada biaya tertentu,                                                   • Penggunaan bobot (statistical
+    margin of error minimum.                                                               weighting)
+                                                                                         • Strategi lapangan
+
+
+
+                                                                                                                                  13
+           PROBABILITY VS
+           NONPROBABILITY SAMPLING
+                       PROBABILITY SAMPLING                                                           NONPROBABILITY SAMPLING
+
+
+
+• Pemilihan berdasarkan teori peluang; tiap unit berpeluang terpilih             • Sampel dipilih dengan metode nonrandom; bergantung
+  diketahui dan tidak nol                                                          pertimbangan (professional judgment) peneliti
+• Peluang bisa sama (equal) atau tidak sama (unequal), tergantung                • Dapat dilakukan tanpa kerangka sampel
+  metodenya                                                                      • Hasil hanya menggambarkan responden; tidak dapat digeneralisasi
+• Membutuhkan kerangka sampel                                                      ke populasi
+• Hasil dapat digeneralisasi ke populasi dengan sampling weight                  • Presisi tidak dapat diukur; nonresponse error tidak terdeteksi
+• Kualitas indikator dapat dievaluasi (sampling error)                           • Bias cenderung besar
+
+
+
+Sampling
+                     SRS        Systematic     Stratified          PPS                    Quota                 Accidental                Purposive
+elemen
+
+
+Sampling
+                     Single-stage cluster             Multistage                         Snowball                Saturation
+klaster
+
+
+
+
+Di formulir Romantik (R.5.2): kode 1 Probabilitas → wajib mengisi R.5.4 kerangka sampel, R.5.5 fraksi sampel, R.5.6 sampling error. Kode 2 Nonprobabilitas
+→ R.5.4–5.6 dilewati.
+
+
+                                                                                                                                                             14
+           METODE PEMILIHAN
+           SAMPEL PROBABILITAS
+      SIMPLE RANDOM                      SYSTEMATIC                        STRATIFIED                         CLUSTER                             PPS
+
+
+
+• Setiap unit berpeluang
+                                                                  • Populasi dibagi ke strata                                         • Peluang terpilih
+  sama untuk terpilih            • Unit pertama acak,               yang homogen                    • Yang dipilih adalah               sebanding size atau
+• Memakai tabel angka              berikutnya tiap interval
+                                                                  • Sampel diambil acak di            klaster (kelompok unit)           variabel bantu
+  random atau random               k = N/n
+                                                                    setiap strata                   • Satu tahap: semua unit          • Penimbang tidak sama
+  number generator               • Sangat baik untuk
+                                                                  • Alokasi sampel tiap               di klaster terpilih               antarunit; estimasi lebih
+• Unbiased; prosedur               populasi yang sudah
+                                                                    strata fleksibel                  diobservasi                       rumit dari SRS
+  estimasi paling                  terurut
+  sederhana                                                       • Sampling error                  • Bertahap: unit dalam            • Dengan software
+                                 • Implicit stratification
+                                                                    cenderung lebih kecil             klaster terpilih dipilih lagi     statistik, estimasi bukan
+• Sampel cenderung                 menekan sampling error
+                                                                    dari SRS                                                            kendala
+  menyebar
+
+
+
+                                                                   Contoh
+ Contoh                           Contoh                                                             Contoh
+                                                                   Kelompok pendapatan                                                 Contoh
+ 100 mahasiswa dipilih acak       Dari 1.000 pelanggan, mulai                                        5 lingkungan dipilih acak,
+                                                                   rendah, menengah, tinggi;                                           SLS dipilih dengan peluang
+ dari daftar mahasiswa            pelanggan ke-5 lalu tiap ke-                                       lalu seluruh rumah
+                                                                   50 individu dari tiap                                               sebanding jumlah keluarga.
+ universitas.                     10 hingga 100 orang.                                               tangganya didata.
+                                                                   kelompok.
+
+
+
+
+Multistage sampling menggabungkan beberapa metode dalam beberapa tahap, mis. provinsi → kabupaten → SLS → responden. Yang diisi di R.5.2–5.3 adalah metode pada
+tahap terakhir.
+
+
+                                                                                                                                                                    15
+        SRS DAN SYSTEMATIC:
+        LANGKAH PEMILIHAN SAMPEL
+                   SIMPLE RANDOM SAMPLING                                                                SYSTEMATIC SAMPLING
+
+
+                                                                              Urutkan kerangka menurut variabel yang relevan (implicit
+1   Siapkan kerangka sampel bernomor urut 1 sampai N                  1       stratification)
+
+
+    Bangkitkan n angka acak unik antara 1 dan N (tabel angka          2       Hitung interval k = N/n
+2
+    random, fungsi RAND di spreadsheet, sample() di R)
+
+                                                                      3       Pilih angka awal acak R antara 1 dan k
+3   Unit dengan nomor terpilih menjadi sampel
+
+                                                                      4       Unit terpilih: R, R + k, R + 2k, … sampai n unit
+
+4   Peluang terpilih setiap unit sama: n/N; penimbang N/n
+                                                                                              N = 1.000, n = 100 → k = 10; angka awal R = 5
+
+
+                                                                      1   2   3   4   5   6   7   8   9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
+
+
+Contoh
+N = 1.000 pelanggan, n = 100 → fraksi sampel f = 100/1.000 = 0,1;   Terpilih nomor 5, 15, 25, …, 995. Bila N/n tidak bulat, gunakan interval
+setiap pelanggan sampel mewakili 10 pelanggan.                      pecahan dan bulatkan ke atas setiap nomor terpilih.
+                                                                    Hati-hati bila daftar memiliki pola berulang yang sama dengan k.
+
+
+
+                                                                                                                                                                         16
+        PPS SISTEMATIK:
+        CONTOH PEMILIHAN SAMPEL
+                   KERANGKA SLS DENGAN UKURAN                                               LANGKAH (n = 2 SLS)
+
+
+SLS     Jumlah KK (Mᵢ)   Kumulatif   Rentang nomor     Terpilih       1   Jumlahkan ukuran secara kumulatif: M = 700
+
+
+ A           120            120         1 – 120
+                                                                      2   Interval I = M/n = 700/2 = 350
+
+ B           80            200         121 – 200     ✓ nomor 173
+                                                                      3   Angka awal acak antara 1–350, misal R = 173
+ C           200           400         201 – 400
+
+
+ D           60            460         401 – 460
+                                                                      4   Nomor terpilih: 173 dan 173 + 350 = 523 → SLS B dan E
+
+
+  E          150            610        461 – 610     ✓ nomor 523
+
+
+  F          90            700         611 – 700                                                           Mengapa PPS?
+                                                                   Peluang terpilih
+                                                                                                           SLS besar lebih berpeluang terpilih.
+                                                                   πᵢ = n · Mᵢ / M                         Bila tahap 2 memilih jumlah rumah
+Total        700                                                                                           tangga tetap, peluang akhir tiap
+                                                                   B: 2 × 80/700 = 0,229
+                                                                   E: 2 × 150/700 = 0,429                  rumah tangga menjadi sama (self-
+                                                                                                           weighting).
+
+
+
+                                                                                                                                                  17
+               ILUSTRASI
+               PEMILIHAN SAMPEL
+            SRS                       SYSTEMATIC                    STRATIFIED                          CLUSTER 1 TAHAP                    CLUSTER 2 TAHAP
+
+
+
+
+  Unit terpilih menyebar           Unit terpilih berpola   Sampel acak diambil dari setiap                                           Di petak terpilih, sebagian unit
+                                                                                                 Petak terpilih didata seluruhnya.
+           acak.                     tiap interval k.              strata (petak).                                                             dipilih lagi.
+
+
+SRS & systematic: N = 36, n = 12
+
+
+
+ Strata                                                                                Klaster
+ Unit homogen di dalam strata, berbeda antarstrata. Sampel                             Unit heterogen di dalam klaster, mirip antarklaster. Hanya sebagian
+ diambil dari semua strata → menaikkan presisi dan keterwakilan.                       klaster dipilih → menghemat biaya lapangan.
+ Contoh: strata perkotaan dan perdesaan.                                               Contoh: SLS berisi kumpulan rumah tangga.
+
+
+
+                                                                                                                                                                        18
+         STRATIFIKASI DAN
+         DESAIN BERTAHAP
+                            STRATIFIKASI                                                            MULTISTAGE SAMPLING
+
+Tujuan: meningkatkan efisiensi desain (memperkecil varians sampling) dan                                                        Tahap 2
+keterwakilan kelompok tertentu.                                                       Tahap 1
+                                                                                                                      pilih rumah tangga di wilayah
+                                                                                pilih wilayah (SLS/EA)
+                                                                                                                                 terpilih
+
+Explicit stratification               Implicit stratification
+                                                                                Dimulai dari cluster sampling, dapat dikombinasikan dengan
+• Populasi dibagi ke strata           • Unit sampling diurutkan             1
+                                                                                element sampling
+  sebelum pemilihan sampel              menurut variabel tertentu
+• Sampel dialokasikan dan             • Sampel diambil secara                   Lebih efisien secara operasional dibanding memilih langsung dari
+  dipilih secara independen di          systematic dari daftar              2
+                                                                                populasi yang tersebar luas
+  tiap strata                           terurut
+• Menjamin keterwakilan tiap          • Keterwakilan naik tanpa                 Sering dikombinasikan dengan stratified sampling (strata
+                                                                            3
+  strata secara pasti                   membagi frame secara                    perkotaan/perdesaan)
+                                        eksplisit
+• Contoh BPS: klasifikasi
+  perkotaan/perdesaan                 • Contoh BPS: pendidikan              4   Umum pada survei skala besar seperti Susenas
+                                        kepala rumah tangga, strata
+                                        kesejahteraan
+
+                                                                           Kapan multistage? Tidak ada sampling frame terkini sampai unit terakhir —
+                                                                           survei rumah tangga.
+                                                                           Kapan single stage? Sampel dipilih langsung ke elemen — survei
+                                                                           perusahaan/usaha.
+
+
+
+                                                                                                                                                       19
+           ALOKASI SAMPEL
+           ANTAR STRATA
+               SAMA                                         PROPORSIONAL                                     POWER                              OPTIMUM (NEYMAN)
+
+
+            nₕ = n / H                                        nₕ = n · Nₕ / N                          nₕ = n · Mₕα / Σ Mₕα                          nₕ ∝ Nₕ · Sₕ
+
+
+
+
+Tiap strata mendapat sampel sama;                                                             α = 0,5–0,9; sebaran lebih merata         Strata lebih beragam mendapat
+                                              Sebanding ukuran strata; peluang
+cocok bila tiap strata disajikan                                                              dari proporsional, strata kecil tetap     sampel lebih banyak; butuh Sₕ dari
+                                              terpilih seragam (self-weighting).
+dengan presisi setara.                                                                        cukup sampel.                             data sebelumnya.
+
+
+
+
+                         CONTOH: n = 200 SLS DI SATU KABUPATEN
+
+                         160
+                                              133
+     100    100
+                                                                                                            Stratifikasi menjamin alokasi
+                                                       67            Rumah tangga: perkotaan
+                                 40                                  80.000, perdesaan 20.000               Contoh buku: 5.000 rumah tangga, populasi 60% rural dan 40%
+                                                                                                            urban. Dengan strata, sampel pasti 3.000 / 2.000. Tanpa strata,
+                                                                     √80.000 = 283; √20.000 = 141 →         hasil acak bisa 3.200 / 1.800.
+                                                                     200 × 283/424 ≈ 133
+        Sama             Proporsional         Power α = 0,5
+
+                  Perkotaan       Perdesaan
+
+
+
+                                                                                                                                                                              20
+             METODE PEMILIHAN
+             SAMPEL NONPROBABILITAS
+             QUOTA                            ACCIDENTAL                           PURPOSIVE                       SNOWBALL                      SATURATION
+
+
+
+                                    Siapa pun yang kebetulan                                              Responden awal merujuk
+Kuota ditetapkan lebih                                                  Dipilih dengan kriteria atau                                      Seluruh anggota populasi
+                                    ditemui atau datang.                                                  responden berikutnya;
+dulu untuk tiap kelompok;                                               pertimbangan peneliti.                                            dijadikan sampel;
+                                    Disebut juga                                                          untuk populasi yang sulit
+unit diambil sampai kuota                                               Disebut juga judgemental                                          syaratnya populasi tidak
+                                    convenience/haphazard                                                 diidentifikasi atau topik
+terpenuhi.                                                              sampling.                                                         banyak.
+                                    sampling.                                                             sensitif.
+
+
+
+ Contoh                              Contoh                              Contoh                            Contoh                          Contoh
+ 50 laki-laki 15–24, 50 laki-        Pengunjung layanan yang             Desa yang dinilai “lebih          Petani yang menerapkan          Kuesioner minat baca untuk
+ laki 25+, 50 perempuan 15–          datang selama periode               representatif” untuk survei       praktik budidaya tertentu;      seluruh pegawai sebuah
+ 24, 50 perempuan 25+.               pencacahan.                         pertanian.                        migran.                         instansi.
+
+
+
+
+                                ILUSTRASI SNOWBALL
+
+                                         D                                                 Batas penggunaan
+                                                 A responden awal
+                          B                                                                • Tidak dapat menggeneralisasi populasi dari data sampel
+                                                 B, C dirujuk oleh A
+                                          E                                                • Tingkat ketelitian (presisi) tidak dapat diukur
+         A                                       D–G dirujuk oleh B dan C
+                                                                                           • Voluntary sampling (hanya sukarelawan, mis. jajak pendapat online) juga
+                                          F      Berhenti saat informasi dinilai             termasuk kelompok ini
+                          C                      cukup.
+                                         G
+
+                                                                                                                                                                        21
+            MEMILIH METODE SAMPLING:
+            ALUR KEPUTUSAN
+                                                                                                                                      SINGLE STAGE · ELEMEN
+
+                                      Ya            Ada kerangka                Ya          Unit tersebar luas        Tidak
+           Hasil akan
+                                                    unit akhir yang                               / biaya                     Ada ukuran unit
+        digeneralisasi ke                                                                                                                                PPS
+                                                      lengkap &                                kunjungan                      (omzet, jumlah KK)
+           populasi?
+                                                        terkini?                                  tinggi?
+
+
+                                                                                                                              Ada kelompok yang
+                                                                                                                                                      Stratified
+                  Tidak                                      Tidak                                    Ya                      berpengaruh
+
+
+
+        NONPROBABILITAS                        MULTISTAGE + AREA FRAME                     CLUSTER / MULTISTAGE               Daftar dapat
+                                                                                                                                                     Systematic
+                                                                                                                              diurutkan
+
+                                                                                     • Kelompokkan unit menjadi
+• Purposive, quota, accidental,            • Pilih wilayah (SLS/desa) dulu
+                                                                                       klaster
+  snowball                                 • Listing/pemutakhiran, lalu pilih                                                 Tidak ada info
+                                                                                     • Tambahkan stratifikasi untuk                                      SRS
+• Tulis batas generalisasi di R.7.2          unit                                                                             tambahan
+                                                                                       presisi
+
+
+
+
+Dalam praktik metode dikombinasikan. Susenas: strata                                 Populasi kecil dan seluruhnya terjangkau? Pertimbangkan pencacahan
+perkotaan/perdesaan → PPS memilih SLS → systematic memilih rumah                     lengkap (sensus) atau kompilasi produk administrasi — tanpa sampling
+tangga.                                                                              error.
+
+
+
+                                                                                                                                                                   22
+     JUMLAH SAMPEL
+#4   & PENIMBANG
+          BERAPA JUMLAH SAMPEL
+          YANG DIPERLUKAN?
+                 FAKTOR PENENTU                               TIGA RUMUS UKURAN SAMPEL                                INDIKATOR JARANG
+
+                                                                                                                n menurut p (e = 10%, deff 2, r = 90%)
+1 · Presisi yang diinginkan = margin of error (MoE)
+Ditetapkan di awal sebagai target untuk menghitung n      1   Mengestimasi rata-rata
+                                                                                                             16.220
+
+                                                              Variabel kontinu: pengeluaran, produksi,
+       MoE absolut                   MoE relatif (e)
+                                                              harga. Butuh s dan x̄ dari survei
+                                                              sebelumnya.
+                              persen dari nilai
+ ± poin persen, sama                                                                                                  7.684
+                              indikator: batas e × p
+ untuk semua nilai p
+                              e = 10%: p 30% → ±3 poin;
+ ±3 poin → p 30%: 27–33%
+                              p 5% → ±0,5 poin
+                                                          2   Mengestimasi proporsi
+                                                                                                                                3.415
+                                                                                                                                          1.992
+                                                                                                                                                    854
+                                                              Persentase atau prevalensi. Butuh
+2 · Variasi populasi (s, p) → n lebih besar                   perkiraan awal p dari survei sebelumnya.
+                                                                                                               5%      10%      20%       30%       50%
+
+3 · Domain penyajian makin rinci → n lebih besar
+
+                                                          3   Berdasarkan RSE survei sebelumnya
+4 · Desain berklaster (multistage) → n × deff
+                                                                                                           • Tetapkan key indicator lebih dulu
+                                                                                                           • Bila lebih dari satu, pakai yang
+5 · Response rate rendah → n × 1/r                            Survei berulang: jumlah sampel periode t−1     proporsinya terendah
+                                                              diskalakan ke target RSE periode t.          • Hitung untuk setiap domain
+6 · Sumber daya: kompromi biaya dan presisi
+
+
+                                                                                                                                                          24
+       PENENTUAN UKURAN SAMPEL:
+       1 · MENGESTIMASI RATA-RATA
+                                                                                                               KAPAN DIPAKAI
+
+                            2
+                         𝑁 𝑍𝛼/21𝑠2
+           𝑛=     2   2     2
+                              × × 𝑑𝑒𝑓𝑓                                                    • Indikator berupa rata-rata atau total variabel kontinu
+              𝑁 𝑒𝑥 + 𝑍𝛼/2 𝑠    𝑟                                                          • Tersedia s dan x̄ dari survei sebelumnya, studi
+                                                                                            pendahuluan, atau sumber lain
+
+                                    KETERANGAN
+
+n      = jumlah minimum sampel yang diperlukan
+                                                                                                                   CONTOH
+N      = jumlah populasi
+
+Zα/2   = koefisien reliabilitas (tingkat kepercayaan 95% → Zα/2 = 1,96)
+
+s      = standard deviation (simpangan baku) variabel yang diteliti, dari survei
+         sebelumnya atau sumber lain yang relevan                                         Rata-rata pengeluaran per kapita sebulan
+       = rata-rata karakteristik yang diteliti, dari survei sebelumnya atau sumber lain   N = 50.000 RT; x̄ = Rp1.500.000; s = Rp900.000; e = 5%; Z =
+x̄                                                                                        1,96; deff 2; r = 90%
+         yang relevan
+                                                                                          e × x̄ = Rp75.000 → n₀ = 547,1
+e      = relative margin of error yang ditetapkan
+                                                                                          n = 547,1 × (1/0,9) × 2 = 1.216 rumah tangga
+deff   = design effect
+
+r      = antisipasi response rate
+
+
+
+                                                                                                                                                        25
+       PENENTUAN UKURAN SAMPEL:
+       2 · MENGESTIMASI PROPORSI
+                                                                                                                    KAPAN DIPAKAI
+
+                      2
+                   𝑁 𝑍𝛼/2 𝑝 1−𝑝1
+       𝑛=     2   2           × × 𝑑𝑒𝑓𝑓                                                        • Indikator berupa persentase, proporsi, atau prevalensi
+          𝑁 𝑒𝑝 + 𝑍𝛼/2 𝑝 1 − 𝑝  𝑟                                                              • Tersedia perkiraan awal p; bila disajikan per domain,
+                                                                                                hitung untuk tiap domain
+
+                                    KETERANGAN
+
+n      = jumlah minimum sampel yang diperlukan
+                                                                                                                        CONTOH
+N      = jumlah populasi
+
+Zα/2   = koefisien reliabilitas (tingkat kepercayaan 95% → Zα/2 = 1,96)
+
+p      = proporsi karakteristik yang diteliti, dari survei sebelumnya atau sumber lain yang
+         relevan                                                                              Persentase rumah tangga dengan akses sanitasi layak
+       = relative margin of error yang ditetapkan                                             N = 200.000 RT; p = 30%; e = 10% (±3 poin); Z = 1,96; deff 2;
+e                                                                                             r = 90%
+deff   = design effect                                                                        n₀ = 892,4
+       = antisipasi response rate                                                             n = 892,4 × (1/0,9) × 2 = 1.984 rumah tangga
+r
+
+
+
+
+                                                                                                                                                              26
+         PENENTUAN UKURAN SAMPEL:
+         3 · DARI RSE SURVEI SEBELUMNYA
+                                                                                                   KAPAN DIPAKAI
+
+                         2
+            𝑟𝑠𝑒𝑡−1                                                           • Survei berulang dengan desain yang sama
+         𝑚=                  × 𝑚𝑡−1                                          • RSE hasil periode sebelumnya tersedia untuk indikator
+             𝑟𝑠𝑒
+              ෦𝑡                                                               utama
+                                                                             • Asumsi: deff dan keragaman populasi tidak banyak
+                                                                               berubah
+                              KETERANGAN
+
+m          = jumlah sampel responden periode t                                                         CONTOH
+
+
+rset−1     = relative standard error dari hasil survei sebelumnya (periode
+             t−1)
+                                                                             Survei periode t−1
+                                                                             mt−1 = 2.000 responden; rset−1 = 12%; target r̃set = 10%
+r̃ set     = perkiraan (target) relative standard error periode t
+                                                                             m = (12/10)² × 2.000 = 2.880 responden
+                                                                             Menurunkan RSE dari 12% ke 10% butuh 44% sampel
+                                                                             tambahan; membagi dua RSE butuh sampel 4×.
+mt−1       = jumlah sampel survei sebelumnya (periode t−1)
+
+
+
+
+                                                                                                                                        27
+            MENGHITUNG JUMLAH SAMPEL:
+            LANGKAH PER DOMAIN
+ Skenario: estimasi persentase rumah tangga dengan akses sanitasi layak, disajikan untuk perkotaan dan perdesaan. Perkiraan awal p (mis. dari survei
+ sebelumnya) berbeda antardomain. MoE relatif e = 10% pada keyakinan 95%; deff 2,0; response rate r = 90%; 10 rumah tangga per SLS.
+
+
+
+                 Langkah                            Perkotaan                  Perdesaan                    MENGAPA PERDESAAN LEBIH BESAR?
+
+Populasi rumah tangga N                               120.000                    80.000
+
+Perkiraan awal p                                        40%                       20%        p perdesaan lebih kecil, sehingga MoE relatif 10% berarti
+                                                                                             batas absolut lebih ketat (±2 poin) — butuh sampel hampir
+                                                                                             3× perkotaan.
+MoE relatif e (batas e × p)                       10% (±4 poin)              10% (±2 poin)
+                                                                                             Memakai satu p untuk semua domain akan membuat
+① n₀ dengan rumus proporsi                             573,5                     1.507,7     salah satu domain kurang sampel.
+
+② × deff 2,0                                           1.147,0                   3.015,4
+
+③ × 1/r (r = 90%)                                      1.275                      3.351                       BANDINGKAN DENGAN SLOVIN
+
+④ ÷ 10 rumah tangga per SLS                           128 SLS                    336 SLS                              4.640
+
+                                                                                                                                   N = 200.000 rumah
+Rumah tangga sampel                                    1.280                     3.360                                             tangga, e = 5% → 400,
+                                                                                                    400                            tanpa domain, deff, dan
+                                                                                                                                   response rate.
+ Total: 128 + 336 = 464 SLS → 4.640 rumah tangga, dialokasikan sesuai hasil tiap domain.
+                                                                                                   Slovin         Rumus proporsi
+
+
+                                                                                                                                                             28
+          RUMUS SLOVIN
+          DAN CONTOH KASUS
+                 RUMUS                                   CONTOH KASUS                                n MENURUT UKURAN POPULASI
+
+
+                                          Survei kepuasan pengguna layanan;                                               388
+                                                                                                                                      399         400
+                                          populasi N = 12.000 pengguna per tahun.                              371
+          n = N / (1 + N·e2)
+                                                                                                    286
+
+                                               e = 5%                                    223
+
+
+n jumlah sampel                            12.000 / (1 + 12.000 × 0,05²)
+                                                                            388
+                                                                           responden
+N ukuran populasi                          = 12.000 / 31 = 387,1                               84         91         99         100         100         100
+e batas kesalahan (margin of error)
+absolut, mis. 0,05 = ±5 poin persen
+
+                                               e = 10%                                    500         1 rb      5 rb       12 rb      100 rb        1 jt
+
+
+                                           12.000 / (1 + 12.000 × 0,10²)
+                                                                            100                                 e = 5%     e = 10%
+                                                                           responden
+                                           = 12.000 / 121 = 99,2
+ Populer di skripsi dan survei instansi
+ karena hanya butuh N dan e — justru
+ itulah sumber kelemahannya.                                                           Berapa pun N, n tidak pernah melebihi 1/e² — 400 untuk e
+                                                                                       = 5%, 100 untuk e = 10%. Angka 100 dan 400 karena itu
+                                                                                       sering muncul di formulir.
+                                          Hasil dibulatkan ke atas.
+
+
+
+                                                                                                                                                              29
+          ASAL-USUL DAN SYARAT
+          PENGGUNAAN SLOVIN
+             SLOVIN ADALAH KASUS KHUSUS                                      SLOVIN HANYA TEPAT BILA…
+
+Rumus Cochran (proporsi, SRS)
+                                                  1    Tujuannya mengestimasi satu proporsi — bukan rata-rata atau total
+
+                      n₀ = z2 · p(1 − p) / e2
+                                                  2    Sampel dipilih secara SRS dari kerangka berukuran N yang diketahui
+
+Tetapkan z = 2 dan p = 0,5
+                                                  3    Tidak ada informasi awal tentang proporsi, sehingga dipakai p = 0,5
+                   n₀ = 4 × 0,25 / e2 = 1 / e2
+                                                  4    Tingkat keyakinan sekitar 95% (z = 2)
+Koreksi populasi terbatas
+
+                                                  5    e dimaknai sebagai MoE absolut (poin persen) — bukan α, bukan RSE
+                       n = n₀ / (1 + n₀/N)
+
+                                                  6    Hanya satu domain estimasi; tidak disajikan per wilayah atau kelompok
+Disederhanakan
+
+
+                       n = N / (1 + N·e2)         7    Nonrespons dan design effect tidak diperhitungkan
+
+
+                                                 Salah kaprah umum: e = 5% dibaca sebagai “tingkat signifikansi”.
+
+
+                                                                                                                               30
+           MENGAPA BPS TIDAK
+           MENGGUNAKAN SLOVIN
+                                                                                                                MoE absolut tidak cocok untuk
+   1    Desain BPS bukan SRS                             2       Tidak memakai informasi indikator         3
+                                                                                                                indikator kecil
+
+
+
+ Survei rumah tangga BPS bertahap dan                   p = 0,5 dan tanpa varians: dua populasi dengan
+                                                                                                         e = 5% untuk prevalensi 5% berarti selang 0–10%.
+ berklaster. Slovin mengabaikan deff, sehingga          N sama selalu mendapat n sama, walau
+                                                                                                         BPS memakai presisi relatif (RSE, relative MoE).
+ presisi nyata lebih buruk dari yang dijanjikan.        keragamannya berbeda.
+
+
+
+
+                                                                 Tidak memuat nonrespons dan unit
+   4    Tidak dihitung per domain                        5                                                 6    Hanya untuk proporsi
+                                                                 analisis
+
+
+
+ BPS menyajikan sampai kabupaten/kota;                  Rumus BPS memasukkan deff dan antisipasi         Variabel kontinu — pengeluaran, produksi, harga
+ jumlah sampel dihitung untuk setiap domain             response rate (r); unit analisis menentukan N    — membutuhkan varians dari data sebelumnya
+ penyajian lalu dialokasikan.                           dan p.                                           (rumus rata-rata: s dan x̄).
+
+
+
+
+                                                             Presisi relatif
+Pendekatan BPS           Indikator kunci & nilai awal
+                                                              (RSE/MoE)
+                                                                                    Deff & nonrespons    Hitung per domain          Alokasi ke strata
+
+
+
+                                                                                                                                                            31
+      SLOVIN VS PENDEKATAN BPS:
+      BUKTI ANGKA
+                        SAMPEL YANG DIBUTUHKAN                                                                PRESISI NYATA SLOVIN n = 400
+
+      rumah tangga, menurut nilai indikator kunci p (target relative MoE 10%)
+                                                                                               Indikator p           MoE nyata              Relative MoE
+
+
+                                                                                   16.220          50%               ±6,9 poin                  13,9%
+
+
+                                                                                                   30%               ±6,4 poin                  21,2%
+
+
+                                                                                                   20%               ±5,5 poin                  27,7%
+
+
+                                                                                                   10%                ±4,2 poin                 41,6%
+                                                                    7.684
+
+                                                                                                    5%                ±3,0 poin                 60,4%
+
+                                               3.415
+
+                         1.992
+      854
+400              400                  400                   400             400
+
+
+ p = 50%               30%                   20%                  10%             5%        Dengan deff 2, Slovin menjanjikan ±5 poin tetapi menghasilkan ±6,9
+                                                                                            poin. Untuk p ≤ 30%, relative MoE melewati batas 20% UN (2005).
+                             Slovin e = 5%         Rumus proporsi
+
+
+
+                                                                                                                                                                 32
+             MENGAPA DAN BAGAIMANA
+             SAMPLING WEIGHT DIHITUNG
+                          JIKA WEIGHTING DIABAIKAN                                                 DENGAN WEIGHTING YANG TEPAT
+
+
+
+                                                                                  • Tiap unit dikoreksi sesuai invers peluang pemilihannya
+  • Unit berpeluang terpilih tinggi “terlalu terwakili” dalam estimasi
+                                                                                  • Nonresponse dan noncoverage disesuaikan dengan realisasi
+  • Nonresponse yang tidak seimbang antarwilayah tidak terkoreksi
+                                                                                    lapangan
+  • Distribusi sampel menyimpang dari distribusi populasi
+                                                                                  • Kalibrasi menyelaraskan sampel dengan proyeksi populasi
+  • Hasil: estimasi bias, underestimate atau overestimate
+                                                                                  • Hasil: estimasi representatif dan dapat dipertanggungjawabkan
+
+
+
+Lima tahap penghitungan sampling weight
+
+              1                              2                                3                            4                             5
+
+                                       NONRESPONSE                       NONCOVERAGE
+       DESIGN WEIGHT                                                                                  CALIBRATION                    TRIMMING
+                                       ADJUSTMENT                         ADJUSTMENT
+
+
+    Invers overall sampling                                                                      Menyelaraskan sampel
+                                    Koreksi design weight         Kontrol estimasi jumlah                                      Mereduksi weight outlier
+   fraction; diturunkan dari                                                                      tertimbang dengan
+                                    berdasarkan realisasi         rumah tangga dengan                                         (mis. > 3 × median) tanpa
+     peluang terpilih di tiap                                                                      proyeksi penduduk
+                                   pencacahan SLS/EA dan          proyeksi rumah tangga                                       mengubah total populasi
+  tahap (sampling scheme                                                                         menurut umur dan jenis
+                                       rumah tangga.                bulan pencacahan.                                                yang diwakili.
+             table).                                                                              kelamin per wilayah.
+
+
+
+                                                                                                                                                          33
+               DARI SAMPLING SCHEME
+               KE DESIGN WEIGHT
+                               SAMPLING SCHEME TABLE — CONTOH DUA TAHAP                                                     CARA MEMBACA
+
+
+ Tahap              Unit       Populasi (N)   Sampel (n)     Metode     Peluang (p)     Fraksi f = n × p
+                                                                                                            Populasi & sampel: ukuran kerangka (N) dan unit
+    1       SLS / EA               20             2        Systematic      1/20          2 × 1/20 = 0,1     yang dipilih (n) di tiap tahap.
+                                                                                                            Metode & peluang:
+                                                                                                            SRS atau systematic peluang = 1/populasi (1/N);
+   2        Rumah tangga           80             10       Systematic      1/80        10 × 1/80 = 0,125    PPS peluang = proporsi ukuran (size).
+                                                                                                            Fraksi sampling: jumlah sampel × peluang.
+
+
+
+
+ Overall sampling fraction                       Design weight                          Artinya
+                                                                                                                        PENGGUNAAN WEIGHT
+             F = f 1 × f2                         DW = 1 / F                  1 rumah tangga sampel
+                                                                             mewakili 80 rumah tangga                         Ŷ = Σ whij · yhij
+        0,1 × 0,125 = 0,0125                    1 / 0,0125 = 80                       populasi
+                                                                                                                         Rasio = Ŷ ÷ estimasi total X
+
+
+                                                                                                            Final sampling weight menjadi faktor pengali saat
+R.5.5 formulir: fraksi sampel ditulis sebagai rumus tiap tahap, f = f1 × … × fi, bukan hanya angka akhir.   mengestimasi total, rasio, dan indikator lain yang
+Fraksi sampel berhubungan erat dengan penimbang.                                                            digeneralisasi ke populasi.
+
+
+
+                                                                                                                                                                 34
+           PENYESUAIAN BOBOT:
+           CONTOH ANGKA
+         NONRESPONSE ADJUSTMENT                            KALIBRASI                                            TRIMMING
+
+
+
+
+                                                                                                  Median bobot 100; batas atas 3 ×
+                                            Total tertimbang laki-laki 15–24 tahun
+  Di satu SLS ditargetkan 10 rumah                                                                median = 300.
+                                            di kabupaten 9.500; proyeksi
+  tangga; yang berhasil dicacah 8.                                                                Bobot ekstrem 420 dipangkas menjadi
+                                            penduduk 10.000.
+  Faktor = 10 / 8 = 1,25                                                                          300
+                                            Faktor = 10.000 / 9.500 = 1,053
+  Bobot: 80 × 1,25 = 100                                                                          Selisih dibagikan ulang agar total
+                                            Bobot: 100 × 1,053 = 105,3
+                                                                                                  tertimbang tetap.
+
+
+
+
+Perjalanan bobot satu rumah tangga
+
+
+
+         Design weight               Setelah nonrespons                       Setelah kalibrasi                      Final weight
+              80                           100                                    105,3                        dipakai untuk estimasi
+
+
+
+                                                                                                                                        35
+     KUALITAS
+#5   INDIKATOR
+            SUMBER KESALAHAN
+            DALAM SURVEI
+                                                                                                        ERROR DAN JUMLAH SAMPEL
+                                  Survey error
+
+
+
+         SAMPLING ERROR                          NONSAMPLING ERROR
+
+
+                                                                                 Error
+• Muncul karena data sampel
+                                          • Bersumber dari perencanaan,
+  dipakai untuk mengestimasi
+                                            pendataan lapangan, dan
+  populasi
+                                            pengolahan
+• Dapat dievaluasi secara
+                                          • Sulit dievaluasi secara statistik
+  statistik
+                                          • Berpotensi naik bila sampel
+• Mengecil bila sampel
+                                            makin besar
+  bertambah
+                                                                                                                Jumlah sampel →
+
+                                                                                               Sampling error     Nonsampling error      Total error
+
+
+Sampling bias                             Nonresponse bias
+Sebagian anggota populasi                 Responden berbeda secara
+berpeluang lebih kecil untuk terpilih.    bermakna dari nonresponden.           Kualitas survei membutuhkan keseimbangan keduanya, bukan hanya
+                                                                                memperbesar sampel. Error bersifat alamiah: tidak dapat dihilangkan, tetapi
+                                                                                dapat diminimalkan — pendataan lapangan yang baik adalah kuncinya.
+
+
+
+                                                                                                                                                              37
+           NONSAMPLING ERROR:
+           SUMBER DAN PENCEGAHAN
+          Jenis                                      Contoh                        Tahap GSBPM                           Cara meminimalkan
+
+                             Konsep yang dikumpulkan tidak sesuai tujuan atau
+Kesalahan spesifikasi                                                           Specify needs, Design    Telaah konsep dan definisi; rujuk standar
+                             indikator
+
+Kesalahan cakupan            Kerangka tidak lengkap, ganda, atau kedaluwarsa        Design, Build        Pemutakhiran kerangka sebelum penarikan sampel
+
+                             Unit menolak/tidak ditemui; pertanyaan tidak
+Nonrespons                                                                             Collect           Kunjungan ulang, penyesuaian bobot, imputasi
+                             dijawab
+
+                             Pertanyaan ambigu, ingatan responden, petugas                               Uji coba kuesioner, pelatihan petugas, reference
+Kesalahan pengukuran                                                               Design, Collect
+                             mengarahkan jawaban                                                         period jelas
+
+Kesalahan pengolahan         Salah entri, salah kode, editing keliru                  Process            Validasi CAPI, cek konsistensi, pengawasan
+
+
+Di formulir Romantik, upaya menekan nonsampling error terlihat pada:
+
+
+
+
+                  R.6.1                                     R.6.5                                R.6.6                                   R.7.1
+        Uji coba (pilot study)                        Pelatihan petugas            Metode pemeriksaan kualitas                   Tahapan pengolahan
+
+
+
+
+                                                                                                                                                            38
+         APA ITU
+         SAMPLING ERROR?
+           SATU POPULASI, BANYAK SAMPEL                                           DISTRIBUSI SAMPLING p̂ (p = 30%)
+
+                                  Sampel 1 → p̂ = 27%
+
+     Populasi
+                                  Sampel 2 → p̂ = 33%
+     p = 30%
+
+                                  Sampel 3 → p̂ = 29%
+
+                                    … dan seterusnya
+
+
+
+
+• Tiap sampel menghasilkan estimasi yang berbeda dari
+  parameter
+                                                            10% 12% 14% 16% 18% 20% 22% 24% 26% 28% 30% 32% 34% 36% 38% 40% 42% 44% 46% 48% 50%
+• Sebaran estimasi dari seluruh kemungkinan sampel =
+  distribusi sampling                                                                          Estimasi p̂ dari sampel
+
+• Simpangan baku distribusi itu = standard error, ukuran                            n = 50 (SE 6,5 poin)         n = 400 (SE 2,3 poin)
+  sampling error
+• Dapat diukur dari satu sampel — bila sampel dipilih
+  secara probabilitas
+                                                           Makin besar sampel, estimasi makin rapat di sekitar nilai populasi — sampling error
+                                                           mengecil.
+
+
+
+                                                                                                                                                  39
+            UKURAN
+            SAMPLING ERROR
+                                                               Relative Standard Error
+                                                              (RSE) atau Coefficient of
+          VARIANS                STANDARD ERROR                    Variation (CV)          MARGIN OF ERROR             SELANG KEPERCAYAAN
+
+
+
+
+ V(p̂) = p(1−p)/n × (1 − n/N)        SE = √V                  RSE = SE / estimasi × 100%      MoE = z × SE                 estimasi ± MoE
+
+
+
+
+                                skala sama dengan
+    untuk proporsi, SRS                                             presisi relatif        z = 1,96 untuk 95%          rentang nilai populasi
+                                      estimasi
+
+
+
+
+Design effect                                     Kaitan antarukuran                             Catatan RSE
+deff = V(desain) / V(SRS)                         Pada 95%: RSE ≈ MoE relatif / 1,96             RSE hanya mengukur varians, tidak
+n efektif = n / deff — sampel klaster             Konvensi buku: SE indikator kunci ≤ 5%         mengukur bias.
+berukuran n setara SRS berukuran n/deff.          estimasi, setara relative MoE 10%.             Tidak berguna untuk estimasi yang bisa nol
+                                                                                                 atau negatif, mis. perubahan antarwaktu.
+
+
+
+
+                                                                                                                                                40
+           PRESISI, AKURASI,
+           DAN EFISIENSI
+                                                                                            PRESISI VS AKURASI
+                  Diukur dari besarnya varians
+    PRESISI       sampling. Makin kecil varians,
+                  makin precise estimatornya.
+
+
+
+
+                  Diukur dari selisih nilai estimasi
+   AKURASI        dengan nilai sebenarnya (bias).
+                  Makin kecil selisih, makin akurat.
+
+
+
+
+                  Diukur dari Mean Square Error
+   EFISIENSI      (MSE). Makin kecil MSE, makin
+                  efisien estimatornya.
+
+
+
+
+               MSE = Varians + Bias2
+                                                        Presisi tinggi belum tentu akurat: estimasi bisa konsisten, tetapi meleset dari nilai sebenarnya
+efisiensi menggabungkan presisi (varians) dan akurasi                                            bila ada bias.
+                      (bias)
+
+
+                                                                                                                                                           41
+          RELATIVE STANDARD ERROR
+          DAN STANDAR KUALITAS
+                         RSE                                                          AMBANG KELAYAKAN INDIKATOR
+
+
+                                                        ABS                                < 25%                   25–50%                   > 50%
+           RSE = (SE ÷ estimasi) × 100%                 berdasarkan RSE
+                                                                                     andal untuk sebagian    gunakan dengan hati-
+                                                                                                                                       terlalu tidak andal
+                                                                                       besar keperluan               hati
+
+
+
+                                                        Statistics Canada                  < 16,6%               16,6–33,3%                > 33,3%
+                                                                                         andal untuk
+                                                        berdasarkan CV                                         disertai peringatan        tidak andal
+                                                                                      penggunaan umum
+• Ukuran relatif dari estimasi sampling error
+  terhadap karakteristik yang diukur
+• Dapat membandingkan presisi estimasi yang                                                5–10%
+  skalanya berbeda; standard error tidak                UN (2005)                      disarankan untuk
+                                                                                                                    12–15%                   20%
+                                                        relative MoE                                         bila anggaran terbatas    batas maksimum
+                                                                                        indikator utama
+• Makin kecil RSE, makin baik presisi hasil estimasi
+
+
+                                                        Hubungan keduanya pada selang kepercayaan 95%: RSE = 0,5 × MoE. Isian R.5.6 perlu menyebut
+                                                        ukuran yang dipakai (RSE, MoE, atau α).
+
+
+ Contoh: estimasi jumlah penduduk Jawa Timur
+ Survei A: RSE 5% · Survei B: RSE 2% → Survei B lebih
+ presisi.                                               Praktik BPS: publikasi indikator menyertakan ukuran sampling error (antara lain RSE), dan Quality
+                                                        Gates diterapkan sejak perencanaan, pelaksanaan lapangan, hingga analisis.
+
+
+
+                                                                                                                                                             42
+               MARGIN OF ERROR VS RSE:
+               RENCANA VS EVALUASI
+                                                                                                                                          CONTOH
+        Aspek                     MoE (margin of error)                    RSE (relative standard error)
+
+                         Awal — fase Design, saat menghitung        Akhir — setelah data diolah, bobot dan
+Kapan
+                         jumlah sampel                              estimasi dihitung                                  Awal
+                                                                                                                       Target relative MoE 10% → setara RSE ≈ 10% ÷ 1,96
+                                                                                                                       = 5,1%
+Sifat                    Target presisi (asumsi)                    Presisi nyata hasil survei
+
+
+Bentuk                   Absolut (± poin) atau relatif (% dari p)   SE ÷ estimasi × 100%
+                                                                                                                       Akhir
+                         p perkiraan awal, Z, deff, dan response    Data sampel dan desain: strata, PSU,               Deff nyata 3,0 (asumsi 2,0) → RSE nyata ≈ 5,1% ×
+Dasar hitung                                                                                                           √(3/2) = 6,2%
+                         rate yang diasumsikan                      bobot (deff nyata)
+
+                                                                    Menilai kelayakan indikator untuk
+Dipakai untuk            Menentukan n (R.5.9)
+                                                                    dipublikasikan
+                                                                                                                       Evaluasi
+                                                                    R.5.6 = perkiraan RSE dari rancangan; RSE          Masih layak (< 25% ABS), tetapi di bawah target
+Di formulir              Dasar R.5.9
+                                                                    nyata menyertai hasil                              → deff 3,0 jadi masukan desain berikutnya
+
+
+
+
+              2 Design                             4 Collect                       5 Process                       6 Analyse                         8 Evaluate
+                                                                                                                                                  deff nyata → survei
+    tetapkan MoE → hitung n                 pencacahan lapangan                bobot, estimasi, SE           RSE → layak dipublikasi?
+                                                                                                                                                       berikutnya
+
+
+                                                                                                                                                                           43
+            CONTOH MENGHITUNG
+            SAMPLING ERROR
+ Data: sampel n = 400 rumah tangga; 120 di antaranya memiliki karakteristik X → p̂ = 120 / 400 = 30%.
+
+
+                                                                                                                    SELANG KEPERCAYAAN 95%
+       Ukuran                  SRS (N besar)            Klaster, deff = 2        SRS, N = 2.000 (FPC)
+                                                                                                           SRS
+
+                          √(0,3 × 0,7 / 400) = 2,29                            2,29 × √(1 − 400/2.000) =
+Standard error                                        2,29 × √2 = 3,24 poin
+                                    poin                                               2,05 poin
+
+                                                                                                           deff 2
+RSE                           2,29 / 30 = 7,6%               10,8%                       6,8%
+
+
+MoE 95%                    1,96 × 2,29 = ±4,5 poin         ±6,4 poin                   ±4,0 poin
+                                                                                                           FPC
+Selang kepercayaan
+                              25,5% – 34,5%              23,6% – 36,4%              26,0% – 34,0%
+95%
+
+
+
+                                                                                                           20%      25%      30%      35%    40%
+ Bacaannya
+ Dengan n yang sama, desain berklaster (deff 2) memberi presisi setara SRS n efektif = 200. Karena itu
+ jumlah sampel survei rumah tangga dikalikan deff saat perencanaan.
+
+
+
+                                                                                                                                                   44
+         DESIGN EFFECT
+         (DEFF)
+                  DEFINISI                                  SIMULASI DEFF                                  MENEKAN DEFF
+
+                                                                        n efektif dari
+           deff = V(desain) / V(SRS)           m        ρ        deff
+                                                                            1.000
+                                                                                                 600 × 20                     400 × 30
+                                                                                                  deff 1,95                    deff 2,45
+                                               10     0,05       1,45       690                n efektif 6.154              n efektif 4.898
+             deff = 1 + (m − 1)·ρ
+                                               10      0,10      1,90       526
+                                                                                         12.000 rumah tangga, ρ = 0,05: lebih baik banyak klaster
+                                                                                                                 kecil.
+
+                                               20     0,05       1,95        513
+
+m rata-rata rumah tangga per klaster
+ρ rate of homogeneity: kemiripan unit dalam    30     0,05       2,45       408
+klaster                                                                                  • Gunakan klaster sebanyak mungkin
+deft = √deff dilaporkan di dokumentasi         20      0,10      2,90       345          • Gunakan klaster berukuran kecil
+survei
+                                                                                         • Jaga ukuran klaster seragam
+Stratifikasi menurunkan varians sedikit;
+klaster menaikkan cukup banyak                                                           • Pilih rumah tangga secara sistematik di
+                                                                                           seluruh klaster, bukan satu segmen
+Deff baru diketahui setelah survei → pakai                                                 berdekatan
+deff survei serupa, atau 2,0                  Klaster makin besar dan makin homogen
+                                              → deff naik → informasi efektif turun.
+
+
+
+
+                                                                                                                                                    45
+           FAKTOR YANG MEMENGARUHI
+           SAMPLING ERROR
+             MoE 95% MENURUT UKURAN SAMPEL                                                      ARAH PENGARUH
+                                                                   Faktor                                       Sampling error
+
+    13,9
+                                                                   Ukuran sampel bertambah                            ↓
+
+               9,8                                                 Populasi lebih beragam                             ↑
+
+                          6,9                                      Indikator jarang (proporsi kecil)                ↑ RSE
+
+                                        4,9
+                                                    3,5            Stratifikasi yang efektif                          ↓
+                                                           2,5
+
+                                                                   Klaster besar dan homogen                          ↑
+
+    50         100        200           400         800    1.600   Variasi bobot besar                                ↑
+                     Jumlah sampel (SRS, p = 50%)
+
+                                                                   Fraksi sampel besar (FPC)                          ↓
+Sampel 4× lebih besar hanya membuat MoE 2× lebih kecil —
+tambahan sampel makin tidak efisien.                               Domain penyajian lebih rinci                       ↑
+
+
+
+                                                                                                                                 46
+             MENGISI R.5.6
+             PERKIRAAN SAMPLING ERROR
+                               KURANG TEPAT                                                              LEBIH TEPAT
+
+
+  “10%”                         Ukuran apa? Variabel apa? Tingkat apa?
+
+                                                                                 “RSE estimasi persentase rumah tangga dengan akses
+                                α adalah tingkat signifikansi, bukan sampling
+  “α = 5%”                      error                                            sanitasi layak (perkiraan 40% di perkotaan, 20% di
+                                                                                 perdesaan) untuk perkotaan dan perdesaan masing-
+                                                                                 masing diperkirakan ≤ 5,1% (relative MoE 10% pada tingkat
+  “5% (rumus Slovin)”           MoE absolut asumsi Slovin, bukan hasil desain    keyakinan 95%), dengan asumsi deff 2,0 dan nonrespons
+                                                                                 10%.”
+
+  Diisi pada nonprobabilitas    R.5.6 dilewati untuk kode 2
+
+
+
+Enam unsur isian R.5.6 yang lengkap
+
+
+          Ukuran               Variabel utama                     Tingkat          Keyakinan                Asumsi                  Sumber
+    RSE, MoE, atau SE           indikator kunci               domain penyajian      mis. 95%             deff, nonrespons     survei lalu / hitungan
+
+
+
+
+                                                                                                                                                       48
+     DESAIN SURVEI
+#6   BPS
+          PRINSIP
+          DESAIN SURVEI BPS
+                                                        Mengacu pedoman internasional dan best
+     Penentuan metodologi dilakukan terpusat di
+                                                        practice NSO: UNSD (rumah tangga), ILO            Jumlah sampel dihitung dari level estimasi
+1    BPS RI (Direktorat Metodologi Statistik dan   2                                                  3
+                                                        (ketenagakerjaan), IMF (harga), SNA               dan kualitas indikator yang diharapkan
+     Sains Data)
+                                                        (PDB/PDRB)
+
+
+
+       PROBABILITY VS NONPROBABILITY                        MULTISTAGE VS SINGLE STAGE                            CLUSTER VS ELEMENT
+
+
+Indikator BPS menggambarkan tingkat nasional,      Pertimbangan: ketersediaan sampling frame,
+                                                                                                      Bergantung ketersediaan sampling frame sampai
+provinsi, atau kabupaten/kota → kebanyakan         efisiensi sampling, beban kerja petugas, dan
+                                                                                                      unit sampling terakhir (USU).
+survei memakai probability sampling.               anggaran.
+
+
+
+                                                   Multistage
+Probability                                                                                           Cluster
+                                                   Dari PSU sampai USU; survei rumah tangga
+Berbasis peluang, butuh sampling frame,                                                               Unit sampling berupa kumpulan elemen, mis. SLS
+                                                   seperti Susenas dan Survei IMK/ Survei di sektor
+digeneralisasi dengan sampling weight.                                                                berisi rumah tangga.
+                                                   pertanian.
+
+
+
+
+Nonprobability                                     Single stage                                       Element
+Mis. Survei Wisatawan Mancanegara (Passenger       Langsung ke elemen di kabupaten/kota sampel;       Unit sampling berupa elemen:
+Exit Survey); bergantung ketersediaan frame.       mis. Survei Perdagangan dalam negeri.              perusahaan/usaha, individu.
+
+
+
+
+                                                                                                                                                       50
+         KERANGKA SAMPEL DAN
+         TRANSFORMASI DIGITAL BPS
+                            KERANGKA SAMPEL BPS                                                           TEKNOLOGI DALAM SURVEI
+
+
+
+  Sensus Penduduk                Sensus Pertanian                Sensus Ekonomi            Metodologi sampling
+ keluarga/rumah tangga,       perusahaan, usaha, rumah           perusahaan/usaha          Mobile Positioning Data (MPD) untuk statistik pariwisata,
+       individu, dan            tangga, individu sektor       nonpertanian → Statistical   komuter, dan metropolitan sampling area; citra satelit pada
+     karakteristiknya                pertanian                 Business Register (SBR)
+                                                                                           Survei Kerangka Sampel Area untuk produksi jagung.
+
+
+
+
+                          Satuan Lingkungan Setempat (SLS) dibentuk berdasarkan SLS
+Wilayah kerja statistik   dengan muatan keluarga tertentu; menjadi dasar beban kerja       Pengumpulan data
+                          petugas survei rumah tangga.                                     PAPI, CAPI, dan CAWI; platform FASIH untuk manajemen survei
+                                                                                           dan e-kuesioner.
+
+
+
+Master Sampling Frame     Sebesar 40% dari populasi SLS; dasar penarikan sampel survei     Monitoring & evaluasi
+                          rumah tangga selama 10 tahun setelah Sensus Penduduk.            Dashboard pemantauan pendataan lapangan.
+
+
+
+
+                          Dilakukan di wilayah terpilih sebelum penarikan sampel:
+                                                                                           Pengolahan
+    Pemutakhiran                                                                           Pemilihan sampel terkomputerisasi dan dynamic weighting.
+                          pindah keluar, pindah masuk, bukan cakupan.
+
+
+
+
+                                                                                                                                                         51
+             STUDI KASUS:
+             SUSENAS MARET 2026
+                                                                                                 RANCANGAN DUA TAHAP
+    356.000                   35.600                  514 & 38
+                                                     kabupaten/kota &
+ rumah tangga sampel         SLS/EA sampel                                                  • 50% EA SLS dipilih PPS-systematic dengan size jumlah KK →
+                                                         provinsi
+                                                                                              Master Sampling Frame
+                                                                           Tahap 1          • Independen antara strata perkotaan/perdesaan (explicit) di
+                                                                            EA SLS            tiap kabupaten/kota
+                                                                                            • Diurutkan menurut strata kesejahteraan dan lapangan usaha
+                                                                                              (implicit)
+
+
+
+
+                                                                                            • 10 rumah tangga per EA SLS secara systematic
+                                                                           Tahap 2
+                                                                                            • Implicit strata: pendidikan kepala rumah tangga; daftar hasil
+                                                                         Rumah tangga
+                                                                                              pemutakhiran
+
+
+
+
+• Dilaksanakan di seluruh kabupaten/kota di Indonesia
+                                                                                           F = ngh · (Xghi / Xgh) × (n′gh / ngh) × (m / Mghi)
+• Estimasi disajikan pada level kabupaten/kota, provinsi, dan nasional
+• Sumber utama data kemiskinan, sosial, dan demografi                      Design weight = 1/F — perkalian fraksi sampling dari seluruh tahap pemilihan
+                                                                                                              sampel.
+
+
+
+                                                                                                                                                              52
+              STUDI KASUS:
+              PASSENGER EXIT SURVEY 2027
+                                                                                                     QUOTA SAMPLING
+       72.947                           55                26
+                                                                      Dasar kuota              Data Imigrasi, Kementerian Imigrasi dan Pemasyarakatan
+      sampel 2027                 domain negara        pintu keluar
+                                                                      Domain estimasi          Negara asal wisatawan mancanegara
+
+
+                                                                                               Minimum sampel per negara dialokasikan dengan power
+                                                                      Mekanisme kuota          allocation → kombinasi negara asal × pintu × bulan.
+                                                                                               Wisman dan non-wisman dihitung terpisah.
+
+
+                                                                                               Petugas memilih responden saat keberangkatan; penolak
+                                                                      Pendataan lapangan
+                                                                                               diganti
+
+
+                                                                                               Dipindah ke bulan berikutnya, atau ke negara lain pada
+                                                                      Kuota tak terpenuhi
+                                                                                               region asal yang sama di bulan yang sama
+Titik = pintu survei; ukuran sebanding jumlah sampel
+
+
+                                                                                          ESTIMASI & PEMBOBOTAN NONPROBABILITAS
+  Mengapa quota sampling?
+  Tidak ada daftar wisatawan yang akan keluar dari Indonesia untuk         Kalibrasi / post-
+  dipilih, dan mereka hanya bisa ditemui di pintu keberangkatan                                        Weight trimming            Quasi-randomisasi
+                                                                             stratifikasi
+  internasional.
+
+
+
+                                                                                                                                                        53
+     CONTOH KASUS
+#7   REKOMENDASI TERBIT
+               DARI KONSEP KE FORMULIR:
+               BLOK V DESAIN SAMPEL
+                                                                                                      KODE 1 · PROBABILITAS
+
+                                                                                                R.5.3A — SRS, systematic, stratified, cluster, PPS                     Semua survei
+
+
+                                                                                                      R.5.4              R.5.5              R.5.6                           R.5.7
+                                                                                                    Kerangka                                                            Unit sampel
+                                                                                                                     Fraksi sampel     Sampling error
+                                                                                                     sampel
+        Sampul                             R.5.1                             R.5.2
+  Cara pengumpulan                   Jenis rancangan:                 Metode pemilihan
+    data = Survei?                  single / multi stage            sampel tahap terakhir                                                                                   R.5.8
+                                                                                                                                                                       Unit observasi
+
+ Bukan survei → Blok V
+                                                                                                      KODE 2 · NONPROBABILITAS
+      tidak diisi
+                                                                                                R.5.3B — quota, accidental, purposive, snowball,                            R.5.9
+                                                                                                saturation                                                           Jumlah responden
+
+
+                                                                                                R.5.4–5.6 dilewati (tidak diisi)
+
+
+
+Materi yang menjadi bekal memeriksa tiap rincian
+
+
+ #2 Konsep dasar                                   #3 Metode sampling                         #4 Jumlah sampel & penimbang                       #5 Kualitas indikator
+ R.5.4 kerangka sampel · R.5.7 unit sampel ·       R.5.1 jenis rancangan · R.5.2–5.3 metode   R.5.5 fraksi sampel · R.5.9 jumlah                 R.5.6 perkiraan sampling error variabel
+ R.5.8 unit observasi                              pemilihan sampel                           responden                                          utama
+
+
+
+                                                                                                                                                                                           55
+            DELAPAN CONTOH
+            REKOMENDASI TERBIT
+#                      Kegiatan dan penyelenggara                                  Cara            R.5.1               R.5.2–5.3 Metode                     R.5.7 Unit sampel     R.5.9
+
+    Survei Penilaian Risiko Kesehatan Lingkungan 2026 — Dinas
+1                                                                                  Survei       Multi stage    Probabilitas · Systematic               Rumah tangga               3.120
+    Kesehatan, Kab. Lima Puluh Kota
+
+    Survei Harga Satuan Pokok Sektor Konstruksi 2026 — Dinas PUPR, Kab.
+2                                                                                  Survei       Single stage   Probabilitas · SRS                      Toko material konstruksi   100
+    Belitung
+
+                                                                                                                                                       Pengguna layanan
+3   Survei Kepuasan Masyarakat 2027 — Disdukcapil Kab. Kutai Timur                 Survei            —         Nonprobabilitas · Accidental                                       250
+                                                                                                                                                       adminduk
+
+    Survei Kualitas Lingkungan Hidup 2027 — Dinas Lingkungan Hidup, Kab.
+4                                                                                  Survei       Single stage   Nonprobabilitas · Purposive             Sampel air, udara, lahan    20
+    Karanganyar
+
+    Survei Statistik Pertanian Hortikultura 2027 — Dinas KPPP Kab.
+5                                                                                  Survei       Single stage   Nonprobabilitas · —                     Petani hortikultura        100
+    Temanggung
+
+    Survei Pendataan Rumah Tidak Layak Huni 2026 — Kab. Padang
+6                                                                                  Survei       Single stage   Nonprobabilitas · Snowball              Rumah tangga                50
+    Pariaman
+
+    Kompilasi Data Penyediaan Layanan TIK 2027 — Diskominfo Kab.
+7                                                                               Kompromin                                              Blok V tidak diisi
+    Pamekasan
+
+    Kompilasi Data Statistik Pertanian Hortikultura 2027 — Dinas Pertanian
+8                                                                               Kompromin                                              Blok V tidak diisi
+    dan KP Kab. Tegal
+
+
+2 survei probabilitas                                                4 survei nonprobabilitas                                       2 kompilasi produk administrasi
+Mengisi R.5.4–5.6; hasil dapat digeneralisasi.                       R.5.4–5.6 dilewati; hasil menggambarkan responden.             Tanpa pemilihan sampel; Blok V tidak diisi.
+
+                                                                                                                                                                                          56
+          KASUS 1 · PROBABILITAS
+          RISIKO KESEHATAN LINGKUNGAN
+             PROFIL KEGIATAN                                     ISIAN BLOK V                                 YANG DAPAT DIPELAJARI
+
+               Studi EHRA 2026                Rincian          Uraian                   Isian
+                                                                                                  • Alur isian probabilitas lengkap: R.5.3A lalu R.5.4–
+Penyelenggara: Dinas Kesehatan, Kab.           R.5.1    Jenis rancangan         Multi stage         5.6
+Lima Puluh Kota, Sumatera Barat
+                                                                                                  • Multi stage + systematic + list frame rumah
+Terbit: 22 Oktober 2026 · V-26.1308.003                 Metode tahap            Sampel              tangga: pola umum survei rumah tangga
+                                               R.5.2
+                                                        terakhir                probabilitas
+                                                                                                  • Beban 3.120 ÷ 79 ≈ 40 rumah tangga per
+Tujuan: gambaran kondisi fasilitas sanitasi                                                         pencacah dalam 9 hari
+dan perilaku berisiko di tingkat kabupaten                                      Systematic
+sampai desa/kelurahan (studi EHRA)             R.5.3    Metode
+                                                                                random sampling
+Desain kegiatan: dua tahunan, cross
+sectional; wawancara dan pengamatan            R.5.4    Kerangka sampel         List frame
+dengan PAPI                                                                                                        BAHAN DISKUSI
+                                               R.5.5    Fraksi sampel           0,5%
+Lapangan: 27 November–5 Desember
+2026; 27 pengawas dan 79 pencacah
+                                                                                — (terpotong di
+Penyajian: kabupaten/kota (R.7.4)              R.5.6    Sampling error
+                                                                                cetakan)          • R.5.5 hanya angka akhir. Untuk multi stage,
+                                                                                                    bagaimana rumus f = f1 × f2?
+                                               R.5.7    Unit sampel             Rumah tangga      • Cek f × N = n: 3.120 ÷ 0,5% = 624.000 rumah
+                                                                                                    tangga. Sesuaikah dengan populasi pada
+                                               R.5.8    Unit observasi          Rumah tangga        kerangka?
+                                                                                                  • Tujuan sampai desa/kelurahan, penyajian
+                                               R.5.9    Jumlah responden        3.120
+                                                                                                    kabupaten: cukupkah sampel per desa?
+
+
+
+
+                                                                                                                                                          57
+          KASUS 2 · PROBABILITAS
+          HARGA SATUAN POKOK KONSTRUKSI
+             PROFIL KEGIATAN                                       ISIAN BLOK V                                        YANG DAPAT DIPELAJARI
+
+             Survei harga · usaha             Rincian              Uraian                 Isian
+
+                                                                                                           • Single stage SRS menuntut daftar lengkap toko
+Penyelenggara: Dinas Pekerjaan Umum             R.5.1     Jenis rancangan         Single stage               sebagai list frame
+dan Perumahan Rakyat, Kab. Belitung
+                                                                                                           • Unit sampel = unit observasi = toko; unit
+Terbit: 19 Oktober 2026 · V-26.1902.004         R.5.2     Metode tahap terakhir   Sampel probabilitas        analisis usaha/perusahaan
+                                                                                                           • Survei harga: variabel utama berupa rata-rata
+Tujuan: menyusun acuan harga satuan                                               Simple random              harga per jenis barang
+resmi pemerintah kabupaten sebagai              R.5.3     Metode
+                                                                                  sampling
+dasar HPS/RAB
+Variabel: harga satuan material konstruksi;                                       Terbaca: “Toko
+harga sewa peralatan konstruksi                           Kerangka dan fraksi     material konstruksi di
+                                              R.5.4–5.5
+                                                          sampel                  seluruh kecamatan
+                                                                                  di Kab. Belitung”                        BAHAN DISKUSI
+Desain kegiatan: tahunan, cross sectional;
+wawancara dan isi sendiri (PAPI, CAWI);
+ada uji coba                                    R.5.6     Sampling error          10%
+
+Petugas: 3 pengawas dan 5 pencacah ·
+penyajian kabupaten/kota                        R.5.7     Unit sampel
+                                                                                  Toko material            • R.5.5 semestinya fraksi f = n/N. Berapa N toko
+                                                                                  konstruksi                 material pada kerangka?
+                                                                                                           • “10%” itu RSE, MoE, atau α? Untuk variabel utama
+                                                                                  Toko material
+                                                R.5.8     Unit observasi
+                                                                                  konstruksi
+                                                                                                             yang mana?
+                                                                                                           • n = 100 dan “10%”: pola Slovin e = 10%? Bila ya,
+                                                R.5.9     Jumlah responden        100                        asumsinya perlu dicek
+
+
+
+
+                                                                                                                                                                58
+         KASUS 3 · NONPROBABILITAS
+         SURVEI KEPUASAN MASYARAKAT
+            PROFIL KEGIATAN                                   ISIAN BLOK V                                      YANG DAPAT DIPELAJARI
+
+      Survei kepuasan · layanan publik   Rincian            Uraian                   Isian
+                                                                                                     • Pola khas SKM: responden adalah pengguna
+Penyelenggara: Dinas Kependudukan dan      R.5.1     Jenis rancangan
+                                                                             — (terpotong di           yang datang selama periode survei
+Pencatatan Sipil, Kab. Kutai Timur,                                          cetakan)
+                                                                                                     • R.5.4–5.6 kosong — benar untuk
+Kalimantan Timur                                                                                       nonprobabilitas
+                                                     Metode tahap            Nonprobabilitas
+Terbit: 10 November 2026                   R.5.2
+                                                     terakhir                (tersirat dari R.5.3)   • Unit analisis penyelenggara layanan, bukan
+                                                                                                       responden
+Tujuan: mengetahui tingkat kepuasan
+masyarakat terhadap kinerja pelayanan      R.5.3     Metode
+                                                                             Accidental
+administrasi kependudukan                                                    sampling
+
+Desain kegiatan: triwulanan, cross                   Kerangka, fraksi,
+sectional; responden mengisi kuesioner   R.5.4–5.6
+                                                     sampling error
+                                                                             Tidak diisi                             BAHAN DISKUSI
+sendiri (CAPI, CAWI)
+Petugas: 1 pengawas dan 1 pencacah         R.5.7     Unit sampel
+                                                                             Pengguna layanan
+(SMA/SMK)                                                                    adminduk
+
+Unit analisis: penyelenggara layanan ·                                                               • Bolehkah hasil disebut kepuasan seluruh
+                                                                             Pengguna layanan          pengguna layanan?
+penyajian kabupaten/kota                   R.5.8     Unit observasi
+                                                                             adminduk
+                                                                                                     • 250 per triwulan atau setahun? Dibagi ke jenis
+                                                                                                       layanan bagaimana?
+                                           R.5.9     Jumlah responden        250
+                                                                                                     • Bila ingin inferensia: systematic dari nomor
+                                                                                                       antrean harian?
+
+
+
+
+                                                                                                                                                        59
+          KASUS 4 · NONPROBABILITAS
+          KUALITAS LINGKUNGAN HIDUP
+              PROFIL KEGIATAN                                     ISIAN BLOK V                                   YANG DAPAT DIPELAJARI
+
+        Indeks lingkungan · titik pantau     Rincian            Uraian                   Isian
+                                                                                                      • Unit sampel tidak selalu orang: di sini
+Penyelenggara: Dinas Lingkungan Hidup,         R.5.1     Jenis rancangan         Single stage           titik/contoh air, udara, lahan
+Kab. Karanganyar, Jawa Tengah
+                                                                                                      • Purposive lazim untuk titik pantau tetap yang
+Terbit: 4 November 2026 · V-26.3313.001                  Metode tahap            Sampel                 diukur berulang (panel)
+                                               R.5.2
+                                                         terakhir                nonprobabilitas
+                                                                                                      • Nilai indeks dihitung untuk wilayah, bukan untuk
+Tujuan: analisis nilai indeks kualitas air                                                              responden
+(IKA), udara (IKU), dan lahan (IKL) Kab.                                         Purposive
+Karanganyar                                    R.5.3     Metode
+                                                                                 sampling
+Desain kegiatan: tahunan, longitudinal
+panel; pengamatan dengan alat ukur dan                   Kerangka, fraksi,
+                                             R.5.4–5.6                           Tidak diisi
+                                                         sampling error                                               BAHAN DISKUSI
+data sekunder
+Lapangan: 1 Juli–31 Desember 2027                                                Sampel air, udara,
+                                               R.5.7     Unit sampel
+                                                                                 dan lahan
+Unit analisis: wilayah
+                                                                                 — (tidak tampak di
+                                               R.5.8     Unit observasi
+                                                                                 cetakan)
+                                                                                                      • Apa kriteria pemilihan 20 titik? Nilai indeks
+                                                                                                        bergantung pada pilihan titik
+                                               R.5.9     Jumlah responden        20
+                                                                                                      • “Jumlah responden” 20: jumlah titik ukur atau
+                                                                                                        pemberi data?
+                                                                                                      • R.5.8 unit observasi perlu dilengkapi
+
+
+
+
+                                                                                                                                                           60
+          KASUS 5 · NONPROBABILITAS
+          STATISTIK HORTIKULTURA
+             PROFIL KEGIATAN                                   ISIAN BLOK V                                    YANG DAPAT DIPELAJARI
+
+          Pertanian · estimasi total      Rincian            Uraian                   Isian
+                                                                                                    • Tujuan berupa total (luas, produksi) menuntut
+Penyelenggara: Dinas Ketahanan Pangan,      R.5.1     Jenis rancangan         Single stage            estimasi populasi
+Pertanian dan Perikanan, Kab.
+                                                                                                    • Tujuan menyebut kecamatan, tetapi R.7.4
+Temanggung                                            Metode tahap            Sampel                  kabupaten — perlu diselaraskan
+                                            R.5.2
+Terbit: 31 Oktober 2026 · V-26.3323.004               terakhir                nonprobabilitas
+                                                                                                    • Bandingkan dengan Kasus 8 (Tegal) yang
+                                                                                                      memakai kompilasi laporan
+Tujuan: data luas/jumlah tanaman,                                             — (terpotong di
+produksi, dan rata-rata harga di petani     R.5.3     Metode
+                                                                              cetakan)
+pada tingkat kecamatan
+Desain kegiatan: cross sectional;                     Kerangka, fraksi,
+                                          R.5.4–5.6                           Tidak diisi
+                                                      sampling error                                                BAHAN DISKUSI
+wawancara dan pengamatan (PAPI);
+tanpa uji coba
+                                            R.5.7     Unit sampel             Petani hortikultura
+Petugas: 1 pengawas dan 20 pencacah
+(SMA/SMK) · lapangan Januari–Desember
+                                            R.5.8     Unit observasi          Petani hortikultura   • Dapatkah 100 petani nonprobabilitas
+2027
+                                                                                                      menghasilkan total luas dan produksi per
+Penyajian: kabupaten/kota (R.7.4)           R.5.9     Jumlah responden        100                     kecamatan?
+                                                                                                    • Bila tersebar ke semua kecamatan, berapa
+                                                                                                      petani per kecamatan?
+                                                                                                    • Alternatif: sampel probabilitas dengan
+                                                                                                      kerangka petani, atau kompilasi laporan
+
+
+
+
+                                                                                                                                                      61
+          KASUS 6 · NONPROBABILITAS
+          PENDATAAN RUMAH TIDAK LAYAK HUNI
+             PROFIL KEGIATAN                                      ISIAN BLOK V                                  YANG DAPAT DIPELAJARI
+
+        Pendataan sasaran · snowball         Rincian            Uraian                   Isian
+                                                                                                     • Snowball dipakai saat unit sulit diidentifikasi
+Penyelenggara: Dinas Lingkungan Hidup,         R.5.1     Jenis rancangan         Single stage          dan tidak ada kerangka
+Kab. Padang Pariaman, Sumatera Barat
+                                                                                                     • Melibatkan perangkat kecamatan dan
+Terbit: 20 Oktober 2026 · V-26.1306.001                  Metode tahap            Sampel                pemerintah nagari
+                                               R.5.2
+                                                         terakhir                nonprobabilitas
+                                                                                                     • Pencacah berpendidikan sarjana dan dilatih —
+Tujuan: data rumah tidak layak huni by                                                                 menekan nonsampling error
+name by address dan prioritas
+penanganan                                     R.5.3     Metode                  Snowball sampling
+
+Desain kegiatan: tahunan, cross sectional;
+wawancara (PAPI)                                         Kerangka, fraksi,
+                                             R.5.4–5.6                           Tidak diisi
+                                                         sampling error                                              BAHAN DISKUSI
+Lapangan: 25 November–9 Desember
+2026; 1 pengawas, 10 pencacah (sarjana),       R.5.7     Unit sampel             Rumah tangga
+ada pelatihan
+Unit analisis: rumah tangga                    R.5.8     Unit observasi          Rumah tangga        • Tujuan by name by address mendekati
+                                                                                                       pendataan lengkap: cukupkah 50 rumah
+                                               R.5.9     Jumlah responden        50                    tangga?
+                                                                                                     • Hasil snowball tidak dapat mengestimasi
+                                                                                                       jumlah RTLH sekabupaten
+                                                                                                     • Apakah lebih tepat disebut pendataan (sensus
+                                                                                                       terbatas) daripada survei?
+
+
+
+
+                                                                                                                                                         62
+          KASUS 7–8 · KOMPROMIN
+          SAAT BLOK V TIDAK DIISI
+              KOMPILASI DATA LAYANAN TIK — PAMEKASAN                                          KOMPILASI DATA HORTIKULTURA — TEGAL
+
+
+
+
+Dinas Komunikasi dan Informatika Kab. Pamekasan · terbit 11 November        Dinas Pertanian dan Ketahanan Pangan Kab. Tegal · terbit 10 November
+2026 · K-26.3528.013                                                        2026 · K-26.3328.014
+Tujuan: persentase perangkat daerah yang terhubung akses internet           Tujuan: menyediakan data hortikultura dari seluruh kecamatan: luas
+yang disediakan Diskominfo                                                  tanam, luas panen, produksi
+Sumber: pengumpulan data sekunder; tahunan; 1 pengawas dan 1                Sumber: laporan penyuluh pertanian lapangan, BPP, dan bidang
+petugas                                                                     hortikultura; bulanan; 2 pengawas dan 18 petugas
+Unit analisis: perangkat daerah                                             Unit analisis: wilayah administrasi (kabupaten, kecamatan)
+
+
+
+
+ 1    Blok V kosong itu benar                       2    Mutu bergantung sumber                        3    Topik sama, cara berbeda
+
+
+
+Kompilasi produk administrasi tidak memilih        Pemeriksaan bergeser ke cakupan dan                Hortikultura: Temanggung memakai survei
+sampel, sehingga formulir berlanjut dari Blok      kelengkapan catatan administrasi, konsep           100 petani, Tegal memakai kompilasi laporan.
+IV ke Blok VI.                                     dan definisi, serta validasi.                      Mana yang menjawab tujuan?
+
+
+
+                                                                                                                                                     63
+          DAFTAR PERIKSA
+          BLOK V DESAIN SAMPEL
+Rincian                          Temuan pada isian                              Catatan pemeriksaan yang disarankan                Kasus
+
+Sampul      Blok V terisi, padahal bukan survei                Kosongkan Blok V atau koreksi cara pengumpulan data                  7–8
+
+  R.5.1     Single stage, tetapi uraian memilih wilayah dulu   Ubah ke multi stage (kode 2)
+
+R.5.2–5.6   Nonprobabilitas, tetapi R.5.4–5.6 terisi           Kosongkan R.5.4–5.6; hanya probabilitas yang mengisi                 3–6
+
+  R.5.4     Sumber dan tahun kerangka tidak jelas              Minta sumber, tahun, dan cakupan kerangka                              2
+
+  R.5.5     Hanya angka akhir, deskripsi, atau fraksi > 1      Tulis rumus tiap tahap: f = f1 × f2                                   1, 2
+
+  R.5.6     Angka tanpa ukuran (RSE / MoE / α)                 Sebutkan ukuran, variabel utama, dan sumbernya                         2
+
+  R.5.9     Tidak sejalan dengan f × N atau domain R.7.4       Minta alokasi sampel per domain penyajian                             1, 5
+
+  R.5.9     Dihitung dengan Slovin                             Minta hitungan dari indikator kunci, deff, nonrespons, per domain   Latihan
+
+  R.7.2     Nonprobabilitas dipakai untuk inferensia           Catat batas generalisasi ke populasi                                3, 5, 6
+
+
+
+Pertanyaan kuncinya satu: dapatkah rancangan ini menghasilkan estimasi yang valid untuk tujuan dan tingkat penyajian yang dijanjikan?
+
+                                                                                                                                             65
+                                          PESAN KUNCI
+                                         DESAIN SURVEI
+                                                Kerangka menentukan                      Probabilitas untuk
+ 1    Mulai dari tujuan                   2                                        3
+                                                peluang                                  generalisasi
+
+
+                                                                                  Hanya sampel probabilitas yang dapat
+Populasi, domain, dan indikator utama    Lengkap, akurat, terkini; unit di luar
+                                                                                  diestimasi ke populasi dan diukur
+menentukan seluruh rancangan.            kerangka berpeluang nol.
+                                                                                  sampling error-nya.
+
+
+
+
+ 4    Sampel dihitung per domain          5     Fraksi menjadi penimbang           6     Periksa konsistensi Blok V
+
+
+
+Dari indikator kunci, presisi relatif,
+                                         Design weight = 1/F, lalu disesuaikan    Alur isian, f × N = n, kecukupan per
+design effect, dan nonrespons — bukan
+                                         nonrespons, cakupan, dan kalibrasi.      tingkat penyajian, batas generalisasi.
+Slovin.
+ BADAN PUSAT STATISTIK
+
+
+
+
+TERIMA KASIH
+

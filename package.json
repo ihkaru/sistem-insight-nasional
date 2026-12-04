@@ -1,0 +1,19 @@
+{
+  "name": "sistem-insight-nasional",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "calm:validate": "calm validate -a architecture/as-is/ssn-sdi-mempawah-as-is.architecture.json -u architecture/url-mapping.json --strict -f pretty",
+    "calm:validate:json": "calm validate -a architecture/as-is/ssn-sdi-mempawah-as-is.architecture.json -u architecture/url-mapping.json --strict -f json",
+    "calm:docify": "calm docify -a architecture/as-is/ssn-sdi-mempawah-as-is.architecture.json -u architecture/url-mapping.json -o docs/architecture/as-is-generated --clear-output-directory",
+    "calm:docify:svg": "calm docify -a architecture/as-is/ssn-sdi-mempawah-as-is.architecture.json -u architecture/url-mapping.json -o docs/architecture/as-is-generated --clear-output-directory --export-diagrams svg --diagram-render-timeout 15000"
+  },
+  "devDependencies": {
+    "@finos/calm-cli": "^1.74.4",
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  }
+}
