@@ -2,7 +2,7 @@
 
 > **Status Dokumen**: Rancangan Undang-Undang (RUU) — *Draft I | BALEG 21-01-2025* (Rencana Pengganti UU No. 16 Tahun 1997 tentang Statistik)
 > **Struktur Naskah**: 14 Bab, 92 Pasal + Bagian Penjelasan (37 halaman)
-> **Berkas PDF Asli**: [`knowledge/assets/RUU_Statistik_Draft_I_Baleg_2025.pdf`](../assets/RUU_Statistik_Draft_I_Baleg_2025.pdf)
+> **Berkas PDF Asli**: [`raw/RUU-Statistik-Draft-I-Baleg-2025.pdf`](raw/RUU-Statistik-Draft-I-Baleg-2025.pdf) | **Teks Ekstrak**: [`extracted/RUU-Statistik-Draft-I-Baleg-2025.txt`](extracted/RUU-Statistik-Draft-I-Baleg-2025.txt)
 
 ---
 

@@ -1,0 +1,15 @@
+PEMERINTAH KABUPATEN MEMPAWAH
+RENCANA PEMBANGUNAN JANGKA MENENGAH DAERAH (RPJMD) TAHUN 2025-2029
+DAFTAR KESELARASAN TARGET KEM-PPKF DAERAH (TABEL 3.3, HAL. III-20 s.d. III-22)
+
+Visi: Terwujudnya Kabupaten Mempawah yang Cerdas, Mandiri, Terdepan, dan Berkelanjutan
+
+Catatan Ekstraksi:
+Berkas PDF asli (`raw/Daftar-Keselarasan-Target-KEM-PPKF-RPJMD-Mempawah-2025-2029.pdf`, 387 KB) berformat halaman pindaian (scanned PDF). Seluruh 26 indikator di bawah 4 Misi RPJMD (rentang target 2025 s.d. 2030, termasuk indikator Tingkat Pengangguran Terbuka yang disorot kuning: 6.57; 6.42; 6.40; 6.37; 6.26; 6.16) telah diekstrak dan ditabulasi lengkap beserta pemetaan pengampu CKAN/BPS pada dokumen:
+  docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/rpjmd-2025-2029-target-indikator-kem-ppkf.md
+
+Ringkasan 4 Misi (26 Indikator):
+- Misi 1 (Tata Kelola Pemerintahan): 7 indikator (Indeks RB, SAKIP, MCP KPK, IPKD, Indeks Sistem Merit, Indeks Pelayanan Publik, Indeks SPBE).
+- Misi 2 (Kualitas Kehidupan Masyarakat): 8 indikator (IPM, UHH, Prevalensi Stunting, RLS, HLS, Indeks Literasi Masyarakat, Indeks Pembangunan Keluarga, IPG).
+- Misi 3 (Infrastruktur & Lingkungan): 5 indikator (Indeks Infrastruktur, Jalan Mantap, Rasio Rumah Layak Huni, IKLH, Indeks Ketahanan Daerah).
+- Misi 4 (Perekonomian & Investasi): 6 indikator (Pertumbuhan Ekonomi, Rasio Gini, PDRB per Kapita, Realisasi Investasi PMA/PMDN, Tingkat Kemiskinan, Tingkat Pengangguran Terbuka).

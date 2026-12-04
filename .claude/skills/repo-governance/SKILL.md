@@ -1,0 +1,64 @@
+---
+name: repo-governance
+description: >-
+  Use when creating, editing, renaming, or reviewing repository governance files,
+  roadmap phases (PH-xxxx), reference documents (docs/references/), README.md,
+  GEMINI.md, AGENTS.md, or FINOS CALM architecture models to deterministically
+  prevent documentation drift, broken links, roadmap inconsistencies, and path leaks.
+---
+
+# Repository Governance & Anti-Drift Skill
+
+Skill ini menerapkan prinsip **Scripts over Prose** dan **Docs-as-Code** untuk menjaga agar seluruh dokumen, roadmap bernomor, registri referensi, `GEMINI.md`, `AGENTS.md`, `README.md`, dan model FINOS CALM tetap 100% sinkron dan deterministik.
+
+---
+
+## 1. Kapan Skill Ini Wajib Dijalankan
+
+Aktifkan dan jalankan skrip verifikasi deterministik sebelum melakukan `commit` setiap kali ada perubahan pada:
+1. `GEMINI.md`, `AGENTS.md`, atau `README.md`.
+2. `docs/roadmap/README.md` atau `docs/roadmap/phases/*.md`.
+3. `docs/references/**` (penambahan PDF, hasil ekstraksi, JSON kamus/audit, atau perubahan nama file).
+4. `architecture/**` atau `docs/architecture/**`.
+
+---
+
+## 2. Alur Kerja Wajib (*Deterministic Exit Gate*)
+
+Jalankan perintah berikut secara berurutan dari root repositori:
+
+```bash
+# 1. Jalankan unit test validator tata kelola
+python3 -m unittest discover -s .agents/skills/repo-governance/scripts -p "test_*.py"
+
+# 2. Jalankan pemeriksaan menyeluruh (CALM strict + drift/link/roadmap/portability)
+bun run check:all
+```
+
+Jika hanya ingin memeriksa dokumen/roadmap dengan keluaran mesin (`--json`):
+
+```bash
+python3 .agents/skills/repo-governance/scripts/check_repo_drift.py --json
+```
+
+---
+
+## 3. Aturan Baku Pencegahan *Drift*
+
+1. **Thin Root Rules (`GEMINI.md` & `AGENTS.md` `< 100` baris):**
+   - Pertahankan invarian keras (*CALM-First*, *entity_id*, *Zero Local Path Leak*, *Non-Bypass WAF*, *Bun-only*) di 25 baris teratas.
+   - Jangan menimbun daftar file atau progres harian ke dalam `GEMINI.md`; cukup rujuk ke `docs/roadmap/`, `docs/references/00-index/`, dan skill ini.
+2. **Roadmap Bernomor (`PH-0001` s.d. `PH-XXXX`):**
+   - Setiap fase wajib memiliki ID unik `PH-\d{4}[A-Z]?` dan label eksekutor (`[AGENT`, `[HUMAN`, atau `[HYBRID`).
+   - Dilarang menandai `[x]` (*DONE*) sebelum artefak keluarannya benar-benar ada di disk dan lolos cek tautan.
+   - Setiap penambahan fase baru di atas gelombang terakhir wajib memperbarui tabel indeks di `docs/roadmap/README.md`.
+3. **Referensi & Provenance (`docs/references/`):**
+   - Setiap file `.json` wajib valid parser JSON.
+   - Setiap PDF di folder `raw/` wajib memiliki berkas ekstraksi `.txt` atau kurasi `.md` non-kosong (`> 0` byte) dan tercatat di `docs/references/00-index/context-source-catalog.md`.
+   - Saat mengganti nama atau memindahkan dokumen, wajib perbaiki seluruh tautan masuk lalu verifikasi dengan `check_repo_drift.py`.
+4. **Sinkronisasi `README.md` & CALM:**
+   - Pastikan struktur pohon folder dan navigasi cepat di `README.md` cocok dengan berkas nyata di disk.
+   - Setiap perubahan pada `architecture/**/*.architecture.json` wajib diikuti `bun run calm:validate` dan `bun run calm:docify` (atau `bun run calm:docify:svg` jika Chromium lokal tersedia).
+5. **Portabilitas & Keamanan:**
+   - Nol path mesin lokal di luar repositori ini maupun URI `file://` pada berkas yang di-commit ke git (diperiksa deterministik oleh `scripts/lib/portability_and_calm.py`).
+   - Nol kredensial mentah (`BPS_WEBAPI_KEY`, token GitHub/Infisical); injeksikan saat runtime via Infisical atau environment variable.

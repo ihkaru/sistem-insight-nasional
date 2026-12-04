@@ -36,6 +36,7 @@ Sebelum menulis atau mengubah kode implementasi layanan/konektor apa pun, coding
 4. Menjalankan verifikasi wajib (**Exit Gate**):
    - `bun run calm:validate` (harus lulus tanpa error maupun warning pada mode `--strict`).
    - `bun run calm:docify` untuk menjaga dokumentasi arsitektur tetap sinkron dengan model JSON.
+   - `bun run check:all` (menjalankan `calm:validate` + audit anti-drift roadmap/tautan/referensi/portabilitas sesuai `.agents/skills/repo-governance/SKILL.md`).
 
 ---
 

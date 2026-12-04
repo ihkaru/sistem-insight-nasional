@@ -24,11 +24,17 @@ Sebelum menulis kode konektor maupun agen analitik, repositori ini memetakan **t
 
 ```text
 sistem-insight-nasional/
+├── AGENTS.md                          # Jembatan aturan ringkas lintas agen (merujuk GEMINI.md)
 ├── GEMINI.md                          # Aturan & guardrails portabel untuk AI Coding Agent
 ├── README.md                          # Ringkasan repositori, arsitektur, & panduan cepat
-├── package.json                       # Skrip @finos/calm-cli (calm:validate, calm:docify)
-├── .agents/skills/calm/               # Skill & 14 prompt resmi hasil `calm init-ai -p codex`
-├── .claude/skills/calm/               # Skill & 14 prompt resmi hasil `calm init-ai -p claude`
+├── package.json                       # Skrip @finos/calm-cli & check:governance / check:all
+├── .github/workflows/governance.yml   # CI gate otomatis (CALM, unit test, link/drift/portability)
+├── .agents/skills/
+│   ├── calm/                          # Skill & 14 prompt resmi hasil `calm init-ai -p codex`
+│   └── repo-governance/               # Skill & validator deterministik anti-drift docs/roadmap
+├── .claude/skills/
+│   ├── calm/                          # Skill & 14 prompt resmi hasil `calm init-ai -p claude`
+│   └── repo-governance/               # Salinan sinkron skill tata kelola repo
 ├── architecture/
 │   ├── as-is/                         # Model FINOS CALM kondisi berjalan (As-Is lengkap)
 │   ├── standards/                     # Skema standar & kontrol kepatuhan CALM
@@ -37,15 +43,16 @@ sistem-insight-nasional/
     ├── architecture/
     │   ├── 01-enterprise-architecture-principles.md
     │   ├── 02-high-level-risks-and-mitigations.md
-    │   └── as-is-generated/           # Dokumentasi & diagram hasil `calm docify`
+    │   ├── 03-as-is-visual-diagrams.md # Visualisasi Mermaid As-Is render langsung di GitHub
+    │   └── as-is-generated/           # Dokumentasi & 58 SVG hasil `calm docify`
     ├── references/                    # Single Source of Truth (SSOT) konteks lintas level
     │   ├── 00-index/                  # actor-registry.json & context-source-catalog.md
     │   ├── 01-nasional/               # Regulasi PDF + ekstrak, lembaga pusat, materi PSS & Romantik v3
     │   ├── 02-provinsi/               # Konteks Provinsi (studi kasus: 61-kalimantan-barat)
-    │   ├── 03-kabupaten-kota/         # Konteks Kab/Kot (61.02-mempawah: Perbup, 23 OPD, audit 426 dataset, pakar)
-    │   ├── 04-desa-kelurahan/         # Konteks 9 Kec / 7 Kel / 60 Desa & Desa Cantik
-    │   └── 05-standar-teknis-interoperabilitas/ # SDMX, WebAPI BPS, CKAN Mempawah, Ekosistem Platform SDI, GSBPM-EPSS
-    └── roadmap/                       # Peta jalan bernomor PH-0001..PH-0100+ ([HUMAN] vs [AGENT] vs [HYBRID])
+    │   ├── 03-kabupaten-kota/         # Konteks Kab/Kot (61.02-mempawah: Perbup, RPJMD/RPJPD, 23 OPD, pakar)
+    │   ├── 04-desa-kelurahan/         # Konteks 9 Kec / 7 Kel / 60 Desa, crosswalk 10-digit & Desa Cantik
+    │   └── 05-standar-teknis-interoperabilitas/ # SDMX, SDSN JSON, WebAPI BPS, CKAN, RSE, GSBPM-EPSS
+    └── roadmap/                       # Peta jalan dua-kecepatan PH-0001..PH-0120+ ([AGENT] vs [HUMAN] vs [HYBRID])
 ```
 
 ---
@@ -70,6 +77,12 @@ bun install
 
 # Exit gate wajib: validasi ketat model arsitektur FINOS CALM (harus 0 error & 0 warning)
 bun run calm:validate
+
+# Audit anti-drift deterministik (link Markdown, roadmap PH-*, JSON referensi, portabilitas)
+bun run check:governance
+
+# Jalankan seluruh gate tata kelola sekaligus (CALM + anti-drift) sebelum commit
+bun run check:all
 
 # Hasilkan ulang situs dokumentasi & diagram dari model CALM terbaru
 bun run calm:docify
