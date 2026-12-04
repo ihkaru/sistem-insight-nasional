@@ -50,7 +50,8 @@ Dokumen ini memetakan seluruh sumber konteks (regulasi PDF resmi, teks terkurasi
 | `Perbup-Mempawah-71-2020-Tata-Kelola-SDI.pdf` | `peraturan.bpk.go.id/Details/245906` | 4,5 MB | Terunduh & diekstrak ke Markdown/TXT (Pasal 1–19) |
 | `Perda-Mempawah-3-2024-RPJPD-2025-2045.pdf` | `bapperida.mempawahkab.go.id/produkhukum` (195 hal lengkap) | 5,0 MB | Terunduh & diekstrak (`Perda-Mempawah-3-2024-RPJPD-2025-2045.txt`) |
 | `Draft-Rencana-Aksi-SDI-Mempawah-2024-2026.pdf` | GDrive Forum SDI Mempawah `1tR94ug6nZEDaOxr5qfgnIDnTJ9IomrYL` (15 hal) | 990 KB | Terunduh & diekstrak (`Draft-Rencana-Aksi-SDI-Mempawah-2024-2026.txt`) |
-| `Perda-Mempawah-3-2025-RPJMD-2025-2029.pdf` | `peraturan.bpk.go.id/Details/329489` *(Batang Tubuh 6 hal)* | 3,0 MB | Terunduh & diekstrak (lampiran matriks IKU belum terunggah di BPK) |
+| `Perda-Mempawah-3-2025-RPJMD-2025-2029.pdf` | `peraturan.bpk.go.id/Details/329489` *(Batang Tubuh 6 hal)* | 3,0 MB | Terunduh & diekstrak |
+| `Daftar-Keselarasan-Target-KEM-PPKF-RPJMD-Mempawah-2025-2029.pdf` | Tabel 3.3 RPJMD Mempawah 2025–2029 (via `ipds6104/knowledge-base` `eecd624`) | 387 KB | Terarsip PDF + ditabulasi penuh (`rpjmd-2025-2029-target-indikator-kem-ppkf.md`) |
 
 ---
 
@@ -69,6 +70,7 @@ Dokumen ini memetakan seluruh sumber konteks (regulasi PDF resmi, teks terkurasi
 | `AUD-KAB-01` | Audit Penuh CKAN Mempawah | Audit 426 dataset & 3.915 resource di 23 OPD `satudata.mempawahkab.go.id` | [`03-kabupaten-kota/61.02-mempawah/opd-dinas/audit-ckan-mempawah-2026-12-04.json`](../03-kabupaten-kota/61.02-mempawah/opd-dinas/audit-ckan-mempawah-2026-12-04.json) |
 | `EXP-KAB-01` | Konteks EPSS 2026 & Strategi 2028 | IPS Mempawah 2,558, 10 indikator nilai 1, SK TPI `500.14.1/133/DISKOMINFO/2026`, 2 Lokus Emas (BPKAD & DPMPTSPKUKM) | [`03-kabupaten-kota/61.02-mempawah/pakar-lapangan/2026-epss-mempawah-baseline-dan-strategi-2028.md`](../03-kabupaten-kota/61.02-mempawah/pakar-lapangan/2026-epss-mempawah-baseline-dan-strategi-2028.md) |
 | `EXP-KAB-02` | Profil Lokus, Mutu Walidata, & Surat Sekda SDI | Bukti DinkesPPKB/Disperindag (`2026-profil-lokus...`), `Checklist-Mutu-Data-Walidata-Diskominfo.pdf`, & `Surat-Bimbingan-Khusus-Satu-Data-2024.pdf` | [`03-kabupaten-kota/61.02-mempawah/pakar-lapangan/2026-profil-lokus-dan-perbaikan-epss-mempawah.md`](../03-kabupaten-kota/61.02-mempawah/pakar-lapangan/2026-profil-lokus-dan-perbaikan-epss-mempawah.md) |
+| `PLN-KAB-01` | Target 26 Indikator RPJMD 2025–2029 ↔ 23 OPD CKAN | Tabel 3.3 RPJMD 2025–2029 (4 Misi, target 2025–2030) dipetakan ke slug organisasi CKAN `satudata.mempawahkab.go.id` & SDSN | [`03-kabupaten-kota/61.02-mempawah/regulasi/rpjmd-2025-2029-target-indikator-kem-ppkf.md`](../03-kabupaten-kota/61.02-mempawah/regulasi/rpjmd-2025-2029-target-indikator-kem-ppkf.md) |
 | `GEO-DESA-01` | Crosswalk Kode Wilayah 10-Digit | Rekonsiliasi 67 desa/kelurahan Kemendagri (`61.02`) vs 64 snapshot BPS (`emsifa`), menandai 3 desa hilang (`Bum-bun`, `Pentek`, `Semudun`) & variasi ejaan | [`04-desa-kelurahan/61.02-mempawah/master-kode-wilayah-10digit.md`](../04-desa-kelurahan/61.02-mempawah/master-kode-wilayah-10digit.md) |
 
 ---
