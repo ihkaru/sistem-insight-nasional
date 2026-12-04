@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Fast (<2s) staged-aware pre-commit hook for Sistem Insight Nasional.
+
+Guards against:
+1. Secret/API-key or machine-local path leaks before hitting git history
+2. Oversized single binary commits (>25 MB)
+3. Invalid JSON on staged JSON files
+4. Docs/roadmap/link/CALM-actor drift (when governed docs or CALM models change)
+"""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = ROOT / ".agents" / "skills" / "repo-governance" / "scripts"
+sys.path.insert(0, str(SCRIPTS_DIR))
+
+from lib.portability_and_calm import LEAK_PATTERNS, SECRET_PATTERNS, TEXT_EXTS
+
+MAX_FILE_BYTES = 25 * 1024 * 1024  # 25 MB hard cap per staged file
+GOVERNANCE_PREFIXES = ("GEMINI.md", "AGENTS.md", "README.md", "docs/", ".agents/", ".claude/")
+SKIP_SCAN_PREFIXES = (
+    "docs/architecture/as-is-generated/",
+    "docs/architecture/to-be-generated/",
+    ".agents/skills/repo-governance/scripts/",
+    ".claude/skills/repo-governance/scripts/",
+)
+
+
+def staged_files() -> list[str]:
+    res = subprocess.run(
+        ["git", "diff", "--cached", "--name-only", "--diff-filter=ACM"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return [f.strip() for f in res.stdout.splitlines() if f.strip()]
+
+
+def main() -> int:
+    files = staged_files()
+    if not files:
+        return 0
+
+    errors: list[str] = []
+    need_gov = False
+    need_calm = False
+
+    for rel in files:
+        path = ROOT / rel
+        if not path.is_file():
+            continue
+
+        size = path.stat().st_size
+        if size > MAX_FILE_BYTES:
+            errors.append(
+                f"{rel}: {size / 1024 / 1024:.2f} MB exceeds 25 MB pre-commit cap (store large binaries externally)"
+            )
+
+        if path.suffix.lower() == ".json":
+            try:
+                json.loads(path.read_text(encoding="utf-8"))
+            except Exception as exc:  # noqa: BLE001
+                errors.append(f"{rel}: invalid staged JSON -> {exc}")
+
+        if path.suffix.lower() in TEXT_EXTS and not rel.startswith(SKIP_SCAN_PREFIXES):
+            text = path.read_text(encoding="utf-8", errors="replace")
+            for lineno, line in enumerate(text.splitlines(), 1):
+                for name, pat in LEAK_PATTERNS + SECRET_PATTERNS:
+                    if pat.search(line):
+                        errors.append(f"{rel}:{lineno}: blocked portability/secret leak ({name})")
+                        break
+
+        if rel.startswith(GOVERNANCE_PREFIXES):
+            need_gov = True
+        if rel.startswith("architecture/"):
+            need_gov = True
+            need_calm = True
+
+    if errors:
+        print("PRE-COMMIT BLOCKED:", file=sys.stderr)
+        for err in errors:
+            print(f"  ERROR: {err}", file=sys.stderr)
+        return 1
+
+    if need_calm:
+        rc = subprocess.run(["bun", "run", "calm:validate"], cwd=ROOT, check=False).returncode
+        if rc != 0:
+            return rc
+
+    if need_gov:
+        rc = subprocess.run(
+            ["python3", str(SCRIPTS_DIR / "check_repo_drift.py")],
+            cwd=ROOT,
+            check=False,
+        ).returncode
+        if rc != 0:
+            return rc
+
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

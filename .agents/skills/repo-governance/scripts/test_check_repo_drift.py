@@ -106,6 +106,26 @@ class RepoGovernanceTest(unittest.TestCase):
             self.assertIn("portability/secret violation", joined)
             self.assertIn("invalid JSON", joined)
 
+    def test_detects_calm_actor_missing_or_unknown_entity_id(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _seed_minimal_valid_repo(root)
+            (root / "architecture" / "as-is" / "ssn-sdi-mempawah-as-is.architecture.json").write_text(
+                json.dumps(
+                    {
+                        "nodes": [
+                            {"unique-id": "actor-ok", "node-type": "actor", "name": "Bad Actor (ghost-entity-id)"},
+                            {"unique-id": "actor-notag", "node-type": "actor", "name": "Missing Entity Tag"},
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+            res = run_all_checks(root, with_calm=False)
+            joined = "\n".join(res["errors"])
+            self.assertIn("unknown entity_id `ghost-entity-id`", joined)
+            self.assertIn("missing canonical `(entity_id)` suffix", joined)
+
 
 if __name__ == "__main__":
     unittest.main()

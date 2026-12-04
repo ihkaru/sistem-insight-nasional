@@ -29,6 +29,7 @@ sistem-insight-nasional/
 ├── README.md                          # Ringkasan repositori, arsitektur, & panduan cepat
 ├── package.json                       # Skrip @finos/calm-cli & check:governance / check:all
 ├── .github/workflows/governance.yml   # CI gate otomatis (CALM, unit test, link/drift/portability)
+├── .githooks/pre-commit               # Pre-commit cepat (<2s) anti-leak secret/path, size cap, JSON & CALM gate
 ├── .agents/skills/
 │   ├── calm/                          # Skill & 14 prompt resmi hasil `calm init-ai -p codex`
 │   └── repo-governance/               # Skill & validator deterministik anti-drift docs/roadmap

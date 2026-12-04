@@ -10,7 +10,8 @@
     "calm:docify:svg": "calm docify -a architecture/as-is/ssn-sdi-mempawah-as-is.architecture.json -u architecture/url-mapping.json -o docs/architecture/as-is-generated --clear-output-directory --export-diagrams svg --diagram-render-timeout 15000",
     "check:governance": "python3 .agents/skills/repo-governance/scripts/check_repo_drift.py",
     "check:governance:test": "python3 -m unittest discover -s .agents/skills/repo-governance/scripts -p 'test_*.py'",
-    "check:all": "bun run calm:validate && bun run check:governance"
+    "check:all": "bun run calm:validate && bun run check:governance",
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "devDependencies": {
     "@finos/calm-cli": "^1.74.4",

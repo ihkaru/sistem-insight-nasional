@@ -58,7 +58,11 @@ python3 .agents/skills/repo-governance/scripts/check_repo_drift.py --json
    - Saat mengganti nama atau memindahkan dokumen, wajib perbaiki seluruh tautan masuk lalu verifikasi dengan `check_repo_drift.py`.
 4. **Sinkronisasi `README.md` & CALM:**
    - Pastikan struktur pohon folder dan navigasi cepat di `README.md` cocok dengan berkas nyata di disk.
+   - Setiap node pemeran (`node-type: "actor"`) di model CALM wajib menyertakan `(entity_id)` kanonis pada `name` yang cocok dengan `docs/references/00-index/actor-registry.json` (diperiksa silang oleh `check_repo_drift.py`).
    - Setiap perubahan pada `architecture/**/*.architecture.json` wajib diikuti `bun run calm:validate` dan `bun run calm:docify` (atau `bun run calm:docify:svg` jika Chromium lokal tersedia).
+5. **Pre-commit Hook Cepat (`.githooks/pre-commit`):**
+   - Diaktifkan otomatis melalui `bun install` (`"prepare": "git config core.hooksPath .githooks"`).
+   - Menjalankan cek kebocoran path/secret pada berkas *staged*, batas ukuran file tunggal `<= 25 MB`, validasi `.json` *staged*, `bun run check:governance` bila ada perubahan docs/roadmap/governance, serta `bun run calm:validate` bila ada perubahan di `architecture/`.
 5. **Portabilitas & Keamanan:**
    - Nol path mesin lokal di luar repositori ini maupun URI `file://` pada berkas yang di-commit ke git (diperiksa deterministik oleh `scripts/lib/portability_and_calm.py`).
    - Nol kredensial mentah (`BPS_WEBAPI_KEY`, token GitHub/Infisical); injeksikan saat runtime via Infisical atau environment variable.

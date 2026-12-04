@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 import shutil
 import subprocess
@@ -21,6 +22,7 @@ SECRET_PATTERNS = [
 ]
 
 TEXT_EXTS = {".md", ".json", ".yml", ".yaml", ".py", ".ts", ".js", ".mjs", ".txt", ".sh"}
+ENTITY_ID_TAG_RE = re.compile(r"\(([a-z0-9-]+)\)\s*$")
 
 
 def _iter_governed_text_files(root: Path) -> list[Path]:
@@ -51,7 +53,6 @@ def audit_portability_and_secrets(root: Path) -> dict:
 
     for p in files:
         rel = p.relative_to(root).as_posix()
-        # Allow extracted raw OCR dumps from KB/legal docs only for file:/// notes if needed; strict everywhere else
         content = p.read_text(encoding="utf-8", errors="replace")
         for lineno, line in enumerate(content.splitlines(), 1):
             for name, pat in LEAK_PATTERNS + SECRET_PATTERNS:
@@ -62,8 +63,48 @@ def audit_portability_and_secrets(root: Path) -> dict:
     return {"files_scanned": len(files), "errors": errors}
 
 
+def audit_calm_actor_registry_linkage(root: Path) -> list[str]:
+    """Verify every CALM actor node maps cleanly to an entity_id in actor-registry.json."""
+    reg_path = root / "docs" / "references" / "00-index" / "actor-registry.json"
+    arch_dir = root / "architecture"
+    if not reg_path.is_file() or not arch_dir.is_dir():
+        return []
+
+    try:
+        reg_data = json.loads(reg_path.read_text(encoding="utf-8"))
+    except Exception as exc:  # noqa: BLE001
+        return [f"unable to parse actor-registry.json for CALM cross-check: {exc}"]
+
+    known_ids = {
+        a.get("entity_id") for a in reg_data.get("actors", []) if a.get("entity_id")
+    }
+    errors: list[str] = []
+    for arch_file in sorted(arch_dir.rglob("*.architecture.json")):
+        rel = arch_file.relative_to(root).as_posix()
+        try:
+            arch = json.loads(arch_file.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        for node in arch.get("nodes", []):
+            if node.get("node-type") != "actor":
+                continue
+            name = node.get("name", "")
+            m = ENTITY_ID_TAG_RE.search(name)
+            if not m:
+                errors.append(
+                    f"{rel}: actor node `{node.get('unique-id')}` missing canonical `(entity_id)` suffix in name"
+                )
+                continue
+            entity_id = m.group(1)
+            if entity_id not in known_ids:
+                errors.append(
+                    f"{rel}: actor node `{node.get('unique-id')}` references unknown entity_id `{entity_id}`"
+                )
+    return errors
+
+
 def audit_calm_sync(root: Path, run_cli: bool = True) -> dict:
-    """Verify CALM docs generation presence and optionally run calm validate --strict."""
+    """Verify CALM docs presence, actor-registry linkage, and optionally run calm validate."""
     errors: list[str] = []
     warnings: list[str] = []
 
@@ -77,6 +118,8 @@ def audit_calm_sync(root: Path, run_cli: bool = True) -> dict:
         errors.append("missing docs/architecture/as-is-generated/docs/index.md (run bun run calm:docify)")
     elif asis_json.is_file() and asis_json.stat().st_mtime > asis_doc.stat().st_mtime + 60:
         warnings.append("As-Is CALM JSON is newer than as-is-generated/docs/index.md; consider running bun run calm:docify")
+
+    errors.extend(audit_calm_actor_registry_linkage(root))
 
     cli_status = "skipped"
     if run_cli and asis_json.is_file() and url_map.is_file():
