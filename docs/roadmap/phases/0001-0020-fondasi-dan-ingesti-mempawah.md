@@ -1,7 +1,7 @@
 # Fase `PH-0001` – `PH-0020`: Kondisi As-Is Penuh, Audit Data Terbuka, & Ingesti Lapangan Mempawah
 
 **Rentang Waktu Estimasi:** Bulan 1–3 (`2026 Q4 – 2027 Q1`)  
-**Status Saat Ini:** Fondasi awal, CALM As-Is + diagram SVG (`21` pemeran, `21` sistem/aset termasuk **SP2KP/INATRADE/TPID `harga-api`**), `35+` regulasi resmi (termasuk payung SP2KP, Bapokting, HET/HAP, & TPID), 26 Target RPJMD KEM-PPKF, audit 23 CKAN Mempawah & Kalbar, audit publik `5.338` indikator DSSD SIPD e-Walidata (`6102`), audit API **SP2KP Kemendag + `ihkaru/harga`**, kamus JSON SDSN, pendaftaran `BPS_WEBAPI_KEY` di Infisical, serta **kerangka spasial Wilkerstat `2026_1` (`1.333` SLS, `67/67` desa lengkap) + skema mikro SE2026/DTSEN (`PH-0015`)** **SELESAI**. Tersisa fase jalankan-cepat (`PH-0013C`–`PH-0014`) serta jalur pengumpulan manual/kerja sama (`PH-0008`, `PH-0010`, `PH-0016`–`PH-0019`).
+**Status Saat Ini:** Fondasi awal, CALM As-Is + diagram SVG (`24` pemeran, `24` sistem/aset termasuk **SP2KP/INATRADE/TPID `harga-api`**), `35+` regulasi resmi (termasuk payung SP2KP, Bapokting, HET/HAP, & TPID), 26 Target RPJMD KEM-PPKF, audit 23 CKAN Mempawah & Kalbar, audit publik `5.338` indikator DSSD SIPD e-Walidata (`6102`), audit API **SP2KP Kemendag + `ihkaru/harga`**, kamus JSON SDSN, pendaftaran `BPS_WEBAPI_KEY` di Infisical, serta **kerangka spasial Wilkerstat `2026_1` (`1.333` SLS, `67/67` desa lengkap) + skema mikro SE2026/DTSEN (`PH-0015`)** **SELESAI**. Tersisa fase jalankan-cepat (`PH-0013C`–`PH-0014`) serta jalur pengumpulan manual/kerja sama (`PH-0008`, `PH-0010`, `PH-0016`–`PH-0019`). **Wave 1B** (peta kegiatan rutin *Sekali Dayung*, `PH-0019B`–`PH-0019I`) ditambahkan `2026-12-04`.
 
 ---
 
@@ -11,7 +11,7 @@
 - [x] **`PH-0002` `[AGENT]`** Riset awal kerangka hukum SSN/SDI/SPBE/UU PDP serta Perbup Mempawah 70 & 71/2020.
 - [x] **`PH-0003` `[AGENT]`** Probe teknis API `satudata.mempawahkab.go.id`, `data.kalbarprov.go.id`, `jdih.mempawahkab.go.id`, dan portal BPS.
 - [x] **`PH-0004` `[AGENT]`** Bangun struktur folder 6 tingkatan (`docs/references/`) dan `actor-registry.json` berbasis `entity_id` kanonis.
-- [x] **`PH-0005` `[AGENT]`** Tetapkan 8 Prinsip EA, 12 Risiko, model **FINOS CALM As-Is** (`21` pemeran, `21` sistem/aset termasuk `SP2KP`, `SISP`, `INATRADE-OSS`, `harga-api`, `SE2026 FASIH/IPAS`, & `Wilkerstat 2026_1`, `4` flow, `5` kontrol) lulus `calm validate --strict`, plus diagram Mermaid kurasi & SVG `calm docify --export-diagrams svg`.
+- [x] **`PH-0005` `[AGENT]`** Tetapkan 8 Prinsip EA, 12 Risiko, model **FINOS CALM As-Is** (`24` pemeran, `24` sistem/aset termasuk `SP2KP`, `SISP`, `INATRADE-OSS`, `harga-api`, `SE2026 FASIH/IPAS`, & `Wilkerstat 2026_1`, `5` flow, `6` kontrol) lulus `calm validate --strict`, plus diagram Mermaid kurasi & SVG `calm docify --export-diagrams svg`.
 
 ---
 
@@ -38,6 +38,21 @@
 
 ---
 
+## Wave 1B: Peta Kegiatan Rutin & *Minimum Viable Insight* (Prinsip *Sekali Dayung*, `EA-09`)
+
+Alasan wave ini: tujuan besar menuntut insight **dipakai di kegiatan yang sudah berjalan**, tetapi sebelum `PH-0019B` repo tidak punya satu pun regulasi siklus perencanaan, tidak punya peta kegiatan rutin, dan pilot baru dijadwalkan setelah 9 slice konektor (`PH-0024`–`PH-0032`). Jendela terdekat untuk pembuktian nilai adalah **Jan–Mar 2027** ([`peta-kegiatan-rutin-tunggangan.md`](../../references/03-kabupaten-kota/61.02-mempawah/kegiatan-rutin/peta-kegiatan-rutin-tunggangan.md)).
+
+- [x] **`PH-0019B` `[AGENT]`** Unduh, verifikasi judul, dan ekstrak 5 regulasi siklus rutin (`Permendagri 86/2017`, `PP 12/2019`, `PP 13/2019`, `Permendagri 14/2026`, `Perpres 12/2025`) serta kutip tenggat langsung dari teks pasal ke [`siklus-perencanaan-penganggaran-dan-pelaporan-daerah.md`](../../references/01-nasional/regulasi/siklus-perencanaan-penganggaran-dan-pelaporan-daerah.md) *(selesai `2026-12-04`; `Permendagri 17/2026` tidak ditemukan di BPK sehingga dicatat sebagai celah)*.
+- [x] **`PH-0019C` `[AGENT]`** Tetapkan prinsip *Sekali Dayung* (`EA-09`, `RISK-13`, `RISK-14`, `GEMINI.md` §7), *Ride Score*, dan peta `7` kegiatan rutin Mempawah; modelkan di CALM As-Is (`3` aktor baru, kontrol, `2` flow) *(selesai `2026-12-04`)*.
+- [ ] **`PH-0019D` `[HUMAN - Kerja Sama]`** Validasi peta dan skor dengan Bapperida, Disperindagnaker, dan Diskominfo **lewat kanal yang sudah ada** (bukan rapat baru): jadwal Forum PD/Musrenbang 2027, jadwal rapat TPID, jadwal Forum SDI, dan penerus Rencana Aksi SDI 2024–2026 yang berakhir tahun ini.
+- [ ] **`PH-0019E` `[HUMAN]`** Peroleh dokumen yang belum dapat diverifikasi: `Permendagri 17/2026` (APBD TA 2027), SK dan jadwal rapat TPID Mempawah, serta kalender survei rutin BPS Mempawah.
+- [ ] **`PH-0019F` `[AGENT - Cepat]`** Unduh dan ekstrak regulasi desa dan SAKIP (`Permendagri 114/2014`, `Perpres 29/2014`) bila tersedia di BPK, lalu petakan **26 target RPJMD** ke kolom tabel RKPD/Renja dan format indikator LPPD agar lembar bahan langsung memakai format yang dipakai OPD.
+- [ ] **`PH-0019G` `[HYBRID]`** Susun dan sajikan **MVI #1–#3 manual-assisted tanpa konektor baru**: (1) Lembar Bahan TPID Mingguan (SP2KP `pasar_id=517` vs HET/HAP); (2) Lembar Bahan Renja per OPD untuk Jan–Feb 2027 (DSSD vs target RPJMD + catatan RSE); (3) Draf Rencana Aksi SDI 2027–2029 dan lampiran capaian indikator LPPD 2026. `[AGENT]` menyiapkan paling lambat minggu pertama Januari 2027; `[HUMAN]` membawanya ke acara yang sudah terjadwal dan mencatat reaksi pemakai.
+- [ ] **`PH-0019H` `[AGENT]`** Ukur biaya riil MVI: jam-orang tambahan per OPD per siklus (target `<= 1` jam review) dan jumlah rapat/form/aplikasi baru (target `0`); catat di peta kegiatan rutin sebagai dasar menaikkan atau menghentikan tiap keluaran.
+- [ ] **`PH-0019I` `[AGENT - Cepat]`** Rekonsiliasi penamaan indikator EPSS `20201`, `20501`, `20502`, `30302`, `20302` yang saat ini berbeda antar dokumen repo, dari sumber primer (LK EPSS dan paparan interviu), lalu seragamkan seluruh dokumen.
+
+---
+
 ## Synchronization Gate 1 (`SG-01`): Pengesahan Baseline As-Is
 
-- [ ] **`PH-0020` `[HYBRID]`** **Review Arsitek Sistem (`SG-01`):** Verifikasi ulang model CALM As-Is terhadap temuan `PH-0013C`–`PH-0019`, catat deviasi aktual (mis. ketimpangan skema Bank Oneda vs DSSD SIPD & celah data fiskal), dan sahkan kesiapan merancang arsitektur **To-Be (`PH-0021`)**.
+- [ ] **`PH-0020` `[HYBRID]`** **Review Arsitek Sistem (`SG-01`):** Verifikasi ulang model CALM As-Is terhadap temuan `PH-0013C`–`PH-0019`, catat deviasi aktual (mis. ketimpangan skema Bank Oneda vs DSSD SIPD & celah data fiskal), dan sahkan kesiapan merancang arsitektur **To-Be (`PH-0021`)**, termasuk memeriksa reaksi pemakai terhadap MVI (`PH-0019G`) dan hasil validasi peta (`PH-0019D`).

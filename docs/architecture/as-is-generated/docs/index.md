@@ -35,6 +35,9 @@ This documentation is generated from the **CALM Architecture-as-Code** model.
 - [OPD Produsen Data Kab. Mempawah - 23 OPD (kab-6102-opd-produsen-data)](nodes/actor-opd-mempawah.md)
 - [Kecamatan Walidata Pendukung - 9 Kec (kab-6102-walidata-pendukung-kecamatan)](nodes/actor-kecamatan-mempawah.md)
 - [Pemdes dan Kelurahan Kab. Mempawah - 60 Desa dan 7 Kelurahan (desa-6102-pemdes)](nodes/actor-pemdes-mempawah.md)
+- [Bupati Mempawah Kepala Daerah (kab-6102-kepala-daerah)](nodes/actor-kepala-daerah-mempawah.md)
+- [DPRD Kabupaten Mempawah (kab-6102-dprd)](nodes/actor-dprd-mempawah.md)
+- [Inspektorat Daerah Kabupaten Mempawah (kab-6102-inspektorat)](nodes/actor-inspektorat-mempawah.md)
 - [TPID Kabupaten Mempawah (kab-6102-tpid)](nodes/actor-tpid-mempawah.md)
 - [Petugas Pencatat Harga Pasar Mempawah (kab-6102-enumerator-pasar)](nodes/actor-petugas-pasar-mempawah.md)
 - [Pelaku Usaha Distribusi Bapokting Mempawah (kab-6102-pelaku-usaha-bapokting)](nodes/actor-pelaku-usaha-bapokting.md)
@@ -60,6 +63,8 @@ This documentation is generated from the **CALM Architecture-as-Code** model.
 - [INATRADE-OSS Pelaporan Distribusi Bapokting (Permendag 41/2025)](nodes/sys-inatrade-oss.md)
 - [Layanan Analitik Harga TPID Mempawah (harga / harga-api.dvlpid.my.id)](nodes/sys-tpid-harga-mempawah.md)
 - [Acuan Regulasi HET HAP dan Referensi KBKI COICOP-10](nodes/data-aturan-het-hap.md)
+- [SIPD-RI Modul Perencanaan dan Pelaporan Daerah](nodes/sys-sipd-perencanaan-keuangan.md)
+- [Peta Kegiatan Rutin dan Titik Tunggangan Mempawah](nodes/data-peta-kegiatan-rutin.md)
 - [Ekosistem Data Daerah Kab. Mempawah (As-Is)](nodes/eco-mempawah-as-is.md)
 
 ## Relationships
@@ -97,12 +102,21 @@ This documentation is generated from the **CALM Architecture-as-Code** model.
 - [Rel Tpid Harga Uses Het Hap](relationships/rel-tpid-harga-uses-het-hap.md)
 - [Rel Tpid Bi Bps Coordinates Mempawah](relationships/rel-tpid-bi-bps-coordinates-mempawah.md)
 - [Rel Sp2kp Metadata Bridges Bps Standards](relationships/rel-sp2kp-metadata-bridges-bps-standards.md)
+- [Rel Kemendagri Operates Sipd Perencanaan](relationships/rel-kemendagri-operates-sipd-perencanaan.md)
+- [Rel Opd Submits Renja To Bapperida](relationships/rel-opd-submits-renja-to-bapperida.md)
+- [Rel Bapperida Coordinates Rkpd Cycle](relationships/rel-bapperida-coordinates-rkpd-cycle.md)
+- [Rel Kepala Daerah Dprd Agree Kua Ppas Apbd](relationships/rel-kepala-daerah-dprd-agree-kua-ppas-apbd.md)
+- [Rel Inspektorat Validates Lppd Data](relationships/rel-inspektorat-validates-lppd-data.md)
+- [Rel Kepala Daerah Reports Lkpj Lppd](relationships/rel-kepala-daerah-reports-lkpj-lppd.md)
+- [Rel Kemendagri Weekly Inflation Rakor](relationships/rel-kemendagri-weekly-inflation-rakor.md)
+- [Rel Bps Maintains Routine Ride Map](relationships/rel-bps-maintains-routine-ride-map.md)
 
 ## Flows
 - [Alur As-Is Publikasi Data Sektoral OPD ke Bank Oneda](flows/flow-as-is-publikasi-opd.md)
 - [Alur Paralel As-Is DSSD di SIPD-RI Modul e-Walidata (Risiko Input Ganda)](flows/flow-as-is-dssd-sipd-ewalidata.md)
 - [Alur As-Is Pembinaan Statistik Sektoral (SPESIAL) &amp; Penilaian EPSS](flows/flow-as-is-pembinaan-epss-spesial.md)
 - [Alur As-Is Pemantauan Pasar SP2KP dan Koordinasi TPID Kab. Mempawah](flows/flow-as-is-sp2kp-dan-tpid-inflasi.md)
+- [Alur As-Is Siklus Perencanaan Penganggaran dan Pelaporan Daerah Kab. Mempawah](flows/flow-as-is-siklus-perencanaan-penganggaran-lppd.md)
 
 ## Metadata
 <div class="table-container">
@@ -116,7 +130,7 @@ This documentation is generated from the **CALM Architecture-as-Code** model.
         <tbody>
         <tr>
             <th>Version</th>
-            <td>0.4.0-as-is-sp2kp-tpid-complete</td>
+            <td>0.5.0-as-is-sekali-dayung</td>
         </tr>
         <tr>
             <th>Verified Date</th>

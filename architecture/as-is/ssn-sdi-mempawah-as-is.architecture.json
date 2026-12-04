@@ -5,7 +5,7 @@
   "description": "Model arsitektur kondisi berjalan (As-Is) menyeluruh dari ekosistem Sistem Statistik Nasional (SSN), Satu Data Indonesia (SDI), SPBE, SIPD e-Walidata, SP2KP Kemendag dan TPID (inflasi pangan Bapokting), Geospasial, Keuangan Negara, dan Data Desa lintas tingkatan (Nasional -> Provinsi Kalbar -> Kab. Mempawah -> 9 Kecamatan -> 23 OPD -> 67 Desa/Kelurahan) sebagai fondasi sebelum perancangan arsitektur To-Be.",
   "metadata": [
     {
-      "version": "0.4.0-as-is-sp2kp-tpid-complete",
+      "version": "0.5.0-as-is-sekali-dayung",
       "verified-date": "2026-12-04",
       "case-study": "Kabupaten Mempawah (Kemendagri 61.02 / BPS 6104)",
       "actor-registry": "docs/references/00-index/actor-registry.json",
@@ -74,6 +74,19 @@
           "config": {
             "legalBasis": "Kepka BPS No. 846/2024, Kepka BPS No. 996/2025, Modul Romantik v3, & Kerangka Kualitas TPID Mempawah",
             "principles": ["Batasi klaim kausalitas tanpa pembanding pasar Kalbar dan data distribusi", "Jaga ambang RSE <= 25 persen pada inferensi survei", "Gunakan kode KBKI dan COICOP-10 SP2KP sebagai jembatan semantik menuju SE2026 dan DTSEN"],
+            "enforcementStatus": "partial-as-is"
+          }
+        }
+      ]
+    },
+    "sekali-dayung-routine-riding-and-low-budget": {
+      "description": "Prinsip Sekali Dayung (EA-09): setiap keluaran menempel pada kegiatan rutin wajib berjadwal, menjawab minimal dua sasaran, dan tidak menambah portal, form, atau rapat baru bagi OPD. Agent menyiapkan, manusia memvalidasi.",
+      "requirements": [
+        {
+          "requirement-url": "https://sistem-insight-nasional.local/standards/sdi-compliance-requirement.json",
+          "config": {
+            "legalBasis": "Permendagri No. 86/2017, PP No. 12/2019, PP No. 13/2019, Permendagri No. 14/2026",
+            "principles": ["Wajib memuat kegiatan rutin yang ditunggangi dan Ride Score minimal 3", "Dilarang portal, form, atau rapat baru bagi OPD", "Urutan kerja mengikuti tenggat siklus", "Hanya kutip tenggat dari teks peraturan yang diarsipkan"],
             "enforcementStatus": "partial-as-is"
           }
         }
@@ -188,6 +201,24 @@
       "node-type": "actor",
       "name": "Pemdes dan Kelurahan Kab. Mempawah - 60 Desa dan 7 Kelurahan (desa-6102-pemdes)",
       "description": "Ujung tombak produsen data akar rumput di 9 kecamatan dan Agen Statistik binaan Program Desa Cantik serta pengisi Prodeskel/SDGs Desa."
+    },
+    {
+      "unique-id": "actor-kepala-daerah-mempawah",
+      "node-type": "actor",
+      "name": "Bupati Mempawah Kepala Daerah (kab-6102-kepala-daerah)",
+      "description": "Menetapkan RKPD, mengusulkan KUA-PPAS dan Raperda APBD kepada DPRD, menyampaikan LKPJ ke DPRD dan LPPD ke Mendagri melalui gubernur (PP 12/2019, PP 13/2019), serta menjadi Ketua TPID Kabupaten (Keppres 23/2017)."
+    },
+    {
+      "unique-id": "actor-dprd-mempawah",
+      "node-type": "actor",
+      "name": "DPRD Kabupaten Mempawah (kab-6102-dprd)",
+      "description": "Mitra persetujuan bersama KUA-PPAS dan Raperda APBD serta penerima LKPJ dalam rapat paripurna (PP 12/2019 dan PP 13/2019)."
+    },
+    {
+      "unique-id": "actor-inspektorat-mempawah",
+      "node-type": "actor",
+      "name": "Inspektorat Daerah Kabupaten Mempawah (kab-6102-inspektorat)",
+      "description": "Memverifikasi atau memvalidasi data indikator kinerja yang dituangkan dalam LPPD sebelum disampaikan (PP 13/2019)."
     },
     {
       "unique-id": "actor-tpid-mempawah",
@@ -440,6 +471,24 @@
       "description": "Matriks batas atas HET Beras Zona 2 Kalbar (Kepka Bapanas 299/2025), HET Minyakita (Permendag 18/2024), HAP 9 komoditas pangan (Perbadan 12/2024 dan 6/2024), serta tabel crosswalk KBKI/COICOP-10 SP2KP ke IPH/SBH dan KBLI SE2026."
     },
     {
+      "unique-id": "sys-sipd-perencanaan-keuangan",
+      "node-type": "system",
+      "name": "SIPD-RI Modul Perencanaan dan Pelaporan Daerah",
+      "description": "Kanal elektronik Kemendagri tempat RKPD diinput, diproses, dan difasilitasi evaluasinya (Permendagri 14/2026). Berbagi platform dengan modul e-Walidata sehingga IPS sebagai indikator RKPD urusan statistik dan data DSSD berada di kanal resmi yang sama.",
+      "interfaces": [
+        {
+          "unique-id": "if-sipd-perencanaan-web",
+          "url": "https://sipd-ri.kemendagri.go.id"
+        }
+      ]
+    },
+    {
+      "unique-id": "data-peta-kegiatan-rutin",
+      "node-type": "data-asset",
+      "name": "Peta Kegiatan Rutin dan Titik Tunggangan Mempawah",
+      "description": "Dokumen terkurasi 7 kegiatan rutin (rapat TPID, Renja dan RKPD, pembinaan PSS dan EPSS, LPPD dan LKPJ, Forum SDI, KUA-PPAS dan APBD, APBD Perubahan) beserta tenggat bersumber teks peraturan, Ride Score, dan jendela tunggangan Jan sampai Mar 2027."
+    },
+    {
       "unique-id": "eco-mempawah-as-is",
       "node-type": "ecosystem",
       "name": "Ekosistem Data Daerah Kab. Mempawah (As-Is)",
@@ -460,7 +509,8 @@
             "sys-se2026-fasih-ipas",
             "data-wilkerstat-mempawah-2026",
             "sys-tpid-harga-mempawah",
-            "data-aturan-het-hap"
+            "data-aturan-het-hap",
+            "data-peta-kegiatan-rutin"
           ]
         }
       }
@@ -840,6 +890,86 @@
           }
         }
       }
+    },
+    {
+      "unique-id": "rel-kemendagri-operates-sipd-perencanaan",
+      "description": "Menyediakan SIPD-RI sebagai kanal input RKPD dan memfasilitasi evaluasi rancangan RKPD (Permendagri 14/2026)",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-kemendagri-pusat",
+          "nodes": ["sys-sipd-perencanaan-keuangan"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-opd-submits-renja-to-bapperida",
+      "description": "Menyampaikan rancangan Renja Perangkat Daerah beserta indikator dan target kinerja kepada Bapperida setelah surat edaran kepala daerah paling lambat minggu kedua Februari (Permendagri 86/2017)",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-opd-mempawah",
+          "nodes": ["actor-bapperida-mempawah"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-bapperida-coordinates-rkpd-cycle",
+      "description": "Mengoordinasikan Forum Perangkat Daerah dan Musrenbang berjenjang lalu menginput RKPD ke SIPD untuk ditetapkan bulan Juni (Permendagri 86/2017 dan 14/2026)",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-bapperida-mempawah",
+          "nodes": ["actor-opd-mempawah", "actor-kepala-daerah-mempawah", "sys-sipd-perencanaan-keuangan"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-kepala-daerah-dprd-agree-kua-ppas-apbd",
+      "description": "Menyampaikan rancangan KUA-PPAS ke DPRD paling lambat minggu kedua Juli, menyepakatinya paling lambat minggu kedua Agustus, lalu menyetujui bersama Raperda APBD paling lambat 1 bulan sebelum tahun anggaran (PP 12/2019)",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-kepala-daerah-mempawah",
+          "nodes": ["actor-dprd-mempawah"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-inspektorat-validates-lppd-data",
+      "description": "Memverifikasi atau memvalidasi data indikator kinerja LPPD yang dikumpulkan dan diolah OPD (PP 13/2019)",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-inspektorat-mempawah",
+          "nodes": ["actor-opd-mempawah", "actor-kepala-daerah-mempawah"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-kepala-daerah-reports-lkpj-lppd",
+      "description": "Menyampaikan LKPJ kepada DPRD dan LPPD kepada Mendagri melalui gubernur, keduanya paling lambat 3 bulan setelah tahun anggaran berakhir (PP 13/2019)",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-kepala-daerah-mempawah",
+          "nodes": ["actor-dprd-mempawah", "actor-kemendagri-pusat"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-kemendagri-weekly-inflation-rakor",
+      "description": "Rapat koordinasi pengendalian inflasi daerah mingguan hari Senin secara hibrida tempat BPS memaparkan IPH (sumber rilis Kemendagri via web, belum diarsipkan, jadwal TPID Mempawah belum dikonfirmasi)",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-kemendagri-pusat",
+          "nodes": ["actor-tpid-mempawah", "actor-bps-mempawah", "actor-bank-indonesia-tpid"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-bps-maintains-routine-ride-map",
+      "description": "BPS Mempawah memelihara peta kegiatan rutin dan menyepakatinya dengan Bapperida agar insight menempel pada acara yang sudah terjadwal (EA-09)",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-bps-mempawah",
+          "nodes": ["data-peta-kegiatan-rutin", "actor-bapperida-mempawah"]
+        }
+      }
     }
   ],
   "flows": [
@@ -963,6 +1093,53 @@
           "relationship-unique-id": "rel-tpid-bi-bps-coordinates-mempawah",
           "sequence-number": 6,
           "description": "TPID Mempawah, Bank Indonesia, dan BPS mengevaluasi sinyal IPH/inflasi untuk menentukan operasi pasar (masih terpisah dari SE2026/DTSEN)"
+        },
+        {
+          "relationship-unique-id": "rel-kemendagri-weekly-inflation-rakor",
+          "sequence-number": 7,
+          "description": "Hasil dibawa ke rakor inflasi Senin Kemendagri tempat BPS memaparkan IPH (titik tunggangan mingguan paling dekat, belum dimanfaatkan sistem ini)"
+        }
+      ]
+    },
+    {
+      "unique-id": "flow-as-is-siklus-perencanaan-penganggaran-lppd",
+      "name": "Alur As-Is Siklus Perencanaan Penganggaran dan Pelaporan Daerah Kab. Mempawah",
+      "description": "Siklus tahunan wajib RKPD, KUA-PPAS, APBD, LKPJ dan LPPD (Permendagri 86/2017, PP 12/2019, PP 13/2019, Permendagri 14/2026) yang menjadi titik tunggangan Sistem Insight Nasional. Kondisi As-Is belum memuat bahan data terstandar maupun eviden IPS.",
+      "transitions": [
+        {
+          "relationship-unique-id": "rel-kemendagri-operates-sipd-perencanaan",
+          "sequence-number": 1,
+          "description": "Kemendagri menerbitkan pedoman RKPD tahunan dan menyediakan SIPD sebagai kanal input"
+        },
+        {
+          "relationship-unique-id": "rel-opd-submits-renja-to-bapperida",
+          "sequence-number": 2,
+          "description": "OPD menyusun rancangan Renja dengan indikator dan target kinerja (surat edaran paling lambat minggu kedua Februari)"
+        },
+        {
+          "relationship-unique-id": "rel-bapperida-coordinates-rkpd-cycle",
+          "sequence-number": 3,
+          "description": "Bapperida memimpin Forum PD dan Musrenbang (kab/kota paling lambat minggu keempat Maret) lalu RKPD ditetapkan bulan Juni"
+        },
+        {
+          "relationship-unique-id": "rel-kepala-daerah-dprd-agree-kua-ppas-apbd",
+          "sequence-number": 4,
+          "description": "KUA-PPAS ke DPRD paling lambat minggu kedua Juli, sepakat paling lambat minggu kedua Agustus, Raperda APBD disetujui 1 bulan sebelum tahun anggaran"
+        },
+        {
+          "relationship-unique-id": "rel-inspektorat-validates-lppd-data",
+          "sequence-number": 5,
+          "description": "Inspektorat memverifikasi data indikator kinerja LPPD yang dikumpulkan OPD"
+        },
+        {
+          "relationship-unique-id": "rel-kepala-daerah-reports-lkpj-lppd",
+          "sequence-number": 6,
+          "description": "LKPJ ke DPRD dan LPPD ke Mendagri melalui gubernur paling lambat 3 bulan setelah tahun anggaran berakhir"
+        },
+        {
+          "relationship-unique-id": "rel-bps-maintains-routine-ride-map",
+          "sequence-number": 7,
+          "description": "BPS Mempawah dan Bapperida menjaga peta kegiatan rutin agar insight menempel pada tiap tahap siklus (EA-09)"
         }
       ]
     }

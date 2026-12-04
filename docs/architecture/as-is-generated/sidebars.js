@@ -27,6 +27,9 @@ module.exports = {
                 'nodes/actor-opd-mempawah',
                 'nodes/actor-kecamatan-mempawah',
                 'nodes/actor-pemdes-mempawah',
+                'nodes/actor-kepala-daerah-mempawah',
+                'nodes/actor-dprd-mempawah',
+                'nodes/actor-inspektorat-mempawah',
                 'nodes/actor-tpid-mempawah',
                 'nodes/actor-petugas-pasar-mempawah',
                 'nodes/actor-pelaku-usaha-bapokting',
@@ -52,6 +55,8 @@ module.exports = {
                 'nodes/sys-inatrade-oss',
                 'nodes/sys-tpid-harga-mempawah',
                 'nodes/data-aturan-het-hap',
+                'nodes/sys-sipd-perencanaan-keuangan',
+                'nodes/data-peta-kegiatan-rutin',
                 'nodes/eco-mempawah-as-is'
             ],
         },
@@ -92,7 +97,15 @@ module.exports = {
                 'relationships/rel-sp2kp-to-tpid-harga-service',
                 'relationships/rel-tpid-harga-uses-het-hap',
                 'relationships/rel-tpid-bi-bps-coordinates-mempawah',
-                'relationships/rel-sp2kp-metadata-bridges-bps-standards'
+                'relationships/rel-sp2kp-metadata-bridges-bps-standards',
+                'relationships/rel-kemendagri-operates-sipd-perencanaan',
+                'relationships/rel-opd-submits-renja-to-bapperida',
+                'relationships/rel-bapperida-coordinates-rkpd-cycle',
+                'relationships/rel-kepala-daerah-dprd-agree-kua-ppas-apbd',
+                'relationships/rel-inspektorat-validates-lppd-data',
+                'relationships/rel-kepala-daerah-reports-lkpj-lppd',
+                'relationships/rel-kemendagri-weekly-inflation-rakor',
+                'relationships/rel-bps-maintains-routine-ride-map'
             ],
         },
         {
@@ -102,7 +115,8 @@ module.exports = {
                 'flows/flow-as-is-publikasi-opd',
                 'flows/flow-as-is-dssd-sipd-ewalidata',
                 'flows/flow-as-is-pembinaan-epss-spesial',
-                'flows/flow-as-is-sp2kp-dan-tpid-inflasi'
+                'flows/flow-as-is-sp2kp-dan-tpid-inflasi',
+                'flows/flow-as-is-siklus-perencanaan-penganggaran-lppd'
             ],
         },
     ],

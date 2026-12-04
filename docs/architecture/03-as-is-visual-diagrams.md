@@ -6,7 +6,7 @@ Dokumen ini menyajikan representasi visual **kondisi As-Is saat ini** agar dapat
 
 ## 1. Peta Ekosistem As-Is 6 Tingkat (Nasional hingga Desa/Kelurahan)
 
-Diagram berikut memetakan **21 pemeran lintas tingkat pemerintahan** dan **21 sistem/layanan/aset data utama** (termasuk ekosistem SDI, SIPD e-Walidata, `SP2KP Kemendag`, `INATRADE-OSS`, `TPID Intelligence Core / harga-api`, `SE2026 FASIH/IPAS`, & kerangka spasial `Wilkerstat 2026_1`) yang berjalan secara paralel pada kondisi saat ini (*As-Is*), beserta titik gesekan utama (*pain points*).
+Diagram berikut memetakan **24 pemeran lintas tingkat pemerintahan** dan **24 sistem/layanan/aset data utama** (termasuk ekosistem SDI, SIPD e-Walidata dan modul perencanaan, `SP2KP Kemendag`, `INATRADE-OSS`, `TPID Intelligence Core / harga-api`, `SE2026 FASIH/IPAS`, & kerangka spasial `Wilkerstat 2026_1`) yang berjalan secara paralel pada kondisi saat ini (*As-Is*), beserta titik gesekan utama (*pain points*).
 
 ```mermaid
 flowchart TB
@@ -173,7 +173,33 @@ sequenceDiagram
 
 ---
 
-## 5. Peta Transisi Menuju Horizon Regulasi & Arsitektur Target (Konsep Awal Sebelum Desain To-Be)
+## 5. Alur Proses As-Is 4: Siklus Perencanaan, Penganggaran, & Pelaporan Daerah (Titik Tunggangan *Sekali Dayung*)
+
+Memvisualisasikan alur `flow-as-is-siklus-perencanaan-penganggaran-lppd`. Tenggat dikutip dari teks `Permendagri 86/2017`, `PP 12/2019`, `PP 13/2019`, dan `Permendagri 14/2026` ([`siklus-perencanaan-penganggaran-dan-pelaporan-daerah.md`](../references/01-nasional/regulasi/siklus-perencanaan-penganggaran-dan-pelaporan-daerah.md)). Prinsip `EA-09` menuntut keluaran sistem menempel di tiap tahap ini, bukan membuat agenda baru.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant KEMENDAGRI as "Kemendagri (SIPD)"
+    actor OPD as "23 OPD Mempawah"
+    actor BAPPERIDA as "Bapperida (Forum PD dan Musrenbang)"
+    actor BUPATI as "Bupati Mempawah"
+    actor DPRD as "DPRD Mempawah"
+    actor INSP as "Inspektorat"
+
+    KEMENDAGRI-->>BAPPERIDA: Pedoman RKPD tahunan dan kanal SIPD
+    OPD->>BAPPERIDA: Rancangan Renja dan indikator (surat edaran paling lambat minggu ke-2 Feb)
+    BAPPERIDA->>BUPATI: Musrenbang kab paling lambat minggu ke-4 Mar, RKPD ditetapkan Jun
+    BUPATI->>DPRD: KUA-PPAS paling lambat minggu ke-2 Jul, sepakat paling lambat minggu ke-2 Agu
+    BUPATI->>DPRD: Raperda APBD disetujui paling lambat 1 bulan sebelum tahun anggaran
+    INSP->>OPD: Validasi data indikator LPPD
+    BUPATI->>DPRD: LKPJ dan LPPD paling lambat 3 bulan setelah tahun anggaran berakhir
+    Note over OPD,DPRD: Titik tunggangan MVI - lembar bahan Renja (Jan-Feb), lampiran capaian LPPD (Mar), eviden anggaran statistik (Jul-Agu)
+```
+
+---
+
+## 6. Peta Transisi Menuju Horizon Regulasi & Arsitektur Target (Konsep Awal Sebelum Desain To-Be)
 
 Diagram berikut merangkum bagaimana model **As-Is** yang sudah lengkap dipetakan saat ini berhadapan dengan horizon perubahan hukum masa depan sebelum kita menyusun spesifikasi **To-Be** dalam FINOS CALM.
 

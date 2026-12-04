@@ -16,6 +16,20 @@ Pekerjaan tidak diurutkan secara linier buta karena ada dua jalur dengan kecepat
 
 ---
 
+## 1B. Prinsip Prioritas: *Sekali Dayung, Dua-Tiga Pulau Terlampaui*
+
+Dua jalur kecepatan di atas menjawab **siapa** yang bekerja. Prinsip ini menjawab **apa yang dikerjakan lebih dulu**: keluaran yang menempel pada kegiatan rutin yang sudah wajib, berjadwal, dan berpenyelenggara, agar anggaran dan beban OPD mendekati nol (`EA-09`, [`GEMINI.md`](../../GEMINI.md) §7).
+
+| Pertanyaan uji | Sumber jawaban |
+|---|---|
+| Kegiatan rutin apa yang ditunggangi, dan kapan tenggatnya? | [`peta-kegiatan-rutin-tunggangan.md`](../references/03-kabupaten-kota/61.02-mempawah/kegiatan-rutin/peta-kegiatan-rutin-tunggangan.md) dan [`siklus-perencanaan-penganggaran-dan-pelaporan-daerah.md`](../references/01-nasional/regulasi/siklus-perencanaan-penganggaran-dan-pelaporan-daerah.md) |
+| Berapa *Ride Score* (`>= 3` wajib, `>= 4` didahulukan)? | Peta di atas, §1 |
+| Berapa beban tambahan OPD (target `0` rapat/form/aplikasi baru, `<= 1` jam review)? | `PH-0019H` |
+
+**Akibat pada urutan kerja:** jendela pertama yang realistis adalah **Januari–Maret 2027** (Renja, Musrenbang, LPPD/LKPJ, rapat TPID mingguan), sehingga `PH-0019G` (MVI manual-assisted) didahulukan sebelum konektor penuh `PH-0024`–`PH-0032`.
+
+---
+
 ## 2. Visualisasi Garis Waktu Lintas Tahun (As-Is → To-Be → 2027 → 2028+)
 
 ```mermaid
@@ -26,6 +40,7 @@ flowchart LR
         SG1["SYNC-GATE 1: Baseline As-Is Final & Daftar Gap"]
         A1 --> SG1
         H1 --> SG1
+        R1["MVI di acara rutin Jan-Mar 2027 (Wave 1B)"] --> SG1
     end
 
     subgraph W23["Wave 2-3: CALM To-Be & Pilot Insight (2027 Q1 - Q2)"]
@@ -62,8 +77,8 @@ flowchart LR
 
 | Gelombang | Rentang Fase | Fokus & Tujuan Terukur | Berkas Fase |
 |---|---|---|---|
-| **Wave 0 & 1** | `PH-0001` – `PH-0020B` | **Kondisi As-Is Penuh & Ingesti:** Regulasi, audit CKAN, profiling 3.915 file, data fiskal DJPK, crosswalk 10-digit, wawancara pakar, & pengumpulan dokumen tertahan akses (`SYNC-GATE 1`). | [`phases/0001-0020-fondasi-dan-ingesti-mempawah.md`](phases/0001-0020-fondasi-dan-ingesti-mempawah.md) |
-| **Wave 2 & 3** | `PH-0021` – `PH-0050` | **Arsitektur CALM To-Be, Guardrail, & Pilot Insight:** `architecture/patterns/` & `to-be/`, CI/CD gate, `expert-context.schema.json`, *Attribution Matrix*, *Golden Evals*, konektor data, & 6 Pilot OPD (`BPKAD`, `DPMPTSPKUKM`, `Dinkes`, `Distan`, `Dinsos`, `Disperindagnaker`) (`SYNC-GATE 2`). | [`phases/0021-0050-sdmx-ckan-expert-insight-engine.md`](phases/0021-0050-sdmx-ckan-expert-insight-engine.md) |
+| **Wave 0 & 1** | `PH-0001` – `PH-0020` | **Kondisi As-Is Penuh, Ingesti, & Wave 1B (Peta Kegiatan Rutin + MVI, `PH-0019B`–`PH-0019I`):** Regulasi, audit CKAN, profiling 3.915 file, data fiskal DJPK, crosswalk 10-digit, wawancara pakar, pengumpulan dokumen tertahan akses, & pembuktian nilai awal di acara rutin Jan–Mar 2027 (`SYNC-GATE 1`). | [`phases/0001-0020-fondasi-dan-ingesti-mempawah.md`](phases/0001-0020-fondasi-dan-ingesti-mempawah.md) |
+| **Wave 2 & 3** | `PH-0021` – `PH-0050` | **Arsitektur CALM To-Be, Guardrail, & Pilot Insight:** `architecture/patterns/` & `to-be/`, CI/CD gate, `expert-context.schema.json`, *Attribution Matrix*, *Golden Evals*, konektor data, & 6 Pilot Insight (5 klaster OPD + TPID) (`SYNC-GATE 2`). | [`phases/0021-0050-sdmx-ckan-expert-insight-engine.md`](phases/0021-0050-sdmx-ckan-expert-insight-engine.md) |
 | **Wave 4 & 5** | `PH-0051` – `PH-0100` | **Koordinator Pembinaan 2027, Lokus Emas 2028, & Skala Regional:** Otomasi eviden 38 indikator EPSS (`20501`/`20502`/`30302`/`20302`), pengawalan TPSS `99,09`, perluasan ke 9 Kecamatan & 67 Desa/Kelurahan (*Desa Cantik*), serta replikasi se-Kalimantan Barat (`SYNC-GATE 3`). | [`phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md`](phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md) |
 | **Wave 6** | `PH-0101` – `PH-0120+` | **Adaptasi Produk Hukum Baru & Skala Nasional:** Integrasi aturan pelaksana **UU SDI (pasca-6 Okt 2026)** & **RUU Statistik (BDSN/DDSN/SISNAS/SRN)** ke dalam **CALM To-Be v2**, SDMX penuh, dan tata kelola permanen (`SYNC-GATE 4`). | [`phases/0101-0120-evolusi-hukum-sdi-ruu-statistik-dan-institusionalisasi.md`](phases/0101-0120-evolusi-hukum-sdi-ruu-statistik-dan-institusionalisasi.md) |
 | **Ekspansi** | `PH-0121+` | Template penambahan gelombang lanjutan. | [`phases/_template-phase-batch.md`](phases/_template-phase-batch.md) |
@@ -74,3 +89,4 @@ flowchart LR
 1. **Jangan Biarkan Jalur Agen Menganggur:** Jika fase `[HUMAN]` tertahan berbulan-bulan (misal menunggu ekspor DSSD SIPD atau PP UU SDI), Coding Agent langsung mengeksekusi fase `[AGENT]` yang tidak bergantung padanya (menggunakan data terbuka CKAN + WebAPI/DJPK + RPJMD + SDSN JSON) dengan *mock/stub dilarang keras* — sumber tertutup dimodelkan melalui antarmuka kontrak eksplisit.
 2. **CALM-First Rule:** Setiap perubahan struktur layanan atau batas privasi wajib memperbarui model di `architecture/` dan lulus `bun run calm:validate` sebelum kode implementasi ditulis.
 3. **Alat Ukur Objektif sebagai Syarat Selesai (`[x]`):** Tidak ada fase dinyatakan selesai tanpa bukti terukur (berkas terkurasi, skor kualitas data, hasil uji paralel, atau berita acara forum manusia).
+4. **Tunggangi, Jangan Tambah (`EA-09`):** Fase atau slice baru wajib menyebut kegiatan rutin yang ditunggangi dan *Ride Score* `>= 3`. Fase yang memerlukan portal, form, atau rapat baru bagi OPD ditolak atau didesain ulang.

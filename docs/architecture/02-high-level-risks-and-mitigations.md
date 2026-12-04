@@ -20,6 +20,8 @@ Dokumen ini mengidentifikasi risiko-risiko strategis, hukum, metodologis, teknis
 | `RISK-10` | Ketergantungan AI | *Vendor lock-in* pada satu model/penyedia AI atau perubahan kualitas output model | Sedang | Sedang | `[AGENT]` Model-agnostic specs & test suite |
 | `RISK-11` | Adopsi Kebijakan | *"So What?" Failure*: insight terlalu generik sehingga tidak dipakai Bupati/Kepala OPD | Tinggi | Sedang | `[HYBRID]` Co-design pertanyaan RPJMD/DPA |
 | `RISK-12` | Akuntabilitas Dampak | Gagal membuktikan dampak terukur sistem terhadap skor **IPS EPSS** dan **TPSS SPESIAL** | Tinggi | Sedang | `[AGENT]` Baseline tracking & metrik IPS/TPSS |
+| `RISK-13` | Adopsi / Beban Kerja | Insight berdiri sendiri, tidak menempel pada kegiatan rutin, sehingga dianggap kerja tambahan dan ditinggalkan OPD | Tinggi | Tinggi | `[HYBRID]` Bapperida + BPS + Agent (`EA-09`) |
+| `RISK-14` | Waktu / Siklus | Terlewatnya jendela tenggat siklus (RKPD Jan–Jun, KUA-PPAS Jul–Agu, LPPD/LKPJ Mar) sehingga insight tiba setelah keputusan dikunci | Tinggi | Tinggi | `[AGENT]` Kalender T-minus + MVI sebelum konektor |
 
 ---
 
@@ -78,3 +80,13 @@ Dokumen ini mengidentifikasi risiko-risiko strategis, hukum, metodologis, teknis
 
 - **`RISK-12` — Dampak Terhadap EPSS & Pembinaan 2027 Tidak Terukur:**
   - *Mitigasi:* Kunci metrik baseline (`IPS 2026 = 2,558`, `10 indikator Nilai 1`, `TPSS TW III = 67,71%`, `426 dataset CKAN`) sejak hari pertama sehingga setiap kemajuan pada 2027–2028 (menuju `IPS >= 3,970` & `TPSS >= 99,09`) dapat diaudit secara kuantitatif.
+
+### 6. Risiko Siklus Kerja & Beban Tambahan
+
+- **`RISK-13` — Insight Berdiri Sendiri (*Orphan Insight*):**
+  - *Skenario:* Paket insight dibuat dengan baik tetapi tidak dipakai karena tidak ada acara rutin tempat ia dibaca, atau karena OPD merasa harus membuka portal, mengisi form, atau menghadiri rapat tambahan.
+  - *Mitigasi:* Terapkan `EA-09`. Setiap keluaran dipasangkan dengan kegiatan rutin bernilai *Ride Score* `>= 3` dan disajikan **di rapat yang sudah terjadwal** (mis. rapat TPID, Forum PD, Musrenbang). Ukur beban tambahan OPD dalam jam-orang per siklus (`PH-0019H`) dan hentikan keluaran yang melampaui target.
+
+- **`RISK-14` — Terlewatnya Jendela Siklus (*Missed Window*):**
+  - *Skenario:* Konektor dan dasbor selesai setelah RKPD ditetapkan (Juni) atau KUA-PPAS disepakati (Agustus), sehingga insight tidak dapat mempengaruhi anggaran tahun berikutnya, dan satu siklus penuh terbuang.
+  - *Mitigasi:* Jadwalkan mundur (T-minus) dari tenggat pada [`siklus-perencanaan-penganggaran-dan-pelaporan-daerah.md`](../references/01-nasional/regulasi/siklus-perencanaan-penganggaran-dan-pelaporan-daerah.md). Dahulukan **Minimum Viable Insight** manual-assisted untuk jendela terdekat (Jan–Mar 2027), baru bangun konektor yang dibutuhkan MVI tersebut.

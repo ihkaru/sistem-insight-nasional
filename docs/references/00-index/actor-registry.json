@@ -234,6 +234,34 @@
       "systems": ["inatrade.kemendag.go.id"]
     },
     {
+      "entity_id": "kab-6102-kepala-daerah",
+      "level": "kabupaten-kota",
+      "jurisdiction_codes": { "kemendagri": "61.02", "bps": "6104" },
+      "role_in_sdi": "Penetap RKPD, Pengusul KUA-PPAS dan Raperda APBD, Penyampai LKPJ dan LPPD, serta Ketua TPID Kabupaten",
+      "current_name": "Bupati Mempawah (Kepala Daerah)",
+      "status": "active",
+      "legal_basis": ["Permendagri No. 86 Tahun 2017", "PP No. 12 Tahun 2019", "PP No. 13 Tahun 2019", "Permendagri No. 14 Tahun 2026", "Keppres No. 23 Tahun 2017 Pasal 5"],
+      "systems": ["sipd-ri.kemendagri.go.id"]
+    },
+    {
+      "entity_id": "kab-6102-dprd",
+      "level": "kabupaten-kota",
+      "jurisdiction_codes": { "kemendagri": "61.02", "bps": "6104" },
+      "role_in_sdi": "Mitra Persetujuan Bersama KUA-PPAS dan Raperda APBD serta Penerima LKPJ",
+      "current_name": "Dewan Perwakilan Rakyat Daerah Kabupaten Mempawah",
+      "status": "active",
+      "legal_basis": ["PP No. 12 Tahun 2019", "PP No. 13 Tahun 2019"]
+    },
+    {
+      "entity_id": "kab-6102-inspektorat",
+      "level": "kabupaten-kota",
+      "jurisdiction_codes": { "kemendagri": "61.02", "bps": "6104" },
+      "role_in_sdi": "Verifikator atau Validator Data LPPD sebelum Disampaikan",
+      "current_name": "Inspektorat Daerah Kabupaten Mempawah",
+      "status": "active",
+      "legal_basis": ["PP No. 13 Tahun 2019"]
+    },
+    {
       "entity_id": "desa-6102-pemdes",
       "level": "desa-kelurahan",
       "jurisdiction_codes": { "kemendagri": "61.02.*", "bps": "6104*" },

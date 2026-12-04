@@ -1,6 +1,6 @@
 # Prinsip Arsitektur Enterprise (*Enterprise Architecture Principles*)
 
-Dokumen ini menetapkan **8 Prinsip Arsitektur Enterprise** (disusun mengikuti struktur **TOGAF ADM**: *Statement, Rationale, Implications* serta selaras dengan **UN Fundamental Principles of Official Statistics**, **Arsitektur SPBE Nasional Perpres No. 132/2022**, **UU Satu Data Indonesia**, dan **UU No. 27/2022 tentang PDP**). Seluruh desain model CALM (As-Is maupun To-Be) dan implementasi kode wajib tunduk pada prinsip-prinsip ini.
+Dokumen ini menetapkan **9 Prinsip Arsitektur Enterprise** (disusun mengikuti struktur **TOGAF ADM**: *Statement, Rationale, Implications* serta selaras dengan **UN Fundamental Principles of Official Statistics**, **Arsitektur SPBE Nasional Perpres No. 132/2022**, **UU Satu Data Indonesia**, dan **UU No. 27/2022 tentang PDP**). Seluruh desain model CALM (As-Is maupun To-Be) dan implementasi kode wajib tunduk pada prinsip-prinsip ini.
 
 ---
 
@@ -16,6 +16,7 @@ Dokumen ini menetapkan **8 Prinsip Arsitektur Enterprise** (disusun mengikuti st
 | `EA-06` | Ketahanan terhadap Evolusi Wilayah, SOTK, & Regulasi | `entity_id` kanonis + validitas temporal (UU SDI & RUU Statistik) |
 | `EA-07` | Pengembalian Nilai Terukur ke Produsen Data | *Virtuous cycle* Insight -> perbaikan GSBPM -> kenaikan EPSS/TPSS |
 | `EA-08` | *Architecture-as-Code* & Verifikasi Berbasis Bukti | FINOS CALM Guardrails (`calm validate --strict`) sebelum coding |
+| `EA-09` | *Sekali Dayung*: Tunggangi Kegiatan Rutin, Biaya Marginal Mendekati Nol | Setiap keluaran menempel pada kegiatan wajib berjadwal dan menjawab minimal dua sasaran |
 
 ---
 
@@ -62,3 +63,12 @@ Dokumen ini menetapkan **8 Prinsip Arsitektur Enterprise** (disusun mengikuti st
 - **Statement:** Seluruh batas sistem, antarmuka, alur data, dan kontrol kepatuhan didefinisikan sebagai kode deklaratif di **FINOS CALM**, diverifikasi ketat (`calm validate --strict`), sebelum implementasi perangkat lunak ditulis dengan *Vertical Slice Architecture* (VSA) + uji otomatis.
 - **Rationale:** Mencegah AI Coding Agent menulis layanan ad-hoc yang melanggar keamanan, tata kelola, atau batas regulasi pemerintah.
 - **Implications:** `calm validate --strict` menjadi *exit gate* wajib di CI maupun alur kerja agen.
+
+### `EA-09`: *Sekali Dayung, Dua-Tiga Pulau Terlampaui* (Tunggangi Kegiatan Rutin, Biaya Marginal Mendekati Nol)
+- **Statement:** Setiap keluaran sistem wajib menempel pada **kegiatan rutin yang sudah diwajibkan, berjadwal, dan berpenyelenggara**, serta menjawab minimal **dua sasaran sekaligus** (IPS/EPSS, TPSS, target RPJMD, inflasi/TPID, LPPD/LKPJ, `SE2026`/`DTSEN`). Pembagian kerja hibrida: coding agent menyiapkan, manusia memvalidasi dan membawa ke rapat yang sudah terjadwal.
+- **Rationale:** OPD sudah menanggung input ganda (`RISK-01`); setiap rapat, aplikasi, atau form baru menurunkan adopsi dan menaikkan biaya. Hukum sudah menetapkan siklus dan tenggat (`Permendagri 86/2017`, `PP 12/2019`, `PP 13/2019`), dan IPS sudah menjadi indikator RKPD urusan statistik (`Permendagri 14/2026`), sehingga pembuktian nilai dapat dilakukan di dalam jalur yang sudah dibiayai.
+- **Implications:**
+  - Setiap fase atau slice di roadmap menyebut kegiatan rutin yang ditunggangi dan *Ride Score* `>= 3` dari [`peta-kegiatan-rutin-tunggangan.md`](../references/03-kabupaten-kota/61.02-mempawah/kegiatan-rutin/peta-kegiatan-rutin-tunggangan.md).
+  - Dilarang: portal atau aplikasi baru, rapat khusus untuk menyajikan insight, form input baru bagi OPD, dan konektor penuh tanpa konsumen yang punya tenggat.
+  - Urutan pembangunan mengikuti tenggat konsumen, bukan kelengkapan arsitektur.
+  - Biaya diukur sebagai jam-orang tambahan per OPD per siklus (target `<= 1` jam review; **belum terukur**, diukur lewat `PH-0019H`).

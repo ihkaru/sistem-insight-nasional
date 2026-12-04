@@ -33,7 +33,7 @@ SDMX & WebAPI BPS + Portal Satu Data (CKAN) + Konteks Pakar Lapangan + Guardrail
 ## 3. Guardrails Arsitektur-sebagai-Kode (FINOS CALM)
 
 Sebelum menulis atau mengubah kode implementasi layanan/konektor apa pun, coding agent **WAJIB**:
-1. Membaca Prinsip Arsitektur Enterprise (`EA-01`–`EA-08`) di [`docs/architecture/01-enterprise-architecture-principles.md`](docs/architecture/01-enterprise-architecture-principles.md) dan Register Risiko Tingkat Tinggi (`RISK-01`–`RISK-12`) di [`docs/architecture/02-high-level-risks-and-mitigations.md`](docs/architecture/02-high-level-risks-and-mitigations.md).
+1. Membaca Prinsip Arsitektur Enterprise (`EA-01`–`EA-09`) di [`docs/architecture/01-enterprise-architecture-principles.md`](docs/architecture/01-enterprise-architecture-principles.md) dan Register Risiko Tingkat Tinggi (`RISK-01`–`RISK-14`) di [`docs/architecture/02-high-level-risks-and-mitigations.md`](docs/architecture/02-high-level-risks-and-mitigations.md).
 2. Membaca definisi skill dan prompt resmi di `.agents/skills/calm/SKILL.md` (atau `.claude/skills/calm/SKILL.md`).
 3. Memeriksa model arsitektur berjalan di `architecture/` (As-Is lengkap: `architecture/as-is/ssn-sdi-mempawah-as-is.architecture.json`) serta merancang perubahan pada model CALM (node, interface, relationship, flow, control, timeline) terlebih dahulu.
 4. Menjalankan verifikasi wajib (**Exit Gate**):
@@ -71,3 +71,15 @@ Untuk mencapai tujuan akhir sistem (mengubah data menjadi kebijakan terukur & me
 2. **Resolusi Ganda (Makro Indikator ↔ Mikro `SE2026` & `DTSEN`):** Masalah makro daerah (26 target RPJMD, WebAPI BPS, 426 dataset CKAN, APBD/DJPK) diturunkan lewat jembatan spasial **Wilkerstat `2026_1` (`1.333` SLS, `67` Desa, `9` Kec)** menuju **intervensi mikro**: klaster usaha/NIB/halal/BPOM/tenaga kerja dari **`SE2026`** (data level kabupaten dipegang internal BPS Mempawah) dan kerentanan sosial/pengangguran/`stunting` dari **`DTSEN`** (`Inpres 4/2025`).
 3. **Enklave Privasi & Guardrail Metodologi:** Kueri mikro `SE2026`/`DTSEN` hanya berjalan di zona internal BPS ber-NDA (`UU 16/1997` & `UU 27/2022 PDP`); repositori & insight lintas-OPD hanya menerima agregat teranonimisasi/berambang sel + lolos uji `RSE` & konteks pakar (lihat [`aset-mikro-se2026-dan-dtsen-mempawah.md`](docs/references/03-kabupaten-kota/61.02-mempawah/bps-kabkot/aset-mikro-se2026-dan-dtsen-mempawah.md)).
 4. **Flywheel Pembuktian Nilai:** Pilot *Lokus Emas 2028* (`BPKAD`, `DPMPTSPKUKM`) & OPD kunci membuktikan manfaat nyata data sektoral, sekaligus menghasilkan eviden langsung bagi indikator lemah **EPSS/IPS** & **TPSS**.
+
+---
+
+## 7. Prinsip *Sekali Dayung, Dua-Tiga Pulau Terlampaui* (Hibrida, Anggaran Serendah Mungkin)
+
+Setiap fase roadmap, slice kode, dan keluaran insight **wajib** memenuhi (rincian: `EA-09`, peta: [`peta-kegiatan-rutin-tunggangan.md`](docs/references/03-kabupaten-kota/61.02-mempawah/kegiatan-rutin/peta-kegiatan-rutin-tunggangan.md)):
+1. **Tunggangi, jangan tambah:** menempel pada kegiatan yang sudah wajib, berjadwal, dan berpenyelenggara (rapat TPID, Renja/Musrenbang, LPPD/LKPJ, pembinaan PSS/EPSS, Forum SDI). Dilarang: portal/aplikasi baru, rapat khusus, form input baru bagi OPD, dan konektor penuh tanpa konsumen bertenggat.
+2. **Satu keluaran, minimal dua sasaran:** IPS/EPSS, TPSS, target RPJMD, inflasi/TPID, LPPD/LKPJ, `SE2026`/`DTSEN`.
+3. **Hibrida termurah:** `[AGENT]` menyiapkan data, hitungan, draf, dan guardrail; `[HUMAN]` hanya memvalidasi dan membawa ke rapat yang sudah terjadwal (target `<= 1` jam review per OPD per siklus, belum terukur).
+4. **Gerbang masuk:** setiap fase/slice mencantumkan kegiatan rutin yang ditunggangi dan *Ride Score* `>= 3`; skor `>= 4` dikerjakan lebih dulu sebagai *Minimum Viable Insight* sebelum konektor penuh. Urutan mengikuti tenggat (T-minus), bukan keindahan arsitektur.
+5. **Jujur soal tenggat:** hanya kutip tenggat dari teks peraturan yang ada di repo; yang belum terverifikasi wajib ditandai (mis. Permendagri 17/2026).
+6. **Kegiatan rutin baru ditemukan:** perbarui peta, `actor-registry.json`, CALM, dan roadmap (invarian §2.3).
