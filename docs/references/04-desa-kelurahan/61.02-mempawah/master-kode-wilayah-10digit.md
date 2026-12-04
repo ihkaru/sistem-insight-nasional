@@ -1,7 +1,7 @@
 # Master Kode Wilayah 10-Digit Kab. Mempawah (Crosswalk Kemendagri `61.02` vs BPS `6104`)
 
 - **Total Kemendagri (`wilayah.id`, updated `2025-07-04`):** 67 desa/kelurahan di 9 kecamatan.
-- **Total BPS snapshot publik (`emsifa`):** 64 desa/kelurahan di 9 kecamatan (`matched`: 64, `missing_in_emsifa_bps_snapshot`: 3 — yakni `Bum-bun`, `Pentek` di Sadaniang dan `Semudun` di Sungai Kunyit yang perlu dilengkapi dari Master Wilkerstat/FDSS BPS terbaru saat fase bridging `sig.bps.go.id`).
+- **Total BPS (`emsifa` + Master Wilkerstat `2026_1`):** **67/67 desa/kelurahan (`100% matched`)** di 9 kecamatan (3 desa yang sebelumnya absen di snapshot publik `emsifa` — `Semudun`, `Pentek`, dan `Bum-bun` — dilengkapi resmi dari [`Final_Desa_202616104.geojson`](wilkerstat-2026/Final_Desa_202616104.geojson) hasil unggah & approval provinsi).
 - **Perbedaan Ejaan Kritis yang Ditemukan (Wajib Ditangani Coding Agent Sebelum Join):**
   - Kecamatan: `Jongkat` (Kemendagri `61.02.08`) ↔ `SIANTAN` (BPS `6104080`)
   - Desa/Kelurahan: awalan `Sungai ...` (Kemendagri) ↔ `SEI ...` / `SEI.PURUN KECIL` (BPS)
@@ -50,7 +50,7 @@
 | 39 | `61.02.12.2009` | Sungai Kunyit | Sungai Dungun | `6104110004` | SUNGAI KUNYIT | SEI DUNGUN | `matched` |
 | 40 | `61.02.12.2010` | Sungai Kunyit | Mendalok | `6104110003` | SUNGAI KUNYIT | MENDALOK | `matched` |
 | 41 | `61.02.12.2011` | Sungai Kunyit | Semparong Parit Raden | `6104110002` | SUNGAI KUNYIT | SEMPARONG PARIT RADEN | `matched` |
-| 42 | `61.02.12.2012` | Sungai Kunyit | Semudun | `-` | - | - | `missing_in_emsifa_bps_snapshot` |
+| 42 | `61.02.12.2012` | Sungai Kunyit | Semudun | `6104110001` | SUNGAI KUNYIT | SEMUDUN | `matched_wilkerstat_2026_1` |
 | 43 | `61.02.15.2001` | Segedong | Peniti Besar | `6104081005` | SEGEDONG | PENITI BESAR | `matched` |
 | 44 | `61.02.15.2002` | Segedong | Sungai Purun Besar | `6104081003` | SEGEDONG | SEI PURUN BESAR | `matched` |
 | 45 | `61.02.15.2003` | Segedong | Parit Bugis | `6104081004` | SEGEDONG | PARIT BUGIS | `matched` |
@@ -63,8 +63,8 @@
 | 52 | `61.02.16.2004` | Anjongan | Pak Bulu | `6104091004` | ANJONGAN | PAK BULU | `matched` |
 | 53 | `61.02.16.2005` | Anjongan | Dema | `6104091005` | ANJONGAN | DEMA | `matched` |
 | 54 | `61.02.17.2001` | Sadaniang | Sekabuk | `6104121002` | SADANIANG | SEKABUK | `matched` |
-| 55 | `61.02.17.2002` | Sadaniang | Pentek | `-` | - | - | `missing_in_emsifa_bps_snapshot` |
-| 56 | `61.02.17.2003` | Sadaniang | Bum-bun | `-` | - | - | `missing_in_emsifa_bps_snapshot` |
+| 55 | `61.02.17.2002` | Sadaniang | Pentek | `6104121001` | SADANIANG | PENTEK | `matched_wilkerstat_2026_1` |
+| 56 | `61.02.17.2003` | Sadaniang | Bum-bun | `6104121003` | SADANIANG | BUMBUN | `matched_wilkerstat_2026_1` |
 | 57 | `61.02.17.2004` | Sadaniang | Amawang | `6104121004` | SADANIANG | AMAWANG | `matched` |
 | 58 | `61.02.17.2005` | Sadaniang | Ansiap | `6104121005` | SADANIANG | ANSIAP | `matched` |
 | 59 | `61.02.17.2006` | Sadaniang | Suak Barangan | `6104121006` | SADANIANG | SUAK BERANGAN | `matched` |

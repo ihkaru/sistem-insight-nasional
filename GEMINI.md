@@ -61,3 +61,13 @@ Setiap fase memisahkan secara eksplisit peran eksekutor:
 - **`[HUMAN]`** — Pekerjaan koordinasi antar-manusia, kebijakan, pengumpulan dokumen fisik/internal, wawancara pakar, pembinaan OPD, dan validasi keputusan.
 - **`[AGENT]`** — Pekerjaan otonom coding agent: ekstraksi dokumen, audit API, pemodelan CALM, penulisan konektor/test, normalisasi data, dan sintesis draf insight.
 - **`[HYBRID]`** — Kolaborasi manusia (memberi konteks pakar & sign-off) + coding agent (kompilasi analisis & verifikasi bukti).
+
+---
+
+## 6. Strategi Tingkat Tinggi: Makro ↔ Intervensi Mikro (`SE2026` & `DTSEN`)
+
+Untuk mencapai tujuan akhir sistem (mengubah data menjadi kebijakan terukur & menaikkan maturitas statistik daerah), eksekusi mengikat **4 pilar strategis**:
+1. **Eksekusi Dua-Kecepatan:** Coding agent menuntaskan komponen otonom (CALM, VSA, WebAPI/CKAN/DJPK, agregat Wilkerstat `2026_1`) tanpa menganggur menunggu jalur kerja sama manusia/produk hukum.
+2. **Resolusi Ganda (Makro Indikator ↔ Mikro `SE2026` & `DTSEN`):** Masalah makro daerah (26 target RPJMD, WebAPI BPS, 426 dataset CKAN, APBD/DJPK) diturunkan lewat jembatan spasial **Wilkerstat `2026_1` (`1.333` SLS, `67` Desa, `9` Kec)** menuju **intervensi mikro**: klaster usaha/NIB/halal/BPOM/tenaga kerja dari **`SE2026`** (data level kabupaten dipegang internal BPS Mempawah) dan kerentanan sosial/pengangguran/`stunting` dari **`DTSEN`** (`Inpres 4/2025`).
+3. **Enklave Privasi & Guardrail Metodologi:** Kueri mikro `SE2026`/`DTSEN` hanya berjalan di zona internal BPS ber-NDA (`UU 16/1997` & `UU 27/2022 PDP`); repositori & insight lintas-OPD hanya menerima agregat teranonimisasi/berambang sel + lolos uji `RSE` & konteks pakar (lihat [`aset-mikro-se2026-dan-dtsen-mempawah.md`](docs/references/03-kabupaten-kota/61.02-mempawah/bps-kabkot/aset-mikro-se2026-dan-dtsen-mempawah.md)).
+4. **Flywheel Pembuktian Nilai:** Pilot *Lokus Emas 2028* (`BPKAD`, `DPMPTSPKUKM`) & OPD kunci membuktikan manfaat nyata data sektoral, sekaligus menghasilkan eviden langsung bagi indikator lemah **EPSS/IPS** & **TPSS**.

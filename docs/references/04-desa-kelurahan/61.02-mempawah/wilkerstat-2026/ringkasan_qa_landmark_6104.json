@@ -1,0 +1,130 @@
+{
+  "kabupaten": "6104 - KABUPATEN MEMPAWAH",
+  "status_anonimisasi": "Teragregasi ke level Sub-SLS (1.333 unit) dan Kecamatan (9 unit); bebas nama usaha (nama_usaha_bang), assignment_id, unique_bang, nomor bangunan, dan koordinat titik individu.",
+  "total_subsls": 1258,
+  "total_titik_bangunan": 90915,
+  "total_titik_psls": 988,
+  "total_flag_repair_nonzero": 0,
+  "breakdown_kode_bang_value": {
+    "1": 5738,
+    "2": 5752,
+    "3": 67885,
+    "4": 1326,
+    "5": 218,
+    "6": 1021,
+    "8": 62,
+    "9": 11,
+    "12": 8357,
+    "99": 545
+  },
+  "rekap_per_kecamatan": [
+    {
+      "kdkec": "080",
+      "nmkec": "JONGKAT",
+      "titik_bangunan": 15153,
+      "titik_psls": 777,
+      "kk": 12344,
+      "btt": 12344,
+      "bttk": 1595,
+      "bku": 845,
+      "bbtt": 303,
+      "usaha": 5911
+    },
+    {
+      "kdkec": "081",
+      "nmkec": "SEGEDONG",
+      "titik_bangunan": 7459,
+      "titik_psls": 0,
+      "kk": 6340,
+      "btt": 6340,
+      "bttk": 406,
+      "bku": 461,
+      "bbtt": 217,
+      "usaha": 4627
+    },
+    {
+      "kdkec": "090",
+      "nmkec": "SUNGAI PINYUH",
+      "titik_bangunan": 17797,
+      "titik_psls": 98,
+      "kk": 13780,
+      "btt": 13778,
+      "bttk": 1919,
+      "bku": 1378,
+      "bbtt": 534,
+      "usaha": 5998
+    },
+    {
+      "kdkec": "091",
+      "nmkec": "ANJONGAN",
+      "titik_bangunan": 6403,
+      "titik_psls": 113,
+      "kk": 5242,
+      "btt": 5242,
+      "bttk": 503,
+      "bku": 371,
+      "bbtt": 249,
+      "usaha": 3054
+    },
+    {
+      "kdkec": "100",
+      "nmkec": "MEMPAWAH HILIR",
+      "titik_bangunan": 13740,
+      "titik_psls": 0,
+      "kk": 10697,
+      "btt": 10697,
+      "bttk": 1372,
+      "bku": 1168,
+      "bbtt": 397,
+      "usaha": 4729
+    },
+    {
+      "kdkec": "101",
+      "nmkec": "MEMPAWAH TIMUR",
+      "titik_bangunan": 10542,
+      "titik_psls": 0,
+      "kk": 8536,
+      "btt": 8536,
+      "bttk": 1059,
+      "bku": 578,
+      "bbtt": 337,
+      "usaha": 4301
+    },
+    {
+      "kdkec": "110",
+      "nmkec": "SUNGAI KUNYIT",
+      "titik_bangunan": 10055,
+      "titik_psls": 0,
+      "kk": 7962,
+      "btt": 7962,
+      "bttk": 1200,
+      "bku": 585,
+      "bbtt": 231,
+      "usaha": 5240
+    },
+    {
+      "kdkec": "120",
+      "nmkec": "TOHO",
+      "titik_bangunan": 6421,
+      "titik_psls": 0,
+      "kk": 5630,
+      "btt": 5630,
+      "bttk": 238,
+      "bku": 285,
+      "bbtt": 208,
+      "usaha": 4325
+    },
+    {
+      "kdkec": "121",
+      "nmkec": "SADANIANG",
+      "titik_bangunan": 3345,
+      "titik_psls": 0,
+      "kk": 3109,
+      "btt": 3108,
+      "bttk": 65,
+      "bku": 67,
+      "bbtt": 89,
+      "usaha": 2178
+    }
+  ]
+}

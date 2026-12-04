@@ -7,7 +7,7 @@
   "counts": {
     "bps_districts": 9,
     "mendagri_districts": 9,
-    "bps_villages": 64,
+    "bps_villages": 67,
     "mendagri_villages": 67
   },
   "bps_districts": [
@@ -343,6 +343,11 @@
       "district_name": "MEMPAWAH TIMUR"
     },
     {
+      "id": "6104110001",
+      "district_id": "6104110",
+      "name": "SEMUDUN"
+    },
+    {
       "id": "6104110002",
       "district_id": "6104110",
       "name": "SEMPARONG PARIT RADEN",
@@ -457,10 +462,20 @@
       "district_name": "TOHO"
     },
     {
+      "id": "6104121001",
+      "district_id": "6104121",
+      "name": "PENTEK"
+    },
+    {
       "id": "6104121002",
       "district_id": "6104121",
       "name": "SEKABUK",
       "district_name": "SADANIANG"
+    },
+    {
+      "id": "6104121003",
+      "district_id": "6104121",
+      "name": "BUMBUN"
     },
     {
       "id": "6104121004",
@@ -1259,10 +1274,10 @@
       "kemendagri_code": "61.02.12.2012",
       "kemendagri_kec": "Sungai Kunyit",
       "kemendagri_desa": "Semudun",
-      "bps_code": null,
-      "bps_kec": null,
-      "bps_desa": null,
-      "match_status": "missing_in_emsifa_bps_snapshot"
+      "bps_code": "6104110001",
+      "bps_kec": "SUNGAI KUNYIT",
+      "bps_desa": "SEMUDUN",
+      "match_status": "matched_wilkerstat_2026_1"
     },
     {
       "kemendagri_code": "61.02.15.2001",
@@ -1376,19 +1391,19 @@
       "kemendagri_code": "61.02.17.2002",
       "kemendagri_kec": "Sadaniang",
       "kemendagri_desa": "Pentek",
-      "bps_code": null,
-      "bps_kec": null,
-      "bps_desa": null,
-      "match_status": "missing_in_emsifa_bps_snapshot"
+      "bps_code": "6104121001",
+      "bps_kec": "SADANIANG",
+      "bps_desa": "PENTEK",
+      "match_status": "matched_wilkerstat_2026_1"
     },
     {
       "kemendagri_code": "61.02.17.2003",
       "kemendagri_kec": "Sadaniang",
       "kemendagri_desa": "Bum-bun",
-      "bps_code": null,
-      "bps_kec": null,
-      "bps_desa": null,
-      "match_status": "missing_in_emsifa_bps_snapshot"
+      "bps_code": "6104121003",
+      "bps_kec": "SADANIANG",
+      "bps_desa": "BUMBUN",
+      "match_status": "matched_wilkerstat_2026_1"
     },
     {
       "kemendagri_code": "61.02.17.2004",

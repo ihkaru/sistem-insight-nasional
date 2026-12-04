@@ -8,6 +8,40 @@ Repositori arsitektur dan rekayasa bagi **Sistem Insight Nasional** — platform
 
 ---
 
+## Strategi Tingkat Tinggi (*High-Level Strategy*): Dari Indikator Makro ke Intervensi Mikro
+
+Tujuan akhir repositori ini tidak berhenti pada dasbor deskriptif, melainkan membangun **mesin kebijakan daerah berbasis bukti** yang menghubungkan target pembangunan makro hingga sasaran intervensi mikro dan mendorong perbaikan proses bisnis statistik OPD secara terukur:
+
+```mermaid
+flowchart LR
+    M["Lapisan Makro & Sektoral<br/>26 Target RPJMD, WebAPI BPS,<br/>23 OPD CKAN (426 Dataset), APBD DJPK"]
+    W["Jembatan Spasial Wilkerstat 2026_1<br/>1.333 SLS/Sub-SLS · 67 Desa · 9 Kec<br/>90.915 Bangunan · 40.363 Usaha"]
+    Z1["Enklave Mikrodata Internal BPS (NDA & UU PDP)<br/>SE2026 Level Kab. (se2026_nested: KBLI, NIB, Halal/BPOM, Omzet, TK)<br/>& DTSEN (nested_dtsen_var: Ijazah, Status Kerja, Hunian)"]
+    G["Guardrails Ganda<br/>CALM To-Be + Disclosure Control + RSE/CI + Konteks Pakar"]
+    I["Intervensi Mikro Terarah Lintas OPD<br/>BPKAD · DPMPTSPKUKM · Dinkes-PPKB · Disperindagnaker · Dinsos"]
+    F["Flywheel Maturitas Statistik<br/>Kenaikan EPSS/IPS (20501/20502/30302/20302) & TPSS 99,09"]
+
+    M --> G
+    W --> G
+    Z1 -->|"Agregasi Sub-SLS / Klaster Bebas BNBA"| G
+    G --> I --> F --> M
+```
+
+1. **Resolusi Ganda: Makro Indikator ↔ Intervensi Mikro (`SE2026` & `DTSEN`):**
+   - **Lapisan Makro & Sektoral** mendeteksi deviasi terhadap 26 target RPJMD Mempawah 2025–2029 (mis. *Tingkat Pengangguran Terbuka*, *Stunting*, *Realisasi Investasi*, *IPKD*).
+   - **Arah Besar Intervensi Mikro** memadukan **data Sensus Ekonomi 2026 (`SE2026`)** level Kabupaten Mempawah yang dipegang BPS Mempawah (`KBLI`, kepatuhan `NIB`, sertifikasi halal/BPOM, digitalisasi, nilai tambah, tenaga kerja) dan **data `DTSEN`** (`Inpres 4/2025` untuk profil rumah tangga/individu, ijazah, status pekerjaan, kondisi hunian) melalui **kerangka spasial Wilkerstat `2026_1` (`1.333` SLS/Sub-SLS, `67` Desa, `9` Kec)** agar rekomendasi OPD tepat mendarat ke desa/SLS/klaster prioritas.
+2. **Privasi Tanpa Kompromi (*Privacy-Preserving Zone*):**
+   - Pengolahan mikrodata `SE2026` & `DTSEN` berjalan **ketat di Zona Internal BPS** yang terlindungi NDA FASIH-DATA, UU No. 16/1997, dan UU No. 27/2022 (UU PDP).
+   - Output yang mengalir ke repositori, LLM eksternal, dan lintas OPD hanyalah **agregat spasial/klaster teranonimisasi bebas BNBA** yang lolos ambang sel kecil (*disclosure avoidance*) serta pemeriksaan **`RSE` & konteks pakar**.
+3. **Eksekusi Dua-Kecepatan (`[AGENT]` Cepat vs `[HUMAN]` Panjang):**
+   - Coding agent langsung menuntaskan infrastruktur deterministik (FINOS CALM, VSA `src/features/`, WebAPI BPS via Infisical, CKAN, DJPK, Wilkerstat `2026_1`, Golden Eval Suite) tanpa menganggur menunggu pembukaan akses DSSD SIPD, wawancara 23 OPD, maupun terbitnya PP UU SDI & RUU Statistik.
+4. **Flywheel Pembuktian Nilai (`Insight -> Kepercayaan -> EPSS/TPSS`):**
+   - Membuktikan kegunaan nyata data melalui 5 Pilot OPD — terutama **2 Lokus Emas 2028 (`BPKAD` & `DPMPTSPKUKM`)** serta sektor ketenagakerjaan (`TPT`) & kesehatan (`Stunting`) — sehingga setiap analisis otomatis memproduksi eviden bagi indikator lemah **EPSS (`20501`, `20502`, `30302`, `20302`)** dan mendorong perbaikan GSBPM di seluruh 23 OPD.
+
+Rincian aset & skema mikro: [`aset-mikro-se2026-dan-dtsen-mempawah.md`](docs/references/03-kabupaten-kota/61.02-mempawah/bps-kabkot/aset-mikro-se2026-dan-dtsen-mempawah.md) | [`skema-mikro-se2026-dan-dtsen.md`](docs/references/05-standar-teknis-interoperabilitas/skema-mikro-se2026-dan-dtsen.md).
+
+---
+
 ## Mengapa Repositori Ini Dibangun Dengan Pendekatan *CALM-First*?
 
 Sebelum menulis kode konektor maupun agen analitik, repositori ini memetakan **tiga fondasi arsitektur utama** terlebih dahulu:
@@ -50,9 +84,9 @@ sistem-insight-nasional/
     │   ├── 00-index/                  # actor-registry.json & context-source-catalog.md
     │   ├── 01-nasional/               # Regulasi PDF + ekstrak, lembaga pusat, materi PSS & Romantik v3
     │   ├── 02-provinsi/               # Konteks Provinsi (studi kasus: 61-kalimantan-barat)
-    │   ├── 03-kabupaten-kota/         # Konteks Kab/Kot (61.02-mempawah: Perbup, RPJMD/RPJPD, 23 OPD, pakar)
-    │   ├── 04-desa-kelurahan/         # Konteks 9 Kec / 7 Kel / 60 Desa, crosswalk 10-digit & Desa Cantik
-    │   └── 05-standar-teknis-interoperabilitas/ # SDMX, SDSN JSON, WebAPI BPS, CKAN, RSE, GSBPM-EPSS
+    │   ├── 03-kabupaten-kota/         # Konteks Kab/Kot (61.02-mempawah: Perbup, RPJMD/RPJPD, 23 OPD, aset SE2026/DTSEN, pakar)
+    │   ├── 04-desa-kelurahan/         # Konteks 9 Kec / 67 Desa, crosswalk 10-digit, Desa Cantik, & Wilkerstat 2026_1 (1.333 SLS)
+    │   └── 05-standar-teknis-interoperabilitas/ # SDMX, SDSN JSON, Skema SE2026/DTSEN, WebAPI BPS, CKAN, RSE, GSBPM-EPSS
     └── roadmap/                       # Peta jalan dua-kecepatan PH-0001..PH-0120+ ([AGENT] vs [HUMAN] vs [HYBRID])
 ```
 
@@ -64,6 +98,7 @@ sistem-insight-nasional/
 - **Prinsip EA & Risiko:** [`01-enterprise-architecture-principles.md`](docs/architecture/01-enterprise-architecture-principles.md) | [`02-high-level-risks-and-mitigations.md`](docs/architecture/02-high-level-risks-and-mitigations.md)
 - **Visualisasi Arsitektur As-Is:** [`03-as-is-visual-diagrams.md`](docs/architecture/03-as-is-visual-diagrams.md) | [`as-is-generated/docs/index.md`](docs/architecture/as-is-generated/docs/index.md)
 - **Katalog Referensi & Registri Pemeran:** [`context-source-catalog.md`](docs/references/00-index/context-source-catalog.md) | [`actor-registry.json`](docs/references/00-index/actor-registry.json)
+- **Strategi Intervensi Mikro (`SE2026`/`DTSEN` & `Wilkerstat 2026_1`):** [`aset-mikro-se2026-dan-dtsen-mempawah.md`](docs/references/03-kabupaten-kota/61.02-mempawah/bps-kabkot/aset-mikro-se2026-dan-dtsen-mempawah.md) | [`skema-mikro-se2026-dan-dtsen.md`](docs/references/05-standar-teknis-interoperabilitas/skema-mikro-se2026-dan-dtsen.md) | [`wilkerstat-2026`](docs/references/04-desa-kelurahan/61.02-mempawah/wilkerstat-2026/catatan-anomali-wilkerstat-6104.md)
 - **Peta Ekosistem Platform & Hukum:** [`ekosistem-platform-sdi-nasional.md`](docs/references/05-standar-teknis-interoperabilitas/ekosistem-platform-sdi-nasional.md) | [`kerangka-hukum-ssn-sdi.md`](docs/references/01-nasional/regulasi/kerangka-hukum-ssn-sdi.md)
 - **Audit Lapangan Mempawah:** [`daftar-opd-terdaftar.md`](docs/references/03-kabupaten-kota/61.02-mempawah/opd-dinas/daftar-opd-terdaftar.md) | [`2026-epss-mempawah-baseline-dan-strategi-2028.md`](docs/references/03-kabupaten-kota/61.02-mempawah/pakar-lapangan/2026-epss-mempawah-baseline-dan-strategi-2028.md)
 - **Peta Jalan Implementasi Bernomor:** [`docs/roadmap/README.md`](docs/roadmap/README.md)
