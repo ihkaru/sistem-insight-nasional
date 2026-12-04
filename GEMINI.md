@@ -24,6 +24,9 @@ SDMX & WebAPI BPS + Portal Satu Data (CKAN) + Konteks Pakar Lapangan + Guardrail
 2. **Ketahanan Terhadap Perubahan Wilayah & Kelembagaan:**
    - Pemekaran wilayah (provinsi/kabkot/kecamatan/desa baru), perubahan nomenklatur dinas/kecamatan (contoh: *Kec. Siantan -> Kec. Jongkat*, *Bappeda -> Bapperida*), maupun perubahan kelembagaan tingkat nasional (mis. melalui **RUU Statistik**) **tidak boleh mematahkan struktur folder maupun ID arsitektur**.
    - Semua referensi dan model arsitektur wajib memakai `entity_id` kanonis dari [`docs/references/00-index/actor-registry.json`](docs/references/00-index/actor-registry.json), bukan nama tampilan yang bersifat temporal.
+3. **Invarian Wajib Setiap Ada Konteks atau Dokumen Baru:**
+   - Tempatkan di tier yang tepat pada `docs/references/` (maksimal `25 MB` per file; setiap PDF di `raw/` wajib punya ekstraksi `.txt`/`.md` non-kosong) dan catat ke [`context-source-catalog.md`](docs/references/00-index/context-source-catalog.md).
+   - Jika memunculkan pemeran/nomenklatur baru, alur/kontrol baru, atau mengubah status pekerjaan, perbarui [`actor-registry.json`](docs/references/00-index/actor-registry.json), model CALM `architecture/` (node `actor` wajib berakhiran `(<entity_id>)`), [`docs/roadmap/`](docs/roadmap/README.md), dan [`README.md`](README.md), lalu jalankan checklist di [`.agents/skills/repo-governance/SKILL.md`](.agents/skills/repo-governance/SKILL.md).
 
 ---
 

@@ -63,6 +63,19 @@ python3 .agents/skills/repo-governance/scripts/check_repo_drift.py --json
 5. **Pre-commit Hook Cepat (`.githooks/pre-commit`):**
    - Diaktifkan otomatis melalui `bun install` (`"prepare": "git config core.hooksPath .githooks"`).
    - Menjalankan cek kebocoran path/secret pada berkas *staged*, batas ukuran file tunggal `<= 25 MB`, validasi `.json` *staged*, `bun run check:governance` bila ada perubahan docs/roadmap/governance, serta `bun run calm:validate` bila ada perubahan di `architecture/`.
-5. **Portabilitas & Keamanan:**
+6. **Portabilitas & Keamanan:**
    - Nol path mesin lokal di luar repositori ini maupun URI `file://` pada berkas yang di-commit ke git (diperiksa deterministik oleh `scripts/lib/portability_and_calm.py`).
    - Nol kredensial mentah (`BPS_WEBAPI_KEY`, token GitHub/Infisical); injeksikan saat runtime via Infisical atau environment variable.
+
+---
+
+## 4. Checklist Wajib Saat Ada Konteks / Dokumen Baru
+
+Setiap menerima konteks, regulasi, hasil wawancara pakar, atau dokumen baru, jalankan checklist ini sebelum selesai:
+
+1. **Tempatkan di `docs/references/`** sesuai *governance tier*-nya; pastikan file tunggal `<= 25 MB` dan PDF di `raw/` punya ekstraksi `.txt`/`.md` non-kosong.
+2. **Catat di `docs/references/00-index/context-source-catalog.md`** (sumber resmi, tanggal verifikasi, lokasi berkas).
+3. **Mutakhirkan `actor-registry.json`** bila ada OPD/lembaga baru, pemekaran wilayah, atau perubahan nomenklatur (`status: "superseded"` + `replaced_by`, jangan hapus ID lama).
+4. **Mutakhirkan `architecture/` (CALM-First)** bila alur/sistem/kontrol/pemeran bertambah (setiap node `actor` wajib memuat `(<entity_id>)`), lalu jalankan `bun run calm:validate` & `bun run calm:docify`.
+5. **Mutakhirkan `docs/roadmap/` & `README.md`** bila ada fase `PH-*` yang tuntas (`[x]`), ter-*unblock*, atau folder baru yang perlu masuk navigasi.
+6. **Jalankan Exit Gate** (`bun run check:governance:test && bun run check:all`) dan sinkronkan `.agents/skills/` ↔ `.claude/skills/` jika file skill berubah.

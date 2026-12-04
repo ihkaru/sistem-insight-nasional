@@ -63,7 +63,22 @@ Setiap dokumen konteks yang masuk ke `docs/references/` dicatat dalam `00-index/
 
 ---
 
-## 3. Aturan Evolusi (Anti-Fragile Governance)
+## 3. Alur Wajib Saat Menambahkan Konteks atau Dokumen Baru (Invarian)
+
+Setiap kali menerima regulasi, PDF, paparan, hasil wawancara pakar, atau temuan API baru, ikuti urutan wajib berikut agar repositori tidak pernah *drift*:
+
+1. **Klasifikasikan ke Governance Tier yang Tepat:** Simpan berkas pada folder tingkatannya (`01-nasional/` .. `05-standar-teknis-interoperabilitas/`), bukan di root repositori atau tercecer di `GEMINI.md`.
+2. **Ekstrak & Jaga Batas Ukuran (`<= 25 MB`):** Setiap PDF di `raw/` wajib disertai berkas `.txt` atau `.md` hasil ekstraksi non-kosong. Bila dokumen utuh melebihi `25 MB`, arsipkan hanya bagian inti/ekstraknya dan cantumkan tautan resmi sumbernya.
+3. **Daftarkan ke Katalog Induk:** Catat entri baru (sumber resmi/tautan, tanggal verifikasi, dan lokasi berkas) di [`00-index/context-source-catalog.md`](00-index/context-source-catalog.md).
+4. **Sinkronkan Pemeran, Arsitektur, & Roadmap:**
+   - Bila ada OPD/lembaga baru atau perubahan nomenklatur, perbarui [`00-index/actor-registry.json`](00-index/actor-registry.json) dengan `entity_id` kanonis.
+   - Bila mengubah alur sistem, kontrol privasi, atau pemeran di `architecture/`, perbarui model FINOS CALM terlebih dahulu (node `actor` wajib menyertakan `(<entity_id>)`) dan jalankan `bun run calm:validate` + `bun run calm:docify`.
+   - Bila menuntaskan atau memicu pekerjaan baru, perbarui [`../roadmap/`](../roadmap/README.md) (`PH-*`) dan [`../../README.md`](../../README.md).
+5. **Validasi Sebelum Commit:** Pastikan nol path mesin lokal dan nol kredensial mentah, lalu jalankan `bun run check:all` sebelum commit melalui `.githooks/pre-commit`.
+
+---
+
+## 4. Aturan Evolusi (Anti-Fragile Governance)
 
 1. **Jangan Menghapus Entitas Historis:** Jika dinas digabung/dipecah, kecamatan berubah nama (contoh: Kecamatan Siantan menjadi Kecamatan Jongkat), atau lembaga pusat berubah nomenklatur (mis. melalui RUU Statistik), tandai entitas lama dengan `"status": "superseded"` dan isi `"replaced_by"` di `00-index/actor-registry.json`.
 2. **ID Kanonis Bersifat Stabil:** Model arsitektur FINOS CALM mereferensikan `entity_id` kanonis dari `actor-registry.json`, bukan nama tampilan yang bisa berubah.
