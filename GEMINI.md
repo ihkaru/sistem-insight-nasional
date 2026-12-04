@@ -83,3 +83,13 @@ Setiap fase roadmap, slice kode, dan keluaran insight **wajib** memenuhi (rincia
 4. **Gerbang masuk:** setiap fase/slice mencantumkan kegiatan rutin yang ditunggangi dan *Ride Score* `>= 3`; skor `>= 4` dikerjakan lebih dulu sebagai *Minimum Viable Insight* sebelum konektor penuh. Urutan mengikuti tenggat (T-minus), bukan keindahan arsitektur.
 5. **Jujur soal tenggat:** hanya kutip tenggat dari teks peraturan yang ada di repo; yang belum terverifikasi wajib ditandai (mis. Permendagri 17/2026).
 6. **Kegiatan rutin baru ditemukan:** perbarui peta, `actor-registry.json`, CALM, dan roadmap (invarian §2.3).
+
+---
+
+## 8. Kalender Tenggat & Penjagaan Deterministik
+
+1. **Kalender tenggat:** semua tenggat dan tanggal penting ada di [`kalender-tenggat.md`](docs/references/00-index/kalender-tenggat.md), dibangkitkan dari `kalender-tenggat.json` (`bun run calendar:build`). Jangan edit `.md` dengan tangan. Tenggat berpasal wajib punya kutipan verbatim yang dicek otomatis; `sumber-web-sekunder` dan `hipotesis` harus ditandai. Lihat tenggat mendekat: `bun run calendar:upcoming -- --today YYYY-MM-DD --days 45`.
+2. **Tier guard:** hanya pemeriksaan offline dan bebas jam yang boleh menahan commit. Yang butuh jaringan atau tanggal berjalan terjadwal dan hanya melapor. Aturan dan daftar: [`04-penjagaan-deterministik.md`](docs/architecture/04-penjagaan-deterministik.md).
+3. **Klaim hukum dan angka:** kutip dari teks arsip, jangan dari ingatan. Angka di dokumen dihitung ulang oleh guard (`fact-assertions.json`).
+4. **Setelah mengubah skrip guard:** `bun run skills:sync` agar salinan `.claude` identik, lalu `bun run check:governance:test`.
+5. **Slice kode:** `src/features/<slice>/` dengan `bun test`. Kunci API hanya dari environment lewat secret manager, tidak pernah ditulis ke berkas.

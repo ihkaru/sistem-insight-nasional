@@ -5,7 +5,13 @@ Guards against:
 1. Secret/API-key or machine-local path leaks before hitting git history
 2. Oversized single binary commits (>25 MB)
 3. Invalid JSON on staged JSON files
-4. Docs/roadmap/link/CALM-actor drift (when governed docs or CALM models change)
+4. Docs/roadmap/link/CALM-actor drift (when governed docs or CALM models change). This single run also covers the
+   calendar, derived-number, evidence, Mermaid-safety, skill-mirror, and guard-registry checks.
+5. Guard script regressions (unit tests run only when guard scripts are staged)
+6. Slice code regressions (`bun test` runs only when src/ is staged)
+
+Only offline, clock-free checks belong here. Network- and clock-dependent checks are in the scheduled workflow.
+See docs/architecture/04-penjagaan-deterministik.md.
 """
 
 from __future__ import annotations
@@ -22,7 +28,9 @@ sys.path.insert(0, str(SCRIPTS_DIR))
 from lib.portability_and_calm import LEAK_PATTERNS, SECRET_PATTERNS, TEXT_EXTS
 
 MAX_FILE_BYTES = 25 * 1024 * 1024  # 25 MB hard cap per staged file
-GOVERNANCE_PREFIXES = ("GEMINI.md", "AGENTS.md", "README.md", "docs/", ".agents/", ".claude/")
+GOVERNANCE_PREFIXES = ("GEMINI.md", "AGENTS.md", "README.md", "package.json", "docs/", ".agents/", ".claude/", ".github/", ".githooks/")
+SRC_PREFIX = "src/"
+GUARD_SCRIPT_PREFIXES = (".agents/skills/repo-governance/scripts/", ".claude/skills/repo-governance/scripts/")
 SKIP_SCAN_PREFIXES = (
     "docs/architecture/as-is-generated/",
     "docs/architecture/to-be-generated/",
@@ -50,6 +58,8 @@ def main() -> int:
     errors: list[str] = []
     need_gov = False
     need_calm = False
+    need_guard_tests = False
+    need_src_tests = False
 
     for rel in files:
         path = ROOT / rel
@@ -76,6 +86,10 @@ def main() -> int:
                         errors.append(f"{rel}:{lineno}: blocked portability/secret leak ({name})")
                         break
 
+        if rel.startswith(GUARD_SCRIPT_PREFIXES):
+            need_guard_tests = True
+        if rel.startswith(SRC_PREFIX):
+            need_src_tests = True
         if rel.startswith(GOVERNANCE_PREFIXES):
             need_gov = True
         if rel.startswith("architecture/"):
@@ -90,6 +104,20 @@ def main() -> int:
 
     if need_calm:
         rc = subprocess.run(["bun", "run", "calm:validate"], cwd=ROOT, check=False).returncode
+        if rc != 0:
+            return rc
+
+    if need_guard_tests:
+        rc = subprocess.run(
+            ["python3", "-m", "unittest", "discover", "-s", str(SCRIPTS_DIR), "-p", "test_*.py"],
+            cwd=ROOT,
+            check=False,
+        ).returncode
+        if rc != 0:
+            return rc
+
+    if need_src_tests:
+        rc = subprocess.run(["bun", "test"], cwd=ROOT, check=False).returncode
         if rc != 0:
             return rc
 

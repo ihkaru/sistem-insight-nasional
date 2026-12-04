@@ -65,6 +65,11 @@ This documentation is generated from the **CALM Architecture-as-Code** model.
 - [Acuan Regulasi HET HAP dan Referensi KBKI COICOP-10](nodes/data-aturan-het-hap.md)
 - [SIPD-RI Modul Perencanaan dan Pelaporan Daerah](nodes/sys-sipd-perencanaan-keuangan.md)
 - [Peta Kegiatan Rutin dan Titik Tunggangan Mempawah](nodes/data-peta-kegiatan-rutin.md)
+- [Kalender Tenggat dan Tanggal Penting](nodes/data-kalender-tenggat.md)
+- [Lembar Bahan TPID Mingguan](nodes/data-lembar-bahan-tpid.md)
+- [Slice tpid-weekly-brief (Bun TypeScript)](nodes/sys-slice-tpid-weekly-brief.md)
+- [Slice bps-webapi-catalog (Bun TypeScript)](nodes/sys-slice-bps-webapi-catalog.md)
+- [Katalog WebAPI BPS Domain 6104 dan 6100](nodes/data-katalog-webapi-bps.md)
 - [Ekosistem Data Daerah Kab. Mempawah (As-Is)](nodes/eco-mempawah-as-is.md)
 
 ## Relationships
@@ -110,6 +115,13 @@ This documentation is generated from the **CALM Architecture-as-Code** model.
 - [Rel Kepala Daerah Reports Lkpj Lppd](relationships/rel-kepala-daerah-reports-lkpj-lppd.md)
 - [Rel Kemendagri Weekly Inflation Rakor](relationships/rel-kemendagri-weekly-inflation-rakor.md)
 - [Rel Bps Maintains Routine Ride Map](relationships/rel-bps-maintains-routine-ride-map.md)
+- [Rel Sp2kp Feeds Brief Slice](relationships/rel-sp2kp-feeds-brief-slice.md)
+- [Rel Het Hap Feeds Brief Slice](relationships/rel-het-hap-feeds-brief-slice.md)
+- [Rel Brief Slice Produces Lembar](relationships/rel-brief-slice-produces-lembar.md)
+- [Rel Tpid Reads Lembar](relationships/rel-tpid-reads-lembar.md)
+- [Rel Webapi Bps Feeds Catalog Slice](relationships/rel-webapi-bps-feeds-catalog-slice.md)
+- [Rel Catalog Slice Produces Katalog](relationships/rel-catalog-slice-produces-katalog.md)
+- [Rel Bps Maintains Kalender](relationships/rel-bps-maintains-kalender.md)
 
 ## Flows
 - [Alur As-Is Publikasi Data Sektoral OPD ke Bank Oneda](flows/flow-as-is-publikasi-opd.md)
@@ -117,6 +129,7 @@ This documentation is generated from the **CALM Architecture-as-Code** model.
 - [Alur As-Is Pembinaan Statistik Sektoral (SPESIAL) &amp; Penilaian EPSS](flows/flow-as-is-pembinaan-epss-spesial.md)
 - [Alur As-Is Pemantauan Pasar SP2KP dan Koordinasi TPID Kab. Mempawah](flows/flow-as-is-sp2kp-dan-tpid-inflasi.md)
 - [Alur As-Is Siklus Perencanaan Penganggaran dan Pelaporan Daerah Kab. Mempawah](flows/flow-as-is-siklus-perencanaan-penganggaran-lppd.md)
+- [Alur As-Is Lembar Bahan TPID Mingguan (MVI Pertama)](flows/flow-as-is-lembar-bahan-tpid.md)
 
 ## Metadata
 <div class="table-container">

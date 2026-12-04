@@ -1,0 +1,1047 @@
+{
+  "schema_version": "1.0.0",
+  "last_verified": "2026-12-04",
+  "week_convention": "Minggu ke-N dalam suatu bulan dihitung sebagai tanggal 7(N-1)+1 sampai 7N. Ini konvensi repo untuk estimasi tenggat paling lambat, bukan definisi dalam teks hukum.",
+  "verification_levels": {
+    "teks-diarsipkan": "Kutipan ada di PDF/ekstrak yang diarsipkan di repo (dicek otomatis).",
+    "dokumen-lokal": "Kutipan ada di dokumen lokal repo (dicek otomatis).",
+    "sumber-web-sekunder": "Dari halaman web dengan URL dan tanggal akses. Tidak dicek otomatis.",
+    "hipotesis": "Pola atau perkiraan yang belum terverifikasi dari dokumen resmi."
+  },
+  "events": [
+    {
+      "id": "CAL-RENJA-SURAT-EDARAN",
+      "title": "Surat edaran kepala daerah untuk rancangan awal Renja dan RKPD",
+      "category": "siklus-daerah",
+      "kind": "recurring",
+      "rule": {
+        "freq": "yearly",
+        "month": 2,
+        "week": 2
+      },
+      "owners": [
+        "kab-6102-kepala-daerah",
+        "kab-6102-koordinator-daerah"
+      ],
+      "legal_basis": [
+        "Permendagri 86/2017"
+      ],
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/Permendagri-86-2017-Perencanaan-Pembangunan-Daerah.txt",
+        "snippet": "Penyampaian surat edaran sebagaimana dimaksud pada ayat (1), paling lambat pada minggu kedua bulan Februari"
+      },
+      "roadmap": [
+        "PH-0019G"
+      ],
+      "ride": 2,
+      "notes": "Surat edaran memuat indikator, target kinerja, dan pagu indikatif. Tenggat adalah batas paling lambat."
+    },
+    {
+      "id": "CAL-MUSRENBANG-KEC",
+      "title": "Musrenbang RKPD kabupaten di tingkat kecamatan",
+      "category": "siklus-daerah",
+      "kind": "recurring",
+      "rule": {
+        "freq": "yearly",
+        "month": 2,
+        "week": 2
+      },
+      "owners": [
+        "kab-6102-koordinator-daerah",
+        "kab-6102-walidata-pendukung-kecamatan"
+      ],
+      "legal_basis": [
+        "Permendagri 86/2017 Pasal 94 ayat (3)"
+      ],
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/Permendagri-86-2017-Perencanaan-Pembangunan-Daerah.txt",
+        "snippet": "dilaksanakan paling lambat minggu kedua pada bulan Februari"
+      },
+      "roadmap": [
+        "PH-0019G"
+      ],
+      "ride": 2,
+      "notes": "Jadwal lokal Mempawah belum ada (lihat PH-0019D)."
+    },
+    {
+      "id": "CAL-MUSRENBANG-KAB",
+      "title": "Musrenbang RKPD kabupaten",
+      "category": "siklus-daerah",
+      "kind": "recurring",
+      "rule": {
+        "freq": "yearly",
+        "month": 3,
+        "week": 4
+      },
+      "owners": [
+        "kab-6102-koordinator-daerah",
+        "kab-6102-kepala-daerah"
+      ],
+      "legal_basis": [
+        "Permendagri 86/2017 Pasal 94 ayat (4)"
+      ],
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/Permendagri-86-2017-Perencanaan-Pembangunan-Daerah.txt",
+        "snippet": "dilaksanakan paling lambat pada minggu keempat bulan Maret"
+      },
+      "roadmap": [
+        "PH-0019G"
+      ],
+      "ride": 2
+    },
+    {
+      "id": "CAL-RKPD-RANCANGAN",
+      "title": "Rancangan RKPD kabupaten selesai disusun",
+      "category": "siklus-daerah",
+      "kind": "recurring",
+      "rule": {
+        "freq": "yearly",
+        "month": 4,
+        "week": 1
+      },
+      "owners": [
+        "kab-6102-koordinator-daerah"
+      ],
+      "legal_basis": [
+        "Permendagri 86/2017 Pasal 88 ayat (2)"
+      ],
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/Permendagri-86-2017-Perencanaan-Pembangunan-Daerah.txt",
+        "snippet": "diselesaikan paling lambat minggu pertama bulan April"
+      },
+      "roadmap": [
+        "PH-0019G"
+      ],
+      "ride": 2
+    },
+    {
+      "id": "CAL-RKPD-RANCANGAN-AKHIR",
+      "title": "Rancangan akhir RKPD selesai",
+      "category": "siklus-daerah",
+      "kind": "recurring",
+      "rule": {
+        "freq": "yearly",
+        "month": 5,
+        "end_of_month": true
+      },
+      "owners": [
+        "kab-6102-koordinator-daerah"
+      ],
+      "legal_basis": [
+        "Permendagri 86/2017"
+      ],
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/Permendagri-86-2017-Perencanaan-Pembangunan-Daerah.txt",
+        "snippet": "diselesaikan paling lambat pada akhir bulan Mei"
+      },
+      "roadmap": [
+        "PH-0019G"
+      ],
+      "ride": 2
+    },
+    {
+      "id": "CAL-RKPD-TETAP",
+      "title": "Penetapan RKPD",
+      "category": "siklus-daerah",
+      "kind": "recurring",
+      "rule": {
+        "freq": "yearly",
+        "month": 6,
+        "end_of_month": true
+      },
+      "owners": [
+        "kab-6102-kepala-daerah"
+      ],
+      "legal_basis": [
+        "Permendagri 14/2026 Pasal 11 dst."
+      ],
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/Permendagri-14-2026-Pedoman-RKPD-2027.txt",
+        "snippet": "Gubernur menetapkan RKPD Tahun 2027 paling lambat pada bulan Juni 2026"
+      },
+      "roadmap": [
+        "PH-0056B"
+      ],
+      "ride": 2,
+      "notes": "Teks menyebut Juni 2026 untuk RKPD 2027 (gubernur) dan paling lambat 7 hari kerja setelahnya untuk bupati. Pengulangan tahunan adalah ekstrapolasi sampai pedoman RKPD 2028 terbit."
+    },
+    {
+      "id": "CAL-RKPD-PERUBAHAN",
+      "title": "Penyusunan perubahan RKPD 2027 dimulai",
+      "category": "siklus-daerah",
+      "kind": "recurring",
+      "rule": {
+        "freq": "yearly",
+        "month": 6,
+        "week": 1
+      },
+      "years": [
+        2027
+      ],
+      "owners": [
+        "kab-6102-koordinator-daerah"
+      ],
+      "legal_basis": [
+        "Permendagri 14/2026"
+      ],
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/Permendagri-14-2026-Pedoman-RKPD-2027.txt",
+        "snippet": "dimulai paling lambat pada minggu pertama bulan Juni Tahun 2027"
+      },
+      "roadmap": [
+        "PH-0019G"
+      ],
+      "ride": 7,
+      "notes": "Teks hanya menyebut tahun 2027."
+    },
+    {
+      "id": "CAL-KUA-PPAS-DPRD",
+      "title": "Rancangan KUA-PPAS disampaikan kepada DPRD",
+      "category": "siklus-daerah",
+      "kind": "recurring",
+      "rule": {
+        "freq": "yearly",
+        "month": 7,
+        "week": 2
+      },
+      "owners": [
+        "kab-6102-kepala-daerah",
+        "kab-6102-dprd"
+      ],
+      "legal_basis": [
+        "PP 12/2019"
+      ],
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/PP-12-2019-Pengelolaan-Keuangan-Daerah.txt",
+        "snippet": "paling lambat minggu kedua bulan Juli untuk dibahas dan disepakati bersama antara Kepala Daerah dan DPRD"
+      },
+      "roadmap": [
+        "PH-0056B"
+      ],
+      "ride": 6
+    },
+    {
+      "id": "CAL-KUA-PPAS-SEPAKAT",
+      "title": "Kesepakatan KUA-PPAS ditandatangani Kepala Daerah dan pimpinan DPRD",
+      "category": "siklus-daerah",
+      "kind": "recurring",
+      "rule": {
+        "freq": "yearly",
+        "month": 8,
+        "week": 2
+      },
+      "owners": [
+        "kab-6102-kepala-daerah",
+        "kab-6102-dprd"
+      ],
+      "legal_basis": [
+        "PP 12/2019"
+      ],
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/PP-12-2019-Pengelolaan-Keuangan-Daerah.txt",
+        "snippet": "ditandatangani oleh Kepala Daerah dan pimpinan DPRD paling lambat minggu kedua bulan Agustus"
+      },
+      "roadmap": [
+        "PH-0056B"
+      ],
+      "ride": 6
+    },
+    {
+      "id": "CAL-KUA-PPAS-PERUBAHAN",
+      "title": "Rancangan perubahan KUA-PPAS (APBD Perubahan) disampaikan kepada DPRD",
+      "category": "siklus-daerah",
+      "kind": "recurring",
+      "rule": {
+        "freq": "yearly",
+        "month": 8,
+        "week": 1
+      },
+      "owners": [
+        "kab-6102-kepala-daerah",
+        "kab-6102-dprd"
+      ],
+      "legal_basis": [
+        "PP 12/2019"
+      ],
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/PP-12-2019-Pengelolaan-Keuangan-Daerah.txt",
+        "snippet": "disampaikan kepada DPRD paling lambat minggu pertama bulan Agustus dalam tahun anggaran berkenaan"
+      },
+      "roadmap": [
+        "PH-0056B"
+      ],
+      "ride": 7,
+      "notes": "Disepakati paling lambat minggu kedua Agustus (teks yang sama)."
+    },
+    {
+      "id": "CAL-APBD-PERSETUJUAN",
+      "title": "Persetujuan bersama Raperda APBD (1 bulan sebelum tahun anggaran)",
+      "category": "siklus-daerah",
+      "kind": "recurring",
+      "rule": {
+        "freq": "yearly",
+        "month": 11,
+        "day": 30
+      },
+      "owners": [
+        "kab-6102-kepala-daerah",
+        "kab-6102-dprd"
+      ],
+      "legal_basis": [
+        "PP 12/2019"
+      ],
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/PP-12-2019-Pengelolaan-Keuangan-Daerah.txt",
+        "snippet": "paling lambat 1 (satu) bulan sebelum dimulainya tahun anggaran setiap tahun"
+      },
+      "roadmap": [
+        "PH-0056B"
+      ],
+      "ride": 6,
+      "notes": "Tanggal 30 November adalah estimasi repo untuk '1 bulan sebelum 1 Januari', bukan kutipan teks."
+    },
+    {
+      "id": "CAL-LPPD",
+      "title": "Penyampaian LPPD (kepada Menteri melalui gubernur, secara daring)",
+      "category": "siklus-daerah",
+      "kind": "recurring",
+      "rule": {
+        "freq": "yearly",
+        "month": 3,
+        "end_of_month": true
+      },
+      "owners": [
+        "kab-6102-kepala-daerah",
+        "kab-6102-inspektorat"
+      ],
+      "legal_basis": [
+        "PP 13/2019 Pasal 11"
+      ],
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/PP-13-2019-Laporan-dan-Evaluasi-Penyelenggaraan-Pemda.txt",
+        "snippet": "disampaikan paling lambat 3 (tiga) bulan setelah tahun anggaran berakhir"
+      },
+      "roadmap": [
+        "PH-0019G"
+      ],
+      "ride": 4,
+      "notes": "Data indikator kinerja wajib diverifikasi atau divalidasi inspektorat sebelum disampaikan."
+    },
+    {
+      "id": "CAL-LKPJ",
+      "title": "Penyampaian LKPJ kepada DPRD dalam rapat paripurna",
+      "category": "siklus-daerah",
+      "kind": "recurring",
+      "rule": {
+        "freq": "yearly",
+        "month": 3,
+        "end_of_month": true
+      },
+      "owners": [
+        "kab-6102-kepala-daerah",
+        "kab-6102-dprd"
+      ],
+      "legal_basis": [
+        "PP 13/2019"
+      ],
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/PP-13-2019-Laporan-dan-Evaluasi-Penyelenggaraan-Pemda.txt",
+        "snippet": "rapat paripurna yang dilakukan 1 (satu) kali dalam 1 (satu) tahun paling lambat 3 (tiga) bulan setelah tahun anggaran berakhir"
+      },
+      "roadmap": [
+        "PH-0019G"
+      ],
+      "ride": 4
+    },
+    {
+      "id": "CAL-PERBUP53-KODE-WILAYAH",
+      "title": "Pemutakhiran kode dan data wilayah kecamatan, desa, dan kelurahan",
+      "category": "sdi-tata-kelola",
+      "kind": "recurring",
+      "rule": {
+        "freq": "yearly",
+        "month": 12,
+        "day": 31
+      },
+      "owners": [],
+      "legal_basis": [
+        "Perbup Mempawah 53/2020 Pasal 8"
+      ],
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/extracted/Perbup-Mempawah-53-2020-Kode-Wilayah.txt",
+        "snippet": "dilakukan paling sedikit 1 (satu) kali dalam setahun, yaitu sebelum tanggal 31 Desember"
+      },
+      "roadmap": [
+        "PH-0015"
+      ],
+      "ride": 5,
+      "notes": "Pelaksana pasal ini belum teridentifikasi dari teks. Dasar untuk crosswalk 10 digit."
+    },
+    {
+      "id": "CAL-PERPRES39-DATA-PRIORITAS",
+      "title": "Penetapan Data Prioritas dan rencana aksi Satu Data Indonesia (tingkat pusat)",
+      "category": "sdi-tata-kelola",
+      "kind": "recurring",
+      "rule": {
+        "freq": "yearly",
+        "month": 1,
+        "end_of_month": true
+      },
+      "owners": [
+        "nat-sdi-coordinator"
+      ],
+      "legal_basis": [
+        "Perpres 39/2019"
+      ],
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/Perpres-39-2019-Satu-Data-Indonesia.txt",
+        "snippet": "Penetapan Data Prioritas dan rencana aksi Satu Data Indonesia untuk tahun berjalan paling lambat ditetapkan pada bulan pertama tahun tersebut"
+      },
+      "roadmap": [
+        "PH-0019G"
+      ],
+      "ride": 5,
+      "notes": "Berlaku untuk tingkat pusat. Kewajiban setara untuk Mempawah belum terverifikasi dari teks."
+    },
+    {
+      "id": "CAL-FORUM-SDI-PUSAT",
+      "title": "Forum Satu Data Indonesia tingkat pusat (minimal 2 kali per tahun)",
+      "category": "sdi-tata-kelola",
+      "kind": "recurring",
+      "rule": {
+        "freq": "min_per_year",
+        "count": 2
+      },
+      "owners": [
+        "nat-sdi-coordinator"
+      ],
+      "legal_basis": [
+        "Permen PPN 18/2020 Pasal 24"
+      ],
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/Permen-PPN-18-2020-Tata-Kerja-SDI.txt",
+        "snippet": "Forum Satu Data Indonesia diselenggarakan secara berkala paling sedikit 2 (dua) kali dalam 1 (satu) tahun"
+      },
+      "roadmap": [],
+      "ride": 5
+    },
+    {
+      "id": "CAL-RENCANA-AKSI-SDI-MEMPAWAH",
+      "title": "Rencana Aksi SDI Mempawah 2024-2026 berakhir (penerus 2027-2029 belum ada di repo)",
+      "category": "sdi-tata-kelola",
+      "kind": "target",
+      "date": "2026-12-31",
+      "owners": [
+        "kab-6102-koordinator-daerah",
+        "kab-6102-walidata",
+        "kab-6102-bps"
+      ],
+      "legal_basis": [
+        "Kesepakatan Forum SDI 11 Desember 2024"
+      ],
+      "verification": "dokumen-lokal",
+      "evidence": {
+        "file": "docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/extracted/Draft-Rencana-Aksi-SDI-Mempawah-2024-2026.txt",
+        "snippet": "DRAFT RENCANA AKSI SATU DATA INDONESIA KABUPATEN MEMPAWAH TAHUN 2024–2026"
+      },
+      "roadmap": [
+        "PH-0019D",
+        "PH-0019G"
+      ],
+      "ride": 5,
+      "notes": "Akhir periode diasumsikan 31 Desember 2026 dari judul dokumen. Peluang tunggangan terdekat."
+    },
+    {
+      "id": "CAL-SP2KP-HARIAN",
+      "title": "Input harga harian bahan kebutuhan pokok ke SP2KP (hari kerja)",
+      "category": "tpid-harga",
+      "kind": "recurring",
+      "rule": {
+        "freq": "daily",
+        "working_days": true,
+        "time": "11:00",
+        "tz": "waktu setempat"
+      },
+      "owners": [
+        "kab-6102-enumerator-pasar",
+        "prov-61-disperindag-esdm",
+        "nat-trade-ministry"
+      ],
+      "legal_basis": [
+        "Permendag 3/2023 (Juknis Dekonsentrasi TA 2023)"
+      ],
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/Permendag-3-2023-Juknis-Dekonsentrasi-PDN.txt",
+        "snippet": "harus dikirim oleh Dinas Provinsi paling lambat pukul 11.00 waktu setempat setiap hari (hari kerja)"
+      },
+      "roadmap": [
+        "PH-0019G",
+        "PH-0041B"
+      ],
+      "ride": 1,
+      "notes": "Juknis TA 2023. Permendag untuk TA 2027 belum diarsipkan, jadi jam batas perlu dikonfirmasi."
+    },
+    {
+      "id": "CAL-SP2KP-MINGGUAN",
+      "title": "Input harga mingguan barang penting ke SP2KP",
+      "category": "tpid-harga",
+      "kind": "recurring",
+      "rule": {
+        "freq": "weekly",
+        "weekdays": [
+          "Wed",
+          "Thu"
+        ],
+        "time": "13:00",
+        "tz": "waktu setempat"
+      },
+      "owners": [
+        "prov-61-disperindag-esdm",
+        "nat-trade-ministry"
+      ],
+      "legal_basis": [
+        "Permendag 3/2023 (Juknis Dekonsentrasi TA 2023)"
+      ],
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/Permendag-3-2023-Juknis-Dekonsentrasi-PDN.txt",
+        "snippet": "harus dikirim oleh Dinas Provinsi paling lambat jam 13.00 waktu setempat, setiap hari rabu atau kamis setiap minggu"
+      },
+      "roadmap": [],
+      "ride": 1,
+      "notes": "Rabu atau Kamis (salah satu). Juknis TA 2023."
+    },
+    {
+      "id": "CAL-INATRADE-LAPORAN-DISTRIBUSI",
+      "title": "Laporan distribusi bahan kebutuhan pokok dan barang penting oleh pelaku usaha (INATRADE)",
+      "category": "tpid-harga",
+      "kind": "recurring",
+      "rule": {
+        "freq": "monthly",
+        "day": 15
+      },
+      "owners": [
+        "kab-6102-pelaku-usaha-bapokting",
+        "nat-trade-ministry"
+      ],
+      "legal_basis": [
+        "Permendag 41/2025"
+      ],
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/Permendag-41-2025-Pelaporan-Distribusi-Bapokting.txt",
+        "snippet": "secara berkala setiap bulan, paling lambat tanggal 15 (lima belas) bulan berikutnya"
+      },
+      "roadmap": [],
+      "ride": 1
+    },
+    {
+      "id": "CAL-RAKOR-INFLASI-SENIN",
+      "title": "Rakor pengendalian inflasi daerah Kemendagri (hibrida), BPS memaparkan IPH",
+      "category": "tpid-harga",
+      "kind": "recurring",
+      "rule": {
+        "freq": "weekly",
+        "weekday": "Mon"
+      },
+      "owners": [
+        "nat-home-affairs",
+        "kab-6102-tpid",
+        "kab-6102-bps"
+      ],
+      "legal_basis": [
+        "Keppres 23/2017"
+      ],
+      "verification": "sumber-web-sekunder",
+      "source_url": "https://www.kemendagri.go.id/berita/iph-sejumlah-komoditas-naik-sekjen-kemendagri-minta-pemda-jaga-stabilitas-harga-acuan",
+      "retrieved": "2026-12-04",
+      "roadmap": [
+        "PH-0019G",
+        "PH-0041B"
+      ],
+      "ride": 1,
+      "notes": "Halaman berita Kemendagri dimuat dinamis sehingga klaim hari Senin tidak dapat diverifikasi otomatis. Konfirmasi ke TPID Mempawah (PH-0019E)."
+    },
+    {
+      "id": "CAL-BPS-INFLASI-BULANAN",
+      "title": "Rilis inflasi bulanan BPS (awal bulan berikutnya)",
+      "category": "rilis-statistik",
+      "kind": "relative",
+      "rule": {
+        "description": "Awal bulan berikutnya. Contoh terverifikasi: inflasi Desember 2025 dirilis 5 Januari 2026."
+      },
+      "owners": [
+        "nat-stat-authority"
+      ],
+      "legal_basis": [],
+      "verification": "sumber-web-sekunder",
+      "source_url": "https://www.bps.go.id/id/pressrelease/2026/01/05/2527/inflasi-year-on-year--y-on-y--pada-desember-2025-sebesar-2-92-persen.html",
+      "retrieved": "2026-12-04",
+      "roadmap": [
+        "PH-0019G"
+      ],
+      "ride": 1,
+      "notes": "Tanggal rilis persis ada di Advance Release Calendar BPS (halaman dimuat dinamis, ARC 2027 belum diarsipkan)."
+    },
+    {
+      "id": "CAL-BPS-PDB-TRIWULAN",
+      "title": "Rilis pertumbuhan ekonomi triwulanan BPS (pola Feb, Mei, Agu, Nov)",
+      "category": "rilis-statistik",
+      "kind": "relative",
+      "rule": {
+        "description": "Triwulan IV awal Februari, I awal Mei, II awal Agustus, III awal November."
+      },
+      "owners": [
+        "nat-stat-authority"
+      ],
+      "legal_basis": [],
+      "verification": "hipotesis",
+      "source_url": "https://www.bps.go.id/id/arc",
+      "retrieved": "2026-12-04",
+      "roadmap": [],
+      "ride": 2,
+      "notes": "Pola dari ringkasan web sekunder. Verifikasi ke ARC BPS."
+    },
+    {
+      "id": "CAL-BPS-KEMISKINAN",
+      "title": "Rilis profil kemiskinan BPS (data Maret sekitar Juli, data September sekitar Januari)",
+      "category": "rilis-statistik",
+      "kind": "relative",
+      "rule": {
+        "description": "Dua kali setahun dari Susenas Maret dan September."
+      },
+      "owners": [
+        "nat-stat-authority"
+      ],
+      "legal_basis": [],
+      "verification": "hipotesis",
+      "source_url": "https://www.bps.go.id/id/arc",
+      "retrieved": "2026-12-04",
+      "roadmap": [],
+      "ride": 2,
+      "notes": "Ketersediaan angka tingkat kabupaten Mempawah perlu dikonfirmasi ke BPS Mempawah."
+    },
+    {
+      "id": "CAL-BPS-SAKERNAS-TPT",
+      "title": "Rilis ketenagakerjaan Sakernas BPS (TPT, pola Mei dan November)",
+      "category": "rilis-statistik",
+      "kind": "relative",
+      "rule": {
+        "description": "Hasil Sakernas Februari dirilis sekitar Mei, hasil Agustus sekitar November."
+      },
+      "owners": [
+        "nat-stat-authority"
+      ],
+      "legal_basis": [],
+      "verification": "hipotesis",
+      "source_url": "https://www.bps.go.id/id/arc",
+      "retrieved": "2026-12-04",
+      "roadmap": [
+        "PH-0040"
+      ],
+      "ride": 2,
+      "notes": "Ketersediaan TPT tingkat kabupaten perlu dikonfirmasi ke BPS Mempawah."
+    },
+    {
+      "id": "CAL-ROMANTIK-SLA",
+      "title": "Mekanisme ROMANTIK v3: pengajuan 30 hari kerja sebelum pengumpulan data, auto-tolak 90 hari kalender, unggah hasil maksimal 30 hari",
+      "category": "pembinaan-statistik",
+      "kind": "relative",
+      "rule": {
+        "description": "Durasi relatif terhadap kegiatan statistik OPD, bukan tanggal kalender."
+      },
+      "owners": [
+        "kab-6102-opd-produsen-data",
+        "kab-6102-bps"
+      ],
+      "legal_basis": [
+        "Materi ROMANTIK v3 2026"
+      ],
+      "verification": "dokumen-lokal",
+      "evidence": {
+        "file": "docs/references/01-nasional/materi-pelatihan/2026-bps-romantik-v3-kurasi.md",
+        "snippet": "batas pengajuan **30 hari kerja**, auto-reject **90 hari kalender**"
+      },
+      "roadmap": [
+        "PH-0052"
+      ],
+      "ride": 3
+    },
+    {
+      "id": "CAL-TPSS-TARGET-2026",
+      "title": "Target IKU Satker TPSS 2026 sebesar 99,09",
+      "category": "pembinaan-statistik",
+      "kind": "target",
+      "year": 2026,
+      "owners": [
+        "kab-6102-bps"
+      ],
+      "legal_basis": [
+        "IKU Satker 2026"
+      ],
+      "verification": "dokumen-lokal",
+      "evidence": {
+        "file": "docs/references/03-kabupaten-kota/61.02-mempawah/pakar-lapangan/2026-epss-mempawah-baseline-dan-strategi-2028.md",
+        "snippet": "(Target IKU Satker 2026: `99.09`)"
+      },
+      "roadmap": [
+        "PH-0052"
+      ],
+      "ride": 3,
+      "notes": "Baseline TPSS TW III 2026 tercatat 67,71% di docs/architecture/02-high-level-risks-and-mitigations.md, jadi kesenjangan besar tersisa menjelang akhir tahun."
+    },
+    {
+      "id": "CAL-EPSS-2028",
+      "title": "Siklus EPSS 2028 dengan target IPS 3,970 (Sangat Baik) dan 2 Lokus Emas baru",
+      "category": "pembinaan-statistik",
+      "kind": "target",
+      "year": 2028,
+      "owners": [
+        "kab-6102-bps",
+        "kab-6102-opd-produsen-data"
+      ],
+      "legal_basis": [
+        "Perban BPS 3/2022"
+      ],
+      "verification": "dokumen-lokal",
+      "evidence": {
+        "file": "docs/references/03-kabupaten-kota/61.02-mempawah/pakar-lapangan/2026-epss-mempawah-baseline-dan-strategi-2028.md",
+        "snippet": "Untuk siklus berikutnya (**EPSS 2028**"
+      },
+      "roadmap": [
+        "PH-0051",
+        "PH-0056B"
+      ],
+      "ride": 3,
+      "notes": "Baseline IPS 2026 sebesar 2,558. Tanggal pleno dan interviu 2028 belum diketahui."
+    },
+    {
+      "id": "CAL-UU-SDI-DISAHKAN",
+      "title": "UU Satu Data Indonesia disahkan paripurna DPR",
+      "category": "hukum-horizon",
+      "kind": "one-off",
+      "date": "2026-10-06",
+      "owners": [
+        "nat-sdi-coordinator"
+      ],
+      "legal_basis": [
+        "UU Satu Data Indonesia (belum diarsipkan)"
+      ],
+      "verification": "dokumen-lokal",
+      "evidence": {
+        "file": "docs/references/00-index/context-source-catalog.md",
+        "snippet": "Disahkan DPR 6 Okt 2026"
+      },
+      "roadmap": [
+        "PH-0101"
+      ],
+      "ride": null,
+      "notes": "Lembaran Negara belum tersedia di BPK atau Setneg saat pengecekan terakhir."
+    },
+    {
+      "id": "CAL-PP-PELAKSANA-UU-SDI",
+      "title": "PP pelaksana UU Satu Data Indonesia",
+      "category": "hukum-horizon",
+      "kind": "pending",
+      "owners": [
+        "nat-sdi-coordinator"
+      ],
+      "legal_basis": [],
+      "verification": "hipotesis",
+      "roadmap": [
+        "PH-0103"
+      ],
+      "ride": null,
+      "notes": "Belum ada tanggal. Pantau JDIH Setneg."
+    },
+    {
+      "id": "CAL-RUU-STATISTIK",
+      "title": "Pengesahan RUU perubahan UU Statistik",
+      "category": "hukum-horizon",
+      "kind": "pending",
+      "owners": [
+        "nat-stat-authority"
+      ],
+      "legal_basis": [
+        "RUU Draft I Baleg 2025"
+      ],
+      "verification": "hipotesis",
+      "roadmap": [
+        "PH-0105"
+      ],
+      "ride": null,
+      "notes": "Belum ada tanggal. Draf I Baleg sudah diarsipkan."
+    },
+    {
+      "id": "CAL-RUU-SRN-DUA-BULAN",
+      "title": "Penyerahan data untuk status SRN paling lama 2 bulan setelah rilis (hanya jika RUU berlaku)",
+      "category": "hukum-horizon",
+      "kind": "relative",
+      "rule": {
+        "description": "2 bulan setelah rilis hasil penyelenggaraan statistik. Berlaku hanya setelah RUU disahkan."
+      },
+      "owners": [
+        "nat-stat-authority"
+      ],
+      "legal_basis": [
+        "RUU Draft I Baleg 2025 (belum berlaku)"
+      ],
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/RUU-Statistik-Draft-I-Baleg-2025.txt",
+        "snippet": "paling lama 2 (dua) bulan setelah rilis hasil penyelenggaraan Statistik"
+      },
+      "roadmap": [
+        "PH-0107"
+      ],
+      "ride": null,
+      "notes": "Status: rancangan, belum mengikat."
+    },
+    {
+      "id": "CAL-RPJMD-TARGET-2027",
+      "title": "Tahun target RPJMD Mempawah 2027 (seluruh indikator Tabel 3.3)",
+      "category": "rpjmd-target",
+      "kind": "target",
+      "year": 2027,
+      "owners": [
+        "kab-6102-koordinator-daerah",
+        "kab-6102-opd-produsen-data"
+      ],
+      "legal_basis": [
+        "Perda Mempawah 3/2025 (RPJMD 2025-2029)"
+      ],
+      "verification": "dokumen-lokal",
+      "evidence": {
+        "file": "docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/rpjmd-2025-2029-target-indikator-kem-ppkf.md",
+        "snippet": "Tabel 3.3: Target Indikator Tujuan dan Sasaran RPJMD Kabupaten Mempawah Tahun 2025–2029"
+      },
+      "indicator_count": 26,
+      "roadmap": [
+        "PH-0019G"
+      ],
+      "ride": 2,
+      "notes": "Nilai target per indikator ada di berkas RPJMD dan diturunkan otomatis ke kalender.md. Tanggal 31 Desember adalah akhir tahun ukur, bukan tanggal data tersedia."
+    },
+    {
+      "id": "CAL-RPJMD-TARGET-2028",
+      "title": "Tahun target RPJMD Mempawah 2028 (seluruh indikator Tabel 3.3)",
+      "category": "rpjmd-target",
+      "kind": "target",
+      "year": 2028,
+      "owners": [
+        "kab-6102-koordinator-daerah",
+        "kab-6102-opd-produsen-data"
+      ],
+      "legal_basis": [
+        "Perda Mempawah 3/2025 (RPJMD 2025-2029)"
+      ],
+      "verification": "dokumen-lokal",
+      "evidence": {
+        "file": "docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/rpjmd-2025-2029-target-indikator-kem-ppkf.md",
+        "snippet": "Tabel 3.3: Target Indikator Tujuan dan Sasaran RPJMD Kabupaten Mempawah Tahun 2025–2029"
+      },
+      "indicator_count": 26,
+      "roadmap": [
+        "PH-0056B"
+      ],
+      "ride": 2,
+      "notes": "Nilai target per indikator ada di berkas RPJMD dan diturunkan otomatis ke kalender.md. Tanggal 31 Desember adalah akhir tahun ukur, bukan tanggal data tersedia."
+    },
+    {
+      "id": "CAL-RPJMD-TARGET-2029",
+      "title": "Tahun target RPJMD Mempawah 2029 (seluruh indikator Tabel 3.3)",
+      "category": "rpjmd-target",
+      "kind": "target",
+      "year": 2029,
+      "owners": [
+        "kab-6102-koordinator-daerah",
+        "kab-6102-opd-produsen-data"
+      ],
+      "legal_basis": [
+        "Perda Mempawah 3/2025 (RPJMD 2025-2029)"
+      ],
+      "verification": "dokumen-lokal",
+      "evidence": {
+        "file": "docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/rpjmd-2025-2029-target-indikator-kem-ppkf.md",
+        "snippet": "Tabel 3.3: Target Indikator Tujuan dan Sasaran RPJMD Kabupaten Mempawah Tahun 2025–2029"
+      },
+      "indicator_count": 26,
+      "roadmap": [],
+      "ride": 2,
+      "notes": "Nilai target per indikator ada di berkas RPJMD dan diturunkan otomatis ke kalender.md. Tanggal 31 Desember adalah akhir tahun ukur, bukan tanggal data tersedia."
+    },
+    {
+      "id": "CAL-RPJMD-TARGET-2030",
+      "title": "Tahun target RPJMD Mempawah 2030 (seluruh indikator Tabel 3.3)",
+      "category": "rpjmd-target",
+      "kind": "target",
+      "year": 2030,
+      "owners": [
+        "kab-6102-koordinator-daerah",
+        "kab-6102-opd-produsen-data"
+      ],
+      "legal_basis": [
+        "Perda Mempawah 3/2025 (RPJMD 2025-2029)"
+      ],
+      "verification": "dokumen-lokal",
+      "evidence": {
+        "file": "docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/rpjmd-2025-2029-target-indikator-kem-ppkf.md",
+        "snippet": "Tabel 3.3: Target Indikator Tujuan dan Sasaran RPJMD Kabupaten Mempawah Tahun 2025–2029"
+      },
+      "indicator_count": 26,
+      "roadmap": [],
+      "ride": 2,
+      "notes": "Nilai target per indikator ada di berkas RPJMD dan diturunkan otomatis ke kalender.md. Tanggal 31 Desember adalah akhir tahun ukur, bukan tanggal data tersedia."
+    },
+    {
+      "id": "CAL-RKPDES-SUSUN",
+      "title": "RKP Desa disusun (bulan Juli tahun berjalan)",
+      "category": "siklus-daerah",
+      "kind": "recurring",
+      "rule": {
+        "freq": "yearly",
+        "month": 7,
+        "end_of_month": true
+      },
+      "owners": [
+        "desa-6102-pemdes"
+      ],
+      "legal_basis": [
+        "Permendesa PDTT 21/2020"
+      ],
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/Permendesa-PDTT-21-2020-Pedoman-Umum-Pembangunan-Desa.txt",
+        "snippet": "disusun pada bulan Juli tahun berjalan dan ditetapkan paling lambat akhir bulan September tahun berjalan"
+      },
+      "roadmap": [
+        "PH-0019F"
+      ],
+      "ride": 8,
+      "notes": "Teks menyatakan disusun pada bulan Juli, jadi tanggal akhir Juli adalah ujung jendela, bukan tenggat."
+    },
+    {
+      "id": "CAL-RKPDES-TETAP",
+      "title": "Penetapan RKP Desa",
+      "category": "siklus-daerah",
+      "kind": "recurring",
+      "rule": {
+        "freq": "yearly",
+        "month": 9,
+        "end_of_month": true
+      },
+      "owners": [
+        "desa-6102-pemdes"
+      ],
+      "legal_basis": [
+        "Permendesa PDTT 21/2020"
+      ],
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/Permendesa-PDTT-21-2020-Pedoman-Umum-Pembangunan-Desa.txt",
+        "snippet": "disusun pada bulan Juli tahun berjalan dan ditetapkan paling lambat akhir bulan September tahun berjalan"
+      },
+      "roadmap": [
+        "PH-0019F"
+      ],
+      "ride": 8
+    },
+    {
+      "id": "CAL-RKPDES-USULAN-KE-KABUPATEN",
+      "title": "Kepala Desa menyampaikan daftar usulan RKP Desa kepada bupati melalui camat",
+      "category": "siklus-daerah",
+      "kind": "recurring",
+      "rule": {
+        "freq": "yearly",
+        "month": 12,
+        "day": 31
+      },
+      "owners": [
+        "desa-6102-pemdes",
+        "kab-6102-walidata-pendukung-kecamatan",
+        "kab-6102-koordinator-daerah"
+      ],
+      "legal_basis": [
+        "Permendesa PDTT 21/2020 Pasal 46 ayat (2)"
+      ],
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/Permendesa-PDTT-21-2020-Pedoman-Umum-Pembangunan-Desa.txt",
+        "snippet": "Penyampaian daftar usulan RKP Desa sebagaimana dimaksud pada ayat (1) paling lambat 31 Desember tahun berjalan"
+      },
+      "roadmap": [
+        "PH-0019F"
+      ],
+      "ride": 8,
+      "notes": "Satu-satunya jalur resmi usulan 67 desa dan kelurahan masuk perencanaan kabupaten. Bupati menginformasikan hasil pembahasan sebelum penetapan RKP Desa tahun anggaran berikutnya (Pasal 46 ayat (3) dan (4))."
+    },
+    {
+      "id": "CAL-SDGS-DESA-2030",
+      "title": "Pencapaian tujuan SDGs Desa paling lama Desember 2030",
+      "category": "rpjmd-target",
+      "kind": "target",
+      "date": "2030-12-31",
+      "owners": [
+        "desa-6102-pemdes",
+        "nat-village-ministry"
+      ],
+      "legal_basis": [
+        "Permendesa PDTT 21/2020 Pasal 9"
+      ],
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/Permendesa-PDTT-21-2020-Pedoman-Umum-Pembangunan-Desa.txt",
+        "snippet": "Pencapaian tujuan SDGs Desa sebagaimana dimaksud dalam Pasal 8 paling lama bulan Desember tahun 2030"
+      },
+      "roadmap": [
+        "PH-0072"
+      ],
+      "ride": 8
+    },
+    {
+      "id": "CAL-SAKIP-LAKIP-SKPD",
+      "title": "Laporan Kinerja tahunan SKPD disampaikan kepada bupati (2 bulan setelah tahun anggaran berakhir)",
+      "category": "siklus-daerah",
+      "kind": "recurring",
+      "rule": {
+        "freq": "yearly",
+        "month": 2,
+        "end_of_month": true
+      },
+      "owners": [
+        "kab-6102-opd-produsen-data",
+        "kab-6102-kepala-daerah"
+      ],
+      "legal_basis": [
+        "Perpres 29/2014 Pasal 21"
+      ],
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/Perpres-29-2014-SAKIP.txt",
+        "snippet": "Kepala SKPD kepada Gubemur/Bupati/Walikota, paling larnbat 2 (dua) bulan setelah tahun anggaran berakhir"
+      },
+      "roadmap": [
+        "PH-0019G"
+      ],
+      "ride": 4,
+      "notes": "Kutipan memuat salah ketik OCR dari PDF (Gubemur, larnbat). Jatuh sebulan sebelum LPPD dan LKPJ, jadi lampiran capaian indikator sebaiknya siap akhir Februari."
+    }
+  ]
+}

@@ -11,11 +11,17 @@ from pathlib import Path
 SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPT_DIR))
 
+from lib.calendar_audit import audit_calendar
+from lib.calm_diagram_safety import audit_calm_diagram_safety
+from lib.evidence_audit import audit_evidence_files
+from lib.facts_audit import audit_facts
+from lib.guard_registry import audit_guard_registry
 from lib.markdown_links import audit_markdown_links
 from lib.portability_and_calm import audit_calm_sync, audit_portability_and_secrets
 from lib.references_audit import audit_references_and_json
 from lib.roadmap_audit import audit_roadmap
 from lib.root_docs_audit import audit_root_governance_docs
+from lib.skill_mirror import audit_skill_mirror
 
 
 def find_repo_root(start: Path | None = None) -> Path:
@@ -36,6 +42,12 @@ def run_all_checks(root: Path, with_calm: bool = False, check_anchors: bool = Tr
         "references": audit_references_and_json(root),
         "portability": audit_portability_and_secrets(root),
         "calm": audit_calm_sync(root, run_cli=with_calm),
+        "calm_diagram_safety": audit_calm_diagram_safety(root),
+        "calendar": audit_calendar(root),
+        "facts": audit_facts(root),
+        "evidence": audit_evidence_files(root),
+        "guard_registry": audit_guard_registry(root),
+        "skill_mirror": audit_skill_mirror(root),
     }
     errors: list[str] = []
     warnings: list[str] = []
@@ -84,6 +96,10 @@ def main() -> int:
         )
         print(f"- References: {rf['json_checked']} JSON files, {rf['pdf_checked']} PDFs checked")
         print(f"- Portability: {pt['files_scanned']} governed text files scanned")
+        print(f"- Calendar: {report['sections']['calendar']['events_checked']} events, evidence snippets verified")
+        print(f"- Derived facts: {report['sections']['facts'].get('assertions_checked', 0)} numeric claims checked")
+        print(f"- Evidence data: {report['sections']['evidence']['entries_checked']} entries quote archived text")
+        print(f"- Guard registry: {report['sections']['guard_registry']['guards_checked']} guards classified")
         print(f"- Summary: {report['error_count']} error(s), {report['warning_count']} warning(s)")
         for err in report["errors"]:
             print(f"  ERROR: {err}")

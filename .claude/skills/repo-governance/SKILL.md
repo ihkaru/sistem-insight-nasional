@@ -79,3 +79,21 @@ Setiap menerima konteks, regulasi, hasil wawancara pakar, atau dokumen baru, jal
 4. **Mutakhirkan `architecture/` (CALM-First)** bila alur/sistem/kontrol/pemeran bertambah (setiap node `actor` wajib memuat `(<entity_id>)`), lalu jalankan `bun run calm:validate` & `bun run calm:docify`.
 5. **Mutakhirkan `docs/roadmap/` & `README.md`** bila ada fase `PH-*` yang tuntas (`[x]`), ter-*unblock*, atau folder baru yang perlu masuk navigasi.
 6. **Jalankan Exit Gate** (`bun run check:governance:test && bun run check:all`) dan sinkronkan `.agents/skills/` ↔ `.claude/skills/` jika file skill berubah.
+
+---
+
+## 4. Guard Tambahan (Tier & Perintah)
+
+Klasifikasi lengkap ada di `docs/architecture/04-penjagaan-deterministik.md` dan `docs/architecture/guard-registry.json`. Aturan ringkas: hanya pemeriksaan offline dan bebas jam yang boleh menahan commit.
+
+| Perintah | Kegunaan | Tier |
+|---|---|---|
+| `bun run check:governance` | Seluruh bagian drift: tautan, roadmap, referensi, portabilitas, CALM, kalender, angka turunan, bukti data, mirror skill, registri guard | pre-commit |
+| `bun run calendar:build` | Bangkitkan `kalender-tenggat.md` dari `kalender-tenggat.json` setelah mengubah JSON | pembangkit |
+| `bun run guards:docs` | Bangkitkan tabel guard di dokumen kebijakan setelah mengubah registri | pembangkit |
+| `bun run skills:sync` | Salin `.agents/skills` ke `.claude/skills` setelah mengubah skrip guard | perbaikan |
+| `bun run check:diagrams` | Pastikan semua diagram SVG ter-render dan dokumen turunan sesuai model (butuh browser) | ci |
+| `bun run calendar:upcoming -- --today YYYY-MM-DD` | Tenggat mendekat dan bukti tidak resmi yang menua (bergantung tanggal) | scheduled |
+| `bun run watch:external` | Kontrak API SP2KP dan daftar pantau regulasi BPK (butuh jaringan) | scheduled |
+
+Aturan menambah klaim: tenggat atau angka hukum baru wajib masuk `kalender-tenggat.json` atau `het-hap-acuan.json` dengan `evidence.snippet` yang dikutip verbatim dari teks arsip. Jangan menulis angka dari ingatan.

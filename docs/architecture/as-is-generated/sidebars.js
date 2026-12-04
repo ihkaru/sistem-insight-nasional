@@ -57,6 +57,11 @@ module.exports = {
                 'nodes/data-aturan-het-hap',
                 'nodes/sys-sipd-perencanaan-keuangan',
                 'nodes/data-peta-kegiatan-rutin',
+                'nodes/data-kalender-tenggat',
+                'nodes/data-lembar-bahan-tpid',
+                'nodes/sys-slice-tpid-weekly-brief',
+                'nodes/sys-slice-bps-webapi-catalog',
+                'nodes/data-katalog-webapi-bps',
                 'nodes/eco-mempawah-as-is'
             ],
         },
@@ -105,7 +110,14 @@ module.exports = {
                 'relationships/rel-inspektorat-validates-lppd-data',
                 'relationships/rel-kepala-daerah-reports-lkpj-lppd',
                 'relationships/rel-kemendagri-weekly-inflation-rakor',
-                'relationships/rel-bps-maintains-routine-ride-map'
+                'relationships/rel-bps-maintains-routine-ride-map',
+                'relationships/rel-sp2kp-feeds-brief-slice',
+                'relationships/rel-het-hap-feeds-brief-slice',
+                'relationships/rel-brief-slice-produces-lembar',
+                'relationships/rel-tpid-reads-lembar',
+                'relationships/rel-webapi-bps-feeds-catalog-slice',
+                'relationships/rel-catalog-slice-produces-katalog',
+                'relationships/rel-bps-maintains-kalender'
             ],
         },
         {
@@ -116,7 +128,8 @@ module.exports = {
                 'flows/flow-as-is-dssd-sipd-ewalidata',
                 'flows/flow-as-is-pembinaan-epss-spesial',
                 'flows/flow-as-is-sp2kp-dan-tpid-inflasi',
-                'flows/flow-as-is-siklus-perencanaan-penganggaran-lppd'
+                'flows/flow-as-is-siklus-perencanaan-penganggaran-lppd',
+                'flows/flow-as-is-lembar-bahan-tpid'
             ],
         },
     ],

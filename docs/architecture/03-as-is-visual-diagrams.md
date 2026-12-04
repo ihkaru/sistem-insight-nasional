@@ -6,7 +6,7 @@ Dokumen ini menyajikan representasi visual **kondisi As-Is saat ini** agar dapat
 
 ## 1. Peta Ekosistem As-Is 6 Tingkat (Nasional hingga Desa/Kelurahan)
 
-Diagram berikut memetakan **24 pemeran lintas tingkat pemerintahan** dan **24 sistem/layanan/aset data utama** (termasuk ekosistem SDI, SIPD e-Walidata dan modul perencanaan, `SP2KP Kemendag`, `INATRADE-OSS`, `TPID Intelligence Core / harga-api`, `SE2026 FASIH/IPAS`, & kerangka spasial `Wilkerstat 2026_1`) yang berjalan secara paralel pada kondisi saat ini (*As-Is*), beserta titik gesekan utama (*pain points*).
+Diagram berikut memetakan **24 pemeran lintas tingkat pemerintahan** dan **29 sistem/layanan/aset data utama** (termasuk ekosistem SDI, SIPD e-Walidata dan modul perencanaan, `SP2KP Kemendag`, `INATRADE-OSS`, `TPID Intelligence Core / harga-api`, `SE2026 FASIH/IPAS`, & kerangka spasial `Wilkerstat 2026_1`) yang berjalan secara paralel pada kondisi saat ini (*As-Is*), beserta titik gesekan utama (*pain points*).
 
 ```mermaid
 flowchart TB
@@ -148,7 +148,7 @@ sequenceDiagram
 
 ## 4. Alur Proses As-Is 3: Pemantauan Pasar SP2KP & Koordinasi TPID Inflasi Mempawah
 
-Memvisualisasikan alur `flow-as-is-sp2kp-dan-tpid-inflasi` berbasis `UU 7/2014`, `PP 5/2020`, `Keppres 23/2017`, `Permendag 3/2023`, `Permendag 41/2025`, serta ambang **HET/HAP** (`Kepka Bapanas 299/2025`, `Perbadan 12/2024`, `Permendag 18/2024`), sekaligus memperlihatkan celah keterputusan (*As-Is silo gap*) terhadap data stok `INATRADE`, usaha `SE2026`, dan rumah tangga rentan `DTSEN`.
+Memvisualisasikan alur `flow-as-is-sp2kp-dan-tpid-inflasi` berbasis `UU 7/2014`, `PP 5/2020`, `Keppres 23/2017`, `Permendag 3/2023`, `Permendag 41/2025`, serta ambang **HET/HAP** (`Perbadan 12/2024` terarsip, `Kepka Bapanas 299/2025` dan nilai HET Minyakita belum diarsipkan), sekaligus memperlihatkan celah keterputusan (*As-Is silo gap*) terhadap data stok `INATRADE`, usaha `SE2026`, dan rumah tangga rentan `DTSEN`.
 
 ```mermaid
 sequenceDiagram

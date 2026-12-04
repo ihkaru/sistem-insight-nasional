@@ -22,7 +22,7 @@ title: "Peta Kegiatan Rutin dan Titik Tunggangan Mempawah"
         </tr>
         <tr>
             <th>Description</th>
-            <td>Dokumen terkurasi 7 kegiatan rutin (rapat TPID, Renja dan RKPD, pembinaan PSS dan EPSS, LPPD dan LKPJ, Forum SDI, KUA-PPAS dan APBD, APBD Perubahan) beserta tenggat bersumber teks peraturan, Ride Score, dan jendela tunggangan Jan sampai Mar 2027.</td>
+            <td>Dokumen terkurasi 8 kegiatan rutin (rapat TPID, Renja dan RKPD, pembinaan PSS dan EPSS, SAKIP LPPD dan LKPJ, Forum SDI, KUA-PPAS dan APBD, APBD Perubahan, RKP Desa) beserta tenggat bersumber teks peraturan, Ride Score, dan jendela tunggangan Jan sampai Mar 2027.</td>
         </tr>
         <tr>
             <th>Node Type</th>

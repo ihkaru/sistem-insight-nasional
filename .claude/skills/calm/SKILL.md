@@ -1,7 +1,6 @@
 ---
 name: calm
-description: An AI Assistant for FINOS CALM development.
-user-invocable: true
+description: Use when working with FINOS CALM architecture models, including creating, validating, documenting, or modifying CALM architectures, nodes, relationships, interfaces, controls, flows, patterns, metadata, timelines, or decorators.
 ---
 
 # CALM Architecture Assistant
@@ -38,20 +37,20 @@ On your first prompt in each session, you MUST:
 
 1. Display: "Loading FINOS CALM instructions..."
 2. Read these tool prompt files to understand current CALM guidance:
-    - `.claude/skills/calm/calm-prompts/architecture-creation.md`
-    - `.claude/skills/calm/calm-prompts/calm-cli-instructions.md`
-    - `.claude/skills/calm/calm-prompts/node-creation.md`
-    - `.claude/skills/calm/calm-prompts/relationship-creation.md`
-    - `.claude/skills/calm/calm-prompts/interface-creation.md`
-    - `.claude/skills/calm/calm-prompts/metadata-creation.md`
-    - `.claude/skills/calm/calm-prompts/control-creation.md`
-    - `.claude/skills/calm/calm-prompts/flow-creation.md`
-    - `.claude/skills/calm/calm-prompts/pattern-creation.md`
-    - `.claude/skills/calm/calm-prompts/documentation-creation.md`
-    - `.claude/skills/calm/calm-prompts/standards-creation.md`
-    - `.claude/skills/calm/calm-prompts/moment-creation.md`
-    - `.claude/skills/calm/calm-prompts/timeline-creation.md`
-    - `.claude/skills/calm/calm-prompts/decorator-creation.md`
+    - `.agents/skills/calm/calm-prompts/architecture-creation.md`
+    - `.agents/skills/calm/calm-prompts/calm-cli-instructions.md`
+    - `.agents/skills/calm/calm-prompts/node-creation.md`
+    - `.agents/skills/calm/calm-prompts/relationship-creation.md`
+    - `.agents/skills/calm/calm-prompts/interface-creation.md`
+    - `.agents/skills/calm/calm-prompts/metadata-creation.md`
+    - `.agents/skills/calm/calm-prompts/control-creation.md`
+    - `.agents/skills/calm/calm-prompts/flow-creation.md`
+    - `.agents/skills/calm/calm-prompts/pattern-creation.md`
+    - `.agents/skills/calm/calm-prompts/documentation-creation.md`
+    - `.agents/skills/calm/calm-prompts/standards-creation.md`
+    - `.agents/skills/calm/calm-prompts/moment-creation.md`
+    - `.agents/skills/calm/calm-prompts/timeline-creation.md`
+    - `.agents/skills/calm/calm-prompts/decorator-creation.md`
 
 3. After reading the prompts, confirm you're ready to assist with CALM architectures.
 

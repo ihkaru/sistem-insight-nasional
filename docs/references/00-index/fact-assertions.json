@@ -1,0 +1,123 @@
+{
+  "description": "Angka yang dikutip di dokumen harus sama dengan nilai hasil hitung (assertions), dan berkas data bersumber hukum harus mengutip teks arsip secara verbatim (evidence_json). Dicek oleh facts_audit.py dan evidence_audit.py (pre-commit).",
+  "assertions": [
+    {
+      "file": "README.md",
+      "pattern": "memodelkan (\\d+) pemeran",
+      "fact": "calm.actors"
+    },
+    {
+      "file": "README.md",
+      "pattern": "(\\d+) sistem/aset data",
+      "fact": "calm.assets"
+    },
+    {
+      "file": "README.md",
+      "pattern": "(\\d+) alur proses bisnis",
+      "fact": "calm.flows"
+    },
+    {
+      "file": "README.md",
+      "pattern": "dan (\\d+) kontrol kepatuhan",
+      "fact": "calm.controls"
+    },
+    {
+      "file": "README.md",
+      "pattern": "(\\d+) diagram SVG hasil",
+      "fact": "calm.svgs"
+    },
+    {
+      "file": "docs/architecture/03-as-is-visual-diagrams.md",
+      "pattern": "\\*\\*(\\d+) pemeran lintas",
+      "fact": "calm.actors"
+    },
+    {
+      "file": "docs/architecture/03-as-is-visual-diagrams.md",
+      "pattern": "\\*\\*(\\d+) sistem/layanan/aset",
+      "fact": "calm.assets"
+    },
+    {
+      "file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "pattern": "\\(`(\\d+)` pemeran,",
+      "fact": "calm.actors"
+    },
+    {
+      "file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "pattern": "`(\\d+)` sistem/aset termasuk",
+      "fact": "calm.assets"
+    },
+    {
+      "file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "pattern": "`(\\d+)` flow,",
+      "fact": "calm.flows"
+    },
+    {
+      "file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "pattern": "`(\\d+)` kontrol\\)",
+      "fact": "calm.controls"
+    },
+    {
+      "file": "README.md",
+      "pattern": "`EA-01` s\\.d\\. `EA-(\\d+)`",
+      "fact": "docs.ea_principles"
+    },
+    {
+      "file": "GEMINI.md",
+      "pattern": "`EA-01`\\u2013`EA-(\\d+)`",
+      "fact": "docs.ea_principles"
+    },
+    {
+      "file": "docs/architecture/01-enterprise-architecture-principles.md",
+      "pattern": "menetapkan \\*\\*(\\d+) Prinsip",
+      "fact": "docs.ea_principles"
+    },
+    {
+      "file": "README.md",
+      "pattern": "`RISK-01` s\\.d\\. `RISK-(\\d+)`",
+      "fact": "docs.risk_max"
+    },
+    {
+      "file": "GEMINI.md",
+      "pattern": "`RISK-01`\\u2013`RISK-(\\d+)`",
+      "fact": "docs.risk_max"
+    },
+    {
+      "file": "docs/references/00-index/context-source-catalog.md",
+      "pattern": "(\\d+) Prinsip EA",
+      "fact": "docs.ea_principles"
+    },
+    {
+      "file": "docs/references/00-index/context-source-catalog.md",
+      "pattern": "(\\d+) Risiko,",
+      "fact": "docs.risks"
+    },
+    {
+      "file": "docs/references/00-index/context-source-catalog.md",
+      "pattern": "(\\d+) peristiwa dengan kutipan",
+      "fact": "calendar.events"
+    },
+    {
+      "file": "docs/references/00-index/context-source-catalog.md",
+      "pattern": "(\\d+) kegiatan rutin Mempawah",
+      "fact": "peta.rows"
+    },
+    {
+      "file": "docs/references/00-index/context-source-catalog.md",
+      "pattern": "(\\d+) baris HAP terverifikasi",
+      "fact": "hethap.verified"
+    },
+    {
+      "file": "docs/references/00-index/context-source-catalog.md",
+      "pattern": "(\\d+) baris HET sekunder",
+      "fact": "hethap.secondary"
+    },
+    {
+      "file": "architecture/as-is/ssn-sdi-mempawah-as-is.architecture.json",
+      "pattern": "Dokumen terkurasi (\\d+) kegiatan rutin",
+      "fact": "peta.rows"
+    }
+  ],
+  "evidence_json": [
+    "docs/references/05-standar-teknis-interoperabilitas/het-hap-acuan.json"
+  ]
+}

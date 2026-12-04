@@ -22,7 +22,7 @@ title: "Acuan Regulasi HET HAP dan Referensi KBKI COICOP-10"
         </tr>
         <tr>
             <th>Description</th>
-            <td>Matriks batas atas HET Beras Zona 2 Kalbar (Kepka Bapanas 299/2025), HET Minyakita (Permendag 18/2024), HAP 9 komoditas pangan (Perbadan 12/2024 dan 6/2024), serta tabel crosswalk KBKI/COICOP-10 SP2KP ke IPH/SBH dan KBLI SE2026.</td>
+            <td>Matriks batas atas HET Beras Zona 2 Kalbar (Kepka Bapanas 299/2025), mekanisme HET Minyakita (Permendag 18/2024 Pasal 10, nilai ditetapkan Menteri secara terpisah dan belum diarsipkan), HAP 7 komoditas pangan (Perbadan 12/2024), serta tabel crosswalk KBKI/COICOP-10 SP2KP ke IPH/SBH dan KBLI SE2026.</td>
         </tr>
         <tr>
             <th>Node Type</th>

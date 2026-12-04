@@ -10,8 +10,18 @@
     "calm:docify:svg": "calm docify -a architecture/as-is/ssn-sdi-mempawah-as-is.architecture.json -u architecture/url-mapping.json -o docs/architecture/as-is-generated --clear-output-directory --export-diagrams svg --diagram-render-timeout 15000",
     "check:governance": "python3 .agents/skills/repo-governance/scripts/check_repo_drift.py",
     "check:governance:test": "python3 -m unittest discover -s .agents/skills/repo-governance/scripts -p 'test_*.py'",
+    "check:diagrams": "python3 .agents/skills/repo-governance/scripts/check_diagrams.py",
+    "calendar:build": "python3 .agents/skills/repo-governance/scripts/calendar_build.py",
+    "calendar:check": "python3 .agents/skills/repo-governance/scripts/calendar_build.py --check",
+    "calendar:upcoming": "python3 .agents/skills/repo-governance/scripts/calendar_upcoming.py",
+    "watch:external": "python3 .agents/skills/repo-governance/scripts/watch_external.py",
+    "guards:docs": "python3 .agents/skills/repo-governance/scripts/guards_docs.py",
+    "skills:sync": "python3 .agents/skills/repo-governance/scripts/sync_skill_mirror.py",
     "check:all": "bun run calm:validate && bun run check:governance",
-    "prepare": "git config core.hooksPath .githooks || true"
+    "prepare": "git config core.hooksPath .githooks || true",
+    "test": "bun test",
+    "brief:tpid": "bun run src/features/tpid-weekly-brief/cli.ts",
+    "bps:catalog": "bun run src/features/bps-webapi-catalog/cli.ts"
   },
   "devDependencies": {
     "@finos/calm-cli": "^1.74.4",

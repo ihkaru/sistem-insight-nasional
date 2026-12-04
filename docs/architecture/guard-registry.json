@@ -1,0 +1,213 @@
+{
+  "description": "Registri guard deterministik beserta tier dan alasannya. Diaudit oleh guard_registry.py: guard pre-commit tidak boleh bergantung jaringan atau jam, dan setiap perintah harus nyata.",
+  "tiers": {
+    "pre-commit": "Murni fungsi isi repo, cepat, hampir tanpa false positive.",
+    "ci": "Deterministik tetapi berat atau butuh browser.",
+    "scheduled": "Bergantung pada jaringan atau tanggal. Melapor, tidak memblokir."
+  },
+  "non_guard_scripts": {
+    "calm:validate:json": "Varian keluaran JSON dari calm:validate.",
+    "calm:docify": "Pembangkit dokumentasi tanpa diagram.",
+    "calm:docify:svg": "Pembangkit dokumentasi dan diagram, hasilnya diperiksa check:diagrams.",
+    "calendar:build": "Pembangkit kalender.md dari kalender-tenggat.json, hasilnya diperiksa guard calendar-integrity.",
+    "calendar:check": "Varian cek-saja dari calendar:build.",
+    "check:governance": "Menjalankan seluruh bagian drift.",
+    "check:all": "calm:validate ditambah check:governance.",
+    "skills:sync": "Perbaikan untuk guard skill-mirror-sync.",
+    "guards:docs": "Pembangkit tabel guard di dokumen kebijakan, hasilnya diperiksa guard-registry.",
+    "prepare": "Memasang hooksPath git.",
+    "brief:tpid": "Menjalankan generator Lembar Bahan TPID (keluaran, bukan guard).",
+    "bps:catalog": "Menarik katalog WebAPI BPS (butuh kunci dari secret manager, bukan guard)."
+  },
+  "guards": [
+    {
+      "id": "secret-and-local-path-leak",
+      "what": "Blokir kunci API, token, dan path mesin lokal pada berkas teks staged",
+      "tier": "pre-commit",
+      "command": "hook:pre-commit",
+      "network": false,
+      "clock": false,
+      "rationale": "Tidak dapat dibatalkan setelah masuk riwayat git, jadi harus ditahan sebelum commit.",
+      "section": "portability"
+    },
+    {
+      "id": "staged-json-and-size",
+      "what": "JSON staged harus valid dan tiap berkas maksimal 25 MB",
+      "tier": "pre-commit",
+      "command": "hook:pre-commit",
+      "network": false,
+      "clock": false,
+      "rationale": "Murah, hanya memeriksa berkas yang di-stage, dan hampir tidak pernah salah."
+    },
+    {
+      "id": "markdown-links",
+      "what": "Tautan relatif dan anchor Markdown harus menunjuk target yang ada",
+      "tier": "pre-commit",
+      "command": "drift:markdown_links",
+      "network": false,
+      "clock": false,
+      "rationale": "Rujukan silang mudah patah saat berkas dipindah dan murah dicek.",
+      "section": "markdown_links"
+    },
+    {
+      "id": "roadmap-integrity",
+      "what": "ID PH unik, urut, bertag eksekutor, dan tercantum di indeks roadmap",
+      "tier": "pre-commit",
+      "command": "drift:roadmap",
+      "network": false,
+      "clock": false,
+      "rationale": "Penomoran roadmap mudah rusak oleh suntingan tangan.",
+      "section": "roadmap"
+    },
+    {
+      "id": "references-provenance",
+      "what": "PDF raw wajib punya ekstraksi non-kosong dan tercatat di katalog",
+      "tier": "pre-commit",
+      "command": "drift:references",
+      "network": false,
+      "clock": false,
+      "rationale": "Menjaga setiap klaim hukum bisa ditelusuri ke teks arsip.",
+      "section": "references"
+    },
+    {
+      "id": "root-docs-size",
+      "what": "GEMINI.md maksimal 100 baris dan memuat rujukan wajib",
+      "tier": "pre-commit",
+      "command": "drift:root_docs",
+      "network": false,
+      "clock": false,
+      "rationale": "Mencegah konteks agen membengkak.",
+      "section": "root_docs"
+    },
+    {
+      "id": "calm-actor-ids-and-sync",
+      "what": "Aktor CALM berakhiran entity_id yang ada di actor-registry",
+      "tier": "pre-commit",
+      "command": "drift:calm",
+      "network": false,
+      "clock": false,
+      "rationale": "Menjaga ID kanonis lintas dokumen dan model.",
+      "section": "calm"
+    },
+    {
+      "id": "calm-validate-strict",
+      "what": "calm validate --strict atas model arsitektur",
+      "tier": "pre-commit",
+      "command": "script:calm:validate",
+      "network": false,
+      "clock": false,
+      "rationale": "Deterministik tetapi lambat (sekitar 10 detik), sehingga hanya dijalankan hook saat berkas architecture/ di-stage.",
+      "conditional": "architecture/ staged",
+      "typical_ms": 10000
+    },
+    {
+      "id": "calm-diagram-safety",
+      "what": "Karakter yang pernah merusak render Mermaid pada nama node dan deskripsi",
+      "tier": "pre-commit",
+      "command": "drift:calm_diagram_safety",
+      "network": false,
+      "clock": false,
+      "rationale": "Menangkap kegagalan render saat commit tanpa perlu browser. Pemeriksa penuhnya ada di tier ci.",
+      "section": "calm_diagram_safety",
+      "typical_ms": 5
+    },
+    {
+      "id": "calendar-integrity",
+      "what": "Kalender tenggat: skema, bukti kutipan verbatim, rujukan aktor dan roadmap, serta kesegaran Markdown turunan",
+      "tier": "pre-commit",
+      "command": "drift:calendar",
+      "network": false,
+      "clock": false,
+      "rationale": "Kalender hanya bernilai bila tiap tenggat bisa dibuktikan. Murni fungsi isi repo, tidak membaca jam.",
+      "section": "calendar",
+      "typical_ms": 700
+    },
+    {
+      "id": "derived-facts",
+      "what": "Angka yang dikutip di dokumen sama dengan hasil hitung dari model dan berkas",
+      "tier": "pre-commit",
+      "command": "drift:facts",
+      "network": false,
+      "clock": false,
+      "rationale": "Angka basi pernah lolos (jumlah aktor, jumlah SVG). Dicek dengan hitung ulang.",
+      "section": "facts",
+      "typical_ms": 50
+    },
+    {
+      "id": "evidence-data",
+      "what": "Berkas data bersumber hukum mengutip teks arsip secara verbatim",
+      "tier": "pre-commit",
+      "command": "drift:evidence",
+      "network": false,
+      "clock": false,
+      "rationale": "Menolak angka yang dinisbatkan ke regulasi yang teksnya tidak memuat angka itu.",
+      "section": "evidence"
+    },
+    {
+      "id": "skill-mirror-sync",
+      "what": ".claude/skills identik dengan .agents/skills",
+      "tier": "pre-commit",
+      "command": "drift:skill_mirror",
+      "network": false,
+      "clock": false,
+      "rationale": "Dua salinan yang harus sama mudah menyimpang. Perbaikan satu perintah: bun run skills:sync.",
+      "section": "skill_mirror",
+      "typical_ms": 130
+    },
+    {
+      "id": "governance-unit-tests",
+      "what": "Uji unit hermetik seluruh guard",
+      "tier": "ci",
+      "command": "script:check:governance:test",
+      "network": false,
+      "clock": false,
+      "rationale": "Perlu dijalankan penuh di CI. Hook juga menjalankannya bila berkas skrip guard di-stage.",
+      "conditional": "guard scripts staged",
+      "workflow": "governance.yml",
+      "typical_ms": 2000
+    },
+    {
+      "id": "diagrams-match-model",
+      "what": "Semua diagram SVG ter-render dan berkas dokumentasi turunan sesuai model",
+      "tier": "ci",
+      "command": "script:check:diagrams",
+      "network": false,
+      "clock": false,
+      "rationale": "Deterministik tetapi butuh browser dan sekitar 20 detik, jadi terlalu berat untuk pre-commit.",
+      "workflow": "governance.yml",
+      "typical_ms": 20000
+    },
+    {
+      "id": "external-watch",
+      "what": "Kontrak API SP2KP publik dan daftar pantau regulasi BPK",
+      "tier": "scheduled",
+      "command": "script:watch:external",
+      "network": true,
+      "clock": true,
+      "rationale": "Bergantung pada jaringan dan tanggal. Jaringan yang tidak stabil tidak boleh menggagalkan commit.",
+      "workflow": "external-watch.yml"
+    },
+    {
+      "id": "upcoming-and-stale",
+      "what": "Tenggat mendekat dan bukti tidak resmi yang menua",
+      "tier": "scheduled",
+      "command": "script:calendar:upcoming",
+      "network": false,
+      "clock": true,
+      "rationale": "Hasilnya berubah menurut tanggal. Memblokir commit karena hari berganti adalah kesalahan desain.",
+      "workflow": "external-watch.yml"
+    },
+    {
+      "id": "slice-unit-tests",
+      "what": "Uji unit slice kode (bun test)",
+      "tier": "ci",
+      "command": "script:test",
+      "network": false,
+      "clock": false,
+      "rationale": "Sangat cepat (sekitar 0,1 detik), jadi hook menjalankannya bila src/ di-stage dan CI menjalankannya penuh.",
+      "conditional": "src/ staged",
+      "workflow": "governance.yml",
+      "typical_ms": 100
+    }
+  ]
+}

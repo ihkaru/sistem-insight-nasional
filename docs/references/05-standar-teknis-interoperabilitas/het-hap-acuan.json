@@ -1,0 +1,227 @@
+{
+  "description": "Acuan harga konsumen (HAP dan HET) untuk membandingkan harga pasar SP2KP. Baris terverifikasi punya kutipan yang dicek otomatis (evidence_audit). Baris sekunder ditandai dan belum boleh dikutip sebagai fakta hukum.",
+  "schema_version": "1.0.0",
+  "last_verified": "2026-12-04",
+  "entries": [
+    {
+      "id": "hap-cabai-merah-keriting",
+      "jenis": "HAP",
+      "komoditas": "Cabai Merah Keriting",
+      "sp2kp_variants": [
+        "Cabai Merah Keriting"
+      ],
+      "unit": "Rp/kg",
+      "min": 37000,
+      "max": 55000,
+      "level": "konsumen",
+      "basis": "Perbadan Bapanas 12/2024 (lampiran)",
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/Perbadan-Bapanas-12-2024-HAP-Pangan.txt",
+        "snippet": "40.000-57.000 37.000-55.000"
+      }
+    },
+    {
+      "id": "hap-cabai-rawit-merah",
+      "jenis": "HAP",
+      "komoditas": "Cabai Rawit Merah",
+      "sp2kp_variants": [
+        "Cabai Rawit Merah"
+      ],
+      "unit": "Rp/kg",
+      "min": 40000,
+      "max": 57000,
+      "level": "konsumen",
+      "basis": "Perbadan Bapanas 12/2024 (lampiran)",
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/Perbadan-Bapanas-12-2024-HAP-Pangan.txt",
+        "snippet": "40.000-57.000 37.000-55.000"
+      }
+    },
+    {
+      "id": "hap-bawang-merah",
+      "jenis": "HAP",
+      "komoditas": "Bawang Merah",
+      "sp2kp_variants": [
+        "Bawang Merah"
+      ],
+      "unit": "Rp/kg",
+      "min": 36500,
+      "max": 41500,
+      "level": "konsumen",
+      "basis": "Perbadan Bapanas 12/2024 (lampiran)",
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/Perbadan-Bapanas-12-2024-HAP-Pangan.txt",
+        "snippet": "36.500-41.500 38.000e)"
+      },
+      "notes": "Lampiran merinci jenis bawang merah (konde basah, rogol kering panen, konde kering askip). Pemetaan ke varian SP2KP umum bersifat pendekatan."
+    },
+    {
+      "id": "hap-bawang-putih",
+      "jenis": "HAP",
+      "komoditas": "Bawang Putih",
+      "sp2kp_variants": [
+        "Bawang Putih Honan",
+        "Bawang Putih Kating"
+      ],
+      "unit": "Rp/kg",
+      "min": 38000,
+      "max": 38000,
+      "level": "konsumen",
+      "basis": "Perbadan Bapanas 12/2024 (lampiran)",
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/Perbadan-Bapanas-12-2024-HAP-Pangan.txt",
+        "snippet": "38.000e) 40.000f)"
+      },
+      "notes": "Rp 40.000 berlaku untuk Maluku, Papua, dan wilayah 3TP. Mempawah memakai Rp 38.000."
+    },
+    {
+      "id": "hap-gula-konsumsi",
+      "jenis": "HAP",
+      "komoditas": "Gula Konsumsi",
+      "sp2kp_variants": [
+        "Gula Pasir Curah",
+        "Gula Pasir Kemasan"
+      ],
+      "unit": "Rp/kg",
+      "min": 17500,
+      "max": 17500,
+      "level": "konsumen",
+      "basis": "Perbadan Bapanas 12/2024 (lampiran)",
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/Perbadan-Bapanas-12-2024-HAP-Pangan.txt",
+        "snippet": "17.500 18.500f)"
+      },
+      "notes": "Rp 18.500 berlaku untuk Maluku, Papua, dan wilayah 3TP. Mempawah memakai Rp 17.500."
+    },
+    {
+      "id": "hap-kedelai-impor",
+      "jenis": "HAP",
+      "komoditas": "Kedelai Impor",
+      "sp2kp_variants": [
+        "Kedelai Impor"
+      ],
+      "unit": "Rp/kg",
+      "min": 12000,
+      "max": 12000,
+      "level": "konsumen",
+      "basis": "Perbadan Bapanas 12/2024 (lampiran)",
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/Perbadan-Bapanas-12-2024-HAP-Pangan.txt",
+        "snippet": "12.000a,b)"
+      },
+      "notes": "Catatan kaki: kedelai impor grade 1 atau premium dengan asumsi harga importir rata-rata Rp 11.500/kg."
+    },
+    {
+      "id": "hap-daging-sapi-paha-depan",
+      "jenis": "HAP",
+      "komoditas": "Daging Sapi Segar Paha Depan",
+      "sp2kp_variants": [
+        "Daging Sapi Paha Depan"
+      ],
+      "unit": "Rp/kg",
+      "min": 130000,
+      "max": 130000,
+      "level": "konsumen",
+      "basis": "Perbadan Bapanas 12/2024 (lampiran)",
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/Perbadan-Bapanas-12-2024-HAP-Pangan.txt",
+        "snippet": "- 130.000 140.000 -"
+      },
+      "notes": "Urutan baris lampiran: paha depan lalu paha belakang."
+    },
+    {
+      "id": "hap-daging-sapi-paha-belakang",
+      "jenis": "HAP",
+      "komoditas": "Daging Sapi Segar Paha Belakang",
+      "sp2kp_variants": [
+        "Daging Sapi Paha Belakang"
+      ],
+      "unit": "Rp/kg",
+      "min": 140000,
+      "max": 140000,
+      "level": "konsumen",
+      "basis": "Perbadan Bapanas 12/2024 (lampiran)",
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/Perbadan-Bapanas-12-2024-HAP-Pangan.txt",
+        "snippet": "- 130.000 140.000 -"
+      },
+      "notes": "Urutan baris lampiran: paha depan lalu paha belakang."
+    },
+    {
+      "id": "het-beras-medium-zona2",
+      "jenis": "HET",
+      "komoditas": "Beras Medium Zona 2 (termasuk Kalimantan)",
+      "sp2kp_variants": [
+        "Beras Medium"
+      ],
+      "unit": "Rp/kg",
+      "min": 14000,
+      "max": 14000,
+      "level": "konsumen",
+      "basis": "Kepka Bapanas 299/2025 (belum diarsipkan)",
+      "verification": "sumber-web-sekunder",
+      "source_note": "Dokumen riset sekunder dalam repo ihkaru/harga (spec/HET.md dan het.csv). Dokumen penetapan tidak diarsipkan.",
+      "retrieved": "2026-12-04",
+      "notes": "Zona 2 mencakup Sumatera selain Lampung dan Sumsel, NTT, dan Kalimantan."
+    },
+    {
+      "id": "het-beras-premium-zona2",
+      "jenis": "HET",
+      "komoditas": "Beras Premium Zona 2 (termasuk Kalimantan)",
+      "sp2kp_variants": [
+        "Beras Premium"
+      ],
+      "unit": "Rp/kg",
+      "min": 15400,
+      "max": 15400,
+      "level": "konsumen",
+      "basis": "Kepka Bapanas 299/2025 (belum diarsipkan)",
+      "verification": "sumber-web-sekunder",
+      "source_note": "Dokumen riset sekunder dalam repo ihkaru/harga (spec/HET.md dan het.csv). Dokumen penetapan tidak diarsipkan.",
+      "retrieved": "2026-12-04",
+      "notes": "Zona 2 mencakup Sumatera selain Lampung dan Sumsel, NTT, dan Kalimantan."
+    },
+    {
+      "id": "het-beras-sphp-zona2",
+      "jenis": "HET",
+      "komoditas": "Beras SPHP Bulog Zona 2",
+      "sp2kp_variants": [
+        "Beras SPHP Bulog"
+      ],
+      "unit": "Rp/kg",
+      "min": 13100,
+      "max": 13100,
+      "level": "konsumen",
+      "basis": "Kepka Bapanas 299/2025 (belum diarsipkan)",
+      "verification": "sumber-web-sekunder",
+      "source_note": "Dokumen riset sekunder dalam repo ihkaru/harga (spec/HET.md dan het.csv). Dokumen penetapan tidak diarsipkan.",
+      "retrieved": "2026-12-04",
+      "notes": "Nilai Zona 2 dari dokumen riset sekunder."
+    },
+    {
+      "id": "het-minyakita",
+      "jenis": "HET",
+      "komoditas": "Minyakita",
+      "sp2kp_variants": [
+        "Minyakita"
+      ],
+      "unit": "Rp/liter",
+      "min": 15700,
+      "max": 15700,
+      "level": "konsumen",
+      "basis": "Penetapan Menteri berdasarkan Permendag 18/2024 Pasal 10 ayat (2) (belum diarsipkan)",
+      "verification": "sumber-web-sekunder",
+      "source_note": "Dokumen riset sekunder dalam repo ihkaru/harga (spec/HET.md dan het.csv). Dokumen penetapan tidak diarsipkan.",
+      "retrieved": "2026-12-04",
+      "notes": "Permendag 18/2024 hanya menyatakan HET ditetapkan oleh Menteri. Angka tidak ada di batang tubuh."
+    }
+  ]
+}

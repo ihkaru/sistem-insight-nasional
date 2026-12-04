@@ -1,0 +1,4641 @@
+{
+  "source": "webapi.bps.go.id /list/model/{var,statictable,subject}",
+  "domain": "6100",
+  "retrieved": "2026-12-04",
+  "counts": {
+    "var": 314,
+    "statictable": 114,
+    "subject": 37
+  },
+  "var": [
+    {
+      "var_id": 1,
+      "title": "Inflasi",
+      "sub_id": 3,
+      "sub_name": "Inflasi",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 3,
+      "unit": "Persen",
+      "graph_name": "line"
+    },
+    {
+      "var_id": 2,
+      "title": "Indeks Harga Konsumen",
+      "sub_id": 3,
+      "sub_name": "Inflasi",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 3,
+      "unit": null,
+      "graph_name": "line"
+    },
+    {
+      "var_id": 8,
+      "title": "Produk Domestik Regional Bruto (PDRB) seri 2000 Menurut Lapangan Usaha",
+      "sub_id": 52,
+      "sub_name": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 4,
+      "unit": "Juta Rupiah",
+      "graph_name": "line"
+    },
+    {
+      "var_id": 9,
+      "title": "Laju Pertumbuhan PDRB seri 2000 Menurut Lapangan Usaha",
+      "sub_id": 52,
+      "sub_name": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 4,
+      "unit": "Persen",
+      "graph_name": "line"
+    },
+    {
+      "var_id": 29,
+      "title": "Jumlah Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin",
+      "sub_id": 40,
+      "sub_name": "Gender",
+      "subcsa_id": 519,
+      "subcsa_name": "Kependudukan dan Migrasi",
+      "vertical": 1,
+      "unit": "Jiwa",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 30,
+      "title": "Indeks Pembangunan Manusia Menurut Kabupaten/Kota (Umur Harapan Hidup Hasil SP2010)",
+      "sub_id": 26,
+      "sub_name": "Indeks Pembangunan Manusia",
+      "subcsa_id": 563,
+      "subcsa_name": "Kondisi Tempat Tinggal, Kemiskinan, dan Permasalahan Sosial Lintas Sektor",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 31,
+      "title": "Luas Panen",
+      "sub_id": 53,
+      "sub_name": "Tanaman Pangan",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 7,
+      "unit": "Hektar",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 32,
+      "title": "Produksi Padi",
+      "sub_id": 53,
+      "sub_name": "Tanaman Pangan",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 1,
+      "unit": "Ton",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 33,
+      "title": "Produktivitas Padi",
+      "sub_id": 53,
+      "sub_name": "Tanaman Pangan",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 1,
+      "unit": "Kuintal/Hektar",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 36,
+      "title": "PDRB Menurut Pengeluaran Tahun dasar 2000",
+      "sub_id": 156,
+      "sub_name": "Produk Domestik Regional Bruto (Pengeluaran)",
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 5,
+      "unit": "Juta Rupiah",
+      "graph_name": "line"
+    },
+    {
+      "var_id": 37,
+      "title": "Laju Pertumbuhan PDRB Menurut Pengeluaran tahun dasar 2000",
+      "sub_id": 156,
+      "sub_name": "Produk Domestik Regional Bruto (Pengeluaran)",
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 5,
+      "unit": "Persen",
+      "graph_name": "line"
+    },
+    {
+      "var_id": 38,
+      "title": "Distribusi PDRB Menurut Penggunaan (Persen) Tahun dasar 2000",
+      "sub_id": 156,
+      "sub_name": "Produk Domestik Regional Bruto (Pengeluaran)",
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 5,
+      "unit": "Persen",
+      "graph_name": "pie"
+    },
+    {
+      "var_id": 39,
+      "title": "Proyeksi Penduduk Kalimantan Barat 2010-2020 ",
+      "sub_id": 12,
+      "sub_name": "Kependudukan",
+      "subcsa_id": 519,
+      "subcsa_name": "Kependudukan dan Migrasi",
+      "vertical": 6,
+      "unit": "Ribu Jiwa",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 40,
+      "title": "Kemiskinan Menurut Kabupaten/Kota",
+      "sub_id": 23,
+      "sub_name": "Kemiskinan",
+      "subcsa_id": 563,
+      "subcsa_name": "Kondisi Tempat Tinggal, Kemiskinan, dan Permasalahan Sosial Lintas Sektor",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 41,
+      "title": "Gini Rasio Menurut Kabupaten/Kota",
+      "sub_id": 23,
+      "sub_name": "Kemiskinan",
+      "subcsa_id": 563,
+      "subcsa_name": "Kondisi Tempat Tinggal, Kemiskinan, dan Permasalahan Sosial Lintas Sektor",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 42,
+      "title": "Jumlah Penduduk Menurut Kabupaten/Kota",
+      "sub_id": 12,
+      "sub_name": "Kependudukan",
+      "subcsa_id": 519,
+      "subcsa_name": "Kependudukan dan Migrasi",
+      "vertical": 7,
+      "unit": "Jiwa",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 43,
+      "title": "[Seri 2010] PDRB Menurut Kabupaten/Kota Atas Dasar Harga Berlaku",
+      "sub_id": 52,
+      "sub_name": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 7,
+      "unit": "Miliar Rupiah",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 44,
+      "title": "Laju Pertumbuhan PDRB ADHK 2010 Menurut Kabupaten/Kota",
+      "sub_id": 52,
+      "sub_name": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 46,
+      "title": "APK Menurut Kab/Kota",
+      "sub_id": 28,
+      "sub_name": "Pendidikan",
+      "subcsa_id": 521,
+      "subcsa_name": "Pendidikan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 47,
+      "title": "APM Menurut Kab/Kota",
+      "sub_id": 28,
+      "sub_name": "Pendidikan",
+      "subcsa_id": 521,
+      "subcsa_name": "Pendidikan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 48,
+      "title": "APS Menurut Kab/Kota",
+      "sub_id": 28,
+      "sub_name": "Pendidikan",
+      "subcsa_id": 521,
+      "subcsa_name": "Pendidikan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 49,
+      "title": "Tingkat Pengangguran Terbuka (TPT) Menurut Kelompok Umur dan Jenis Kelamin",
+      "sub_id": 40,
+      "sub_name": "Gender",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 8,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 50,
+      "title": "Tingkat Partisipasi Angkatan Kerja (TPAK) Menurut Kab/Kota",
+      "sub_id": 6,
+      "sub_name": "Tenaga Kerja",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 51,
+      "title": "Tingkat Pengangguran Terbuka (TPT) Menurut Kab/Kota",
+      "sub_id": 6,
+      "sub_name": "Tenaga Kerja",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 55,
+      "title": "Persentase Balita Mendapat Imunisasi Campak Menurut Kabupaten/Kota",
+      "sub_id": 30,
+      "sub_name": "Kesehatan",
+      "subcsa_id": 522,
+      "subcsa_name": "Kesehatan",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 56,
+      "title": "Penduduk Berumur 15+ yang Bekerja Menurut Status Pekerjaan Utama& Lapangan Pekerjaan",
+      "sub_id": 6,
+      "sub_name": "Tenaga Kerja",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 10,
+      "unit": "Jiwa",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 57,
+      "title": "Penduduk 15 Tahun Ke Atas yang Bekerja menurut Lapangan Pekerjaan Utama",
+      "sub_id": 6,
+      "sub_name": "Tenaga Kerja",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 11,
+      "unit": "Jiwa",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 58,
+      "title": "Penduduk Berumur 15 Tahun ke Atas Menurut Jenis Kegiatan di Kalimantan Barat",
+      "sub_id": 6,
+      "sub_name": "Tenaga Kerja",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 13,
+      "unit": "Jiwa",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 59,
+      "title": "Penduduk Berumur 15+ (Bukan Angkatan Kerja) menurut jenis kegiatan (kab/Kota)",
+      "sub_id": 6,
+      "sub_name": "Tenaga Kerja",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 7,
+      "unit": "Jiwa",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 61,
+      "title": "Penduduk Berumur 15+ (Angkatan Kerja) menurut Jenis kegiatan (Kab/Kota)",
+      "sub_id": 6,
+      "sub_name": "Tenaga Kerja",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 7,
+      "unit": "Jiwa",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 63,
+      "title": "Penduduk Berumur 15 Tahun Ke Atas (Angkatan Kerja) Menurut Golongan Umur dan Jenis Kegiatan",
+      "sub_id": 6,
+      "sub_name": "Tenaga Kerja",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 15,
+      "unit": "Jiwa",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 64,
+      "title": "Penduduk Berumur 15 Tahun Ke Atas (Bukan Angkatan Kerja) Menurut Golongan Umur dan Jenis Kegiatan",
+      "sub_id": 6,
+      "sub_name": "Tenaga Kerja",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 15,
+      "unit": "Jiwa",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 65,
+      "title": "Persentase Penduduk Berumur 5 Tahun Ke Atas Menurut Golongan Umur,  dan Partisipasi Sekolah 1",
+      "sub_id": 28,
+      "sub_name": "Pendidikan",
+      "subcsa_id": 521,
+      "subcsa_name": "Pendidikan",
+      "vertical": 16,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 67,
+      "title": "Persentase Penduduk Usia 7-24",
+      "sub_id": 28,
+      "sub_name": "Pendidikan",
+      "subcsa_id": 521,
+      "subcsa_name": "Pendidikan",
+      "vertical": 17,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 69,
+      "title": "Persentase Penduduk Berumur 10 Tahun Ke Atas yang Melek Huruf",
+      "sub_id": 28,
+      "sub_name": "Pendidikan",
+      "subcsa_id": 521,
+      "subcsa_name": "Pendidikan",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 70,
+      "title": "Produk Domestik Regional Bruto (PDRB) Seri 2010 Menurut Lapangan Usaha",
+      "sub_id": 52,
+      "sub_name": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 18,
+      "unit": "Juta Rupiah",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 71,
+      "title": "[Seri 2010] Distribusi PDRB seri 2010 Menurut Lapangan Usaha",
+      "sub_id": 52,
+      "sub_name": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 18,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 72,
+      "title": "Distribusi PDRB seri 2000 Menurut Lapangan Usaha",
+      "sub_id": 52,
+      "sub_name": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 4,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 75,
+      "title": "[Seri 2010] Laju Pertumbuhan PDRB Seri 2010 Menurut Lapangan Usaha",
+      "sub_id": 52,
+      "sub_name": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 18,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 78,
+      "title": "Penduduk 15+ (Angkatan Kerja) Menurut Pendidikan yg ditamatkan",
+      "sub_id": 6,
+      "sub_name": "Tenaga Kerja",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 19,
+      "unit": "Jiwa",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 79,
+      "title": "Penduduk 15+ (Bukan Angkatan Kerja) Menurut Pendidikan Tertinggi Yang Ditamatkan",
+      "sub_id": 6,
+      "sub_name": "Tenaga Kerja",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 19,
+      "unit": "Jiwa",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 82,
+      "title": "Umur Harapan Hidup Menurut Kabupaten/Kota",
+      "sub_id": 26,
+      "sub_name": "Indeks Pembangunan Manusia",
+      "subcsa_id": 522,
+      "subcsa_name": "Kesehatan",
+      "vertical": 7,
+      "unit": "Tahun",
+      "graph_name": "line"
+    },
+    {
+      "var_id": 83,
+      "title": "Harapan Lama Sekolah Menurut Kabupaten/Kota",
+      "sub_id": 26,
+      "sub_name": "Indeks Pembangunan Manusia",
+      "subcsa_id": 521,
+      "subcsa_name": "Pendidikan",
+      "vertical": 7,
+      "unit": "Tahun",
+      "graph_name": "line"
+    },
+    {
+      "var_id": 84,
+      "title": "Pengeluaran Perkapita Pertahun Disesuaikan Menurut Kabupaten/Kota",
+      "sub_id": 26,
+      "sub_name": "Indeks Pembangunan Manusia",
+      "subcsa_id": 523,
+      "subcsa_name": "Konsumsi dan Pendapatan",
+      "vertical": 7,
+      "unit": "Ribu Rupiah",
+      "graph_name": "line"
+    },
+    {
+      "var_id": 85,
+      "title": "Rata-Rata Lama Sekolah Menurut Kab/Kota",
+      "sub_id": 26,
+      "sub_name": "Indeks Pembangunan Manusia",
+      "subcsa_id": 521,
+      "subcsa_name": "Pendidikan",
+      "vertical": 7,
+      "unit": "Tahun",
+      "graph_name": "line"
+    },
+    {
+      "var_id": 97,
+      "title": "Nilai Tukar Petani Provinsi Kalimantan Barat",
+      "sub_id": 22,
+      "sub_name": "Nilai Tukar Petani",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 20,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 98,
+      "title": "Kepadatan Penduduk Menurut Kabupaten/Kota",
+      "sub_id": 12,
+      "sub_name": "Kependudukan",
+      "subcsa_id": 519,
+      "subcsa_name": "Kependudukan dan Migrasi",
+      "vertical": 1,
+      "unit": "Jiwa per Km2",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 99,
+      "title": "Persentase Penduduk Menurut Kabupaten/Kota",
+      "sub_id": 12,
+      "sub_name": "Kependudukan",
+      "subcsa_id": 519,
+      "subcsa_name": "Kependudukan dan Migrasi",
+      "vertical": 1,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 101,
+      "title": "Penduduk Kal-bar Menurut kelompok Umur",
+      "sub_id": 12,
+      "sub_name": "Kependudukan",
+      "subcsa_id": 519,
+      "subcsa_name": "Kependudukan dan Migrasi",
+      "vertical": 21,
+      "unit": "Jiwa",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 102,
+      "title": "Jumlah Penduduk Menurut Kelompok Umur dan Kabupaten/Kota",
+      "sub_id": 12,
+      "sub_name": "Kependudukan",
+      "subcsa_id": 519,
+      "subcsa_name": "Kependudukan dan Migrasi",
+      "vertical": 21,
+      "unit": "Jiwa",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 103,
+      "title": "Angka Ketergantungan Menurut Kabupaten/Kota",
+      "sub_id": 12,
+      "sub_name": "Kependudukan",
+      "subcsa_id": 519,
+      "subcsa_name": "Kependudukan dan Migrasi",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 104,
+      "title": "Rasio Jenis Kelamin",
+      "sub_id": 40,
+      "sub_name": "Gender",
+      "subcsa_id": 519,
+      "subcsa_name": "Kependudukan dan Migrasi",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 105,
+      "title": "NTP",
+      "sub_id": 22,
+      "sub_name": "Nilai Tukar Petani",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 22,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 106,
+      "title": "Tingkat Pengangguran Terbuka Menurut Usia Kerja",
+      "sub_id": 6,
+      "sub_name": "Tenaga Kerja",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 8,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 108,
+      "title": "Angka Partisipasi Kasar",
+      "sub_id": 28,
+      "sub_name": "Pendidikan",
+      "subcsa_id": 521,
+      "subcsa_name": "Pendidikan",
+      "vertical": 23,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 109,
+      "title": "Penduduk 15+ menurut lapangan pekerjaan utama dan pendidikan",
+      "sub_id": 6,
+      "sub_name": "Tenaga Kerja",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 11,
+      "unit": "Jiwa",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 110,
+      "title": "Nilai Ekspor dan Impor",
+      "sub_id": 8,
+      "sub_name": "Ekspor-Impor",
+      "subcsa_id": 535,
+      "subcsa_name": "Perdagangan Internasional dan Neraca Pembayaran",
+      "vertical": 24,
+      "unit": "Juta US$",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 111,
+      "title": "Perkembangan Ketenagakerjaan",
+      "sub_id": 6,
+      "sub_name": "Tenaga Kerja",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 25,
+      "unit": "Jiwa",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 113,
+      "title": "Status Pendidikan Penduduk 5 Tahun ke atas ",
+      "sub_id": 28,
+      "sub_name": "Pendidikan",
+      "subcsa_id": 521,
+      "subcsa_name": "Pendidikan",
+      "vertical": 26,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 114,
+      "title": "Persentase Status Pendidikan Penduduk 5 tahun ke atas",
+      "sub_id": 153,
+      "sub_name": "Geografi",
+      "subcsa_id": 519,
+      "subcsa_name": "Kependudukan dan Migrasi",
+      "vertical": 26,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 118,
+      "title": "Status Pendidikan Penduduk 7-24 tahun",
+      "sub_id": 28,
+      "sub_name": "Pendidikan",
+      "subcsa_id": 521,
+      "subcsa_name": "Pendidikan",
+      "vertical": 26,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 119,
+      "title": "Persentase Status Pendidikan Penduduk 7-24 tahun ke atas",
+      "sub_id": 153,
+      "sub_name": "Geografi",
+      "subcsa_id": 519,
+      "subcsa_name": "Kependudukan dan Migrasi",
+      "vertical": 26,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 120,
+      "title": "Wisman dan akomodasi",
+      "sub_id": 16,
+      "sub_name": "Pariwisata",
+      "subcsa_id": 561,
+      "subcsa_name": "Pariwisata",
+      "vertical": 32,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 121,
+      "title": "Gini Rasio Provinsi Kalimantan Barat",
+      "sub_id": 23,
+      "sub_name": "Kemiskinan",
+      "subcsa_id": 563,
+      "subcsa_name": "Kondisi Tempat Tinggal, Kemiskinan, dan Permasalahan Sosial Lintas Sektor",
+      "vertical": 27,
+      "unit": null,
+      "graph_name": "line"
+    },
+    {
+      "var_id": 125,
+      "title": "Jenis Kegiatan-gender",
+      "sub_id": 6,
+      "sub_name": "Tenaga Kerja",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 7,
+      "unit": "Jiwa",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 128,
+      "title": "Lapangan Pekerjaan Utama-gender",
+      "sub_id": 6,
+      "sub_name": "Tenaga Kerja",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 7,
+      "unit": "Jiwa",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 143,
+      "title": "Penguasaan HP",
+      "sub_id": 2,
+      "sub_name": "Komunikasi",
+      "subcsa_id": 565,
+      "subcsa_name": "Masyarakat Informasi",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 144,
+      "title": "Penguasaan Komputer",
+      "sub_id": 2,
+      "sub_name": "Komunikasi",
+      "subcsa_id": 565,
+      "subcsa_name": "Masyarakat Informasi",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 145,
+      "title": "Akses Internet",
+      "sub_id": 2,
+      "sub_name": "Komunikasi",
+      "subcsa_id": 565,
+      "subcsa_name": "Masyarakat Informasi",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 146,
+      "title": "Kepemilikan bangunan tempat tinggal",
+      "sub_id": 29,
+      "sub_name": "Perumahan",
+      "subcsa_id": 525,
+      "subcsa_name": "Pemukiman dan Perumahan",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 153,
+      "title": "Sumber Air Minum",
+      "sub_id": 29,
+      "sub_name": "Perumahan",
+      "subcsa_id": 525,
+      "subcsa_name": "Pemukiman dan Perumahan",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 154,
+      "title": "Sumber Penerangan menurut wilayah",
+      "sub_id": 7,
+      "sub_name": "Energi",
+      "subcsa_id": 525,
+      "subcsa_name": "Pemukiman dan Perumahan",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 156,
+      "title": "Bahan Bakar Memasak",
+      "sub_id": 7,
+      "sub_name": "Energi",
+      "subcsa_id": 525,
+      "subcsa_name": "Pemukiman dan Perumahan",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 163,
+      "title": "Indeks Pembangunan Gender Menurut Kabupaten/Kota",
+      "sub_id": 40,
+      "sub_name": "Gender",
+      "subcsa_id": 564,
+      "subcsa_name": "Gender dan Kelompok Populasi Khusus",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 164,
+      "title": "Indeks Pembangunan Manusia Menurut Gender dan Kabupaten/Kota",
+      "sub_id": 40,
+      "sub_name": "Gender",
+      "subcsa_id": 564,
+      "subcsa_name": "Gender dan Kelompok Populasi Khusus",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 165,
+      "title": "Usia Harapan Hidup Menurut Gender dan Kabupaten/Kota",
+      "sub_id": 40,
+      "sub_name": "Gender",
+      "subcsa_id": 522,
+      "subcsa_name": "Kesehatan",
+      "vertical": 7,
+      "unit": "Tahun",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 167,
+      "title": "Harapan Lama Sekolah Menurut Gender dan Kabupaten/Kota",
+      "sub_id": 40,
+      "sub_name": "Gender",
+      "subcsa_id": 521,
+      "subcsa_name": "Pendidikan",
+      "vertical": 7,
+      "unit": "Tahun",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 169,
+      "title": "Rata-Rata Lama Sekolah Menurut Gender dan Kabupaten/Kota",
+      "sub_id": 40,
+      "sub_name": "Gender",
+      "subcsa_id": 521,
+      "subcsa_name": "Pendidikan",
+      "vertical": 7,
+      "unit": "Tahun",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 170,
+      "title": "Pengeluaran Per Kapita yang Disesuaikan Menurut Gender dan Kabupaten/Kota",
+      "sub_id": 40,
+      "sub_name": "Gender",
+      "subcsa_id": 523,
+      "subcsa_name": "Konsumsi dan Pendapatan",
+      "vertical": 7,
+      "unit": "Tahun",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 171,
+      "title": "Indeks Kemahalan Konstruksi",
+      "sub_id": 4,
+      "sub_name": "Konstruksi",
+      "subcsa_id": 559,
+      "subcsa_name": "Pertambangan, Manufaktur, Konstruksi",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 172,
+      "title": "TPAK menurut Kab/Kota dan Jenis Kelamin",
+      "sub_id": 40,
+      "sub_name": "Gender",
+      "subcsa_id": 564,
+      "subcsa_name": "Gender dan Kelompok Populasi Khusus",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 173,
+      "title": "TPT menurut Kab/Kota dan Jenis Kelamin",
+      "sub_id": 6,
+      "sub_name": "Tenaga Kerja",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 174,
+      "title": "Jumlah Sekolah Dasar menurut Kabupaten/Kota",
+      "sub_id": 28,
+      "sub_name": "Pendidikan",
+      "subcsa_id": 521,
+      "subcsa_name": "Pendidikan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 175,
+      "title": "Ekspor Menurut Komoditas",
+      "sub_id": 8,
+      "sub_name": "Ekspor-Impor",
+      "subcsa_id": 535,
+      "subcsa_name": "Perdagangan Internasional dan Neraca Pembayaran",
+      "vertical": 29,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 176,
+      "title": "Jumlah Sekolah Menengah Pertama Menurut Kabupaten/Kota",
+      "sub_id": 28,
+      "sub_name": "Pendidikan",
+      "subcsa_id": 521,
+      "subcsa_name": "Pendidikan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 177,
+      "title": "Jumlah Sekolah Menengah Atas Menurut Kabupaten/Kota",
+      "sub_id": 28,
+      "sub_name": "Pendidikan",
+      "subcsa_id": 521,
+      "subcsa_name": "Pendidikan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 178,
+      "title": "Jumlah Guru Sekolah Dasar Menurut Kabupaten/Kota",
+      "sub_id": 28,
+      "sub_name": "Pendidikan",
+      "subcsa_id": 521,
+      "subcsa_name": "Pendidikan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 179,
+      "title": "Jumlah Guru Sekolah Menengah Pertama Menurut Kabupaten/Kota",
+      "sub_id": 28,
+      "sub_name": "Pendidikan",
+      "subcsa_id": 521,
+      "subcsa_name": "Pendidikan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 180,
+      "title": "Jumlah Guru Sekolah Menengah Atas Menurut Kabupaten/Kota",
+      "sub_id": 28,
+      "sub_name": "Pendidikan",
+      "subcsa_id": 521,
+      "subcsa_name": "Pendidikan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 181,
+      "title": "Jumlah Murid Sekolah Menengah Atas Menurut Kabupaten/Kota",
+      "sub_id": 28,
+      "sub_name": "Pendidikan",
+      "subcsa_id": 521,
+      "subcsa_name": "Pendidikan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 182,
+      "title": "Jumlah Murid Sekolah Menengah Pertama Menurut Kabupaten/Kota",
+      "sub_id": 28,
+      "sub_name": "Pendidikan",
+      "subcsa_id": 521,
+      "subcsa_name": "Pendidikan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 183,
+      "title": "Jumlah Murid Sekolah Dasar Menurut Kabupaten/Kota",
+      "sub_id": 28,
+      "sub_name": "Pendidikan",
+      "subcsa_id": 521,
+      "subcsa_name": "Pendidikan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 184,
+      "title": "Jumlah Puskesmas Menurut Kabupaten/Kota",
+      "sub_id": 30,
+      "sub_name": "Kesehatan",
+      "subcsa_id": 522,
+      "subcsa_name": "Kesehatan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 185,
+      "title": "Jumlah Puskesmas Pembantu Menurut Kabupaten/Kota",
+      "sub_id": 30,
+      "sub_name": "Kesehatan",
+      "subcsa_id": 522,
+      "subcsa_name": "Kesehatan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 186,
+      "title": "Jumlah Puskesmas Keliling Menurut Kabupaten/Kota",
+      "sub_id": 30,
+      "sub_name": "Kesehatan",
+      "subcsa_id": 522,
+      "subcsa_name": "Kesehatan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 187,
+      "title": "[Seri 2010] PDRB Menurut Lapangan Usaha dan Kabupaten/Kota Atas Dasar Harga Berlaku",
+      "sub_id": 52,
+      "sub_name": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 18,
+      "unit": "Miliar Rupiah",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 188,
+      "title": "PDRB Menurut Lapangan Usaha dan Kabupaten/Kota Atas Dasar Harga Konstan 2010",
+      "sub_id": 52,
+      "sub_name": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 18,
+      "unit": "Miliar Rupiah",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 189,
+      "title": "Jumlah Rumah Sakit Menurut Kabupaten/Kota",
+      "sub_id": 30,
+      "sub_name": "Kesehatan",
+      "subcsa_id": 522,
+      "subcsa_name": "Kesehatan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 190,
+      "title": "Jumlah Tenaga Kesehatan Menurut Kabupaten/Kota",
+      "sub_id": 30,
+      "sub_name": "Kesehatan",
+      "subcsa_id": 522,
+      "subcsa_name": "Kesehatan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 191,
+      "title": "Jumlah Dokter Spesialis Menurut Kabupaten/Kota",
+      "sub_id": 30,
+      "sub_name": "Kesehatan",
+      "subcsa_id": 522,
+      "subcsa_name": "Kesehatan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 192,
+      "title": "Jumlah Dokter Umum Menurut Kabupaten/Kota",
+      "sub_id": 30,
+      "sub_name": "Kesehatan",
+      "subcsa_id": 522,
+      "subcsa_name": "Kesehatan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 193,
+      "title": "Jumlah Dokter Gigi Menurut Kabupaten/Kota",
+      "sub_id": 30,
+      "sub_name": "Kesehatan",
+      "subcsa_id": 522,
+      "subcsa_name": "Kesehatan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 194,
+      "title": "Jumlah Bidan Menurut Kabupaten/Kota",
+      "sub_id": 30,
+      "sub_name": "Kesehatan",
+      "subcsa_id": 522,
+      "subcsa_name": "Kesehatan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 195,
+      "title": "Jumlah Perawat Menurut Kabupaten/Kota",
+      "sub_id": 30,
+      "sub_name": "Kesehatan",
+      "subcsa_id": 522,
+      "subcsa_name": "Kesehatan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 196,
+      "title": "Luas Panen padi",
+      "sub_id": 53,
+      "sub_name": "Tanaman Pangan",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 7,
+      "unit": "Hektar",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 197,
+      "title": "Potensi Panen Padi",
+      "sub_id": 53,
+      "sub_name": "Tanaman Pangan",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 7,
+      "unit": "Hektar",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 198,
+      "title": "Luas Panen Padi Tahunan",
+      "sub_id": 53,
+      "sub_name": "Tanaman Pangan",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 7,
+      "unit": "Hektar",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 199,
+      "title": "Produksi Padi [Hasil KSA]",
+      "sub_id": 53,
+      "sub_name": "Tanaman Pangan",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 7,
+      "unit": "Ton",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 200,
+      "title": "Potensi Produksi Padi",
+      "sub_id": 53,
+      "sub_name": "Tanaman Pangan",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 7,
+      "unit": "Ton",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 201,
+      "title": "Produksi Padi Tahunan",
+      "sub_id": 53,
+      "sub_name": "Tanaman Pangan",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 7,
+      "unit": "Ton",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 202,
+      "title": " Luas Panen Tanaman Sayuran dan Buah Semusim ",
+      "sub_id": 159,
+      "sub_name": "Hortikultura",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 30,
+      "unit": "Hektar",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 204,
+      "title": "Jumlah Tanaman Buah-buahan dan Sayur Tahunan yang Menghasilkan",
+      "sub_id": 159,
+      "sub_name": "Hortikultura",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 31,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 205,
+      "title": "Produksi Tanaman Buah-buahan dan Sayuran Tahunan",
+      "sub_id": 159,
+      "sub_name": "Hortikultura",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 31,
+      "unit": "Kuintal",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 206,
+      "title": "Jumlah Rumah Tangga Perikanan Tangkap",
+      "sub_id": 160,
+      "sub_name": "Perikanan",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 210,
+      "title": "Produksi Perikanan Budidaya",
+      "sub_id": 160,
+      "sub_name": "Perikanan",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 211,
+      "title": "Produksi Perikanan Tangkap",
+      "sub_id": 160,
+      "sub_name": "Perikanan",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 212,
+      "title": "Jumlah Rumah Tangga perikanan budidaya",
+      "sub_id": 160,
+      "sub_name": "Perikanan",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 213,
+      "title": "Nilai Produksi Perikanan Tangkap",
+      "sub_id": 160,
+      "sub_name": "Perikanan",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 214,
+      "title": "Nilai Produksi Perikanan Budidaya",
+      "sub_id": 160,
+      "sub_name": "Perikanan",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 215,
+      "title": "JUMLAH ARMADA KAPAL IKAN ",
+      "sub_id": 160,
+      "sub_name": "Perikanan",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 216,
+      "title": "LUAS USAHA BUDIDAYA PERIKANAN TAMBAK",
+      "sub_id": 160,
+      "sub_name": "Perikanan",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 7,
+      "unit": "Hektar",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 217,
+      "title": "LUAS USAHA BUDIDAYA PERIKANAN KOLAM",
+      "sub_id": 160,
+      "sub_name": "Perikanan",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 7,
+      "unit": "Hektar",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 218,
+      "title": "LUAS USAHA BUDIDAYA PERIKANAN BUDIDAYA LAUT",
+      "sub_id": 160,
+      "sub_name": "Perikanan",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 7,
+      "unit": "Hektar",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 219,
+      "title": "LUAS USAHA BUDIDAYA PERIKANAN ",
+      "sub_id": 160,
+      "sub_name": "Perikanan",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 7,
+      "unit": "Hektar",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 220,
+      "title": "Luas Panen Sayuran dan Buah semusim Kabkota",
+      "sub_id": 159,
+      "sub_name": "Hortikultura",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 7,
+      "unit": "Hektar",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 221,
+      "title": "Produksi Sayuran dan Buah semusim kabkota",
+      "sub_id": 159,
+      "sub_name": "Hortikultura",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 7,
+      "unit": "Kuintal",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 222,
+      "title": "banyak tanaman buah dan sayur Tahunan Kab Kota",
+      "sub_id": 159,
+      "sub_name": "Hortikultura",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 223,
+      "title": "produksi buah dan sayur Tahunan Kab kota",
+      "sub_id": 159,
+      "sub_name": "Hortikultura",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 7,
+      "unit": "Kuintal",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 229,
+      "title": "NTP Subsektor Tanaman Padi dan Palawija",
+      "sub_id": 22,
+      "sub_name": "Nilai Tukar Petani",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 20,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 230,
+      "title": "NTP Subsektor Hortikultura",
+      "sub_id": 22,
+      "sub_name": "Nilai Tukar Petani",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 20,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 231,
+      "title": "NTP Tanaman Perkebunan Rakyat",
+      "sub_id": 22,
+      "sub_name": "Nilai Tukar Petani",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 20,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 232,
+      "title": "NTP Subsektor Peternakan",
+      "sub_id": 22,
+      "sub_name": "Nilai Tukar Petani",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 20,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 233,
+      "title": "NTP Subsektor Perikanan",
+      "sub_id": 22,
+      "sub_name": "Nilai Tukar Petani",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 20,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 234,
+      "title": "Jumlah Tenaga Kerja Proyek Penanaman Modal Dalam Negeri Menurut Kabupaten/Kota",
+      "sub_id": 13,
+      "sub_name": "Keuangan",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 235,
+      "title": "Realisasi Pendapatan Pemerintah Kab/Kota ",
+      "sub_id": 13,
+      "sub_name": "Keuangan",
+      "subcsa_id": 534,
+      "subcsa_name": "Keuangan Pemerintah, Fiskal dan Statistik Sektor Publik",
+      "vertical": 7,
+      "unit": "Ribu Rupiah",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 236,
+      "title": "Realisasi Belanja Pemerintah Kab/Kota",
+      "sub_id": 13,
+      "sub_name": "Keuangan",
+      "subcsa_id": 534,
+      "subcsa_name": "Keuangan Pemerintah, Fiskal dan Statistik Sektor Publik",
+      "vertical": 7,
+      "unit": "Ribu Rupiah",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 237,
+      "title": "Realisasi Penerimaan Pembiayaan Daerah",
+      "sub_id": 13,
+      "sub_name": "Keuangan",
+      "subcsa_id": 534,
+      "subcsa_name": "Keuangan Pemerintah, Fiskal dan Statistik Sektor Publik",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 238,
+      "title": "Realisasi Pengeluaran Pembiayaan Daerah",
+      "sub_id": 13,
+      "sub_name": "Keuangan",
+      "subcsa_id": 534,
+      "subcsa_name": "Keuangan Pemerintah, Fiskal dan Statistik Sektor Publik",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 239,
+      "title": "Realisasi Penerimaan Pajak Bumi dan Bangunan Menurut Kabupaten/Kota",
+      "sub_id": 13,
+      "sub_name": "Keuangan",
+      "subcsa_id": 534,
+      "subcsa_name": "Keuangan Pemerintah, Fiskal dan Statistik Sektor Publik",
+      "vertical": 7,
+      "unit": "Ribu Rupiah",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 240,
+      "title": "Realisasi Seluruh Penerimaan Pajak ",
+      "sub_id": 13,
+      "sub_name": "Keuangan",
+      "subcsa_id": 534,
+      "subcsa_name": "Keuangan Pemerintah, Fiskal dan Statistik Sektor Publik",
+      "vertical": 32,
+      "unit": "Ribu Rupiah",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 241,
+      "title": "Rencana Jumlah Proyek Penanaman Modal Dalam Negeri (PMDN)",
+      "sub_id": 13,
+      "sub_name": "Keuangan",
+      "subcsa_id": 534,
+      "subcsa_name": "Keuangan Pemerintah, Fiskal dan Statistik Sektor Publik",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 242,
+      "title": "Rencana Investasi Proyek Penanaman Modal Dalam Negeri (PMDN)",
+      "sub_id": 13,
+      "sub_name": "Keuangan",
+      "subcsa_id": 534,
+      "subcsa_name": "Keuangan Pemerintah, Fiskal dan Statistik Sektor Publik",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 243,
+      "title": "Realisasi Investasi Proyek Penanaman Modal Dalam Negeri (PMDN) Menurut Kabupaten/Kota",
+      "sub_id": 13,
+      "sub_name": "Keuangan",
+      "subcsa_id": 534,
+      "subcsa_name": "Keuangan Pemerintah, Fiskal dan Statistik Sektor Publik",
+      "vertical": 7,
+      "unit": "Juta Rupiah",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 244,
+      "title": "Realisasi Jumlah Proyek Penanaman Modal Dalam Negeri (PMDN) Menurut Kabupaten/Kota",
+      "sub_id": 13,
+      "sub_name": "Keuangan",
+      "subcsa_id": 534,
+      "subcsa_name": "Keuangan Pemerintah, Fiskal dan Statistik Sektor Publik",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 245,
+      "title": "Rencana Jumlah Proyek Penanaman Modal Asing (PMA) ",
+      "sub_id": 13,
+      "sub_name": "Keuangan",
+      "subcsa_id": 534,
+      "subcsa_name": "Keuangan Pemerintah, Fiskal dan Statistik Sektor Publik",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 246,
+      "title": "Rencana Investasi Proyek Penanaman Modal Asing (PMA)",
+      "sub_id": 13,
+      "sub_name": "Keuangan",
+      "subcsa_id": 534,
+      "subcsa_name": "Keuangan Pemerintah, Fiskal dan Statistik Sektor Publik",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 247,
+      "title": "Realisasi Investasi Proyek Penanaman Modal Asing (PMA) Menurut Kabupaten/Kota",
+      "sub_id": 13,
+      "sub_name": "Keuangan",
+      "subcsa_id": 534,
+      "subcsa_name": "Keuangan Pemerintah, Fiskal dan Statistik Sektor Publik",
+      "vertical": 7,
+      "unit": "US$ Ribu",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 248,
+      "title": "Luas Tanaman Perkebunan Besar",
+      "sub_id": 161,
+      "sub_name": "Perkebunan",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 7,
+      "unit": "Hektar",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 249,
+      "title": "Produksi Perkebunan Besar",
+      "sub_id": 161,
+      "sub_name": "Perkebunan",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 250,
+      "title": "Produksi Perkebunan Rakyat ",
+      "sub_id": 161,
+      "sub_name": "Perkebunan",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 252,
+      "title": "Realisasi Jumlah Proyek Penanaman Modal Asing (PMA) Menurut Kabupaten/Kota",
+      "sub_id": 13,
+      "sub_name": "Keuangan",
+      "subcsa_id": 534,
+      "subcsa_name": "Keuangan Pemerintah, Fiskal dan Statistik Sektor Publik",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 253,
+      "title": "Impor Menurut Komoditas",
+      "sub_id": 8,
+      "sub_name": "Ekspor-Impor",
+      "subcsa_id": 535,
+      "subcsa_name": "Perdagangan Internasional dan Neraca Pembayaran",
+      "vertical": 34,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 254,
+      "title": "Negara Tujuan Ekspor",
+      "sub_id": 8,
+      "sub_name": "Ekspor-Impor",
+      "subcsa_id": 535,
+      "subcsa_name": "Perdagangan Internasional dan Neraca Pembayaran",
+      "vertical": 35,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 257,
+      "title": "Negara Asal Impor",
+      "sub_id": 8,
+      "sub_name": "Ekspor-Impor",
+      "subcsa_id": 535,
+      "subcsa_name": "Perdagangan Internasional dan Neraca Pembayaran",
+      "vertical": 36,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 258,
+      "title": "TPAK Menurut Tipe Daerah",
+      "sub_id": 6,
+      "sub_name": "Tenaga Kerja",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 259,
+      "title": "TPT menurut Tipe Daerah",
+      "sub_id": 6,
+      "sub_name": "Tenaga Kerja",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 260,
+      "title": "Penduduk Menurut tipe daerah",
+      "sub_id": 12,
+      "sub_name": "Kependudukan",
+      "subcsa_id": 519,
+      "subcsa_name": "Kependudukan dan Migrasi",
+      "vertical": 7,
+      "unit": "Jiwa",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 261,
+      "title": "Jumlah Perusahaan Konstruksi",
+      "sub_id": 4,
+      "sub_name": "Konstruksi",
+      "subcsa_id": 559,
+      "subcsa_name": "Pertambangan, Manufaktur, Konstruksi",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 262,
+      "title": "Indeks Harga Konsumen (Kelompok Pengeluaran)",
+      "sub_id": 3,
+      "sub_name": "Inflasi",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 42,
+      "unit": null,
+      "graph_name": "line"
+    },
+    {
+      "var_id": 264,
+      "title": "Inflasi (Kelompok Pengeluaran)",
+      "sub_id": 3,
+      "sub_name": "Inflasi",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 42,
+      "unit": "Persen",
+      "graph_name": "line"
+    },
+    {
+      "var_id": 266,
+      "title": "Indeks Harga",
+      "sub_id": 22,
+      "sub_name": "Nilai Tukar Petani",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 32,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 267,
+      "title": "Indeks Harga Tanaman Pangan",
+      "sub_id": 22,
+      "sub_name": "Nilai Tukar Petani",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 32,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 268,
+      "title": "Indeks Harga Subsektor Hortikultura",
+      "sub_id": 22,
+      "sub_name": "Nilai Tukar Petani",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 32,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 269,
+      "title": "Indeks Harga Subsektor Perkebunan",
+      "sub_id": 22,
+      "sub_name": "Nilai Tukar Petani",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 32,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 270,
+      "title": "Indeks Harga Subsektor Peternakan",
+      "sub_id": 22,
+      "sub_name": "Nilai Tukar Petani",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 32,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 271,
+      "title": "Indeks Harga Subsektor Perikanan",
+      "sub_id": 22,
+      "sub_name": "Nilai Tukar Petani",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 32,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 274,
+      "title": "Ternak Besar",
+      "sub_id": 163,
+      "sub_name": "Peternakan",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 7,
+      "unit": "ekor",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 277,
+      "title": "Ternak Kecil",
+      "sub_id": 163,
+      "sub_name": "Peternakan",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 7,
+      "unit": "ekor",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 279,
+      "title": "Produksi Daging",
+      "sub_id": 163,
+      "sub_name": "Peternakan",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 7,
+      "unit": "Ton",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 282,
+      "title": "Pemotongan Ternak",
+      "sub_id": 163,
+      "sub_name": "Peternakan",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 7,
+      "unit": "ekor",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 283,
+      "title": "Ternak Unggas",
+      "sub_id": 163,
+      "sub_name": "Peternakan",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 7,
+      "unit": "ekor",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 284,
+      "title": "Kemiskinan Provinsi Kalimantan Barat, Maret",
+      "sub_id": 23,
+      "sub_name": "Kemiskinan",
+      "subcsa_id": 563,
+      "subcsa_name": "Kondisi Tempat Tinggal, Kemiskinan, dan Permasalahan Sosial Lintas Sektor",
+      "vertical": 37,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 289,
+      "title": "Status Pekerjaan Utama Penduduk 15+",
+      "sub_id": 6,
+      "sub_name": "Tenaga Kerja",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 10,
+      "unit": "Jiwa",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 291,
+      "title": "Persentase Rata-rata Pengeluaran per Kapita Sebulan",
+      "sub_id": 5,
+      "sub_name": "Konsumsi dan Pengeluaran",
+      "subcsa_id": 523,
+      "subcsa_name": "Konsumsi dan Pendapatan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 293,
+      "title": "Rata-rata Pengeluaran per Kapita Sebulan menurut Kabupaten/Kota dan Daerah Tempat Tinggal",
+      "sub_id": 5,
+      "sub_name": "Konsumsi dan Pengeluaran",
+      "subcsa_id": 523,
+      "subcsa_name": "Konsumsi dan Pendapatan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 294,
+      "title": "Rata-rata Pengeluaran per Kapita Makanan Sebulan",
+      "sub_id": 5,
+      "sub_name": "Konsumsi dan Pengeluaran",
+      "subcsa_id": 523,
+      "subcsa_name": "Konsumsi dan Pendapatan",
+      "vertical": 40,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 295,
+      "title": "Rata-rata Pengeluaran per Kapita Non makanan Sebulan",
+      "sub_id": 5,
+      "sub_name": "Konsumsi dan Pengeluaran",
+      "subcsa_id": 523,
+      "subcsa_name": "Konsumsi dan Pendapatan",
+      "vertical": 40,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 297,
+      "title": "Rata-rata Pengeluaran per Kapita Makanan Sebulan menurut Kab/Kota",
+      "sub_id": 5,
+      "sub_name": "Konsumsi dan Pengeluaran",
+      "subcsa_id": 523,
+      "subcsa_name": "Konsumsi dan Pendapatan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 298,
+      "title": "Rata-rata Pengeluaran per Kapita Non Makanan Sebulan menurut Kab/Kota",
+      "sub_id": 5,
+      "sub_name": "Konsumsi dan Pengeluaran",
+      "subcsa_id": 523,
+      "subcsa_name": "Konsumsi dan Pendapatan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 299,
+      "title": "[Seri 2010] PDRB Menurut Kabupaten/Kota Atas Harga Konstan 2010",
+      "sub_id": 52,
+      "sub_name": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 7,
+      "unit": "Miliar Rupiah",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 300,
+      "title": "Inflasi Gabungan 3 Kota di Kalbar-Indonesia (2018=100)",
+      "sub_id": 3,
+      "sub_name": "Inflasi",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 41,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 301,
+      "title": "Produksi Beras",
+      "sub_id": 53,
+      "sub_name": "Tanaman Pangan",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 7,
+      "unit": "Ton",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 302,
+      "title": "Angkatan Kerja-Kelompok Umur-Wilayah",
+      "sub_id": 6,
+      "sub_name": "Tenaga Kerja",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 15,
+      "unit": "Jiwa",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 303,
+      "title": "Angkatan Kerja-Kelompok Umur-Wilayah Kota/Desa",
+      "sub_id": 153,
+      "sub_name": "Geografi",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 15,
+      "unit": "Jiwa",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 304,
+      "title": "Angkatan Kerja-Kelompok Umur-Jenis Kelamin",
+      "sub_id": 6,
+      "sub_name": "Tenaga Kerja",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 15,
+      "unit": "Jiwa",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 305,
+      "title": "Angkatan Kerja--Kelompok umur-jenis kelamin",
+      "sub_id": 40,
+      "sub_name": "Gender",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 15,
+      "unit": "Jiwa",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 306,
+      "title": "Jenis Kegiatan-Tipe Wilayah",
+      "sub_id": 6,
+      "sub_name": "Tenaga Kerja",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 7,
+      "unit": "Jiwa",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 307,
+      "title": "penduduk 15tahun+ jenis kegiatan",
+      "sub_id": 40,
+      "sub_name": "Gender",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 7,
+      "unit": "Jiwa",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 308,
+      "title": "Jenis Kegiatan penduduk 15 tahun ke atas",
+      "sub_id": 153,
+      "sub_name": "Geografi",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 7,
+      "unit": "Jiwa",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 309,
+      "title": "Lapangan pekerjaan utama-wilayah",
+      "sub_id": 6,
+      "sub_name": "Tenaga Kerja",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 7,
+      "unit": "Jiwa",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 310,
+      "title": "penduduk 15 tahun+ lapangan pekerjaan utama",
+      "sub_id": 40,
+      "sub_name": "Gender",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 7,
+      "unit": "Jiwa",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 311,
+      "title": "Penduduk 15 tahun ke atas dan lapangan pekerjaan utama",
+      "sub_id": 153,
+      "sub_name": "Geografi",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 7,
+      "unit": "Jiwa",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 312,
+      "title": "Rata-Rata Suhu",
+      "sub_id": 151,
+      "sub_name": "Iklim",
+      "subcsa_id": 539,
+      "subcsa_name": "Lingkungan",
+      "vertical": 43,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 313,
+      "title": "Rata-rata Kelembaban",
+      "sub_id": 151,
+      "sub_name": "Iklim",
+      "subcsa_id": 539,
+      "subcsa_name": "Lingkungan",
+      "vertical": 43,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 314,
+      "title": "Rata-Rata Kecepatan Angin",
+      "sub_id": 151,
+      "sub_name": "Iklim",
+      "subcsa_id": 539,
+      "subcsa_name": "Lingkungan",
+      "vertical": 43,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 315,
+      "title": "Rata-Rata Tekanan Udara",
+      "sub_id": 151,
+      "sub_name": "Iklim",
+      "subcsa_id": 539,
+      "subcsa_name": "Lingkungan",
+      "vertical": 43,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 316,
+      "title": "Penyinaran Matahari",
+      "sub_id": 151,
+      "sub_name": "Iklim",
+      "subcsa_id": 539,
+      "subcsa_name": "Lingkungan",
+      "vertical": 43,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 317,
+      "title": "Indeks Demokrasi Indonesia-Kalbar menurut Aspek",
+      "sub_id": 34,
+      "sub_name": "Politik dan Keamanan",
+      "subcsa_id": 528,
+      "subcsa_name": "Aktivitas Politik dan Komunitas Lainnya",
+      "vertical": 44,
+      "unit": null,
+      "graph_name": "line"
+    },
+    {
+      "var_id": 318,
+      "title": "Indeks Demokrasi Kalbar Menurut Variabel",
+      "sub_id": 34,
+      "sub_name": "Politik dan Keamanan",
+      "subcsa_id": 528,
+      "subcsa_name": "Aktivitas Politik dan Komunitas Lainnya",
+      "vertical": 45,
+      "unit": null,
+      "graph_name": "line"
+    },
+    {
+      "var_id": 319,
+      "title": "Indeks Demokrasi Kalbar Menurut Indikator",
+      "sub_id": 34,
+      "sub_name": "Politik dan Keamanan",
+      "subcsa_id": 528,
+      "subcsa_name": "Aktivitas Politik dan Komunitas Lainnya",
+      "vertical": 47,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 321,
+      "title": "Indeks Pembangunan Gender Menurut Provinsi",
+      "sub_id": 40,
+      "sub_name": "Gender",
+      "subcsa_id": 564,
+      "subcsa_name": "Gender dan Kelompok Populasi Khusus",
+      "vertical": 48,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 322,
+      "title": "Kemiskinan Provinsi Kalimantan Barat, September",
+      "sub_id": 23,
+      "sub_name": "Kemiskinan",
+      "subcsa_id": 563,
+      "subcsa_name": "Kondisi Tempat Tinggal, Kemiskinan, dan Permasalahan Sosial Lintas Sektor",
+      "vertical": 37,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 323,
+      "title": "Jumlah Tenaga Kerja Proyek Penanaman Modal Asing (PMA) Menurut Kabupaten/Kota",
+      "sub_id": 13,
+      "sub_name": "Keuangan",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 324,
+      "title": "Indeks Pemberdayaan Gender (IDG) Menurut Provinsi",
+      "sub_id": 40,
+      "sub_name": "Gender",
+      "subcsa_id": 564,
+      "subcsa_name": "Gender dan Kelompok Populasi Khusus",
+      "vertical": 48,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 325,
+      "title": "Indeks Pemberdayaan Gender menurut Kabupaten/Kota",
+      "sub_id": 40,
+      "sub_name": "Gender",
+      "subcsa_id": 564,
+      "subcsa_name": "Gender dan Kelompok Populasi Khusus",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 326,
+      "title": "Keterlibatan Perempuan di Parlemen Menurut Kabupaten/Kota",
+      "sub_id": 40,
+      "sub_name": "Gender",
+      "subcsa_id": 564,
+      "subcsa_name": "Gender dan Kelompok Populasi Khusus",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 327,
+      "title": "Sumbangan Pendapatan Perempuan menurut Kabupaten/Kota (Persen)",
+      "sub_id": 40,
+      "sub_name": "Gender",
+      "subcsa_id": 564,
+      "subcsa_name": "Gender dan Kelompok Populasi Khusus",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 328,
+      "title": "Perempuan Sebagai Tenaga Profesional Menurut Kabupaten/Kota",
+      "sub_id": 40,
+      "sub_name": "Gender",
+      "subcsa_id": 564,
+      "subcsa_name": "Gender dan Kelompok Populasi Khusus",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 329,
+      "title": "Indeks Harga Konsumen Gabungan 3 Kota di Kalbar -Indonesia (2018=100)",
+      "sub_id": 3,
+      "sub_name": "Inflasi",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 41,
+      "unit": "Poin",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 331,
+      "title": "Nilai Tukar Petani Provinsi Kalimantan Barat (2018=100)",
+      "sub_id": 22,
+      "sub_name": "Nilai Tukar Petani",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 20,
+      "unit": "Poin",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 332,
+      "title": "Nilai Tukar Petani Menurut Sektor Tanaman Pangan Provinsi Kalimantan Barat (2018=100)",
+      "sub_id": 22,
+      "sub_name": "Nilai Tukar Petani",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 20,
+      "unit": "Poin",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 333,
+      "title": "NTP Menurut Subsektor Hortikultura Provinsi Kalimantan Barat (2018=100)",
+      "sub_id": 22,
+      "sub_name": "Nilai Tukar Petani",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 20,
+      "unit": "Poin",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 334,
+      "title": "Nilai Tukar Petani Menurut Sektor Perkebunan Rakyat Provinsi Kalimantan Barat (2018=100)",
+      "sub_id": 22,
+      "sub_name": "Nilai Tukar Petani",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 20,
+      "unit": "Poin",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 335,
+      "title": "Nilai Tukar Petani Menurut Subsektor Perikanan Provinsi Kalimantan Barat (2018=100)",
+      "sub_id": 22,
+      "sub_name": "Nilai Tukar Petani",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 20,
+      "unit": "Poin",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 336,
+      "title": "Nilai Tukar Petani Menurut Sektor Peternakan Provinsi Kalimantan Barat (2018=100)",
+      "sub_id": 22,
+      "sub_name": "Nilai Tukar Petani",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 20,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 337,
+      "title": "Indeks Harga Subsektor Hortikultura Provinsi Kalimantan Barat (2018=100)",
+      "sub_id": 22,
+      "sub_name": "Nilai Tukar Petani",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 20,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 338,
+      "title": "Indeks Harga Subsektor Tanaman Pangan Provinsi Kalimantan Barat (2018=100)",
+      "sub_id": 22,
+      "sub_name": "Nilai Tukar Petani",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 20,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 339,
+      "title": "Indeks Harga Subsektor Perikanan Provinsi Kalimantan Barat (2018=100)",
+      "sub_id": 22,
+      "sub_name": "Nilai Tukar Petani",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 20,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 340,
+      "title": "Indeks Harga Subsektor Perkebunan Provinsi Kalimantan Barat (2018=100)",
+      "sub_id": 22,
+      "sub_name": "Nilai Tukar Petani",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 20,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 341,
+      "title": "Indeks Harga Subsektor Peternakan Provinsi Kalimantan Barat (2018=100)",
+      "sub_id": 22,
+      "sub_name": "Nilai Tukar Petani",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 20,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 342,
+      "title": "Indeks Harga Provinsi Kalimantan Barat (2018=100)",
+      "sub_id": 22,
+      "sub_name": "Nilai Tukar Petani",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 20,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 343,
+      "title": "Inflasi menurut Kelompok Pengeluaran (2018=100)",
+      "sub_id": 3,
+      "sub_name": "Inflasi",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 49,
+      "unit": "Persen",
+      "graph_name": "line"
+    },
+    {
+      "var_id": 344,
+      "title": "Indeks Harga Konsumen menurut Kelompok Pengeluaran (2018=100)",
+      "sub_id": 3,
+      "sub_name": "Inflasi",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 49,
+      "unit": "Persen",
+      "graph_name": "line"
+    },
+    {
+      "var_id": 345,
+      "title": "Indeks Demokrasi Indonesia menurut Provinsi",
+      "sub_id": 34,
+      "sub_name": "Politik dan Keamanan",
+      "subcsa_id": 528,
+      "subcsa_name": "Aktivitas Politik dan Komunitas Lainnya",
+      "vertical": 48,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 347,
+      "title": "Produksi Tanaman Sayuran dan Buah Semusim",
+      "sub_id": 159,
+      "sub_name": "Hortikultura",
+      "subcsa_id": 557,
+      "subcsa_name": "Pertanian, Kehutanan, Perikanan",
+      "vertical": 30,
+      "unit": "Kuintal",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 348,
+      "title": "Distribusi Persentase Rumah Tangga menurut Kabupaten/ Kota dan Luas Lantai",
+      "sub_id": 29,
+      "sub_name": "Perumahan",
+      "subcsa_id": 525,
+      "subcsa_name": "Pemukiman dan Perumahan",
+      "vertical": 7,
+      "unit": "M2",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 349,
+      "title": "Distribusi Persentase Rumah Tangga Menurut Kabupaten/ Kota dan Sumber Air Minum",
+      "sub_id": 29,
+      "sub_name": "Perumahan",
+      "subcsa_id": 525,
+      "subcsa_name": "Pemukiman dan Perumahan",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 352,
+      "title": "Perkembangan Jumlah Penumpang Angkutan Udara Dalam Negeri di Kalimantan Barat",
+      "sub_id": 17,
+      "sub_name": "Transportasi",
+      "subcsa_id": 560,
+      "subcsa_name": "Transportasi",
+      "vertical": 53,
+      "unit": null,
+      "graph_name": "line"
+    },
+    {
+      "var_id": 353,
+      "title": "Perkembangan Jumlah Penumpang Angkutan Laut Dalam Negeri di Kalimantan Barat",
+      "sub_id": 17,
+      "sub_name": "Transportasi",
+      "subcsa_id": 560,
+      "subcsa_name": "Transportasi",
+      "vertical": 54,
+      "unit": null,
+      "graph_name": "line"
+    },
+    {
+      "var_id": 356,
+      "title": "Perkembangan Jumlah Barang Angkutan Laut Dalam Negeri di Kalimantan Barat",
+      "sub_id": 17,
+      "sub_name": "Transportasi",
+      "subcsa_id": 560,
+      "subcsa_name": "Transportasi",
+      "vertical": 55,
+      "unit": "Ton",
+      "graph_name": "line"
+    },
+    {
+      "var_id": 357,
+      "title": "PDRB Kabupaten/Kota menurut Pengeluaran Atas Dasar Harga Berlaku",
+      "sub_id": 156,
+      "sub_name": "Produk Domestik Regional Bruto (Pengeluaran)",
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 28,
+      "unit": "Juta Rupiah",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 358,
+      "title": "PDRB Kabupaten/Kota menurut Pengeluaran Atas Dasar Harga Konstan",
+      "sub_id": 156,
+      "sub_name": "Produk Domestik Regional Bruto (Pengeluaran)",
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 28,
+      "unit": "Juta Rupiah",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 359,
+      "title": "Persentase Penduduk Berumur 5 Tahun ke Atas yang Menggunakan Telepon Seluler (HP)/Nirkabel dalam 3 Bulan Terakhir",
+      "sub_id": 2,
+      "sub_name": "Komunikasi",
+      "subcsa_id": 565,
+      "subcsa_name": "Masyarakat Informasi",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 360,
+      "title": "Persentase Penduduk Berumur 5 Tahun ke Atas yang Memiliki Telepon Seluler (HP)/Nirkabel dalam 3 Bulan Terakhir",
+      "sub_id": 2,
+      "sub_name": "Komunikasi",
+      "subcsa_id": 565,
+      "subcsa_name": "Masyarakat Informasi",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 361,
+      "title": "Persentase Penduduk Berumur 5 Tahun ke Atas yang Menggunakan Komputer (PC/Desktop, Laptop/Notebook, Tablet) dalam 3 Bulan Terakhir",
+      "sub_id": 2,
+      "sub_name": "Komunikasi",
+      "subcsa_id": 565,
+      "subcsa_name": "Masyarakat Informasi",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 362,
+      "title": "Persentase Penduduk Berumur 5 Tahun ke Atas yang Mengakses Internet (Termasuk Facebook, Twitter, Whatsapp) dalam 3 Bulan Terakhir",
+      "sub_id": 2,
+      "sub_name": "Komunikasi",
+      "subcsa_id": 565,
+      "subcsa_name": "Masyarakat Informasi",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 363,
+      "title": "Jumlah Perusahaan Industri Besar Sedang ",
+      "sub_id": 154,
+      "sub_name": "Industri Besar dan Sedang",
+      "subcsa_id": 559,
+      "subcsa_name": "Pertambangan, Manufaktur, Konstruksi",
+      "vertical": 56,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 365,
+      "title": "Pengeluaran untuk Tenaga Kerja Industri Besar Sedang",
+      "sub_id": 154,
+      "sub_name": "Industri Besar dan Sedang",
+      "subcsa_id": 537,
+      "subcsa_name": "Biaya Tenaga Kerja",
+      "vertical": 56,
+      "unit": "Juta Rupiah",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 366,
+      "title": "Jumlah Tenaga Kerja Industri Besar Sedang",
+      "sub_id": 154,
+      "sub_name": "Industri Besar dan Sedang",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 56,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 367,
+      "title": "Banyaknya Pemakaian Bahan Bakar dan Pelumas Industri Besar Sedang",
+      "sub_id": 154,
+      "sub_name": "Industri Besar dan Sedang",
+      "subcsa_id": 559,
+      "subcsa_name": "Pertambangan, Manufaktur, Konstruksi",
+      "vertical": 56,
+      "unit": "Liter",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 368,
+      "title": "Persentase Rumah Tangga yang Memiliki Akses Terhadap Layanan Sanitasi Layak menurut Kabupaten/Kota",
+      "sub_id": 29,
+      "sub_name": "Perumahan",
+      "subcsa_id": 525,
+      "subcsa_name": "Pemukiman dan Perumahan",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 369,
+      "title": "Nilai Pemakaian Bahan Bakar dan Pelumas Industri Besar Sedang",
+      "sub_id": 154,
+      "sub_name": "Industri Besar dan Sedang",
+      "subcsa_id": 559,
+      "subcsa_name": "Pertambangan, Manufaktur, Konstruksi",
+      "vertical": 56,
+      "unit": "Juta Rupiah",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 370,
+      "title": "Persentase Rumah Tangga yang Memiliki Akses Terhadap Layanan Sumber Air Minum Layak menurut Kabupaten/ Kota",
+      "sub_id": 29,
+      "sub_name": "Perumahan",
+      "subcsa_id": 525,
+      "subcsa_name": "Pemukiman dan Perumahan",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "line"
+    },
+    {
+      "var_id": 371,
+      "title": "Persentase Rumah Tangga yang Memiliki Sumber Air Minum Bersih dan Air Minum Layak Menurut Kabupaten/Kota",
+      "sub_id": 29,
+      "sub_name": "Perumahan",
+      "subcsa_id": 525,
+      "subcsa_name": "Pemukiman dan Perumahan",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "line"
+    },
+    {
+      "var_id": 372,
+      "title": "[Metode Baru] Indeks Demokrasi Indonesia (IDI) Menurut Provinsi",
+      "sub_id": 34,
+      "sub_name": "Politik dan Keamanan",
+      "subcsa_id": 528,
+      "subcsa_name": "Aktivitas Politik dan Komunitas Lainnya",
+      "vertical": 71,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 373,
+      "title": "[Metode Baru] Indeks Demokrasi Indonesia-Kalbar menurut Aspek",
+      "sub_id": 34,
+      "sub_name": "Politik dan Keamanan",
+      "subcsa_id": 528,
+      "subcsa_name": "Aktivitas Politik dan Komunitas Lainnya",
+      "vertical": 57,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 374,
+      "title": "PDRB Menurut Pengeluaran Tahun Dasar 2010",
+      "sub_id": 156,
+      "sub_name": "Produk Domestik Regional Bruto (Pengeluaran)",
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 58,
+      "unit": "Juta Rupiah",
+      "graph_name": "line"
+    },
+    {
+      "var_id": 375,
+      "title": "[Seri 2010] Distribusi PDRB Menurut Pengeluaran Tahun Dasar 2010",
+      "sub_id": 156,
+      "sub_name": "Produk Domestik Regional Bruto (Pengeluaran)",
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 58,
+      "unit": "Persen",
+      "graph_name": "line"
+    },
+    {
+      "var_id": 376,
+      "title": "[Seri 2010] Laju Pertumbuhan PDRB Menurut Pengeluaran Tahun Dasar 2010",
+      "sub_id": 156,
+      "sub_name": "Produk Domestik Regional Bruto (Pengeluaran)",
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 58,
+      "unit": "Persen",
+      "graph_name": "line"
+    },
+    {
+      "var_id": 378,
+      "title": "Daya Terpasang, Produksi, dan Distribusi Listrik PT. PLN (Persero) pada Cabang/Ranting PLN menurut Kabupaten/ Kota",
+      "sub_id": 7,
+      "sub_name": "Energi",
+      "subcsa_id": 558,
+      "subcsa_name": "Energi",
+      "vertical": 59,
+      "unit": "KWh",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 380,
+      "title": "Jumlah Pelanggan menurut Golongan Pelanggan",
+      "sub_id": 7,
+      "sub_name": "Energi",
+      "subcsa_id": 558,
+      "subcsa_name": "Energi",
+      "vertical": 60,
+      "unit": null,
+      "graph_name": "line"
+    },
+    {
+      "var_id": 383,
+      "title": "Penjualan Tenaga Listrik Per Golongan Pelanggan menurut Cabang",
+      "sub_id": 7,
+      "sub_name": "Energi",
+      "subcsa_id": 558,
+      "subcsa_name": "Energi",
+      "vertical": 60,
+      "unit": "KWh",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 384,
+      "title": "Migrasi Risen Menurut Kabupaten/Kota",
+      "sub_id": 12,
+      "sub_name": "Kependudukan",
+      "subcsa_id": 519,
+      "subcsa_name": "Kependudukan dan Migrasi",
+      "vertical": 7,
+      "unit": "Jiwa",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 385,
+      "title": "Angka Fertilitas Total Menurut Kabupaten/Kota",
+      "sub_id": 12,
+      "sub_name": "Kependudukan",
+      "subcsa_id": 519,
+      "subcsa_name": "Kependudukan dan Migrasi",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 386,
+      "title": "Distribusi Persentase Penduduk Kabupaten/Kota",
+      "sub_id": 12,
+      "sub_name": "Kependudukan",
+      "subcsa_id": 519,
+      "subcsa_name": "Kependudukan dan Migrasi",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 387,
+      "title": "Jumlah Penduduk Menurut Kabupaten/Kota ",
+      "sub_id": 12,
+      "sub_name": "Kependudukan",
+      "subcsa_id": 519,
+      "subcsa_name": "Kependudukan dan Migrasi",
+      "vertical": 7,
+      "unit": "Jiwa",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 391,
+      "title": "Angka Kematian Bayi dan Angka Kematian dibawah Usia Lima Tahun Menurut Kabupaten/Kota",
+      "sub_id": 12,
+      "sub_name": "Kependudukan",
+      "subcsa_id": 519,
+      "subcsa_name": "Kependudukan dan Migrasi",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 392,
+      "title": "Rasio Jenis Kelamin Menurut Kabupaten/Kota",
+      "sub_id": 12,
+      "sub_name": "Kependudukan",
+      "subcsa_id": 519,
+      "subcsa_name": "Kependudukan dan Migrasi",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 393,
+      "title": "Persentase Status Kepemilikan Rumah Menurut Kabupaten/Kota,",
+      "sub_id": 29,
+      "sub_name": "Perumahan",
+      "subcsa_id": 525,
+      "subcsa_name": "Pemukiman dan Perumahan",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 394,
+      "title": "Rata‑Rata Konsumsi Kalori per Kapita per Hari (Kkal)",
+      "sub_id": 5,
+      "sub_name": "Konsumsi dan Pengeluaran",
+      "subcsa_id": 523,
+      "subcsa_name": "Konsumsi dan Pendapatan",
+      "vertical": 61,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 395,
+      "title": "Pengeluaran Rata‑Rata per Kapita Sebulan Menurut Kelompok Barang dan Golongan Pengeluaran per Kapita Sebulan",
+      "sub_id": 5,
+      "sub_name": "Konsumsi dan Pengeluaran",
+      "subcsa_id": 523,
+      "subcsa_name": "Konsumsi dan Pendapatan",
+      "vertical": 62,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 396,
+      "title": "Persentase Bahan Bakar Utama Untuk Memasak Menurut Kabupaten/Kota",
+      "sub_id": 152,
+      "sub_name": "Lingkungan Hidup",
+      "subcsa_id": 525,
+      "subcsa_name": "Pemukiman dan Perumahan",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 397,
+      "title": " Persentase Rumah Tangga Menurut Kabupaten/Kota dan Kepemilikan serta Penggunaan Fasilitas Tempat Buang Air Besar",
+      "sub_id": 152,
+      "sub_name": "Lingkungan Hidup",
+      "subcsa_id": 525,
+      "subcsa_name": "Pemukiman dan Perumahan",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 398,
+      "title": "Persentase Rumah Tangga menurut Kab/Kota dan Bahan bangunan Utama Lantai rumah terluas",
+      "sub_id": 152,
+      "sub_name": "Lingkungan Hidup",
+      "subcsa_id": 525,
+      "subcsa_name": "Pemukiman dan Perumahan",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 399,
+      "title": "Persentase Rumah Tangga Terhadap Bahan bangunan Dinding Rumah Terluas",
+      "sub_id": 29,
+      "sub_name": "Perumahan",
+      "subcsa_id": 525,
+      "subcsa_name": "Pemukiman dan Perumahan",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 400,
+      "title": "Persentase Rumah Tangga Terhadap Bahan bangunan Dinding Rumah Terluas",
+      "sub_id": 29,
+      "sub_name": "Perumahan",
+      "subcsa_id": 525,
+      "subcsa_name": "Pemukiman dan Perumahan",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 401,
+      "title": "Indeks Ketimpangan Gender Menurut Kabupaten/Kota",
+      "sub_id": 40,
+      "sub_name": "Gender",
+      "subcsa_id": 564,
+      "subcsa_name": "Gender dan Kelompok Populasi Khusus",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 402,
+      "title": "Indeks Ketimpangan Gender Menurut Provinsi",
+      "sub_id": 40,
+      "sub_name": "Gender",
+      "subcsa_id": 564,
+      "subcsa_name": "Gender dan Kelompok Populasi Khusus",
+      "vertical": 71,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 403,
+      "title": "Persentase penduduk usia 25 Tahun keatas dengan pendidikan SMA ke atas menurut jenis kelamin (Persen)",
+      "sub_id": 40,
+      "sub_name": "Gender",
+      "subcsa_id": 564,
+      "subcsa_name": "Gender dan Kelompok Populasi Khusus",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 404,
+      "title": "Proporsi Perempuan Pernah Kawin 15-49 tahun yang Pernah Melahirkan Anak Lahir Hidup dalam 2 Tahun Terakhir Tidak di Fasilitas Kesehatan",
+      "sub_id": 40,
+      "sub_name": "Gender",
+      "subcsa_id": 564,
+      "subcsa_name": "Gender dan Kelompok Populasi Khusus",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "line"
+    },
+    {
+      "var_id": 405,
+      "title": "Proporsi Perempuan Pernah Kawin 15-49 tahun yang Melahirkan Anak Lahir Hidup Yang Pertama Kali Berumur Kurang dari 20 tahun",
+      "sub_id": 40,
+      "sub_name": "Gender",
+      "subcsa_id": 564,
+      "subcsa_name": "Gender dan Kelompok Populasi Khusus",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 406,
+      "title": "Tingkat Partisipasi Angkatan Kerja Menurut Jenis Kelamin",
+      "sub_id": 40,
+      "sub_name": "Gender",
+      "subcsa_id": 519,
+      "subcsa_name": "Kependudukan dan Migrasi",
+      "vertical": 7,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 407,
+      "title": "Indeks Pembangunan Manusia menurut Kabupaten/Kota (Umur Harapan Hidup Hasil Long Form SP2020)",
+      "sub_id": 26,
+      "sub_name": "Indeks Pembangunan Manusia",
+      "subcsa_id": 563,
+      "subcsa_name": "Kondisi Tempat Tinggal, Kemiskinan, dan Permasalahan Sosial Lintas Sektor",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 408,
+      "title": "Umur Harapan Hidup Saat Lahir (UHH) Hasil Long Form SP2020",
+      "sub_id": 26,
+      "sub_name": "Indeks Pembangunan Manusia",
+      "subcsa_id": 519,
+      "subcsa_name": "Kependudukan dan Migrasi",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 410,
+      "title": "[Metode Baru] Indeks Pembangunan Manusia menurut Provinsi",
+      "sub_id": 26,
+      "sub_name": "Indeks Pembangunan Manusia",
+      "subcsa_id": 563,
+      "subcsa_name": "Kondisi Tempat Tinggal, Kemiskinan, dan Permasalahan Sosial Lintas Sektor",
+      "vertical": 48,
+      "unit": null,
+      "graph_name": "line"
+    },
+    {
+      "var_id": 411,
+      "title": "Inflasi Month to Month (m-to-m), Kalimantan Barat Menurut Kelompok Pengeluaran (2022=100)",
+      "sub_id": 3,
+      "sub_name": "Inflasi",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 49,
+      "unit": null,
+      "graph_name": "line"
+    },
+    {
+      "var_id": 412,
+      "title": "Indeks Harga Konsumen Kalimantan Barat menurut Kelompok Pengeluaran (2022=100)",
+      "sub_id": 3,
+      "sub_name": "Inflasi",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 49,
+      "unit": null,
+      "graph_name": "line"
+    },
+    {
+      "var_id": 413,
+      "title": "Inflasi Kalimantan Barat-Indonesia (2022=100)",
+      "sub_id": 3,
+      "sub_name": "Inflasi",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 63,
+      "unit": "Persen",
+      "graph_name": "line"
+    },
+    {
+      "var_id": 414,
+      "title": "Indeks Harga Konsumen Kalimantan Barat-Indonesia (2022=100)",
+      "sub_id": 3,
+      "sub_name": "Inflasi",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 63,
+      "unit": null,
+      "graph_name": "line"
+    },
+    {
+      "var_id": 415,
+      "title": "Indeks Pembangunan Gender (menggunakan UHH hasil SP2020 LF) Menurut Kabupaten/Kota",
+      "sub_id": 40,
+      "sub_name": "Gender",
+      "subcsa_id": 564,
+      "subcsa_name": "Gender dan Kelompok Populasi Khusus",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 416,
+      "title": "Indeks Pembangunan Gender (menggunakan UHH hasil SP2020 LF) Menurut Provinsi",
+      "sub_id": 40,
+      "sub_name": "Gender",
+      "subcsa_id": 564,
+      "subcsa_name": "Gender dan Kelompok Populasi Khusus",
+      "vertical": 48,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 417,
+      "title": "Indeks Pembangunan Manusia (menggunakan UHH hasil SP2020 LF) Menurut Gender dan Kabupaten/Kota",
+      "sub_id": 40,
+      "sub_name": "Gender",
+      "subcsa_id": 564,
+      "subcsa_name": "Gender dan Kelompok Populasi Khusus",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 418,
+      "title": "Umur Harapan Hidup Saat Lahir (Hasil SP2020 LF) Menurut Gender dan Kabupaten/Kota",
+      "sub_id": 40,
+      "sub_name": "Gender",
+      "subcsa_id": 564,
+      "subcsa_name": "Gender dan Kelompok Populasi Khusus",
+      "vertical": 7,
+      "unit": "Tahun",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 419,
+      "title": "Jumlah Guru Madrasah Ibtidaiyah Menurut Kabupaten/Kota",
+      "sub_id": 28,
+      "sub_name": "Pendidikan",
+      "subcsa_id": 521,
+      "subcsa_name": "Pendidikan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 420,
+      "title": "Jumlah Madrasah Ibtidaiyah menurut Kabupaten/Kota",
+      "sub_id": 28,
+      "sub_name": "Pendidikan",
+      "subcsa_id": 521,
+      "subcsa_name": "Pendidikan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 421,
+      "title": "Jumlah Murid Madrasah Ibtidaiyah Menurut Kabupaten/Kota",
+      "sub_id": 28,
+      "sub_name": "Pendidikan",
+      "subcsa_id": 521,
+      "subcsa_name": "Pendidikan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 422,
+      "title": "Jumlah Guru Madrasah Tsanawiyah Menurut Kabupaten/Kota",
+      "sub_id": 28,
+      "sub_name": "Pendidikan",
+      "subcsa_id": 521,
+      "subcsa_name": "Pendidikan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 423,
+      "title": "Jumlah Madrasah Tsanawiyah Menurut Kabupaten/Kota",
+      "sub_id": 28,
+      "sub_name": "Pendidikan",
+      "subcsa_id": 521,
+      "subcsa_name": "Pendidikan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 424,
+      "title": "Jumlah Murid Madrasah Tsanawiyah Menurut Kabupaten/Kota",
+      "sub_id": 28,
+      "sub_name": "Pendidikan",
+      "subcsa_id": 521,
+      "subcsa_name": "Pendidikan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 425,
+      "title": "Jumlah Guru Madrasah Aliyah Menurut Kabupaten/Kota",
+      "sub_id": 28,
+      "sub_name": "Pendidikan",
+      "subcsa_id": 521,
+      "subcsa_name": "Pendidikan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 426,
+      "title": "Jumlah Madrasah Aliyah Menurut Kabupaten/Kota",
+      "sub_id": 28,
+      "sub_name": "Pendidikan",
+      "subcsa_id": 521,
+      "subcsa_name": "Pendidikan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 427,
+      "title": "Jumlah Murid Madrasah Aliyah Menurut Kabupaten/Kota",
+      "sub_id": 28,
+      "sub_name": "Pendidikan",
+      "subcsa_id": 521,
+      "subcsa_name": "Pendidikan",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 437,
+      "title": "Inflasi Tahunan (Y-to-Y) di Kalimantan Barat menurut Kelompok Pengeluaran (2022=100)",
+      "sub_id": 3,
+      "sub_name": "Inflasi",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 49,
+      "unit": "Persen",
+      "graph_name": "line"
+    },
+    {
+      "var_id": 438,
+      "title": "Inflasi Tahun Kalender (Y-to-D) Kalimantan Barat Menurut Kelompok Pengeluaran (2022=100)",
+      "sub_id": 3,
+      "sub_name": "Inflasi",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 49,
+      "unit": "Persen",
+      "graph_name": "line"
+    },
+    {
+      "var_id": 439,
+      "title": "Inflasi Tahunan (Y-on-Y) di Kalimantan Barat (2022=100)",
+      "sub_id": 3,
+      "sub_name": "Inflasi",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 63,
+      "unit": "Persen",
+      "graph_name": "line"
+    },
+    {
+      "var_id": 440,
+      "title": "Inflasi Tahun Kalender (Y-to-D) di Kalimantan Barat (2022=100)",
+      "sub_id": 3,
+      "sub_name": "Inflasi",
+      "subcsa_id": 536,
+      "subcsa_name": "Harga-Harga",
+      "vertical": 63,
+      "unit": "Persen",
+      "graph_name": "line"
+    },
+    {
+      "var_id": 441,
+      "title": "Jumlah Perjalanan Wisatawan Nusantara Menurut Kabupaten/Kota Tujuan di Kalimantan Barat (Perjalanan)",
+      "sub_id": 16,
+      "sub_name": "Pariwisata",
+      "subcsa_id": 561,
+      "subcsa_name": "Pariwisata",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 442,
+      "title": "Jumlah Perjalanan Wisatawan Nusantara Menurut Kabupaten/Kota Asal di Kalimantan Barat  (Perjalanan)",
+      "sub_id": 16,
+      "sub_name": "Pariwisata",
+      "subcsa_id": 561,
+      "subcsa_name": "Pariwisata",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 443,
+      "title": "[Seri 2010] Produk Domestik Regional Bruto (PDRB) Triwulanan Menurut Kabupaten/Kota",
+      "sub_id": 52,
+      "sub_name": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 64,
+      "unit": "Miliar Rupiah",
+      "graph_name": "line"
+    },
+    {
+      "var_id": 444,
+      "title": "[Seri 2010] Distribusi Produk Domestik Regional Bruto (PDRB) Triwulanan Menurut Kabupaten/Kota Atas Dasar Harga Berlaku",
+      "sub_id": 52,
+      "sub_name": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 64,
+      "unit": "Persen",
+      "graph_name": "line"
+    },
+    {
+      "var_id": 445,
+      "title": "[Seri 2010] Laju Pertumbuhan Produk Domestik Regional Bruto (PDRB) Triwulanan Menurut Kabupaten/Kota",
+      "sub_id": 52,
+      "sub_name": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 64,
+      "unit": "Persen",
+      "graph_name": "line"
+    },
+    {
+      "var_id": 446,
+      "title": "[Seri 2010] Produk Domestik Regional Bruto (PDRB) Triwulanan Menurut Lapangan Usaha",
+      "sub_id": 52,
+      "sub_name": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 18,
+      "unit": "Miliar Rupiah",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 447,
+      "title": "[Seri 2010] Produk Domestik Regional Bruto (PDRB) Menurut Pengeluaran",
+      "sub_id": 156,
+      "sub_name": "Produk Domestik Regional Bruto (Pengeluaran)",
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 58,
+      "unit": "Miliar Rupiah",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 448,
+      "title": "Tingkat Pengangguran Terbuka (TPT) dan Tingkat Partisipasi Angkatan Kerja (TPAK)",
+      "sub_id": 6,
+      "sub_name": "Tenaga Kerja",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 39,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 450,
+      "title": "[Metode Baru] Indeks Demokrasi Kalbar Menurut Indikator",
+      "sub_id": 34,
+      "sub_name": "Politik dan Keamanan",
+      "subcsa_id": 528,
+      "subcsa_name": "Aktivitas Politik dan Komunitas Lainnya",
+      "vertical": 65,
+      "unit": null,
+      "graph_name": "line"
+    },
+    {
+      "var_id": 451,
+      "title": "Tingkat Pengangguran Terbuka (TPT) dan Tingkat Partisipasi Angkatan Kerja (TPAK) Triwulanan",
+      "sub_id": 6,
+      "sub_name": "Tenaga Kerja",
+      "subcsa_id": 520,
+      "subcsa_name": "Tenaga Kerja",
+      "vertical": 39,
+      "unit": "Persen",
+      "graph_name": "line"
+    },
+    {
+      "var_id": 453,
+      "title": "Angka Kelahiran Total di Provinsi Kalimantan Barat",
+      "sub_id": 12,
+      "sub_name": "Kependudukan",
+      "subcsa_id": 519,
+      "subcsa_name": "Kependudukan dan Migrasi",
+      "vertical": 7,
+      "unit": null,
+      "graph_name": "line"
+    },
+    {
+      "var_id": 457,
+      "title": "[Seri 2010] PDRB Menurut Lapangan Usaha dan Kabupaten/Kota Atas Dasar Harga Konstan",
+      "sub_id": 52,
+      "sub_name": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 18,
+      "unit": "Miliar Rupiah",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 458,
+      "title": "[Seri 2010] Distribusi PDRB Menurut Lapangan Usaha dan Kabupaten/Kota Atas Dasar Harga Berlaku",
+      "sub_id": 52,
+      "sub_name": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 18,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 459,
+      "title": "[Seri 2010] Laju Pertumbuhan PDRB Menurut Lapangan Usaha dan Kabupaten/Kota",
+      "sub_id": 52,
+      "sub_name": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 18,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 460,
+      "title": "[Seri 2010] PDRB Menurut Pengeluaran dan Kabupaten/Kota Atas Dasar Harga Berlaku",
+      "sub_id": 156,
+      "sub_name": "Produk Domestik Regional Bruto (Pengeluaran)",
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 58,
+      "unit": "Miliar Rupiah",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 461,
+      "title": "[Seri 2010] PDRB Menurut Pengeluaran dan Kabupaten/Kota Atas Dasar Harga Konstan",
+      "sub_id": 156,
+      "sub_name": "Produk Domestik Regional Bruto (Pengeluaran)",
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 58,
+      "unit": "Miliar Rupiah",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 462,
+      "title": "[Seri 2010] Distribusi PDRB Menurut Pengeluaran dan Kabupaten/Kota Atas Dasar Harga Berlaku",
+      "sub_id": 156,
+      "sub_name": "Produk Domestik Regional Bruto (Pengeluaran)",
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 58,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 463,
+      "title": "[Seri 2010] Laju Pertumbuhan PDRB Menurut Pengeluaran dan Kabupaten/Kota",
+      "sub_id": 156,
+      "sub_name": "Produk Domestik Regional Bruto (Pengeluaran)",
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 58,
+      "unit": "Persen",
+      "graph_name": "bar"
+    }
+  ],
+  "statictable": [
+    {
+      "table_id": 3,
+      "title": "Indeks Produksi Triwulanan Industri Mikro dan Kecil (2010=100) menurut 2-Digit KBLI, 2011-2014",
+      "subj_id": 532,
+      "subj": "Statistik Bisnis",
+      "updt_date": "2018-05-17",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 4,
+      "title": "Pertumbuhan  Produksi Triwulanan Industri Mikro dan Kecil Q to Q (2010=100) menurut 2-digit KBLI, 2011-2019",
+      "subj_id": 532,
+      "subj": "Statistik Bisnis",
+      "updt_date": "2021-05-03",
+      "size": "0.04 MB"
+    },
+    {
+      "table_id": 5,
+      "title": "Pertumbuhan  Produksi Tahunan Industri Mikro dan Kecil Y on Y (2010=100), Menurut 2-Digit ISIC, 2012-2019",
+      "subj_id": 532,
+      "subj": "Statistik Bisnis",
+      "updt_date": "2021-05-24",
+      "size": "0.04 MB"
+    },
+    {
+      "table_id": 6,
+      "title": "Pertumbuhan Indeks Produksi Triwulanan Industri Besar dan Sedang (2010=100), 2012-2014",
+      "subj_id": 559,
+      "subj": "Pertambangan, Manufaktur, Konstruksi",
+      "updt_date": "2015-03-11",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 7,
+      "title": "Nilai Tambah (Harga Pasar) Industri Besar sedang Menurut Subsektor (Ribu Rupiah) , 2010-2012",
+      "subj_id": 559,
+      "subj": "Pertambangan, Manufaktur, Konstruksi",
+      "updt_date": "2020-03-27",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 8,
+      "title": "Jumlah Tenaga Kerja Industri Besar dan Sedang Menurut Subsektor, 2010-2012",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2018-05-17",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 9,
+      "title": "Komposisi Biaya Input dan Nilai Output Industri Besar Sedang (Persentase), 2010-2012",
+      "subj_id": 559,
+      "subj": "Pertambangan, Manufaktur, Konstruksi",
+      "updt_date": "2018-05-17",
+      "size": "0.04 MB"
+    },
+    {
+      "table_id": 10,
+      "title": "Pengeluaran untuk Tenaga Kerja Industri Besar dan Sedang Menurut Subsektor (Ribu Rupiah), 2010-2012",
+      "subj_id": 537,
+      "subj": "Biaya Tenaga Kerja",
+      "updt_date": "2015-03-12",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 11,
+      "title": "Nilai Output Industri Besar dan Sedang Menurut KBLI 2 Digit (Ribu Rupiah), 2010 - 2012",
+      "subj_id": 559,
+      "subj": "Pertambangan, Manufaktur, Konstruksi",
+      "updt_date": "2020-03-27",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 12,
+      "title": "Biaya Input Industri Besar Sedang Menurut Subsektor (Ribu Rupiah), 2010 - 2012",
+      "subj_id": 559,
+      "subj": "Pertambangan, Manufaktur, Konstruksi",
+      "updt_date": "2018-05-17",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 13,
+      "title": "Pajak Tidak Langsung Industri Besar dan Sedang Menurut KBLI 2 Digit (Miliyar Rupiah), 2008 - 2013",
+      "subj_id": 559,
+      "subj": "Pertambangan, Manufaktur, Konstruksi",
+      "updt_date": "2015-03-12",
+      "size": "0.04 MB"
+    },
+    {
+      "table_id": 14,
+      "title": "Nilai Tambah (Biaya Faktor Produksi) Industri Besar dan Sedang Menurut KBLI 2 Digit (Ribu Rupiah) , 2010 - 2012",
+      "subj_id": 559,
+      "subj": "Pertambangan, Manufaktur, Konstruksi",
+      "updt_date": "2020-03-27",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 15,
+      "title": "Banyaknya Perusahaan, Tenaga Kerja, dan Pengeluaran untuk Tenaga Kerja Industri Besar dan Sedang,  2010-2012",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2018-05-17",
+      "size": "0.04 MB"
+    },
+    {
+      "table_id": 16,
+      "title": "Nilai Tambah Industri Besar dan Sedang (Ribu Rupiah), 2010-2012",
+      "subj_id": 559,
+      "subj": "Pertambangan, Manufaktur, Konstruksi",
+      "updt_date": "2015-03-12",
+      "size": "0.04 MB"
+    },
+    {
+      "table_id": 19,
+      "title": "Pekerja Teknik dan Administrasi Perusahaan Listrik Negara (PLN) 2005-2010",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2020-03-27",
+      "size": "0.02 MB"
+    },
+    {
+      "table_id": 21,
+      "title": "Daya Terpasang, Produksi, Kapasitas Mampu, dan Beban Puncak PT. PLN (Persero) Menurut Lokasi 2008-2021",
+      "subj_id": 558,
+      "subj": "Energi",
+      "updt_date": "2022-03-10",
+      "size": "0.08 MB"
+    },
+    {
+      "table_id": 26,
+      "title": "Volume Ekspor Menurut Pelabuhan Muat (Berat bersih: Kg), 2010 - 2021",
+      "subj_id": 535,
+      "subj": "Perdagangan Internasional dan Neraca Pembayaran",
+      "updt_date": "2022-07-11",
+      "size": "0.15 MB"
+    },
+    {
+      "table_id": 28,
+      "title": "Volume Impor Menurut Pelabuhan Bongkar (Berat Bersih:Kg), 2010 - 2022",
+      "subj_id": 535,
+      "subj": "Perdagangan Internasional dan Neraca Pembayaran",
+      "updt_date": "2024-06-19",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 31,
+      "title": "Nilai Ekspor Menurut Negara Tujuan Utama (Nilai FOB: US$),  2010 -2021",
+      "subj_id": 535,
+      "subj": "Perdagangan Internasional dan Neraca Pembayaran",
+      "updt_date": "2022-07-01",
+      "size": "0.07 MB"
+    },
+    {
+      "table_id": 32,
+      "title": "Volume Impor Menurut Negara Asal (Berat bersih: kg), 2010 - 2019",
+      "subj_id": 535,
+      "subj": "Perdagangan Internasional dan Neraca Pembayaran",
+      "updt_date": "2021-05-24",
+      "size": "0.09 MB"
+    },
+    {
+      "table_id": 33,
+      "title": "Nilai Impor Menurut Negara Asal (Nilai CIF: US$), 2010 - 2016",
+      "subj_id": 535,
+      "subj": "Perdagangan Internasional dan Neraca Pembayaran",
+      "updt_date": "2018-05-17",
+      "size": "0.04 MB"
+    },
+    {
+      "table_id": 34,
+      "title": "Nilai Ekspor Menurut Pelabuhan Muat (Nilai FOB: US$), 2010 - 2021",
+      "subj_id": 535,
+      "subj": "Perdagangan Internasional dan Neraca Pembayaran",
+      "updt_date": "2022-07-11",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 35,
+      "title": "Nilai Impor Menurut Pelabuhan Bongkar (Nilai CIF: US$), 2010 - 2021",
+      "subj_id": 535,
+      "subj": "Perdagangan Internasional dan Neraca Pembayaran",
+      "updt_date": "2022-07-12",
+      "size": "0.04 MB"
+    },
+    {
+      "table_id": 42,
+      "title": "(Seri 2000) Distribusi Persentase PDRB Triwulanan Atas Dasar Harga Berlaku Menurut Lapangan Usaha, 2005-2014 (Persen)",
+      "subj_id": 531,
+      "subj": "Neraca Ekonomi",
+      "updt_date": "2018-11-07",
+      "size": "0.19 MB"
+    },
+    {
+      "table_id": 43,
+      "title": "Impor Pupuk Menurut Negara Asal Utama, 2010-2020",
+      "subj_id": 559,
+      "subj": "Pertambangan, Manufaktur, Konstruksi",
+      "updt_date": "2021-07-15",
+      "size": "0.04 MB"
+    },
+    {
+      "table_id": 44,
+      "title": "Neraca Perdagangan Beberapa Negara (US$), 2010-2014",
+      "subj_id": 535,
+      "subj": "Perdagangan Internasional dan Neraca Pembayaran",
+      "updt_date": "2018-05-17",
+      "size": "0.05 MB"
+    },
+    {
+      "table_id": 45,
+      "title": "Jumlah Penduduk Berumur 15 tahun Ke Atas menurut Jenis Kegiatan Seminggu Yang Lalu di Kalimantan Barat, 2010-2017",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2018-03-21",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 51,
+      "title": "(Seri 2000) Produk Domestik Regional Bruto Per Kapita dan Pendapatan Regional Per Kapita, 2000-2013 (Rupiah)",
+      "subj_id": 531,
+      "subj": "Neraca Ekonomi",
+      "updt_date": "2018-11-07",
+      "size": "0.04 MB"
+    },
+    {
+      "table_id": 64,
+      "title": "Penduduk Berumur 15 Tahun Ke Atas yang Bekerja Selama Seminggu yang Lalu Menurut Lapangan Pekerjaan Utama dan Pendidikan di Kalimantan Barat, 2010-2018",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2019-09-20",
+      "size": "0.05 MB"
+    },
+    {
+      "table_id": 67,
+      "title": "Penduduk Berumur 15 Tahun Ke Atas yang Bekerja Selama Seminggu yang Lalu Menurut Lapangan Pekerjaan Utama dan Pendidikan Tertinggi yang Ditamatkan di Kalimantan Barat, 2010-2018 (Tabel Statis)",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2020-03-27",
+      "size": "0.05 MB"
+    },
+    {
+      "table_id": 68,
+      "title": "Persentase Penduduk yang Mengobati Sendiri Selama Sebulan Terakhir Menurut Kabupaten/Kota, 2009-2014",
+      "subj_id": 522,
+      "subj": "Kesehatan",
+      "updt_date": "2020-03-27",
+      "size": "0.01 MB"
+    },
+    {
+      "table_id": 69,
+      "title": "Jumlah Perusahaan Konstruksi Menurut Kabupaten/Kota, 2012 - 2020",
+      "subj_id": 559,
+      "subj": "Pertambangan, Manufaktur, Konstruksi",
+      "updt_date": "2021-10-21",
+      "size": "0.04 MB"
+    },
+    {
+      "table_id": 70,
+      "title": "Persentase Penduduk yang Mempunyai Keluhan Kesehatan Selama Sebulan Terakhir Menurut Kabupaten/Kota, 2009-2014 \t\t\t\t\t\t\t\t",
+      "subj_id": 522,
+      "subj": "Kesehatan",
+      "updt_date": "2020-03-27",
+      "size": "0.01 MB"
+    },
+    {
+      "table_id": 74,
+      "title": "Indikator Pendidikan, 2010-2021",
+      "subj_id": 521,
+      "subj": "Pendidikan",
+      "updt_date": "2022-03-25",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 76,
+      "title": "Transaksi Total Atas Dasar Harga Produsen 9 Sektor Ekonomi (juta rupiah), 2010",
+      "subj_id": 531,
+      "subj": "Neraca Ekonomi",
+      "updt_date": "2021-04-27",
+      "size": "0.01 MB"
+    },
+    {
+      "table_id": 77,
+      "title": "Transaksi Total Atas Dasar Harga Pembeli 9 Sektor Ekonomi (juta rupiah), 2010",
+      "subj_id": 531,
+      "subj": "Neraca Ekonomi",
+      "updt_date": "2020-03-27",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 79,
+      "title": "Jumlah Desa Menurut Kabupaten dan Letak Geografi, 2008, 2011, 2014 dan 2018",
+      "subj_id": 539,
+      "subj": "Lingkungan",
+      "updt_date": "2020-01-22",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 80,
+      "title": "Anggota Dewan Perwakilan Rakyat Daerah (DPRD) Menurut Jenis Kelamin, 2009, 2014, 2019",
+      "subj_id": 528,
+      "subj": "Aktivitas Politik dan Komunitas Lainnya",
+      "updt_date": "2021-03-19",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 81,
+      "title": "Jumlah Desa/Kelurahan Menurut Kabupaten/Kota, 2008, 2011, 2014 dan 2018",
+      "subj_id": 539,
+      "subj": "Lingkungan",
+      "updt_date": "2021-03-19",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 82,
+      "title": "Jumlah Anggota DPRD Provinsi dan Kabupaten/kota Tahun 2020",
+      "subj_id": 528,
+      "subj": "Aktivitas Politik dan Komunitas Lainnya",
+      "updt_date": "2021-04-27",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 83,
+      "title": "Banyaknya Desa/ Kelurahan Menurut Jenis Bahan Bakar untuk Memasak yang digunakan oleh sebagian besar keluarga dan keberadaan agen / penjual bahan bakar",
+      "subj_id": 540,
+      "subj": "Statistik Regional dan Statistik Area Kecil",
+      "updt_date": "2022-09-08",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 84,
+      "title": "Banyaknya Desa/Keluharan yang Mengalami Bencana Alam Menurut Jenis Bencana Alam, 2020-2021*",
+      "subj_id": 540,
+      "subj": "Statistik Regional dan Statistik Area Kecil",
+      "updt_date": "2022-09-07",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 85,
+      "title": "Banyaknya Desa/ Kelurahan Banyaknya Menurut Keberadaan dan Jenis Industri Kecil dan Mikro",
+      "subj_id": 540,
+      "subj": "Statistik Regional dan Statistik Area Kecil",
+      "updt_date": "2022-09-08",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 86,
+      "title": "Banyaknya Desa/ Kelurahan Menurut Jenis Pencemaran Lingkungan Hidup",
+      "subj_id": 540,
+      "subj": "Statistik Regional dan Statistik Area Kecil",
+      "updt_date": "2022-09-07",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 87,
+      "title": "Banyaknya Desa/ Kelurahan Menurut Keberadaan Keluarga Pengguna Listrik dan Sumber Penerangan Jalan Utama Desa",
+      "subj_id": 540,
+      "subj": "Statistik Regional dan Statistik Area Kecil",
+      "updt_date": "2022-09-07",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 88,
+      "title": "Banyaknya Desa/Kelurahan Menurut Keberadaan Permukiman Di Bawah Saluran Udara Tegangan Ekstra Tinggi (Sutet)/ Saluran Udara Tegangan Tinggi (Sutt)/ Saluran Udara Tegangan Tinggi Arus Searah (Suttas), dan Permukiman Kumuh",
+      "subj_id": 540,
+      "subj": "Statistik Regional dan Statistik Area Kecil",
+      "updt_date": "2022-09-08",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 89,
+      "title": "Banyaknya Desa/ Kelurahan Menurut Ketersediaan Lapangan Olahraga",
+      "subj_id": 540,
+      "subj": "Statistik Regional dan Statistik Area Kecil",
+      "updt_date": "2022-09-07",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 90,
+      "title": "Banyaknya Desa/ Kelurahan Menurut Upaya Antisipasi/Mitigasi Bencana Alam",
+      "subj_id": 540,
+      "subj": "Statistik Regional dan Statistik Area Kecil",
+      "updt_date": "2022-09-07",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 91,
+      "title": "Banyaknya Desa/ Kelurahan Menurut Keberadaan Sarana Perdagangan dan Akomodasi",
+      "subj_id": 540,
+      "subj": "Statistik Regional dan Statistik Area Kecil",
+      "updt_date": "2022-09-07",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 92,
+      "title": "Banyaknya Desa/ Kelurahan Menurut Penggunaan Fasilitas Tempat Buang Air Besar Sebagian Besar Keluarga",
+      "subj_id": 540,
+      "subj": "Statistik Regional dan Statistik Area Kecil",
+      "updt_date": "2022-09-07",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 95,
+      "title": "Banyaknya Desa/ Kelurahan Menurut Keberadaan Kelompok Pertokoan",
+      "subj_id": 540,
+      "subj": "Statistik Regional dan Statistik Area Kecil",
+      "updt_date": "2022-09-07",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 97,
+      "title": "Persentase Jenis Atap Rumah Terluas/Seng, 2009 -2022",
+      "subj_id": 525,
+      "subj": "Pemukiman dan Perumahan",
+      "updt_date": "2023-04-28",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 99,
+      "title": "Persentase Rumah Tangga menurut Kabupaten/Kota dan Luas Lantai , 2009-2020",
+      "subj_id": 525,
+      "subj": "Pemukiman dan Perumahan",
+      "updt_date": "2021-03-24",
+      "size": "0.04 MB"
+    },
+    {
+      "table_id": 100,
+      "title": " Angka Kematian Bayi menurut Kabupaten/Kota 1971, 1980, 1990, 1994, 1997, 2000, 2002, 2007, 2010, 2012 dan Kematian Dibawah Usia Lima Tahun menurut Kabupaten/Kota 1971, 1980, 1990, 1994, 1997, 1999, 2007, dan 2012 ",
+      "subj_id": 522,
+      "subj": "Kesehatan",
+      "updt_date": "2018-01-25",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 101,
+      "title": "Persentase Rumah Tangga menurut Kabupaten/Kota dan Status Kepemilikan Rumah, 2009-2021",
+      "subj_id": 525,
+      "subj": "Pemukiman dan Perumahan",
+      "updt_date": "2022-03-10",
+      "size": "0.04 MB"
+    },
+    {
+      "table_id": 104,
+      "title": "Persentase Rumah Tangga menurut Kabupaten/Kota dan Sumber Penerangan Listrik PLN, 2009-2022",
+      "subj_id": 558,
+      "subj": "Energi",
+      "updt_date": "2023-04-28",
+      "size": "0.01 MB"
+    },
+    {
+      "table_id": 111,
+      "title": "Persentase Penduduk Usia 7-24 Tahun Menurut Jenis Kelamin, Kelompok Umur Sekolah, dan Partisipasi Sekolah 1, 2009-2020",
+      "subj_id": 521,
+      "subj": "Pendidikan",
+      "updt_date": "2021-07-29",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 112,
+      "title": "Jumlah Kejahatan Yang Dilaporkan (Crime Total), 2010 - 2021",
+      "subj_id": 526,
+      "subj": "Hukum dan Kriminal",
+      "updt_date": "2022-04-04",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 113,
+      "title": "Jumlah Kejahatan Yang Diselesaikan (Crime Total), 2010 - 2021",
+      "subj_id": 526,
+      "subj": "Hukum dan Kriminal",
+      "updt_date": "2022-03-09",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 114,
+      "title": "Persentase Kejahatan Yang Diselesaikan (Persen), 2018 - 2020",
+      "subj_id": 526,
+      "subj": "Hukum dan Kriminal",
+      "updt_date": "2024-06-10",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 115,
+      "title": "Jumlah Curah Hujan dan Jumlah Hari Hujan di Stasiun Pengamatan BMKG, 2000-2021",
+      "subj_id": 539,
+      "subj": "Lingkungan",
+      "updt_date": "2022-07-18",
+      "size": "0.02 MB"
+    },
+    {
+      "table_id": 117,
+      "title": "Luas Daerah Menurut Kabupaten/Kota, 2000-2022",
+      "subj_id": 539,
+      "subj": "Lingkungan",
+      "updt_date": "2023-04-27",
+      "size": "0.05 MB"
+    },
+    {
+      "table_id": 121,
+      "title": "Pengeluaran Rata‑Rata per Kapita Sebulan Menurut Kelompok Barang dan Golongan Pengeluaran per Kapita Sebulan, 2011-2021",
+      "subj_id": 523,
+      "subj": "Konsumsi dan Pendapatan",
+      "updt_date": "2022-03-29",
+      "size": "0.04 MB"
+    },
+    {
+      "table_id": 129,
+      "title": "Indikator Penting Perusahaan Listrik, 2005-2021",
+      "subj_id": 558,
+      "subj": "Energi",
+      "updt_date": "2022-03-11",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 131,
+      "title": " Produksi Listrik  PT. PLN (Persero) Menurut Lokasi (KWh), 2005-2021",
+      "subj_id": 558,
+      "subj": "Energi",
+      "updt_date": "2022-03-11",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 132,
+      "title": "Daya Terpasang PT.PLN (Persero) Menurut Lokasi (KW), 2005-2021",
+      "subj_id": 558,
+      "subj": "Energi",
+      "updt_date": "2022-03-11",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 133,
+      "title": "Jumlah Pemilih dan Yang Menggunakan Hak Pilih dalam Pemilu Presiden 2014",
+      "subj_id": 528,
+      "subj": "Aktivitas Politik dan Komunitas Lainnya",
+      "updt_date": "2019-04-04",
+      "size": "0.01 MB"
+    },
+    {
+      "table_id": 134,
+      "title": "Jumlah Kandidat Pasangan Calon, Perolehan Suara Pasangan Calon Kepala Daerah Terpilih dan Nama Partai Pengusung 2015-2017",
+      "subj_id": 528,
+      "subj": "Aktivitas Politik dan Komunitas Lainnya",
+      "updt_date": "2019-04-04",
+      "size": "0.01 MB"
+    },
+    {
+      "table_id": 135,
+      "title": "Jumlah Kantor Polisi Menurut Kabupaten/Kota dan Wilayah Kerja di Provinsi Kalimantan Barat Tahun 2017-2019",
+      "subj_id": 519,
+      "subj": "Kependudukan dan Migrasi",
+      "updt_date": "2021-04-08",
+      "size": "0.02 MB"
+    },
+    {
+      "table_id": 136,
+      "title": "Nilai Beberapa Indikator Kriminalitas Kalimantan Barat Menurut Jenis Indikator Tahun 2017 - 2020",
+      "subj_id": 526,
+      "subj": "Hukum dan Kriminal",
+      "updt_date": "2024-06-10",
+      "size": "0.02 MB"
+    },
+    {
+      "table_id": 139,
+      "title": "Persentase Penduduk menurut Kabupaten/Kota dan Golongan Pengeluaran per Kapita Sebulan, Maret 2019-2020",
+      "subj_id": 523,
+      "subj": "Konsumsi dan Pendapatan",
+      "updt_date": "2022-01-07",
+      "size": "0.01 MB"
+    },
+    {
+      "table_id": 144,
+      "title": "Penduduk Berumur 15 Tahun Ke Atas yang Bekerja Selama Seminggu yang Lalu Menurut Lapangan Pekerjaan Utama dan Pendidikan di Kalimantan Barat (3 Sektor), Agustus 2019",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2020-03-30",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 145,
+      "title": "Penduduk Berumur 15 Tahun Ke Atas menurut Jenis Kegiatan Selama Seminggu di Kalimantan Barat (Februari) , 2015-2019",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2020-03-30",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 146,
+      "title": "Penduduk Berumur 15 Tahun Ke Atas menurut Jenis Kegiatan Selama Seminggu di Kalimantan Barat (Agustus), 2015-2019",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2020-03-30",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 147,
+      "title": "Penduduk Berumur 15 Tahun Ke Atas menurut Jenis Kegiatan Selama Seminggu di Daerah Perkotaan di Kalimantan Barat (Agustus), 2015-2019",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2020-03-30",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 151,
+      "title": "Penduduk Berumur 15 Tahun Ke Atas menurut Jenis Kegiatan Selama Seminggu di Daerah Perdesaan di Kalimantan Barat (Agustus), 2015-2019",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2020-03-30",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 153,
+      "title": "Penduduk Berumur 15 Tahun Ke Atas menurut Jenis Kegiatan Selama Seminggu di Daerah Perkotaan di Kalimantan Barat (Februari), 2015-2019",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2020-03-30",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 155,
+      "title": "Penduduk Berumur 15 Tahun Ke Atas menurut Jenis Kegiatan Selama Seminggu di Daerah Perkotaan di Kalimantan Barat (Februari), 2015-2019",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2020-03-30",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 157,
+      "title": "Penduduk Laki-laki Berumur 15 Tahun Ke Atas menurut Jenis Kegiatan Selama Seminggu di Kalimantan Barat (Agustus), 2015-2019",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2020-04-02",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 158,
+      "title": "Penduduk Perempuan Berumur 15 Tahun Ke Atas menurut Jenis Kegiatan Selama Seminggu di Daerah Perkotaan di Kalimantan Barat (Agustus), 2015-2019",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2020-04-02",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 160,
+      "title": "Penduduk Laki-laki Berumur 15 Tahun Ke Atas menurut Jenis Kegiatan Selama Seminggu di Daerah Perkotaan di Kalimantan Barat (Februari), 2015-2019",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2020-04-03",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 161,
+      "title": "Penduduk Perempuan Berumur 15 Tahun Ke Atas menurut Jenis Kegiatan Selama Seminggu di Daerah Perkotaan di Kalimantan Barat (Februari), 2015-2019",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2020-04-02",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 162,
+      "title": "Penduduk Perempuan Berumur 15 Tahun Ke Atas menurut Jenis Kegiatan Selama Seminggu di Daerah Perkotaan di Kalimantan Barat (Februari), 2015-2019",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2020-04-02",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 163,
+      "title": "Penduduk Perempuan Berumur 15 Tahun Ke Atas menurut Jenis Kegiatan Selama Seminggu di Daerah Perkotaan di Kalimantan Barat (Februari), 2015-2019",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2020-04-02",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 165,
+      "title": "Penduduk Laki-laki Berumur 15 Tahun Ke Atas menurut Jenis Kegiatan Selama Seminggu di Daerah Perkotaan di Kalimantan Barat (Februari), 2015-2019",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2020-04-03",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 166,
+      "title": "Penduduk Laki-laki Berumur 15 Tahun Ke Atas menurut Jenis Kegiatan Selama Seminggu di Daerah Perkotaan di Kalimantan Barat (Febrari), 2015-2019",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2020-04-02",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 167,
+      "title": "Penduduk Perempuan Berumur 15 Tahun Ke Atas menurut Jenis Kegiatan Selama Seminggu di Daerah Perkotaan di Kalimantan Barat (Agustus), 2015-2019",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2020-04-02",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 168,
+      "title": "Penduduk Laki-laki Berumur 15 Tahun Ke Atas menurut Jenis Kegiatan Selama Seminggu di Kalimantan Barat (Agustus), 2015-2019",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2020-04-02",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 169,
+      "title": "Penduduk Berumur 15 Tahun ke Atas yang Termasuk Angkatan Kerja Menurut Pendidikan Tertinggi yang Ditamatkan di Kalimantan Barat (Februari), 2015-2019",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2020-04-06",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 170,
+      "title": "Penduduk Berumur 15 Tahun ke Atas (Laki-laki + Perempuan)  yang Termasuk Angkatan Kerja Menurut Pendidikan Tertinggi yang Ditamatkan di Kalimantan Barat (Februari), 2015-2019",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2020-04-06",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 172,
+      "title": "Penduduk Berumur 15 Tahun ke Atas yang Termasuk Angkatan Kerja Menurut Pendidikan Tertinggi yang Ditamatkan di Wilayah Perdesaan di Kalimantan Barat (Februari), 2015-2019",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2020-04-06",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 174,
+      "title": "Penduduk Berumur 15 Tahun ke Atas yang Termasuk Angkatan Kerja Menurut Pendidikan Tertinggi yang Ditamatkan di Wilayah Perdesaan di Kalimantan Barat (Februari), 2015-2019",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2020-04-06",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 176,
+      "title": "Penduduk Laki-laki Berumur 15 Tahun ke Atas yang Termasuk Angkatan Kerja Menurut Pendidikan Tertinggi yang Ditamatkan di Kalimantan Barat (Februari), 2015-2019",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2020-04-06",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 177,
+      "title": "Penduduk Laki-laki Berumur 15 Tahun ke Atas yang Termasuk Angkatan Kerja Menurut Pendidikan Tertinggi yang Ditamatkan di Kalimantan Barat (Februari), 2015-2019",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2020-04-06",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 178,
+      "title": "Penduduk Laki-laki Berumur 15 Tahun ke Atas yang Termasuk Angkatan Kerja Menurut Pendidikan Tertinggi yang Ditamatkan di Kalimantan Barat (Februari), 2015-2019",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2020-04-06",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 179,
+      "title": "Penduduk Perempuan Berumur 15 Tahun ke Atas yang Termasuk Angkatan Kerja Menurut Pendidikan Tertinggi yang Ditamatkan di Kalimantan Barat (Februari), 2015-2019",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2020-04-06",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 180,
+      "title": "Penduduk Perempuan Berumur 15 Tahun ke Atas yang Termasuk Angkatan Kerja Menurut Pendidikan Tertinggi yang Ditamatkan di Kalimantan Barat (Februari), 2015-2019",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2020-04-06",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 181,
+      "title": "Penduduk Berumur 15 Tahun ke Atas yang Termasuk Angkatan Kerja Menurut Pendidikan Tertinggi yang Ditamatkan di Kalimantan Barat (Agustus), 2015-2021",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2022-07-14",
+      "size": "0.07 MB"
+    },
+    {
+      "table_id": 182,
+      "title": "Penduduk Berumur 15 Tahun ke Atas (Laki-laki + Perempuan) yang Termasuk Angkatan Kerja Menurut Pendidikan Tertinggi yang Ditamatkan di Kalimantan Barat (Agustus), 2015-2021",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2022-07-14",
+      "size": "0.07 MB"
+    },
+    {
+      "table_id": 183,
+      "title": "Penduduk Berumur 15 Tahun ke Atas yang Termasuk Angkatan Kerja (Perkotaan + Perdesaan) Menurut Pendidikan Tertinggi yang Ditamatkan di Kalimantan Barat (Agustus), 2015-2021",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2022-07-18",
+      "size": "0.07 MB"
+    },
+    {
+      "table_id": 184,
+      "title": "Penduduk Berumur 15 Tahun ke Atas yang Termasuk Angkatan Kerja Menurut Pendidikan Tertinggi yang Ditamatkan di Wilayah Perkotaan di Kalimantan Barat (Agustus), 2015-2021",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2022-07-14",
+      "size": "0.06 MB"
+    },
+    {
+      "table_id": 185,
+      "title": "Penduduk Berumur 15 Tahun ke Atas yang Termasuk Angkatan Kerja Menurut Pendidikan Tertinggi yang Ditamatkan di Wilayah Perkotaan di Kalimantan Barat (Agustus), 2015-2021",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2022-07-18",
+      "size": "0.06 MB"
+    },
+    {
+      "table_id": 186,
+      "title": "Penduduk Berumur 15 Tahun ke Atas yang Termasuk Angkatan Kerja Menurut Pendidikan Tertinggi yang Ditamatkan di Wilayah Perdesaan di Kalimantan Barat (Agustus), 2015-2021",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2022-07-14",
+      "size": "0.06 MB"
+    },
+    {
+      "table_id": 188,
+      "title": "Penduduk Laki-laki Berumur 15 Tahun ke Atas yang Termasuk Angkatan Kerja Menurut Pendidikan Tertinggi yang Ditamatkan di Kalimantan Barat (Agustus), 2015-2021",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2022-07-14",
+      "size": "0.06 MB"
+    },
+    {
+      "table_id": 189,
+      "title": "Penduduk Laki-laki Berumur 15 Tahun ke Atas yang Termasuk Angkatan Kerja Menurut Pendidikan Tertinggi yang Ditamatkan di Kalimantan Barat (Agustus), 2015-2021",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2022-07-14",
+      "size": "0.06 MB"
+    },
+    {
+      "table_id": 190,
+      "title": "Penduduk Perempuan Berumur 15 Tahun ke Atas yang Termasuk Angkatan Kerja Menurut Pendidikan Tertinggi yang Ditamatkan di Kalimantan Barat (Agustus), 2015-2021",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2022-07-14",
+      "size": "0.06 MB"
+    },
+    {
+      "table_id": 191,
+      "title": "Penduduk Perempuan Berumur 15 Tahun ke Atas yang Termasuk Angkatan Kerja Menurut Pendidikan Tertinggi yang Ditamatkan di Kalimantan Barat (Agustus), 2015-2021",
+      "subj_id": 520,
+      "subj": "Tenaga Kerja",
+      "updt_date": "2022-07-14",
+      "size": "0.06 MB"
+    },
+    {
+      "table_id": 192,
+      "title": "Banyaknya Usaha Mikro dan Kecil menurut Kabupaten/Kota, 2019",
+      "subj_id": 532,
+      "subj": "Statistik Bisnis",
+      "updt_date": "2021-03-16",
+      "size": "0.01 MB"
+    },
+    {
+      "table_id": 194,
+      "title": "Tabel Input-Output Provinsi Kalimantan Barat Transaksi Domestik Atas Dasar Harga Produsen (52 Industri), 2016 (Juta Rupiah)",
+      "subj_id": 531,
+      "subj": "Neraca Ekonomi",
+      "updt_date": "2021-05-31",
+      "size": "0.06 MB"
+    },
+    {
+      "table_id": 195,
+      "title": "Tabel Input-Output Provinsi Kalimantan Barat Transaksi Domestik Atas Dasar Harga Produsen (17 Lapangan Usaha), 2016 (Juta Rupiah)",
+      "subj_id": 531,
+      "subj": "Neraca Ekonomi",
+      "updt_date": "2021-05-31",
+      "size": "0.02 MB"
+    },
+    {
+      "table_id": 196,
+      "title": "Indeks Daya Penyebaran dan Indeks Derajat Kepekaan Provinsi Kalimantan Barat Menurut 52 Industri, 2016",
+      "subj_id": 531,
+      "subj": "Neraca Ekonomi",
+      "updt_date": "2021-05-31",
+      "size": "0.01 MB"
+    },
+    {
+      "table_id": 197,
+      "title": "Indeks Daya Penyebaran dan Indeks Derajat Kepekaan Provinsi Kalimantan Barat Menurut 17 Lapangan Usaha, 2016",
+      "subj_id": 531,
+      "subj": "Neraca Ekonomi",
+      "updt_date": "2021-05-31",
+      "size": "0.01 MB"
+    },
+    {
+      "table_id": 198,
+      "title": "Nilai Ekspor dan Impor 2010-2020 (US $)",
+      "subj_id": 535,
+      "subj": "Perdagangan Internasional dan Neraca Pembayaran",
+      "updt_date": "2021-07-15",
+      "size": "0.03 MB"
+    },
+    {
+      "table_id": 199,
+      "title": "Volume Ekspor Menurut Negara Tujuan Utama (Kg), 2010-2021",
+      "subj_id": 535,
+      "subj": "Perdagangan Internasional dan Neraca Pembayaran",
+      "updt_date": "2022-07-01",
+      "size": "0.06 MB"
+    }
+  ],
+  "subject": [
+    {
+      "sub_id": 2,
+      "title": "Komunikasi",
+      "subcat_id": 2,
+      "subcat": "Ekonomi dan Perdagangan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 3,
+      "title": "Inflasi",
+      "subcat_id": 2,
+      "subcat": "Ekonomi dan Perdagangan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 4,
+      "title": "Konstruksi",
+      "subcat_id": 2,
+      "subcat": "Ekonomi dan Perdagangan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 5,
+      "title": "Konsumsi dan Pengeluaran",
+      "subcat_id": 1,
+      "subcat": "Sosial dan Kependudukan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 6,
+      "title": "Tenaga Kerja",
+      "subcat_id": 1,
+      "subcat": "Sosial dan Kependudukan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 7,
+      "title": "Energi",
+      "subcat_id": 2,
+      "subcat": "Ekonomi dan Perdagangan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 8,
+      "title": "Ekspor-Impor",
+      "subcat_id": 2,
+      "subcat": "Ekonomi dan Perdagangan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 9,
+      "title": "Industri Mikro dan Kecil",
+      "subcat_id": 2,
+      "subcat": "Ekonomi dan Perdagangan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 12,
+      "title": "Kependudukan",
+      "subcat_id": 1,
+      "subcat": "Sosial dan Kependudukan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 13,
+      "title": "Keuangan",
+      "subcat_id": 2,
+      "subcat": "Ekonomi dan Perdagangan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 16,
+      "title": "Pariwisata",
+      "subcat_id": 2,
+      "subcat": "Ekonomi dan Perdagangan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 17,
+      "title": "Transportasi",
+      "subcat_id": 2,
+      "subcat": "Ekonomi dan Perdagangan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 22,
+      "title": "Nilai Tukar Petani",
+      "subcat_id": 2,
+      "subcat": "Ekonomi dan Perdagangan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 23,
+      "title": "Kemiskinan",
+      "subcat_id": 1,
+      "subcat": "Sosial dan Kependudukan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 25,
+      "title": "ITB-ITK",
+      "subcat_id": 2,
+      "subcat": "Ekonomi dan Perdagangan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 26,
+      "title": "Indeks Pembangunan Manusia",
+      "subcat_id": 1,
+      "subcat": "Sosial dan Kependudukan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 27,
+      "title": "Sosial Budaya",
+      "subcat_id": 1,
+      "subcat": "Sosial dan Kependudukan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 28,
+      "title": "Pendidikan",
+      "subcat_id": 1,
+      "subcat": "Sosial dan Kependudukan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 29,
+      "title": "Perumahan",
+      "subcat_id": 1,
+      "subcat": "Sosial dan Kependudukan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 30,
+      "title": "Kesehatan",
+      "subcat_id": 1,
+      "subcat": "Sosial dan Kependudukan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 34,
+      "title": "Politik dan Keamanan",
+      "subcat_id": 1,
+      "subcat": "Sosial dan Kependudukan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 35,
+      "title": "Usaha Mikro Kecil",
+      "subcat_id": 2,
+      "subcat": "Ekonomi dan Perdagangan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 40,
+      "title": "Gender",
+      "subcat_id": 1,
+      "subcat": "Sosial dan Kependudukan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 52,
+      "title": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+      "subcat_id": 2,
+      "subcat": "Ekonomi dan Perdagangan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 53,
+      "title": "Tanaman Pangan",
+      "subcat_id": 3,
+      "subcat": "Pertanian dan Pertambangan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 101,
+      "title": "Pemerintahan",
+      "subcat_id": 1,
+      "subcat": "Sosial dan Kependudukan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 105,
+      "title": "Input output",
+      "subcat_id": 2,
+      "subcat": "Ekonomi dan Perdagangan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 151,
+      "title": "Iklim",
+      "subcat_id": 1,
+      "subcat": "Sosial dan Kependudukan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 152,
+      "title": "Lingkungan Hidup",
+      "subcat_id": 1,
+      "subcat": "Sosial dan Kependudukan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 153,
+      "title": "Geografi",
+      "subcat_id": 1,
+      "subcat": "Sosial dan Kependudukan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 154,
+      "title": "Industri Besar dan Sedang",
+      "subcat_id": 2,
+      "subcat": "Ekonomi dan Perdagangan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 156,
+      "title": "Produk Domestik Regional Bruto (Pengeluaran)",
+      "subcat_id": 2,
+      "subcat": "Ekonomi dan Perdagangan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 157,
+      "title": "Potensi Desa",
+      "subcat_id": 1,
+      "subcat": "Sosial dan Kependudukan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 159,
+      "title": "Hortikultura",
+      "subcat_id": 3,
+      "subcat": "Pertanian dan Pertambangan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 160,
+      "title": "Perikanan",
+      "subcat_id": 3,
+      "subcat": "Pertanian dan Pertambangan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 161,
+      "title": "Perkebunan",
+      "subcat_id": 3,
+      "subcat": "Pertanian dan Pertambangan",
+      "ntabel": null
+    },
+    {
+      "sub_id": 163,
+      "title": "Peternakan",
+      "subcat_id": 3,
+      "subcat": "Pertanian dan Pertambangan",
+      "ntabel": null
+    }
+  ]
+}

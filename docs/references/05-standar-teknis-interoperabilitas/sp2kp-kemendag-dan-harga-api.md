@@ -56,6 +56,10 @@ Uji tarik ke `/trx/harga-harian?skip=0&take=50&tanggal_start=2026-12-01&tanggal_
 | **Cabai Rawit Merah** | `65.000` | HAP Konsumen **Rp 40.000–57.000** (`Perbadan 12/2024`) | Menembus batas atas HAP (`+Rp 8.000`). |
 | **Gula Pasir Curah** | `18.500` | HAP Konsumen **Rp 17.500** (`Perbadan 12/2024`) | Di atas HAP nasional (`+Rp 1.000`). |
 
+
+> [!WARNING]
+> **Status bukti acuan.** Angka HAP cabai, bawang merah, dan gula pada tabel di atas **terverifikasi** dari lampiran `Perbadan 12/2024` yang terarsip. Angka HET beras Zona 2 (`Kepka Bapanas 299/2025`) **belum diarsipkan** dan berasal dari dokumen riset sekunder repo `harga`. Lihat berkas data terverifikasi [`het-hap-acuan.json`](het-hap-acuan.json).
+
 ---
 
 ## 3. Arsitektur Repositori `ihkaru/harga` & `ihkaru/harga-front` (TPID Intelligence Core Mempawah)
@@ -77,7 +81,7 @@ flowchart LR
 ### Komponen & Kontrak Endpoint Kunci (`routes/api.php`)
 - **Sinkronisasi Otomatis (`app/Console/Commands/UpdateSp2kpData.php` & `SP2KPService.php`):** Menarik `/trx/harga-harian` khusus `pasar_id=517` (`config/tpid.php`: `TPID_REGION_ID='mempawah'`, `TPID_DISTRICT='Mempawah Hilir'`), mencocokkan nama varian ke tabel `komoditas`, dan menulis indeks harian/mingguan/bulanan ke `hargas`.
 - **Analitik Statistik & Konteks Cuaca (`TpidReportService.php` & `WeatherService.php`):** Menghitung perubahan harga 1 hari / 7 hari / 30 hari, rata-rata/min/max 90 hari, `sample_standard_deviation`, *Coefficient of Variation* (`cv_percentage`), `volatility_index` terhadap ambang dinamis komoditas, serta memadukan ringkasan curah hujan & hari kering (`precip < 1 mm`) untuk sentra sekitar Kalbar (Singkawang, Sambas, Pontianak, Sanggau).
-- **Kalibrasi Regulasi (`HETService.php` & `het.csv`):** Menyamakan unit harga dengan ambang **Kepka Bapanas 299/2025** (Beras Zona 2), **Perbadan 12/2024** (HAP), dan **Permendag 18/2024** (Minyakita).
+- **Kalibrasi Regulasi (`HETService.php` & `het.csv`):** Menyamakan unit harga dengan ambang **Kepka Bapanas 299/2025** (Beras Zona 2), **Perbadan 12/2024** (HAP), dan nilai HET Minyakita (bersumber sekunder, penetapan Menteri belum diarsipkan). Hanya `Perbadan 12/2024` yang terarsip di repo ini.
 - **Endpoint Analitik Publik & AI Callback:** `GET /api/komoditas`, `GET /api/komoditas/{id}`, `GET /api/update_komoditas`, `GET /api/tpid/report/top-movers`, `GET /api/tpid/report/komoditas/{id}`, `GET /api/tpid/report/full`, `GET|POST /api/analisis-harga`, dan `POST /api/analysis-feedback`.
 
 ---

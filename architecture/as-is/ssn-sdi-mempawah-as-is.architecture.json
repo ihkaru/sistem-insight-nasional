@@ -468,7 +468,7 @@
       "unique-id": "data-aturan-het-hap",
       "node-type": "data-asset",
       "name": "Acuan Regulasi HET HAP dan Referensi KBKI COICOP-10",
-      "description": "Matriks batas atas HET Beras Zona 2 Kalbar (Kepka Bapanas 299/2025), HET Minyakita (Permendag 18/2024), HAP 9 komoditas pangan (Perbadan 12/2024 dan 6/2024), serta tabel crosswalk KBKI/COICOP-10 SP2KP ke IPH/SBH dan KBLI SE2026."
+      "description": "Matriks batas atas HET Beras Zona 2 Kalbar (Kepka Bapanas 299/2025), mekanisme HET Minyakita (Permendag 18/2024 Pasal 10, nilai ditetapkan Menteri secara terpisah dan belum diarsipkan), HAP 7 komoditas pangan (Perbadan 12/2024), serta tabel crosswalk KBKI/COICOP-10 SP2KP ke IPH/SBH dan KBLI SE2026."
     },
     {
       "unique-id": "sys-sipd-perencanaan-keuangan",
@@ -486,7 +486,37 @@
       "unique-id": "data-peta-kegiatan-rutin",
       "node-type": "data-asset",
       "name": "Peta Kegiatan Rutin dan Titik Tunggangan Mempawah",
-      "description": "Dokumen terkurasi 7 kegiatan rutin (rapat TPID, Renja dan RKPD, pembinaan PSS dan EPSS, LPPD dan LKPJ, Forum SDI, KUA-PPAS dan APBD, APBD Perubahan) beserta tenggat bersumber teks peraturan, Ride Score, dan jendela tunggangan Jan sampai Mar 2027."
+      "description": "Dokumen terkurasi 8 kegiatan rutin (rapat TPID, Renja dan RKPD, pembinaan PSS dan EPSS, SAKIP LPPD dan LKPJ, Forum SDI, KUA-PPAS dan APBD, APBD Perubahan, RKP Desa) beserta tenggat bersumber teks peraturan, Ride Score, dan jendela tunggangan Jan sampai Mar 2027."
+    },
+    {
+      "unique-id": "data-kalender-tenggat",
+      "node-type": "data-asset",
+      "name": "Kalender Tenggat dan Tanggal Penting",
+      "description": "Sumber kebenaran JSON tenggat siklus daerah, RKP Desa, SAKIP, target RPJMD, SP2KP dan TPID, pola rilis BPS, dan horizon hukum. Setiap tenggat berbukti kutipan verbatim yang dicek otomatis dan Markdown turunannya dibangkitkan, bukan diketik."
+    },
+    {
+      "unique-id": "data-lembar-bahan-tpid",
+      "node-type": "data-asset",
+      "name": "Lembar Bahan TPID Mingguan",
+      "description": "Keluaran MVI pertama: perbandingan harga pasar SP2KP terhadap acuan HAP dan HET serta perubahan 7 hari terakhir, siap dibawa ke rapat TPID yang sudah terjadwal. Belum divalidasi petugas."
+    },
+    {
+      "unique-id": "sys-slice-tpid-weekly-brief",
+      "node-type": "system",
+      "name": "Slice tpid-weekly-brief (Bun TypeScript)",
+      "description": "Slice kode pertama (src/features/tpid-weekly-brief): menarik harga publik SP2KP, memproyeksikan hanya field yang diizinkan sehingga identitas petugas tidak terbawa, lalu menghasilkan lembar bahan. Diuji dengan bun test."
+    },
+    {
+      "unique-id": "sys-slice-bps-webapi-catalog",
+      "node-type": "system",
+      "name": "Slice bps-webapi-catalog (Bun TypeScript)",
+      "description": "Slice kode (src/features/bps-webapi-catalog): menarik katalog variabel, tabel statis, dan subjek WebAPI BPS dengan backoff saat dibatasi laju. Kunci hanya dibaca dari environment dan ada penjaga yang menolak menulis keluaran bila memuat kunci."
+    },
+    {
+      "unique-id": "data-katalog-webapi-bps",
+      "node-type": "data-asset",
+      "name": "Katalog WebAPI BPS Domain 6104 dan 6100",
+      "description": "Katalog variabel, tabel statis, dan subjek WebAPI BPS untuk Kabupaten Mempawah dan Provinsi Kalimantan Barat tanpa URL unduhan bertoken."
     },
     {
       "unique-id": "eco-mempawah-as-is",
@@ -510,7 +540,10 @@
             "data-wilkerstat-mempawah-2026",
             "sys-tpid-harga-mempawah",
             "data-aturan-het-hap",
-            "data-peta-kegiatan-rutin"
+            "data-peta-kegiatan-rutin",
+            "data-kalender-tenggat",
+            "data-lembar-bahan-tpid",
+            "data-katalog-webapi-bps"
           ]
         }
       }
@@ -970,6 +1003,100 @@
           "nodes": ["data-peta-kegiatan-rutin", "actor-bapperida-mempawah"]
         }
       }
+    },
+    {
+      "unique-id": "rel-sp2kp-feeds-brief-slice",
+      "description": "Slice menarik JSON publik /trx/harga-harian untuk pasar_id 517 dan membuang field identitas petugas lewat proyeksi whitelist",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "sys-sp2kp-kemendag",
+            "interfaces": ["if-sp2kp-api-public"]
+          },
+          "destination": {
+            "node": "sys-slice-tpid-weekly-brief"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-het-hap-feeds-brief-slice",
+      "description": "Slice memuat acuan HAP dan HET dari berkas het-hap-acuan.json yang kutipan buktinya diverifikasi otomatis",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "data-aturan-het-hap"
+          },
+          "destination": {
+            "node": "sys-slice-tpid-weekly-brief"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-brief-slice-produces-lembar",
+      "description": "Slice menghasilkan lembar bahan Markdown dengan batasan metodologi dicantumkan di dalam lembar",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "sys-slice-tpid-weekly-brief"
+          },
+          "destination": {
+            "node": "data-lembar-bahan-tpid"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-tpid-reads-lembar",
+      "description": "TPID membaca lembar pada rapat yang sudah terjadwal tanpa portal, form, atau rapat baru",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-tpid-mempawah",
+          "nodes": ["data-lembar-bahan-tpid"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-webapi-bps-feeds-catalog-slice",
+      "description": "Slice menarik katalog var, statictable, dan subject domain 6104 dan 6100 dengan backoff saat HTTP 429. Kunci disuntikkan lewat secret manager dan tidak pernah ditulis",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "sys-webapi-bps",
+            "interfaces": ["if-webapi-bps-rest"]
+          },
+          "destination": {
+            "node": "sys-slice-bps-webapi-catalog"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-catalog-slice-produces-katalog",
+      "description": "Slice menulis katalog terproyeksi yang diurutkan berdasarkan ID sehingga hasilnya deterministik",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "sys-slice-bps-webapi-catalog"
+          },
+          "destination": {
+            "node": "data-katalog-webapi-bps"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-bps-maintains-kalender",
+      "description": "BPS Mempawah memelihara kalender tenggat bersama Bapperida agar bahan insight disiapkan sebelum tenggat",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-bps-mempawah",
+          "nodes": ["data-kalender-tenggat", "actor-bapperida-mempawah"]
+        }
+      }
     }
   ],
   "flows": [
@@ -1140,6 +1267,33 @@
           "relationship-unique-id": "rel-bps-maintains-routine-ride-map",
           "sequence-number": 7,
           "description": "BPS Mempawah dan Bapperida menjaga peta kegiatan rutin agar insight menempel pada tiap tahap siklus (EA-09)"
+        }
+      ]
+    },
+    {
+      "unique-id": "flow-as-is-lembar-bahan-tpid",
+      "name": "Alur As-Is Lembar Bahan TPID Mingguan (MVI Pertama)",
+      "description": "Alur pembuatan lembar bahan TPID dari data publik SP2KP dan acuan HAP atau HET yang terverifikasi, tanpa portal atau rapat baru.",
+      "transitions": [
+        {
+          "relationship-unique-id": "rel-sp2kp-feeds-brief-slice",
+          "sequence-number": 1,
+          "description": "Slice menarik harga pasar_id 517 dan membuang identitas petugas"
+        },
+        {
+          "relationship-unique-id": "rel-het-hap-feeds-brief-slice",
+          "sequence-number": 2,
+          "description": "Slice memuat acuan HAP dan HET beserta status buktinya"
+        },
+        {
+          "relationship-unique-id": "rel-brief-slice-produces-lembar",
+          "sequence-number": 3,
+          "description": "Slice menandai varian di atas acuan dan lonjakan 5% atau lebih dalam 7 hari"
+        },
+        {
+          "relationship-unique-id": "rel-tpid-reads-lembar",
+          "sequence-number": 4,
+          "description": "TPID membahas lembar pada rapat yang sudah terjadwal"
         }
       ]
     }

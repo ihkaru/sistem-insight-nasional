@@ -12,6 +12,7 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS_DIR))
 
 from check_repo_drift import run_all_checks
+from lib.calendar_render import render_markdown
 
 
 def _seed_minimal_valid_repo(root: Path) -> None:
@@ -53,6 +54,30 @@ def _seed_minimal_valid_repo(root: Path) -> None:
         json.dumps({"actors": []}), encoding="utf-8"
     )
     (root / "docs" / "references" / "00-index" / "context-source-catalog.md").write_text("# Catalog\n", encoding="utf-8")
+    seed_calendar(root, [])
+
+
+def seed_calendar(root: Path, events: list[dict]) -> dict:
+    """Write a calendar JSON plus its freshly rendered Markdown into a fixture repo."""
+    index = root / "docs" / "references" / "00-index"
+    index.mkdir(parents=True, exist_ok=True)
+    data = {
+        "schema_version": "1.0.0",
+        "last_verified": "2026-12-04",
+        "week_convention": "Minggu ke-N = tanggal 7(N-1)+1 sampai 7N.",
+        "verification_levels": {"hipotesis": "perkiraan"},
+        "events": events,
+    }
+    (index / "kalender-tenggat.json").write_text(json.dumps(data), encoding="utf-8")
+    peta = root / "docs" / "references" / "03-kabupaten-kota" / "61.02-mempawah" / "kegiatan-rutin"
+    peta.mkdir(parents=True, exist_ok=True)
+    (peta / "peta-kegiatan-rutin-tunggangan.md").write_text("# Peta\n", encoding="utf-8")
+    try:
+        rendered = render_markdown(root, data)
+    except (KeyError, ValueError):  # deliberately invalid events cannot be rendered
+        rendered = ""
+    (index / "kalender-tenggat.md").write_text(rendered, encoding="utf-8")
+    return data
 
 
 class RepoGovernanceTest(unittest.TestCase):

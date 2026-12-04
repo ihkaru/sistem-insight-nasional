@@ -1,0 +1,105 @@
+{
+  "description": "Konfigurasi pengawas eksternal (butuh jaringan, tidak dijalankan di pre-commit). Dibaca oleh watch_external.py.",
+  "sp2kp": {
+    "base_url": "https://api-sp2kp.kemendag.go.id",
+    "pii_keys": [
+      "creator",
+      "created_by_user",
+      "verifikasi_1_by_user",
+      "verifikasi_2_by_user"
+    ],
+    "endpoints": [
+      {
+        "id": "waktu-server",
+        "path": "/master/api/waktu-server",
+        "expect_status": 200,
+        "row_keys": []
+      },
+      {
+        "id": "variant",
+        "path": "/master/api/variant?take=3&skip=0",
+        "expect_status": 200,
+        "row_keys": [
+          "id",
+          "nama",
+          "kode_kbki",
+          "coicop_7",
+          "coicop_10",
+          "harga_min",
+          "harga_max"
+        ]
+      },
+      {
+        "id": "pasar-kalbar",
+        "path": "/master/api/pasar?kode_provinsi=61&take=100&skip=0",
+        "expect_status": 200,
+        "row_keys": [
+          "id",
+          "kode",
+          "nama",
+          "kode_kab_kota",
+          "lat",
+          "lon"
+        ],
+        "must_contain": {
+          "id": 517,
+          "kode": 6102001
+        }
+      },
+      {
+        "id": "harga-harian",
+        "path": "/trx/harga-harian?skip=0&take=1&tanggal_start={today-14d}&tanggal_end={today}&tipe_komoditas_id=1&pasar_id=517",
+        "expect_status": 200,
+        "row_keys": [
+          "tanggal",
+          "harga",
+          "variant_id",
+          "pasar_id",
+          "status_verifikasi_1",
+          "status_verifikasi_2"
+        ]
+      },
+      {
+        "id": "average-price-public",
+        "path": "/report/api/average-price-public",
+        "expect_status": 200,
+        "row_keys": [
+          "harga",
+          "harga_provinsi",
+          "harga_nasional"
+        ]
+      },
+      {
+        "id": "provinsi-protected",
+        "path": "/master/api/provinsi",
+        "expect_status": 401,
+        "row_keys": []
+      },
+      {
+        "id": "average-price-protected",
+        "path": "/report/api/average-price",
+        "expect_status": 401,
+        "row_keys": []
+      }
+    ]
+  },
+  "regulations": {
+    "search_url": "https://peraturan.bpk.go.id/Search?keywords={keywords}",
+    "watchlist": [
+      {
+        "id": "permendagri-17-2026-apbd-2027",
+        "keywords": "Permendagri Nomor 17 Tahun 2026 APBD 2027",
+        "slug_regex": "permendagri-no-17-tahun-2026",
+        "expected": "absent",
+        "why": "Pedoman APBD TA 2027; belum ada di BPK saat verifikasi 2026-12-04"
+      },
+      {
+        "id": "permendagri-114-2014-desa",
+        "keywords": "Permendagri Nomor 114 Tahun 2014 Pedoman Pembangunan Desa",
+        "slug_regex": "permendagri-no-114-tahun-2014",
+        "expected": "absent",
+        "why": "Dasar Musdes lama. Pencarian BPK belum menemukan; penggantinya Permendesa PDTT 21/2020 sudah diarsipkan"
+      }
+    ]
+  }
+}

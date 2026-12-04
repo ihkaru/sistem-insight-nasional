@@ -30,5 +30,33 @@ jobs:
       - name: Run governance unit tests
         run: bun run check:governance:test
 
+      - name: Run slice unit tests
+        run: bun test
+
       - name: Run FINOS CALM validation and anti-drift checks
         run: bun run check:all
+
+  diagrams-gate:
+    name: CALM docs and SVG diagrams match the model
+    runs-on: ubuntu-latest
+    # Needs a browser. Not yet proven green on CI, so it reports without blocking until its first green run.
+    continue-on-error: true
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Check exported diagrams against the model
+        run: bun run check:diagrams
