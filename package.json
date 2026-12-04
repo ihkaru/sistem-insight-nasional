@@ -21,7 +21,9 @@
     "prepare": "git config core.hooksPath .githooks || true",
     "test": "bun test",
     "brief:tpid": "bun run src/features/tpid-weekly-brief/cli.ts",
-    "bps:catalog": "bun run src/features/bps-webapi-catalog/cli.ts"
+    "bps:catalog": "bun run src/features/bps-webapi-catalog/cli.ts",
+    "dossier:generate": "bun run src/features/indicator-dossier/cli.ts generate",
+    "dossier:check": "bun run src/features/indicator-dossier/cli.ts check"
   },
   "devDependencies": {
     "@finos/calm-cli": "^1.74.4",

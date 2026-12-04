@@ -9,6 +9,7 @@ Guards against:
    calendar, derived-number, evidence, Mermaid-safety, skill-mirror, and guard-registry checks.
 5. Guard script regressions (unit tests run only when guard scripts are staged)
 6. Slice code regressions (`bun test` runs only when src/ is staged)
+7. Stale indicator dossiers (`bun run dossier:check` runs only when dossier, RPJMD table, WebAPI catalog, or the slice is staged)
 
 Only offline, clock-free checks belong here. Network- and clock-dependent checks are in the scheduled workflow.
 See docs/architecture/04-penjagaan-deterministik.md.
@@ -30,6 +31,12 @@ from lib.portability_and_calm import LEAK_PATTERNS, SECRET_PATTERNS, TEXT_EXTS
 MAX_FILE_BYTES = 25 * 1024 * 1024  # 25 MB hard cap per staged file
 GOVERNANCE_PREFIXES = ("GEMINI.md", "AGENTS.md", "README.md", "package.json", "docs/", ".agents/", ".claude/", ".github/", ".githooks/")
 SRC_PREFIX = "src/"
+DOSSIER_PREFIXES = (
+    "docs/references/03-kabupaten-kota/61.02-mempawah/dosier-indikator/",
+    "docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/rpjmd-2025-2029-target-indikator-kem-ppkf.md",
+    "docs/references/05-standar-teknis-interoperabilitas/webapi-bps-katalog-6104.json",
+    "src/features/indicator-dossier/",
+)
 GUARD_SCRIPT_PREFIXES = (".agents/skills/repo-governance/scripts/", ".claude/skills/repo-governance/scripts/")
 SKIP_SCAN_PREFIXES = (
     "docs/architecture/as-is-generated/",
@@ -60,6 +67,7 @@ def main() -> int:
     need_calm = False
     need_guard_tests = False
     need_src_tests = False
+    need_dossier = False
 
     for rel in files:
         path = ROOT / rel
@@ -90,6 +98,8 @@ def main() -> int:
             need_guard_tests = True
         if rel.startswith(SRC_PREFIX):
             need_src_tests = True
+        if rel.startswith(DOSSIER_PREFIXES):
+            need_dossier = True
         if rel.startswith(GOVERNANCE_PREFIXES):
             need_gov = True
         if rel.startswith("architecture/"):
@@ -118,6 +128,11 @@ def main() -> int:
 
     if need_src_tests:
         rc = subprocess.run(["bun", "test"], cwd=ROOT, check=False).returncode
+        if rc != 0:
+            return rc
+
+    if need_dossier:
+        rc = subprocess.run(["bun", "run", "dossier:check"], cwd=ROOT, check=False).returncode
         if rc != 0:
             return rc
 

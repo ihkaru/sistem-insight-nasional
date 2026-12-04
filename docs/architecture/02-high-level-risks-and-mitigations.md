@@ -22,6 +22,10 @@ Dokumen ini mengidentifikasi risiko-risiko strategis, hukum, metodologis, teknis
 | `RISK-12` | Akuntabilitas Dampak | Gagal membuktikan dampak terukur sistem terhadap skor **IPS EPSS** dan **TPSS SPESIAL** | Tinggi | Sedang | `[AGENT]` Baseline tracking & metrik IPS/TPSS |
 | `RISK-13` | Adopsi / Beban Kerja | Insight berdiri sendiri, tidak menempel pada kegiatan rutin, sehingga dianggap kerja tambahan dan ditinggalkan OPD | Tinggi | Tinggi | `[HYBRID]` Bapperida + BPS + Agent (`EA-09`) |
 | `RISK-14` | Waktu / Siklus | Terlewatnya jendela tenggat siklus (RKPD Jan–Jun, KUA-PPAS Jul–Agu, LPPD/LKPJ Mar) sehingga insight tiba setelah keputusan dikunci | Tinggi | Tinggi | `[AGENT]` Kalender T-minus + MVI sebelum konektor |
+| `RISK-15` | Respons / Reputasi | Pertanyaan mendadak dijawab tanpa persiapan sehingga angka salah, atau sebab disimpulkan tanpa bukti | Tinggi | Sedang | `[HYBRID]` Dosier indikator + protokol 12 jam (`EA-10`) |
+| `RISK-16` | Etika / Privasi | Pra-cek desil menimbulkan kesalahan inklusi atau eksklusi, atau membocorkan data rumah tangga | Tinggi | Sedang | `[HYBRID]` Hanya agregat di enklave, batas sel minimum, status sementara sampai cek lapangan |
+| `RISK-17` | Adopsi / Tata Kelola | OPD takut merilis data yang sulit dijelaskan sehingga umpan balik publik tidak pernah terbentuk | Sedang | Tinggi | `[HYBRID]` Gerbang kesiapan rilis: kartu data, label keandalan, jawaban pertanyaan sulit |
+| `RISK-18` | Sponsor / Politik | Inisiatif bergantung pada satu sponsor pimpinan atau tidak punya sponsor sama sekali | Tinggi | Sedang | `[HUMAN]` Peta sponsor menurut peran, lembar bahan untuk obrolan informal, catatan reaksi |
 
 ---
 
@@ -90,3 +94,21 @@ Dokumen ini mengidentifikasi risiko-risiko strategis, hukum, metodologis, teknis
 - **`RISK-14` — Terlewatnya Jendela Siklus (*Missed Window*):**
   - *Skenario:* Konektor dan dasbor selesai setelah RKPD ditetapkan (Juni) atau KUA-PPAS disepakati (Agustus), sehingga insight tidak dapat mempengaruhi anggaran tahun berikutnya, dan satu siklus penuh terbuang.
   - *Mitigasi:* Jadwalkan mundur (T-minus) dari tenggat pada [`siklus-perencanaan-penganggaran-dan-pelaporan-daerah.md`](../references/01-nasional/regulasi/siklus-perencanaan-penganggaran-dan-pelaporan-daerah.md). Dahulukan **Minimum Viable Insight** manual-assisted untuk jendela terdekat (Jan–Mar 2027), baru bangun konektor yang dibutuhkan MVI tersebut.
+
+### 7. Risiko Respons, Etika Sasaran, Keterbukaan, dan Sponsor
+
+- **`RISK-15` — Jawaban Tak Siap (*Unprepared Answer*):**
+  - *Skenario:* Pimpinan bertanya mengapa indikator meleset, dan jawaban disusun dalam hitungan jam dari ingatan. Angka dikutip tanpa sumber, atau sebab disimpulkan dari satu pembanding.
+  - *Mitigasi:* `EA-10`. Dosier indikator, struktur jawaban baku, aturan "T1 tidak memuat klaim sebab", dan latihan simulasi `PH-0041D` yang mengukur waktu jawab sebagai garis dasar.
+
+- **`RISK-16` — Kesalahan Sasaran Desil (*Targeting Error*):**
+  - *Skenario:* Pencocokan syarat desil dengan program bantuan menyisihkan rumah tangga yang berhak atau memasukkan yang tidak berhak. Data rumah tangga bocor ke luar enklave.
+  - *Mitigasi:* Pilot hanya agregat, dengan batas sel minimum, di enklave BPS (`EA-02`). Keluaran bersifat sementara sampai cek lapangan dan musyawarah selesai. Dasar hukum dan hak akses pemrosesan DTSEN dikonfirmasi lebih dulu (`PH-0041C`).
+
+- **`RISK-17` — Kecemasan Rilis (*Release Anxiety*):**
+  - *Skenario:* OPD menahan data karena tidak tahu cara menjelaskan hasil tak terduga. Tanpa rilis, tidak ada umpan balik, sehingga tata kelola tidak membaik.
+  - *Mitigasi:* Gerbang kesiapan rilis (`PH-0036C`): kartu data, label keandalan A/B/C, jawaban pertanyaan sulit, dan kebijakan revisi. Mulai dari pencegahan, lalu tata kelola.
+
+- **`RISK-18` — Tanpa Sponsor atau Satu Sponsor (*Sponsor Dependency*):**
+  - *Skenario:* Kolaborasi lintas kantor hanya terjadi bila pimpinan menginginkannya. Bila sponsor pindah atau tidak ada, inisiatif berhenti.
+  - *Mitigasi:* Peta sponsor menurut peran, lembar bahan satu halaman untuk obrolan informal, dan catatan reaksi yang dikumpulkan manusia (`PH-0019Q`). Tidak diotomasi: percakapan informal tidak digantikan sistem.

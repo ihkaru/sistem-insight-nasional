@@ -1,0 +1,52 @@
+{
+  "description": "Jangkar hukum bagi tuntutan penjelasan capaian indikator daerah (LKPJ, EPPD, RLPPD). Setiap entri mengutip teks arsip secara verbatim dan dicek otomatis oleh evidence_audit. Dipakai oleh docs/architecture/05-peta-titik-nyeri-dan-arah-nilai.md.",
+  "schema_version": "1.0.0",
+  "last_verified": "2026-12-04",
+  "entries": [
+    {
+      "id": "pp13-2019-pasal16-capaian-dan-permasalahan",
+      "klaim": "Laporan kepala daerah memuat capaian program dan kegiatan beserta permasalahan dan upaya penyelesaiannya.",
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/PP-13-2019-Laporan-dan-Evaluasi-Penyelenggaraan-Pemda.txt",
+        "snippet": "capaian pelaksanaan program dan kegiatan serta permasalahan dan upaya penyelesaian setiap urusan pemerintahan"
+      }
+    },
+    {
+      "id": "pp13-2019-pasal16-tindak-lanjut-dprd",
+      "klaim": "Laporan kepala daerah memuat tindak lanjut rekomendasi DPRD tahun anggaran sebelumnya.",
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/PP-13-2019-Laporan-dan-Evaluasi-Penyelenggaraan-Pemda.txt",
+        "snippet": "tindak lanjut rekomendasi Dewan Perwakilan Ralryat Daerah tahun anggaran sebelumnya"
+      }
+    },
+    {
+      "id": "pp13-2019-pasal31-peringkat-eppd",
+      "klaim": "Menteri menetapkan peringkat kinerja penyelenggaraan pemerintahan daerah secara nasional berdasarkan hasil EPPD, termasuk peringkat kabupaten.",
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/PP-13-2019-Laporan-dan-Evaluasi-Penyelenggaraan-Pemda.txt",
+        "snippet": "Menteri menetapkan peringkat Kinerja Penyelenggaraan Pemerintahan Daerah secara nasional"
+      }
+    },
+    {
+      "id": "pp13-2019-pasal32-gubernur-eppd",
+      "klaim": "Gubernur sebagai wakil pemerintah pusat menyampaikan hasil EPPD kabupaten/kota kepada Menteri.",
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/PP-13-2019-Laporan-dan-Evaluasi-Penyelenggaraan-Pemda.txt",
+        "snippet": "Gubernur sebagai wakil pemerintah pusat menyampaikan hasil EPPD kabupaten/kota kepada Menteri"
+      }
+    },
+    {
+      "id": "pp13-2019-pasal23-rlppd-publik",
+      "klaim": "Kepala daerah wajib memublikasikan RLPPD kepada masyarakat.",
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/PP-13-2019-Laporan-dan-Evaluasi-Penyelenggaraan-Pemda.txt",
+        "snippet": "Kepala daerah wajib memublikasikan RLPPD kepada masyarakat"
+      }
+    }
+  ]
+}

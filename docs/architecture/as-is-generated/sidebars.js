@@ -62,6 +62,11 @@ module.exports = {
                 'nodes/sys-slice-tpid-weekly-brief',
                 'nodes/sys-slice-bps-webapi-catalog',
                 'nodes/data-katalog-webapi-bps',
+                'nodes/actor-gubernur-kalbar',
+                'nodes/data-rpjmd-2025-2029-target',
+                'nodes/data-dosier-indikator',
+                'nodes/data-protokol-respons-cepat',
+                'nodes/sys-slice-indicator-dossier',
                 'nodes/eco-mempawah-as-is'
             ],
         },
@@ -117,6 +122,16 @@ module.exports = {
                 'relationships/rel-tpid-reads-lembar',
                 'relationships/rel-webapi-bps-feeds-catalog-slice',
                 'relationships/rel-catalog-slice-produces-katalog',
+                'relationships/rel-rpjmd-feeds-dossier-slice',
+                'relationships/rel-katalog-feeds-dossier-slice',
+                'relationships/rel-dossier-slice-produces-dosier',
+                'relationships/rel-bps-fills-dosier',
+                'relationships/rel-bps-follows-protokol',
+                'relationships/rel-dprd-requests-accountability',
+                'relationships/rel-kepala-daerah-asks-bps',
+                'relationships/rel-bps-answers-kepala-daerah',
+                'relationships/rel-kepala-daerah-reports-via-gubernur',
+                'relationships/rel-gubernur-submits-eppd',
                 'relationships/rel-bps-maintains-kalender'
             ],
         },
@@ -129,7 +144,8 @@ module.exports = {
                 'flows/flow-as-is-pembinaan-epss-spesial',
                 'flows/flow-as-is-sp2kp-dan-tpid-inflasi',
                 'flows/flow-as-is-siklus-perencanaan-penganggaran-lppd',
-                'flows/flow-as-is-lembar-bahan-tpid'
+                'flows/flow-as-is-lembar-bahan-tpid',
+                'flows/flow-as-is-pertanggungjawaban-indikator'
             ],
         },
     ],

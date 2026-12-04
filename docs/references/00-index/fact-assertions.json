@@ -115,9 +115,35 @@
       "file": "architecture/as-is/ssn-sdi-mempawah-as-is.architecture.json",
       "pattern": "Dokumen terkurasi (\\d+) kegiatan rutin",
       "fact": "peta.rows"
+    },
+    {
+      "file": "docs/architecture/05-peta-titik-nyeri-dan-arah-nilai.md",
+      "pattern": "pada \\*\\*(\\d+) dari \\d+\\*\\* indikator",
+      "fact": "rpjmd.bps_pengampu"
+    },
+    {
+      "file": "docs/architecture/05-peta-titik-nyeri-dan-arah-nilai.md",
+      "pattern": "pada \\*\\*\\d+ dari (\\d+)\\*\\* indikator",
+      "fact": "rpjmd.indicators"
+    },
+    {
+      "file": "docs/references/03-kabupaten-kota/61.02-mempawah/dosier-indikator/README.md",
+      "pattern": "Total \\*\\*(\\d+)\\*\\* indikator",
+      "fact": "dossier.files"
+    },
+    {
+      "file": "docs/references/03-kabupaten-kota/61.02-mempawah/dosier-indikator/README.md",
+      "pattern": "Total \\*\\*(\\d+)\\*\\* indikator",
+      "fact": "rpjmd.indicators"
+    },
+    {
+      "file": "docs/references/03-kabupaten-kota/61.02-mempawah/dosier-indikator/README.md",
+      "pattern": "pada \\*\\*(\\d+)\\*\\* indikator",
+      "fact": "rpjmd.bps_pengampu"
     }
   ],
   "evidence_json": [
-    "docs/references/05-standar-teknis-interoperabilitas/het-hap-acuan.json"
+    "docs/references/05-standar-teknis-interoperabilitas/het-hap-acuan.json",
+    "docs/references/01-nasional/regulasi/jangkar-hukum-pertanggungjawaban-indikator.json"
   ]
 }

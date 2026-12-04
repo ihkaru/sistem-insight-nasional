@@ -1,6 +1,6 @@
 # Prinsip Arsitektur Enterprise (*Enterprise Architecture Principles*)
 
-Dokumen ini menetapkan **9 Prinsip Arsitektur Enterprise** (disusun mengikuti struktur **TOGAF ADM**: *Statement, Rationale, Implications* serta selaras dengan **UN Fundamental Principles of Official Statistics**, **Arsitektur SPBE Nasional Perpres No. 132/2022**, **UU Satu Data Indonesia**, dan **UU No. 27/2022 tentang PDP**). Seluruh desain model CALM (As-Is maupun To-Be) dan implementasi kode wajib tunduk pada prinsip-prinsip ini.
+Dokumen ini menetapkan **10 Prinsip Arsitektur Enterprise** (disusun mengikuti struktur **TOGAF ADM**: *Statement, Rationale, Implications* serta selaras dengan **UN Fundamental Principles of Official Statistics**, **Arsitektur SPBE Nasional Perpres No. 132/2022**, **UU Satu Data Indonesia**, dan **UU No. 27/2022 tentang PDP**). Seluruh desain model CALM (As-Is maupun To-Be) dan implementasi kode wajib tunduk pada prinsip-prinsip ini.
 
 ---
 
@@ -17,6 +17,7 @@ Dokumen ini menetapkan **9 Prinsip Arsitektur Enterprise** (disusun mengikuti st
 | `EA-07` | Pengembalian Nilai Terukur ke Produsen Data | *Virtuous cycle* Insight -> perbaikan GSBPM -> kenaikan EPSS/TPSS |
 | `EA-08` | *Architecture-as-Code* & Verifikasi Berbasis Bukti | FINOS CALM Guardrails (`calm validate --strict`) sebelum coding |
 | `EA-09` | *Sekali Dayung*: Tunggangi Kegiatan Rutin, Biaya Marginal Mendekati Nol | Setiap keluaran menempel pada kegiatan wajib berjadwal dan menjawab minimal dua sasaran |
+| `EA-10` | *Siap Ditanya*: Jawaban Disiapkan Sebelum Pertanyaan Datang | Indikator yang pasti ditanyakan pimpinan punya dosier, label keandalan, dan jawaban standar |
 
 ---
 
@@ -72,3 +73,11 @@ Dokumen ini menetapkan **9 Prinsip Arsitektur Enterprise** (disusun mengikuti st
   - Dilarang: portal atau aplikasi baru, rapat khusus untuk menyajikan insight, form input baru bagi OPD, dan konektor penuh tanpa konsumen yang punya tenggat.
   - Urutan pembangunan mengikuti tenggat konsumen, bukan kelengkapan arsitektur.
   - Biaya diukur sebagai jam-orang tambahan per OPD per siklus (target `<= 1` jam review; **belum terukur**, diukur lewat `PH-0019H`).
+
+### `EA-10`: *Siap Ditanya* (Jawaban Disiapkan Sebelum Pertanyaan Datang)
+- **Statement:** Untuk setiap indikator yang pasti ditanyakan pimpinan, DPRD, atau Gubernur (target RPJMD, inflasi, kemiskinan, pengangguran), sistem menyimpan **dosier** yang berisi cara indikator diukur, ketidakpastiannya, faktor pengaruh, dan jawaban standar, sehingga jawaban cepat tidak bergantung pada ingatan satu orang.
+- **Rationale:** Tuntutan penjelasan capaian indikator punya pijakan hukum yang berulang (`PP 13/2019` Pasal 16, 31, 32), dan pengalaman lapangan menunjukkan jawaban sering disusun setelah ditanya (lihat [`05-peta-titik-nyeri-dan-arah-nilai.md`](05-peta-titik-nyeri-dan-arah-nilai.md)). Ketidakpastian estimasi kabupaten harus terlihat sejak awal supaya "belum bisa dibedakan dari fluktuasi sampling" tidak disalahbaca sebagai "tidak tercapai".
+- **Implications:**
+  - Dosier dibangkitkan dari Tabel 3.3 RPJMD, bagian otomatis dijaga oleh `dossier-freshness`, bagian pakar diisi BPS dan tidak pernah ditimpa mesin.
+  - Jawaban cepat mengikuti struktur baku di [`protokol-12-jam.md`](../references/03-kabupaten-kota/61.02-mempawah/respons-cepat/protokol-12-jam.md). Hipotesis ditandai, dan klaim sebab dilarang tanpa rancangan kausal (`RISK-07`).
+  - Dosier berstatus `kerangka` belum boleh dipakai sebagai dasar jawaban. Status `terisi` mensyaratkan seluruh bagian pakar terisi.

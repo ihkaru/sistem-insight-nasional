@@ -157,6 +157,28 @@ class FactsAuditTest(unittest.TestCase):
         with tmp:
             self.assertIn("claim not found", " ".join(audit_facts(root)["errors"]))
 
+    def test_rpjmd_and_dossier_facts_are_computed(self) -> None:
+        from lib.calendar_core import RPJMD_REL
+        from lib.facts_audit import DOSSIER_DIR_REL, compute_facts
+
+        header = "| Sasaran | Indikator | 2025 | 2026 | 2027 | 2028 | 2029 | 2030 | Wali / Pengampu Data Utama |\n"
+        rows = (
+            "| *(Indikator Tujuan)* | IPM (Indeks) | 1 | 2 | 3 | 4 | 5 | 6 | **BPS** + dinas |\n"
+            "| Sasaran | Nilai Sakip (Nilai) | 1 | 2 | 3 | 4 | 5 | 6 | `inspektorat-daerah` |\n"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            rpjmd = root / RPJMD_REL
+            rpjmd.parent.mkdir(parents=True)
+            rpjmd.write_text(header + "| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |\n" + rows, encoding="utf-8")
+            dossiers = root / DOSSIER_DIR_REL
+            dossiers.mkdir(parents=True)
+            (dossiers / "01-ipm.md").write_text("x", encoding="utf-8")
+            (dossiers / "02-sakip.md").write_text("x", encoding="utf-8")
+            (dossiers / "README.md").write_text("index", encoding="utf-8")
+            facts = compute_facts(root)
+            self.assertEqual((facts["rpjmd.indicators"], facts["rpjmd.bps_pengampu"], facts["dossier.files"]), (2, 1, 2))
+
 
 class EvidenceAuditTest(unittest.TestCase):
     def _repo(self, entry: dict):

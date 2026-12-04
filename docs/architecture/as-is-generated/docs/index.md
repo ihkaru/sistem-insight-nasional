@@ -70,6 +70,11 @@ This documentation is generated from the **CALM Architecture-as-Code** model.
 - [Slice tpid-weekly-brief (Bun TypeScript)](nodes/sys-slice-tpid-weekly-brief.md)
 - [Slice bps-webapi-catalog (Bun TypeScript)](nodes/sys-slice-bps-webapi-catalog.md)
 - [Katalog WebAPI BPS Domain 6104 dan 6100](nodes/data-katalog-webapi-bps.md)
+- [Gubernur Kalimantan Barat Wakil Pemerintah Pusat (prov-61-gubernur)](nodes/actor-gubernur-kalbar.md)
+- [Target Indikator RPJMD 2025-2029 Tabel 3.3](nodes/data-rpjmd-2025-2029-target.md)
+- [Dosier Indikator RPJMD](nodes/data-dosier-indikator.md)
+- [Protokol Respons Cepat 12 Jam](nodes/data-protokol-respons-cepat.md)
+- [Slice indicator-dossier (Bun TypeScript)](nodes/sys-slice-indicator-dossier.md)
 - [Ekosistem Data Daerah Kab. Mempawah (As-Is)](nodes/eco-mempawah-as-is.md)
 
 ## Relationships
@@ -121,6 +126,16 @@ This documentation is generated from the **CALM Architecture-as-Code** model.
 - [Rel Tpid Reads Lembar](relationships/rel-tpid-reads-lembar.md)
 - [Rel Webapi Bps Feeds Catalog Slice](relationships/rel-webapi-bps-feeds-catalog-slice.md)
 - [Rel Catalog Slice Produces Katalog](relationships/rel-catalog-slice-produces-katalog.md)
+- [Rel Rpjmd Feeds Dossier Slice](relationships/rel-rpjmd-feeds-dossier-slice.md)
+- [Rel Katalog Feeds Dossier Slice](relationships/rel-katalog-feeds-dossier-slice.md)
+- [Rel Dossier Slice Produces Dosier](relationships/rel-dossier-slice-produces-dosier.md)
+- [Rel Bps Fills Dosier](relationships/rel-bps-fills-dosier.md)
+- [Rel Bps Follows Protokol](relationships/rel-bps-follows-protokol.md)
+- [Rel Dprd Requests Accountability](relationships/rel-dprd-requests-accountability.md)
+- [Rel Kepala Daerah Asks Bps](relationships/rel-kepala-daerah-asks-bps.md)
+- [Rel Bps Answers Kepala Daerah](relationships/rel-bps-answers-kepala-daerah.md)
+- [Rel Kepala Daerah Reports Via Gubernur](relationships/rel-kepala-daerah-reports-via-gubernur.md)
+- [Rel Gubernur Submits Eppd](relationships/rel-gubernur-submits-eppd.md)
 - [Rel Bps Maintains Kalender](relationships/rel-bps-maintains-kalender.md)
 
 ## Flows
@@ -130,6 +145,7 @@ This documentation is generated from the **CALM Architecture-as-Code** model.
 - [Alur As-Is Pemantauan Pasar SP2KP dan Koordinasi TPID Kab. Mempawah](flows/flow-as-is-sp2kp-dan-tpid-inflasi.md)
 - [Alur As-Is Siklus Perencanaan Penganggaran dan Pelaporan Daerah Kab. Mempawah](flows/flow-as-is-siklus-perencanaan-penganggaran-lppd.md)
 - [Alur As-Is Lembar Bahan TPID Mingguan (MVI Pertama)](flows/flow-as-is-lembar-bahan-tpid.md)
+- [Alur As-Is Pertanggungjawaban Indikator RPJMD](flows/flow-as-is-pertanggungjawaban-indikator.md)
 
 ## Metadata
 <div class="table-container">

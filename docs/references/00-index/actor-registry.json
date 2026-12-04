@@ -271,6 +271,20 @@
       "legal_basis": ["UU No. 6 Tahun 2014 tentang Desa", "Kepka BPS tentang Program Desa Cantik"]
     },
     {
+      "entity_id": "prov-61-gubernur",
+      "level": "provinsi",
+      "jurisdiction_codes": {
+        "kemendagri": "61",
+        "bps": "6100"
+      },
+      "role_in_sdi": "Wakil Pemerintah Pusat: menyampaikan hasil EPPD kabupaten dan kota kepada Menteri serta menjadi jalur LPPD kabupaten",
+      "current_name": "Gubernur Kalimantan Barat",
+      "status": "active",
+      "legal_basis": [
+        "PP No. 13 Tahun 2019"
+      ]
+    },
+    {
       "entity_id": "sys-coding-agent-engine",
       "level": "lintas-level",
       "role_in_sdi": "Mesin Sintesis Insight Actionable Berbasis Data + Konteks Pakar + Guardrails CALM",

@@ -33,7 +33,7 @@ SDMX & WebAPI BPS + Portal Satu Data (CKAN) + Konteks Pakar Lapangan + Guardrail
 ## 3. Guardrails Arsitektur-sebagai-Kode (FINOS CALM)
 
 Sebelum menulis atau mengubah kode implementasi layanan/konektor apa pun, coding agent **WAJIB**:
-1. Membaca Prinsip Arsitektur Enterprise (`EA-01`–`EA-09`) di [`docs/architecture/01-enterprise-architecture-principles.md`](docs/architecture/01-enterprise-architecture-principles.md) dan Register Risiko Tingkat Tinggi (`RISK-01`–`RISK-14`) di [`docs/architecture/02-high-level-risks-and-mitigations.md`](docs/architecture/02-high-level-risks-and-mitigations.md).
+1. Membaca Prinsip Arsitektur Enterprise (`EA-01`–`EA-10`) di [`docs/architecture/01-enterprise-architecture-principles.md`](docs/architecture/01-enterprise-architecture-principles.md) dan Register Risiko Tingkat Tinggi (`RISK-01`–`RISK-18`) di [`docs/architecture/02-high-level-risks-and-mitigations.md`](docs/architecture/02-high-level-risks-and-mitigations.md).
 2. Membaca definisi skill dan prompt resmi di `.agents/skills/calm/SKILL.md` (atau `.claude/skills/calm/SKILL.md`).
 3. Memeriksa model arsitektur berjalan di `architecture/` (As-Is lengkap: `architecture/as-is/ssn-sdi-mempawah-as-is.architecture.json`) serta merancang perubahan pada model CALM (node, interface, relationship, flow, control, timeline) terlebih dahulu.
 4. Menjalankan verifikasi wajib (**Exit Gate**):
@@ -93,3 +93,7 @@ Setiap fase roadmap, slice kode, dan keluaran insight **wajib** memenuhi (rincia
 3. **Klaim hukum dan angka:** kutip dari teks arsip, jangan dari ingatan. Angka di dokumen dihitung ulang oleh guard (`fact-assertions.json`).
 4. **Setelah mengubah skrip guard:** `bun run skills:sync` agar salinan `.claude` identik, lalu `bun run check:governance:test`.
 5. **Slice kode:** `src/features/<slice>/` dengan `bun test`. Kunci API hanya dari environment lewat secret manager, tidak pernah ditulis ke berkas.
+
+## 9. Titik Nyeri Pengguna
+
+Enam titik nyeri (pertanggungjawaban indikator RPJMD, syarat desil, kecemasan rilis data, sponsor-first, arah nilai, jawaban 12 jam) dipetakan di [`05-peta-titik-nyeri-dan-arah-nilai.md`](docs/architecture/05-peta-titik-nyeri-dan-arah-nilai.md) dengan prinsip `EA-10`. Aturan kerja: dosier berstatus `kerangka` belum boleh jadi dasar jawaban, `T1` (12 jam) tidak memuat klaim sebab, desil hanya agregat di enklave, dan nama pemangku kepentingan ditulis sebagai peran. Konteks lapangan adalah klaim praktisi, bukan fakta hukum.

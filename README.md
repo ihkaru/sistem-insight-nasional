@@ -49,9 +49,9 @@ Rincian aset & skema mikro: [`aset-mikro-se2026-dan-dtsen-mempawah.md`](docs/ref
 ## Mengapa Repositori Ini Dibangun Dengan Pendekatan *CALM-First*?
 
 Sebelum menulis kode konektor maupun agen analitik, repositori ini memetakan **tiga fondasi arsitektur utama** terlebih dahulu:
-1. **Prinsip Arsitektur Enterprise (`EA-01` s.d. `EA-09`):** [`docs/architecture/01-enterprise-architecture-principles.md`](docs/architecture/01-enterprise-architecture-principles.md) — selaras dengan TOGAF ADM, UN Fundamental Principles of Official Statistics, SPBE, UU SDI, UU PDP, dan Perbup Mempawah.
-2. **Register Risiko Tingkat Tinggi & Mitigasi (`RISK-01` s.d. `RISK-14`):** [`docs/architecture/02-high-level-risks-and-mitigations.md`](docs/architecture/02-high-level-risks-and-mitigations.md) — mitigasi kelelahan multi-portal OPD (Bank Oneda vs SIPD e-Walidata vs INDAH/ROMANTIK/SPESIAL), perubahan UU SDI & RUU Statistik, pelindungan data pribadi (UU PDP / DTSEN), halusinasi AI (RSE/DEFF), hingga adopsi kebijakan.
-3. **Model Arsitektur As-Is Lengkap (FINOS CALM v1.3):** [`architecture/as-is/ssn-sdi-mempawah-as-is.architecture.json`](architecture/as-is/ssn-sdi-mempawah-as-is.architecture.json) — memodelkan 24 pemeran (termasuk BIG, Kemenkeu, Kemendagri, Kemendes, Kemendag, Bapanas, BI/TPID, Kecamatan Walidata Pendukung, Bupati, DPRD, Inspektorat, 23 OPD, 67 Desa/Kelurahan), 29 sistem/aset data (WebAPI BPS, INDAH, ROMANTIK v3, SPESIAL, SIMBATIK EPSS, DTSEN, SIPD-RI e-Walidata, Prodeskel/SDGs Desa, JIGN, SIKD, `data.go.id`, `data.kalbarprov.go.id`, Bank Oneda CKAN, JDIH, SP2KP, SISP, INATRADE-OSS, SIPD perencanaan, layanan TPID `harga-api`, SE2026 FASIH/IPAS, Wilkerstat `2026_1`), 6 alur proses bisnis, dan 6 kontrol kepatuhan.
+1. **Prinsip Arsitektur Enterprise (`EA-01` s.d. `EA-10`):** [`docs/architecture/01-enterprise-architecture-principles.md`](docs/architecture/01-enterprise-architecture-principles.md) — selaras dengan TOGAF ADM, UN Fundamental Principles of Official Statistics, SPBE, UU SDI, UU PDP, dan Perbup Mempawah.
+2. **Register Risiko Tingkat Tinggi & Mitigasi (`RISK-01` s.d. `RISK-18`):** [`docs/architecture/02-high-level-risks-and-mitigations.md`](docs/architecture/02-high-level-risks-and-mitigations.md) — mitigasi kelelahan multi-portal OPD (Bank Oneda vs SIPD e-Walidata vs INDAH/ROMANTIK/SPESIAL), perubahan UU SDI & RUU Statistik, pelindungan data pribadi (UU PDP / DTSEN), halusinasi AI (RSE/DEFF), hingga adopsi kebijakan.
+3. **Model Arsitektur As-Is Lengkap (FINOS CALM v1.3):** [`architecture/as-is/ssn-sdi-mempawah-as-is.architecture.json`](architecture/as-is/ssn-sdi-mempawah-as-is.architecture.json) — memodelkan 25 pemeran (termasuk BIG, Kemenkeu, Kemendagri, Kemendes, Kemendag, Bapanas, BI/TPID, Kecamatan Walidata Pendukung, Bupati, DPRD, Inspektorat, 23 OPD, 67 Desa/Kelurahan), 33 sistem/aset data (WebAPI BPS, INDAH, ROMANTIK v3, SPESIAL, SIMBATIK EPSS, DTSEN, SIPD-RI e-Walidata, Prodeskel/SDGs Desa, JIGN, SIKD, `data.go.id`, `data.kalbarprov.go.id`, Bank Oneda CKAN, JDIH, SP2KP, SISP, INATRADE-OSS, SIPD perencanaan, layanan TPID `harga-api`, SE2026 FASIH/IPAS, Wilkerstat `2026_1`), 7 alur proses bisnis, dan 6 kontrol kepatuhan.
 4. **Visualisasi Arsitektur As-Is (GitHub Mermaid & CALM Docify):** [`docs/architecture/03-as-is-visual-diagrams.md`](docs/architecture/03-as-is-visual-diagrams.md) (dapat langsung dirender di GitHub) serta keluaran Docusaurus otomatis [`docs/architecture/as-is-generated/docs/index.md`](docs/architecture/as-is-generated/docs/index.md).
 
 *(Model **To-Be** dalam FINOS CALM baru akan dirancang setelah seluruh pemetaan konteks As-Is dan horizon regulasi masa depan diverifikasi tuntas).*
@@ -74,6 +74,7 @@ sistem-insight-nasional/
 ├── .claude/skills/
 │   ├── calm/                          # Skill & 14 prompt resmi hasil `calm init-ai -p claude`
 │   └── repo-governance/               # Salinan sinkron skill tata kelola repo
+├── src/features/                      # Slice kode Bun/TypeScript: tpid-weekly-brief, bps-webapi-catalog, indicator-dossier
 ├── architecture/
 │   ├── as-is/                         # Model FINOS CALM kondisi berjalan (As-Is lengkap)
 │   ├── standards/                     # Skema standar & kontrol kepatuhan CALM
@@ -83,12 +84,14 @@ sistem-insight-nasional/
     │   ├── 01-enterprise-architecture-principles.md
     │   ├── 02-high-level-risks-and-mitigations.md
     │   ├── 03-as-is-visual-diagrams.md # Visualisasi Mermaid As-Is render langsung di GitHub
-    │   └── as-is-generated/           # Dokumentasi & 110 diagram SVG hasil `calm docify`
+    │   ├── 04-penjagaan-deterministik.md # Guard mana yang menahan commit, mana yang terjadwal
+    │   ├── 05-peta-titik-nyeri-dan-arah-nilai.md # Enam titik nyeri pengguna, kerangka tiga jalur
+    │   └── as-is-generated/           # Dokumentasi & 126 diagram SVG hasil `calm docify`
     ├── references/                    # Single Source of Truth (SSOT) konteks lintas level
     │   ├── 00-index/                  # actor-registry.json & context-source-catalog.md
     │   ├── 01-nasional/               # Regulasi PDF + ekstrak, lembaga pusat, materi PSS & Romantik v3
     │   ├── 02-provinsi/               # Konteks Provinsi (studi kasus: 61-kalimantan-barat)
-    │   ├── 03-kabupaten-kota/         # Konteks Kab/Kot (61.02-mempawah: Perbup, RPJMD/RPJPD, 23 OPD, aset SE2026/DTSEN, pakar)
+    │   ├── 03-kabupaten-kota/         # Konteks Kab/Kot (61.02-mempawah: Perbup, RPJMD/RPJPD, 23 OPD, aset SE2026/DTSEN, pakar, dosier indikator, respons cepat)
     │   ├── 04-desa-kelurahan/         # Konteks 9 Kec / 67 Desa, crosswalk 10-digit, Desa Cantik, & Wilkerstat 2026_1 (1.333 SLS)
     │   └── 05-standar-teknis-interoperabilitas/ # SDMX, SDSN JSON, Skema SE2026/DTSEN, WebAPI BPS, CKAN, RSE, GSBPM-EPSS
     └── roadmap/                       # Peta jalan dua-kecepatan PH-0001..PH-0120+ ([AGENT] vs [HUMAN] vs [HYBRID])
@@ -105,6 +108,7 @@ sistem-insight-nasional/
 - **Strategi Intervensi Mikro (`SE2026`/`DTSEN` & `Wilkerstat 2026_1`):** [`aset-mikro-se2026-dan-dtsen-mempawah.md`](docs/references/03-kabupaten-kota/61.02-mempawah/bps-kabkot/aset-mikro-se2026-dan-dtsen-mempawah.md) | [`skema-mikro-se2026-dan-dtsen.md`](docs/references/05-standar-teknis-interoperabilitas/skema-mikro-se2026-dan-dtsen.md) | [`wilkerstat-2026`](docs/references/04-desa-kelurahan/61.02-mempawah/wilkerstat-2026/catatan-anomali-wilkerstat-6104.md)
 - **Peta Ekosistem Platform & Hukum:** [`ekosistem-platform-sdi-nasional.md`](docs/references/05-standar-teknis-interoperabilitas/ekosistem-platform-sdi-nasional.md) | [`kerangka-hukum-ssn-sdi.md`](docs/references/01-nasional/regulasi/kerangka-hukum-ssn-sdi.md)
 - **Audit Lapangan Mempawah:** [`daftar-opd-terdaftar.md`](docs/references/03-kabupaten-kota/61.02-mempawah/opd-dinas/daftar-opd-terdaftar.md) | [`audit-dssd-sipd-ewalidata-6102.md`](docs/references/03-kabupaten-kota/61.02-mempawah/walidata-kabkot/audit-dssd-sipd-ewalidata-6102.md) | [`2026-epss-mempawah-baseline-dan-strategi-2028.md`](docs/references/03-kabupaten-kota/61.02-mempawah/pakar-lapangan/2026-epss-mempawah-baseline-dan-strategi-2028.md)
+- **Titik Nyeri Pengguna & Arah Nilai:** [`05-peta-titik-nyeri-dan-arah-nilai.md`](docs/architecture/05-peta-titik-nyeri-dan-arah-nilai.md) | [`dosier-indikator`](docs/references/03-kabupaten-kota/61.02-mempawah/dosier-indikator/README.md) | [`protokol-12-jam.md`](docs/references/03-kabupaten-kota/61.02-mempawah/respons-cepat/protokol-12-jam.md) | [`pelajaran-akademisi-dan-komunitas.md`](docs/references/01-nasional/praktik-baik/pelajaran-akademisi-dan-komunitas.md)
 - **Kalender Tenggat & Penjagaan Deterministik:** [`kalender-tenggat.md`](docs/references/00-index/kalender-tenggat.md) | [`04-penjagaan-deterministik.md`](docs/architecture/04-penjagaan-deterministik.md) | [`contoh-lembar-bahan-tpid-2026-12-04.md`](docs/references/03-kabupaten-kota/61.02-mempawah/kegiatan-rutin/contoh-lembar-bahan-tpid-2026-12-04.md)
 - **Peta Kegiatan Rutin & Tunggangan (*Sekali Dayung*):** [`peta-kegiatan-rutin-tunggangan.md`](docs/references/03-kabupaten-kota/61.02-mempawah/kegiatan-rutin/peta-kegiatan-rutin-tunggangan.md) | [`siklus-perencanaan-penganggaran-dan-pelaporan-daerah.md`](docs/references/01-nasional/regulasi/siklus-perencanaan-penganggaran-dan-pelaporan-daerah.md)
 - **Peta Jalan Implementasi Bernomor:** [`docs/roadmap/README.md`](docs/roadmap/README.md)

@@ -33,6 +33,9 @@ jobs:
       - name: Run slice unit tests
         run: bun test
 
+      - name: Check indicator dossiers are fresh
+        run: bun run dossier:check
+
       - name: Run FINOS CALM validation and anti-drift checks
         run: bun run check:all
 

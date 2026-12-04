@@ -519,6 +519,36 @@
       "description": "Katalog variabel, tabel statis, dan subjek WebAPI BPS untuk Kabupaten Mempawah dan Provinsi Kalimantan Barat tanpa URL unduhan bertoken."
     },
     {
+      "unique-id": "actor-gubernur-kalbar",
+      "node-type": "actor",
+      "name": "Gubernur Kalimantan Barat Wakil Pemerintah Pusat (prov-61-gubernur)",
+      "description": "Menyampaikan hasil EPPD kabupaten dan kota kepada Menteri (PP 13/2019 Pasal 32) dan menjadi jalur LPPD kabupaten ke Mendagri (Pasal 11). Dalam praktik lapangan juga menjadi pihak yang dimintai penjelasan capaian indikator (klaim praktisi)."
+    },
+    {
+      "unique-id": "data-rpjmd-2025-2029-target",
+      "node-type": "data-asset",
+      "name": "Target Indikator RPJMD 2025-2029 Tabel 3.3",
+      "description": "Target tahunan indikator tujuan dan sasaran RPJMD beserta pengampu data, diarsipkan sebagai tabel Markdown. Menjadi jangkar nilai keputusan dan sumber dosier indikator."
+    },
+    {
+      "unique-id": "data-dosier-indikator",
+      "node-type": "data-asset",
+      "name": "Dosier Indikator RPJMD",
+      "description": "Satu berkas per indikator RPJMD. Bagian otomatis memuat target, pengampu, dan kandidat variabel WebAPI BPS. Bagian pakar diisi BPS dan tidak pernah ditimpa mesin. Status kerangka atau terisi."
+    },
+    {
+      "unique-id": "data-protokol-respons-cepat",
+      "node-type": "data-asset",
+      "name": "Protokol Respons Cepat 12 Jam",
+      "description": "Protokol tiga tingkat (12 jam, 3 hari, 10 hari), struktur jawaban baku, dan aturan kejujuran untuk pertanyaan mendadak pimpinan. Rancangan yang belum diuji."
+    },
+    {
+      "unique-id": "sys-slice-indicator-dossier",
+      "node-type": "system",
+      "name": "Slice indicator-dossier (Bun TypeScript)",
+      "description": "Slice kode (src/features/indicator-dossier): membangkitkan satu dosier per indikator dari Tabel 3.3 RPJMD dan mencocokkan kandidat variabel pada katalog WebAPI BPS. Guard dossier-freshness memastikan bagian otomatis tidak basi."
+    },
+    {
       "unique-id": "eco-mempawah-as-is",
       "node-type": "ecosystem",
       "name": "Ekosistem Data Daerah Kab. Mempawah (As-Is)",
@@ -543,7 +573,11 @@
             "data-peta-kegiatan-rutin",
             "data-kalender-tenggat",
             "data-lembar-bahan-tpid",
-            "data-katalog-webapi-bps"
+            "data-katalog-webapi-bps",
+            "data-rpjmd-2025-2029-target",
+            "data-dosier-indikator",
+            "data-protokol-respons-cepat",
+            "sys-slice-indicator-dossier"
           ]
         }
       }
@@ -1089,6 +1123,146 @@
       }
     },
     {
+      "unique-id": "rel-rpjmd-feeds-dossier-slice",
+      "description": "Slice membaca tabel target RPJMD beserta misi, tujuan, sasaran, dan pengampu",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "data-rpjmd-2025-2029-target"
+          },
+          "destination": {
+            "node": "sys-slice-indicator-dossier"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-katalog-feeds-dossier-slice",
+      "description": "Slice mencocokkan nama indikator dengan judul variabel di katalog WebAPI BPS sebagai kandidat",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "data-katalog-webapi-bps"
+          },
+          "destination": {
+            "node": "sys-slice-indicator-dossier"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-dossier-slice-produces-dosier",
+      "description": "Slice membangkitkan bagian otomatis dosier dan menjaga bagian pakar tetap utuh",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "sys-slice-indicator-dossier"
+          },
+          "destination": {
+            "node": "data-dosier-indikator"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-bps-fills-dosier",
+      "description": "BPS Mempawah mengisi bagian pakar dosier sebelum pertanyaan datang",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "actor-bps-mempawah"
+          },
+          "destination": {
+            "node": "data-dosier-indikator"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-bps-follows-protokol",
+      "description": "BPS Mempawah memakai protokol respons cepat untuk pertanyaan mendadak",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "actor-bps-mempawah"
+          },
+          "destination": {
+            "node": "data-protokol-respons-cepat"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-dprd-requests-accountability",
+      "description": "DPRD meminta pertanggungjawaban capaian indikator lewat LKPJ dan rekomendasi (PP 13/2019 Pasal 16)",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "actor-dprd-mempawah"
+          },
+          "destination": {
+            "node": "actor-kepala-daerah-mempawah"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-kepala-daerah-asks-bps",
+      "description": "Kepala daerah meminta BPS Mempawah menjelaskan indikator yang nilainya berasal dari BPS (klaim praktisi)",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "actor-kepala-daerah-mempawah"
+          },
+          "destination": {
+            "node": "actor-bps-mempawah"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-bps-answers-kepala-daerah",
+      "description": "BPS menjawab dengan angka, posisi terhadap target, tingkat keyakinan, faktor pengaruh, dan rekomendasi",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "actor-bps-mempawah"
+          },
+          "destination": {
+            "node": "actor-kepala-daerah-mempawah"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-kepala-daerah-reports-via-gubernur",
+      "description": "Bupati menyampaikan LPPD kepada Menteri melalui gubernur (PP 13/2019 Pasal 11)",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "actor-kepala-daerah-mempawah"
+          },
+          "destination": {
+            "node": "actor-gubernur-kalbar"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-gubernur-submits-eppd",
+      "description": "Gubernur menyampaikan hasil EPPD kabupaten dan kota kepada Menteri (PP 13/2019 Pasal 32)",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "actor-gubernur-kalbar"
+          },
+          "destination": {
+            "node": "actor-kemendagri-pusat"
+          }
+        }
+      }
+    },
+    {
       "unique-id": "rel-bps-maintains-kalender",
       "description": "BPS Mempawah memelihara kalender tenggat bersama Bapperida agar bahan insight disiapkan sebelum tenggat",
       "relationship-type": {
@@ -1294,6 +1468,38 @@
           "relationship-unique-id": "rel-tpid-reads-lembar",
           "sequence-number": 4,
           "description": "TPID membahas lembar pada rapat yang sudah terjadwal"
+        }
+      ]
+    },
+    {
+      "unique-id": "flow-as-is-pertanggungjawaban-indikator",
+      "name": "Alur As-Is Pertanggungjawaban Indikator RPJMD",
+      "description": "Alur saat indikator RPJMD tidak tercapai: DPRD meminta pertanggungjawaban, kepala daerah bertanya ke BPS, BPS menjawab, lalu hasil dilaporkan melalui gubernur. Urutan ini klaim praktisi dan belum terukur frekuensi maupun waktunya.",
+      "transitions": [
+        {
+          "relationship-unique-id": "rel-dprd-requests-accountability",
+          "sequence-number": 1,
+          "description": "DPRD meminta pertanggungjawaban capaian indikator"
+        },
+        {
+          "relationship-unique-id": "rel-kepala-daerah-asks-bps",
+          "sequence-number": 2,
+          "description": "Kepala daerah bertanya ke BPS apa sebabnya"
+        },
+        {
+          "relationship-unique-id": "rel-bps-fills-dosier",
+          "sequence-number": 3,
+          "description": "BPS memakai dosier yang sudah diisi bagian pakarnya"
+        },
+        {
+          "relationship-unique-id": "rel-bps-answers-kepala-daerah",
+          "sequence-number": 4,
+          "description": "BPS menjawab dengan format jawaban baku"
+        },
+        {
+          "relationship-unique-id": "rel-kepala-daerah-reports-via-gubernur",
+          "sequence-number": 5,
+          "description": "Bupati melaporkan melalui gubernur"
         }
       ]
     }

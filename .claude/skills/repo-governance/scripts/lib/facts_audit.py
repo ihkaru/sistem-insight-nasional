@@ -10,6 +10,8 @@ import json
 import re
 from pathlib import Path
 
+from .calendar_core import parse_rpjmd_targets
+
 CALM_REL = "architecture/as-is/ssn-sdi-mempawah-as-is.architecture.json"
 ASSERTIONS_REL = "docs/references/00-index/fact-assertions.json"
 EA_DOC_REL = "docs/architecture/01-enterprise-architecture-principles.md"
@@ -17,6 +19,7 @@ RISK_DOC_REL = "docs/architecture/02-high-level-risks-and-mitigations.md"
 SVG_DIR_REL = "docs/architecture/as-is-generated"
 CALENDAR_REL = "docs/references/00-index/kalender-tenggat.json"
 PETA_REL = "docs/references/03-kabupaten-kota/61.02-mempawah/kegiatan-rutin/peta-kegiatan-rutin-tunggangan.md"
+DOSSIER_DIR_REL = "docs/references/03-kabupaten-kota/61.02-mempawah/dosier-indikator"
 HETHAP_REL = "docs/references/05-standar-teknis-interoperabilitas/het-hap-acuan.json"
 
 
@@ -56,6 +59,13 @@ def compute_facts(root: Path) -> dict[str, int]:
             facts["hethap.secondary"] = sum(1 for e in entries if e.get("verification") != "teks-diarsipkan")
         except json.JSONDecodeError:
             pass
+    rows = parse_rpjmd_targets(root)
+    if rows:
+        facts["rpjmd.indicators"] = len(rows)
+        facts["rpjmd.bps_pengampu"] = sum(1 for r in rows if re.search(r"\bBPS\b", r["pengampu"]))
+    dossier_dir = root / DOSSIER_DIR_REL
+    if dossier_dir.is_dir():
+        facts["dossier.files"] = sum(1 for p in dossier_dir.glob("*.md") if re.match(r"^\d{2}-", p.name))
     ea = root / EA_DOC_REL
     if ea.is_file():
         facts["docs.ea_principles"] = len(re.findall(r"^### `EA-\d+`", ea.read_text(encoding="utf-8"), re.M))

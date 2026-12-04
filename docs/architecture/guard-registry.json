@@ -208,6 +208,17 @@
       "conditional": "src/ staged",
       "workflow": "governance.yml",
       "typical_ms": 100
+    },
+    {
+      "id": "dossier-freshness",
+      "what": "Dosier indikator: bagian otomatis sama dengan hasil generator, tidak ada berkas yatim, dan status terisi tidak menyisakan placeholder",
+      "tier": "pre-commit",
+      "command": "script:dossier:check",
+      "network": false,
+      "clock": false,
+      "rationale": "Murni fungsi isi repo dan cepat (puluhan milidetik). Mencegah dosier memuat target atau kandidat variabel yang basi terhadap tabel RPJMD dan katalog WebAPI.",
+      "conditional": "dosier, tabel RPJMD, katalog WebAPI, atau slice dossier staged",
+      "typical_ms": 100
     }
   ]
 }
