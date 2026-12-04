@@ -1,0 +1,1493 @@
+{
+  "regency": {
+    "bps_code": "6104",
+    "kemendagri_code": "61.02",
+    "name": "Kabupaten Mempawah"
+  },
+  "counts": {
+    "bps_districts": 9,
+    "mendagri_districts": 9,
+    "bps_villages": 64,
+    "mendagri_villages": 67
+  },
+  "bps_districts": [
+    {
+      "id": "6104080",
+      "regency_id": "6104",
+      "name": "SIANTAN"
+    },
+    {
+      "id": "6104081",
+      "regency_id": "6104",
+      "name": "SEGEDONG"
+    },
+    {
+      "id": "6104090",
+      "regency_id": "6104",
+      "name": "SUNGAI PINYUH"
+    },
+    {
+      "id": "6104091",
+      "regency_id": "6104",
+      "name": "ANJONGAN"
+    },
+    {
+      "id": "6104100",
+      "regency_id": "6104",
+      "name": "MEMPAWAH HILIR"
+    },
+    {
+      "id": "6104101",
+      "regency_id": "6104",
+      "name": "MEMPAWAH TIMUR"
+    },
+    {
+      "id": "6104110",
+      "regency_id": "6104",
+      "name": "SUNGAI KUNYIT"
+    },
+    {
+      "id": "6104120",
+      "regency_id": "6104",
+      "name": "TOHO"
+    },
+    {
+      "id": "6104121",
+      "regency_id": "6104",
+      "name": "SADANIANG"
+    }
+  ],
+  "mendagri_districts": [
+    {
+      "code": "61.02.01",
+      "name": "Mempawah Hilir"
+    },
+    {
+      "code": "61.02.06",
+      "name": "Toho"
+    },
+    {
+      "code": "61.02.07",
+      "name": "Sungai Pinyuh"
+    },
+    {
+      "code": "61.02.08",
+      "name": "Jongkat"
+    },
+    {
+      "code": "61.02.12",
+      "name": "Sungai Kunyit"
+    },
+    {
+      "code": "61.02.15",
+      "name": "Segedong"
+    },
+    {
+      "code": "61.02.16",
+      "name": "Anjongan"
+    },
+    {
+      "code": "61.02.17",
+      "name": "Sadaniang"
+    },
+    {
+      "code": "61.02.18",
+      "name": "Mempawah Timur"
+    }
+  ],
+  "bps_villages": [
+    {
+      "id": "6104080001",
+      "district_id": "6104080",
+      "name": "SEI NIPAH",
+      "district_name": "SIANTAN"
+    },
+    {
+      "id": "6104080002",
+      "district_id": "6104080",
+      "name": "JUNGKAT",
+      "district_name": "SIANTAN"
+    },
+    {
+      "id": "6104080003",
+      "district_id": "6104080",
+      "name": "WAJO HILIR",
+      "district_name": "SIANTAN"
+    },
+    {
+      "id": "6104080004",
+      "district_id": "6104080",
+      "name": "WAJO HULU",
+      "district_name": "SIANTAN"
+    },
+    {
+      "id": "6104080006",
+      "district_id": "6104080",
+      "name": "PENITI LUAR",
+      "district_name": "SIANTAN"
+    },
+    {
+      "id": "6104081001",
+      "district_id": "6104081",
+      "name": "PENITI DALAM I",
+      "district_name": "SEGEDONG"
+    },
+    {
+      "id": "6104081002",
+      "district_id": "6104081",
+      "name": "SEI BURUNG",
+      "district_name": "SEGEDONG"
+    },
+    {
+      "id": "6104081003",
+      "district_id": "6104081",
+      "name": "SEI PURUN BESAR",
+      "district_name": "SEGEDONG"
+    },
+    {
+      "id": "6104081004",
+      "district_id": "6104081",
+      "name": "PARIT BUGIS",
+      "district_name": "SEGEDONG"
+    },
+    {
+      "id": "6104081005",
+      "district_id": "6104081",
+      "name": "PENITI BESAR",
+      "district_name": "SEGEDONG"
+    },
+    {
+      "id": "6104081006",
+      "district_id": "6104081",
+      "name": "PENITI DALAM II",
+      "district_name": "SEGEDONG"
+    },
+    {
+      "id": "6104090001",
+      "district_id": "6104090",
+      "name": "SEI.PURUN KECIL",
+      "district_name": "SUNGAI PINYUH"
+    },
+    {
+      "id": "6104090003",
+      "district_id": "6104090",
+      "name": "PENIRAMAN",
+      "district_name": "SUNGAI PINYUH"
+    },
+    {
+      "id": "6104090004",
+      "district_id": "6104090",
+      "name": "NUSAPATI",
+      "district_name": "SUNGAI PINYUH"
+    },
+    {
+      "id": "6104090005",
+      "district_id": "6104090",
+      "name": "GALANG",
+      "district_name": "SUNGAI PINYUH"
+    },
+    {
+      "id": "6104090008",
+      "district_id": "6104090",
+      "name": "SUNGAI RASAU",
+      "district_name": "SUNGAI PINYUH"
+    },
+    {
+      "id": "6104090009",
+      "district_id": "6104090",
+      "name": "SUNGAI PINYUH",
+      "district_name": "SUNGAI PINYUH"
+    },
+    {
+      "id": "6104090010",
+      "district_id": "6104090",
+      "name": "SUNGAI BATANG",
+      "district_name": "SUNGAI PINYUH"
+    },
+    {
+      "id": "6104090011",
+      "district_id": "6104090",
+      "name": "SEI BAKAU BESAR LAUT",
+      "district_name": "SUNGAI PINYUH"
+    },
+    {
+      "id": "6104090012",
+      "district_id": "6104090",
+      "name": "SEI BAKAU BESAR DARAT",
+      "district_name": "SUNGAI PINYUH"
+    },
+    {
+      "id": "6104091002",
+      "district_id": "6104091",
+      "name": "ANJUNGAN MELANCAR",
+      "district_name": "ANJONGAN"
+    },
+    {
+      "id": "6104091003",
+      "district_id": "6104091",
+      "name": "ANJUNGAN DALAM",
+      "district_name": "ANJONGAN"
+    },
+    {
+      "id": "6104091004",
+      "district_id": "6104091",
+      "name": "PAK BULU",
+      "district_name": "ANJONGAN"
+    },
+    {
+      "id": "6104091005",
+      "district_id": "6104091",
+      "name": "DEMA",
+      "district_name": "ANJONGAN"
+    },
+    {
+      "id": "6104091006",
+      "district_id": "6104091",
+      "name": "KEPAYANG",
+      "district_name": "ANJONGAN"
+    },
+    {
+      "id": "6104100001",
+      "district_id": "6104100",
+      "name": "TANJUNG",
+      "district_name": "MEMPAWAH HILIR"
+    },
+    {
+      "id": "6104100002",
+      "district_id": "6104100",
+      "name": "KUALA SECAPAH",
+      "district_name": "MEMPAWAH HILIR"
+    },
+    {
+      "id": "6104100007",
+      "district_id": "6104100",
+      "name": "TENGAH",
+      "district_name": "MEMPAWAH HILIR"
+    },
+    {
+      "id": "6104100008",
+      "district_id": "6104100",
+      "name": "TERUSAN",
+      "district_name": "MEMPAWAH HILIR"
+    },
+    {
+      "id": "6104100012",
+      "district_id": "6104100",
+      "name": "P A S I R",
+      "district_name": "MEMPAWAH HILIR"
+    },
+    {
+      "id": "6104100013",
+      "district_id": "6104100",
+      "name": "PENIBUNG",
+      "district_name": "MEMPAWAH HILIR"
+    },
+    {
+      "id": "6104100014",
+      "district_id": "6104100",
+      "name": "SENGKUBANG",
+      "district_name": "MEMPAWAH HILIR"
+    },
+    {
+      "id": "6104100015",
+      "district_id": "6104100",
+      "name": "MALIKIAN",
+      "district_name": "MEMPAWAH HILIR"
+    },
+    {
+      "id": "6104101001",
+      "district_id": "6104101",
+      "name": "PASIR WAN SALIM",
+      "district_name": "MEMPAWAH TIMUR"
+    },
+    {
+      "id": "6104101002",
+      "district_id": "6104101",
+      "name": "SUNGAI BAKAU KECIL",
+      "district_name": "MEMPAWAH TIMUR"
+    },
+    {
+      "id": "6104101003",
+      "district_id": "6104101",
+      "name": "PASIR PANJANG",
+      "district_name": "MEMPAWAH TIMUR"
+    },
+    {
+      "id": "6104101004",
+      "district_id": "6104101",
+      "name": "PASIR PALEMBANG",
+      "district_name": "MEMPAWAH TIMUR"
+    },
+    {
+      "id": "6104101005",
+      "district_id": "6104101",
+      "name": "PULAU PEDALAMAN",
+      "district_name": "MEMPAWAH TIMUR"
+    },
+    {
+      "id": "6104101006",
+      "district_id": "6104101",
+      "name": "ANTIBAR",
+      "district_name": "MEMPAWAH TIMUR"
+    },
+    {
+      "id": "6104101007",
+      "district_id": "6104101",
+      "name": "SEJEGI",
+      "district_name": "MEMPAWAH TIMUR"
+    },
+    {
+      "id": "6104101008",
+      "district_id": "6104101",
+      "name": "PARIT BANJAR",
+      "district_name": "MEMPAWAH TIMUR"
+    },
+    {
+      "id": "6104110002",
+      "district_id": "6104110",
+      "name": "SEMPARONG PARIT RADEN",
+      "district_name": "SUNGAI KUNYIT"
+    },
+    {
+      "id": "6104110003",
+      "district_id": "6104110",
+      "name": "MENDALOK",
+      "district_name": "SUNGAI KUNYIT"
+    },
+    {
+      "id": "6104110004",
+      "district_id": "6104110",
+      "name": "SEI DUNGUN",
+      "district_name": "SUNGAI KUNYIT"
+    },
+    {
+      "id": "6104110005",
+      "district_id": "6104110",
+      "name": "SEI LIMAU",
+      "district_name": "SUNGAI KUNYIT"
+    },
+    {
+      "id": "6104110006",
+      "district_id": "6104110",
+      "name": "SEI KUNYIT LAUT",
+      "district_name": "SUNGAI KUNYIT"
+    },
+    {
+      "id": "6104110007",
+      "district_id": "6104110",
+      "name": "SEI KUNYIT DALAM",
+      "district_name": "SUNGAI KUNYIT"
+    },
+    {
+      "id": "6104110008",
+      "district_id": "6104110",
+      "name": "SUNGAI KUNYIT HULU",
+      "district_name": "SUNGAI KUNYIT"
+    },
+    {
+      "id": "6104110009",
+      "district_id": "6104110",
+      "name": "BUKIT BATU",
+      "district_name": "SUNGAI KUNYIT"
+    },
+    {
+      "id": "6104110010",
+      "district_id": "6104110",
+      "name": "SEI BUNDUNG LAUT",
+      "district_name": "SUNGAI KUNYIT"
+    },
+    {
+      "id": "6104110011",
+      "district_id": "6104110",
+      "name": "SEI DURI I",
+      "district_name": "SUNGAI KUNYIT"
+    },
+    {
+      "id": "6104110012",
+      "district_id": "6104110",
+      "name": "SEI DURI II",
+      "district_name": "SUNGAI KUNYIT"
+    },
+    {
+      "id": "6104120002",
+      "district_id": "6104120",
+      "name": "SEMBORA",
+      "district_name": "TOHO"
+    },
+    {
+      "id": "6104120003",
+      "district_id": "6104120",
+      "name": "BENUANG",
+      "district_name": "TOHO"
+    },
+    {
+      "id": "6104120004",
+      "district_id": "6104120",
+      "name": "PAKUTAN",
+      "district_name": "TOHO"
+    },
+    {
+      "id": "6104120005",
+      "district_id": "6104120",
+      "name": "SEPANG",
+      "district_name": "TOHO"
+    },
+    {
+      "id": "6104120006",
+      "district_id": "6104120",
+      "name": "PAK LAHENG",
+      "district_name": "TOHO"
+    },
+    {
+      "id": "6104120007",
+      "district_id": "6104120",
+      "name": "TERAP",
+      "district_name": "TOHO"
+    },
+    {
+      "id": "6104120008",
+      "district_id": "6104120",
+      "name": "KECURIT",
+      "district_name": "TOHO"
+    },
+    {
+      "id": "6104120009",
+      "district_id": "6104120",
+      "name": "TOHO ILIR",
+      "district_name": "TOHO"
+    },
+    {
+      "id": "6104121002",
+      "district_id": "6104121",
+      "name": "SEKABUK",
+      "district_name": "SADANIANG"
+    },
+    {
+      "id": "6104121004",
+      "district_id": "6104121",
+      "name": "AMAWANG",
+      "district_name": "SADANIANG"
+    },
+    {
+      "id": "6104121005",
+      "district_id": "6104121",
+      "name": "ANSIAP",
+      "district_name": "SADANIANG"
+    },
+    {
+      "id": "6104121006",
+      "district_id": "6104121",
+      "name": "SUAK BERANGAN",
+      "district_name": "SADANIANG"
+    }
+  ],
+  "mendagri_villages": [
+    {
+      "code": "61.02.01.1006",
+      "name": "Tanjung",
+      "district_code": "61.02.01",
+      "district_name": "Mempawah Hilir"
+    },
+    {
+      "code": "61.02.01.1007",
+      "name": "Tengah",
+      "district_code": "61.02.01",
+      "district_name": "Mempawah Hilir"
+    },
+    {
+      "code": "61.02.01.1009",
+      "name": "Terusan",
+      "district_code": "61.02.01",
+      "district_name": "Mempawah Hilir"
+    },
+    {
+      "code": "61.02.01.2001",
+      "name": "Sengkubang",
+      "district_code": "61.02.01",
+      "district_name": "Mempawah Hilir"
+    },
+    {
+      "code": "61.02.01.2002",
+      "name": "Penibung",
+      "district_code": "61.02.01",
+      "district_name": "Mempawah Hilir"
+    },
+    {
+      "code": "61.02.01.2003",
+      "name": "Pasir",
+      "district_code": "61.02.01",
+      "district_name": "Mempawah Hilir"
+    },
+    {
+      "code": "61.02.01.2013",
+      "name": "Kuala Secapah",
+      "district_code": "61.02.01",
+      "district_name": "Mempawah Hilir"
+    },
+    {
+      "code": "61.02.01.2015",
+      "name": "Malikian",
+      "district_code": "61.02.01",
+      "district_name": "Mempawah Hilir"
+    },
+    {
+      "code": "61.02.06.2001",
+      "name": "Toho Ilir",
+      "district_code": "61.02.06",
+      "district_name": "Toho"
+    },
+    {
+      "code": "61.02.06.2002",
+      "name": "Pak Laheng",
+      "district_code": "61.02.06",
+      "district_name": "Toho"
+    },
+    {
+      "code": "61.02.06.2003",
+      "name": "Kecurit",
+      "district_code": "61.02.06",
+      "district_name": "Toho"
+    },
+    {
+      "code": "61.02.06.2004",
+      "name": "Terap",
+      "district_code": "61.02.06",
+      "district_name": "Toho"
+    },
+    {
+      "code": "61.02.06.2005",
+      "name": "Sepang",
+      "district_code": "61.02.06",
+      "district_name": "Toho"
+    },
+    {
+      "code": "61.02.06.2006",
+      "name": "Pak Utan",
+      "district_code": "61.02.06",
+      "district_name": "Toho"
+    },
+    {
+      "code": "61.02.06.2007",
+      "name": "Benuang",
+      "district_code": "61.02.06",
+      "district_name": "Toho"
+    },
+    {
+      "code": "61.02.06.2008",
+      "name": "Sambora",
+      "district_code": "61.02.06",
+      "district_name": "Toho"
+    },
+    {
+      "code": "61.02.07.1011",
+      "name": "Sungai Pinyuh",
+      "district_code": "61.02.07",
+      "district_name": "Sungai Pinyuh"
+    },
+    {
+      "code": "61.02.07.2001",
+      "name": "Sungai Rasau",
+      "district_code": "61.02.07",
+      "district_name": "Sungai Pinyuh"
+    },
+    {
+      "code": "61.02.07.2002",
+      "name": "Sungai Bakau Besar Darat",
+      "district_code": "61.02.07",
+      "district_name": "Sungai Pinyuh"
+    },
+    {
+      "code": "61.02.07.2003",
+      "name": "Sungai Purun Kecil",
+      "district_code": "61.02.07",
+      "district_name": "Sungai Pinyuh"
+    },
+    {
+      "code": "61.02.07.2004",
+      "name": "Sungai Bakau Besar Laut",
+      "district_code": "61.02.07",
+      "district_name": "Sungai Pinyuh"
+    },
+    {
+      "code": "61.02.07.2005",
+      "name": "Sungai Batang",
+      "district_code": "61.02.07",
+      "district_name": "Sungai Pinyuh"
+    },
+    {
+      "code": "61.02.07.2006",
+      "name": "Peniraman",
+      "district_code": "61.02.07",
+      "district_name": "Sungai Pinyuh"
+    },
+    {
+      "code": "61.02.07.2007",
+      "name": "Nusapati",
+      "district_code": "61.02.07",
+      "district_name": "Sungai Pinyuh"
+    },
+    {
+      "code": "61.02.07.2008",
+      "name": "Galang",
+      "district_code": "61.02.07",
+      "district_name": "Sungai Pinyuh"
+    },
+    {
+      "code": "61.02.08.2001",
+      "name": "Wajok Hilir",
+      "district_code": "61.02.08",
+      "district_name": "Jongkat"
+    },
+    {
+      "code": "61.02.08.2002",
+      "name": "Sungai Nipah",
+      "district_code": "61.02.08",
+      "district_name": "Jongkat"
+    },
+    {
+      "code": "61.02.08.2006",
+      "name": "Peniti Luar",
+      "district_code": "61.02.08",
+      "district_name": "Jongkat"
+    },
+    {
+      "code": "61.02.08.2009",
+      "name": "Wajok Hulu",
+      "district_code": "61.02.08",
+      "district_name": "Jongkat"
+    },
+    {
+      "code": "61.02.08.2010",
+      "name": "Jungkat",
+      "district_code": "61.02.08",
+      "district_name": "Jongkat"
+    },
+    {
+      "code": "61.02.12.2001",
+      "name": "Sungai Duri I",
+      "district_code": "61.02.12",
+      "district_name": "Sungai Kunyit"
+    },
+    {
+      "code": "61.02.12.2002",
+      "name": "Sungai Duri II",
+      "district_code": "61.02.12",
+      "district_name": "Sungai Kunyit"
+    },
+    {
+      "code": "61.02.12.2003",
+      "name": "Bukit Batu",
+      "district_code": "61.02.12",
+      "district_name": "Sungai Kunyit"
+    },
+    {
+      "code": "61.02.12.2004",
+      "name": "Sungai Bundung Laut",
+      "district_code": "61.02.12",
+      "district_name": "Sungai Kunyit"
+    },
+    {
+      "code": "61.02.12.2005",
+      "name": "Sungai Kunyit Laut",
+      "district_code": "61.02.12",
+      "district_name": "Sungai Kunyit"
+    },
+    {
+      "code": "61.02.12.2006",
+      "name": "Sungai Kunyit Dalam",
+      "district_code": "61.02.12",
+      "district_name": "Sungai Kunyit"
+    },
+    {
+      "code": "61.02.12.2007",
+      "name": "Sungai Kunyit Hulu",
+      "district_code": "61.02.12",
+      "district_name": "Sungai Kunyit"
+    },
+    {
+      "code": "61.02.12.2008",
+      "name": "Sungai Limau",
+      "district_code": "61.02.12",
+      "district_name": "Sungai Kunyit"
+    },
+    {
+      "code": "61.02.12.2009",
+      "name": "Sungai Dungun",
+      "district_code": "61.02.12",
+      "district_name": "Sungai Kunyit"
+    },
+    {
+      "code": "61.02.12.2010",
+      "name": "Mendalok",
+      "district_code": "61.02.12",
+      "district_name": "Sungai Kunyit"
+    },
+    {
+      "code": "61.02.12.2011",
+      "name": "Semparong Parit Raden",
+      "district_code": "61.02.12",
+      "district_name": "Sungai Kunyit"
+    },
+    {
+      "code": "61.02.12.2012",
+      "name": "Semudun",
+      "district_code": "61.02.12",
+      "district_name": "Sungai Kunyit"
+    },
+    {
+      "code": "61.02.15.2001",
+      "name": "Peniti Besar",
+      "district_code": "61.02.15",
+      "district_name": "Segedong"
+    },
+    {
+      "code": "61.02.15.2002",
+      "name": "Sungai Purun Besar",
+      "district_code": "61.02.15",
+      "district_name": "Segedong"
+    },
+    {
+      "code": "61.02.15.2003",
+      "name": "Parit Bugis",
+      "district_code": "61.02.15",
+      "district_name": "Segedong"
+    },
+    {
+      "code": "61.02.15.2004",
+      "name": "Peniti Dalam I",
+      "district_code": "61.02.15",
+      "district_name": "Segedong"
+    },
+    {
+      "code": "61.02.15.2005",
+      "name": "Peniti Dalam II",
+      "district_code": "61.02.15",
+      "district_name": "Segedong"
+    },
+    {
+      "code": "61.02.15.2006",
+      "name": "Sungai Burung",
+      "district_code": "61.02.15",
+      "district_name": "Segedong"
+    },
+    {
+      "code": "61.02.16.1001",
+      "name": "Anjungan Melancar",
+      "district_code": "61.02.16",
+      "district_name": "Anjongan"
+    },
+    {
+      "code": "61.02.16.2002",
+      "name": "Anjungan Dalam",
+      "district_code": "61.02.16",
+      "district_name": "Anjongan"
+    },
+    {
+      "code": "61.02.16.2003",
+      "name": "Kepayang",
+      "district_code": "61.02.16",
+      "district_name": "Anjongan"
+    },
+    {
+      "code": "61.02.16.2004",
+      "name": "Pak Bulu",
+      "district_code": "61.02.16",
+      "district_name": "Anjongan"
+    },
+    {
+      "code": "61.02.16.2005",
+      "name": "Dema",
+      "district_code": "61.02.16",
+      "district_name": "Anjongan"
+    },
+    {
+      "code": "61.02.17.2001",
+      "name": "Sekabuk",
+      "district_code": "61.02.17",
+      "district_name": "Sadaniang"
+    },
+    {
+      "code": "61.02.17.2002",
+      "name": "Pentek",
+      "district_code": "61.02.17",
+      "district_name": "Sadaniang"
+    },
+    {
+      "code": "61.02.17.2003",
+      "name": "Bum-bun",
+      "district_code": "61.02.17",
+      "district_name": "Sadaniang"
+    },
+    {
+      "code": "61.02.17.2004",
+      "name": "Amawang",
+      "district_code": "61.02.17",
+      "district_name": "Sadaniang"
+    },
+    {
+      "code": "61.02.17.2005",
+      "name": "Ansiap",
+      "district_code": "61.02.17",
+      "district_name": "Sadaniang"
+    },
+    {
+      "code": "61.02.17.2006",
+      "name": "Suak Barangan",
+      "district_code": "61.02.17",
+      "district_name": "Sadaniang"
+    },
+    {
+      "code": "61.02.18.1001",
+      "name": "Pulau Pedalaman",
+      "district_code": "61.02.18",
+      "district_name": "Mempawah Timur"
+    },
+    {
+      "code": "61.02.18.1002",
+      "name": "Pasir Wan Salim",
+      "district_code": "61.02.18",
+      "district_name": "Mempawah Timur"
+    },
+    {
+      "code": "61.02.18.2003",
+      "name": "Antibar",
+      "district_code": "61.02.18",
+      "district_name": "Mempawah Timur"
+    },
+    {
+      "code": "61.02.18.2004",
+      "name": "Sejegi",
+      "district_code": "61.02.18",
+      "district_name": "Mempawah Timur"
+    },
+    {
+      "code": "61.02.18.2005",
+      "name": "Pasir Palembang",
+      "district_code": "61.02.18",
+      "district_name": "Mempawah Timur"
+    },
+    {
+      "code": "61.02.18.2006",
+      "name": "Pasir Panjang",
+      "district_code": "61.02.18",
+      "district_name": "Mempawah Timur"
+    },
+    {
+      "code": "61.02.18.2007",
+      "name": "Sungai Bakau Kecil",
+      "district_code": "61.02.18",
+      "district_name": "Mempawah Timur"
+    },
+    {
+      "code": "61.02.18.2008",
+      "name": "Parit Banjar",
+      "district_code": "61.02.18",
+      "district_name": "Mempawah Timur"
+    }
+  ],
+  "crosswalk_67_villages": [
+    {
+      "kemendagri_code": "61.02.01.1006",
+      "kemendagri_kec": "Mempawah Hilir",
+      "kemendagri_desa": "Tanjung",
+      "bps_code": "6104100001",
+      "bps_kec": "MEMPAWAH HILIR",
+      "bps_desa": "TANJUNG",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.01.1007",
+      "kemendagri_kec": "Mempawah Hilir",
+      "kemendagri_desa": "Tengah",
+      "bps_code": "6104100007",
+      "bps_kec": "MEMPAWAH HILIR",
+      "bps_desa": "TENGAH",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.01.1009",
+      "kemendagri_kec": "Mempawah Hilir",
+      "kemendagri_desa": "Terusan",
+      "bps_code": "6104100008",
+      "bps_kec": "MEMPAWAH HILIR",
+      "bps_desa": "TERUSAN",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.01.2001",
+      "kemendagri_kec": "Mempawah Hilir",
+      "kemendagri_desa": "Sengkubang",
+      "bps_code": "6104100014",
+      "bps_kec": "MEMPAWAH HILIR",
+      "bps_desa": "SENGKUBANG",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.01.2002",
+      "kemendagri_kec": "Mempawah Hilir",
+      "kemendagri_desa": "Penibung",
+      "bps_code": "6104100013",
+      "bps_kec": "MEMPAWAH HILIR",
+      "bps_desa": "PENIBUNG",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.01.2003",
+      "kemendagri_kec": "Mempawah Hilir",
+      "kemendagri_desa": "Pasir",
+      "bps_code": "6104100012",
+      "bps_kec": "MEMPAWAH HILIR",
+      "bps_desa": "P A S I R",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.01.2013",
+      "kemendagri_kec": "Mempawah Hilir",
+      "kemendagri_desa": "Kuala Secapah",
+      "bps_code": "6104100002",
+      "bps_kec": "MEMPAWAH HILIR",
+      "bps_desa": "KUALA SECAPAH",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.01.2015",
+      "kemendagri_kec": "Mempawah Hilir",
+      "kemendagri_desa": "Malikian",
+      "bps_code": "6104100015",
+      "bps_kec": "MEMPAWAH HILIR",
+      "bps_desa": "MALIKIAN",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.06.2001",
+      "kemendagri_kec": "Toho",
+      "kemendagri_desa": "Toho Ilir",
+      "bps_code": "6104120009",
+      "bps_kec": "TOHO",
+      "bps_desa": "TOHO ILIR",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.06.2002",
+      "kemendagri_kec": "Toho",
+      "kemendagri_desa": "Pak Laheng",
+      "bps_code": "6104120006",
+      "bps_kec": "TOHO",
+      "bps_desa": "PAK LAHENG",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.06.2003",
+      "kemendagri_kec": "Toho",
+      "kemendagri_desa": "Kecurit",
+      "bps_code": "6104120008",
+      "bps_kec": "TOHO",
+      "bps_desa": "KECURIT",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.06.2004",
+      "kemendagri_kec": "Toho",
+      "kemendagri_desa": "Terap",
+      "bps_code": "6104120007",
+      "bps_kec": "TOHO",
+      "bps_desa": "TERAP",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.06.2005",
+      "kemendagri_kec": "Toho",
+      "kemendagri_desa": "Sepang",
+      "bps_code": "6104120005",
+      "bps_kec": "TOHO",
+      "bps_desa": "SEPANG",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.06.2006",
+      "kemendagri_kec": "Toho",
+      "kemendagri_desa": "Pak Utan",
+      "bps_code": "6104120004",
+      "bps_kec": "TOHO",
+      "bps_desa": "PAKUTAN",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.06.2007",
+      "kemendagri_kec": "Toho",
+      "kemendagri_desa": "Benuang",
+      "bps_code": "6104120003",
+      "bps_kec": "TOHO",
+      "bps_desa": "BENUANG",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.06.2008",
+      "kemendagri_kec": "Toho",
+      "kemendagri_desa": "Sambora",
+      "bps_code": "6104120002",
+      "bps_kec": "TOHO",
+      "bps_desa": "SEMBORA",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.07.1011",
+      "kemendagri_kec": "Sungai Pinyuh",
+      "kemendagri_desa": "Sungai Pinyuh",
+      "bps_code": "6104090009",
+      "bps_kec": "SUNGAI PINYUH",
+      "bps_desa": "SUNGAI PINYUH",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.07.2001",
+      "kemendagri_kec": "Sungai Pinyuh",
+      "kemendagri_desa": "Sungai Rasau",
+      "bps_code": "6104090008",
+      "bps_kec": "SUNGAI PINYUH",
+      "bps_desa": "SUNGAI RASAU",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.07.2002",
+      "kemendagri_kec": "Sungai Pinyuh",
+      "kemendagri_desa": "Sungai Bakau Besar Darat",
+      "bps_code": "6104090012",
+      "bps_kec": "SUNGAI PINYUH",
+      "bps_desa": "SEI BAKAU BESAR DARAT",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.07.2003",
+      "kemendagri_kec": "Sungai Pinyuh",
+      "kemendagri_desa": "Sungai Purun Kecil",
+      "bps_code": "6104090001",
+      "bps_kec": "SUNGAI PINYUH",
+      "bps_desa": "SEI.PURUN KECIL",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.07.2004",
+      "kemendagri_kec": "Sungai Pinyuh",
+      "kemendagri_desa": "Sungai Bakau Besar Laut",
+      "bps_code": "6104090011",
+      "bps_kec": "SUNGAI PINYUH",
+      "bps_desa": "SEI BAKAU BESAR LAUT",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.07.2005",
+      "kemendagri_kec": "Sungai Pinyuh",
+      "kemendagri_desa": "Sungai Batang",
+      "bps_code": "6104090010",
+      "bps_kec": "SUNGAI PINYUH",
+      "bps_desa": "SUNGAI BATANG",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.07.2006",
+      "kemendagri_kec": "Sungai Pinyuh",
+      "kemendagri_desa": "Peniraman",
+      "bps_code": "6104090003",
+      "bps_kec": "SUNGAI PINYUH",
+      "bps_desa": "PENIRAMAN",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.07.2007",
+      "kemendagri_kec": "Sungai Pinyuh",
+      "kemendagri_desa": "Nusapati",
+      "bps_code": "6104090004",
+      "bps_kec": "SUNGAI PINYUH",
+      "bps_desa": "NUSAPATI",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.07.2008",
+      "kemendagri_kec": "Sungai Pinyuh",
+      "kemendagri_desa": "Galang",
+      "bps_code": "6104090005",
+      "bps_kec": "SUNGAI PINYUH",
+      "bps_desa": "GALANG",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.08.2001",
+      "kemendagri_kec": "Jongkat",
+      "kemendagri_desa": "Wajok Hilir",
+      "bps_code": "6104080003",
+      "bps_kec": "SIANTAN",
+      "bps_desa": "WAJO HILIR",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.08.2002",
+      "kemendagri_kec": "Jongkat",
+      "kemendagri_desa": "Sungai Nipah",
+      "bps_code": "6104080001",
+      "bps_kec": "SIANTAN",
+      "bps_desa": "SEI NIPAH",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.08.2006",
+      "kemendagri_kec": "Jongkat",
+      "kemendagri_desa": "Peniti Luar",
+      "bps_code": "6104080006",
+      "bps_kec": "SIANTAN",
+      "bps_desa": "PENITI LUAR",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.08.2009",
+      "kemendagri_kec": "Jongkat",
+      "kemendagri_desa": "Wajok Hulu",
+      "bps_code": "6104080004",
+      "bps_kec": "SIANTAN",
+      "bps_desa": "WAJO HULU",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.08.2010",
+      "kemendagri_kec": "Jongkat",
+      "kemendagri_desa": "Jungkat",
+      "bps_code": "6104080002",
+      "bps_kec": "SIANTAN",
+      "bps_desa": "JUNGKAT",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.12.2001",
+      "kemendagri_kec": "Sungai Kunyit",
+      "kemendagri_desa": "Sungai Duri I",
+      "bps_code": "6104110011",
+      "bps_kec": "SUNGAI KUNYIT",
+      "bps_desa": "SEI DURI I",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.12.2002",
+      "kemendagri_kec": "Sungai Kunyit",
+      "kemendagri_desa": "Sungai Duri II",
+      "bps_code": "6104110012",
+      "bps_kec": "SUNGAI KUNYIT",
+      "bps_desa": "SEI DURI II",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.12.2003",
+      "kemendagri_kec": "Sungai Kunyit",
+      "kemendagri_desa": "Bukit Batu",
+      "bps_code": "6104110009",
+      "bps_kec": "SUNGAI KUNYIT",
+      "bps_desa": "BUKIT BATU",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.12.2004",
+      "kemendagri_kec": "Sungai Kunyit",
+      "kemendagri_desa": "Sungai Bundung Laut",
+      "bps_code": "6104110010",
+      "bps_kec": "SUNGAI KUNYIT",
+      "bps_desa": "SEI BUNDUNG LAUT",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.12.2005",
+      "kemendagri_kec": "Sungai Kunyit",
+      "kemendagri_desa": "Sungai Kunyit Laut",
+      "bps_code": "6104110006",
+      "bps_kec": "SUNGAI KUNYIT",
+      "bps_desa": "SEI KUNYIT LAUT",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.12.2006",
+      "kemendagri_kec": "Sungai Kunyit",
+      "kemendagri_desa": "Sungai Kunyit Dalam",
+      "bps_code": "6104110007",
+      "bps_kec": "SUNGAI KUNYIT",
+      "bps_desa": "SEI KUNYIT DALAM",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.12.2007",
+      "kemendagri_kec": "Sungai Kunyit",
+      "kemendagri_desa": "Sungai Kunyit Hulu",
+      "bps_code": "6104110008",
+      "bps_kec": "SUNGAI KUNYIT",
+      "bps_desa": "SUNGAI KUNYIT HULU",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.12.2008",
+      "kemendagri_kec": "Sungai Kunyit",
+      "kemendagri_desa": "Sungai Limau",
+      "bps_code": "6104110005",
+      "bps_kec": "SUNGAI KUNYIT",
+      "bps_desa": "SEI LIMAU",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.12.2009",
+      "kemendagri_kec": "Sungai Kunyit",
+      "kemendagri_desa": "Sungai Dungun",
+      "bps_code": "6104110004",
+      "bps_kec": "SUNGAI KUNYIT",
+      "bps_desa": "SEI DUNGUN",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.12.2010",
+      "kemendagri_kec": "Sungai Kunyit",
+      "kemendagri_desa": "Mendalok",
+      "bps_code": "6104110003",
+      "bps_kec": "SUNGAI KUNYIT",
+      "bps_desa": "MENDALOK",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.12.2011",
+      "kemendagri_kec": "Sungai Kunyit",
+      "kemendagri_desa": "Semparong Parit Raden",
+      "bps_code": "6104110002",
+      "bps_kec": "SUNGAI KUNYIT",
+      "bps_desa": "SEMPARONG PARIT RADEN",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.12.2012",
+      "kemendagri_kec": "Sungai Kunyit",
+      "kemendagri_desa": "Semudun",
+      "bps_code": null,
+      "bps_kec": null,
+      "bps_desa": null,
+      "match_status": "missing_in_emsifa_bps_snapshot"
+    },
+    {
+      "kemendagri_code": "61.02.15.2001",
+      "kemendagri_kec": "Segedong",
+      "kemendagri_desa": "Peniti Besar",
+      "bps_code": "6104081005",
+      "bps_kec": "SEGEDONG",
+      "bps_desa": "PENITI BESAR",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.15.2002",
+      "kemendagri_kec": "Segedong",
+      "kemendagri_desa": "Sungai Purun Besar",
+      "bps_code": "6104081003",
+      "bps_kec": "SEGEDONG",
+      "bps_desa": "SEI PURUN BESAR",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.15.2003",
+      "kemendagri_kec": "Segedong",
+      "kemendagri_desa": "Parit Bugis",
+      "bps_code": "6104081004",
+      "bps_kec": "SEGEDONG",
+      "bps_desa": "PARIT BUGIS",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.15.2004",
+      "kemendagri_kec": "Segedong",
+      "kemendagri_desa": "Peniti Dalam I",
+      "bps_code": "6104081001",
+      "bps_kec": "SEGEDONG",
+      "bps_desa": "PENITI DALAM I",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.15.2005",
+      "kemendagri_kec": "Segedong",
+      "kemendagri_desa": "Peniti Dalam II",
+      "bps_code": "6104081006",
+      "bps_kec": "SEGEDONG",
+      "bps_desa": "PENITI DALAM II",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.15.2006",
+      "kemendagri_kec": "Segedong",
+      "kemendagri_desa": "Sungai Burung",
+      "bps_code": "6104081002",
+      "bps_kec": "SEGEDONG",
+      "bps_desa": "SEI BURUNG",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.16.1001",
+      "kemendagri_kec": "Anjongan",
+      "kemendagri_desa": "Anjungan Melancar",
+      "bps_code": "6104091002",
+      "bps_kec": "ANJONGAN",
+      "bps_desa": "ANJUNGAN MELANCAR",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.16.2002",
+      "kemendagri_kec": "Anjongan",
+      "kemendagri_desa": "Anjungan Dalam",
+      "bps_code": "6104091003",
+      "bps_kec": "ANJONGAN",
+      "bps_desa": "ANJUNGAN DALAM",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.16.2003",
+      "kemendagri_kec": "Anjongan",
+      "kemendagri_desa": "Kepayang",
+      "bps_code": "6104091006",
+      "bps_kec": "ANJONGAN",
+      "bps_desa": "KEPAYANG",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.16.2004",
+      "kemendagri_kec": "Anjongan",
+      "kemendagri_desa": "Pak Bulu",
+      "bps_code": "6104091004",
+      "bps_kec": "ANJONGAN",
+      "bps_desa": "PAK BULU",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.16.2005",
+      "kemendagri_kec": "Anjongan",
+      "kemendagri_desa": "Dema",
+      "bps_code": "6104091005",
+      "bps_kec": "ANJONGAN",
+      "bps_desa": "DEMA",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.17.2001",
+      "kemendagri_kec": "Sadaniang",
+      "kemendagri_desa": "Sekabuk",
+      "bps_code": "6104121002",
+      "bps_kec": "SADANIANG",
+      "bps_desa": "SEKABUK",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.17.2002",
+      "kemendagri_kec": "Sadaniang",
+      "kemendagri_desa": "Pentek",
+      "bps_code": null,
+      "bps_kec": null,
+      "bps_desa": null,
+      "match_status": "missing_in_emsifa_bps_snapshot"
+    },
+    {
+      "kemendagri_code": "61.02.17.2003",
+      "kemendagri_kec": "Sadaniang",
+      "kemendagri_desa": "Bum-bun",
+      "bps_code": null,
+      "bps_kec": null,
+      "bps_desa": null,
+      "match_status": "missing_in_emsifa_bps_snapshot"
+    },
+    {
+      "kemendagri_code": "61.02.17.2004",
+      "kemendagri_kec": "Sadaniang",
+      "kemendagri_desa": "Amawang",
+      "bps_code": "6104121004",
+      "bps_kec": "SADANIANG",
+      "bps_desa": "AMAWANG",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.17.2005",
+      "kemendagri_kec": "Sadaniang",
+      "kemendagri_desa": "Ansiap",
+      "bps_code": "6104121005",
+      "bps_kec": "SADANIANG",
+      "bps_desa": "ANSIAP",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.17.2006",
+      "kemendagri_kec": "Sadaniang",
+      "kemendagri_desa": "Suak Barangan",
+      "bps_code": "6104121006",
+      "bps_kec": "SADANIANG",
+      "bps_desa": "SUAK BERANGAN",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.18.1001",
+      "kemendagri_kec": "Mempawah Timur",
+      "kemendagri_desa": "Pulau Pedalaman",
+      "bps_code": "6104101005",
+      "bps_kec": "MEMPAWAH TIMUR",
+      "bps_desa": "PULAU PEDALAMAN",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.18.1002",
+      "kemendagri_kec": "Mempawah Timur",
+      "kemendagri_desa": "Pasir Wan Salim",
+      "bps_code": "6104101001",
+      "bps_kec": "MEMPAWAH TIMUR",
+      "bps_desa": "PASIR WAN SALIM",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.18.2003",
+      "kemendagri_kec": "Mempawah Timur",
+      "kemendagri_desa": "Antibar",
+      "bps_code": "6104101006",
+      "bps_kec": "MEMPAWAH TIMUR",
+      "bps_desa": "ANTIBAR",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.18.2004",
+      "kemendagri_kec": "Mempawah Timur",
+      "kemendagri_desa": "Sejegi",
+      "bps_code": "6104101007",
+      "bps_kec": "MEMPAWAH TIMUR",
+      "bps_desa": "SEJEGI",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.18.2005",
+      "kemendagri_kec": "Mempawah Timur",
+      "kemendagri_desa": "Pasir Palembang",
+      "bps_code": "6104101004",
+      "bps_kec": "MEMPAWAH TIMUR",
+      "bps_desa": "PASIR PALEMBANG",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.18.2006",
+      "kemendagri_kec": "Mempawah Timur",
+      "kemendagri_desa": "Pasir Panjang",
+      "bps_code": "6104101003",
+      "bps_kec": "MEMPAWAH TIMUR",
+      "bps_desa": "PASIR PANJANG",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.18.2007",
+      "kemendagri_kec": "Mempawah Timur",
+      "kemendagri_desa": "Sungai Bakau Kecil",
+      "bps_code": "6104101002",
+      "bps_kec": "MEMPAWAH TIMUR",
+      "bps_desa": "SUNGAI BAKAU KECIL",
+      "match_status": "matched"
+    },
+    {
+      "kemendagri_code": "61.02.18.2008",
+      "kemendagri_kec": "Mempawah Timur",
+      "kemendagri_desa": "Parit Banjar",
+      "bps_code": "6104101008",
+      "bps_kec": "MEMPAWAH TIMUR",
+      "bps_desa": "PARIT BANJAR",
+      "match_status": "matched"
+    }
+  ]
+}

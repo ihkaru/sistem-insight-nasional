@@ -1,0 +1,235 @@
+{
+  "portal": "https://data.kalbarprov.go.id",
+  "total_datasets": 15204,
+  "organization_count": 25,
+  "top_organizations": [
+    {
+      "name": "badan-penanggulangan-bencana-daerah-prov-kalbar",
+      "title": "Badan Penanggulangan Bencana Daerah Prov. Kalbar",
+      "package_count": 267
+    },
+    {
+      "name": "dinas-kelautan-dan-perikanan-prov-kalbar",
+      "title": "Dinas Kelautan dan Perikanan Prov. Kalbar",
+      "package_count": 140
+    },
+    {
+      "name": "biro-perekonomian-setda-prov-kalbar",
+      "title": "Biro Perekonomian Setda Prov. Kalbar",
+      "package_count": 66
+    },
+    {
+      "name": "badan-penelitian-dan-pengembangan-prov-kalbar",
+      "title": "Badan Penelitian dan Pengembangan Prov. Kalbar",
+      "package_count": 62
+    },
+    {
+      "name": "badan-kesatuan-bangsa-dan-politik-prov-kalbar",
+      "title": "Badan Kesatuan Bangsa dan Politik Prov. Kalbar",
+      "package_count": 61
+    },
+    {
+      "name": "badan-keuangan-dan-aset-daerah-prov-kalbar",
+      "title": "Badan Keuangan dan Aset Daerah Prov. Kalbar",
+      "package_count": 55
+    },
+    {
+      "name": "badan-kepegawaian-daerah-prov-kalbar",
+      "title": "Badan Kepegawaian Daerah Prov. Kalbar",
+      "package_count": 52
+    },
+    {
+      "name": "badan-pendapatan-daerah-prov-kalbar",
+      "title": "Badan Pendapatan Daerah Prov. Kalbar",
+      "package_count": 49
+    },
+    {
+      "name": "biro-kesejahteraan-rakyat-setda-prov-kalbar",
+      "title": "Biro Kesejahteraan Rakyat Setda Prov. Kalbar",
+      "package_count": 37
+    },
+    {
+      "name": "biro-umum-setda-prov-kalbar",
+      "title": "Biro Umum Setda Prov. Kalbar",
+      "package_count": 33
+    },
+    {
+      "name": "dinas-kepemudaan-olahraga-dan-pariwisata-prov-kalbar",
+      "title": "Dinas Kepemudaan, Olahraga dan Pariwisata Prov. Kalbar",
+      "package_count": 30
+    },
+    {
+      "name": "badan-perencanaan-dan-pembangunan-daerah-provinsi-kalimantan-barat",
+      "title": "Badan Perencanaan dan Pembangunan Daerah Provinsi Kalimantan Barat",
+      "package_count": 29
+    },
+    {
+      "name": "biro-organisasi-setda-prov-kalbar",
+      "title": "Biro Organisasi Setda Prov. Kalbar",
+      "package_count": 28
+    },
+    {
+      "name": "badan-pengelolaan-perbatasan-daerah-prov-kalbar",
+      "title": "Badan Pengelolaan Perbatasan Daerah Prov. Kalbar",
+      "package_count": 24
+    },
+    {
+      "name": "badan-penghubung-prov-kalbar",
+      "title": "Badan Penghubung Prov. Kalbar",
+      "package_count": 18
+    },
+    {
+      "name": "badan-pengembangan-sumber-daya-manusia-prov-kalbar",
+      "title": "Badan Pengembangan Sumber Daya Manusia Prov. Kalbar",
+      "package_count": 17
+    },
+    {
+      "name": "biro-hukum-setda-prov-kalbar",
+      "title": "Biro Hukum Setda Prov. Kalbar",
+      "package_count": 16
+    },
+    {
+      "name": "biro-pemerintahan-setda-prov-kalbar",
+      "title": "Biro Pemerintahan Setda Prov. Kalbar",
+      "package_count": 15
+    },
+    {
+      "name": "biro-pengadaan-barang-dan-jasa-setda-prov-kalbar",
+      "title": "Biro Pengadaan Barang dan Jasa Setda Prov. Kalbar",
+      "package_count": 15
+    },
+    {
+      "name": "badan-pengelolaan-keuangan-dan-pendapatan-daerah-prov-kalbar",
+      "title": "Badan Pengelolaan Keuangan dan Pendapatan Daerah Prov. Kalbar",
+      "package_count": 14
+    },
+    {
+      "name": "biro-administrasi-pimpinan-setda-prov-kalbar",
+      "title": "Biro Administrasi Pimpinan Setda Prov. Kalbar",
+      "package_count": 14
+    },
+    {
+      "name": "dinas-energi-dan-sumber-daya-mineral-prov-kalbar",
+      "title": "Dinas Energi dan Sumber Daya Mineral Prov. Kalbar",
+      "package_count": 11
+    },
+    {
+      "name": "biro-administrasi-pembangunan-dan-pengadaaan-barang-jasa-setda-prov-kalbar",
+      "title": "Biro Administrasi Pembangunan Setda Prov. Kalbar",
+      "package_count": 10
+    },
+    {
+      "name": "biro-pengelolaan-aset-setda-prov-kalbar",
+      "title": "Biro Pengelolaan Aset Setda Prov. Kalbar",
+      "package_count": 1
+    },
+    {
+      "name": "biro-hubungan-masyarakat-dan-protokol-setda-prov-kalbar",
+      "title": "Biro Hubungan Masyarakat dan Protokol Setda Prov. Kalbar",
+      "package_count": 0
+    }
+  ],
+  "mempawah_query_count": 332,
+  "mempawah_sample_titles": [
+    {
+      "title": "Data Kependudukan Kecamatan Mempawah Timur Kabupaten Mempawah - 31 Desember 2022",
+      "name": "data-kependudukan-kecamatan-mempawah-timur-kabupaten-mempawah-31-desember-2022",
+      "org": "Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat"
+    },
+    {
+      "title": "Data Kependudukan Kecamatan Mempawah Hilir Kabupaten Mempawah - 31 Desember 2022",
+      "name": "data-kependudukan-kecamatan-mempawah-hilir-kabupaten-mempawah-31-desember-2022",
+      "org": "Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat"
+    },
+    {
+      "title": "Data Kependudukan Kecamatan Mempawah Timur Kabupaten Mempawah - 30 Juni 2020",
+      "name": "data-kependudukan-kecamatan-mempawah-timur-kabupaten-mempawah-30-juni-2020",
+      "org": "Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat"
+    },
+    {
+      "title": "Data Kependudukan Kecamatan Mempawah Hilir Kabupaten Mempawah - 30 Juni 2020",
+      "name": "data-kependudukan-kecamatan-mempawah-hilir-kabupaten-mempawah-30-juni-2020",
+      "org": "Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat"
+    },
+    {
+      "title": "Data Kependudukan Kecamatan Mempawah Timur Kabupaten Mempawah - 31 Desember 2020",
+      "name": "data-kependudukan-kecamatan-mempawah-timur-kabupaten-mempawah-31-desember-2020",
+      "org": "Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat"
+    },
+    {
+      "title": "Data Kependudukan Kecamatan Mempawah Hilir Kabupaten Mempawah - 31 Desember 2020",
+      "name": "data-kependudukan-kecamatan-mempawah-hilir-kabupaten-mempawah-31-desember-2020",
+      "org": "Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat"
+    },
+    {
+      "title": "Data Kependudukan Kecamatan Mempawah Timur Kabupaten Mempawah - 30 Juni 2021",
+      "name": "data-kependudukan-kecamatan-mempawah-timur-kabupaten-mempawah-30-juni-2021",
+      "org": "Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat"
+    },
+    {
+      "title": "Data Kependudukan Kecamatan Mempawah Hilir Kabupaten Mempawah - 30 Juni 2021",
+      "name": "data-kependudukan-kecamatan-mempawah-hilir-kabupaten-mempawah-30-juni-2021",
+      "org": "Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat"
+    },
+    {
+      "title": "Data Kependudukan Kelurahan Tengah Kecamatan Mempawah Hilir Kabupaten Mempawah - 30 Juni 2020",
+      "name": "data-kependudukan-kelurahan-tengah-kecamatan-mempawah-hilir-kabupaten-mempawah-30-juni-2020",
+      "org": "Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat"
+    },
+    {
+      "title": "Data Kependudukan Desa Sejegi Kecamatan Mempawah Timur Kabupaten Mempawah - 30 Juni 2020",
+      "name": "data-kependudukan-desa-sejegi-kecamatan-mempawah-timur-kabupaten-mempawah-30-juni-2020",
+      "org": "Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat"
+    },
+    {
+      "title": "Data Kependudukan Desa Antibar Kecamatan Mempawah Timur Kabupaten Mempawah - 30 Juni 2020",
+      "name": "data-kependudukan-desa-antibar-kecamatan-mempawah-timur-kabupaten-mempawah-30-juni-2020",
+      "org": "Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat"
+    },
+    {
+      "title": "Data Kependudukan Kelurahan Terusan Kecamatan Mempawah Hilir Kabupaten Mempawah - 30 Juni 2020",
+      "name": "data-kependudukan-kelurahan-terusan-kecamatan-mempawah-hilir-kabupaten-mempawah-30-juni-2020",
+      "org": "Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat"
+    },
+    {
+      "title": "Data Kependudukan Kelurahan Tanjung Kecamatan Mempawah Hilir Kabupaten Mempawah - 30 Juni 2020",
+      "name": "data-kependudukan-kelurahan-tanjung-kecamatan-mempawah-hilir-kabupaten-mempawah-30-juni-2020",
+      "org": "Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat"
+    },
+    {
+      "title": "Data Kependudukan Desa Sengkubang Kecamatan Mempawah Hilir Kabupaten Mempawah - 30 Juni 2020",
+      "name": "data-kependudukan-desa-sengkubang-kecamatan-mempawah-hilir-kabupaten-mempawah-30-juni-2020",
+      "org": "Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat"
+    },
+    {
+      "title": "Data Kependudukan Desa Penibung Kecamatan Mempawah Hilir Kabupaten Mempawah - 30 Juni 2020",
+      "name": "data-kependudukan-desa-penibung-kecamatan-mempawah-hilir-kabupaten-mempawah-30-juni-2020",
+      "org": "Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat"
+    },
+    {
+      "title": "Data Kependudukan Desa Pasir Kecamatan Mempawah Hilir Kabupaten Mempawah - 30 Juni 2020",
+      "name": "data-kependudukan-desa-pasir-kecamatan-mempawah-hilir-kabupaten-mempawah-30-juni-2020",
+      "org": "Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat"
+    },
+    {
+      "title": "Data Kependudukan Desa Malikian Kecamatan Mempawah Hilir Kabupaten Mempawah - 30 Juni 2020",
+      "name": "data-kependudukan-desa-malikian-kecamatan-mempawah-hilir-kabupaten-mempawah-30-juni-2020",
+      "org": "Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat"
+    },
+    {
+      "title": "Data Kependudukan Desa Sengkubang Kecamatan Mempawah Hilir Kabupaten Mempawah - 30 Juni 2020",
+      "name": "data-kependudukan-desa-sengkubang-kecamatan-mempawah-hilir-kabupaten-mempawah-30-juni-20201",
+      "org": null
+    },
+    {
+      "title": "Data Kependudukan Desa Pasir Kecamatan Mempawah Hilir Kabupaten Mempawah - 30 Juni 2020",
+      "name": "data-kependudukan-desa-pasir-kecamatan-mempawah-hilir-kabupaten-mempawah-30-juni-20201",
+      "org": null
+    },
+    {
+      "title": "Data Kependudukan Desa Malikian Kecamatan Mempawah Hilir Kabupaten Mempawah - 30 Juni 2020",
+      "name": "data-kependudukan-desa-malikian-kecamatan-mempawah-hilir-kabupaten-mempawah-30-juni-20201",
+      "org": null
+    }
+  ]
+}

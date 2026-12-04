@@ -1,0 +1,346 @@
+Sosialisasi
+Standar Data Statistik Nasional
+
+Prof. Setia Pramana, S.Si, M.Sc, Ph.D
+Direktur Metodologi Statistik dan Sains Data
+Badan Pusat Statistik
+18 Februari 2026
+
+Dasar hukum
+
+1.
+
+Undang-Undang Nomor 16 Tahun 1997 tentang Statistik
+● Pasal 17 ayat 2: Dalam rangka mengembangkan Sistem Statistik Nasional (SSN), BPS bekerja sama dengan
+instansi pemerintah dan masyarakat untuk membangun pembakuan konsep, definisi, klasifikasi dan ukuranukuran.
+● Pasal 30 ayat 3: Dalam penyelenggaraan statistik sektoral, instansi pemerintah menerapkan konsep, definisi,
+klasifikasi dan ukuran-ukuran yang telah dibakukan.
+
+2.
+
+Peraturan Pemerintah Nomor 51 Tahun 1999 tentang Penyelenggaraan Statistik
+● Pasal 57 ayat 1: Hasil kerja sama pembakuan konsep, definisi, klasifikasi, dan ukuran-ukuran disusun oleh BPS.
+● Pasal 57 ayat 2: Konsep, definisi, klasifikasi, dan ukuran-ukuran, yang disusun oleh BPS menjadi acuan utama
+penyelenggaraan statistik di Indonesia.
+
+3.
+
+Peraturan Badan Pusat Statistik Nomor 10 Tahun 2023 tentang Standar Data Statistik
+Pasal 1: Standar Data Statistik (SDS) adalah konsep, definisi, klasifikasi, ukuran, dan satuan yang dibakukan untuk
+menghasilkan data statistik yang terstandar.
+Pasal 3 ayat 3: SDS ditetapkan oleh kepala BPS.
+
+2
+
+Penetapan Standar Data Statistik (SDS)
+
+Dicabut
+
+Keputusan Kepala BPS No. 846 Tahun 2024 tentang Standar Data
+Statistik Nasional
+
+RILIS BARU
+
+Keputusan Kepala BPS No. 996 Tahun 2025 tentang
+Standar Data Statistik Nasional
+(mencakup SDSN 2024 yang masih relevan dan usulan baru yang masuk
+sampai dengan Juni 2025)
+
+3
+
+Kepka BPS No. 996 Tahun 2025 tentang SDSN
+Standar data statistik (SDS) adalah konsep, definisi, klasifikasi, ukuran, dan satuan yang
+dibakukan untuk menghasilkan data statistik yang terstandar.
+Lampiran A. Standar Data Statistik
+Kepka BPS No. 996 Tahun 2025
+memiliki 3 lampiran:
+● Lampiran A. Standar Data Statistik
+● Lampiran B. Klasifikasi
+● Lampiran C. Konsep dan Definisi
+
+Subjek SDS mengacu pada Classification of
+Statistical Activities (CSA) v1.1 yang digunakan
+sebagai dasar penyediaan informasi basis data
+kegiatan statistik internasional yang dikelola oleh
+Conference of European Statistics (CES)
+https://unstats.un.org/unsd/classifications/CSA2/CS
+A_Rev_1_Oct2009.pdf
+
+4
+
+Kepka BPS No. 996 Tahun 2025 tentang SDSN
+Lampiran Kepka BPS No. 996 Tahun 2025
+
+Lampiran B. Klasifikasi
+
+Lampiran C. Konsep dan Definisi
+
+5
+
+Komponen SDS
+Konsep
+ide yang mendasari data
+Definisi
+penjelasan tentang data yang memberi
+batas atau membedakan secara jelas arti
+dan cakupan data tertentu dengan data lain
+Klasifikasi
+penggolongan data secara sistematis ke
+dalam kelompok atau kategori berdasarkan
+kriteria yang ditetapkan oleh BPS atau
+dibakukan secara luas
+
+Ukuran
+unit yang digunakan dalam pengukuran
+jumlah, kadar, atau cakupan. Ukuran dalam
+SDS dapat berupa ukuran metrik (luas,
+massa, volume, dll.) atau ukuran statistik
+(total, proporsi, rasio, dll.)
+Satuan
+besaran tertentu dalam data yang
+digunakan sebagai standar untuk mengukur
+atau menakar sebagai sebuah keseluruhan,
+misalnya orang, unit, hektare, dan meter
+persegi
+
+6
+
+Kepka BPS No. 996 Tahun 2025 tentang SDSN
+
+Lampiran C. Konsep dan Definisi
+
+Dokumen Kepka BPS
+No. 996 tahun 2025
+dapat diunduh melalui
+jdih.web.bps.go.id
+
+7
+
+Cakupan Data yang Distandarkan
+
+SDSN
+menurut Peraturan BPS No. 4 Tahun 2020 pasal 2 ayat (1): Standar Data Statistik lintas
+Instansi Pusat dan/atau Instansi Daerah ditetapkan oleh Kepala Badan Pusat Statistik
+Data lintas instansi:
+✔Data yang diproduksi oleh lebih dari satu produsen data
+✔Data yang digunakan untuk menghasilkan indikator statistik lain
+
+SDS tidak lintas instansi
+menurut ayat (2): Menteri atau kepala Instansi Pusat dapat menetapkan Standar Data
+Statistik untuk data yang pemanfaatannya ditujukan untuk memenuhi kebutuhan instansi
+sesuai dengan tugas dan fungsinya, sepanjang ditetapkan berdasarkan Standar Data
+Statistik yang telah ditetapkan oleh Kepala Badan Pusat Statistik
+8
+
+Diagram alir penyusunan SDS
+Produsen data
+
+Walidata
+
+BPS
+
+Pengecekan ketersedian SDS di
+Kepka BPS No. 996 Tahun 2025
+
+Perumusan usulan SDS
+
+Reviu usulan SDS yang diajukan
+oleh produsen data
+
+Pemberian konsultansi
+penyusunan SDS
+
+Penyepakatan usulan SDS antara
+seluruh produsen data yang terkait
+di lingkup kewalidataan dan walidata
+
+Pengajuan usulan SDS yang bersifat
+lintas instansi kepada BPS via web
+MS-SDS oleh walidata tingkat pusat
+
+Reviu terhadap usulan SDS yang
+diusulkan oleh walidata tingkat
+pusat
+Penetapan SDSN
+9
+
+Tujuan dan manfaat SDS
+
+Tujuan
+Tujuan standar data statistik adalah sebagai rujukan dalam pengumpulan data,
+serta memudahkan bagi pakai dan integrasi data melalui pemenuhan konsep,
+definisi, klasifikasi, ukuran, dan satuan yang baku.
+
+Manfaat SDS bagi data statistik
+Terwujudnya konsistensi data sehingga data dapat dibandingkan antarperiode
+waktu maupun wilayah, serta kemudahan bagi pakai data antarinstansi pusat dan
+daerah
+
+10
+
+Penerapan SDS dalam Kegiatan Statistik
+Perencanaan kebutuhan/
+Specify needs
+Perancangan/Design
+
+Pembangunan/Build
+
+• mengidentifikasi konsep yang akan digunakan dalam kegiatan statistik
+
+• merancang output kegiatan statistik dengan merujuk pada konsep, definisi,
+klasifikasi, ukuran, dan satuan yang telah distandarkan dalam SDS
+• merujuk pada konsep-konsep dan definisi yang terstandar dalam buku pedoman
+pengumpulan data, dan desain pengodean dan penyuntingan data sesuai klasifikasi
+• membangun instrumen pengumpulan data, yang salah satunya dapat memanfaatkan
+SDS
+
+Pengumpulan/Collect
+
+• memastikan orang, proses, dan teknologi sudah siap dalam pengumpulan data,
+ternasuk penerapan konsep standar
+
+Pemrosesan/Process
+
+• mengolah data dengan memperhatikan pengodean, ukuran, dan satuan standar
+
+Analisis/Analyze
+
+Diseminasi/Disseminate
+Evaluasi/Evaluate
+
+• mengecek keterbandingan statistik yang dihasilkan dengan periode sebelumnya dan
+memanfaatkan hierarki pada klasifikasi penyajian untuk disclosure control
+• menyajikan data berupa grafik, tabel, maupun infografis yang konsisten
+dengan klasifikasi, ukuran, dan satuan yang sesuai SDS
+• evaluasi standar yang relevan untuk memenuhi kebutuhan statistik mendatang
+
+Implementasi SDS pada Penyajian Data Statistik
+Contoh: Simulasi pemetaan antara SDS dengan tabel diseminasi data
+Kode SDS
+
+Nama Data
+
+31010048
+
+jumlah korban bencana
+
+Kode Klas.
+
+Nama Klasifikasi
+
+10420202
+
+keadaan korban hasil
+pencarian dan
+pertolongan
+
+Konsep
+● korban
+● bencana
+
+Definisi
+
+Klasifikasi Penyajian
+
+banyaknya orang yang mengalami
+penderitaan, meninggal dunia, atau hilang
+akibat bencana
+
+Ukuran
+
+● wilayah
+total
+● keadaan korban hasil pencarian
+dan pertolongan
+
+Konsep
+
+Definisi
+
+● korban
+● pencarian dan
+pertolongan
+
+macam kondisi seseorang yang ditemukan setelah mengalami penderitaan,
+meninggal dunia, atau hilang akibat kecelakaan, bencana, dan/atau kondisi
+membahayakan jiwanya dan membutuhkan pertolongan dengan teknologi,
+sumber daya manusia yang memiliki kompetensi, prosedur kerja, dan atau terjadi
+di lokasi yang sulit dijangkau
+
+Satuan
+orang
+
+Klasifikasi
+
+1. selamat
+2. meninggal
+dunia
+3. hilang
+
+Jumlah Korban Bencana (orang)
+Wilayah
+
+Selamat
+
+Meninggal Dunia
+
+Hilang
+
+Aceh
+
+…
+
+…
+
+…
+
+Sumatra Utara
+
+…
+
+…
+
+…
+
+…
+
+…
+
+…
+
+…
+
+12
+
+Publikasi SDS 2025
+
+Publikasi SDS tahun 2025 dapat
+diunduh melalui s.bps.go.id/bukusds
+
+13
+
+Lini masa pengajuan SDS
+
+Kegiatan
+
+Jan Feb Mar Apr Mei Jun
+
+Pengajuan usulan SDS oleh walidata
+Reviu usulan SDS oleh BPS
+Konfirmasi dan pemberian umpan balik
+hasil reviu usulan SDS pada aplikasi oleh
+walidata
+Penetapan SDS
+Keterangan:
+
+dilakukan untuk penetapan usulan pada tahun berjalan
+dapat dilakukan untuk penetapan pada tahun selanjutnya
+
+Jul Agu Sep Okt Nov Des
+
+Terima Kasih
+mssd@bps.go.id
+
+15
+
+

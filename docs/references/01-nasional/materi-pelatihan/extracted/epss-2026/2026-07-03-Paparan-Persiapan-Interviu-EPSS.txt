@@ -1,0 +1,212 @@
+RAPAT PERSIAPAN
+INTERVIU EPSS 2026
+
+Rocky Gunung Hasudungan
+Kepala Subdirektorat Evaluasi Penyelenggaraan Statistik
+Jumat, 3 Juli 2026
+1
+
+PEDOMAN PELAKSANAAN
+INTERVIU EPSS 2026
+(DAERAH)
+
+6
+
+PANDUAN UMUM PELAKSANAAN INTERVIU
+Interviu dilakukan secara online.
+BPS Provinsi dimohon untuk dapat memastikan bahwa seluruh kabupaten/kota di
+bawahnya telah melaksanakan proses interviu.
+Dalam Interviu, Tim Pelaksana (TP) maupun Tim Penilai Badan (TPB) tidak
+diperkenankan memperkenalkan asal satker TPB, sehingga semua instansi hanya tahu
+dinilai oleh BPS.
+Pada EPSS 2026 tidak terdapat mekanisme sanggah, sehingga tahapan interviu perlu
+untuk dimanfaatkan TPB untuk memberikan kesempatan kepada TPI agar dapat
+memberikan penjelasan serta melengkapi/memperbaiki dokumen yang kurang sesuai
+(2 hari setelah interviu). Untuk itu, sebelum pelaksanaan wawancara dimohon agar
+TPB dapat mengidentifikasi hal-hal yang perlu didalami pada interviu.
+
+PELAKSANAAN INTERVIU
+Alur Pelaksanaan:
+1. TPB bersama dengan TP penilai dan TP yang dinilai menjadwalkan
+interviu
+TPB adalah TPB penilai
+TP pada tingkat daerah
+adalah TP
+
+2. TP dinilai menghubungi dan mengundang TPI terkait pelaksanaan
+interviu
+3. TP dinilai menyiapkan tautan untuk interviu.
+
+Provinsi/Kabupaten/Kota
+
+a. Interviu online dilakukan tanpa pertemuan onsite.
+
+TP penilai adalah TP dari
+
+i. TP dinilai membagikan tautan kepada TPI.
+
+TPB
+
+ii. TP dinilai membagikan tautan kepada TPB melalui TP
+
+TP dinilai adalah TP dari
+Pemprov/Pemkab/Pemko
+yang dievaluasi.
+
+penilai.
+b. Interviu online dilaksanakan di TP dinilai (Hybrid),
+i. TP dinilai menyiapkan ruang pertemuan (disarankan di BPS
+dinilai) dan media interviu yang memadai
+ii. TP dinilai membagikan tautan kepada TPB melalui TP
+penilai
+
+PELAKSANAAN INTERVIU
+6. TP dinilai membuka dan mengawali pelaksanaan interviu (sesuai
+agenda).
+7. TPB melaksanakan interviu/wawancara
+8. TP dinilai menyusun notula dan mendokumentasikan kegiatan
+wawancara
+
+AGENDA INTERVIU
+Pembukaan oleh TP
+Perkenalan anggota tim (baik TPI maupun TPB) dipandu oleh TP
+(SK TPI sudah harus ada dan anggota sesuai dengan yang
+mengikuti interviu).
+TP menyerahkan acara kepada TPB
+Wawancara/diskusi oleh TPB dengan TPI
+TPI menyerahkan kembali kepada TP
+Penutupan oleh TP
+
+CONTOH BAHAN
+PENDALAMAN PADA INTERVIU
+
+9
+
+IDENTIFIKASI GAP
+Contoh Identifikasi
+Indikator
+
+20101
+
+20402
+
+TPI
+
+5
+
+5
+
+TPB
+
+2
+
+1
+
+Gap
+
+Catatan
+
+3
+
+Perlu konfirmasi mendalam, beberapa dokumen tidak dapat
+dibuka
+
+4
+
+Tidak menunjukkan adanya penjaminan akses media diseminasi,
+dan bisa didalami dalam interviu dengan membuka tambahan
+bukti dukung terkait dengan SOP dan pelaksanaan penjaminan
+akses dan tidak hanya diseminasi
+
+...
+Gap TPI-TPB menunjukkan area yang perlu pendalaman bukti, klarifikasi saat
+interviu, atau penyelarasan interpretasi penilaian.
+
+11
+
+IDENTIFIKASI GAP
+
+Beberapa contoh indikator yang terindikasi cenderung
+
+Indikasi: banyak TPI yang optimis
+
+memiliki gap yang cukup besar antara penilaian TPI dan
+
+memenuhi tingkat kematangan
+
+TPB:
+
+yang tinggi, namun bukti
+
+1.20302. Pemantauan Ketepatan Waktu Diseminasi
+2.20502. Konsistensi Statistik
+3.20201. Penilaian Akurasi Data
+4.10301. Penerapan Interoperabilitas Data
+5.20301. Penjaminan Aktualitas Data
+
+dukungnya kurang memadai.
+Dapat didalami pada interviu
+apakah memang tingkat
+kematangan tersebut belum
+tercapai, atau penyampaian bukti
+dukung kurang tepat.
+
+11
+
+VALIDASI ULANG HASIL PENILAIAN
+Berdasarkan hasil penelaahan secara sampel, terdapat beberapa indikator yang cenderung diberikan
+nilai rendah, namun bukti dukung tersedia/dapat dipenuhi dengan pendalaman saat interviu:
+
+Indikator
+
+Catatan Penelaahan
+
+10101
+
+SDS tersedia, ada pedoman, dan SOP bisa masuk level 3
+
+10401
+
+SOP tersedia sudah bisa masuk level 3
+
+20102
+
+Jika sudah dilakukan identifikasi kebutuhan untuk kedua kegiatan yang diajukan,
+sudah bisa masuk ke level 3
+
+30101
+
+Daftar data di awal tahun termasuk pendefinisian kebutuhan
+
+40101
+
+Bisa masuk level 3 jika sudah ada dokumen panduan yang mengatur transparansi
+
+11
+
+REKOMENDASI
+Validasi ulang bukti dukung, terutama untuk indikator dengan gap
+tinggi.
+Gunakan interviu untuk menguji aktualitas, pelaksanaan, dan
+kesesuaian SOP.
+Bedakan gap akibat bukti dukung tidak tersedia vs bukti dukung
+tersedia tetapi belum cukup kuat.
+Dokumentasikan alasan final setiap penyesuaian skor
+
+11
+
+TERIMA KASIH
+Sampai Jumpa di SENSUS EKONOMI 2026
+Setiap data yang Anda berikan
+adalah kontribusi nyata
+untuk pembangunan ekonomi yang lebih baik
+
+#MencatatEkonomiIndonesia
+Landing Page
+
+Sensus Ekonomi 2026
+https://sensus.bps.go.id/se2026/
+
+13
+
+
