@@ -1,5 +1,8 @@
 # Arah Tujuan dan Penarikan Mundur (*Backcasting*) ke Kondisi As-Is
 
+> [!IMPORTANT]
+> **Pembaruan 2026-12-05.** Penyusun menyatakan hasil EPSS terbaru: IPS 2,79 menjadi **2,90**, peringkat 1 menjadi **8** `[praktisi]`. Angka 2,558 dan 10 indikator bernilai 1 di dokumen ini berasal dari arsip tahap pleno dan belum direkonsiliasi. Bagian 3.2c dihitung ulang dengan 2,90. Kesimpulan berubah: celah ke 3,970 menjadi sekitar 1,07, bukan 1,41. Rencana menguji rantai sebab lewat prototipe ada di [`07-prototipe-deck-insight.md`](07-prototipe-deck-insight.md).
+
 Dokumen ini menjawab dua pertanyaan arsitek (BPS Mempawah, koordinator pembinaan statistik sektoral bagi 23 OPD): **apakah tujuan dan metode repo ini arah yang benar**, dan **langkah apa yang harus benar, mundur dari tujuan sampai kondisi hari ini**.
 
 **Label bukti:** `[teks]` dikutip dari arsip dan dicek otomatis. `[dokumen-lokal]` dari dokumen yang diarsipkan di repo tetapi bukan peraturan. `[praktisi]` klaim lapangan. `[hipotesis]` penilaian penyusun yang belum diuji. Angka yang dihitung ulang ada di bagian 3.2.
@@ -10,8 +13,8 @@ Dokumen ini menjawab dua pertanyaan arsitek (BPS Mempawah, koordinator pembinaan
 
 1. **Rantai sebab belum diuji.** Repo mengandaikan insight → kepercayaan OPD → perbaikan proses → IPS naik. Tidak ada bukti di repo bahwa satu OPD pun sudah membaca keluarannya.
 2. **Jalur pintas ke IPS ada dan tidak butuh mesin insight.** Dari 10 indikator EPSS bernilai 1, lima akar masalahnya adalah dokumen atau proses yang belum ada (bukan analitik). Itu pekerjaan pembinaan langsung.
-3. **Sepuluh indikator terlemah saja tidak cukup untuk mencapai target 2028** bila IPS adalah rata-rata sederhana (hipotesis, perhitungan di 3.2). Rumus resmi belum ada di repo.
-4. **Rasio infrastruktur terhadap pengguna timpang.** Repo memuat `19` guard, `126` diagram, dan `3` slice kode, tetapi nol catatan pemakaian oleh OPD atau pimpinan.
+3. **Sepuluh indikator terlemah belum cukup sendirian untuk mencapai target 2028** bila IPS adalah rata-rata sederhana (hipotesis, perhitungan di 3.2c dengan skor terbaru 2,90). Rumus resmi belum ada di repo.
+4. **Rasio infrastruktur terhadap pengguna timpang.** Repo memuat `21` guard, `135` diagram, dan `4` slice kode, tetapi nol catatan pemakaian oleh OPD atau pimpinan.
 5. **Dua tujuan bercampur dalam satu rumus.** Nilai bagi pengambil keputusan dan kenaikan IPS bisa berbenturan. Perlu aturan mana yang menang.
 
 Keputusan yang dikunci hari ini ada di bagian 2. Penarikan mundur di bagian 5, dan 30 hari pertama di bagian 7.
@@ -29,7 +32,7 @@ Stunting dan TPT dipilih sebagai jembatan ke pembinaan: Dinkes-PPKB dan Disperin
 ## 3. Apakah Tujuan Ini Arah yang Benar?
 
 ### 3.1 Yang sudah tepat
-- **Berpijak pada mandat dan ukuran resmi.** Pembinaan 23 OPD adalah tugas Anda, IPS 2026 = 2,558 (Cukup) dan target 2028 = 3,970 (Sangat Baik) `[dokumen-lokal]`.
+- **Berpijak pada mandat dan ukuran resmi.** Pembinaan 23 OPD adalah tugas Anda, hasil terbaru IPS 2,90 (peringkat 8, sebelumnya 2,79 dan peringkat 1) `[praktisi]`, skor arsip 2,558, dan target 2028 = 3,970 (Sangat Baik) `[dokumen-lokal]`.
 - **Titik nyeri nyata.** Tuntutan penjelasan indikator punya dasar hukum rutin (PP 13/2019 Pasal 16, 31, 32 `[teks]`), dan pengalaman Anda sejalan dengan itu `[praktisi]`.
 - **Biaya rendah by design.** Menunggangi kegiatan wajib berjadwal (`EA-09`) adalah cara terkuat agar tidak menambah beban OPD.
 - **Kejujuran epistemik terjaga.** Klaim berlabel, guard memeriksa kutipan dan angka, hipotesis dipisahkan dari fakta.
@@ -51,15 +54,15 @@ Implikasinya: lima indikator bisa dikejar tahun depan dengan templat tanpa menun
 
 | Perhitungan | Hasil |
 |---|---|
-| Total skor sekarang = 2,558 × 38 | ≈ 97,2 |
+| Total skor sekarang = 2,90 × 38 | ≈ 110,2 |
 | Total skor target = 3,970 × 38 | ≈ 150,9 |
-| Kenaikan total yang dibutuhkan | ≈ 53,7 poin |
-| Sepuluh indikator bernilai 1 naik ke 3 / ke 4 / ke 5 | +20 / +30 / +40 poin |
-| Sisa setelah semuanya naik ke 4 | ≈ 23,7 poin, yaitu ≈ +0,85 rata-rata pada 28 indikator lain |
+| Kenaikan total yang dibutuhkan | ≈ 40,7 poin |
+| Sepuluh indikator bernilai 1 naik ke 3 / ke 4 / ke 5 (bila daftar arsip masih berlaku) | +20 / +30 / +40 poin |
+| Sisa setelah semuanya naik ke 4 | ≈ 10,7 poin, yaitu ≈ +0,38 rata-rata pada 28 indikator lain |
 
-Artinya, bila asumsi kasar ini mendekati kenyataan, memperbaiki 10 indikator terlemah **perlu** tetapi **belum cukup**. Pada agregasi berjenjang angkanya bisa bergeser ke dua arah. Rumus sebenarnya diperoleh dulu dari petunjuk teknis EPSS sebelum strategi 2028 dikunci (`PH-0019R`).
+Artinya, bila asumsi kasar ini mendekati kenyataan, memperbaiki 10 indikator terlemah menyumbang bagian terbesar (30 dari sekitar 40,7 poin bila semuanya naik ke 4) tetapi **belum cukup sendirian**, dan daftar 10 indikator itu sendiri perlu diperbarui dengan hasil final. Pada agregasi berjenjang angkanya bisa bergeser ke dua arah. Rumus sebenarnya diperoleh dulu dari petunjuk teknis EPSS sebelum strategi 2028 dikunci (`PH-0019R`).
 
-**d. Timpang antara infrastruktur dan pengguna.** Repo terdaftar `19` guard, `126` diagram, dan `3` slice kode. Itu berguna karena membuat klaim bisa diaudit, tetapi nilai bagi pimpinan dan OPD belum terbukti. Aturan koreksi: **setiap tambahan guard, diagram, atau slice setelah ini harus punya pemakai bernama (peran) dan tanggal pakai**.
+**d. Timpang antara infrastruktur dan pengguna.** Repo terdaftar `21` guard, `135` diagram, dan `4` slice kode. Itu berguna karena membuat klaim bisa diaudit, tetapi nilai bagi pimpinan dan OPD belum terbukti. Aturan koreksi: **setiap tambahan guard, diagram, atau slice setelah ini harus punya pemakai bernama (peran) dan tanggal pakai**.
 
 **e. Dua tujuan dalam satu rumus.** Usulan pemisahan, untuk Anda putuskan:
 - **Tujuan utama:** pertanyaan data pimpinan dijawab cepat, benar, dan jujur tentang ketidakpastiannya.
@@ -87,7 +90,7 @@ Artinya, bila asumsi kasar ini mendekati kenyataan, memperbaiki 10 indikator ter
 | T0 Pertanyaan data pimpinan dijawab cepat, benar, jujur | Waktu jawab T1 dan tingkat koreksi sesudahnya | **Belum diukur** | ≤ 12 jam, garis dasar lewat `PH-0041D` |
 | T1 Dosier siap sebelum ditanya | Dosier berstatus `terisi` | 0 dari 26 | 6 (gelombang pertama) lalu 26 |
 | T2 OPD berani merilis data | OPD yang lolos gerbang kesiapan rilis | 0 | Ditetapkan setelah uji A3 |
-| T3 Pembinaan 23 OPD naik | IPS EPSS | 2,558 (2026) | ≥ 3,970 (2028) |
+| T3 Pembinaan 23 OPD naik | IPS EPSS dan peringkat kab/kota | 2,90 dan peringkat 8 `[praktisi]`. Skor arsip 2,558 belum direkonsiliasi | ≥ 3,970 (2028) dan peringkat naik |
 | T4 Kinerja TPSS satker | IKU TPSS | Target 2026 = 99,09, capaian belum ada di repo | Mengikuti IKU berjalan |
 | T5 Intervensi mikro terarah | Program yang memakai agregat `SE2026`/`DTSEN` | 0 | Setelah gerbang bagian 6 |
 
@@ -102,7 +105,7 @@ Setiap baris menyatakan **apa yang harus sudah benar** sebelum langkah berikutny
 | **M4** Jendela Jan sampai Mar 2027 terpakai | Dosier gelombang pertama terisi dan dipakai di Renja, LAKIP SKPD, dan LKPJ. Lembar TPID dibahas di rapat berjalan | Dosier terisi, jadwal lokal terverifikasi, sponsor mau membawa | Surat edaran Renja dan Musrenbang kecamatan 14 Feb, LAKIP SKPD 28 Feb, Musrenbang kab 28 Mar, LKPJ dan LPPD 31 Mar 2027 `[teks]` | 0 dosier terisi | `PH-0019G`, `PH-0019P`, `PH-0035B` |
 | **M3** Persiapan akhir 2026 sampai Jan 2027 | Draf Rencana Aksi SDI 2027–2029 diajukan. Rumus IPS diketahui. Sponsor dipetakan dan dicoba. Satu latihan 12 jam selesai | Konfigurasi dan konten dosier siap, asumsi diuji | Rencana Aksi SDI 2024–2026 berakhir 31 Des 2026 `[dokumen-lokal]`. Penetapan Data Prioritas pusat 31 Jan 2027 `[teks]` | Dosier berstatus kerangka. Penerus Rencana Aksi belum ada | `PH-0019G`, `PH-0019Q`, `PH-0019R`, `PH-0041D` |
 | **M2** Minggu ini | Keputusan jalur dikunci, dosier prioritas ditandai, peta sponsor draf, asumsi dan ambang gagal ditulis | Kondisi hari ini | Hari ini 2026-12-05 | **Selesai oleh dokumen ini** | `PH-0019S` |
-| **M1** As-Is | CALM As-Is, 26 dosier kerangka, kalender 41 peristiwa, 3 slice, 19 guard, 0 pemakai tercatat | | | Diverifikasi guard | |
+| **M1** As-Is | CALM As-Is, 26 dosier kerangka, kalender 41 peristiwa, 4 slice, 21 guard, prototipe deck, 0 pemakai tercatat | | | Diverifikasi guard | |
 
 **Jalur kritis:** M2 → M3 → M4. Rencana Aksi SDI 2027–2029 adalah tenggat terdekat yang keras (26 hari dari hari ini) dan sekaligus bukti indikator EPSS `50301`.
 

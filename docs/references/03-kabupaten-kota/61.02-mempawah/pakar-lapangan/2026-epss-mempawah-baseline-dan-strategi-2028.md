@@ -2,6 +2,9 @@
 
 Terakhir dikurasi: `2026-12-04` (sumber empiris: arsip resmi evaluasi EPSS 2026 & roadmap Pembinaan Statistik Sektoral 2026 Kab. Mempawah di `knowledge-base`).
 
+> [!IMPORTANT]
+> **Pembaruan 2026-12-05 (klaim praktisi, belum diarsipkan).** Penyusun menyatakan hasil EPSS Pemda Mempawah: dengan **bukti dukung tahun 2023** IPS **2,79** dan **peringkat 1 se-Kalbar**, lalu dengan **bukti dukung tahun 2024** IPS **2,90** dan **peringkat 8** (setelah bukti dukung 2024 diperiksa). Skor 2,558 dan daftar 10 indikator bernilai 1 di bawah berasal dari arsip evaluasi tahap pleno provinsi dan **belum direkonsiliasi** dengan hasil di atas. Skor naik tetapi peringkat turun: kabupaten/kota lain naik lebih cepat, jadi target perlu dinyatakan dalam skor **dan** peringkat. Karena penilaian memakai bukti dukung tahun sebelumnya, bukti dukung yang dibuat pada 2026 dan 2027 adalah bahan penilaian berikutnya. Rincian hasil final dicari lewat `PH-0019T`. Data terstruktur: [`epss-hasil-praktisi.json`](../snapshot-data/epss-hasil-praktisi.json).
+
 ---
 
 ## 1. Kondisi Baseline EPSS 2026 Pemerintah Kabupaten Mempawah

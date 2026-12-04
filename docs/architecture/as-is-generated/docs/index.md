@@ -75,6 +75,9 @@ This documentation is generated from the **CALM Architecture-as-Code** model.
 - [Dosier Indikator RPJMD](nodes/data-dosier-indikator.md)
 - [Protokol Respons Cepat 12 Jam](nodes/data-protokol-respons-cepat.md)
 - [Slice indicator-dossier (Bun TypeScript)](nodes/sys-slice-indicator-dossier.md)
+- [Slice insight-deck (Bun TypeScript)](nodes/sys-slice-insight-deck.md)
+- [Snapshot Data Publik BPS dan Satu Data Mempawah](nodes/data-snapshot-makro-sektoral.md)
+- [Deck Presentasi Indikator Strategis](nodes/data-deck-presentasi.md)
 - [Ekosistem Data Daerah Kab. Mempawah (As-Is)](nodes/eco-mempawah-as-is.md)
 
 ## Relationships
@@ -136,6 +139,12 @@ This documentation is generated from the **CALM Architecture-as-Code** model.
 - [Rel Bps Answers Kepala Daerah](relationships/rel-bps-answers-kepala-daerah.md)
 - [Rel Kepala Daerah Reports Via Gubernur](relationships/rel-kepala-daerah-reports-via-gubernur.md)
 - [Rel Gubernur Submits Eppd](relationships/rel-gubernur-submits-eppd.md)
+- [Rel Webapi Feeds Deck Slice](relationships/rel-webapi-feeds-deck-slice.md)
+- [Rel Oneda Feeds Deck Slice](relationships/rel-oneda-feeds-deck-slice.md)
+- [Rel Rpjmd Feeds Deck Slice](relationships/rel-rpjmd-feeds-deck-slice.md)
+- [Rel Deck Slice Produces Snapshot](relationships/rel-deck-slice-produces-snapshot.md)
+- [Rel Deck Slice Produces Deck](relationships/rel-deck-slice-produces-deck.md)
+- [Rel Bps Presents Deck](relationships/rel-bps-presents-deck.md)
 - [Rel Bps Maintains Kalender](relationships/rel-bps-maintains-kalender.md)
 
 ## Flows

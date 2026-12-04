@@ -6,7 +6,7 @@ Dokumen ini menyajikan representasi visual **kondisi As-Is saat ini** agar dapat
 
 ## 1. Peta Ekosistem As-Is 6 Tingkat (Nasional hingga Desa/Kelurahan)
 
-Diagram berikut memetakan **25 pemeran lintas tingkat pemerintahan** dan **33 sistem/layanan/aset data utama** (termasuk ekosistem SDI, SIPD e-Walidata dan modul perencanaan, `SP2KP Kemendag`, `INATRADE-OSS`, `TPID Intelligence Core / harga-api`, `SE2026 FASIH/IPAS`, & kerangka spasial `Wilkerstat 2026_1`) yang berjalan secara paralel pada kondisi saat ini (*As-Is*), beserta titik gesekan utama (*pain points*).
+Diagram berikut memetakan **25 pemeran lintas tingkat pemerintahan** dan **36 sistem/layanan/aset data utama** (termasuk ekosistem SDI, SIPD e-Walidata dan modul perencanaan, `SP2KP Kemendag`, `INATRADE-OSS`, `TPID Intelligence Core / harga-api`, `SE2026 FASIH/IPAS`, & kerangka spasial `Wilkerstat 2026_1`) yang berjalan secara paralel pada kondisi saat ini (*As-Is*), beserta titik gesekan utama (*pain points*).
 
 ```mermaid
 flowchart TB
@@ -122,7 +122,7 @@ sequenceDiagram
 
 ## 3. Alur Proses As-Is 2: Pembinaan TPSS SPESIAL & Evaluasi EPSS
 
-Memvisualisasikan alur `flow-as-is-pembinaan-epss-spesial` beserta akar masalah skor EPSS Kabupaten Mempawah tahun 2026 (`IPS = 2,558` — predikat **Baik**, dengan **10 indikator berskor 1** termasuk `30302` Data Prioritas, `20501` Pengolahan Data, dan `20502` Analisis Data, menuju target **Lokus Emas 2028** di BPKAD & DPMPTSPKUKM).
+Memvisualisasikan alur `flow-as-is-pembinaan-epss-spesial` beserta akar masalah skor EPSS Kabupaten Mempawah tahun 2026 (skor arsip `IPS = 2,558` — predikat **Cukup**, hasil terbaru menurut praktisi 2,90, dengan **10 indikator berskor 1** termasuk `30302` Data Prioritas, `20501` Pengolahan Data, dan `20502` Analisis Data, menuju target **Lokus Emas 2028** di BPKAD & DPMPTSPKUKM).
 
 ```mermaid
 sequenceDiagram

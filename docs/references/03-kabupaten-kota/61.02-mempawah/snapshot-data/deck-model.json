@@ -1,0 +1,988 @@
+{
+  "meta": {
+    "retrieved": "2026-12-05",
+    "referenceYear": 2026,
+    "indicatorsFromRpjmd": 26
+  },
+  "indicators": [
+    {
+      "id": "miskin",
+      "name": "Tingkat Kemiskinan",
+      "unit": "Persen",
+      "decimals": 2,
+      "higherIsBetter": false,
+      "series": [
+        {
+          "year": 2015,
+          "value": 5.52
+        },
+        {
+          "year": 2016,
+          "value": 5.75
+        },
+        {
+          "year": 2017,
+          "value": 5.94
+        },
+        {
+          "year": 2018,
+          "value": 5.61
+        },
+        {
+          "year": 2019,
+          "value": 5.32
+        },
+        {
+          "year": 2020,
+          "value": 4.95
+        },
+        {
+          "year": 2021,
+          "value": 5.18
+        },
+        {
+          "year": 2022,
+          "value": 5.32
+        },
+        {
+          "year": 2023,
+          "value": 5.21
+        },
+        {
+          "year": 2024,
+          "value": 4.83
+        },
+        {
+          "year": 2025,
+          "value": 4.49
+        }
+      ],
+      "kalbar": [
+        {
+          "year": 2015,
+          "value": 8.03
+        },
+        {
+          "year": 2016,
+          "value": 7.87
+        },
+        {
+          "year": 2017,
+          "value": 7.88
+        },
+        {
+          "year": 2018,
+          "value": 7.77
+        },
+        {
+          "year": 2019,
+          "value": 7.49
+        },
+        {
+          "year": 2020,
+          "value": 7.17
+        },
+        {
+          "year": 2021,
+          "value": 7.15
+        },
+        {
+          "year": 2022,
+          "value": 6.73
+        },
+        {
+          "year": 2023,
+          "value": 6.71
+        },
+        {
+          "year": 2024,
+          "value": 6.32
+        },
+        {
+          "year": 2025,
+          "value": 6.16
+        }
+      ],
+      "latest": {
+        "year": 2025,
+        "value": 4.49
+      },
+      "target": {
+        "year": 2025,
+        "label": "4.80",
+        "low": 4.8
+      },
+      "status": "tercapai",
+      "gap": -0.3099999999999996,
+      "change": {
+        "from": {
+          "year": 2024,
+          "value": 4.83
+        },
+        "to": {
+          "year": 2025,
+          "value": 4.49
+        },
+        "delta": -0.33999999999999986,
+        "biggestRank": 3,
+        "of": 10
+      },
+      "rank": {
+        "year": 2025,
+        "position": 4,
+        "of": 14,
+        "previousPosition": 5
+      },
+      "peerMedian": 6.1,
+      "caveats": []
+    },
+    {
+      "id": "tpt",
+      "name": "Tingkat Pengangguran Terbuka",
+      "unit": "Persen",
+      "decimals": 2,
+      "higherIsBetter": false,
+      "series": [
+        {
+          "year": 2015,
+          "value": 7.12
+        },
+        {
+          "year": 2017,
+          "value": 6.72
+        },
+        {
+          "year": 2018,
+          "value": 6.79
+        },
+        {
+          "year": 2019,
+          "value": 5.11
+        },
+        {
+          "year": 2020,
+          "value": 7.55
+        },
+        {
+          "year": 2021,
+          "value": 7.71
+        },
+        {
+          "year": 2022,
+          "value": 7.48
+        },
+        {
+          "year": 2023,
+          "value": 7.33
+        },
+        {
+          "year": 2024,
+          "value": 6.78
+        },
+        {
+          "year": 2025,
+          "value": 4.74
+        }
+      ],
+      "kalbar": [
+        {
+          "year": 2015,
+          "value": 5.15
+        },
+        {
+          "year": 2017,
+          "value": 4.36
+        },
+        {
+          "year": 2018,
+          "value": 4.18
+        },
+        {
+          "year": 2019,
+          "value": 4.35
+        },
+        {
+          "year": 2020,
+          "value": 5.81
+        },
+        {
+          "year": 2021,
+          "value": 5.82
+        },
+        {
+          "year": 2022,
+          "value": 5.11
+        },
+        {
+          "year": 2023,
+          "value": 5.05
+        },
+        {
+          "year": 2024,
+          "value": 4.86
+        },
+        {
+          "year": 2025,
+          "value": 4.82
+        }
+      ],
+      "latest": {
+        "year": 2025,
+        "value": 4.74
+      },
+      "target": {
+        "year": 2025,
+        "label": "6.57",
+        "low": 6.57
+      },
+      "status": "tercapai",
+      "gap": -1.83,
+      "change": {
+        "from": {
+          "year": 2024,
+          "value": 6.78
+        },
+        "to": {
+          "year": 2025,
+          "value": 4.74
+        },
+        "delta": -2.04,
+        "biggestRank": 2,
+        "of": 8
+      },
+      "rank": {
+        "year": 2025,
+        "position": 9,
+        "of": 14,
+        "previousPosition": 12
+      },
+      "peerMedian": 3.83,
+      "caveats": [
+        "Ada tahun yang kosong pada seri (mulai 2017)."
+      ]
+    },
+    {
+      "id": "ipm",
+      "name": "Indeks Pembangunan Manusia",
+      "unit": "Indeks",
+      "decimals": 2,
+      "higherIsBetter": true,
+      "series": [
+        {
+          "year": 2015,
+          "value": 63.37
+        },
+        {
+          "year": 2016,
+          "value": 63.84
+        },
+        {
+          "year": 2017,
+          "value": 64
+        },
+        {
+          "year": 2018,
+          "value": 64.9
+        },
+        {
+          "year": 2019,
+          "value": 65.5
+        },
+        {
+          "year": 2020,
+          "value": 65.74
+        },
+        {
+          "year": 2021,
+          "value": 66.03
+        },
+        {
+          "year": 2022,
+          "value": 66.94
+        },
+        {
+          "year": 2023,
+          "value": 68.91
+        },
+        {
+          "year": 2024,
+          "value": 69.63
+        },
+        {
+          "year": 2025,
+          "value": 70.59
+        }
+      ],
+      "kalbar": [
+        {
+          "year": 2015,
+          "value": 65.59
+        },
+        {
+          "year": 2016,
+          "value": 65.88
+        },
+        {
+          "year": 2017,
+          "value": 66.26
+        },
+        {
+          "year": 2018,
+          "value": 66.98
+        },
+        {
+          "year": 2019,
+          "value": 67.65
+        },
+        {
+          "year": 2020,
+          "value": 67.66
+        },
+        {
+          "year": 2021,
+          "value": 66.98
+        },
+        {
+          "year": 2022,
+          "value": 68.63
+        },
+        {
+          "year": 2023,
+          "value": 70.47
+        },
+        {
+          "year": 2024,
+          "value": 71.19
+        },
+        {
+          "year": 2025,
+          "value": 72.09
+        }
+      ],
+      "latest": {
+        "year": 2025,
+        "value": 70.59
+      },
+      "target": {
+        "year": 2025,
+        "label": "70.42",
+        "low": 70.42
+      },
+      "status": "tercapai",
+      "gap": 0.1700000000000017,
+      "change": {
+        "from": {
+          "year": 2024,
+          "value": 69.63
+        },
+        "to": {
+          "year": 2025,
+          "value": 70.59
+        },
+        "delta": 0.960000000000008,
+        "biggestRank": 2,
+        "of": 10
+      },
+      "rank": {
+        "year": 2025,
+        "position": 8,
+        "of": 14,
+        "previousPosition": 8
+      },
+      "peerMedian": 70.755,
+      "caveats": []
+    },
+    {
+      "id": "gini",
+      "name": "Rasio Gini",
+      "unit": "Indeks",
+      "decimals": 3,
+      "higherIsBetter": false,
+      "series": [
+        {
+          "year": 2015,
+          "value": 0.289
+        },
+        {
+          "year": 2016,
+          "value": 0.351
+        },
+        {
+          "year": 2017,
+          "value": 0.313
+        },
+        {
+          "year": 2018,
+          "value": 0.27
+        },
+        {
+          "year": 2019,
+          "value": 0.292
+        },
+        {
+          "year": 2020,
+          "value": 0.273
+        },
+        {
+          "year": 2021,
+          "value": 0.283
+        },
+        {
+          "year": 2022,
+          "value": 0.302
+        },
+        {
+          "year": 2023,
+          "value": 0.291
+        },
+        {
+          "year": 2024,
+          "value": 0.254
+        }
+      ],
+      "kalbar": [
+        {
+          "year": 2015,
+          "value": 0.334
+        },
+        {
+          "year": 2016,
+          "value": 0.341
+        },
+        {
+          "year": 2017,
+          "value": 0.329
+        },
+        {
+          "year": 2018,
+          "value": 0.34
+        },
+        {
+          "year": 2019,
+          "value": 0.327
+        },
+        {
+          "year": 2020,
+          "value": 0.317
+        },
+        {
+          "year": 2021,
+          "value": 0.313
+        },
+        {
+          "year": 2022,
+          "value": 0.314
+        },
+        {
+          "year": 2023,
+          "value": 0.321
+        },
+        {
+          "year": 2024,
+          "value": 0.31
+        }
+      ],
+      "latest": {
+        "year": 2024,
+        "value": 0.254
+      },
+      "target": {
+        "year": 2025,
+        "label": "0.2471",
+        "low": 0.2471
+      },
+      "status": "belum-ada-data-tahun-target",
+      "gap": 0.006900000000000017,
+      "change": {
+        "from": {
+          "year": 2023,
+          "value": 0.291
+        },
+        "to": {
+          "year": 2024,
+          "value": 0.254
+        },
+        "delta": -0.03699999999999998,
+        "biggestRank": 4,
+        "of": 9
+      },
+      "rank": {
+        "year": 2024,
+        "position": 5,
+        "of": 14,
+        "previousPosition": 7
+      },
+      "peerMedian": 0.28200000000000003,
+      "caveats": [
+        "Data terbaru tahun 2024. Belum ada angka 2025 pada tabel ini, jadi belum bisa dibandingkan dengan target 2025."
+      ]
+    },
+    {
+      "id": "lpe",
+      "name": "Pertumbuhan Ekonomi",
+      "unit": "Persen",
+      "decimals": 2,
+      "higherIsBetter": true,
+      "series": [
+        {
+          "year": 2015,
+          "value": 5.6
+        },
+        {
+          "year": 2016,
+          "value": 5.99
+        },
+        {
+          "year": 2017,
+          "value": 5.93
+        },
+        {
+          "year": 2018,
+          "value": 5.87
+        },
+        {
+          "year": 2019,
+          "value": 5.81
+        },
+        {
+          "year": 2020,
+          "value": 0.19
+        },
+        {
+          "year": 2021,
+          "value": 4.1
+        },
+        {
+          "year": 2022,
+          "value": 4.7
+        },
+        {
+          "year": 2023,
+          "value": 5.09
+        }
+      ],
+      "kalbar": [
+        {
+          "year": 2015,
+          "value": 4.81
+        },
+        {
+          "year": 2016,
+          "value": 5.2
+        },
+        {
+          "year": 2017,
+          "value": 5.17
+        },
+        {
+          "year": 2018,
+          "value": 5.06
+        },
+        {
+          "year": 2019,
+          "value": 5
+        },
+        {
+          "year": 2020,
+          "value": -1.82
+        },
+        {
+          "year": 2021,
+          "value": 4.78
+        },
+        {
+          "year": 2022,
+          "value": 5.07
+        },
+        {
+          "year": 2023,
+          "value": 4.46
+        }
+      ],
+      "latest": {
+        "year": 2023,
+        "value": 5.09
+      },
+      "target": {
+        "year": 2025,
+        "label": "6.65–6.87",
+        "low": 6.65
+      },
+      "status": "belum-ada-data-tahun-target",
+      "gap": -1.5600000000000005,
+      "change": {
+        "from": {
+          "year": 2022,
+          "value": 4.7
+        },
+        "to": {
+          "year": 2023,
+          "value": 5.09
+        },
+        "delta": 0.3899999999999997,
+        "biggestRank": 5,
+        "of": 8
+      },
+      "rank": {
+        "year": 2023,
+        "position": 1,
+        "of": 14,
+        "previousPosition": 10
+      },
+      "peerMedian": 4.68,
+      "caveats": [
+        "Data terbaru tahun 2023. Belum ada angka 2025 pada tabel ini, jadi belum bisa dibandingkan dengan target 2025."
+      ]
+    },
+    {
+      "id": "tpak",
+      "name": "Tingkat Partisipasi Angkatan Kerja (TPAK) Menurut Kab/Kota",
+      "unit": "Persen",
+      "decimals": 2,
+      "higherIsBetter": null,
+      "series": [
+        {
+          "year": 2015,
+          "value": 63.17
+        },
+        {
+          "year": 2017,
+          "value": 64.4
+        },
+        {
+          "year": 2018,
+          "value": 65.16
+        },
+        {
+          "year": 2019,
+          "value": 63.12
+        },
+        {
+          "year": 2020,
+          "value": 64.14
+        },
+        {
+          "year": 2021,
+          "value": 60.86
+        },
+        {
+          "year": 2022,
+          "value": 63.31
+        },
+        {
+          "year": 2023,
+          "value": 68.27
+        },
+        {
+          "year": 2024,
+          "value": 73.07
+        },
+        {
+          "year": 2025,
+          "value": 71.26
+        }
+      ],
+      "kalbar": [
+        {
+          "year": 2015,
+          "value": 69.68
+        },
+        {
+          "year": 2017,
+          "value": 68.63
+        },
+        {
+          "year": 2018,
+          "value": 68.86
+        },
+        {
+          "year": 2019,
+          "value": 68.51
+        },
+        {
+          "year": 2020,
+          "value": 68.83
+        },
+        {
+          "year": 2021,
+          "value": 68.45
+        },
+        {
+          "year": 2022,
+          "value": 68.97
+        },
+        {
+          "year": 2023,
+          "value": 69.42
+        },
+        {
+          "year": 2024,
+          "value": 70.44
+        },
+        {
+          "year": 2025,
+          "value": 70.9
+        }
+      ],
+      "latest": {
+        "year": 2025,
+        "value": 71.26
+      },
+      "target": null,
+      "status": "tanpa-target",
+      "gap": null,
+      "change": {
+        "from": {
+          "year": 2024,
+          "value": 73.07
+        },
+        "to": {
+          "year": 2025,
+          "value": 71.26
+        },
+        "delta": -1.809999999999988,
+        "biggestRank": 6,
+        "of": 8
+      },
+      "rank": null,
+      "peerMedian": 72.80000000000001,
+      "caveats": [
+        "Ada tahun yang kosong pada seri (mulai 2017)."
+      ]
+    }
+  ],
+  "workforce": {
+    "year": 2023,
+    "total": 149295,
+    "formal": 66332,
+    "share": 0.4443015506212532,
+    "definition": "Pekerja formal di sini berarti berusaha dibantu buruh tetap ditambah buruh/karyawan/pegawai. Cek definisi resmi sebelum dipakai sebagai target."
+  },
+  "bpkad": {
+    "years": [
+      {
+        "year": 2020,
+        "revenue": 976603858971,
+        "spending": 946285163081,
+        "ownRevenueShare": 0.10097769905384774,
+        "ownRevenueRealisation": 1.0964899541813418,
+        "capexRealisation": 0.9364560044503438,
+        "contingencyRealisation": 0.21046575730204253,
+        "surplusCheck": null
+      },
+      {
+        "year": 2021,
+        "revenue": 1021982034017,
+        "spending": 986967335864,
+        "ownRevenueShare": 0.09408573546059083,
+        "ownRevenueRealisation": 1.1142920368518336,
+        "capexRealisation": 0.9684266486509623,
+        "contingencyRealisation": 0.2355743457780326,
+        "surplusCheck": null
+      },
+      {
+        "year": 2022,
+        "revenue": 1049311559446,
+        "spending": 1035892382407,
+        "ownRevenueShare": 0.1472134648145459,
+        "ownRevenueRealisation": 1.2251217360374043,
+        "capexRealisation": 0.7464618471861801,
+        "contingencyRealisation": 0.4005246165736224,
+        "surplusCheck": {
+          "computed": 13419177039,
+          "recorded": 13419177039,
+          "consistent": true
+        }
+      }
+    ],
+    "crossCheck": {
+      "year": 2020,
+      "opd": 98615210566,
+      "bps": 98537597717.5,
+      "difference": 77612848.5
+    },
+    "headerTypo": true
+  },
+  "dpmptsp": {
+    "nib": [
+      {
+        "year": 2021,
+        "monthly": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          48,
+          44,
+          54,
+          79,
+          57
+        ],
+        "total": 282,
+        "peak": {
+          "month": 10,
+          "count": 79,
+          "share": 0.2801418439716312
+        },
+        "activeMonths": 5,
+        "totalMatchesMonths": true
+      },
+      {
+        "year": 2022,
+        "monthly": [
+          88,
+          56,
+          83,
+          64,
+          56,
+          125,
+          115,
+          118,
+          90,
+          161,
+          388,
+          114
+        ],
+        "total": 1458,
+        "peak": {
+          "month": 10,
+          "count": 388,
+          "share": 0.2661179698216735
+        },
+        "activeMonths": 12,
+        "totalMatchesMonths": true
+      },
+      {
+        "year": 2023,
+        "monthly": [
+          93,
+          254,
+          159,
+          87,
+          158,
+          226,
+          3593,
+          199,
+          290,
+          225,
+          250,
+          82
+        ],
+        "total": 5616,
+        "peak": {
+          "month": 6,
+          "count": 3593,
+          "share": 0.6397792022792023
+        },
+        "activeMonths": 12,
+        "totalMatchesMonths": true
+      }
+    ],
+    "investment": {
+      "rows": [
+        {
+          "year": 2019,
+          "target": 4250.85,
+          "realized": 431.78,
+          "reportedPct": "10,16%",
+          "unit": "triliun",
+          "flags": [
+            "notasi-desimal-tidak-konsisten",
+            "satuan-tidak-sebanding"
+          ],
+          "recomputedPct": 10.157497912182267
+        }
+      ]
+    }
+  },
+  "freshness": [
+    {
+      "organization": "BPKAD",
+      "datasets": 3,
+      "latestYears": [
+        2022,
+        2023,
+        2022
+      ],
+      "newestYear": 2023,
+      "lagYears": 3,
+      "staleDatasets": 3,
+      "titleYearMismatch": 3,
+      "modifiedRange": {
+        "from": "2026-12-04",
+        "to": "2026-12-05"
+      }
+    },
+    {
+      "organization": "DPMPTSP-UKM",
+      "datasets": 25,
+      "latestYears": [
+        2022,
+        2022,
+        2022,
+        2022,
+        2023,
+        2020,
+        2020,
+        2020,
+        2022,
+        2021,
+        2023,
+        2021,
+        2023,
+        2019,
+        2020,
+        2021,
+        2020,
+        2023,
+        2023,
+        2025,
+        2019,
+        2025,
+        2021,
+        2020,
+        2021
+      ],
+      "newestYear": 2025,
+      "lagYears": 1,
+      "staleDatasets": 23,
+      "titleYearMismatch": 18,
+      "modifiedRange": {
+        "from": "2026-12-03",
+        "to": "2026-12-05"
+      }
+    }
+  ],
+  "freshnessBatchWarning": true,
+  "epss": {
+    "description": "Hasil EPSS Pemda Mempawah menurut pernyataan arsitek (klaim praktisi, belum ada dokumen resmi yang diarsipkan). evidenceYear adalah tahun bukti dukung yang dinilai. Dipakai oleh deck prototipe. Ganti dengan dokumen resmi bila sudah ada (PH-0019T).",
+    "verification": "praktisi",
+    "source": "Pernyataan arsitek sistem BPS Mempawah, 2026-12-05",
+    "assessments": [
+      {
+        "evidenceYear": 2023,
+        "ips": 2.79,
+        "rankKalbar": 1
+      },
+      {
+        "evidenceYear": 2024,
+        "ips": 2.9,
+        "rankKalbar": 8
+      }
+    ],
+    "archiveStageIps": 2.558,
+    "targetIps2028": 3.97
+  },
+  "microSlot": {
+    "status": "terkunci",
+    "reason": "Mikrodata SE2026 dan DTSEN hanya diolah di zona internal BPS (UU 16/1997, UU 27/2022). Deck hanya akan memuat agregat berbatas sel minimum yang sudah disetujui.",
+    "questions": [
+      "Klaster usaha mana yang menyumbang tenaga kerja terbanyak di tiap kecamatan, dan apakah sudah ber-NIB?",
+      "Desa mana yang memiliki usaha berizin sangat sedikit padahal jumlah usahanya besar?",
+      "Berapa perkiraan rumah tangga pada desil sasaran program per desa, dengan batas sel minimum?"
+    ]
+  }
+}

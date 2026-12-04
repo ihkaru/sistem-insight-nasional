@@ -56,3 +56,15 @@ Keputusan yang diambil penyusun:
 
 Dua pertanyaan baru dari penyusun: apakah tujuan dan metode repo ini arah yang benar, dan bagaimana menarik mundur langkah dari tujuan sampai kondisi hari ini. Jawabannya ada di [`06-arah-tujuan-dan-penarikan-mundur.md`](../../../../architecture/06-arah-tujuan-dan-penarikan-mundur.md).
 
+## 4. Pembaruan 2026-12-05 (2): Rencana Prototipe, Pemakai, dan Hasil EPSS
+
+> Klaim praktisi, belum diverifikasi.
+
+- **Cara menguji rantai sebab:** membuat prototipe web satu klik langsung presentasi yang memuat insight dari data makro, mikro, dan sektoral (OPD). Bila pemakai menilai insight masuk akal dan bermanfaat, arah berikutnya adalah memperbaiki dari hulu.
+- **Pemakai awal:** kepala BPS Mempawah atau wakil yang diundang sebagai narasumber untuk menjelaskan indikator strategis daerah (misalnya mengapa suatu arah turun) atau menyarankan target dialihkan ke pekerja formal yang meningkat. **Pemakai berikutnya:** pengambil kebijakan di pemda dan publik (belum terfokus siapanya).
+- **Lokus prioritas:** BPKAD dan dinas UMKM-PTSP (DPMPTSP-UKM).
+- **Hasil EPSS:** bukti dukung 2023 memberi IPS 2,79 dan peringkat 1 se-Kalbar. Bukti dukung 2024 memberi IPS 2,90 dan peringkat 8. Persiapan EPSS 2028 memakai bukti dukung yang dibuat pada 2026 dan 2027.
+- **Hosting:** URL publik, GitHub Pages atau Coolify bila butuh backend.
+
+Spesifikasi prototipe: [`07-prototipe-deck-insight.md`](../../../../architecture/07-prototipe-deck-insight.md).
+

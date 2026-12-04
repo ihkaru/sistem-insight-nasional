@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { findCandidates, loadEntries, tokenize } from "./match.ts";
 import { buildPlan, mergeDossier, readStatus, validateFilled } from "./plan.ts";
 import { PLACEHOLDER, fileName, slugify } from "./render.ts";
-import { parseRpjmd, splitNameUnit } from "./rpjmd.ts";
+import { parseRpjmd, splitNameUnit } from "../../shared/rpjmd.ts";
 
 const MD = `# Judul
 

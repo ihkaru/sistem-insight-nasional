@@ -67,6 +67,9 @@ module.exports = {
                 'nodes/data-dosier-indikator',
                 'nodes/data-protokol-respons-cepat',
                 'nodes/sys-slice-indicator-dossier',
+                'nodes/sys-slice-insight-deck',
+                'nodes/data-snapshot-makro-sektoral',
+                'nodes/data-deck-presentasi',
                 'nodes/eco-mempawah-as-is'
             ],
         },
@@ -132,6 +135,12 @@ module.exports = {
                 'relationships/rel-bps-answers-kepala-daerah',
                 'relationships/rel-kepala-daerah-reports-via-gubernur',
                 'relationships/rel-gubernur-submits-eppd',
+                'relationships/rel-webapi-feeds-deck-slice',
+                'relationships/rel-oneda-feeds-deck-slice',
+                'relationships/rel-rpjmd-feeds-deck-slice',
+                'relationships/rel-deck-slice-produces-snapshot',
+                'relationships/rel-deck-slice-produces-deck',
+                'relationships/rel-bps-presents-deck',
                 'relationships/rel-bps-maintains-kalender'
             ],
         },

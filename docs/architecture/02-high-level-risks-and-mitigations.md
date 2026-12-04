@@ -83,7 +83,7 @@ Dokumen ini mengidentifikasi risiko-risiko strategis, hukum, metodologis, teknis
   - *Mitigasi:* Sebelum menyusun kode analitik, lakukan *co-design* pertanyaan keputusan nyata bersama Kepala OPD/Bapperida/Bupati (terkait target RPJMD/RKPD/DPA) dan sajikan bukti angka + sumber + opsi intervensi terukur.
 
 - **`RISK-12` — Dampak Terhadap EPSS & Pembinaan 2027 Tidak Terukur:**
-  - *Mitigasi:* Kunci metrik baseline (`IPS 2026 = 2,558`, `10 indikator Nilai 1`, `TPSS TW III = 67,71%`, `426 dataset CKAN`) sejak hari pertama sehingga setiap kemajuan pada 2027–2028 (menuju `IPS >= 3,970` & `TPSS >= 99,09`) dapat diaudit secara kuantitatif.
+  - *Mitigasi:* Kunci metrik baseline (skor arsip `IPS 2026 = 2,558`, hasil terbaru menurut praktisi `2,90` dan peringkat 8, rekonsiliasi di `PH-0019T`, `10 indikator Nilai 1`, `TPSS TW III = 67,71%`, `426 dataset CKAN`) sejak hari pertama sehingga setiap kemajuan pada 2027–2028 (menuju `IPS >= 3,970` & `TPSS >= 99,09`) dapat diaudit secara kuantitatif.
 
 ### 6. Risiko Siklus Kerja & Beban Tambahan
 

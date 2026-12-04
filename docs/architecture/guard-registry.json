@@ -219,6 +219,28 @@
       "rationale": "Murni fungsi isi repo dan cepat (puluhan milidetik). Mencegah dosier memuat target atau kandidat variabel yang basi terhadap tabel RPJMD dan katalog WebAPI.",
       "conditional": "dosier, tabel RPJMD, katalog WebAPI, atau slice dossier staged",
       "typical_ms": 100
+    },
+    {
+      "id": "deck-model-freshness",
+      "what": "Model deck sama dengan hasil hitung dari snapshot data, tabel RPJMD, dan fakta EPSS",
+      "tier": "pre-commit",
+      "command": "script:deck:check",
+      "network": false,
+      "clock": false,
+      "rationale": "Murni fungsi isi repo dan cepat. Mencegah angka di deck memakai model yang basi terhadap sumbernya.",
+      "conditional": "snapshot, tabel RPJMD, fakta EPSS, atau slice insight-deck staged",
+      "typical_ms": 150
+    },
+    {
+      "id": "deck-html-freshness",
+      "what": "Berkas presentasi sama dengan hasil render dari model dan templat",
+      "tier": "pre-commit",
+      "command": "script:deck:html-check",
+      "network": false,
+      "clock": false,
+      "rationale": "Murni fungsi isi repo. Presentasi yang tayang ke publik tidak boleh berbeda dari model yang diaudit.",
+      "conditional": "prototype/ atau slice insight-deck staged",
+      "typical_ms": 300
     }
   ]
 }

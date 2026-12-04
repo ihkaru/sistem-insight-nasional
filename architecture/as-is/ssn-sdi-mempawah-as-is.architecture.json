@@ -290,7 +290,7 @@
       "unique-id": "sys-epss-bps",
       "node-type": "system",
       "name": "SIMBATIK / Sistem EPSS BPS (epss.bps.go.id)",
-      "description": "Sistem evaluasi maturitas statistik sektoral (5 Domain, 19 Aspek, 38 Indikator -> skor IPS; baseline Mempawah 2026 = 2,558).",
+      "description": "Sistem evaluasi maturitas statistik sektoral (5 Domain, 19 Aspek, 38 Indikator -> skor IPS; skor arsip Mempawah 2026 = 2,558 dan hasil terbaru menurut praktisi 2,90).",
       "interfaces": [
         {
           "unique-id": "if-epss-portal",
@@ -549,6 +549,24 @@
       "description": "Slice kode (src/features/indicator-dossier): membangkitkan satu dosier per indikator dari Tabel 3.3 RPJMD dan mencocokkan kandidat variabel pada katalog WebAPI BPS. Guard dossier-freshness memastikan bagian otomatis tidak basi."
     },
     {
+      "unique-id": "sys-slice-insight-deck",
+      "node-type": "system",
+      "name": "Slice insight-deck (Bun TypeScript)",
+      "description": "Slice kode (src/features/insight-deck): mengambil data publik BPS dan Satu Data Mempawah, menghitung model deck secara deterministik, dan membangun presentasi satu berkas. Kunci API hanya dibaca dari environment dan ditolak bila muncul pada keluaran."
+    },
+    {
+      "unique-id": "data-snapshot-makro-sektoral",
+      "node-type": "data-asset",
+      "name": "Snapshot Data Publik BPS dan Satu Data Mempawah",
+      "description": "Seri indikator tingkat kabupaten dan kab/kota Kalbar dari BPS WebAPI, metadata seluruh dataset BPKAD dan DPMPTSP-UKM, serta baris CSV dataset terpilih. Hanya agregat publik, tanpa data mikro."
+    },
+    {
+      "unique-id": "data-deck-presentasi",
+      "node-type": "data-asset",
+      "name": "Deck Presentasi Indikator Strategis",
+      "description": "Presentasi satu berkas HTML yang dibangkitkan dari model deck. Alat uji rantai sebab: reaksi pemakai dicatat lokal di peramban lalu dipindahkan manusia ke log sponsor."
+    },
+    {
       "unique-id": "eco-mempawah-as-is",
       "node-type": "ecosystem",
       "name": "Ekosistem Data Daerah Kab. Mempawah (As-Is)",
@@ -577,7 +595,10 @@
             "data-rpjmd-2025-2029-target",
             "data-dosier-indikator",
             "data-protokol-respons-cepat",
-            "sys-slice-indicator-dossier"
+            "sys-slice-indicator-dossier",
+            "sys-slice-insight-deck",
+            "data-snapshot-makro-sektoral",
+            "data-deck-presentasi"
           ]
         }
       }
@@ -1263,6 +1284,90 @@
       }
     },
     {
+      "unique-id": "rel-webapi-feeds-deck-slice",
+      "description": "Slice menarik seri indikator domain 6104 dengan jeda dan backoff, kunci hanya dari environment",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "sys-webapi-bps"
+          },
+          "destination": {
+            "node": "sys-slice-insight-deck"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-oneda-feeds-deck-slice",
+      "description": "Slice membaca metadata seluruh dataset BPKAD dan DPMPTSP-UKM serta baris CSV dataset terpilih",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "sys-bank-oneda-mempawah"
+          },
+          "destination": {
+            "node": "sys-slice-insight-deck"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-rpjmd-feeds-deck-slice",
+      "description": "Slice membandingkan capaian dengan target RPJMD tahun 2025",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "data-rpjmd-2025-2029-target"
+          },
+          "destination": {
+            "node": "sys-slice-insight-deck"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-deck-slice-produces-snapshot",
+      "description": "Slice menulis snapshot terurut sehingga hasilnya deterministik",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "sys-slice-insight-deck"
+          },
+          "destination": {
+            "node": "data-snapshot-makro-sektoral"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-deck-slice-produces-deck",
+      "description": "Slice membangun presentasi dari model yang dihitung dari snapshot",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "sys-slice-insight-deck"
+          },
+          "destination": {
+            "node": "data-deck-presentasi"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-bps-presents-deck",
+      "description": "BPS Mempawah memakai deck saat menjadi narasumber dan mencatat reaksi di log sponsor",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "actor-bps-mempawah"
+          },
+          "destination": {
+            "node": "data-deck-presentasi"
+          }
+        }
+      }
+    },
+    {
       "unique-id": "rel-bps-maintains-kalender",
       "description": "BPS Mempawah memelihara kalender tenggat bersama Bapperida agar bahan insight disiapkan sebelum tenggat",
       "relationship-type": {
@@ -1341,7 +1446,7 @@
     {
       "unique-id": "flow-as-is-pembinaan-epss-spesial",
       "name": "Alur As-Is Pembinaan Statistik Sektoral (SPESIAL) & Penilaian EPSS",
-      "description": "Alur berjalan pembinaan oleh BPS Mempawah (TPSS -> SPESIAL) dan evaluasi kematangan OPD di SIMBATIK EPSS (IPS baseline 2026 = 2,558).",
+      "description": "Alur berjalan pembinaan oleh BPS Mempawah (TPSS -> SPESIAL) dan evaluasi kematangan OPD di SIMBATIK EPSS (skor arsip IPS 2026 = 2,558 dan hasil terbaru menurut praktisi 2,90).",
       "transitions": [
         {
           "relationship-unique-id": "rel-bps-kalbar-coordinates-mempawah",

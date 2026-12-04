@@ -37,6 +37,14 @@ DOSSIER_PREFIXES = (
     "docs/references/05-standar-teknis-interoperabilitas/webapi-bps-katalog-6104.json",
     "src/features/indicator-dossier/",
 )
+DECK_PREFIXES = (
+    "docs/references/03-kabupaten-kota/61.02-mempawah/snapshot-data/",
+    "docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/rpjmd-2025-2029-target-indikator-kem-ppkf.md",
+    "docs/references/00-index/kalender-tenggat.json",
+    "src/features/insight-deck/",
+    "src/shared/",
+    "prototype/",
+)
 GUARD_SCRIPT_PREFIXES = (".agents/skills/repo-governance/scripts/", ".claude/skills/repo-governance/scripts/")
 SKIP_SCAN_PREFIXES = (
     "docs/architecture/as-is-generated/",
@@ -68,6 +76,7 @@ def main() -> int:
     need_guard_tests = False
     need_src_tests = False
     need_dossier = False
+    need_deck = False
 
     for rel in files:
         path = ROOT / rel
@@ -100,6 +109,8 @@ def main() -> int:
             need_src_tests = True
         if rel.startswith(DOSSIER_PREFIXES):
             need_dossier = True
+        if rel.startswith(DECK_PREFIXES):
+            need_deck = True
         if rel.startswith(GOVERNANCE_PREFIXES):
             need_gov = True
         if rel.startswith("architecture/"):
@@ -135,6 +146,12 @@ def main() -> int:
         rc = subprocess.run(["bun", "run", "dossier:check"], cwd=ROOT, check=False).returncode
         if rc != 0:
             return rc
+
+    if need_deck:
+        for script in ("deck:check", "deck:html-check"):
+            rc = subprocess.run(["bun", "run", script], cwd=ROOT, check=False).returncode
+            if rc != 0:
+                return rc
 
     if need_gov:
         rc = subprocess.run(

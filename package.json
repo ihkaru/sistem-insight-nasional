@@ -23,7 +23,12 @@
     "brief:tpid": "bun run src/features/tpid-weekly-brief/cli.ts",
     "bps:catalog": "bun run src/features/bps-webapi-catalog/cli.ts",
     "dossier:generate": "bun run src/features/indicator-dossier/cli.ts generate",
-    "dossier:check": "bun run src/features/indicator-dossier/cli.ts check"
+    "dossier:check": "bun run src/features/indicator-dossier/cli.ts check",
+    "deck:snapshot": "bun run src/features/insight-deck/cli.ts fetch",
+    "deck:model": "bun run src/features/insight-deck/cli.ts model",
+    "deck:check": "bun run src/features/insight-deck/cli.ts check",
+    "deck:build": "bun run src/features/insight-deck/render/cli.ts build",
+    "deck:html-check": "bun run src/features/insight-deck/render/cli.ts check"
   },
   "devDependencies": {
     "@finos/calm-cli": "^1.74.4",

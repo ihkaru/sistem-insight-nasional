@@ -1,6 +1,6 @@
 import { findCandidates, loadEntries } from "./match.ts";
 import { AUTO_BEGIN, AUTO_END, PLACEHOLDER, fileName, renderAutoBlock, renderDossier } from "./render.ts";
-import { parseRpjmd } from "./rpjmd.ts";
+import { parseRpjmd } from "../../shared/rpjmd.ts";
 import type { Candidate, DossierStatus, Indicator } from "./types.ts";
 
 export interface PlanInput {
