@@ -79,7 +79,7 @@ sistem-insight-nasional/
     │   ├── 01-enterprise-architecture-principles.md
     │   ├── 02-high-level-risks-and-mitigations.md
     │   ├── 03-as-is-visual-diagrams.md # Visualisasi Mermaid As-Is render langsung di GitHub
-    │   └── as-is-generated/           # Dokumentasi & 58 SVG hasil `calm docify`
+    │   └── as-is-generated/           # Dokumentasi & 61 diagram SVG hasil `calm docify`
     ├── references/                    # Single Source of Truth (SSOT) konteks lintas level
     │   ├── 00-index/                  # actor-registry.json & context-source-catalog.md
     │   ├── 01-nasional/               # Regulasi PDF + ekstrak, lembaga pusat, materi PSS & Romantik v3
@@ -100,7 +100,7 @@ sistem-insight-nasional/
 - **Katalog Referensi & Registri Pemeran:** [`context-source-catalog.md`](docs/references/00-index/context-source-catalog.md) | [`actor-registry.json`](docs/references/00-index/actor-registry.json)
 - **Strategi Intervensi Mikro (`SE2026`/`DTSEN` & `Wilkerstat 2026_1`):** [`aset-mikro-se2026-dan-dtsen-mempawah.md`](docs/references/03-kabupaten-kota/61.02-mempawah/bps-kabkot/aset-mikro-se2026-dan-dtsen-mempawah.md) | [`skema-mikro-se2026-dan-dtsen.md`](docs/references/05-standar-teknis-interoperabilitas/skema-mikro-se2026-dan-dtsen.md) | [`wilkerstat-2026`](docs/references/04-desa-kelurahan/61.02-mempawah/wilkerstat-2026/catatan-anomali-wilkerstat-6104.md)
 - **Peta Ekosistem Platform & Hukum:** [`ekosistem-platform-sdi-nasional.md`](docs/references/05-standar-teknis-interoperabilitas/ekosistem-platform-sdi-nasional.md) | [`kerangka-hukum-ssn-sdi.md`](docs/references/01-nasional/regulasi/kerangka-hukum-ssn-sdi.md)
-- **Audit Lapangan Mempawah:** [`daftar-opd-terdaftar.md`](docs/references/03-kabupaten-kota/61.02-mempawah/opd-dinas/daftar-opd-terdaftar.md) | [`2026-epss-mempawah-baseline-dan-strategi-2028.md`](docs/references/03-kabupaten-kota/61.02-mempawah/pakar-lapangan/2026-epss-mempawah-baseline-dan-strategi-2028.md)
+- **Audit Lapangan Mempawah:** [`daftar-opd-terdaftar.md`](docs/references/03-kabupaten-kota/61.02-mempawah/opd-dinas/daftar-opd-terdaftar.md) | [`audit-dssd-sipd-ewalidata-6102.md`](docs/references/03-kabupaten-kota/61.02-mempawah/walidata-kabkot/audit-dssd-sipd-ewalidata-6102.md) | [`2026-epss-mempawah-baseline-dan-strategi-2028.md`](docs/references/03-kabupaten-kota/61.02-mempawah/pakar-lapangan/2026-epss-mempawah-baseline-dan-strategi-2028.md)
 - **Peta Jalan Implementasi Bernomor:** [`docs/roadmap/README.md`](docs/roadmap/README.md)
 
 ---

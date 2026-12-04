@@ -38,6 +38,8 @@ This documentation is generated from the **CALM Architecture-as-Code** model.
 - [SIMBATIK / Sistem EPSS BPS (epss.bps.go.id)](nodes/sys-epss-bps.md)
 - [DTSEN — Data Tunggal Sosial &amp; Ekonomi Nasional (Inpres 4/2025)](nodes/sys-dtsen-bps.md)
 - [SIPD-RI Modul e-Walidata (sipd-ri.kemendagri.go.id)](nodes/sys-sipd-ewalidata.md)
+- [Data Mikro Sensus Ekonomi 2026 — FASIH &amp; IPAS BPS Mempawah](nodes/sys-se2026-fasih-ipas.md)
+- [Kerangka Spasial &amp; Muatan Wilkerstat 2026_1 Mempawah (6104)](nodes/data-wilkerstat-mempawah-2026.md)
 - [Prodeskel &amp; SDGs Desa (Kemendagri &amp; Kemendes)](nodes/sys-prodeskel-sdgs.md)
 - [JIGN / Ina-Geoportal BIG (tanahair.indonesia.go.id)](nodes/sys-jign-big.md)
 - [SIKD / Portal DJPK Kemenkeu (djpk.kemenkeu.go.id)](nodes/sys-sikd-kemenkeu.md)
@@ -66,6 +68,7 @@ This documentation is generated from the **CALM Architecture-as-Code** model.
 - [Rel Sipd To Sdi Nasional](relationships/rel-sipd-to-sdi-nasional.md)
 - [Rel Bps Pusat Operates Systems](relationships/rel-bps-pusat-operates-systems.md)
 - [Rel Bps Mempawah Pembinaan And Spesial](relationships/rel-bps-mempawah-pembinaan-and-spesial.md)
+- [Rel Bps Pusat Operates Se2026](relationships/rel-bps-pusat-operates-se2026.md)
 - [Rel Bps Kalbar Coordinates Mempawah](relationships/rel-bps-kalbar-coordinates-mempawah.md)
 - [Rel Bappenas Operates Sdi](relationships/rel-bappenas-operates-sdi.md)
 - [Rel Kemendagri Operates Sipd Prodeskel](relationships/rel-kemendagri-operates-sipd-prodeskel.md)
@@ -91,7 +94,7 @@ This documentation is generated from the **CALM Architecture-as-Code** model.
         <tbody>
         <tr>
             <th>Version</th>
-            <td>0.2.0-as-is-complete</td>
+            <td>0.3.0-as-is-complete</td>
         </tr>
         <tr>
             <th>Verified Date</th>

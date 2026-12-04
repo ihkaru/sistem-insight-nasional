@@ -22,7 +22,7 @@ title: "SIPD-RI Modul e-Walidata (sipd-ri.kemendagri.go.id)"
         </tr>
         <tr>
             <th>Description</th>
-            <td>Sistem Kemendagri untuk pengisian Data Statistik Sektoral Daerah (DSSD) oleh OPD, Walidata, dan Bapperida sebagai dasar RPJMD/RKPD (Permendagri 70/2019 &amp; 5/2024).</td>
+            <td>Sistem Kemendagri untuk pengisian Data Statistik Sektoral Daerah (DSSD) oleh OPD/Walidata/Bapperida (Permendagri 70/2019 &amp; 5/2024), disertai portal publik JSON (public_dssd_tabel) berisi 5.338 indikator kabupaten (dari 7.174 katalog nasional) dan 7.532 tautan subkegiatan APBD.</td>
         </tr>
         <tr>
             <th>Node Type</th>
@@ -37,52 +37,21 @@ title: "SIPD-RI Modul e-Walidata (sipd-ri.kemendagri.go.id)"
     <table>
         <thead>
         <tr>
-            <th>Key</th>
-            <th>Value</th>
+            <th>Unique Id</th>
+            <th>Host</th>
+            <th>Port</th>
         </tr>
         </thead>
         <tbody>
         <tr>
-            <td><b>Unique Id</b></td>
-            <td>
-                <table class="nested-table">
-                        <tbody>
-                        <tr>
-                            <td><b>Value</b></td>
-                            <td>
-                                if-sipd-ewalidata-web
-                                    </td>
-                        </tr>
-                        <tr>
-                            <td><b>Unique Id</b></td>
-                            <td>
-                                unique-id
-                                    </td>
-                        </tr>
-                        </tbody>
-                    </table>
-            </td>
+            <td>if-sipd-ewalidata-web</td>
+            <td></td>
+            <td></td>
         </tr>
         <tr>
-            <td><b>Url</b></td>
-            <td>
-                <table class="nested-table">
-                        <tbody>
-                        <tr>
-                            <td><b>Value</b></td>
-                            <td>
-                                https://sipd-ri.kemendagri.go.id
-                                    </td>
-                        </tr>
-                        <tr>
-                            <td><b>Unique Id</b></td>
-                            <td>
-                                url
-                                    </td>
-                        </tr>
-                        </tbody>
-                    </table>
-            </td>
+            <td>if-sipd-public-dssd-json</td>
+            <td></td>
+            <td></td>
         </tr>
         </tbody>
     </table>

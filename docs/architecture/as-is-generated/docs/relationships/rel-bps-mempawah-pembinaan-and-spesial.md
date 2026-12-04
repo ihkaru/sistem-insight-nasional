@@ -18,7 +18,7 @@ title: "Rel Bps Mempawah Pembinaan And Spesial"
         </tr>
         <tr>
             <th>Description</th>
-            <td>Membina 23 OPD &amp; Desa Cantik, memproses rekomendasi Romantik, memantau aliran data 21 kelompok di SPESIAL (target TPSS 99,09), serta mendampingi EPSS</td>
+            <td>Membina 23 OPD &amp; Desa Cantik, mengelola data mikro SE2026 &amp; kerangka Wilkerstat 2026_1 Mempawah, memproses Romantik, serta memantau SPESIAL (target TPSS 99,09) dan EPSS</td>
         </tr>
         </tbody>
     </table>

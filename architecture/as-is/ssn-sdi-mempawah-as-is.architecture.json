@@ -5,7 +5,7 @@
   "description": "Model arsitektur kondisi berjalan (As-Is) menyeluruh dari ekosistem Sistem Statistik Nasional (SSN), Satu Data Indonesia (SDI), SPBE, SIPD e-Walidata, Geospasial, Keuangan Negara, dan Data Desa lintas tingkatan (Nasional -> Provinsi Kalbar -> Kab. Mempawah -> 9 Kecamatan -> 23 OPD -> 67 Desa/Kelurahan) sebagai fondasi sebelum perancangan arsitektur To-Be.",
   "metadata": [
     {
-      "version": "0.2.0-as-is-complete",
+      "version": "0.3.0-as-is-complete",
       "verified-date": "2026-12-04",
       "case-study": "Kabupaten Mempawah (Kemendagri 61.02 / BPS 6104)",
       "actor-registry": "docs/references/00-index/actor-registry.json",
@@ -47,7 +47,7 @@
           "requirement-url": "https://sistem-insight-nasional.local/standards/sdi-compliance-requirement.json",
           "config": {
             "legalBasis": "Kebijakan Keamanan Akses & Perbup Mempawah No. 71/2020 Pasal 17",
-            "principles": ["Gunakan CKAN JSON API /api/3/action/*", "Suntikkan BPS_WEBAPI_KEY via env/secret manager", "Dilarang bypass WAF HTML", "Ekspor resmi operator untuk sistem ber-login (SIPD/SPESIAL)"],
+            "principles": ["Gunakan CKAN JSON API /api/3/action/*", "Gunakan publik JSON DSSD SIPD (public_dssd_tabel)", "Suntikkan BPS_WEBAPI_KEY via env/secret manager", "Dilarang bypass WAF HTML", "Ekspor resmi operator untuk sistem ber-login (SIPD input/SPESIAL)"],
             "enforcementStatus": "enforced"
           }
         }
@@ -209,13 +209,29 @@
       "unique-id": "sys-sipd-ewalidata",
       "node-type": "system",
       "name": "SIPD-RI Modul e-Walidata (sipd-ri.kemendagri.go.id)",
-      "description": "Sistem Kemendagri untuk pengisian Data Statistik Sektoral Daerah (DSSD) oleh OPD, Walidata, dan Bapperida sebagai dasar RPJMD/RKPD (Permendagri 70/2019 & 5/2024).",
+      "description": "Sistem Kemendagri untuk pengisian Data Statistik Sektoral Daerah (DSSD) oleh OPD/Walidata/Bapperida (Permendagri 70/2019 & 5/2024), disertai portal publik JSON (public_dssd_tabel) berisi 5.338 indikator kabupaten (dari 7.174 katalog nasional) dan 7.532 tautan subkegiatan APBD.",
       "interfaces": [
         {
           "unique-id": "if-sipd-ewalidata-web",
           "url": "https://sipd-ri.kemendagri.go.id"
+        },
+        {
+          "unique-id": "if-sipd-public-dssd-json",
+          "url": "https://sipd.go.id/ewalidata/?m=public_dssd_tabel"
         }
       ]
+    },
+    {
+      "unique-id": "sys-se2026-fasih-ipas",
+      "node-type": "database",
+      "name": "Data Mikro Sensus Ekonomi 2026 — FASIH & IPAS BPS Mempawah",
+      "description": "Basis data mikro SE2026 level Kabupaten Mempawah (se2026_nested 275 kol, root_table 311 kol: KBLI, NIB, halal/BPOM, omzet/aset, digitalisasi, TK) yang dipegang internal BPS Kab. Mempawah di bawah kerahasiaan statistik UU 16/1997, NDA FASIH-DATA, & UU 27/2022 PDP."
+    },
+    {
+      "unique-id": "data-wilkerstat-mempawah-2026",
+      "node-type": "data-asset",
+      "name": "Kerangka Spasial & Muatan Wilkerstat 2026_1 Mempawah (6104)",
+      "description": "Peta poligon resmi ter-approve provinsi (1.333 SLS/Sub-SLS, 67 Desa/Kelurahan, 9 Kecamatan) + 6104_muatan.csv & rekap landmark teranonimisasi (90.915 titik bangunan, 73.640 KK, 40.363 usaha) sebagai jembatan join makro ke intervensi mikro."
     },
     {
       "unique-id": "sys-prodeskel-sdgs",
@@ -310,7 +326,9 @@
           "nodes": [
             "sys-bank-oneda-mempawah",
             "data-mempawah-files",
-            "sys-jdih-mempawah"
+            "sys-jdih-mempawah",
+            "sys-se2026-fasih-ipas",
+            "data-wilkerstat-mempawah-2026"
           ]
         }
       }
@@ -494,11 +512,21 @@
     },
     {
       "unique-id": "rel-bps-mempawah-pembinaan-and-spesial",
-      "description": "Membina 23 OPD & Desa Cantik, memproses rekomendasi Romantik, memantau aliran data 21 kelompok di SPESIAL (target TPSS 99,09), serta mendampingi EPSS",
+      "description": "Membina 23 OPD & Desa Cantik, mengelola data mikro SE2026 & kerangka Wilkerstat 2026_1 Mempawah, memproses Romantik, serta memantau SPESIAL (target TPSS 99,09) dan EPSS",
       "relationship-type": {
         "interacts": {
           "actor": "actor-bps-mempawah",
-          "nodes": ["actor-opd-mempawah", "actor-pemdes-mempawah", "sys-spesial-bps", "sys-epss-bps", "sys-romantik-bps"]
+          "nodes": ["actor-opd-mempawah", "actor-pemdes-mempawah", "sys-se2026-fasih-ipas", "data-wilkerstat-mempawah-2026", "sys-spesial-bps", "sys-epss-bps", "sys-romantik-bps"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-bps-pusat-operates-se2026",
+      "description": "Menyelenggarakan sistem pengumpulan & pengolahan SE2026 (FASIH / IPAS) serta standar kerangka spasial Wilkerstat secara nasional",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-bps-pusat",
+          "nodes": ["sys-se2026-fasih-ipas", "data-wilkerstat-mempawah-2026"]
         }
       }
     },
