@@ -11,6 +11,7 @@ status: kerangka
 **Tujuan:** Meningkatkan kualitas sumber daya manusia yang unggul dan berkarakter
 **Sasaran:** Meningkatnya kualitas dan aksesibilitas kesehatan masyarakat
 **Satuan:** tahun
+**Prioritas pengisian:** belum
 **Pengampu data (RPJMD Tabel 3.3):** BPS + `dinas-kesehatan-pengendalian-penduduk-dan-keluarga-berencana` + `rsud-dr-rubini`
 **Kolom pengampu menyebut BPS:** ya (petunjuk saja. Siapa yang mengukur wajib dikonfirmasi di bagian pakar)
 

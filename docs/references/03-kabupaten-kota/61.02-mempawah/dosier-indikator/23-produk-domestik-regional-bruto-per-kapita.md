@@ -11,6 +11,7 @@ status: kerangka
 **Tujuan:** Meningkatnya pertumbuhan ekonomi yang inklusif dan berkelanjutan
 **Sasaran:** Meningkatnya Kesejahteraan Masyarakat
 **Satuan:** Rp Juta
+**Prioritas pengisian:** belum
 **Pengampu data (RPJMD Tabel 3.3):** BPS (`PDRB 6104`)
 **Kolom pengampu menyebut BPS:** ya (petunjuk saja. Siapa yang mengukur wajib dikonfirmasi di bagian pakar)
 

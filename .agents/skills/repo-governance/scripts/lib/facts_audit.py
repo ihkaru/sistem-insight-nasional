@@ -20,6 +20,8 @@ SVG_DIR_REL = "docs/architecture/as-is-generated"
 CALENDAR_REL = "docs/references/00-index/kalender-tenggat.json"
 PETA_REL = "docs/references/03-kabupaten-kota/61.02-mempawah/kegiatan-rutin/peta-kegiatan-rutin-tunggangan.md"
 DOSSIER_DIR_REL = "docs/references/03-kabupaten-kota/61.02-mempawah/dosier-indikator"
+GUARD_REGISTRY_REL = "docs/architecture/guard-registry.json"
+SLICES_DIR_REL = "src/features"
 HETHAP_REL = "docs/references/05-standar-teknis-interoperabilitas/het-hap-acuan.json"
 
 
@@ -66,6 +68,15 @@ def compute_facts(root: Path) -> dict[str, int]:
     dossier_dir = root / DOSSIER_DIR_REL
     if dossier_dir.is_dir():
         facts["dossier.files"] = sum(1 for p in dossier_dir.glob("*.md") if re.match(r"^\d{2}-", p.name))
+    registry = root / GUARD_REGISTRY_REL
+    if registry.is_file():
+        try:
+            facts["guards.count"] = len(json.loads(registry.read_text(encoding="utf-8")).get("guards", []))
+        except json.JSONDecodeError:
+            pass
+    slices = root / SLICES_DIR_REL
+    if slices.is_dir():
+        facts["slices.count"] = sum(1 for p in slices.iterdir() if p.is_dir())
     ea = root / EA_DOC_REL
     if ea.is_file():
         facts["docs.ea_principles"] = len(re.findall(r"^### `EA-\d+`", ea.read_text(encoding="utf-8"), re.M))

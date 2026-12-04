@@ -11,6 +11,7 @@ status: kerangka
 **Tujuan:** Meningkatkan kualitas sumber daya manusia yang unggul dan berkarakter
 **Sasaran:** Meningkatnya kualitas pembangunan keluarga dan kesetaraan gender
 **Satuan:** %
+**Prioritas pengisian:** belum
 **Pengampu data (RPJMD Tabel 3.3):** BPS + `dinsospppapmpemdes`
 **Kolom pengampu menyebut BPS:** ya (petunjuk saja. Siapa yang mengukur wajib dikonfirmasi di bagian pakar)
 

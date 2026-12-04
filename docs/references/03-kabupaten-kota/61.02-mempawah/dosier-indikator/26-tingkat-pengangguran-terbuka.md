@@ -11,6 +11,7 @@ status: kerangka
 **Tujuan:** Meningkatnya pertumbuhan ekonomi yang inklusif dan berkelanjutan
 **Sasaran:** Meningkatnya kesempatan kerja
 **Satuan:** %
+**Prioritas pengisian:** ya (gelombang pertama)
 **Pengampu data (RPJMD Tabel 3.3):** BPS (`Sakernas`) + `dinas-perindustrian-perdagangan-dan-tenaga-kerja` (`SDSN [10210029]`)
 **Kolom pengampu menyebut BPS:** ya (petunjuk saja. Siapa yang mengukur wajib dikonfirmasi di bagian pakar)
 

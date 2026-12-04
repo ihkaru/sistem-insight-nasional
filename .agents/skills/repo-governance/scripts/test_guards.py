@@ -179,6 +179,19 @@ class FactsAuditTest(unittest.TestCase):
             facts = compute_facts(root)
             self.assertEqual((facts["rpjmd.indicators"], facts["rpjmd.bps_pengampu"], facts["dossier.files"]), (2, 1, 2))
 
+    def test_guard_and_slice_counts_are_computed(self) -> None:
+        from lib.facts_audit import compute_facts
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "docs" / "architecture").mkdir(parents=True)
+            (root / "docs" / "architecture" / "guard-registry.json").write_text(json.dumps({"guards": [{}, {}, {}]}), encoding="utf-8")
+            (root / "src" / "features" / "a").mkdir(parents=True)
+            (root / "src" / "features" / "b").mkdir()
+            (root / "src" / "features" / "stray.txt").write_text("x", encoding="utf-8")
+            facts = compute_facts(root)
+            self.assertEqual((facts["guards.count"], facts["slices.count"]), (3, 2))
+
 
 class EvidenceAuditTest(unittest.TestCase):
     def _repo(self, entry: dict):

@@ -48,7 +48,7 @@ function renderCandidates(candidates: Candidate[]): string {
   ].join("\n");
 }
 
-export function renderAutoBlock(i: Indicator, candidates: Candidate[]): string {
+export function renderAutoBlock(i: Indicator, candidates: Candidate[], priority = false): string {
   const years = Object.keys(i.targets);
   const lines = [
     AUTO_BEGIN,
@@ -56,6 +56,7 @@ export function renderAutoBlock(i: Indicator, candidates: Candidate[]): string {
     `**Tujuan:** ${i.tujuan}`,
     `**Sasaran:** ${i.level === "tujuan" ? "(indikator tingkat tujuan)" : i.sasaran}`,
     `**Satuan:** ${i.satuan || "-"}`,
+    `**Prioritas pengisian:** ${priority ? "ya (gelombang pertama)" : "belum"}`,
     `**Pengampu data (RPJMD Tabel 3.3):** ${i.pengampu}`,
     `**Kolom pengampu menyebut BPS:** ${i.bps ? "ya" : "tidak"} (petunjuk saja. Siapa yang mengukur wajib dikonfirmasi di bagian pakar)`,
     "",
@@ -83,7 +84,7 @@ export function renderExpertZone(): string {
   return parts.join("\n");
 }
 
-export function renderDossier(i: Indicator, candidates: Candidate[], status: DossierStatus = "kerangka"): string {
+export function renderDossier(i: Indicator, candidates: Candidate[], status: DossierStatus = "kerangka", priority = false): string {
   return [
     "---",
     `nomor: ${i.nomor}`,
@@ -93,7 +94,7 @@ export function renderDossier(i: Indicator, candidates: Candidate[], status: Dos
     "",
     `# ${String(i.nomor).padStart(2, "0")}. ${i.nama}`,
     "",
-    renderAutoBlock(i, candidates),
+    renderAutoBlock(i, candidates, priority),
     "",
     renderExpertZone(),
   ].join("\n");

@@ -44,3 +44,15 @@
 
 > [!NOTE]
 > Fakta pendukung yang **diverifikasi dari teks arsip**: PP 13/2019 Pasal 16 huruf a dan c menjadikan "capaian pelaksanaan program dan kegiatan serta permasalahan dan upaya penyelesaian" dan "tindak lanjut rekomendasi DPRD" bagian dari laporan kepala daerah (LKPJ). Pasal 31 dan 32 menetapkan peringkat EPPD dan menyatakan Gubernur menyampaikan hasil EPPD kabupaten/kota kepada Menteri. Artinya, tuntutan penjelasan indikator punya pijakan hukum yang rutin, bukan hanya kebiasaan informal.
+
+## 3. Pembaruan 2026-12-05: Peran Penyusun dan Keputusan Awal
+
+> Klaim praktisi, belum diverifikasi. Peran penyusun menurut pernyataannya sendiri: **arsitek sistem di BPS Kab. Mempawah dan koordinator pembinaan statistik sektoral yang membina 23 OPD**. Dokumen lain di repo menyebut peran koordinator sebagai peran 2027. Bila ada perbedaan, pernyataan terbaru ini dipakai sampai ada surat tugas yang diarsipkan.
+
+Keputusan yang diambil penyusun:
+1. **Jalur fondasi lebih dulu** (dosier dan jawaban cepat). Jalur aksi tetap berjalan sebatas lembar TPID.
+2. **Enam dosier gelombang pertama disetujui:** Tingkat Kemiskinan, Tingkat Pengangguran Terbuka, Pertumbuhan Ekonomi, IPM, Rasio Gini, Prevalensi Stunting.
+3. **Sponsor dipetakan menurut peran jabatan**, bukan nama: [`peta-sponsor-menurut-peran.md`](peta-sponsor-menurut-peran.md).
+
+Dua pertanyaan baru dari penyusun: apakah tujuan dan metode repo ini arah yang benar, dan bagaimana menarik mundur langkah dari tujuan sampai kondisi hari ini. Jawabannya ada di [`06-arah-tujuan-dan-penarikan-mundur.md`](../../../../architecture/06-arah-tujuan-dan-penarikan-mundur.md).
+

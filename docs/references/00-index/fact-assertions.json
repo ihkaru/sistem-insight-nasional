@@ -140,6 +140,21 @@
       "file": "docs/references/03-kabupaten-kota/61.02-mempawah/dosier-indikator/README.md",
       "pattern": "pada \\*\\*(\\d+)\\*\\* indikator",
       "fact": "rpjmd.bps_pengampu"
+    },
+    {
+      "file": "docs/architecture/06-arah-tujuan-dan-penarikan-mundur.md",
+      "pattern": "terdaftar `(\\d+)` guard",
+      "fact": "guards.count"
+    },
+    {
+      "file": "docs/architecture/06-arah-tujuan-dan-penarikan-mundur.md",
+      "pattern": "`(\\d+)` diagram,",
+      "fact": "calm.svgs"
+    },
+    {
+      "file": "docs/architecture/06-arah-tujuan-dan-penarikan-mundur.md",
+      "pattern": "dan `(\\d+)` slice kode",
+      "fact": "slices.count"
     }
   ],
   "evidence_json": [

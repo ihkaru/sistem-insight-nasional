@@ -11,6 +11,7 @@ status: kerangka
 **Tujuan:** Meningkatnya kualitas infrastruktur yang berkelanjutan dan ramah lingkungan
 **Sasaran:** Terwujudnya lingkungan hidup yang berkelanjutan
 **Satuan:** Indeks
+**Prioritas pengisian:** belum
 **Pengampu data (RPJMD Tabel 3.3):** `dinas-perhubungan-dan-lingkungan-hidup`
 **Kolom pengampu menyebut BPS:** tidak (petunjuk saja. Siapa yang mengukur wajib dikonfirmasi di bagian pakar)
 

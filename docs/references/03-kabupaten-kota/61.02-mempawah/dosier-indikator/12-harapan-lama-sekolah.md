@@ -11,6 +11,7 @@ status: kerangka
 **Tujuan:** Meningkatkan kualitas sumber daya manusia yang unggul dan berkarakter
 **Sasaran:** Meningkatnya kualitas pendidikan dan literasi masyarakat
 **Satuan:** Tahun
+**Prioritas pengisian:** belum
 **Pengampu data (RPJMD Tabel 3.3):** BPS (`Susenas`) + `dinas-pendidikan-pemuda-olahraga-dan-pariwisata`
 **Kolom pengampu menyebut BPS:** ya (petunjuk saja. Siapa yang mengukur wajib dikonfirmasi di bagian pakar)
 

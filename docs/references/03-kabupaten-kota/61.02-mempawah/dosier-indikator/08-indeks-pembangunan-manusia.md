@@ -11,6 +11,7 @@ status: kerangka
 **Tujuan:** Meningkatkan kualitas sumber daya manusia yang unggul dan berkarakter
 **Sasaran:** (indikator tingkat tujuan)
 **Satuan:** Indeks
+**Prioritas pengisian:** ya (gelombang pertama)
 **Pengampu data (RPJMD Tabel 3.3):** BPS (`WebAPI 6104`) + lintas OPD (Kesehatan, Pendidikan, Sosial)
 **Kolom pengampu menyebut BPS:** ya (petunjuk saja. Siapa yang mengukur wajib dikonfirmasi di bagian pakar)
 

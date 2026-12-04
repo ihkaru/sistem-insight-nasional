@@ -11,6 +11,7 @@ status: kerangka
 **Tujuan:** Meningkatnya pertumbuhan ekonomi yang inklusif dan berkelanjutan
 **Sasaran:** Menurunnya kemiskinan daerah
 **Satuan:** %
+**Prioritas pengisian:** ya (gelombang pertama)
 **Pengampu data (RPJMD Tabel 3.3):** BPS (`Susenas`) + `dinsospppapmpemdes` + DTSEN
 **Kolom pengampu menyebut BPS:** ya (petunjuk saja. Siapa yang mengukur wajib dikonfirmasi di bagian pakar)
 

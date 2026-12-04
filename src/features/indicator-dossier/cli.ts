@@ -17,8 +17,8 @@ function readExisting(): Record<string, string> {
 }
 
 function loadPlan() {
-  const aliases = existsSync(join(root, ALIASES)) ? JSON.parse(read(ALIASES)).aliases ?? {} : {};
-  return buildPlan({ rpjmdMarkdown: read(RPJMD), catalog: JSON.parse(read(CATALOG)), aliases, existing: readExisting() });
+  const config = existsSync(join(root, ALIASES)) ? JSON.parse(read(ALIASES)) : {};
+  return buildPlan({ rpjmdMarkdown: read(RPJMD), catalog: JSON.parse(read(CATALOG)), aliases: config.aliases ?? {}, prioritas: config.prioritas ?? [], existing: readExisting() });
 }
 
 function generate(): number {

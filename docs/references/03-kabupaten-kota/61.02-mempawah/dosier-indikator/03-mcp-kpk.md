@@ -11,6 +11,7 @@ status: kerangka
 **Tujuan:** Meningkatkan tata kelola pemerintahan yang berkualitas
 **Sasaran:** Meningkatnya Penyelenggaraan Pemerintah yang Akuntabel dan Berintegritas
 **Satuan:** %
+**Prioritas pengisian:** belum
 **Pengampu data (RPJMD Tabel 3.3):** `inspektorat-daerah`
 **Kolom pengampu menyebut BPS:** tidak (petunjuk saja. Siapa yang mengukur wajib dikonfirmasi di bagian pakar)
 

@@ -11,6 +11,7 @@ status: kerangka
 **Tujuan:** Meningkatnya kualitas infrastruktur yang berkelanjutan dan ramah lingkungan
 **Sasaran:** Meningkatnya ketahanan daerah
 **Satuan:** Angka
+**Prioritas pengisian:** belum
 **Pengampu data (RPJMD Tabel 3.3):** `badan-penanggulangan-bencana-daerah`
 **Kolom pengampu menyebut BPS:** tidak (petunjuk saja. Siapa yang mengukur wajib dikonfirmasi di bagian pakar)
 

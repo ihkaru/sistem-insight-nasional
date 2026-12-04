@@ -11,6 +11,7 @@ status: kerangka
 **Tujuan:** Meningkatnya pertumbuhan ekonomi yang inklusif dan berkelanjutan
 **Sasaran:** Meningkatnya pertumbuhan investasi
 **Satuan:** triliun rupiah
+**Prioritas pengisian:** belum
 **Pengampu data (RPJMD Tabel 3.3):** `dinas-penanaman-modal-koperasi-ukm-dan-pelayanan-terpadu-satu-pintu` (Lokus Emas 2028) (`SDSN [23010100]`)
 **Kolom pengampu menyebut BPS:** tidak (petunjuk saja. Siapa yang mengukur wajib dikonfirmasi di bagian pakar)
 

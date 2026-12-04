@@ -11,6 +11,7 @@ status: kerangka
 **Tujuan:** Meningkatkan tata kelola pemerintahan yang berkualitas
 **Sasaran:** Meningkatnya kualitas pelayanan publik berbasis Teknologi Informasi
 **Satuan:** Indeks
+**Prioritas pengisian:** belum
 **Pengampu data (RPJMD Tabel 3.3):** `dinas-komunikasi-dan-informatika` (Walidata)
 **Kolom pengampu menyebut BPS:** tidak (petunjuk saja. Siapa yang mengukur wajib dikonfirmasi di bagian pakar)
 

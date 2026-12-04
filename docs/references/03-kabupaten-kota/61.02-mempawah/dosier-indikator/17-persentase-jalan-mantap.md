@@ -11,6 +11,7 @@ status: kerangka
 **Tujuan:** Meningkatnya kualitas infrastruktur yang berkelanjutan dan ramah lingkungan
 **Sasaran:** Meningkatnya pemerataan infrastruktur dalam kondisi baik
 **Satuan:** %
+**Prioritas pengisian:** belum
 **Pengampu data (RPJMD Tabel 3.3):** `dinas-pekerjaan-umum-dan-penataan-ruang` (`SDSN [24410046]`)
 **Kolom pengampu menyebut BPS:** tidak (petunjuk saja. Siapa yang mengukur wajib dikonfirmasi di bagian pakar)
 

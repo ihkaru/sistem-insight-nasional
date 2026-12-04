@@ -1,7 +1,20 @@
 {
-  "description": "Sinonim nama indikator RPJMD terhadap judul variabel WebAPI BPS, dipakai generator dosier untuk mencari kandidat. Sunting oleh BPS bila ada padanan yang terlewat. Ini petunjuk, bukan pemetaan terkonfirmasi.",
+  "description": "Konfigurasi generator dosier. aliases: sinonim nama indikator RPJMD terhadap judul variabel WebAPI BPS (petunjuk, bukan pemetaan terkonfirmasi). prioritas: indikator yang bagian pakarnya diisi lebih dulu (keputusan arsitek, gelombang pertama).",
   "aliases": {
-    "Tingkat Kemiskinan": ["Persentase Penduduk Miskin"],
-    "Pertumbuhan Ekonomi": ["Laju Pertumbuhan Produk Domestik Regional Bruto", "Laju Pertumbuhan PDRB"]
-  }
+    "Tingkat Kemiskinan": [
+      "Persentase Penduduk Miskin"
+    ],
+    "Pertumbuhan Ekonomi": [
+      "Laju Pertumbuhan Produk Domestik Regional Bruto",
+      "Laju Pertumbuhan PDRB"
+    ]
+  },
+  "prioritas": [
+    "Tingkat Kemiskinan",
+    "Tingkat Pengangguran Terbuka",
+    "Pertumbuhan Ekonomi",
+    "Indeks Pembangunan Manusia",
+    "Rasio Gini",
+    "Prevalensi Stunting (pendek dan sangat pendek)"
+  ]
 }

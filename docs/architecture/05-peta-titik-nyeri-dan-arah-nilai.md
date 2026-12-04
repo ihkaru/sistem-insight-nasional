@@ -103,8 +103,8 @@ Praktik aliran uang untuk inflasi yang tercatat `[sekunder: BI, media]`: strateg
 
 | Hal | Siapa yang memutuskan |
 |---|---|
-| Penekanan A atau B | Arsitek dan pimpinan |
-| Indikator prioritas yang dosiernya diisi lebih dulu | BPS Mempawah |
+| Penekanan A atau B | **Diputuskan 2026-12-05: jalur A (fondasi) lebih dulu.** Lihat [`06-arah-tujuan-dan-penarikan-mundur.md`](06-arah-tujuan-dan-penarikan-mundur.md) |
+| Indikator prioritas yang dosiernya diisi lebih dulu | **Diputuskan 2026-12-05:** Kemiskinan, TPT, Pertumbuhan Ekonomi, IPM, Gini, Stunting |
 | Frekuensi pertanyaan DPRD/Gubernur dan indikator yang paling sering ditanya | Belum terukur |
 | Waktu rata-rata menjawab pertanyaan cepat saat ini | Belum diukur |
 | Hak akses dan dasar hukum pemrosesan DTSEN untuk pra-cek | Perlu dikonfirmasi |

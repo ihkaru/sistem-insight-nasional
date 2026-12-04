@@ -108,6 +108,18 @@ describe("buildPlan", () => {
     expect(all).not.toMatch(/\/root|\/tmp|file:\/\//);
   });
 
+  test("marks first-wave dossiers in the index and the auto block", () => {
+    const plan = buildPlan({ ...input, prioritas: ["Tingkat Pengangguran Terbuka"] });
+    const tpt = plan.files[fileName(parseRpjmd(MD)[3])];
+    expect(tpt).toContain("**Prioritas pengisian:** ya");
+    expect(plan.files[fileName(parseRpjmd(MD)[0])]).toContain("**Prioritas pengisian:** belum");
+    expect(plan.files["README.md"]).toContain("**1** masuk gelombang pertama");
+  });
+
+  test("rejects a priority name that is not in the RPJMD table", () => {
+    expect(() => buildPlan({ ...input, prioritas: ["Indikator Fiktif"] })).toThrow("Indikator Fiktif");
+  });
+
   test("regeneration preserves the expert zone and status", () => {
     const first = buildPlan(input);
     const name = fileName(parseRpjmd(MD)[3]);

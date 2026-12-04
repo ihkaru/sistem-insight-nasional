@@ -11,6 +11,7 @@ status: kerangka
 **Tujuan:** Meningkatnya pertumbuhan ekonomi yang inklusif dan berkelanjutan
 **Sasaran:** (indikator tingkat tujuan)
 **Satuan:** %
+**Prioritas pengisian:** ya (gelombang pertama)
 **Pengampu data (RPJMD Tabel 3.3):** BPS (`PDRB 6104`) + `badan-perencanaan-pembangunan-daerah` (Bapperida)
 **Kolom pengampu menyebut BPS:** ya (petunjuk saja. Siapa yang mengukur wajib dikonfirmasi di bagian pakar)
 

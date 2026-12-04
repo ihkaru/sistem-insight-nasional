@@ -1,5 +1,5 @@
 {
-  "description": "Jangkar hukum bagi tuntutan penjelasan capaian indikator daerah (LKPJ, EPPD, RLPPD). Setiap entri mengutip teks arsip secara verbatim dan dicek otomatis oleh evidence_audit. Dipakai oleh docs/architecture/05-peta-titik-nyeri-dan-arah-nilai.md.",
+  "description": "Jangkar hukum bagi tuntutan penjelasan capaian indikator daerah (LKPJ, EPPD, RLPPD) dan bagi struktur hasil penilaian EPSS. Setiap entri mengutip teks arsip secara verbatim dan dicek otomatis oleh evidence_audit. Dipakai oleh docs/architecture/05-peta-titik-nyeri-dan-arah-nilai.md dan 06-arah-tujuan-dan-penarikan-mundur.md.",
   "schema_version": "1.0.0",
   "last_verified": "2026-12-04",
   "entries": [
@@ -46,6 +46,15 @@
       "evidence": {
         "file": "docs/references/01-nasional/regulasi/extracted/PP-13-2019-Laporan-dan-Evaluasi-Penyelenggaraan-Pemda.txt",
         "snippet": "Kepala daerah wajib memublikasikan RLPPD kepada masyarakat"
+      }
+    },
+    {
+      "id": "perban-bps-3-2022-hasil-berjenjang",
+      "klaim": "Hasil penilaian penyelenggaraan statistik sektoral terdiri atas indeks aspek, indeks domain, dan indeks pembangunan statistik, sehingga agregasi IPS berjenjang.",
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/Perban-BPS-3-2022-EPSS.txt",
+        "snippet": "a. Indeks aspek; b. Indeks domain; dan c. Indeks pembangunan statistik."
       }
     }
   ]
