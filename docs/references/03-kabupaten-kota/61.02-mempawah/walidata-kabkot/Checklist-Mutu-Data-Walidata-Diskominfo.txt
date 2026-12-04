@@ -1,0 +1,96 @@
+PEMERINTAH KABUPATEN MEMPAWAH
+
+DINAS KOMUNIKASI DAN INFORMATIKA
+Jalan
+
+Raden
+
+Kusno,
+
+Mempawah
+Hilir,
+Kode
+Pos
+diskominfo@mempawahkab.go.id
+
+78912
+
+|
+
+Pos-el:
+
+LEMBAR VERIFIKASI DAN PENJAMINAN MUTU DATA
+HASIL PEMERIKSAAN KELAYAKAN DATA STATISTIK SEKTORAL TAHUN 2024
+Nomor: 500.12.8 / 112 / DISKOMINFO-D / 2024
+
+Instansi Produsen Data: Dinas Perindustrian, Perdagangan dan Tenaga Kerja / Dinas Kesehatan
+Nama
+Dataset: Data Penempatan Tenaga Kerja 2024 & Buku Profil Kesehatan 2024
+Diperiksa
+Tanggal Pemeriksaan : 4 Maret 2024
+Pejabat Pemeriksa
+: Tim Verifikasi Walidata Daerah (Dinas Komunikasi dan Informatika)
+Berdasarkan Peraturan Presiden Nomor 39 Tahun 2019 (Pasal 15 tentang Tugas Walidata) dan Peraturan Bupati
+Mempawah Nomor 71 Tahun 2020 (Pasal 10 tentang Verifikasi Mutu Data), Walidata Daerah telah melakukan
+pemeriksaan kualitas terhadap dataset dengan hasil sebagai berikut:
+No Prinsip Kualitas
+1 Standar Data
+2
+
+Metadata Statistik
+
+3
+
+Interoperabilitas
+
+4
+
+Kode Referensi
+
+5
+
+Akurasi & Validitas
+
+Indikator Parameter Uji
+Kesesuaian
+konsep,
+definisi
+operasional, satuan, dan ukuran.
+Kelengkapan format metadata
+kegiatan, variabel, dan indikator.
+Ketersediaan format terbuka yang
+dapat dibaca sistem elektronik.
+Penggunaan
+kode
+referensi
+wilayah kemendagri dan klasifikasi
+baku.
+Kesesuaian agregasi jumlah dan
+bebas dari kesalahan kalkulasi.
+
+Status Uji Catatan Hasil Evaluasi
+MEMENUHI Konsep baku KBLI/KBJI &
+Kemenkes diterapkan konsisten.
+MEMENUHI Tercatat lengkap pada rancangan
+metadata sektoral daerah.
+MEMENUHI Format tabular (.xlsx) dan
+terintegrasi API CKAN Satu Data.
+MEMENUHI Mengacu pada Master Wilayah
+BPS / Kemendagri.
+MEMENUHI Telah melalui desk validasi dan uji
+petik produsen data.
+
+REKOMENDASI DAN KEPUTUSAN WALIDATA DAERAH:
+Dataset yang diajukan dinyatakan MEMENUHI STANDAR KUALITAS DATA STATISTIK SEKTORAL (SDI) dan
+disetujui untuk disebarluaskan (diseminasikan) secara publik melalui Portal Satu Data Indonesia Kabupaten
+Mempawah (satudata.mempawahkab.go.id).
+
+Mempawah, 4 Maret 2024
+Pengelola Penyelenggaraan Walidata Daerah,
+Kepala Bidang Informasi dan Komunikasi Publik,
+
+RUDY, S.Sos., M.AP
+Pembina (Gol. IV/a)
+NIP. 19760914 200212 1 004
+
+

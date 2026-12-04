@@ -44,8 +44,9 @@ Dokumen ini memetakan seluruh payung hukum eksisting maupun perubahan legislasi 
 | **Perban BPS No. 5 Tahun 2020** | Petunjuk Teknis Metadata Statistik (`MS-Keg`, `MS-Var`, `MS-Ind`) | `Perban-BPS-5-2020-Petunjuk-Teknis-Metadata-Statistik.pdf` |
 | **Perban BPS No. 3 Tahun 2022** | Evaluasi Penyelenggaraan Statistik Sektoral (EPSS — 5 Domain, 19 Aspek, 38 Indikator, IPS) | `Perban-BPS-3-2022-EPSS.pdf` |
 | **Perban BPS No. 10 Tahun 2023** | Standar Data Statistik *(pemutakhiran dari Perban BPS No. 4/2021)* | `Perban-BPS-10-2023-Standar-Data-Statistik.pdf` |
-| **Kepka BPS No. 846 Tahun 2024** | Standar Data Statistik Nasional *(SDSN 2024 — 248 halaman beserta lampiran)* | `Kepka-BPS-846-2024-Standar-Data-Statistik-Nasional.pdf` |
-| **Kepka BPS No. 996 Tahun 2025** | Standar Data Statistik Nasional *(pemutakhiran SDSN, ditetapkan 22 Des 2025)* | Kamus JSON [`05-standar-teknis-interoperabilitas/sds/`](../../05-standar-teknis-interoperabilitas/sds/) + Slide Sosialisasi SDSN Prof. Setia Pramana (18 Feb 2026) |
+| **Kepka BPS No. 846 Tahun 2024** | Standar Data Statistik Nasional *(SDSN 2024 — 248 hal; dicabut oleh Kepka 996/2025)* | `Kepka-BPS-846-2024-Standar-Data-Statistik-Nasional.pdf` |
+| **Kepka BPS No. 996 Tahun 2025** | Standar Data Statistik Nasional *(SDSN 2025, ditetapkan 22 Des 2025)* | Batang Tubuh PDF [`Kepka-BPS-996-2025-Batang-Tubuh-SDSN.pdf`](raw/Kepka-BPS-996-2025-Batang-Tubuh-SDSN.pdf) + Kamus JSON [`sds/`](../../05-standar-teknis-interoperabilitas/sds/) + Paparan Prof. Setia Pramana |
+| **Kepmendagri No. 050-5889 Tahun 2021** | Kodefikasi & Nomenklatur Perencanaan Daerah / SIPD *(ekstrak urusan statistik/kominfo/e-Walidata)* | [`Kepmendagri-050-5889-2021-Ekstrak-Statistik-SIPD.txt`](extracted/Kepmendagri-050-5889-2021-Ekstrak-Statistik-SIPD.txt) |
 | **Juknis Pembinaan Statistik Sektoral (PSS/TPSS)** | Juknis PSS 2026 & Portal SPESIAL | Terkurasi dari 11 modul PSS 2026 |
 
 ---

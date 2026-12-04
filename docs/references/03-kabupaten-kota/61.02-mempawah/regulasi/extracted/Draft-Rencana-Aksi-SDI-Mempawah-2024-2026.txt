@@ -1,0 +1,1930 @@
+PEMERINTAH KABUPATEN MEMPAWAH
+FORUM SATU DATA INDONESIA
+KABUPATEN MEMPAWAH
+
+DRAFT RENCANA AKSI
+SATU DATA INDONESIA
+KABUPATEN MEMPAWAH
+TAHUN 2024–2026
+
+Dikoordinasikan oleh:
+Badan Perencanaan Pembangunan, Riset dan Inovasi Daerah (Bapperida)
+Selaku Koordinator & Sekretariat Forum Satu Data Indonesia
+
+Bekerja Sama dengan:
+Badan Pusat Statistik (BPS) Kabupaten Mempawah (Pembina Data Statistik)
+Dinas Komunikasi dan Informatika Kabupaten Mempawah (Walidata Daerah)
+Dinas Pekerjaan Umum dan Penataan Ruang (Pembina Data Geospasial)
+Seluruh Organisasi Perangkat Daerah (OPD) Selaku Produsen Data Daerah
+
+MEMPAWAH
+2024
+
+LEMBAR KESEPAKATAN BERSAMA
+FORUM SATU DATA INDONESIA KABUPATEN MEMPAWAH
+TENTANG PENYUSUNAN DRAFT RENCANA AKSI SATU DATA INDONESIA
+KABUPATEN MEMPAWAH TAHUN 2024–2026
+
+Pada hari ini, Rabu, tanggal sebelas bulan Desember tahun dua ribu dua puluh empat, bertempat di Ruang Rapat
+Badan Perencanaan Pembangunan, Riset dan Inovasi Daerah (Bapperida) Kabupaten Mempawah, telah disepakati
+bersama Dokumen Draft Rencana Aksi Satu Data Indonesia Kabupaten Mempawah Tahun 2024–2026 oleh unsur
+Penyelenggara Satu Data Indonesia Kabupaten Mempawah, yang meliputi:
+— Badan Perencanaan Pembangunan, Riset dan Inovasi Daerah (Bapperida) selaku Koordinator Forum dan
+Sekretariat Satu Data Indonesia Kabupaten Mempawah;
+— Badan Pusat Statistik (BPS) Kabupaten Mempawah selaku Pembina Data Statistik Tingkat Kabupaten
+Mempawah;
+— Dinas Komunikasi dan Informatika (Diskominfo) selaku Walidata Tingkat Kabupaten Mempawah;
+— Seluruh Perangkat Daerah di lingkungan Pemerintah Kabupaten Mempawah selaku Produsen Data Daerah.
+Dokumen ini disusun sebagai acuan operasional bersama dalam penyelenggaraan tata kelola data, pembinaan statistik
+sektoral, integrasi sistem informasi data, penguatan kapasitas sumber daya manusia, serta pemanfaatan data statistik
+dalam mendukung perumusan kebijakan pembangunan daerah.
+
+Pembina Data Statistik
+Kepala Badan Pusat Statistik
+Kabupaten Mempawah
+
+Walidata Daerah
+Kepala Dinas Komunikasi dan Informatika
+Kabupaten Mempawah
+
+MUNAWIR, S.E., M.M.
+NIP. 19690803 199211 1 001
+
+RUDI, S.STP., M.A.
+NIP. 19780515 199711 1 001
+
+Koordinator Forum Satu Data Indonesia
+Kepala Badan Perencanaan Pembangunan, Riset dan Inovasi Daerah
+Kabupaten Mempawah
+
+Hj. AMI FEBRIYANTO, S.Sos., M.Si.
+NIP. 19700214 199003 1 003
+
+Mengetahui,
+Sekretaris Daerah Kabupaten Mempawah
+
+Drs. H. ISMAIL, M.M.
+Pembina Utama Madya
+NIP. 19650428 198603 1 007
+
+Halaman 2 dari 15
+
+Draft Rencana Aksi Satu Data Indonesia Kabupaten Mempawah Tahun 2024–2026
+
+KATA PENGANTAR
+Puji dan syukur kita panjatkan ke hadirat Tuhan Yang Maha Esa atas rahmat dan karunia-Nya sehingga Dokumen
+Draft Rencana Aksi Satu Data Indonesia Kabupaten Mempawah Tahun 2024–2026 dapat diselesaikan dengan baik.
+Dokumen ini merupakan pengejawantahan dari amanat Peraturan Presiden Nomor 39 Tahun 2019 tentang Satu Data
+Indonesia dan Peraturan Bupati Mempawah Nomor 71 Tahun 2020 tentang Penyelenggaraan Satu Data Indonesia
+Kabupaten Mempawah.
+Kebutuhan data yang akurat, mutakhir, terpadu, dapat dipertanggungjawabkan, serta mudah diakses dan
+dibagipakaikan menjadi prasyarat mutlak dalam mewujudkan perencanaan pembangunan daerah yang berkualitas
+(evidence-based policy). Melalui Rencana Aksi ini, seluruh pemangku kepentingan dalam tata kelola data daerah—
+Koordinator Forum, Pembina Data, Walidata, dan Produsen Data—memiliki pedoman kerja yang selaras, terukur, dan
+terikat dalam periode tahun 2024 hingga 2026.
+Penyusunan Rencana Aksi ini memuat enam pilar program strategis nasional yang diturunkan ke dalam konteks dan
+prioritas pembangunan Kabupaten Mempawah, mencakup penguatan standar data dan metadata statistik sektoral,
+penyempurnaan regulasi dan kelembagaan, pengembangan portal data daerah dan interoperabilitas, peningkatan
+kompetensi sumber daya manusia pengelola data, percepatan pembinaan statistik hingga tingkat desa melalui Desa
+Cinta Statistik (Desa Cantik), serta optimalisasi pemanfaatan data untuk penanganan stunting, kemiskinan ekstrem, dan
+perencanaan jangka panjang daerah.
+Kami menyampaikan apresiasi dan terima kasih yang sebesar-besarnya kepada Badan Pusat Statistik Kabupaten
+Mempawah, Dinas Komunikasi dan Informatika Kabupaten Mempawah, serta seluruh Perangkat Daerah yang telah
+berkontribusi aktif dalam penyusunan draf dokumen ini. Semoga rencana aksi ini dapat diimplementasikan secara
+konsisten demi terwujudnya tata kelola data Kabupaten Mempawah yang andal dan bermartabat.
+
+Mempawah, Desember 2024
+Kepala Bapperida Kabupaten Mempawah
+Selaku Koordinator Forum SDI,
+
+Hj. AMI FEBRIYANTO, S.Sos., M.Si.
+Pembina Utama Muda
+NIP. 19700214 199003 1 003
+
+Halaman 3 dari 15
+
+Draft Rencana Aksi Satu Data Indonesia Kabupaten Mempawah Tahun 2024–2026
+
+DAFTAR ISI
+LEMBAR KESEPAKATAN BERSAMA FORUM SATU DATA INDONESIA
+
+2
+
+KATA PENGANTAR
+
+3
+
+DAFTAR ISI
+
+4
+
+BAB I PENDAHULUAN
+
+5
+
+1.1 Latar Belakang
+
+5
+
+1.2 Landasan Hukum
+
+5
+
+1.3 Maksud dan Tujuan
+
+6
+
+1.4 Ruang Lingkup
+
+6
+
+BAB II TATA KELOLA DAN KELEMBAGAAN SATU DATA KABUPATEN MEMPAWAH
+
+7
+
+2.1 Struktur Kelembagaan Penyelenggara SDI Daerah
+
+7
+
+2.2 Peran dan Tanggung Jawab Penyelenggara SDI
+
+7
+
+2.3 Alur Mekanisme Penyelenggaraan Data Daerah
+
+7
+
+BAB III MATRIKS RENCANA AKSI SATU DATA INDONESIA TAHUN 2024–2026
+
+8
+
+3.1 Penjelasan Program Strategis
+
+8
+
+3.2 Tabel 3.1: Matriks Rencana Aksi SDI Kabupaten Mempawah 2024–2026
+
+8
+
+3.3 Tabel 3.2: Rincian Rencana Kerja Sama dengan Badan Informasi Geospasial
+
+12
+
+3.4 Tabel 3.3: Rincian Rencana Kerja Sama dengan Badan Pusat Statistik
+
+13
+
+BAB IV MEKANISME PEMANTAUAN, EVALUASI, DAN PELAPORAN
+
+14
+
+4.1 Pemantauan Pelaksanaan Rencana Aksi
+
+14
+
+4.2 Evaluasi Penyelenggaraan Statistik Sektoral (EPSS)
+
+14
+
+4.3 Pelaporan Hasil Penyelenggaraan SDI
+
+14
+
+BAB V PENUTUP
+
+15
+
+Halaman 4 dari 15
+
+Draft Rencana Aksi Satu Data Indonesia Kabupaten Mempawah Tahun 2024–2026
+
+BAB I
+PENDAHULUAN
+1.1 Latar Belakang
+Penyelenggaraan pembangunan daerah yang efektif dan akuntabel membutuhkan ketersediaan data statistik
+yang berkualitas. Data yang akurat, mutakhir, terpadu, dapat dipertanggungjawabkan, serta mudah diakses
+dan dibagipakaikan antarsistem elektronik merupakan pondasi utama dalam siklus perencanaan, penganggaran,
+pelaksanaan, pengendalian, dan evaluasi pembangunan di Kabupaten Mempawah.
+Kondisi tata kelola data di tingkat daerah selama ini masih menghadapi sejumlah tantangan, antara lain terjadinya
+duplikasi pengumpulan data oleh beberapa Perangkat Daerah, perbedaan konsep dan definisi untuk indikator yang
+sejenis, belum terstandarisasinya metadata kegiatan, indikator, dan variabel statistik, serta terbatasnya interoperabilitas
+sistem data antardinas. Akibatnya, pemanfaatan data untuk perumusan kebijakan pembangunan belum sepenuhnya
+optimal dan memerlukan upaya sinkronisasi yang memakan waktu dan biaya.
+Menjawab tantangan tersebut, Pemerintah Republik Indonesia telah menerbitkan Peraturan Presiden Nomor 39 Tahun
+2019 tentang Satu Data Indonesia yang mengamanatkan terwujudnya tata kelola data pemerintah untuk menghasilkan
+data yang akurat, mutakhir, terpadu, dan dapat dipertanggungjawabkan, serta mudah diakses dan dibagipakaikan
+antara instansi pusat dan instansi daerah. Di tingkat Pemerintah Kabupaten Mempawah, komitmen ini diperkuat
+melalui penetapan Peraturan Bupati Mempawah Nomor 71 Tahun 2020 tentang Penyelenggaraan Satu Data Indonesia
+Kabupaten Mempawah serta Keputusan Bupati Mempawah Nomor 391 Tahun 2019 tentang Forum Satu Data
+Kabupaten Mempawah.
+Agar amanat regulasi tersebut dapat terwujud secara terukur dan berkelanjutan, dibutuhkan suatu dokumen
+perencanaan operasional jangka menengah berupa Rencana Aksi Satu Data Indonesia Tingkat Kabupaten
+Mempawah Periode 2024–2026. Dokumen ini memuat peta jalan program, kegiatan, rincian output, target jadwal
+pelaksanaan, serta pembagian peran yang jelas antara Koordinator Forum (Bapperida), Pembina Data Statistik (BPS
+Kabupaten Mempawah), Walidata Daerah (Diskominfo), Pembina Data Geospasial (Bapperida/DPUPR), dan seluruh
+Organisasi Perangkat Daerah selaku Produsen Data.
+1.2 Landasan Hukum
+Penyusunan Rencana Aksi Satu Data Indonesia Kabupaten Mempawah Tahun 2024–2026 berlandaskan pada
+ketentuan peraturan perundang-undangan sebagai berikut:
+1. Undang-Undang Nomor 16 Tahun 1997 tentang Statistik (Lembaran Negara Republik Indonesia Tahun 1997 Nomor
+39, Tambahan Lembaran Negara Republik Indonesia Nomor 3683);
+2. Undang-Undang Nomor 23 Tahun 2014 tentang Pemerintahan Daerah sebagaimana telah diubah beberapa kali,
+terakhir dengan Undang-Undang Nomor 6 Tahun 2023;
+3. Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi;
+4. Peraturan Pemerintah Nomor 51 Tahun 1999 tentang Penyelenggaraan Statistik;
+5. Peraturan Presiden Nomor 95 Tahun 2018 tentang Sistem Pemerintahan Berbasis Elektronik (SPBE);
+6. Peraturan Presiden Nomor 39 Tahun 2019 tentang Satu Data Indonesia (Lembaran Negara Republik Indonesia
+Tahun 2019 Nomor 112);
+7. Peraturan Menteri Perencanaan Pembangunan Nasional/Kepala Bappenas Nomor 16, 17, dan 18 Tahun 2020
+tentang Petunjuk Teknis Penyelenggaraan Satu Data Indonesia;
+8. Peraturan Badan Pusat Statistik Nomor 4 Tahun 2019 tentang Norma, Standar, Prosedur, dan Kriteria
+Penyelenggaraan Statistik Sektoral;
+9. Peraturan Badan Pusat Statistik Nomor 3 Tahun 2022 tentang Evaluasi Penyelenggaraan Statistik Sektoral (EPSS);
+10. Peraturan Daerah Kabupaten Mempawah Nomor 3 Tahun 2024 tentang Rencana Pembangunan Jangka Panjang
+Daerah (RPJPD) Kabupaten Mempawah Tahun 2025–2045;
+11. Peraturan Bupati Mempawah Nomor 71 Tahun 2020 tentang Penyelenggaraan Satu Data Indonesia Kabupaten
+Mempawah;
+12. Keputusan Bupati Mempawah Nomor 391 Tahun 2019 tentang Forum Satu Data Kabupaten Mempawah;
+13. Berita Acara Kesepakatan Rencana Aksi Satu Data Indonesia Tingkat Kabupaten Mempawah Tahun 2023
+tertanggal 24 Februari 2023;
+14. Berita Acara dan Notulensi Hasil Forum Satu Data Indonesia Kabupaten Mempawah tanggal 11 Desember 2024.
+1.3 Maksud dan Tujuan
+Dokumen Draft Rencana Aksi Satu Data Indonesia Kabupaten Mempawah Tahun 2024–2026 disusun dengan maksud:
+1. Memberikan arahan kebijakan dan panduan teknis operasional bagi seluruh penyelenggara Satu Data Indonesia di
+lingkungan Pemerintah Kabupaten Mempawah;
+2. Menjamin keterpaduan perencanaan, pelaksanaan, pemantauan, dan evaluasi penyelenggaraan data statistik
+sektoral dan data geospasial daerah;
+3. Mengoptimalkan kolaborasi antarpenyelenggara data (Bapperida, BPS, Diskominfo, dan Produsen Data OPD) dalam
+kerangka Sistem Statistik Nasional (SSN).
+Tujuan yang hendak dicapai melalui pelaksanaan Rencana Aksi ini adalah:
+Halaman 5 dari 15
+
+Draft Rencana Aksi Satu Data Indonesia Kabupaten Mempawah Tahun 2024–2026
+
+1. Terwujudnya pemenuhan prinsip-prinsip Satu Data Indonesia (Standar Data, Metadata Statistik, Interoperabilitas
+Data, dan Kode Referensi/Data Induk) pada seluruh data yang dihasilkan Perangkat Daerah;
+2. Terselenggaranya Forum Satu Data Indonesia tingkat Kabupaten Mempawah secara berkala, partisipatif, dan
+menghasilkan keputusan yang mengikat;
+3. Terbangun dan terintegrasikannya Portal Satu Data Indonesia Kabupaten Mempawah (satudata.mempawahkab.go.id)
+dengan portal Satu Data Indonesia tingkat Nasional;
+4. Meningkatnya kapasitas sumber daya manusia aparatur pemerintah daerah di bidang statistik sektoral dan
+manajemen data;
+5. Meningkatnya capaian Indeks Pembangunan Statistik (IPS) Kabupaten Mempawah melalui Evaluasi
+Penyelenggaraan Statistik Sektoral (EPSS) menuju kategori Baik dan Sangat Baik;
+6. Meningkatnya pemanfaatan data statistik berkualitas untuk perumusan kebijakan strategis daerah, percepatan
+penanganan stunting, penghapusan kemiskinan ekstrem, serta pengendalian inflasi daerah.
+1.4 Ruang Lingkup
+Ruang lingkup Dokumen Rencana Aksi Satu Data Indonesia Kabupaten Mempawah Tahun 2024–2026 meliputi:
+1. Pengaturan tata kelola, peran, dan tanggung jawab kelembagaan penyelenggara SDI di tingkat Kabupaten
+Mempawah;
+2. Matriks rencana aksi 6 (enam) program strategis penyelenggaraan SDI daerah tahun 2024–2026;
+3. Rincian rencana kerja sama teknis penyelenggaraan data geospasial dengan Badan Informasi Geospasial (BIG);
+4. Rincian rencana kerja sama teknis pembangunan statistik sektoral dengan Badan Pusat Statistik (BPS) Kabupaten
+Mempawah;
+5. Mekanisme pemantauan, evaluasi, penjaminan mutu, dan pelaporan berkala hasil pelaksanaan rencana aksi.
+
+Halaman 6 dari 15
+
+Draft Rencana Aksi Satu Data Indonesia Kabupaten Mempawah Tahun 2024–2026
+
+BAB II
+TATA KELOLA DAN KELEMBAGAAN SATU DATA KABUPATEN MEMPAWAH
+2.1 Struktur Kelembagaan Penyelenggara SDI Daerah
+Sesuai dengan Peraturan Presiden Nomor 39 Tahun 2019 dan Peraturan Bupati Mempawah Nomor 71 Tahun 2020,
+penyelenggara Satu Data Indonesia di tingkat Kabupaten Mempawah terdiri atas:
+1. Koordinator Forum
+
+: Kepala Badan Perencanaan Pembangunan, Riset dan Inovasi Daerah (Bapperida)
+Kabupaten Mempawah, yang bertugas memimpin dan mengoordinasikan
+penyelenggaraan Forum Satu Data Indonesia daerah.
+
+2. Sekretariat Forum
+
+: Badan Perencanaan Pembangunan, Riset dan Inovasi Daerah (Bapperida)
+Kabupaten Mempawah, yang bertugas memberikan dukungan teknis dan
+administratif operasional Forum SDI.
+
+3. Pembina Data Statistik
+
+: Badan Pusat Statistik (BPS) Kabupaten Mempawah, yang bertugas memberikan
+pembinaan teknis norma, standar, prosedur, dan kriteria (NSPK) statistik sektoral,
+rekomendasi statistik, dan verifikasi metadata statistik.
+
+4. Pembina Data Geospasial
+
+: Badan Perencanaan Pembangunan, Riset dan Inovasi Daerah (Bapperida)
+dan/atau Dinas Pekerjaan Umum dan Penataan Ruang (DPUPR) Kabupaten
+Mempawah, yang bertugas membina standar dan metadata geospasial.
+
+5. Walidata Daerah
+
+: Dinas Komunikasi dan Informatika (Diskominfo) Kabupaten Mempawah, yang
+bertugas mengumpulkan, memeriksa keakuratan, mengelola, menyebarluaskan
+data melalui portal data, dan membina walidata pendukung.
+
+6. Walidata Pendukung
+
+: Unit kerja pengelola data/perencanaan pada masing-masing Organisasi Perangkat
+Daerah (OPD).
+
+7. Produsen Data
+
+: Seluruh Organisasi Perangkat Daerah (OPD) di lingkungan Pemerintah Kabupaten
+Mempawah yang bertugas menghasilkan data sesuai kewenangan dan tugas
+fungsinya.
+
+2.2 Peran dan Tanggung Jawab Penyelenggara SDI
+Hubungan kerja antarunsur penyelenggara SDI diatur secara harmonis dan saling melengkapi:
+— Bapperida: Mengarahkan fokus data yang dibutuhkan untuk penyusunan dokumen perencanaan daerah (RPJPD,
+RPJMD, RKPD), menetapkan daftar data dan data prioritas daerah melalui kesepakatan Forum SDI, serta memantau
+keterlaksanaan Rencana Aksi.
+— BPS Kabupaten Mempawah: Menyediakan bimbingan teknis statistik, memberikan rekomendasi kegiatan
+statistik sektoral (Romantik), memeriksa kelayakan metadata kegiatan/variabel/indikator pada sistem INDAH, serta
+mendampingi pelaksanaan EPSS dan program Desa Cantik.
+— Diskominfo: Menyediakan dan memelihara infrastruktur portal satudata.mempawahkab.go.id, melakukan verifikasi
+kelengkapan dan kepatuhan prinsip SDI terhadap data yang disampaikan Produsen Data, mengelola akses data,
+serta menyebarluaskan data kepada publik.
+— Produsen Data (OPD): Menyusun rancangan kegiatan statistik sektoral, mengajukan rekomendasi statistik
+kepada Pembina Data melalui Walidata, mengumpulkan data sesuai standar, menyusun metadata statistik, serta
+menyerahkan data hasil kegiatan kepada Walidata tepat waktu.
+2.3 Alur Mekanisme Penyelenggaraan Data Daerah
+Penyelenggaraan data statistik sektoral di Kabupaten Mempawah mengikuti tahapan standar siklus data:
+1. Tahap Perencanaan Data: Pembina Data, Walidata, dan Produsen Data di bawah koordinasi Bapperida menyusun
+usulan Daftar Data dan Data Prioritas Daerah melalui Forum SDI, yang kemudian ditetapkan melalui Keputusan
+Bupati.
+2. Tahap Pengumpulan Data: Produsen Data melaksanakan pengumpulan data sesuai instrumen dan metodologi
+yang telah memperoleh Surat Rekomendasi Kegiatan Statistik dari Pembina Data (BPS).
+3. Tahap Pemeriksaan Data: Walidata (Diskominfo) bersama Pembina Data melakukan pemeriksaan keakuratan,
+konsistensi, kelengkapan metadata, dan keterbandingan data sebelum data disetujui untuk dipublikasikan.
+4. Tahap Penyebarluasan Data: Walidata menyebarluaskan data yang telah lolos verifikasi melalui Portal Satu Data
+Indonesia Kabupaten Mempawah (satudata.mempawahkab.go.id) dan mendistribusikannya ke portal SDI Nasional
+melalui integrasi API.
+
+Halaman 7 dari 15
+
+BAB III: Matriks Rencana Aksi Satu Data Indonesia Kabupaten Mempawah Tahun 2024–2026
+
+BAB III
+MATRIKS RENCANA AKSI SATU DATA INDONESIA KABUPATEN MEMPAWAH TAHUN 2024–2026
+3.1 Penjelasan Program Strategis
+Matriks Rencana Aksi Satu Data Indonesia Kabupaten Mempawah disusun berdasarkan penyelarasan 6 (enam) Program Rencana Aksi Satu Data Indonesia Tingkat Nasional dengan kebutuhan
+prioritas daerah:
+1. Program 1: Implementasi Standar Penyelenggaraan dan Penguatan Prinsip Satu Data Indonesia — Menjamin seluruh data memenuhi standar data, metadata, interoperabilitas, dan
+kode referensi.
+2. Program 2: Perluasan Kolaborasi dan Penguatan Kebijakan Penyelenggaraan SDI — Memperkuat tata regulasi, pelaksanaan Forum SDI berkala, dan Evaluasi Penyelenggaraan
+Statistik Sektoral (EPSS).
+3. Program 3: Pengembangan Infrastruktur Data, Portal Satu Data, dan Fasilitas Analitika — Optimalisasi portal satudata.mempawahkab.go.id, integrasi SPLP/BagiData nasional, dan
+manajemen keamanan data.
+4. Program 4: Penguatan Kapasitas SDM Penyelenggara SDI Tingkat Daerah — Pelatihan teknis rekomendasi statistik, penyusunan metadata, analisis data deskriptif, dan visualisasi bagi
+aparatur OPD.
+5. Program 5: Stimulasi dan Percepatan Pembinaan Statistik Sektoral Daerah — Akselerasi pembinaan statistik hingga tingkat gampong/desa melalui Program Desa Cinta Statistik
+(Desa Cantik).
+6. Program 6: Pemanfaatan Data dalam Mendukung Agenda Prioritas Pembangunan Daerah — Pemanfaatan data statistik untuk penanganan stunting, kemiskinan ekstrem, inflasi, dan
+dokumen RPJPD 2025–2045/RPJMD 2025–2029.
+
+Tabel 3.1. Matriks Rencana Aksi Satu Data Indonesia Kabupaten Mempawah Tahun 2024–2026
+Program
+
+Kegiatan
+
+1. Implementasi
+1.1 Penyediaan
+Standar
+Standar Tata
+Penyelenggaraan
+Kelola Data
+& Prinsip SDI
+
+1. Implementasi
+1.1 Penyediaan
+Standar
+Standar Tata
+Penyelenggaraan
+Kelola Data
+& Prinsip SDI
+
+1.2
+1. Implementasi
+Pengembangan
+Standar
+& Penerapan
+Penyelenggaraan
+Standar Data &
+& Prinsip SDI
+Metadata
+
+Rincian Output
+
+Aksi Nyata
+
+Target 2024
+
+Target 2025
+
+Target 2026
+
+Penanggung
+Jawab
+
+Pelaksana
+
+Penyusunan dan
+Pengelolaan Daftar
+Data & Data Prioritas
+Daerah
+
+1. Pembahasan usulan daftar data
+perangkat daerah dalam Forum
+SDI
+2. Penetapan Keputusan Bupati
+tentang Daftar Data dan Data
+Prioritas Daerah
+3. Penyusunan jadwal pengumpulan,
+pemeriksaan, dan rilis data sektoral
+
+TW I–II:
+Pembahasan
+TW II:
+Penetapan
+TW III: Jadwal
+
+TW I: Review
+Daftar
+TW II: Update
+SK
+TW III: Monev
+Jadwal
+
+TW I: Review
+Daftar
+TW II: Update
+SK
+TW III: Monev
+Jadwal
+
+Sekretariat Forum
+SDI (Bapperida)
+
+Forum SDI, BPS
+Mempawah,
+Diskominfo,
+Seluruh OPD
+
+1.1.2 Dokumen
+Rencana Aksi
+Daerah
+
+Penyusunan dan
+Review Rencana Aksi
+SDI Daerah
+
+1. Perumusan draf Rencana Aksi SDI
+Kabupaten Mempawah 2024–2026
+2. Pembahasan harmonisasi renaksi
+bersama Pembina Data dan
+Walidata
+3. Penandatanganan kesepakatan
+Forum SDI dan legalisasi rencana
+aksi
+
+TW III–IV:
+Perumusan &
+Kesepakatan
+Draft Renaksi
+
+TW II: Review
+dan Monitoring
+Semesteran
+
+TW IV:
+Evaluasi Akhir
+& Penyusunan
+Renaksi 2027–
+2029
+
+Bapperida
+Kabupaten
+Mempawah
+
+Tim
+Penyelenggara
+SDI Mempawah
+
+1.2.1 Standar Data
+Statistik Sektoral
+yang Ditetapkan
+
+Standardisasi
+Konsep, Definisi,
+Klasifikasi, dan
+Satuan Data
+
+1. Identifikasi dan inventarisasi
+standar data pada produsen data
+prioritas (Dinkes, Disperindag,
+Disdukcapil)
+2. Asistensi pembakuan standar data
+bersama Pembina Data Statistik
+BPS
+
+TW II–IV: 15
+indikator
+prioritas
+terstandar
+
+TW I–IV: 30
+indikator
+prioritas
+terstandar
+
+TW I–IV:
+Seluruh
+indikator OPD
+terstandar
+
+Pembina Data
+(BPS Mempawah)
+& Walidata
+
+BPS Mempawah,
+Diskominfo,
+Produsen Data
+Prioritas
+
+Output
+
+1.1.1 Dokumen
+Standar Tata
+Kelola Data
+Daerah
+
+Halaman 8 dari 15
+
+BAB III: Matriks Rencana Aksi Satu Data Indonesia Kabupaten Mempawah Tahun 2024–2026
+
+Program
+
+Kegiatan
+
+1.2
+1. Implementasi
+Pengembangan
+Standar
+& Penerapan
+Penyelenggaraan
+Standar Data &
+& Prinsip SDI
+Metadata
+
+1. Implementasi 1.3 Penjaminan
+Standar
+Interoperabilitas
+Penyelenggaraan& Kode
+& Prinsip SDI Referensi
+
+2. Perluasan
+Kolaborasi &
+Kebijakan
+SDI
+
+2.1 Penguatan
+Regulasi &
+Kelembagaan
+SDI
+
+Output
+
+1.2.2 Metadata
+Statistik Sektoral
+Terverifikasi
+
+1.3.1 Data
+Sektoral yang
+Menggunakan
+Kode Referensi
+Standar
+
+2.1.1 Regulasi dan
+SOP
+Penyelenggaraan
+SDI Daerah
+
+Rincian Output
+
+Aksi Nyata
+
+Penyusunan
+Metadata Kegiatan,
+Variabel, dan Indikator
+
+1. Penyusunan metadata variabel dan
+kegiatan pada aplikasi INDAH BPS
+2. Verifikasi dan persetujuan
+metadata statistik oleh Pembina
+Data
+3. Publikasi metadata variabel terbuka
+pada portal data daerah
+
+Target 2024
+
+Penanggung
+Jawab
+
+Target 2025
+
+Target 2026
+
+Pelaksana
+
+TW III–IV:
+Metadata
+Dinkes &
+Disperindag
+diverifikasi
+
+TW I–IV:
+Penambahan
+metadata 5
+OPD produsen
+data
+
+TW I–IV:
+Seluruh
+produsen data
+menyusun
+metadata
+
+Pembina Data
+Statistik (BPS
+Mempawah)
+
+BPS Mempawah,
+Diskominfo,
+Seluruh OPD
+
+Penerapan Kode
+Referensi Nasional
+dan Data Induk
+Daerah
+
+1. Penerapan Kode Wilayah
+Kemendagri secara terpadu di
+seluruh sistem data OPD
+2. Standardisasi Klasifikasi Baku
+Lapangan Usaha Indonesia (KBLI)
+pada data ketenagakerjaan
+3. Harmonisasi ID Penduduk/
+Keluarga untuk data bansos dan
+stunting
+
+TW II–IV:
+Standardisasi
+kode wilayah &
+KBLI
+
+TW I–IV:
+Integrasi data
+induk
+kependudukan
+
+TW I–IV:
+Kepatuhan
+penuh seluruh
+sistem data
+OPD
+
+Walidata Daerah
+(Diskominfo)
+
+Diskominfo,
+Disdukcapil,
+Disperindagnaker,
+Bapperida
+
+Penyusunan
+Regulasi, Petunjuk
+Teknis, dan SOP Tata
+Kelola Data
+
+1. Reviu dan penyesuaian Peraturan
+Bupati Mempawah Nomor 71
+Tahun 2020
+2. Penyusunan SOP Pemeriksaan
+Akurasi, SOP Analisis Data, dan
+SOP Keterbandingan
+3. Penetapan SK Pembaharuan Tim
+Forum Satu Data Indonesia
+Mempawah
+
+TW III–IV:
+Penyusunan
+paket 6 SOP
+Mutu Data
+
+TW I–II:
+Harmonisasi
+Reviu Perbup
+SDI
+
+TW I: Evaluasi
+regulasi dan
+efektivitas
+kelembagaan
+
+Bapperida &
+Bagian Hukum
+Setda
+
+Bapperida,
+Diskominfo,
+Bagian Hukum,
+BPS
+
+TW IV:
+Pelaksanaan
+Forum SDI 11
+Des 2024
+
+TW II: Forum
+SDI Sem I
+TW IV: Forum
+SDI Sem II
+
+TW II: Forum
+SDI Sem I
+TW IV: Forum
+SDI Sem II
+
+Koordinator Forum
+SDI (Bapperida)
+
+Sekretariat SDI,
+BPS Mempawah,
+Diskominfo,
+Seluruh OPD
+
+TW II–III:
+Penilaian
+Mandiri &
+Visitasi
+TW IV:
+Perbaikan
+Pleno
+
+TW II: TPI
+EPSS 2025
+TW III:
+Peningkatan
+bukti dukung
+level 3
+
+TW II–IV:
+Target IPS
+Predikat
+Memuaskan
+(>= 3,50)
+
+Bapperida &
+Diskominfo
+Kabupaten
+Mempawah
+
+TPI Mempawah,
+BPS Mempawah,
+Dinkes,
+Disperindag
+
+2. Perluasan
+Kolaborasi &
+Kebijakan
+SDI
+
+2.2
+Penyelenggaraan
+Forum SDI
+Berkala
+
+2.2.1 Rapat
+Koordinasi Forum
+SDI Tingkat
+Daerah
+
+Penyelenggaraan
+Rapat Pleno dan
+Rapat Teknis Forum
+SDI
+
+1. Pelaksanaan Forum SDI Semester
+I (Perencanaan Daftar Data &
+Rekomendasi)
+2. Pelaksanaan Forum SDI Semester
+II (Pemeriksaan Kualitas & Tindak
+Lanjut)
+3. Penyusunan Berita Acara,
+Notulensi, dan Dokumentasi Forum
+Resmi
+
+2. Perluasan
+Kolaborasi &
+Kebijakan
+SDI
+
+2.3 Evaluasi
+Penyelenggaraan
+Statistik
+Sektoral (EPSS)
+
+2.3.1 Laporan
+Penilaian Mandiri
+& Rekomendasi
+EPSS
+
+Pelaksanaan EPSS
+dan Peningkatan
+Indeks Pembangunan
+Statistik
+
+1. Pembentukan Tim Penilai Internal
+(TPI) EPSS Kabupaten Mempawah
+2. Penilaian mandiri 38 indikator pada
+5 domain EPSS
+3. Pemenuhan bukti dukung
+perbaikan pleno dan tindak lanjut
+evaluasi BPS
+
+3. Pengembangan 3.1 Pengelolaan
+Infrastruktur
+Portal Satu Data
+& Portal Data Mempawah
+
+3.1.1 Portal Data
+Daerah Aktif dan
+Terintegrasi
+
+1. Pemeliharaan dan pengembangan
+fungsionalitas portal data daerah
+Pengembangan Fitur
+2. Publikasi dataset statistik sektoral
+dan Pengisian Portal
+terverifikasi (open data)
+satudata.mempawahkab.go.id
+3. Pengunggahan dokumen metadata
+terstandar pada portal data
+
+TW I–IV:
+Optimalisasi
+portal pasca
+insiden PDN
+
+TW I–IV:
+Integrasi modul
+visualisasi &
+dashboard
+
+TW I–IV:
+Pemeliharaan
+rutin dan
+peningkatan
+performa
+
+Walidata Daerah
+(Diskominfo)
+
+Diskominfo
+Kabupaten
+Mempawah &
+Mitra
+Pengembang
+
+3.2
+3. Pengembangan
+Interoperabilitas
+Infrastruktur
+Sistem & Portal
+& Portal Data
+SDI Nasional
+
+3.2.1 Koneksi API
+Sistem
+Penghubung
+
+Interkoneksi Portal
+Data Daerah dengan
+Portal SDI Nasional /
+BagiData
+
+TW III–IV: Uji
+konektivitas
+API portal
+daerah
+
+TW I–IV:
+Interkoneksi
+aktif dan
+
+TW I–IV:
+Integrasi penuh
+multi-sektoral
+
+Diskominfo
+Kabupaten
+Mempawah
+
+Diskominfo
+Mempawah &
+Tim Teknis SDI
+Nasional
+
+1. Penyiapan Web Service / API
+sesuai standar arsitektur SDI
+Nasional
+
+Halaman 9 dari 15
+
+BAB III: Matriks Rencana Aksi Satu Data Indonesia Kabupaten Mempawah Tahun 2024–2026
+
+Program
+
+Kegiatan
+
+Output
+
+Rincian Output
+
+Aksi Nyata
+
+Target 2024
+
+Target 2025
+
+Target 2026
+
+Penanggung
+Jawab
+
+Pelaksana
+
+Layanan
+Pemerintah
+
+2. Uji coba pengiriman data
+terverifikasi ke portal data.go.id
+3. Pemantauan berkala
+interoperabilitas data antarsistem
+
+3. Pengembangan 3.3 Manajemen
+Infrastruktur
+Keamanan &
+& Portal Data Ketahanan Data
+
+3.3.1 Prosedur
+Keamanan Sistem
+dan Pencadangan
+Data
+
+Penyusunan
+Pedoman Keamanan
+Informasi & Disaster
+Recovery Plan
+
+1. Implementasi backup data berkala
+secara offline dan offsite
+2. Penerapan kontrol hak akses
+berbasis peran (Role-Based
+Access Control)
+3. Penjaminan konfidensialitas data
+non-publik (larangan publikasi
+BNBA)
+
+TW III–IV:
+Prosedur
+backup &
+perlindungan
+data non-BNBA
+
+TW I–IV: Audit
+berkala
+keamanan
+informasi
+sistem data
+
+TW I–IV:
+Sertifikasi
+kelaikan
+keamanan
+sistem
+
+Walidata Daerah
+(Diskominfo)
+
+Diskominfo
+Mempawah &
+Badan Siber dan
+Sandi Negara
+
+4. Penguatan
+Kapasitas
+SDM Statistik
+Sektoral
+
+4.1.1 SDM
+Aparatur yang
+Kompeten dalam
+Penyelenggaraan
+Data
+
+Bimbingan Teknis
+Pengajuan
+Rekomendasi,
+Metadata, dan
+Standar Data
+
+1. Bimbingan teknis pengajuan
+Rekomendasi Kegiatan Statistik
+(Romantik)
+2. Pelatihan penyusunan Metadata
+Statistik (INDAH) bagi operator
+OPD
+3. Sosialisasi literasi statistik bagi
+pejabat fungsional perencana OPD
+
+TW IV: Bimsus
+Satu Data BPS
+Mempawah (17
+Okt & 11 Des
+2024)
+
+TW I: Bimtek
+Romantik
+TW III:
+Pelatihan
+Metadata
+INDAH bagi 20
+OPD
+
+TW I: Bimtek
+Tingkat Lanjut
+TW III:
+Sertifikasi
+Kompetensi
+Pengelola Data
+
+Pembina Data
+Statistik (BPS) &
+Walidata
+(Diskominfo)
+
+BPS Kabupaten
+Mempawah,
+Diskominfo,
+BKPSDM,
+Seluruh OPD
+
+Workshop Analisis
+Data Deskriptif,
+Inferensial, dan
+Visualisasi
+
+1. Pelatihan teknik analisis deskriptif
+dan komparatif data sektoral
+2. Penyusunan laporan analisis
+statistik sektoral komprehensif oleh
+OPD
+3. Pendampingan penyusunan profil
+kesehatan, ketenagakerjaan, dan
+sosial
+
+TW IV:
+Penyusunan
+laporan analisis
+Dinkes &
+Disperindag
+
+TW II:
+Workshop
+Analisis Data
+bagi
+Perencana
+OPD
+
+TW II:
+Workshop
+Pemodelan
+Prediktif
+Kebijakan
+Daerah
+
+Bapperida & BPS
+Kabupaten
+Mempawah
+
+Bapperida, BPS
+Mempawah,
+Dinkes,
+Disperindagnaker,
+OPD
+
+Pembinaan Statistik
+Sektoral di Tingkat
+Desa/Kelurahan
+Binaan
+
+1. Pembinaan Desa Cantik di lokus
+prioritas (Sungai Bakau Kecil, Pasir
+Palembang, Pasir Wan Salim)
+2. Pembentukan Agen Statistik Desa
+untuk pendataan potensi RT dan
+fasilitas
+3. Penyusunan Dokumen Publikasi
+Desa Dalam Angka (DDA) dan
+Metadata Desa
+
+TW III–IV:
+Pembinaan di 3
+Desa/
+Kelurahan
+Lokus
+
+TW I–IV:
+Perluasan ke 5
+Desa Cantik
+Baru di
+Mempawah
+
+TW I–IV:
+Pembinaan
+menyeluruh
+dan
+pelembagaan
+Agen Statistik
+Desa
+
+BPS Kabupaten
+Mempawah &
+Dinsos
+PPPAPPMPD
+
+BPS Mempawah,
+Pemerintah
+Desa/Kelurahan
+Lokus,
+Bapperida
+
+TW II–IV: Rilis
+infografis rutin
+media sosial
+
+TW I–IV: Pojok
+Statistik &
+Konsultasi di
+MPP
+Mempawah
+
+TW I–IV:
+Kolaborasi riset
+dengan
+akademisi lokal
+
+Diskominfo & BPS
+Mempawah
+
+Diskominfo, BPS
+Mempawah,
+DPMPTSPTK
+
+TW II–IV:
+Pemetaan
+lokus stunting
+berbasis data
+terpadu
+
+TW I–IV:
+Pemutakhiran
+semesteran
+data sasaran
+intervensi
+
+TW I–IV:
+Monitoring
+terpadu
+capaian zerostunting
+
+Bapperida
+Kabupaten
+Mempawah
+
+Bapperida,
+DinkesPPKB,
+Dinsos
+PPPAPPMPD,
+DPKPP
+
+4. Penguatan
+Kapasitas
+SDM Statistik
+Sektoral
+
+5. Stimulasi &
+Percepatan
+Pembinaan
+Daerah
+
+4.1 Pelatihan &
+Bimbingan
+Teknis Statistik
+Sektoral
+
+4.2 Peningkatan
+Kemampuan
+Analisis Data
+
+5.1 Pembinaan
+Statistik Tingkat
+Desa (Desa
+Cantik)
+
+4.2.1 Laporan
+Analisis Statistik
+Sektoral yang
+Berkualitas
+
+5.1.1 Desa Cinta
+Statistik (Desa
+Cantik) Terbina
+
+5. Stimulasi &
+Percepatan
+Pembinaan
+Daerah
+
+5.2 Peningkatan
+Literasi Statistik
+Publik
+
+5.2.1 Publikasi
+Statistik Populer &
+Layanan
+Konsultasi
+
+Diseminasi Hasil
+Statistik Sektoral
+Melalui Beragam
+Kanal Media
+
+1. Publikasi infografis statistik sektoral
+melalui media sosial dan portal
+resmi
+2. Penyediaan layanan konsultasi
+statistik sektoral di Mall Pelayanan
+Publik
+3. Penyelenggaraan diseminasi data
+statistik pembangunan daerah
+
+6. Pemanfaatan
+Data dalam
+Agenda
+Strategis
+
+6.1
+Pemanfaatan
+Data untuk
+Penanganan
+Kemiskinan &
+Stunting
+
+6.1.1 Basis Data
+Terpadu
+Penanganan Isu
+Strategis Daerah
+
+Integrasi Data Mikro
+Agregat untuk
+Intervensi Program
+Lintas Sektor
+
+1. Pemanfaatan data e-PPGBM
+Dinkes dan data P3KE Dinsos
+untuk lokus stunting
+2. Rekonsiliasi data sasaran bantuan
+sosial non-BNBA dalam Forum
+Data
+
+Halaman 10 dari 15
+
+sinkronisasi
+berkala
+
+BAB III: Matriks Rencana Aksi Satu Data Indonesia Kabupaten Mempawah Tahun 2024–2026
+
+Program
+
+Kegiatan
+
+Output
+
+Rincian Output
+
+Aksi Nyata
+
+Target 2024
+
+Target 2025
+
+Target 2026
+
+TW IV:
+Pemanfaatan
+data dalam
+penetapan
+Perda RPJPD
+2025–2045
+
+TW I–II:
+Penyusunan
+rancangan
+awal RPJMD
+2025–2029
+
+TW I–IV:
+Evaluasi
+berkala IKU
+daerah
+berbasis SDI
+
+Penanggung
+Jawab
+
+Pelaksana
+
+3. Evaluasi efektivitas intervensi
+penanggulangan kemiskinan
+ekstrem
+
+6. Pemanfaatan
+Data dalam
+Agenda
+Strategis
+
+6.2
+Pemanfaatan
+Data dalam
+Perencanaan
+Pembangunan
+Jangka Panjang
+
+6.2.1 Dokumen
+Perencanaan
+Daerah Berbasis
+Bukti (EvidenceBased)
+
+Penggunaan Indikator
+Statistik Sektoral
+dalam RPJPD &
+RPJMD
+
+1. Pemanfaatan proyeksi demografi
+dan ekonomi dalam RPJPD 2025–
+2045
+2. Penetapan indikator kinerja utama
+(IKU) berbasis data terverifikasi
+dalam RPJMD 2025–2029
+3. Pengukuran capaian indikator
+makro daerah secara periodik
+
+Halaman 11 dari 15
+
+Bapperida
+Kabupaten
+Mempawah
+
+Bapperida, BPS
+Mempawah,
+Seluruh OPD
+Mempawah
+
+BAB III: Matriks Rencana Aksi Satu Data Indonesia Kabupaten Mempawah Tahun 2024–2026
+
+Tabel 3.2. Rincian Rencana Kerja Penyelenggaraan Data Geospasial Bersama Badan Informasi Geospasial (BIG)
+Program
+
+Kegiatan
+
+1. Penyelenggaraan
+1.1 Penyediaan
+Informasi
+Data Geospasial
+Geospasial
+Dasar Daerah
+Dasar (IGD)
+
+2. Pembinaan
+Informasi
+Geospasial
+Tematik (IGT)
+
+2.1 Penyusunan
+Daftar Data
+Geospasial Tematik
+Sektoral
+
+3. Pengembangan
+Infrastruktur
+Informasi
+Geospasial
+(IIG)
+
+3.1 Pengelolaan
+Simpul Jaringan
+Geospasial Daerah
+
+4. Peningkatan
+Kapasitas
+SDM Bidang
+Informasi
+Geospasial
+
+4.1 Diklat
+Geographic
+Information System
+(GIS)
+
+Output
+
+1.1.1 Peta Batas
+Wilayah Administrasi
+Terverifikasi
+
+2.1.1 Daftar IGT Daerah
+yang Terstandar
+
+3.1.1 Geoportal
+Kabupaten Mempawah
+yang Aktif & Terhubung
+
+4.1.1 Aparatur yang
+Bersertifikat
+Kompetensi GIS
+
+Rincian Output
+
+Aksi Nyata
+
+Target Waktu
+
+Penanggung Jawab
+
+Pelaksana
+
+Penyediaan Peta Batas Desa/
+Kelurahan dan Kecamatan yang
+Presisi
+
+1. Asistensi dan verifikasi teknis peta
+batas desa bersama BIG
+2. Penegasan batas wilayah
+administrasi antardesa secara
+kartometrik
+3. Integrasi peta batas desa ke dalam
+rencana tata ruang wilayah (RTRW)
+
+2024: Verifikasi 10
+desa lokus
+2025: Verifikasi 25
+desa
+2026: Seluruh desa
+terpetakan
+
+Bapperida & Bagian
+Tata Pemerintahan
+Setda
+
+Bapperida, DPUPR,
+Bagian Tapem, BIG
+
+Inventarisasi dan Standardisasi
+Peta Tematik Perangkat Daerah
+
+1. Sosialisasi penyusunan daftar IGT
+kepada OPD produsen data spasial
+2. Bimbingan teknis penyusunan
+metadata geospasial sesuai standar
+BIG
+3. Verifikasi struktur basis data spasial
+jalan, drainase, irigasi, dan fasosfasum
+
+2024: Sosialisasi &
+daftar IGT DPUPR
+2025: Standardisasi
+IGT 5 OPD
+2026: Seluruh IGT
+OPD terintegrasi
+
+Pembina Data
+Geospasial
+(Bapperida / DPUPR)
+
+Bapperida, DPUPR,
+Disperindag, Dinkes,
+Disdik
+
+Operasionalisasi Geoportal
+Simpul Jaringan Daerah
+Terhubung JIGN
+
+1. Pemeliharaan server dan aplikasi
+Geoportal Mempawah
+2. Integrasi simpul jaringan daerah
+dengan Jaringan Informasi
+Geospasial Nasional (JIGN)
+3. Penyebarluasan peta tematik terbuka
+untuk perizinan dan investasi daerah
+
+2024: Optimalisasi
+server simpul
+jaringan
+2025: Interkoneksi
+aktif JIGN nasional
+2026: Pemanfaatan
+penuh layanan
+WebGIS
+
+Walidata Data
+Geospasial
+(Diskominfo) &
+DPUPR
+
+Diskominfo, DPUPR,
+Bapperida, BIG
+
+Pendidikan dan Pelatihan
+Pengelolaan Peta Digital bagi
+Operator OPD
+
+1. Pengiriman aparatur mengikuti Diklat
+Penginderaan Jauh dan WebGIS dari
+BIG
+2. Pelatihan pemetaan partisipatif dan
+survei batas desa bagi aparat
+kecamatan dan desa
+
+2024: Pelatihan GIS
+tingkat dasar (15
+operator)
+2025: Pelatihan
+WebGIS lanjut
+2026: Sertifikasi
+profesi GIS daerah
+
+Bapperida & BKPSDM
+Kabupaten
+Mempawah
+
+Bapperida, BKPSDM,
+BIG, Perangkat
+Daerah
+
+Halaman 12 dari 15
+
+BAB III: Matriks Rencana Aksi Satu Data Indonesia Kabupaten Mempawah Tahun 2024–2026
+
+Tabel 3.3. Rincian Rencana Kerja Sama Pembangunan Statistik Sektoral Bersama Badan Pusat Statistik (BPS) Kabupaten Mempawah
+Program
+
+Kegiatan
+
+1. Penyelenggaraan
+1.1 Penerapan
+Rekomendasi
+Rekomendasi
+Statistik
+Statistik (Romantik)
+Sektoral
+
+2. Pembinaan
+2.1 Standardisasi
+Penyelenggaraan
+Metadata Statistik
+Metadata
+(INDAH)
+Statistik
+
+3. Penguatan
+Penjaminan
+Kualitas
+Statistik
+(EPSS)
+
+4. Pembinaan
+Statistik
+Tingkat Desa
+(Desa Cantik)
+
+5. Peningkatan
+Literasi dan
+Pemanfaatan
+Statistik
+
+3.1 Pendampingan
+Evaluasi
+Penyelenggaraan
+Statistik Sektoral
+
+4.1 Akselerasi
+Literasi Statistik
+Pemerintahan Desa
+
+5.1 Diseminasi
+Bersama dan
+Analisis
+Pembangunan
+Daerah
+
+Output
+
+1.1.1 Surat
+Rekomendasi Statistik
+bagi Kegiatan OPD
+
+2.1.1 Dokumen
+Metadata Kegiatan,
+Indikator, dan Variabel
+Resmi
+
+3.1.1 Peningkatan
+Indeks Pembangunan
+Statistik (IPS)
+Mempawah
+
+4.1.1 Kader Agen
+Statistik Desa Terampil
+dan Mandiri
+
+5.1.1 Publikasi Statistik
+Tematik Analisis
+Pembangunan
+
+Rincian Output
+
+Aksi Nyata
+
+Target Waktu
+
+Pemberian Rekomendasi Teknis
+Penyelenggaraan Survei
+Sektoral
+
+1. Sosialisasi kewajiban pengajuan
+rekomendasi statistik bagi seluruh
+OPD
+2. Pendampingan pengajuan instrumen
+rancangan survei melalui portal
+Romantik BPS
+3. Penerbitan Surat Rekomendasi
+Statistik Sektoral oleh BPS
+Mempawah
+
+2024: 2 kegiatan
+prioritas (Dinkes &
+Disperindag)
+2025: Minimal 6
+kegiatan survei OPD
+2026: Seluruh survei
+sektoral berRekomendasi
+
+Pembina Data
+Statistik (BPS
+Mempawah)
+
+BPS Mempawah,
+Diskominfo, OPD
+Penyelenggara Survei
+
+Verifikasi dan Validasi Metadata
+Statistik Sektoral pada Aplikasi
+INDAH
+
+1. Bimbingan khusus penyusunan
+metadata statistik sektoral bagi
+produsen data
+2. Pemeriksaan kelengkapan kamus
+data dan batasan operasional variabel
+3. Penerbitan status disetujui untuk
+metadata variabel dan indikator
+daerah
+
+2024: Verifikasi
+metadata profil
+kesehatan & naker
+2025: Verifikasi
+metadata 10 OPD
+produsen
+2026: Reviu tahunan
+metadata seluruh
+OPD
+
+Pembina Data
+Statistik (BPS
+Mempawah)
+
+BPS Mempawah,
+Diskominfo, Seluruh
+OPD
+
+Asistensi Penguatan 5 Domain
+dan 38 Indikator Standar EPSS
+
+1. Pendampingan Tim Penilai Internal
+(TPI) dalam pemenuhan bukti dukung
+EPSS
+2. Pelaksanaan uji konsistensi, uji
+akurasi, dan keterbandingan data
+antarwaktu
+3. Tindak lanjut rekomendasi hasil
+penilaian pleno Tim Penilai Badan
+(TPB)
+
+2024:
+Pendampingan
+perbaikan pleno
+EPSS 2026
+2025: Asistensi
+pemenuhan bukti
+dukung level 3
+2026: Peningkatan
+berkelanjutan
+(Continuous
+Improvement)
+
+Bapperida, BPS
+Mempawah,
+Diskominfo
+
+TPI Kabupaten
+Mempawah & BPS
+Kabupaten
+Mempawah
+
+Pendampingan Kompilasi Data
+Agregat dan Publikasi Desa
+Dalam Angka
+
+1. Pelatihan sensus/survei potensi
+kewilayahan RT dan inventarisasi
+fasilitas umum
+2. Penyusunan publikasi Desa Dalam
+Angka standar BPS berformat
+bilingual
+3. Penguatan SOP permintaan data
+non-BNBA berbasis perlindungan
+data pribadi
+
+2024: 3 Desa Lokus
+(SBK, Pasir
+Palembang, PWS)
+2025: Replikasi ke 5
+Desa Cantik
+Tambahan
+2026: Pelembagaan
+di seluruh
+kecamatan
+
+BPS Kabupaten
+Mempawah & Dinsos
+PPPAPPMPD
+
+BPS Mempawah,
+Pemdes Lokus,
+Bapperida
+
+Kolaborasi Penyusunan
+Publikasi Analisis Isu Strategis
+Daerah
+
+1. Penyusunan analisis bersama
+indikator makro (IPM, Kemiskinan,
+Inflasi, Pertumbuhan)
+2. Penyelenggaraan Focus Group
+Discussion (FGD) Diseminasi Data
+Mempawah Dalam Angka
+3. Pemanfaatan data sensus dan survei
+nasional untuk kalibrasi data sektoral
+daerah
+
+2024: FGD Analisis
+Data Perencanaan
+RPJPD
+2025: Publikasi
+Analisis Kemiskinan
+& Stunting
+2026: Dashboard
+Analisis Kebijakan
+Daerah Terpadu
+
+Bapperida & BPS
+Kabupaten
+Mempawah
+
+Bapperida, BPS
+Mempawah,
+Perangkat Daerah
+Terkait
+
+Halaman 13 dari 15
+
+Penanggung Jawab
+
+Pelaksana
+
+Draft Rencana Aksi Satu Data Indonesia Kabupaten Mempawah Tahun 2024–2026
+
+BAB IV
+MEKANISME PEMANTAUAN, EVALUASI, DAN PELAPORAN
+4.1 Pemantauan Pelaksanaan Rencana Aksi
+Untuk menjamin agar seluruh program, kegiatan, dan aksi nyata yang tertuang dalam Dokumen Rencana Aksi
+Satu Data Indonesia Kabupaten Mempawah Tahun 2024–2026 berjalan secara efektif dan sesuai target waktu,
+diselenggarakan mekanisme pemantauan (monitoring) berkala dengan ketentuan sebagai berikut:
+1. Pelaksana Pemantauan: Pemantauan dilakukan oleh Sekretariat Forum Satu Data Indonesia (Bapperida)
+bersama Walidata Daerah (Diskominfo) dan Pembina Data Statistik (BPS Kabupaten Mempawah).
+2. Periodisitas Pemantauan: Pemantauan progres keterlaksanaan aksi dilakukan secara semesteran (dua
+kali dalam setahun), yaitu pada akhir Semester I (bulan Juni/Juli) dan akhir Semester II (bulan November/
+Desember).
+3. Instrumen Pemantauan: Pemantauan menggunakan instrumen lembar kendali capaian output dan matriks
+target waktu, mencakup keterpenuhan daftar data, status rekomendasi statistik, jumlah metadata terverifikasi,
+status keterhubungan API portal, serta keikutsertaan aparatur dalam bimbingan teknis.
+4.2 Evaluasi Penyelenggaraan Statistik Sektoral (EPSS)
+Evaluasi terhadap efektivitas penyelenggaraan Satu Data Indonesia di tingkat daerah dilakukan secara terpadu
+melalui instrumen nasional Evaluasi Penyelenggaraan Statistik Sektoral (EPSS) sebagaimana diatur dalam
+Peraturan BPS Nomor 3 Tahun 2022:
+1. Pengukuran kinerja statistik daerah direfleksikan melalui capaian Indeks Pembangunan Statistik (IPS) yang
+mencakup 5 domain: Prinsip Satu Data Indonesia, Kualitas Data, Proses Bisnis Statistik, Kelembagaan, dan
+Statistik Nasional.
+2. Hasil evaluasi EPSS tahunan dijadikan bahan masukan utama dalam rapat koordinasi Forum SDI untuk
+menyusun langkah intervensi dan perbaikan pada tahun anggaran berikutnya.
+3. Seluruh Perangkat Daerah produsen data berkewajiban menindaklanjuti catatan rekomendasi pembinaan
+statistik yang diterbitkan oleh Tim Penilai Badan Pusat Statistik.
+4.3 Pelaporan Hasil Penyelenggaraan SDI
+Hasil pelaksanaan pemantauan dan evaluasi Rencana Aksi dilaporkan secara berjenjang:
+1. Laporan kepada Kepala Daerah: Sekretariat Forum SDI menyusun Laporan Tahunan Pelaksanaan Satu Data
+Indonesia Kabupaten Mempawah yang disampaikan kepada Bupati Mempawah melalui Sekretaris Daerah.
+2. Laporan kepada Forum SDI Tingkat Nasional/Provinsi: Walidata Daerah menyampaikan laporan
+penyelenggaraan data dan progres integrasi portal kepada Sekretariat Satu Data Indonesia Tingkat Pusat
+(Bappenas) dan Forum Satu Data Indonesia Provinsi Kalimantan Barat.
+3. Diseminasi Publik: Ringkasan eksekutif capaian penyelenggaraan data daerah dipublikasikan secara terbuka
+melalui Portal Resmi Satu Data Indonesia Kabupaten Mempawah sebagai wujud akuntabilitas dan transparansi
+tata kelola data pemerintahan.
+
+Halaman 14 dari 15
+
+Draft Rencana Aksi Satu Data Indonesia Kabupaten Mempawah Tahun 2024–2026
+
+BAB V
+PENUTUP
+Dokumen Draft Rencana Aksi Satu Data Indonesia Kabupaten Mempawah Tahun 2024–2026 merupakan
+komitmen nyata Pemerintah Kabupaten Mempawah dalam mewujudkan tata kelola data pemerintahan yang
+berkualitas, terintegrasi, dan berkesinambungan. Keberhasilan implementasi rencana aksi ini sangat bergantung
+pada sinergi, komitmen, dan kolaborasi yang erat antara seluruh pemangku kepentingan dalam Forum Satu Data
+Indonesia Kabupaten Mempawah.
+Dengan tersusunnya dokumen perencanaan pembangunan statistik ini, Kabupaten Mempawah telah memiliki
+peta jalan yang terarah untuk:
+1. Mengatasi fragmentasi data dan duplikasi kegiatan pengumpulan data sektoral antardinas;
+2. Menjamin seluruh data statistik sektoral yang diproduksi memenuhi standar data nasional, memiliki metadata
+lengkap, serta menggunakan kode referensi yang baku;
+3. Meningkatkan ketersediaan data terbuka bagi masyarakat serta mempercepat perumusan kebijakan
+pembangunan daerah yang berbasis pada fakta dan bukti ilmiah (evidence-based policy);
+4. Memperkuat posisi dan nilai Indeks Pembangunan Statistik (IPS) Kabupaten Mempawah dalam kerangka
+Sistem Statistik Nasional.
+Diharapkan seluruh pimpinan Organisasi Perangkat Daerah, pejabat fungsional perencana, statistisi, pranata
+komputer, serta pengelola data di lingkungan Pemerintah Kabupaten Mempawah dapat mempedomani dan
+melaksanakan aksi nyata yang telah disepakati dalam dokumen ini dengan penuh tanggung jawab dan integritas.
+Demikian Dokumen Draft Rencana Aksi Satu Data Indonesia Kabupaten Mempawah Tahun 2024–2026 ini
+disusun melalui pembahasan bersama dalam Forum Satu Data Indonesia Kabupaten Mempawah untuk menjadi
+pedoman operasional bersama.
+
+Mempawah, 11 Desember 2024
+TIM PENYELENGGARA SATU DATA INDONESIA
+KABUPATEN MEMPAWAH
+
+Badan Pusat Statistik
+Kabupaten Mempawah
+(Pembina Data Statistik)
+
+Dinas Komunikasi dan Informatika
+Kabupaten Mempawah
+(Walidata Daerah)
+
+MUNAWIR, S.E., M.M.
+NIP. 19690803 199211 1 001
+
+RUDI, S.STP., M.A.
+NIP. 19780515 199711 1 001
+
+Badan Perencanaan Pembangunan, Riset dan Inovasi Daerah
+Kabupaten Mempawah
+(Koordinator & Sekretariat Forum SDI)
+
+Hj. AMI FEBRIYANTO, S.Sos., M.Si.
+NIP. 19700214 199003 1 003
+
+Halaman 15 dari 15
+
+

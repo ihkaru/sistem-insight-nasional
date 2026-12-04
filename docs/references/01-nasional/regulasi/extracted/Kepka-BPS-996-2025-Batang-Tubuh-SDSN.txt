@@ -1,0 +1,36 @@
+BADAN PUSAT STATISTIK
+KEPUTUSAN KEPALA BADAN PUSAT STATISTIK
+NOMOR 996 TAHUN 2025
+TENTANG
+STANDAR DATA STATISTIK NASIONAL
+
+KEPALA BADAN PUSAT STATISTIK,
+
+Menimbang : bahwa untuk melaksanakan ketentuan dalam Pasal 3 ayat (3) Peraturan Badan Pusat Statistik Nomor 10 Tahun 2023 tentang Standar Data Statistik, perlu menetapkan Keputusan Kepala Badan Pusat Statistik tentang Standar Data Statistik Nasional;
+
+Mengingat :
+1. Undang-Undang Nomor 16 Tahun 1997 tentang Statistik (LN RI 1997 Nomor 39, TLN RI Nomor 3683);
+2. Peraturan Presiden Nomor 86 Tahun 2007 tentang Badan Pusat Statistik sebagaimana telah diubah dengan Peraturan Presiden Nomor 1 Tahun 2025 (LN RI 2025 Nomor 4);
+3. Peraturan Badan Pusat Statistik Nomor 5 Tahun 2023 tentang Organisasi dan Tata Kerja BPS Provinsi dan BPS Kabupaten/Kota sebagaimana telah diubah dengan Peraturan BPS Nomor 3 Tahun 2025 (BN RI 2025 Nomor 683);
+4. Peraturan Badan Pusat Statistik Nomor 10 Tahun 2023 tentang Standar Data Statistik (BN RI 2023 Nomor 940);
+5. Peraturan Badan Pusat Statistik Nomor 2 Tahun 2025 tentang Organisasi dan Tata Kerja Badan Pusat Statistik (BN RI 2025 Nomor 676);
+
+MEMUTUSKAN:
+Menetapkan : KEPUTUSAN KEPALA BADAN PUSAT STATISTIK TENTANG STANDAR DATA STATISTIK NASIONAL.
+KESATU : Menetapkan Standar Data Statistik Nasional yang selanjutnya disebut Standar Data Statistik untuk memberikan rujukan penyelenggaraan statistik dalam Sistem Statistik Nasional.
+KEDUA : Standar Data Statistik sebagaimana dimaksud dalam diktum KESATU terdiri atas:
+a. konsep;
+b. definisi;
+c. klasifikasi;
+d. ukuran; dan
+e. satuan.
+KETIGA : Penetapan Standar Data Statistik sebagaimana dimaksud pada diktum KESATU tercantum dalam Lampiran Keputusan ini.
+KEEMPAT : Pada saat Keputusan Kepala ini berlaku, Keputusan Kepala Badan Pusat Statistik Nomor 846 Tahun 2024 tentang Standar Data Statistik Nasional, dicabut dan dinyatakan tidak berlaku.
+KELIMA : Keputusan ini mulai berlaku pada tanggal ditetapkan.
+
+Ditetapkan di Jakarta pada tanggal 22 Desember 2025
+KEPALA BADAN PUSAT STATISTIK,
+ttd.
+AMALIA ADININGGAR WIDYASANTI
+
+[Catatan Arsip: Kamus lengkap Lampiran A/B/C dari Kepka ini juga tersedia dalam format JSON di docs/references/05-standar-teknis-interoperabilitas/sds/, dan naskah PDF scan utuh 260 halaman (48,44 MB) tertaut pada Google Drive resmi Satudata Sumsel ID 15KDYVv-QWFoett0-YeIJOVmnVI5qqU9t.]
