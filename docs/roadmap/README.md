@@ -1,34 +1,76 @@
-# Peta Jalan Implementasi Bernomor (`docs/roadmap/`)
+# Peta Jalan Induk Implementasi (*Master Roadmap* `PH-0001` s.d. `PH-0120+`)
 
-Dokumen ini mengatur seluruh fase implementasi **Sistem Insight Nasional** secara bertahap dan terstruktur agar dapat berkembang hingga ratusan fase (`PH-0001` s.d. `PH-0100+`) tanpa kehilangan kejelasan eksekutor maupun kendali arsitektur.
-
----
-
-## 1. Taksonomi Eksekutor (*Human vs Coding Agent*)
-
-| Label | Arti & Batas Tanggung Jawab |
-|---|---|
-| **`[HUMAN]`** | Aktivitas koordinasi antar-manusia dan otoritas kelembagaan: rapat Forum Satu Data, lobi/advokasi ke pimpinan OPD, pembinaan tatap muka, penandatanganan PKS/SK, pengumpulan PDF internal/surat tugas, serta wawancara pakar. |
-| **`[AGENT]`** | Aktivitas deterministik dan otomasi oleh Coding Agent: pemodelan & validasi FINOS CALM, ekstraksi PDF/slide/transkrip, audit API CKAN/WebAPI BPS/SDMX, pembangunan konektor, normalisasi data, pengujian paralel, dan generasi draf laporan insight. |
-| **`[HYBRID]`** | Manusia menyediakan konteks lapangan/domain atau melakukan *review & sign-off* akhir; Coding Agent mengolah data + konteks menjadi artefak terukur. |
+Peta jalan ini dirancang untuk perjalanan nyata **berbulan-bulan hingga lintas tahun (`2026 Q4 – 2028+`)** sampai tujuan akhir tercapai: *Coding Agent mampu mengubah data statistik nasional & sektoral + konteks pakar menjadi insight kebijakan yang terukur oleh alat ukur resmi pemerintah, sekaligus mendorong perbaikan proses bisnis statistik OPD*.
 
 ---
 
-## 2. Daftar Gelombang (*Waves*) & Berkas Fase
+## 1. Realita Dua Kecepatan (*Dual-Track Execution Model*)
 
-Fase dikelompokkan dalam berkas terpisah di [`phases/`](phases/) (20–50 fase per berkas) agar tetap modular bagi pembaca manusia maupun konteks agen AI.
+Pekerjaan tidak diurutkan secara linier buta karena ada dua jalur dengan kecepatan yang jauh berbeda:
 
-| Gelombang | Rentang Fase | Fokus Utama | Berkas Fase |
+| Jalur | Eksekutor & Tempo | Karakteristik Pekerjaan |
+|---|---|---|
+| **Jalur Cepat (`[AGENT]`)** | **Coding Agent** *(Jam s.d. Beberapa Hari)* | Pekerjaan deterministik pada sumber terbuka & rekayasa perangkat lunak: pemodelan FINOS CALM, audit API CKAN/DJPK, *schema profiling*, normalizer CSV/XLSX, `expert-context.schema.json`, *Golden Eval Suite*, DuckDB/SQLite store, synthesizer insight, dan CI/CD gates. |
+| **Jalur Panjang (`[HUMAN]`)** | **Arsitek Sistem / Manusia** *(Minggu s.d. Berbulan-bulan)* | Kerja sama lintas instansi & menunggu produk hukum: advokasi Forum SDI, membuka akses & ekspor **DSSD `SIPD-RI`**, pengurusan `BPS_WEBAPI_KEY` & Wilkerstat, wawancara 23 OPD, Pembinaan 2027, serta menunggu **PP Pelaksana UU SDI** dan **pengesahan RUU Statistik**. |
+| **Titik Temu (`[HYBRID]` / `SYNC-GATE`)** | **Manusia + Coding Agent** *(Milestone Penyelarasan)* | Titik verifikasi bersama: pakar memvalidasi draf insight/arsitektur agen sebelum dipresentasikan ke pimpinan OPD, Bapperida, atau Bupati. |
+
+---
+
+## 2. Visualisasi Garis Waktu Lintas Tahun (As-Is → To-Be → 2027 → 2028+)
+
+```mermaid
+flowchart LR
+    subgraph W01["Wave 0-1: As-Is & Ingesti (2026 Q4 - 2027 Q1)"]
+        A1["AGENT Cepat: CALM As-Is, 23 CKAN, SDSN JSON, 26 RPJMD, DJPK Fiskal, Profiling 3.915 file"]
+        H1["HUMAN Panjang: BPS_WEBAPI_KEY, Ekspor DSSD SIPD, JDIH WAF, Wawancara Awal OPD"]
+        SG1["SYNC-GATE 1: Baseline As-Is Final & Daftar Gap"]
+        A1 --> SG1
+        H1 --> SG1
+    end
+
+    subgraph W23["Wave 2-3: CALM To-Be & Pilot Insight (2027 Q1 - Q2)"]
+        A2["AGENT Cepat: CALM Patterns & To-Be, CI Gate, Guardrail Schema, Konektor, 6 Pilot Engine"]
+        H2["HUMAN Panjang: Review Hukum Arsitektur, Konteks Pakar Lokus, Presentasi Forum SDI"]
+        SG2["SYNC-GATE 2: Sign-off Pilot Insight oleh Kepala OPD & Bapperida"]
+        A2 --> SG2
+        H2 --> SG2
+    end
+
+    subgraph W45["Wave 4-5: Pembinaan 2027, Lokus Emas 2028 & Desa (2027 Q2 - 2028)"]
+        A3["AGENT Cepat: EPSS Evidence Mapper 38 Indikator, Scorecard 23 OPD, Pipeline 67 Desa"]
+        H3["HUMAN Panjang: Koordinator PSS 2027, Pembinaan 4 OPD LK-01, Pendampingan BPKAD & DPMPTSPKUKM, Desa Cantik"]
+        SG3["SYNC-GATE 3: Penilaian EPSS 2028, Target TPSS 99,09, & Replikasi Kalbar"]
+        A3 --> SG3
+        H3 --> SG3
+    end
+
+    subgraph W6["Wave 6: Horizon Hukum UU SDI & RUU Statistik (Berjalan Lintas Tahun)"]
+        H4["HUMAN / REGULATOR: Terbit PP Pelaksana UU SDI & Pengesahan RUU Statistik"]
+        A4["AGENT Cepat: Update actor-registry, Kontrol DDN/SRN, CALM To-Be v2, Konektor SDMX Nasional"]
+        SG4["SYNC-GATE 4: Institusionalisasi Nasional Multi-Daerah"]
+        H4 --> A4 --> SG4
+    end
+
+    SG1 --> W23
+    SG2 --> W45
+    SG3 --> SG4
+```
+
+---
+
+## 3. Indeks Gelombang (*Waves*) & Berkas Fase
+
+| Gelombang | Rentang Fase | Fokus & Tujuan Terukur | Berkas Fase |
 |---|---|---|---|
-| **Wave 0 & 1** | `PH-0001` – `PH-0020` | Fondasi Konteks, CALM As-Is, Ingesti Dokumen Hukum/Pelatihan, & Audit Penuh 426 Dataset Mempawah | [`phases/0001-0020-fondasi-dan-ingesti-mempawah.md`](phases/0001-0020-fondasi-dan-ingesti-mempawah.md) |
-| **Wave 2 & 3** | `PH-0021` – `PH-0050` | Desain CALM To-Be, Konektor SDMX/WebAPI BPS/CKAN, Normalizer, Expert Context Layer, & Pilot Insight OPD Mempawah | [`phases/0021-0050-sdmx-ckan-expert-insight-engine.md`](phases/0021-0050-sdmx-ckan-expert-insight-engine.md) |
-| **Wave 4 & 5** | `PH-0051` – `PH-0100` | Kesiapan Koordinator Pembinaan Statistik Sektoral 2027, Otomasi Skor EPSS (38 Indikator), Desa Cantik (67 Desa/Kel), Replikasi Kalbar/Nasional, & Adaptasi RUU Statistik | [`phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md`](phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md) |
-| **Wave 6+** | `PH-0101`+ | Template ekspansi fase lanjutan (AI forecasting, integrasi spasial BIG, interoperabilitas real-time SDMX) | [`phases/_template-phase-batch.md`](phases/_template-phase-batch.md) |
+| **Wave 0 & 1** | `PH-0001` – `PH-0020B` | **Kondisi As-Is Penuh & Ingesti:** Regulasi, audit CKAN, profiling 3.915 file, data fiskal DJPK, crosswalk 10-digit, wawancara pakar, & pengumpulan dokumen tertahan akses (`SYNC-GATE 1`). | [`phases/0001-0020-fondasi-dan-ingesti-mempawah.md`](phases/0001-0020-fondasi-dan-ingesti-mempawah.md) |
+| **Wave 2 & 3** | `PH-0021` – `PH-0050` | **Arsitektur CALM To-Be, Guardrail, & Pilot Insight:** `architecture/patterns/` & `to-be/`, CI/CD gate, `expert-context.schema.json`, *Attribution Matrix*, *Golden Evals*, konektor data, & 6 Pilot OPD (`BPKAD`, `DPMPTSPKUKM`, `Dinkes`, `Distan`, `Dinsos`, `Disperindagnaker`) (`SYNC-GATE 2`). | [`phases/0021-0050-sdmx-ckan-expert-insight-engine.md`](phases/0021-0050-sdmx-ckan-expert-insight-engine.md) |
+| **Wave 4 & 5** | `PH-0051` – `PH-0100` | **Koordinator Pembinaan 2027, Lokus Emas 2028, & Skala Regional:** Otomasi eviden 38 indikator EPSS (`20501`/`20502`/`30302`/`20302`), pengawalan TPSS `99,09`, perluasan ke 9 Kecamatan & 67 Desa/Kelurahan (*Desa Cantik*), serta replikasi se-Kalimantan Barat (`SYNC-GATE 3`). | [`phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md`](phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md) |
+| **Wave 6** | `PH-0101` – `PH-0120+` | **Adaptasi Produk Hukum Baru & Skala Nasional:** Integrasi aturan pelaksana **UU SDI (pasca-6 Okt 2026)** & **RUU Statistik (BDSN/DDSN/SISNAS/SRN)** ke dalam **CALM To-Be v2**, SDMX penuh, dan tata kelola permanen (`SYNC-GATE 4`). | [`phases/0101-0120-evolusi-hukum-sdi-ruu-statistik-dan-institusionalisasi.md`](phases/0101-0120-evolusi-hukum-sdi-ruu-statistik-dan-institusionalisasi.md) |
+| **Ekspansi** | `PH-0121+` | Template penambahan gelombang lanjutan. | [`phases/_template-phase-batch.md`](phases/_template-phase-batch.md) |
 
 ---
 
-## 3. Aturan Transisi Antar-Fase
-
-1. **CALM-First Rule:** Setiap fase yang mengubah arsitektur atau menambah layanan wajib memperbarui model di `architecture/` dan lulus `bun run calm:validate` sebelum kode ditulis.
-2. **Evidence-First Rule:** Status `[x] DONE` hanya boleh diberikan setelah ada bukti verifikasi (file referensi terkurasi, output CLI, hasil tes, atau catatan berita acara manusia).
-3. **Zero-Friction Handoff:** Setiap fase `[HUMAN]` harus mencantumkan artefak keluaran konkret yang menjadi pemicu fase `[AGENT]` berikutnya (misal: *"Simpan PDF Perbup 70/2020 ke `raw/` -> memicu `PH-0007` ekstraksi oleh Agent"*).
+## 4. Aturan Transisi & Disiplin Eksekusi
+1. **Jangan Biarkan Jalur Agen Menganggur:** Jika fase `[HUMAN]` tertahan berbulan-bulan (misal menunggu ekspor DSSD SIPD atau PP UU SDI), Coding Agent langsung mengeksekusi fase `[AGENT]` yang tidak bergantung padanya (menggunakan data terbuka CKAN + WebAPI/DJPK + RPJMD + SDSN JSON) dengan *mock/stub dilarang keras* — sumber tertutup dimodelkan melalui antarmuka kontrak eksplisit.
+2. **CALM-First Rule:** Setiap perubahan struktur layanan atau batas privasi wajib memperbarui model di `architecture/` dan lulus `bun run calm:validate` sebelum kode implementasi ditulis.
+3. **Alat Ukur Objektif sebagai Syarat Selesai (`[x]`):** Tidak ada fase dinyatakan selesai tanpa bukti terukur (berkas terkurasi, skor kualitas data, hasil uji paralel, atau berita acara forum manusia).
