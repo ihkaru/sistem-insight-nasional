@@ -385,26 +385,24 @@ async fn sin_doctor(
         "Agent-Readiness Doctor: {} ({:.1}%, {}/{} lulus, kritis={}, peringatan={}, agent_ready={})",
         report.overall_status,
         report.agent_readiness_score_pct,
-        report.checks_passed,
-        report.checks_total,
-        report.critical_failures,
-        report.warning_failures,
+        report.summary.passed_checks,
+        report.summary.total_checks,
+        report.summary.critical_failures,
+        report.summary.warning_failures,
         report.is_agent_ready
     ));
     for c in report.checks.iter().filter(|c| !c.passed) {
         console.line(format!(
-            "  - [{}] {} ({}): {} | fix={}",
-            c.severity,
-            c.check_id,
-            c.dimension,
-            c.summary,
-            c.remediation_cmd.as_deref().unwrap_or("-")
+            "  - [{}] {} ({}): {} — {} (auto_fixable={})",
+            c.severity, c.check_id, c.pillar, c.title, c.detail, c.auto_fixable
         ));
     }
     if !report.is_agent_ready {
         return Err(laravel::Error::msg(format!(
             "Agent-Readiness Doctor gagal: {} kritis, {} peringatan (status={})",
-            report.critical_failures, report.warning_failures, report.overall_status
+            report.summary.critical_failures,
+            report.summary.warning_failures,
+            report.overall_status
         )));
     }
     Ok(())
