@@ -19,11 +19,11 @@ use sin_core::sync::{
 };
 use sin_core::{
     ApiIngestRequest, CentralStore, DbHealthReport, DbSanityReport, DbTablesPreviewReport,
-    DiversityFocus, DiversityReport, EXIT_OK, EntityLinkInput, ExecutorFilter, FileIngestRequest,
-    GeoUnitRecord, GovernanceTier, GraphQueryResult, IngestReport, ProvenanceTrace, QualityReport,
-    QueryFilter, QueryResult, SearchResult, SinError, SinResult, SourceFormat, SourcesCheckReport,
-    SourcesCompletenessReport, SourcesFreshnessReport, TodoQuery, TodoReport,
-    analyze_data_diversity, mask_items, query_todos,
+    DiversityFocus, DiversityReport, DoctorFixReport, DoctorReport, EXIT_OK, EntityLinkInput,
+    ExecutorFilter, FileIngestRequest, GeoUnitRecord, GovernanceTier, GraphQueryResult,
+    IngestReport, ProvenanceTrace, QualityReport, QueryFilter, QueryResult, SearchResult, SinError,
+    SinResult, SourceFormat, SourcesCheckReport, SourcesCompletenessReport, SourcesFreshnessReport,
+    TodoQuery, TodoReport, analyze_data_diversity, mask_items, query_todos,
 };
 
 use crate::config::{
@@ -205,7 +205,17 @@ enum Commands {
         action: DbCommands,
     },
 
-    /// Introspeksi JSON Schema offline untuk agen AI (todo | ingest | query | trace | quality | diversity | db | sources | search | graph | geo).
+    /// Audit deterministik 14-poin kesiapan data Agent-Ready (kelengkapan, join geo_units, privasi EA-02, epistemik EA-04, semantik indikator, & kebersihan queue) + auto-fix aman (`--fix`).
+    Doctor {
+        /// Keluar dengan exit code non-zero (4) apabila ada cek critical atau warning yang gagal (ideal untuk CI/CD & gerbang agen).
+        #[arg(long)]
+        strict: bool,
+        /// Jalankan perbaikan deterministik idempoten (geo_units, normalisasi kode wilayah, pensiun baris kosong, label epistemik, semantik SDSN, & bersihkan failed_jobs) lalu verifikasi ulang.
+        #[arg(long)]
+        fix: bool,
+    },
+
+    /// Introspeksi JSON Schema offline untuk agen AI (todo | ingest | query | trace | quality | diversity | db | doctor | sources | search | graph | geo).
     Schema {
         target: String,
     },
@@ -1311,6 +1321,45 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
             }
         },
 
+        Commands::Doctor { strict, fix } => {
+            if fix {
+                let fix_report = match &remote {
+                    Some(client) => client.doctor_fix().await?,
+                    None => {
+                        let store = CentralStore::connect(&eff.raw_database_url).await?;
+                        store.doctor_auto_fix(&repo_root).await?
+                    }
+                };
+                emit_output(&fix_report, json_mode, print_doctor_fix_human)?;
+                if strict && !fix_report.post_check.is_agent_ready {
+                    return Err(SinError::PolicyBlocked(format!(
+                        "sin doctor --fix selesai namun masih gagal strict gate: status={}, critical={}, warning={}",
+                        fix_report.post_check.overall_status,
+                        fix_report.post_check.summary.critical_failures,
+                        fix_report.post_check.summary.warning_failures
+                    )));
+                }
+            } else {
+                let report = match &remote {
+                    Some(client) => client.doctor().await?,
+                    None => {
+                        let store = CentralStore::connect(&eff.raw_database_url).await?;
+                        store.agent_readiness_doctor(&repo_root).await?
+                    }
+                };
+                emit_output(&report, json_mode, print_doctor_human)?;
+                if strict && !report.is_agent_ready {
+                    return Err(SinError::PolicyBlocked(format!(
+                        "sin doctor --strict gagal: status={}, skor={:.1}%, critical={}, warning={}",
+                        report.overall_status,
+                        report.agent_readiness_score_pct,
+                        report.summary.critical_failures,
+                        report.summary.warning_failures
+                    )));
+                }
+            }
+        }
+
         Commands::Schema { target } => {
             let schema: Value = match target.to_ascii_lowercase().as_str() {
                 "todo" => serde_json::to_value(schema_for!(TodoReport))?,
@@ -1319,6 +1368,8 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                 "trace" => serde_json::to_value(schema_for!(ProvenanceTrace))?,
                 "quality" => serde_json::to_value(schema_for!(QualityReport))?,
                 "diversity" => serde_json::to_value(schema_for!(DiversityReport))?,
+                "doctor" => serde_json::to_value(schema_for!(DoctorReport))?,
+                "doctor-fix" => serde_json::to_value(schema_for!(DoctorFixReport))?,
                 "db" | "db-sanity" => serde_json::to_value(schema_for!(DbSanityReport))?,
                 "db-health" => serde_json::to_value(schema_for!(DbHealthReport))?,
                 "db-tables" => serde_json::to_value(schema_for!(DbTablesPreviewReport))?,
@@ -1334,7 +1385,7 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                 "geo" => serde_json::to_value(schema_for!(GeoUnitRecord))?,
                 other => {
                     return Err(SinError::Validation(format!(
-                        "schema `{other}` tidak dikenal (pilih: todo, ingest, query, trace, quality, diversity, search, graph, geo)"
+                        "schema `{other}` tidak dikenal (pilih: todo, ingest, query, trace, quality, diversity, doctor, doctor-fix, db, sources, search, graph, geo)"
                     )));
                 }
             };
@@ -1998,6 +2049,69 @@ fn print_sources_completeness_human(rep: &SourcesCompletenessReport) {
             println!("    - {a}");
         }
     }
+}
+
+fn print_doctor_human(rep: &DoctorReport) {
+    println!(
+        "SIN Deterministic Agent-Readiness Doctor — status={} | agent_ready={} | skor={:.1}%",
+        rep.overall_status, rep.is_agent_ready, rep.agent_readiness_score_pct
+    );
+    println!(
+        "  Ringkasan : {}/{} cek lulus (critical_fail={}, warning_fail={}, info={}) | obs_aktif={} | indikator={} | geo_units={} | kelengkapan={:.1}%",
+        rep.summary.passed_checks,
+        rep.summary.total_checks,
+        rep.summary.critical_failures,
+        rep.summary.warning_failures,
+        rep.summary.info_notes,
+        rep.summary.total_observations_current,
+        rep.summary.total_indicators,
+        rep.summary.total_geo_units,
+        rep.summary.overall_completeness_pct
+    );
+    println!();
+    for c in &rep.checks {
+        let badge = if c.severity == "info" {
+            "INFO"
+        } else if c.passed {
+            "PASS"
+        } else if c.severity == "critical" {
+            "FAIL"
+        } else {
+            "WARN"
+        };
+        let fix_tag = if !c.passed && c.auto_fixable {
+            " [auto-fixable]"
+        } else {
+            ""
+        };
+        println!(
+            "  [{badge:4}] {} ({}) — {}{fix_tag}",
+            c.check_id, c.pillar, c.title
+        );
+        println!("         {}", c.detail);
+    }
+    if !rep.remediation_actions.is_empty() {
+        println!();
+        println!("  Tindakan Perbaikan:");
+        for a in &rep.remediation_actions {
+            println!("    - {a}");
+        }
+    }
+}
+
+fn print_doctor_fix_human(rep: &DoctorFixReport) {
+    println!("SIN Doctor Auto-Fix ({})", rep.executed_at);
+    for a in &rep.actions {
+        println!(
+            "  [{}] {} — {} (rows={})",
+            a.status.to_ascii_uppercase(),
+            a.action_id,
+            a.description,
+            a.rows_affected
+        );
+    }
+    println!();
+    print_doctor_human(&rep.post_check);
 }
 
 fn build_dimension_filter(dims: &[String], dim_json: Option<&str>) -> SinResult<Option<Value>> {

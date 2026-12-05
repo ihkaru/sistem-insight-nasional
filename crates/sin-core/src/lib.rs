@@ -1,5 +1,6 @@
 pub mod db_health;
 pub mod diversity;
+pub mod doctor;
 pub mod error;
 pub mod ingest;
 pub mod models;
@@ -15,6 +16,11 @@ pub use diversity::{
     DatabaseDiversitySnapshot, DesaDiversitySummary, DimensionScore, DiversityFocus,
     DiversityReport, DssdDiversitySummary, OpdDiversitySummary, RpjmdDiversitySummary,
     SourceChannelRow, UnderutilizedGap, UrusanCoverageRow, analyze_data_diversity,
+};
+pub use doctor::{
+    DoctorCheckItem, DoctorFixAction, DoctorFixReport, DoctorReport, DoctorSummary,
+    OBSOLETE_MEMPAWAH_KEC_REMAP, default_verification_for_indicator, evaluate_doctor_score,
+    normalize_canonical_area_code,
 };
 
 pub use error::{
@@ -256,7 +262,7 @@ mod tests {
         assert!(dssd.dry_run);
         assert!(dssd.observations_parsed >= 9000);
 
-        // Wide multi-year CSV with semicolon & historical Siantan alias -> unpivoted + canonical geo 6104010
+        // Wide multi-year CSV with semicolon & historical Siantan alias -> unpivoted + canonical Wilkerstat geo 6104080
         let wide_csv = b"nama_kecamatan;indikator;2024;2025\nKec. Siantan;Usaha Aktif;120;145\n";
         let (obs, _rej, meta) = parse_tabular_bytes_smart(
             wide_csv,
@@ -271,7 +277,7 @@ mod tests {
         )
         .unwrap();
         assert_eq!(obs.len(), 2);
-        assert_eq!(obs[0].ref_area_code, "6104010");
+        assert_eq!(obs[0].ref_area_code, "6104080");
         assert_eq!(obs[0].ref_area_tier, GovernanceTier::Kecamatan);
         assert_eq!(obs[0].time_period, "2024");
         assert_eq!(obs[1].time_period, "2025");

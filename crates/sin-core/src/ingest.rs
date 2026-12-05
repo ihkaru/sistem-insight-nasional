@@ -603,6 +603,8 @@ pub async fn ingest_mempawah_snapshot(
                         ("6104".to_string(), GovernanceTier::Kabkot)
                     } else if is_kalbar {
                         ("6100".to_string(), GovernanceTier::Provinsi)
+                    } else if row_key.len() == 4 && row_key.chars().all(|c| c.is_ascii_digit()) {
+                        (row_key.clone(), GovernanceTier::Kabkot)
                     } else {
                         (format!("61-{row_key}"), GovernanceTier::Kabkot)
                     };
@@ -3169,7 +3171,8 @@ pub async fn ingest_dssd_catalog(
     })
 }
 
-/// Resolve Mempawah kecamatan name (including historical alias `Siantan` -> `Jongkat`) to canonical 7-digit BPS code.
+/// Resolve Mempawah kecamatan name (including historical alias `Siantan` -> `Jongkat`)
+/// to canonical Wilkerstat 2026 7-digit BPS code (`6104080`..`6104121`).
 pub fn resolve_mempawah_kecamatan_code(raw: &str) -> Option<&'static str> {
     let up = raw
         .trim()
@@ -3181,15 +3184,15 @@ pub fn resolve_mempawah_kecamatan_code(raw: &str) -> Option<&'static str> {
         .replace("SEI ", "SUNGAI ");
     let clean = up.trim();
     match clean {
-        "JONGKAT" | "SIANTAN" => Some("6104010"),
-        "SEGEDONG" => Some("6104020"),
-        "SUNGAI PINYUH" => Some("6104030"),
-        "ANJONGAN" => Some("6104031"),
-        "MEMPAWAH HILIR" => Some("6104040"),
-        "MEMPAWAH TIMUR" => Some("6104041"),
-        "SUNGAI KUNYIT" => Some("6104050"),
-        "TOHO" => Some("6104060"),
-        "SADANIANG" => Some("6104061"),
+        "JONGKAT" | "SIANTAN" => Some("6104080"),
+        "SEGEDONG" => Some("6104081"),
+        "SUNGAI PINYUH" => Some("6104090"),
+        "ANJONGAN" => Some("6104091"),
+        "MEMPAWAH HILIR" => Some("6104100"),
+        "MEMPAWAH TIMUR" => Some("6104101"),
+        "SUNGAI KUNYIT" => Some("6104110"),
+        "TOHO" => Some("6104120"),
+        "SADANIANG" => Some("6104121"),
         _ => None,
     }
 }

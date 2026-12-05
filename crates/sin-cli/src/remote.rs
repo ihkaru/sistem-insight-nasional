@@ -3,9 +3,10 @@ use serde::de::DeserializeOwned;
 use serde_json::{Value, json};
 use sin_core::{
     DbHealthReport, DbSanityReport, DbTablesPreviewReport, DiversityFocus, DiversityReport,
-    EntityLinkInput, EntityLinkRecord, GeoUnitRecord, GovernanceTier, GraphQueryResult,
-    ProvenanceTrace, QualityReport, QueryFilter, QueryResult, SearchResult, SinError, SinResult,
-    SourcesCheckReport, SourcesCompletenessReport, SourcesFreshnessReport, TodoQuery, TodoReport,
+    DoctorFixReport, DoctorReport, EntityLinkInput, EntityLinkRecord, GeoUnitRecord,
+    GovernanceTier, GraphQueryResult, ProvenanceTrace, QualityReport, QueryFilter, QueryResult,
+    SearchResult, SinError, SinResult, SourcesCheckReport, SourcesCompletenessReport,
+    SourcesFreshnessReport, TodoQuery, TodoReport,
 };
 
 /// Lightweight HTTP+JSON client allowing `sin` CLI to operate seamlessly against a remote `sin-server`
@@ -281,6 +282,16 @@ impl RemoteClient {
     pub async fn sources_completeness(&self) -> SinResult<SourcesCompletenessReport> {
         let url = format!("{}/api/v1/sources/completeness", self.base_url);
         self.send_json(self.http.get(&url)).await
+    }
+
+    pub async fn doctor(&self) -> SinResult<DoctorReport> {
+        let url = format!("{}/api/v1/doctor", self.base_url);
+        self.send_json(self.http.get(&url)).await
+    }
+
+    pub async fn doctor_fix(&self) -> SinResult<DoctorFixReport> {
+        let url = format!("{}/api/v1/doctor/fix", self.base_url);
+        self.send_json(self.http.post(&url)).await
     }
 
     pub async fn ping(&self) -> SinResult<Value> {

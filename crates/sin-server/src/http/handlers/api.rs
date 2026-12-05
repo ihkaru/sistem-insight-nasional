@@ -655,3 +655,27 @@ pub async fn sources_check(
         Err(err) => sin_error_response(err),
     }
 }
+
+/// GET /api/v1/doctor — Deterministic 14-point Agent-Readiness & Data Integrity Doctor.
+pub async fn doctor(runtime: Inject<SinRuntime>) -> ApiResponse {
+    let store = match runtime.store().await {
+        Ok(s) => s,
+        Err(err) => return sin_error_response(err),
+    };
+    match store.agent_readiness_doctor(&runtime.repo_root).await {
+        Ok(report) => (StatusCode::OK, Json(json!(report))),
+        Err(err) => sin_error_response(err),
+    }
+}
+
+/// POST /api/v1/doctor/fix — Execute deterministic, idempotent auto-remediation & post-check.
+pub async fn doctor_fix(runtime: Inject<SinRuntime>) -> ApiResponse {
+    let store = match runtime.store().await {
+        Ok(s) => s,
+        Err(err) => return sin_error_response(err),
+    };
+    match store.doctor_auto_fix(&runtime.repo_root).await {
+        Ok(report) => (StatusCode::OK, Json(json!(report))),
+        Err(err) => sin_error_response(err),
+    }
+}

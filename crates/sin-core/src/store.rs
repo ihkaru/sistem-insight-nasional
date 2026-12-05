@@ -537,8 +537,10 @@ impl CentralStore {
         Ok(())
     }
 
-    /// Seed official Kabupaten Mempawah temporal geographic hierarchy (1 prov, 1 kab, 9 kec, 67 desa)
-    /// directly from Wilkerstat `2026_1` (`6104_muatan.csv`) with known historical nomenclature aliases.
+    /// Seed canonical temporal geographic hierarchy:
+    /// 1 Nasional (`0000`), 1 Provinsi (`6100` Kalbar), all 14 Kab/Kota Kalbar (`6101..6172`),
+    /// 9 Kecamatan Mempawah (`6104080..6104121`), and 67 Desa/Kelurahan Mempawah with 100%
+    /// BPS <-> Kemendagri crosswalk from `master-kode-wilayah-10digit.json` + Wilkerstat `2026_1`.
     pub async fn seed_mempawah_geo_units(&self, repo_root: &Path) -> SinResult<usize> {
         let csv_path = repo_root
             .join("docs/references/04-desa-kelurahan/61.02-mempawah/wilkerstat-2026/6104_muatan.csv");
@@ -546,44 +548,102 @@ impl CentralStore {
             return Ok(0);
         }
 
-        // Seed Province 6100 and Kabupaten 6104 first for FK parent_geo_id
+        // Load official 67/67 village & 9/9 district Kemendagri crosswalk if available
+        let mut desa_kemendagri: HashMap<String, String> = HashMap::new();
+        let mut kec_kemendagri: HashMap<String, String> = HashMap::new();
+        let xwalk_path = repo_root
+            .join("docs/references/04-desa-kelurahan/61.02-mempawah/master-kode-wilayah-10digit.json");
+        if let Ok(raw) = std::fs::read_to_string(&xwalk_path)
+            && let Ok(doc) = serde_json::from_str::<Value>(&raw)
+            && let Some(rows) = doc.get("crosswalk_67_villages").and_then(Value::as_array)
+        {
+            for item in rows {
+                let bps = item.get("bps_code").and_then(Value::as_str).unwrap_or("").trim();
+                let kem = item.get("kemendagri_code").and_then(Value::as_str).unwrap_or("").trim();
+                if bps.len() == 10 && kem.len() >= 8 {
+                    desa_kemendagri.insert(bps.to_string(), kem.to_string());
+                    kec_kemendagri.entry(bps[..7].to_string()).or_insert_with(|| kem[..8].to_string());
+                }
+            }
+        }
+
+        // Seed Nasional 0000 and Province 6100 first for FK parent_geo_id
+        self.upsert_geo_unit(&GeoUnitInput {
+            geo_id: "geo-0000".into(),
+            kemendagri_code: Some("00".into()),
+            bps_code: "0000".into(),
+            name: "INDONESIA".into(),
+            tier: GovernanceTier::Nasional,
+            parent_geo_id: None,
+            valid_from: Some("1945-08-17".into()),
+            valid_to: None,
+            replaced_by: None,
+            aliases: json!(["Nasional", "RI", "Republik Indonesia"]),
+            metadata: json!({ "source": "bps-kemendagri-master" }),
+        })
+        .await?;
+
         self.upsert_geo_unit(&GeoUnitInput {
             geo_id: "geo-6100".into(),
             kemendagri_code: Some("61".into()),
             bps_code: "6100".into(),
             name: "KALIMANTAN BARAT".into(),
             tier: GovernanceTier::Provinsi,
-            parent_geo_id: None,
+            parent_geo_id: Some("geo-0000".into()),
             valid_from: Some("2020-01-01".into()),
             valid_to: None,
             replaced_by: None,
-            aliases: json!(["Kalbar"]),
+            aliases: json!(["Kalbar", "Prov. Kalbar"]),
             metadata: json!({ "source": "wilkerstat-2026_1" }),
         })
         .await?;
 
-        self.upsert_geo_unit(&GeoUnitInput {
-            geo_id: "geo-6104".into(),
-            kemendagri_code: Some("61.02".into()),
-            bps_code: "6104".into(),
-            name: "KABUPATEN MEMPAWAH".into(),
-            tier: GovernanceTier::Kabkot,
-            parent_geo_id: Some("geo-6100".into()),
-            valid_from: Some("2014-07-21".into()),
-            valid_to: None,
-            replaced_by: None,
-            aliases: json!([
-                "Kab. Pontianak",
-                "Kabupaten Pontianak (historis)",
-                "djpk:14-05"
-            ]),
-            metadata: json!({
-                "source": "wilkerstat-2026_1",
-                "djpk_sikd_code": "14/05",
-                "djpk_sikd_label": "Kab. Pontianak"
-            }),
-        })
-        .await?;
+        // Seed all 14 Kabupaten/Kota Kalimantan Barat (official BPS <-> Permendagri crosswalk)
+        let kalbar_kabkot: &[(&str, &str, &str)] = &[
+            ("6101", "61.01", "KABUPATEN SAMBAS"),
+            ("6102", "61.07", "KABUPATEN BENGKAYANG"),
+            ("6103", "61.08", "KABUPATEN LANDAK"),
+            ("6104", "61.02", "KABUPATEN MEMPAWAH"),
+            ("6105", "61.03", "KABUPATEN SANGGAU"),
+            ("6106", "61.04", "KABUPATEN KETAPANG"),
+            ("6107", "61.05", "KABUPATEN SINTANG"),
+            ("6108", "61.06", "KABUPATEN KAPUAS HULU"),
+            ("6109", "61.09", "KABUPATEN SEKADAU"),
+            ("6110", "61.10", "KABUPATEN MELAWI"),
+            ("6111", "61.11", "KABUPATEN KAYONG UTARA"),
+            ("6112", "61.12", "KABUPATEN KUBU RAYA"),
+            ("6171", "61.71", "KOTA PONTIANAK"),
+            ("6172", "61.72", "KOTA SINGKAWANG"),
+        ];
+        for (bps, kem, name) in kalbar_kabkot {
+            let (valid_from, aliases, metadata) = if *bps == "6104" {
+                (
+                    "2014-07-21",
+                    json!(["Kab. Pontianak", "Kabupaten Pontianak (historis)", "djpk:14-05"]),
+                    json!({
+                        "source": "wilkerstat-2026_1",
+                        "djpk_sikd_code": "14/05",
+                        "djpk_sikd_label": "Kab. Pontianak"
+                    }),
+                )
+            } else {
+                ("2020-01-01", json!([]), json!({ "source": "bps-kemendagri-kalbar" }))
+            };
+            self.upsert_geo_unit(&GeoUnitInput {
+                geo_id: format!("geo-{bps}"),
+                kemendagri_code: Some((*kem).into()),
+                bps_code: (*bps).into(),
+                name: (*name).into(),
+                tier: GovernanceTier::Kabkot,
+                parent_geo_id: Some("geo-6100".into()),
+                valid_from: Some(valid_from.into()),
+                valid_to: None,
+                replaced_by: None,
+                aliases,
+                metadata,
+            })
+            .await?;
+        }
 
         let mut rdr = csv::ReaderBuilder::new()
             .has_headers(true)
@@ -647,16 +707,23 @@ impl CentralStore {
             de.4 += usaha;
         }
 
-        let mut count = 2usize;
+        let mut count = 16usize; // 0000 + 6100 + 14 Kalbar kab/kota
         for (kec_code, (name, sls, kk, usaha)) in &kecs {
-            let aliases = if name.eq_ignore_ascii_case("JONGKAT") {
-                json!(["SIANTAN", "Kec. Siantan (nomenklatur lama)"])
-            } else {
-                json!([])
-            };
+            let legacy_bps = crate::doctor::OBSOLETE_MEMPAWAH_KEC_REMAP
+                .iter()
+                .find(|(_, new_c)| *new_c == kec_code.as_str())
+                .map(|(old_c, _)| *old_c);
+            let mut alias_list: Vec<String> = Vec::new();
+            if name.eq_ignore_ascii_case("JONGKAT") {
+                alias_list.push("SIANTAN".into());
+                alias_list.push("Kec. Siantan (nomenklatur lama)".into());
+            }
+            if let Some(old_c) = legacy_bps {
+                alias_list.push(format!("bps_legacy:{old_c}"));
+            }
             self.upsert_geo_unit(&GeoUnitInput {
                 geo_id: format!("geo-{kec_code}"),
-                kemendagri_code: None,
+                kemendagri_code: kec_kemendagri.get(kec_code).cloned(),
                 bps_code: kec_code.clone(),
                 name: name.clone(),
                 tier: GovernanceTier::Kecamatan,
@@ -664,7 +731,7 @@ impl CentralStore {
                 valid_from: Some("2020-01-01".into()),
                 valid_to: None,
                 replaced_by: None,
-                aliases,
+                aliases: json!(alias_list),
                 metadata: json!({
                     "source": "wilkerstat-2026_1",
                     "total_sls": sls,
@@ -684,7 +751,7 @@ impl CentralStore {
             };
             self.upsert_geo_unit(&GeoUnitInput {
                 geo_id: format!("geo-{desa_code}"),
-                kemendagri_code: None,
+                kemendagri_code: desa_kemendagri.get(desa_code).cloned(),
                 bps_code: desa_code.clone(),
                 name: name.clone(),
                 tier: GovernanceTier::Desa,
@@ -935,11 +1002,54 @@ impl CentralStore {
             assert_no_bnba_or_secret(&obs.attributes, "observation.attributes")?;
         }
 
-        // Deduplicate incoming batch by canonical `series_key` (last write wins inside a single batch).
-        let mut dedup_order: Vec<String> = Vec::with_capacity(observations.len());
-        let mut dedup_map: HashMap<String, &ObservationInput> =
-            HashMap::with_capacity(observations.len());
+        // Deduplicate & sanitize incoming batch by canonical `series_key` (last write wins inside a single batch).
+        // Enforce persistence-boundary agent-readiness invariants:
+        //   1. Drop empty observations (`both_null`) where both obs_value and obs_value_text are empty.
+        //   2. Normalize legacy/prefixed `ref_area_code` (`61-6101` -> `6101`, `6104010` -> `6104080`).
+        //   3. Guarantee `attributes.verification` epistemic label (`EA-04`).
+        let mut normalized_inputs: Vec<ObservationInput> = Vec::with_capacity(observations.len());
         for obs in observations {
+            let text_empty = obs
+                .obs_value_text
+                .as_deref()
+                .map(str::trim)
+                .unwrap_or("")
+                .is_empty();
+            if obs.obs_value.is_none() && text_empty {
+                continue;
+            }
+            let mut clean = obs.clone();
+            clean.ref_area_code = crate::doctor::normalize_canonical_area_code(&clean.ref_area_code);
+            let missing_verif = clean
+                .attributes
+                .get("verification")
+                .and_then(Value::as_str)
+                .map(str::trim)
+                .unwrap_or("")
+                .is_empty();
+            if missing_verif {
+                if !clean.attributes.is_object() {
+                    clean.attributes = json!({});
+                }
+                if let Some(map) = clean.attributes.as_object_mut() {
+                    map.insert(
+                        "verification".into(),
+                        json!(crate::doctor::default_verification_for_indicator(
+                            &clean.indicator_id
+                        )),
+                    );
+                }
+            }
+            normalized_inputs.push(clean);
+        }
+        if normalized_inputs.is_empty() {
+            return Ok(stats);
+        }
+
+        let mut dedup_order: Vec<String> = Vec::with_capacity(normalized_inputs.len());
+        let mut dedup_map: HashMap<String, &ObservationInput> =
+            HashMap::with_capacity(normalized_inputs.len());
+        for obs in &normalized_inputs {
             let sk = canonical_series_key(
                 &obs.indicator_id,
                 &obs.ref_area_code,
