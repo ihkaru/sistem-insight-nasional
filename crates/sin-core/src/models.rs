@@ -438,6 +438,12 @@ pub struct QueryFilter {
     pub as_of: Option<String>,
     /// Set true to return all historical revisions instead of only `is_current = TRUE`.
     pub include_history: bool,
+    /// Set true to exclude rows carrying any `attributes.data_quality_flags` warning.
+    #[serde(default)]
+    pub exclude_flagged: bool,
+    /// Optional filter to return only rows carrying a specific `attributes.data_quality_flags` tag.
+    #[serde(default)]
+    pub quality_flag: Option<String>,
     pub limit: i64,
     pub with_context: bool,
     pub with_quality: bool,
@@ -454,6 +460,8 @@ impl Default for QueryFilter {
             dimension_filter: None,
             as_of: None,
             include_history: false,
+            exclude_flagged: false,
+            quality_flag: None,
             limit: 100,
             with_context: true,
             with_quality: true,

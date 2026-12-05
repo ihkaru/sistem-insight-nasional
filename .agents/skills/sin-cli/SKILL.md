@@ -82,8 +82,11 @@ Untuk panduan lengkap membangun/menjalankan ingestor lintas format (PDF, Excel, 
 
 ### 3. Kueri Observasi SDMX+ Fleksibel (`JSONB @>`, Bitemporal `--as-of`, & Konteks Pakar)
 ```bash
-# Filter standar + filter dimensi dinamis PostgreSQL JSONB (indeks GIN)
+# Filter standar + filter dimensi dinamis PostgreSQL JSONB (indeks GIN) + filter kualitas data
 sin query --indicator bps.tpt --area 6104 --dim source_channel=webapi_bps --json
+sin query --indicator bps.6100.v457 --area 6104 --exclude-flagged --json
+sin query --flag cross_source_concept_discrepancy --area 6104 --json
+sin anomalies --area 6104 --limit 30 --json
 sin query --tier desa --dim-json '{"komoditas":"Padi"}' --json
 
 # Time-travel bitemporal (angka yang berlaku pada tanggal rapat tertentu) & riwayat revisi

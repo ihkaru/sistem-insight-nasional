@@ -2,10 +2,10 @@ use reqwest::{Client, RequestBuilder, StatusCode};
 use serde::de::DeserializeOwned;
 use serde_json::{Value, json};
 use sin_core::{
-    DbHealthReport, DbSanityReport, DbTablesPreviewReport, DiversityFocus, DiversityReport,
-    DoctorFixReport, DoctorReport, EntityLinkInput, EntityLinkRecord, GeoUnitRecord,
-    GovernanceTier, GraphQueryResult, ProvenanceTrace, QualityReport, QueryFilter, QueryResult,
-    SearchResult, SinError, SinResult, SourcesCheckReport, SourcesCompletenessReport,
+    AnomalyTriageReport, DbHealthReport, DbSanityReport, DbTablesPreviewReport, DiversityFocus,
+    DiversityReport, DoctorFixReport, DoctorReport, EntityLinkInput, EntityLinkRecord,
+    GeoUnitRecord, GovernanceTier, GraphQueryResult, ProvenanceTrace, QualityReport, QueryFilter,
+    QueryResult, SearchResult, SinError, SinResult, SourcesCheckReport, SourcesCompletenessReport,
     SourcesFreshnessReport, TodoQuery, TodoReport,
 };
 
@@ -139,6 +139,12 @@ impl RemoteClient {
         }
         if filter.include_history {
             params.push(("include_history", "true".to_string()));
+        }
+        if filter.exclude_flagged {
+            params.push(("exclude_flagged", "true".to_string()));
+        }
+        if let Some(v) = &filter.quality_flag {
+            params.push(("flag", v.clone()));
         }
         self.send_json(self.http.get(&url).query(&params)).await
     }
@@ -292,6 +298,27 @@ impl RemoteClient {
     pub async fn doctor_fix(&self) -> SinResult<DoctorFixReport> {
         let url = format!("{}/api/v1/doctor/fix", self.base_url);
         self.send_json(self.http.post(&url)).await
+    }
+
+    pub async fn anomaly_triage(
+        &self,
+        flag: Option<&str>,
+        area: Option<&str>,
+        indicator: Option<&str>,
+        limit: i64,
+    ) -> SinResult<AnomalyTriageReport> {
+        let url = format!("{}/api/v1/anomalies", self.base_url);
+        let mut params: Vec<(&str, String)> = vec![("limit", limit.to_string())];
+        if let Some(f) = flag {
+            params.push(("flag", f.to_string()));
+        }
+        if let Some(a) = area {
+            params.push(("area", a.to_string()));
+        }
+        if let Some(i) = indicator {
+            params.push(("indicator", i.to_string()));
+        }
+        self.send_json(self.http.get(&url).query(&params)).await
     }
 
     pub async fn ping(&self) -> SinResult<Value> {

@@ -1,11 +1,49 @@
 use std::collections::{BTreeSet, HashMap};
 
+use chrono::Utc;
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use sqlx::Row;
 
 use crate::error::SinResult;
 use crate::store::CentralStore;
+
+/// Per-flag summary row returned by `sin anomalies` / `GET /api/v1/anomalies`.
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+pub struct FlagCountRow {
+    pub flag: String,
+    pub rows: i64,
+    pub indicators: i64,
+}
+
+/// Actionable source-quality anomaly row for Walidata / AI agent triage.
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+pub struct AnomalyTriageRow {
+    pub obs_id: String,
+    pub indicator_id: String,
+    pub indicator_name: String,
+    pub ref_area_code: String,
+    pub time_period: String,
+    pub obs_value: Option<f64>,
+    pub unit: String,
+    pub flags: Vec<String>,
+    pub source_system: String,
+}
+
+/// Structured anomaly triage report across all `4,427+` variables (`sin anomalies`).
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+pub struct AnomalyTriageReport {
+    pub schema_version: String,
+    pub generated_at: String,
+    pub total_flagged_rows: i64,
+    pub total_flagged_indicators: i64,
+    pub filter_flag: Option<String>,
+    pub filter_area: Option<String>,
+    pub filter_indicator_prefix: Option<String>,
+    pub by_flag: Vec<FlagCountRow>,
+    pub rows: Vec<AnomalyTriageRow>,
+}
 
 /// Compact diagnostic offender sample embedded inside `DOC-21..DOC-24` evidence so agents
 /// and Walidata can inspect exact culprit variables, territories, and years immediately.
@@ -1396,6 +1434,217 @@ impl CentralStore {
         total_flagged += r7.rows_affected();
 
         Ok(total_flagged)
+    }
+
+    /// `FIX-LOCALE-01`: Deterministically repair unambiguous Indonesian thousands-dot parser bugs
+    /// (e.g. `11.554` -> `11554`, `2.157` -> `2157`, `1.444` -> `1444`) strictly on CKAN discrete
+    /// integer-count metrics (`ckan.%` / `ckan_kalbar.%`), recording an auditable W3C PROV-O
+    /// `attributes.parser_remediation` trail and removing `upstream_fractional_count_locale_bug`.
+    pub async fn fix_ckan_fractional_thousands_dot(&self) -> SinResult<u64> {
+        let pool = self.pool();
+        let rows = sqlx::query(
+            "SELECT o.obs_id, COALESCE(i.name, '') AS name,
+                    COALESCE(o.unit, i.unit, '') AS unit, o.obs_value
+             FROM observations o
+             JOIN indicators i ON i.indicator_id = o.indicator_id
+             WHERE o.is_current = TRUE
+               AND (o.indicator_id LIKE 'ckan.%' OR o.indicator_id LIKE 'ckan_kalbar.%')
+               AND o.obs_value IS NOT NULL
+               AND o.obs_value > 0
+               AND o.obs_value <> FLOOR(o.obs_value)",
+        )
+        .fetch_all(pool)
+        .await?;
+
+        let mut target_ids: Vec<String> = Vec::new();
+        let mut repaired_vals: Vec<f64> = Vec::new();
+        let mut raw_vals: Vec<f64> = Vec::new();
+
+        for r in rows {
+            let oid: String = r.try_get("obs_id")?;
+            let name: String = r.try_get("name")?;
+            let unit: String = r.try_get("unit")?;
+            let val: f64 = r.try_get("obs_value")?;
+            if is_discrete_integer_count_metric(&name, &unit) && is_three_decimal_thousands_bug(val)
+            {
+                target_ids.push(oid);
+                repaired_vals.push((val * 1000.0).round());
+                raw_vals.push(val);
+            }
+        }
+
+        if target_ids.is_empty() {
+            return Ok(0);
+        }
+
+        let res = sqlx::query(
+            "UPDATE observations AS o
+             SET obs_value = v.new_val,
+                 attributes = jsonb_set(
+                   COALESCE(o.attributes, '{}'::jsonb)
+                     || jsonb_build_object(
+                          'parser_remediation', 'thousands_dot_repaired',
+                          'raw_obs_value_before_locale_fix', v.old_val
+                        ),
+                   '{data_quality_flags}',
+                   COALESCE(
+                     (SELECT jsonb_agg(elem)
+                      FROM jsonb_array_elements_text(COALESCE(o.attributes->'data_quality_flags', '[]'::jsonb)) AS elem
+                      WHERE elem <> 'upstream_fractional_count_locale_bug'),
+                     '[]'::jsonb
+                   ),
+                   true
+                 )
+             FROM UNNEST($1::text[], $2::double precision[], $3::double precision[])
+               AS v(obs_id, new_val, old_val)
+             WHERE o.obs_id = v.obs_id",
+        )
+        .bind(&target_ids)
+        .bind(&repaired_vals)
+        .bind(&raw_vals)
+        .execute(pool)
+        .await?;
+
+        Ok(res.rows_affected())
+    }
+
+    /// Query structured anomaly triage breakdown & sample rows across all active observations
+    /// carrying `attributes.data_quality_flags` (`sin anomalies` / `GET /api/v1/anomalies`).
+    pub async fn query_anomaly_triage(
+        &self,
+        flag: Option<&str>,
+        area: Option<&str>,
+        indicator_prefix: Option<&str>,
+        limit: i64,
+    ) -> SinResult<AnomalyTriageReport> {
+        let pool = self.pool();
+        let flag_clean = flag.map(str::trim).filter(|s| !s.is_empty());
+        let area_clean = area.map(str::trim).filter(|s| !s.is_empty());
+        let ind_like = indicator_prefix
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(|p| format!("{p}%"));
+
+        let totals_fut = async {
+            sqlx::query(
+                "SELECT COUNT(*) AS flagged_rows,
+                        COUNT(DISTINCT indicator_id) AS flagged_inds
+                 FROM observations
+                 WHERE is_current = TRUE
+                   AND jsonb_array_length(COALESCE(attributes->'data_quality_flags', '[]'::jsonb)) > 0
+                   AND ($1::text IS NULL OR COALESCE(attributes->'data_quality_flags', '[]'::jsonb) ? $1)
+                   AND ($2::text IS NULL OR ref_area_code = $2)
+                   AND ($3::text IS NULL OR indicator_id LIKE $3)",
+            )
+            .bind(flag_clean)
+            .bind(area_clean)
+            .bind(ind_like.as_deref())
+            .fetch_one(pool)
+            .await
+            .map_err(crate::error::SinError::from)
+        };
+
+        let by_flag_fut = async {
+            sqlx::query(
+                "SELECT elem AS flag_name,
+                        COUNT(*) AS rows_cnt,
+                        COUNT(DISTINCT o.indicator_id) AS inds_cnt
+                 FROM observations o,
+                      LATERAL jsonb_array_elements_text(COALESCE(o.attributes->'data_quality_flags', '[]'::jsonb)) AS elem
+                 WHERE o.is_current = TRUE
+                   AND jsonb_array_length(COALESCE(o.attributes->'data_quality_flags', '[]'::jsonb)) > 0
+                   AND ($1::text IS NULL OR o.ref_area_code = $1)
+                   AND ($2::text IS NULL OR o.indicator_id LIKE $2)
+                 GROUP BY 1
+                 ORDER BY rows_cnt DESC, flag_name ASC",
+            )
+            .bind(area_clean)
+            .bind(ind_like.as_deref())
+            .fetch_all(pool)
+            .await
+            .map_err(crate::error::SinError::from)
+        };
+
+        let rows_fut = async {
+            sqlx::query(
+                "SELECT o.obs_id, o.indicator_id, COALESCE(i.name, o.indicator_name) AS name,
+                        o.ref_area_code, o.time_period, o.obs_value,
+                        COALESCE(o.unit, i.unit, '') AS unit,
+                        COALESCE(o.attributes->'data_quality_flags', '[]'::jsonb) AS flags,
+                        COALESCE(o.attributes->>'source_system', '') AS source_system
+                 FROM observations o
+                 LEFT JOIN indicators i ON i.indicator_id = o.indicator_id
+                 WHERE o.is_current = TRUE
+                   AND jsonb_array_length(COALESCE(o.attributes->'data_quality_flags', '[]'::jsonb)) > 0
+                   AND ($1::text IS NULL OR COALESCE(o.attributes->'data_quality_flags', '[]'::jsonb) ? $1)
+                   AND ($2::text IS NULL OR o.ref_area_code = $2)
+                   AND ($3::text IS NULL OR o.indicator_id LIKE $3)
+                 ORDER BY o.time_period DESC, o.indicator_id ASC, o.ref_area_code ASC
+                 LIMIT $4",
+            )
+            .bind(flag_clean)
+            .bind(area_clean)
+            .bind(ind_like.as_deref())
+            .bind(limit.clamp(1, 500))
+            .fetch_all(pool)
+            .await
+            .map_err(crate::error::SinError::from)
+        };
+
+        let (tot_row, flag_rows, detail_rows) =
+            tokio::try_join!(totals_fut, by_flag_fut, rows_fut)?;
+
+        let by_flag: Vec<FlagCountRow> = flag_rows
+            .into_iter()
+            .map(|r| {
+                Ok(FlagCountRow {
+                    flag: r.try_get("flag_name")?,
+                    rows: r.try_get("rows_cnt")?,
+                    indicators: r.try_get("inds_cnt")?,
+                })
+            })
+            .collect::<SinResult<_>>()?;
+
+        let rows: Vec<AnomalyTriageRow> = detail_rows
+            .into_iter()
+            .map(|r| {
+                let raw_flags: Value = r.try_get("flags")?;
+                let flags = raw_flags
+                    .as_array()
+                    .map(|a| {
+                        a.iter()
+                            .filter_map(|x| x.as_str().map(ToOwned::to_owned))
+                            .collect()
+                    })
+                    .unwrap_or_default();
+                Ok(AnomalyTriageRow {
+                    obs_id: r.try_get("obs_id")?,
+                    indicator_id: r.try_get("indicator_id")?,
+                    indicator_name: r.try_get("name")?,
+                    ref_area_code: r.try_get("ref_area_code")?,
+                    time_period: r.try_get("time_period")?,
+                    obs_value: r.try_get("obs_value")?,
+                    unit: r.try_get("unit")?,
+                    flags,
+                    source_system: r.try_get("source_system")?,
+                })
+            })
+            .collect::<SinResult<_>>()?;
+
+        Ok(AnomalyTriageReport {
+            schema_version: "1.0.0".into(),
+            generated_at: Utc::now().to_rfc3339(),
+            total_flagged_rows: tot_row.try_get("flagged_rows")?,
+            total_flagged_indicators: tot_row.try_get("flagged_inds")?,
+            filter_flag: flag_clean.map(ToOwned::to_owned),
+            filter_area: area_clean.map(ToOwned::to_owned),
+            filter_indicator_prefix: indicator_prefix
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
+                .map(ToOwned::to_owned),
+            by_flag,
+            rows,
+        })
     }
 }
 

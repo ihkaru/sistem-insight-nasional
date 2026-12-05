@@ -19,12 +19,12 @@ use sin_core::sync::{
     sync_ckan_with_options, sync_djpk_all_years, sync_djpk_live,
 };
 use sin_core::{
-    ApiIngestRequest, CentralStore, DbHealthReport, DbSanityReport, DbTablesPreviewReport,
-    DiversityFocus, DiversityReport, DoctorFixReport, DoctorReport, EXIT_OK, EntityLinkInput,
-    ExecutorFilter, FileIngestRequest, GeoUnitRecord, GovernanceTier, GraphQueryResult,
-    IngestReport, ProvenanceTrace, QualityReport, QueryFilter, QueryResult, SearchResult, SinError,
-    SinResult, SourceFormat, SourcesCheckReport, SourcesCompletenessReport, SourcesFreshnessReport,
-    TodoQuery, TodoReport, analyze_data_diversity, mask_items, query_todos,
+    AnomalyTriageReport, ApiIngestRequest, CentralStore, DbHealthReport, DbSanityReport,
+    DbTablesPreviewReport, DiversityFocus, DiversityReport, DoctorFixReport, DoctorReport, EXIT_OK,
+    EntityLinkInput, ExecutorFilter, FileIngestRequest, GeoUnitRecord, GovernanceTier,
+    GraphQueryResult, IngestReport, ProvenanceTrace, QualityReport, QueryFilter, QueryResult,
+    SearchResult, SinError, SinResult, SourceFormat, SourcesCheckReport, SourcesCompletenessReport,
+    SourcesFreshnessReport, TodoQuery, TodoReport, analyze_data_diversity, mask_items, query_todos,
 };
 
 use crate::config::{
@@ -148,6 +148,12 @@ enum Commands {
         /// Tampilkan seluruh riwayat revisi (`revision_no = 1, 2, ...`), bukan hanya versi aktif terkini.
         #[arg(long)]
         include_history: bool,
+        /// Kecualikan baris yang bertanda peringatan forensik (`attributes.data_quality_flags`).
+        #[arg(long)]
+        exclude_flagged: bool,
+        /// Tampilkan hanya baris yang membawa flag kualitas tertentu (mis. `cross_source_concept_discrepancy`, `upstream_temporal_outlier_mad`).
+        #[arg(long)]
+        flag: Option<String>,
         #[arg(long, default_value_t = 50)]
         limit: i64,
         #[arg(long)]
@@ -206,17 +212,32 @@ enum Commands {
         action: DbCommands,
     },
 
-    /// Audit deterministik 14-poin kesiapan data Agent-Ready (kelengkapan, join geo_units, privasi EA-02, epistemik EA-04, semantik indikator, & kebersihan queue) + auto-fix aman (`--fix`).
+    /// Audit deterministik 24-poin kesiapan data Agent-Ready (kelengkapan, geo_units, privasi EA-02, epistemik EA-04, semantik SDSN, rekonsiliasi lintas-sumber, outlier MAD, batas universal, & struktural) + auto-fix aman (`--fix`).
     Doctor {
-        /// Keluar dengan exit code non-zero (4) apabila ada cek critical atau warning yang gagal (ideal untuk CI/CD & gerbang agen).
+        /// Keluar dengan exit code non-zero (3) apabila ada cek critical atau warning yang gagal (ideal untuk CI/CD & gerbang agen).
         #[arg(long)]
         strict: bool,
-        /// Jalankan perbaikan deterministik idempoten (geo_units, normalisasi kode wilayah, pensiun baris kosong, label epistemik, semantik SDSN, & bersihkan failed_jobs) lalu verifikasi ulang.
+        /// Jalankan perbaikan deterministik idempoten (geo_units, normalisasi kode wilayah, perbaikan titik ribuan, label epistemik, semantik SDSN, flag forensik) lalu verifikasi ulang.
         #[arg(long)]
         fix: bool,
     },
 
-    /// Introspeksi JSON Schema offline untuk agen AI (todo | ingest | query | trace | quality | diversity | db | doctor | sources | search | graph | geo).
+    /// Triage cepat seluruh anomali sumber data yang terdeteksi Doctor v3 (ringkasan per-flag + daftar baris terdampak untuk tindak lanjut Walidata/BPS/OPD).
+    Anomalies {
+        /// Filter nama flag (mis. `cross_source_concept_discrepancy`, `upstream_temporal_outlier_mad`, `upstream_percentage_out_of_bounds`).
+        #[arg(long)]
+        flag: Option<String>,
+        /// Filter kode wilayah (mis. `6104`, `6100`).
+        #[arg(long)]
+        area: Option<String>,
+        /// Filter awalan indicator_id (mis. `bps.6100.`, `ckan.`, `dssd.`).
+        #[arg(long)]
+        indicator: Option<String>,
+        #[arg(long, default_value_t = 30)]
+        limit: i64,
+    },
+
+    /// Introspeksi JSON Schema offline untuk agen AI (todo | ingest | query | trace | quality | diversity | db | doctor | anomalies | sources | search | graph | geo).
     Schema {
         target: String,
     },
@@ -1122,6 +1143,8 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
             dim_json,
             as_of,
             include_history,
+            exclude_flagged,
+            flag,
             limit,
             no_context,
             no_quality,
@@ -1140,6 +1163,8 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                 dimension_filter,
                 as_of,
                 include_history,
+                exclude_flagged,
+                quality_flag: flag,
                 limit,
                 with_context: !no_context,
                 with_quality: !no_quality,
@@ -1413,6 +1438,38 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
             }
         }
 
+        Commands::Anomalies {
+            flag,
+            area,
+            indicator,
+            limit,
+        } => {
+            let report = match &remote {
+                Some(client) => {
+                    client
+                        .anomaly_triage(
+                            flag.as_deref(),
+                            area.as_deref(),
+                            indicator.as_deref(),
+                            limit,
+                        )
+                        .await?
+                }
+                None => {
+                    let store = CentralStore::connect(&eff.raw_database_url).await?;
+                    store
+                        .query_anomaly_triage(
+                            flag.as_deref(),
+                            area.as_deref(),
+                            indicator.as_deref(),
+                            limit,
+                        )
+                        .await?
+                }
+            };
+            emit_output(&report, json_mode, print_anomalies_human)?;
+        }
+
         Commands::Schema { target } => {
             let schema: Value = match target.to_ascii_lowercase().as_str() {
                 "todo" => serde_json::to_value(schema_for!(TodoReport))?,
@@ -1423,6 +1480,7 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                 "diversity" => serde_json::to_value(schema_for!(DiversityReport))?,
                 "doctor" => serde_json::to_value(schema_for!(DoctorReport))?,
                 "doctor-fix" => serde_json::to_value(schema_for!(DoctorFixReport))?,
+                "anomalies" => serde_json::to_value(schema_for!(AnomalyTriageReport))?,
                 "db" | "db-sanity" => serde_json::to_value(schema_for!(DbSanityReport))?,
                 "db-health" => serde_json::to_value(schema_for!(DbHealthReport))?,
                 "db-tables" => serde_json::to_value(schema_for!(DbTablesPreviewReport))?,
@@ -2208,5 +2266,36 @@ fn build_dimension_filter(dims: &[String], dim_json: Option<&str>) -> SinResult<
         Ok(None)
     } else {
         Ok(Some(Value::Object(map)))
+    }
+}
+
+fn print_anomalies_human(rep: &AnomalyTriageReport) {
+    println!(
+        "Triage Anomali Sumber Data | Baris bertanda: {} ({} indikator)",
+        rep.total_flagged_rows, rep.total_flagged_indicators
+    );
+    if !rep.by_flag.is_empty() {
+        println!("\nRingkasan per Flag Kualitas:");
+        for f in &rep.by_flag {
+            println!("  - {:<42} {:>6} baris ({} indikator)", f.flag, f.rows, f.indicators);
+        }
+    }
+    if !rep.rows.is_empty() {
+        println!("\nSampel Baris Terdampak ({} ditampilkan):", rep.rows.len());
+        for r in &rep.rows {
+            let val = r
+                .obs_value
+                .map(|v| format!("{v:.2}"))
+                .unwrap_or_else(|| "-".into());
+            println!(
+                "  - [{} | {}] {} = {} {} | flags={}",
+                r.ref_area_code,
+                r.time_period,
+                r.indicator_id,
+                val,
+                r.unit,
+                r.flags.join(",")
+            );
+        }
     }
 }

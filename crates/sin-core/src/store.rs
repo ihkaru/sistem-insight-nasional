@@ -296,6 +296,7 @@ const POSTGRES_DDL: &[&str] = &[
     r#"CREATE INDEX IF NOT EXISTS idx_obs_valid_window ON observations (valid_from, valid_to)"#,
     r#"CREATE INDEX IF NOT EXISTS idx_obs_dimensions_gin ON observations USING gin (dimensions jsonb_path_ops)"#,
     r#"CREATE INDEX IF NOT EXISTS idx_obs_attributes_gin ON observations USING gin (attributes jsonb_path_ops)"#,
+    r#"CREATE INDEX IF NOT EXISTS idx_obs_dq_flags_gin ON observations USING gin ((attributes->'data_quality_flags')) WHERE is_current = TRUE AND attributes ? 'data_quality_flags'"#,
     r#"CREATE INDEX IF NOT EXISTS idx_val_run ON validation_checks (run_id)"#,
     r#"CREATE INDEX IF NOT EXISTS idx_val_epss ON validation_checks (epss_indicator_code)"#,
     r#"CREATE INDEX IF NOT EXISTS idx_ctx_ind_area ON expert_contexts (indicator_id, ref_area_code)"#,
@@ -2009,6 +2010,8 @@ impl CentralStore {
                    ($7::timestamptz IS NOT NULL AND o.valid_from <= $7::timestamptz AND (o.valid_to IS NULL OR o.valid_to > $7::timestamptz))
                    OR ($7::timestamptz IS NULL AND ($8::boolean = TRUE OR o.is_current = TRUE))
                )
+               AND ($10::boolean = FALSE OR jsonb_array_length(COALESCE(o.attributes->'data_quality_flags', '[]'::jsonb)) = 0)
+               AND ($11::text IS NULL OR COALESCE(o.attributes->'data_quality_flags', '[]'::jsonb) ? $11)
              ORDER BY o.indicator_id ASC, o.time_period DESC, o.ref_area_code ASC, o.revision_no DESC
              LIMIT $9",
         )
@@ -2021,6 +2024,14 @@ impl CentralStore {
         .bind(as_of_dt)
         .bind(filter.include_history)
         .bind(filter.limit.clamp(1, 5000))
+        .bind(filter.exclude_flagged)
+        .bind(
+            filter
+                .quality_flag
+                .as_deref()
+                .map(str::trim)
+                .filter(|s| !s.is_empty()),
+        )
         .fetch_all(&self.pool)
         .await?;
 

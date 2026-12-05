@@ -35,10 +35,10 @@ pub use error::{
     EXIT_USAGE_OR_VALIDATION, SinError, SinResult,
 };
 pub use forensics::{
-    AnomalySample, ComprehensiveForensicsSnapshot, classify_semantic_concept,
-    is_bounded_share_percentage_metric, is_discrete_integer_count_metric,
-    is_three_decimal_thousands_bug, normalize_generic_concept_title,
-    parse_integer_count_thousands_dot,
+    AnomalySample, AnomalyTriageReport, AnomalyTriageRow, ComprehensiveForensicsSnapshot,
+    FlagCountRow, classify_semantic_concept, is_bounded_share_percentage_metric,
+    is_discrete_integer_count_metric, is_three_decimal_thousands_bug,
+    normalize_generic_concept_title, parse_integer_count_thousands_dot,
 };
 pub use ingest::{
     ApiIngestRequest, DEFAULT_DSSD_CATALOG_REL, FileIngestRequest, IngestReport,

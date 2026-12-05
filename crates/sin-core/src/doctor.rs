@@ -1459,6 +1459,15 @@ impl CentralStore {
             status: "applied".into(),
         });
 
+        // FIX-LOCALE-01: Deterministically repair Indonesian thousands-dot parser bugs (.ddd) on CKAN discrete counts
+        let locale_repaired = self.fix_ckan_fractional_thousands_dot().await?;
+        actions.push(DoctorFixAction {
+            action_id: "FIX-LOCALE-01".into(),
+            description: "Pulihkan nilai cacah bulat CKAN yang terpotong pemisah ribuan titik (.ddd -> x1000) dengan jejak audit attributes.parser_remediation".into(),
+            rows_affected: locale_repaired,
+            status: "applied".into(),
+        });
+
         // FIX-FLAG-02: Attach comprehensive universal forensics flags (DOC-21..DOC-24) across ALL variables
         let comp_flags_attached = self.flag_comprehensive_forensics().await?;
         actions.push(DoctorFixAction {

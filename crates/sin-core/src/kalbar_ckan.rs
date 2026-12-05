@@ -292,8 +292,18 @@ pub fn parse_ckan_datastore_records(
                 observations.push(obs);
             }
         } else {
-            let (picked_num, picked_text) =
+            let (mut picked_num, picked_text) =
                 pick_best_measure_from_cells(&row_cells, &row_unit, indicator_name);
+            if let Some(n) = picked_num
+                && crate::forensics::is_discrete_integer_count_metric(indicator_name, &row_unit)
+                && crate::forensics::is_three_decimal_thousands_bug(n)
+            {
+                attrs.insert(
+                    "parser_remediation".into(),
+                    Value::String("thousands_dot_repaired".into()),
+                );
+                picked_num = Some((n * 1000.0).round());
+            }
             if picked_num.is_none() && picked_text.is_none() {
                 rejected += 1;
                 continue;

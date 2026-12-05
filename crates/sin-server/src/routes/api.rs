@@ -20,6 +20,7 @@ pub fn routes(route: &mut Router) {
         route.get("/db/tables", api::db_tables);
         route.get("/doctor", api::doctor);
         route.post("/doctor/fix", api::doctor_fix);
+        route.get("/anomalies", api::anomalies);
         route.get("/sources/freshness", api::sources_freshness);
         route.get("/sources/completeness", api::sources_completeness);
         route.post("/sources/check", api::sources_check);

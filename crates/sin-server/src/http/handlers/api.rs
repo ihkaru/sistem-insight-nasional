@@ -55,6 +55,9 @@ pub struct ObservationQueryParams {
     pub as_of: Option<String>,
     #[default]
     pub include_history: bool,
+    #[default]
+    pub exclude_flagged: bool,
+    pub flag: Option<String>,
     #[default = 100]
     pub limit: i64,
     #[default = true]
@@ -98,6 +101,15 @@ pub struct DiversityQueryParams {
     pub focus: Option<String>,
     #[default = true]
     pub with_db: bool,
+}
+
+#[laravel::query]
+pub struct AnomaliesQueryParams {
+    pub flag: Option<String>,
+    pub area: Option<String>,
+    pub indicator: Option<String>,
+    #[default = 50]
+    pub limit: i64,
 }
 
 #[derive(Debug, Deserialize)]
@@ -226,6 +238,8 @@ pub async fn observations(
         dimension_filter,
         as_of: params.as_of,
         include_history: params.include_history,
+        exclude_flagged: params.exclude_flagged,
+        quality_flag: params.flag,
         limit: params.limit.clamp(1, 500),
         with_context: params.with_context,
         with_quality: params.with_quality,
@@ -676,6 +690,29 @@ pub async fn doctor_fix(runtime: Inject<SinRuntime>) -> ApiResponse {
         Err(err) => return sin_error_response(err),
     };
     match store.doctor_auto_fix(&runtime.repo_root).await {
+        Ok(report) => (StatusCode::OK, Json(json!(report))),
+        Err(err) => sin_error_response(err),
+    }
+}
+
+/// GET /api/v1/anomalies — Actionable source-quality anomaly triage breakdown & sample rows.
+pub async fn anomalies(
+    runtime: Inject<SinRuntime>,
+    Query(params): Query<AnomaliesQueryParams>,
+) -> ApiResponse {
+    let store = match runtime.store().await {
+        Ok(s) => s,
+        Err(err) => return sin_error_response(err),
+    };
+    match store
+        .query_anomaly_triage(
+            params.flag.as_deref(),
+            params.area.as_deref(),
+            params.indicator.as_deref(),
+            params.limit,
+        )
+        .await
+    {
         Ok(report) => (StatusCode::OK, Json(json!(report))),
         Err(err) => sin_error_response(err),
     }
