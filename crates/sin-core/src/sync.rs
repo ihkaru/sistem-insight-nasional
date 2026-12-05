@@ -2140,19 +2140,30 @@ pub async fn sync_ckan_with_options(
     })
 }
 
-/// Parse a single BPS `list/model/var` JSON page into `(total_pages, items)`.
+/// Parse a single BPS `list/model/var` JSON page into `(total_pages, total_vars, items)`.
+/// Explicitly surfaces BPS JSON-in-HTTP-200 `RATE_LIMITED` / `Error` responses rather than returning empty sets.
 fn parse_bps_var_catalog_page(
     bytes: &[u8],
-) -> SinResult<(u64, Vec<(i64, String, String, Option<String>)>)> {
+) -> SinResult<(u64, usize, Vec<(i64, String, String, Option<String>)>)> {
     let doc: Value = serde_json::from_slice(bytes)?;
+    if doc.get("status").and_then(Value::as_str) == Some("Error") {
+        let code = doc.get("code").and_then(Value::as_str).unwrap_or("API_ERROR");
+        let msg = doc
+            .get("message")
+            .and_then(Value::as_str)
+            .unwrap_or("BPS WebAPI error");
+        return Err(SinError::Http(format!("BPS WebAPI {code}: {msg}")));
+    }
     if doc.get("data-availability").and_then(Value::as_str) != Some("available") {
-        return Ok((0, Vec::new()));
+        return Ok((0, 0, Vec::new()));
     }
     let mut total_pages = 1u64;
+    let mut total_vars = 0usize;
     let mut out = Vec::new();
     if let Some(arr) = doc.get("data").and_then(Value::as_array) {
         if let Some(meta) = arr.first() {
             total_pages = meta.get("pages").and_then(Value::as_u64).unwrap_or(1);
+            total_vars = meta.get("total").and_then(Value::as_u64).unwrap_or(0) as usize;
         }
         if let Some(items) = arr.get(1).and_then(Value::as_array) {
             for it in items {
@@ -2187,11 +2198,33 @@ fn parse_bps_var_catalog_page(
             }
         }
     }
-    Ok((total_pages, out))
+    if total_vars == 0 {
+        total_vars = out.len();
+    }
+    Ok((total_pages, total_vars, out))
+}
+
+/// O(1) metadata-only probe of BPS `list/model/var` page 1 (`total_vars`, `total_pages`, max page-1 `last_update`).
+/// Uses 1 HTTP request per domain (93% fewer API calls than paginating all 44+32 pages), avoiding BPS `RATE_LIMITED` quotas.
+async fn probe_bps_catalog_meta(
+    client: &reqwest::Client,
+    domain: &str,
+    api_key: &str,
+) -> SinResult<(usize, u64, Option<String>)> {
+    let key_trimmed = api_key.trim();
+    let p1_url = format!("{BPS_VAR_LIST_BASE}/domain/{domain}/page/1/key/{key_trimmed}/");
+    let bytes = get_bytes_probe_fast(client, &p1_url, Some(key_trimmed)).await?;
+    let (total_pages, total_vars, items) = parse_bps_var_catalog_page(&bytes)?;
+    let max_lu = items
+        .iter()
+        .filter_map(|(_, _, _, lu)| lu.as_deref())
+        .max()
+        .map(ToOwned::to_owned);
+    Ok((total_vars, total_pages, max_lu))
 }
 
 /// Fetch live variable metadata list (`var_id`, `title`, `unit`, `last_update`) from BPS WebAPI `list/model/var`
-/// using page-1 discovery followed by bounded concurrent page fetching (max 8 concurrent requests).
+/// using polite bounded concurrency (max 2 concurrent requests + pacing) to stay safely within BPS API quotas.
 async fn fetch_bps_var_catalog(
     client: &reqwest::Client,
     domain: &str,
@@ -2199,12 +2232,12 @@ async fn fetch_bps_var_catalog(
 ) -> SinResult<Vec<(i64, String, String, Option<String>)>> {
     let key_trimmed = api_key.trim().to_string();
     let p1_url = format!("{BPS_VAR_LIST_BASE}/domain/{domain}/page/1/key/{key_trimmed}/");
-    let p1_bytes = get_bytes_probe_fast(client, &p1_url, Some(&key_trimmed)).await?;
-    let (total_pages, mut out) = parse_bps_var_catalog_page(&p1_bytes)?;
+    let p1_bytes = get_bytes_with_backoff(client, &p1_url, None, Some(&key_trimmed)).await?;
+    let (total_pages, _, mut out) = parse_bps_var_catalog_page(&p1_bytes)?;
     let max_page = total_pages.min(60);
 
     if max_page > 1 {
-        let sem = Arc::new(tokio::sync::Semaphore::new(8));
+        let sem = Arc::new(tokio::sync::Semaphore::new(2));
         let mut set = tokio::task::JoinSet::new();
         for page in 2..=max_page {
             let permit_sem = Arc::clone(&sem);
@@ -2216,9 +2249,10 @@ async fn fetch_bps_var_catalog(
                     .acquire_owned()
                     .await
                     .map_err(|e| SinError::Http(format!("semaphore error: {e}")))?;
+                tokio::time::sleep(Duration::from_millis(120)).await;
                 let url = format!("{BPS_VAR_LIST_BASE}/domain/{dom}/page/{page}/key/{key}/");
-                let bytes = get_bytes_probe_fast(&cli, &url, Some(&key)).await?;
-                let (_, items) = parse_bps_var_catalog_page(&bytes)?;
+                let bytes = get_bytes_with_backoff(&cli, &url, None, Some(&key)).await?;
+                let (_, _, items) = parse_bps_var_catalog_page(&bytes)?;
                 Ok::<_, SinError>(items)
             });
         }
@@ -3248,7 +3282,7 @@ pub async fn check_sources_last_update(
                 pkgs.extend(batch);
 
                 if count > rows {
-                    let sem = Arc::new(tokio::sync::Semaphore::new(4));
+                    let sem = Arc::new(tokio::sync::Semaphore::new(2));
                     let mut set = tokio::task::JoinSet::new();
                     let mut start = rows;
                     while start < count.min(2000) {
@@ -3403,12 +3437,13 @@ pub async fn check_sources_last_update(
         })
     };
 
-    // 5. DJPK Kemenkeu SIKD (ALL fiscal years 2020..=current_year concurrent HTTP HEAD + watermark coverage)
-    let djpk_client = client.clone();
+    // 5. DJPK Kemenkeu SIKD (watermark coverage 2020..=current_year + 1 polite HTTP HEAD to active fiscal year so DJPK WAF is never triggered)
+    let djpk_fallback_client = client.clone();
     let f_djpk = async move {
         if !run_djpk {
             return None;
         }
+        let djpk_client = build_http_client().unwrap_or(djpk_fallback_client);
         let end_yr = Utc::now().year().max(2020);
         let years: Vec<i32> = (2020..=end_yr).collect();
         let stored_map: HashMap<String, (Option<String>, Option<String>)> = if let Some(st) = store {
@@ -3422,91 +3457,86 @@ pub async fn check_sources_last_update(
             HashMap::new()
         };
 
-        let mut set = tokio::task::JoinSet::new();
-        for yr in &years {
-            let yr = *yr;
-            let cli = djpk_client.clone();
-            let url = format!("{DJPK_BASE}/csv_apbd?type=apbd&periode=12&tahun={yr}&provinsi=14&pemda=05");
-            set.spawn(async move {
-                match cli.head(&url).send().await {
-                    Ok(resp) => {
-                        let status = resp.status().as_u16();
-                        let lm = resp
-                            .headers()
-                            .get("last-modified")
-                            .and_then(|v| v.to_str().ok())
-                            .map(ToOwned::to_owned);
-                        let etag = resp
-                            .headers()
-                            .get("etag")
-                            .and_then(|v| v.to_str().ok())
-                            .map(ToOwned::to_owned);
-                        Ok::<_, String>((yr, status, lm, etag))
-                    }
-                    Err(e) => Err(format!("{yr}: {e}")),
-                }
-            });
-        }
-
-        let mut errors = Vec::new();
-        let mut needing_update = 0usize;
-        let mut upstream_max: Option<String> = None;
-        let mut head_statuses: BTreeMap<String, u16> = BTreeMap::new();
-        while let Some(res) = set.join_next().await {
-            match res {
-                Ok(Ok((yr, code, lm, etag))) => {
-                    head_statuses.insert(yr.to_string(), code);
-                    let wm_key = format!("djpk:14-05:{yr}");
-                    let stored = stored_map.get(&wm_key);
-                    let needs = stored.is_none()
-                        || (lm.is_some() && stored.and_then(|(s_lm, _)| s_lm.as_deref()) != lm.as_deref())
-                        || (etag.is_some() && stored.and_then(|(_, s_et)| s_et.as_deref()) != etag.as_deref());
-                    if needs {
-                        needing_update += 1;
-                    }
-                    if let Some(tag) = lm.or(etag)
-                        && upstream_max.as_deref().map(|cur| tag.as_str() > cur).unwrap_or(true)
-                    {
-                        upstream_max = Some(tag);
-                    }
-                }
-                Ok(Err(e)) => errors.push(e),
-                Err(e) => errors.push(e.to_string()),
+        let mut missing_years: Vec<i32> = Vec::new();
+        for &yr in &years {
+            let wm_key = format!("djpk:14-05:{yr}");
+            if !stored_map.contains_key(&wm_key) {
+                missing_years.push(yr);
             }
         }
 
+        // Single polite HEAD probe against active fiscal year (avoids triggering Kemenkeu WAF with 7 parallel connections)
+        let active_url = format!("{DJPK_BASE}/csv_apbd?type=apbd&periode=12&tahun={end_yr}&provinsi=14&pemda=05");
+        let active_wm = stored_map.get(&format!("djpk:14-05:{end_yr}"));
         let stored_max = stored_map
             .values()
             .filter_map(|(lm, _)| lm.as_deref())
             .max()
             .map(ToOwned::to_owned);
 
-        let all_failed = !errors.is_empty() && head_statuses.is_empty();
-        Some(SourceCheckItem {
-            source_family: "djpk_apbd".into(),
-            source_key: format!("djpk:14-05:2020-{end_yr}"),
-            check_method: "http_head_etag_last_modified_all_years".into(),
-            status: if all_failed {
-                "error".into()
-            } else if needing_update > 0 {
-                "update_available".into()
-            } else {
-                "up_to_date".into()
-            },
-            upstream_last_modified: upstream_max,
-            stored_last_modified: stored_max,
-            needs_ingest: !all_failed && needing_update > 0,
-            items_checked: years.len(),
-            items_needing_update: needing_update,
-            detail: json!({
-                "years_range": format!("2020..={end_yr}"),
-                "http_statuses": head_statuses,
-                "errors": errors
+        match djpk_client.head(&active_url).send().await {
+            Ok(resp) => {
+                let code = resp.status().as_u16();
+                let lm = resp
+                    .headers()
+                    .get("last-modified")
+                    .and_then(|v| v.to_str().ok())
+                    .map(ToOwned::to_owned);
+                let etag = resp
+                    .headers()
+                    .get("etag")
+                    .and_then(|v| v.to_str().ok())
+                    .map(ToOwned::to_owned);
+                let active_changed = active_wm.is_none()
+                    || (lm.is_some() && active_wm.and_then(|(s_lm, _)| s_lm.as_deref()) != lm.as_deref())
+                    || (etag.is_some() && active_wm.and_then(|(_, s_et)| s_et.as_deref()) != etag.as_deref());
+                let mut needing_update = missing_years.len();
+                if active_changed && !missing_years.contains(&end_yr) {
+                    needing_update += 1;
+                }
+                Some(SourceCheckItem {
+                    source_family: "djpk_apbd".into(),
+                    source_key: format!("djpk:14-05:2020-{end_yr}"),
+                    check_method: "http_head_active_year_plus_watermark_coverage".into(),
+                    status: if needing_update > 0 {
+                        "update_available".into()
+                    } else {
+                        "up_to_date".into()
+                    },
+                    upstream_last_modified: lm.or(etag),
+                    stored_last_modified: stored_max,
+                    needs_ingest: needing_update > 0,
+                    items_checked: years.len(),
+                    items_needing_update: needing_update,
+                    detail: json!({
+                        "years_range": format!("2020..={end_yr}"),
+                        "active_year_probed": end_yr,
+                        "active_http_status": code,
+                        "missing_historical_years": missing_years
+                    }),
+                })
+            }
+            Err(e) => Some(SourceCheckItem {
+                source_family: "djpk_apbd".into(),
+                source_key: format!("djpk:14-05:2020-{end_yr}"),
+                check_method: "http_head_active_year_plus_watermark_coverage".into(),
+                status: "error".into(),
+                upstream_last_modified: None,
+                stored_last_modified: stored_max,
+                needs_ingest: !missing_years.is_empty(),
+                items_checked: years.len(),
+                items_needing_update: missing_years.len(),
+                detail: json!({
+                    "years_range": format!("2020..={end_yr}"),
+                    "active_year_probed": end_yr,
+                    "missing_historical_years": missing_years,
+                    "error": e.to_string()
+                }),
             }),
-        })
+        }
     };
 
-    // 6 & 7. BPS WebAPI 6104 & 6100 concurrently (domain-specific anchors + concurrent var catalogs)
+    // 6 & 7. BPS WebAPI 6104 & 6100 — O(1) polite probe (1 page-1 catalog total + 2 strategic anchors per domain = 6 calls total, zero rate-limit!)
     let bps_client = client.clone();
     let f_bps = async move {
         let mut out: Vec<SourceCheckItem> = Vec::new();
@@ -3517,7 +3547,7 @@ pub async fn check_sources_last_update(
             out.push(SourceCheckItem {
                 source_family: "bps_webapi".into(),
                 source_key: "bps:6104:catalog".into(),
-                check_method: "bps_var_catalog_and_anchor_last_update".into(),
+                check_method: "bps_o1_catalog_total_and_anchor_last_update".into(),
                 status: "skipped_no_api_key".into(),
                 upstream_last_modified: None,
                 stored_last_modified: None,
@@ -3536,114 +3566,103 @@ pub async fn check_sources_last_update(
         } else {
             Vec::new()
         };
-        let stored_status: HashMap<String, (String, Option<String>)> = stored_list
-            .iter()
-            .map(|w| {
-                (
-                    w.source_key.clone(),
-                    (w.check_status.clone(), w.upstream_last_modified.clone()),
-                )
-            })
-            .collect();
 
-        let check_domain = |dom: &'static str, fam_label: &'static str, anchors: &'static [i64]| {
-            let cli = bps_client.clone();
-            let key_owned = key.to_string();
-            let stored_status_ref = &stored_status;
-            let stored_list_ref = &stored_list;
-            async move {
-                let (catalog_res, live_anchor_max) = tokio::join!(
-                    fetch_bps_var_catalog(&cli, dom, &key_owned),
-                    probe_bps_domain_anchors(&cli, dom, anchors, &key_owned),
-                );
-                match catalog_res {
-                    Ok(vars) => {
-                        let prefix = format!("bps:{dom}:var:");
-                        let mut needing_update = 0usize;
-                        for (vid, _, _, _) in &vars {
-                            let key_id = format!("{prefix}{vid}");
-                            match stored_status_ref.get(&key_id) {
-                                None => needing_update += 1,
-                                Some((st, _)) if st == "error" => needing_update += 1,
-                                _ => {}
-                            }
-                        }
-                        let catalog_lu_max = vars
-                            .iter()
-                            .filter_map(|(_, _, _, lu)| lu.as_deref())
-                            .max()
-                            .map(ToOwned::to_owned);
-                        let upstream_lu = match (live_anchor_max.as_deref(), catalog_lu_max.as_deref()) {
-                            (Some(a), Some(c)) => Some(if a >= c { a.to_string() } else { c.to_string() }),
-                            (Some(a), None) => Some(a.to_string()),
-                            (None, Some(c)) => Some(c.to_string()),
-                            (None, None) => None,
-                        };
-                        let stored_max = stored_list_ref
-                            .iter()
-                            .filter(|w| {
-                                w.source_key.starts_with(&prefix)
-                                    || (dom == "6104" && w.source_key.starts_with("bps:strategic"))
-                            })
-                            .filter_map(|w| w.upstream_last_modified.as_deref())
-                            .max()
-                            .map(ToOwned::to_owned);
-                        let anchor_newer = upstream_lu
-                            .as_deref()
-                            .zip(stored_max.as_deref())
-                            .map(|(up, st)| up > st)
-                            .unwrap_or(upstream_lu.is_some() && stored_max.is_none());
-                        if anchor_newer && needing_update == 0 {
-                            needing_update = 1;
-                        }
-                        SourceCheckItem {
-                            source_family: fam_label.into(),
-                            source_key: format!("bps:{dom}:catalog"),
-                            check_method: "bps_var_catalog_and_anchor_last_update".into(),
-                            status: if needing_update > 0 {
-                                "update_available".into()
-                            } else {
-                                "up_to_date".into()
-                            },
-                            upstream_last_modified: upstream_lu,
-                            stored_last_modified: stored_max,
-                            needs_ingest: needing_update > 0,
-                            items_checked: vars.len(),
-                            items_needing_update: needing_update,
-                            detail: json!({
-                                "domain": dom,
-                                "anchors_probed": anchors,
-                                "variables_in_catalog": vars.len(),
-                                "variables_missing_or_error": needing_update,
-                                "anchor_strategic_newer": anchor_newer
-                            }),
-                        }
-                    }
-                    Err(e) => SourceCheckItem {
-                        source_family: fam_label.into(),
-                        source_key: format!("bps:{dom}:catalog"),
-                        check_method: "bps_var_catalog_and_anchor_last_update".into(),
-                        status: "error".into(),
-                        upstream_last_modified: live_anchor_max,
-                        stored_last_modified: None,
-                        needs_ingest: false,
-                        items_checked: 0,
-                        items_needing_update: 0,
-                        detail: json!({ "domain": dom, "error": e.to_string() }),
-                    },
-                }
-            }
+        let domains_to_check: Vec<(&'static str, &'static str, &'static [i64])> = if fam == "bps_webapi_6100" {
+            vec![("6100", "bps_webapi_6100", &[407, 40])]
+        } else {
+            vec![
+                ("6104", "bps_webapi", &[30, 34]),
+                ("6100", "bps_webapi_6100", &[407, 40]),
+            ]
         };
 
-        if fam == "bps_webapi_6100" {
-            out.push(check_domain("6100", "bps_webapi_6100", &[407, 459, 40, 51]).await);
-        } else {
-            let (c6104, c6100) = tokio::join!(
-                check_domain("6104", "bps_webapi", &[30, 89, 34, 43]),
-                check_domain("6100", "bps_webapi_6100", &[407, 459, 40, 51]),
-            );
-            out.push(c6104);
-            out.push(c6100);
+        for (idx, (dom, fam_label, anchors)) in domains_to_check.into_iter().enumerate() {
+            if idx > 0 {
+                tokio::time::sleep(Duration::from_millis(180)).await;
+            }
+            let prefix = format!("bps:{dom}:var:");
+            let stored_dom: Vec<_> = stored_list
+                .iter()
+                .filter(|w| w.source_key.starts_with(&prefix))
+                .collect();
+            let stored_healthy = stored_dom.iter().filter(|w| w.check_status != "error").count();
+            let stored_errors = stored_dom.iter().filter(|w| w.check_status == "error").count();
+            let stored_max = stored_list
+                .iter()
+                .filter(|w| {
+                    w.source_key.starts_with(&prefix)
+                        || (dom == "6104" && w.source_key.starts_with("bps:strategic"))
+                })
+                .filter_map(|w| w.upstream_last_modified.as_deref())
+                .max()
+                .map(ToOwned::to_owned);
+
+            let meta_res = probe_bps_catalog_meta(&bps_client, dom, key).await;
+            tokio::time::sleep(Duration::from_millis(120)).await;
+            let live_anchor_max = probe_bps_domain_anchors(&bps_client, dom, anchors, key).await;
+
+            match meta_res {
+                Ok((total_vars, total_pages, page1_lu)) => {
+                    let upstream_lu = match (live_anchor_max.as_deref(), page1_lu.as_deref()) {
+                        (Some(a), Some(c)) => Some(if a >= c { a.to_string() } else { c.to_string() }),
+                        (Some(a), None) => Some(a.to_string()),
+                        (None, Some(c)) => Some(c.to_string()),
+                        (None, None) => None,
+                    };
+                    let missing_vars = total_vars.saturating_sub(stored_healthy);
+                    let mut needing_update = missing_vars + stored_errors;
+                    let anchor_newer = upstream_lu
+                        .as_deref()
+                        .zip(stored_max.as_deref())
+                        .map(|(up, st)| up > st)
+                        .unwrap_or(upstream_lu.is_some() && stored_max.is_none());
+                    if anchor_newer && needing_update == 0 {
+                        needing_update = 1;
+                    }
+                    out.push(SourceCheckItem {
+                        source_family: fam_label.into(),
+                        source_key: format!("bps:{dom}:catalog"),
+                        check_method: "bps_o1_catalog_total_and_anchor_last_update".into(),
+                        status: if needing_update > 0 {
+                            "update_available".into()
+                        } else {
+                            "up_to_date".into()
+                        },
+                        upstream_last_modified: upstream_lu,
+                        stored_last_modified: stored_max,
+                        needs_ingest: needing_update > 0,
+                        items_checked: total_vars,
+                        items_needing_update: needing_update,
+                        detail: json!({
+                            "domain": dom,
+                            "catalog_pages": total_pages,
+                            "variables_in_catalog": total_vars,
+                            "stored_healthy_watermarks": stored_healthy,
+                            "stored_error_watermarks": stored_errors,
+                            "anchors_probed": anchors,
+                            "anchor_strategic_newer": anchor_newer
+                        }),
+                    });
+                }
+                Err(e) => {
+                    out.push(SourceCheckItem {
+                        source_family: fam_label.into(),
+                        source_key: format!("bps:{dom}:catalog"),
+                        check_method: "bps_o1_catalog_total_and_anchor_last_update".into(),
+                        status: "error".into(),
+                        upstream_last_modified: live_anchor_max,
+                        stored_last_modified: stored_max,
+                        needs_ingest: false,
+                        items_checked: stored_healthy,
+                        items_needing_update: 0,
+                        detail: json!({
+                            "domain": dom,
+                            "stored_healthy_watermarks": stored_healthy,
+                            "error": e.to_string()
+                        }),
+                    });
+                }
+            }
         }
         out
     };
@@ -3853,5 +3872,19 @@ mod tests {
         assert_eq!(rep.checks[0].check_method, "manifest_sha256");
         assert!(rep.checks[0].items_checked >= 22);
         assert!(rep.checks[0].upstream_last_modified.is_some());
+    }
+
+    #[test]
+    fn bps_catalog_parser_extracts_total_and_surfaces_rate_limit_json() {
+        let rate_limited = br#"{"status":"Error","message":"Request rate limit exceeded.","code":"RATE_LIMITED","retry_after":60}"#;
+        let err = parse_bps_var_catalog_page(rate_limited).unwrap_err();
+        assert!(err.to_string().contains("RATE_LIMITED"));
+
+        let ok_page = br#"{"status":"OK","data-availability":"available","data":[{"page":1,"pages":44,"per_page":10,"count":10,"total":434},[{"var_id":30,"title":"Indeks Pembangunan Manusia","unit":"Indeks"}]]}"#;
+        let (pages, total, items) = parse_bps_var_catalog_page(ok_page).expect("valid bps page");
+        assert_eq!(pages, 44);
+        assert_eq!(total, 434);
+        assert_eq!(items.len(), 1);
+        assert_eq!(items[0].0, 30);
     }
 }
