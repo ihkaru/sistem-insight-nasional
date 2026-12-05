@@ -345,11 +345,11 @@ impl CentralStore {
                  )
                  SELECT
                    (SELECT COUNT(*) FROM flat) AS flat_series,
-                   (SELECT COALESCE(SUM(row_cnt), 0) FROM flat WHERE NOT all_flagged) AS unflagged_flat_rows,
+                   (SELECT COALESCE(SUM(row_cnt), 0)::bigint FROM flat WHERE NOT all_flagged) AS unflagged_flat_rows,
                    (SELECT COUNT(*) FROM bcast) AS bcast_slices,
                    (SELECT COUNT(*) FROM vec_lag WHERE sig = prev_sig AND (time_period::int - prev_yr::int) = 1) AS vec_copy_pairs,
                    (SELECT COUNT(*) FROM scale_brk) AS scale_brk_series,
-                   (SELECT COALESCE(SUM(jump_cnt), 0) FROM scale_brk WHERE NOT all_flagged) AS unflagged_scale_rows",
+                   (SELECT COALESCE(SUM(jump_cnt), 0)::bigint FROM scale_brk WHERE NOT all_flagged) AS unflagged_scale_rows",
             )
             .fetch_one(pool)
             .await
