@@ -4,8 +4,8 @@ use laravel::prelude::*;
 use serde::Deserialize;
 use serde_json::{Value, json};
 use sin_core::{
-    DeckReactionInput, EntityLinkInput, ExecutorFilter, GovernanceTier, QueryFilter, SinError,
-    SourceFormat, TodoQuery, query_todos,
+    DeckReactionInput, DiversityFocus, EntityLinkInput, ExecutorFilter, GovernanceTier,
+    QueryFilter, SinError, SourceFormat, TodoQuery, analyze_data_diversity, query_todos,
 };
 
 use crate::http::middleware::SinAuthConfig;
@@ -91,6 +91,13 @@ pub struct GeoQueryParams {
     pub tier: Option<String>,
     #[default = 100]
     pub limit: i64,
+}
+
+#[laravel::query]
+pub struct DiversityQueryParams {
+    pub focus: Option<String>,
+    #[default = true]
+    pub with_db: bool,
 }
 
 #[derive(Debug, Deserialize)]
@@ -492,6 +499,31 @@ pub async fn geo_list(
                 "geo_units": units,
             })),
         ),
+        Err(err) => sin_error_response(err),
+    }
+}
+
+/// GET /api/v1/diversity?focus=all|rpjmd|opd|dssd|desa|sources|db&with_db=true
+pub async fn diversity(
+    runtime: Inject<SinRuntime>,
+    Query(params): Query<DiversityQueryParams>,
+) -> ApiResponse {
+    let focus = params
+        .focus
+        .as_deref()
+        .map(DiversityFocus::parse)
+        .unwrap_or(DiversityFocus::All);
+    let db_snap = if params.with_db {
+        match runtime.store().await {
+            Ok(store) => store.database_diversity_snapshot().await.ok(),
+            Err(_) => None,
+        }
+    } else {
+        None
+    };
+
+    match analyze_data_diversity(&runtime.repo_root, focus, db_snap) {
+        Ok(report) => (StatusCode::OK, Json(json!(report))),
         Err(err) => sin_error_response(err),
     }
 }

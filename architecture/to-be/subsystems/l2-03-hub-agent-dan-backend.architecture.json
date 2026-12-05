@@ -51,7 +51,7 @@
       "unique-id": "sys-sin-cli",
       "node-type": "service",
       "name": "Rust Binary sin-cli Agent-Ready CLI",
-      "description": "CLI mandiri berbasis clap di atas sin-core (sin todo, sin ingest, sin query, sin trace, sin quality, sin schema) dengan --json, --fields, --dry-run, dan exit codes semantik."
+      "description": "CLI mandiri berbasis clap di atas sin-core (sin todo, sin ingest, sin query, sin trace, sin quality, sin diversity, sin search, sin graph, sin geo, sin config, sin schema) dengan --json, --fields, --dry-run, mode Remote API, dan exit codes semantik."
     },
     {
       "unique-id": "sys-sin-server",

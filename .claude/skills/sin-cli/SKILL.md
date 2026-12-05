@@ -92,8 +92,14 @@ sin geo list --parent geo-6104 --tier kecamatan --json
 sin trace <obs_id> --json
 ```
 
-### 6. Monitor Kualitas Proses Bisnis GSBPM & Indikator EPSS
+### 6. Audit Cepat Keragaman Data & Monitor Kualitas GSBPM/EPSS
 ```bash
+# Audit keragaman data (RPJMD, 23 OPD, DSSD, 67 Desa, sumber multimodal) untuk melihat apa yang belum maksimal
+sin diversity
+sin diversity --focus dssd --json
+sin diversity --with-db --json
+
+# Monitor kualitas proses bisnis GSBPM & kode EPSS
 sin quality --json
 sin quality --collector kab-6102-bps --epss 20302 --json
 ```
@@ -101,6 +107,7 @@ sin quality --collector kab-6102-bps --epss 20302 --json
 ### 7. Introspeksi Skema JSON (*Offline*)
 ```bash
 sin schema todo
+sin schema diversity
 sin schema query
 sin schema search
 sin schema graph
@@ -108,4 +115,4 @@ sin schema graph
 
 ## Referensi Tambahan (*Load on Demand*)
 - Rincian seluruh flag CLI, endpoint REST API `sin-server` (`laravel-rust`), worker/scheduler, dan tabel *exit codes*: baca [`references/cli-reference.md`](references/cli-reference.md).
-- Skema 11 tabel PostgreSQL 16 (`JSONB` + GIN index) dan relasi W3C PROV-O: baca [`references/postgres-schema.md`](references/postgres-schema.md).
+- Skema 15 tabel PostgreSQL 16 v2 (`JSONB` + GIN index, bitemporal, FTS, graf) dan relasi W3C PROV-O: baca [`references/postgres-schema.md`](references/postgres-schema.md).

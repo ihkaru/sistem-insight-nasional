@@ -125,11 +125,23 @@ async fn snapshot_ingest_query_jsonb_trace_quality_and_deck_reactions_work_on_po
     assert_eq!(trace["collector_entity_id"].as_str(), Some("kab-6102-bps"));
     assert!(trace["raw_artifact"]["sha256"].as_str().is_some());
 
-    // 4. Quality monitoring report
+    // 4. Quality monitoring & data diversity diagnostic report
     let quality_resp = app.get("/api/v1/quality").await;
     quality_resp.assert_ok();
     let quality: Value = quality_resp.json();
     assert!(quality["total_checks"].as_u64().unwrap_or(0) >= 1);
+
+    let div_resp = app.get("/api/v1/diversity?focus=all&with_db=true").await;
+    div_resp.assert_ok();
+    let div: Value = div_resp.json();
+    assert!(div["dimensions"].as_array().map(|a| a.len()).unwrap_or(0) >= 7);
+    assert_eq!(div["database"]["connected"].as_bool(), Some(true));
+    assert!(
+        div["database"]["total_observations_current"]
+            .as_i64()
+            .unwrap_or(0)
+            >= 900
+    );
 
     // 5. Slide 14 deck reactions (Coolify PostgreSQL persistence)
     app.post("/api/v1/deck/reactions")

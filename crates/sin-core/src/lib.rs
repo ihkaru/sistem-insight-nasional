@@ -1,8 +1,15 @@
+pub mod diversity;
 pub mod error;
 pub mod ingest;
 pub mod models;
 pub mod roadmap;
 pub mod store;
+
+pub use diversity::{
+    DatabaseDiversitySnapshot, DesaDiversitySummary, DimensionScore, DiversityFocus,
+    DiversityReport, DssdDiversitySummary, OpdDiversitySummary, RpjmdDiversitySummary,
+    SourceChannelRow, UnderutilizedGap, UrusanCoverageRow, analyze_data_diversity,
+};
 
 pub use error::{
     EXIT_DRIFT_OR_NOT_FOUND, EXIT_EXTERNAL_OR_IO, EXIT_OK, EXIT_POLICY_OR_GATE_BLOCKED,
@@ -186,6 +193,28 @@ mod tests {
         assert_eq!(obs[0].time_period, "2025");
         assert_eq!(obs[0].obs_status.as_deref(), Some("final"));
         assert_eq!(obs[1].obs_value, Some(49_470_000_000.0));
+    }
+
+    #[test]
+    fn data_diversity_audit_surfaces_real_gaps_cleanly() {
+        let repo_root = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .parent()
+            .unwrap()
+            .parent()
+            .unwrap();
+        let rep = analyze_data_diversity(repo_root, DiversityFocus::All, None).unwrap();
+        assert_eq!(rep.dimensions.len(), 7);
+        assert!(rep.overall_readiness_pct > 0.0 && rep.overall_readiness_pct <= 100.0);
+        assert!(!rep.underutilized_gaps.is_empty());
+        let rpjmd = rep.rpjmd.unwrap();
+        assert_eq!(rpjmd.total_indicators, 26);
+        assert_eq!(rpjmd.missing_snapshot_data_count, 21);
+        let opd = rep.opd.unwrap();
+        assert_eq!(opd.total_opds, 23);
+        assert_eq!(opd.lk01_missing_opds.len(), 4);
+        let desa = rep.desa.unwrap();
+        assert_eq!(desa.total_desa_kelurahan, 67);
+        assert_eq!(desa.desa_cantik_profiled, 4);
     }
 
     #[tokio::test]

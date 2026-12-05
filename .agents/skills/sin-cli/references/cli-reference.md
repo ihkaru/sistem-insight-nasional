@@ -47,6 +47,7 @@ Dijalankan dari satu binary `sin-server` (port default `8000`, siap di belakang 
 | `GET /api/v1/observations` | Kueri observasi SDMX+ bitemporal + konteks pakar + validasi | `indicator`, `area`, `tier`, `period`, `collector`, `dim_json` (JSONB `@>`), `as_of` (RFC3339), `include_history`, `limit` |
 | `GET /api/v1/trace/{obs_id}` | Silsilah W3C PROV-O utuh dari `obs_id` sampai pengumpul data & SHA-256 | path `obs_id` |
 | `GET /api/v1/quality` | Rapor kualitas validasi GSBPM & ringkasan per indikator EPSS | `collector`, `epss` |
+| `GET /api/v1/diversity` | Audit cepat keragaman data (RPJMD, 23 OPD, DSSD, 67 Desa, sumber multimodal, & metrik PostgreSQL live) | `focus` (`all\|rpjmd\|opd\|dssd\|desa\|sources\|db`), `with_db` |
 | `GET /api/v1/search` | Full-Text Search (`tsvector` GIN) lintas PDF/dokumen dan konteks pakar | `q`, `tier`, `limit` |
 | `GET /api/v1/graph` & `POST /api/v1/graph/links` | Telusuri & simpan tautan graf lintas entitas (APBD ↔ RPJMD ↔ OPD ↔ Desa ↔ EPSS) | `node` (`type:id`), `relation`, `limit` |
 | `GET /api/v1/geo` | Daftar hierarki wilayah temporal (`geo_units`: 1 prov, 1 kab, 9 kec, 67 desa) | `parent`, `tier`, `limit` |

@@ -10,10 +10,11 @@ use schemars::schema_for;
 use serde_json::{Value, json};
 use sin_core::ingest::{ingest_api, ingest_file, ingest_mempawah_snapshot};
 use sin_core::{
-    ApiIngestRequest, CentralStore, EXIT_OK, EntityLinkInput, ExecutorFilter, FileIngestRequest,
-    GeoUnitRecord, GovernanceTier, GraphQueryResult, IngestReport, ProvenanceTrace, QualityReport,
-    QueryFilter, QueryResult, SearchResult, SinError, SinResult, SourceFormat, TodoQuery,
-    TodoReport, mask_items, query_todos,
+    ApiIngestRequest, CentralStore, DiversityFocus, DiversityReport, EXIT_OK, EntityLinkInput,
+    ExecutorFilter, FileIngestRequest, GeoUnitRecord, GovernanceTier, GraphQueryResult,
+    IngestReport, ProvenanceTrace, QualityReport, QueryFilter, QueryResult, SearchResult,
+    SinError, SinResult, SourceFormat, TodoQuery, TodoReport, analyze_data_diversity, mask_items,
+    query_todos,
 };
 
 use crate::config::{
@@ -146,6 +147,16 @@ enum Commands {
         epss: Option<String>,
     },
 
+    /// Audit cepat keragaman data (RPJMD, 23 OPD, DSSD, 67 Desa, sumber multimodal, & DB live) untuk melihat apa yang belum maksimal.
+    Diversity {
+        /// Fokus audit: all | rpjmd | opd | dssd | desa | sources | db
+        #[arg(long, default_value = "all")]
+        focus: String,
+        /// Sertakan metrik live dari PostgreSQL 16 (observasi per tier, dokumen FTS, graf, & cek gagal).
+        #[arg(long)]
+        with_db: bool,
+    },
+
     /// Pencarian Full-Text (`tsvector` GIN) lintas dokumen PDF/Perda/SK/dosier dan konteks pakar.
     Search {
         query: String,
@@ -167,7 +178,7 @@ enum Commands {
         action: GeoCommands,
     },
 
-    /// Introspeksi JSON Schema offline untuk agen AI (todo | ingest | query | trace | quality | search | graph | geo).
+    /// Introspeksi JSON Schema offline untuk agen AI (todo | ingest | query | trace | quality | diversity | search | graph | geo).
     Schema {
         target: String,
     },
@@ -806,6 +817,24 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
             }
         },
 
+        Commands::Diversity { focus, with_db } => {
+            let parsed_focus = DiversityFocus::parse(&focus);
+            let want_db = with_db || matches!(parsed_focus, DiversityFocus::Db);
+            let report = match &remote {
+                Some(client) => client.diversity(parsed_focus, want_db).await?,
+                None => {
+                    let db_snap = if want_db {
+                        let store = CentralStore::connect(&eff.raw_database_url).await?;
+                        Some(store.database_diversity_snapshot().await?)
+                    } else {
+                        None
+                    };
+                    analyze_data_diversity(&repo_root, parsed_focus, db_snap)?
+                }
+            };
+            emit_output(&report, json_mode, print_diversity_human)?;
+        }
+
         Commands::Schema { target } => {
             let schema: Value = match target.to_ascii_lowercase().as_str() {
                 "todo" => serde_json::to_value(schema_for!(TodoReport))?,
@@ -813,12 +842,13 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                 "query" => serde_json::to_value(schema_for!(QueryResult))?,
                 "trace" => serde_json::to_value(schema_for!(ProvenanceTrace))?,
                 "quality" => serde_json::to_value(schema_for!(QualityReport))?,
+                "diversity" => serde_json::to_value(schema_for!(DiversityReport))?,
                 "search" => serde_json::to_value(schema_for!(SearchResult))?,
                 "graph" => serde_json::to_value(schema_for!(GraphQueryResult))?,
                 "geo" => serde_json::to_value(schema_for!(GeoUnitRecord))?,
                 other => {
                     return Err(SinError::Validation(format!(
-                        "schema `{other}` tidak dikenal (pilih: todo, ingest, query, trace, quality, search, graph, geo)"
+                        "schema `{other}` tidak dikenal (pilih: todo, ingest, query, trace, quality, diversity, search, graph, geo)"
                     )));
                 }
             };
@@ -1198,6 +1228,79 @@ fn print_quality_human(q: &QualityReport) {
             ep.rows_failed,
             ep.rows_checked
         );
+    }
+}
+
+fn progress_bar(pct: f64, width: usize) -> String {
+    let filled = ((pct / 100.0) * width as f64).round().clamp(0.0, width as f64) as usize;
+    format!("{}{}", "#".repeat(filled), "-".repeat(width - filled))
+}
+
+fn print_diversity_human(r: &DiversityReport) {
+    println!(
+        "=== AUDIT KERAGAMAN DATA & CELAH BELUM MAKSIMAL (focus={}, skor kesiapan={:.1}%) ===",
+        r.focus, r.overall_readiness_pct
+    );
+    println!();
+    println!("1. Ringkasan Cakupan per Dimensi:");
+    for d in &r.dimensions {
+        println!(
+            "  [{}] {:>5.1}% ({:>4}/{:<4}) | {:<43} | {}",
+            progress_bar(d.coverage_pct, 12),
+            d.coverage_pct,
+            d.covered,
+            d.total,
+            d.label,
+            d.highlight
+        );
+    }
+
+    println!();
+    println!(
+        "2. Prioritas Apa yang Belum Maksimal ({} temuan):",
+        r.underutilized_gaps.len()
+    );
+    for g in &r.underutilized_gaps {
+        println!(
+            "  [{}] {} — {}",
+            g.severity.to_ascii_uppercase(),
+            g.gap_id,
+            g.title
+        );
+        println!("      Detail : {}", g.detail);
+        println!("      Aksi   : {} [{}]", g.recommended_action, g.roadmap_refs.join(", "));
+    }
+
+    if let Some(dssd) = &r.dssd {
+        if !dssd.lowest_coverage_urusan.is_empty() {
+            println!();
+            println!("3. Urusan DSSD SIPD dengan Keterisian Terendah:");
+            for u in dssd.lowest_coverage_urusan.iter().take(6) {
+                println!(
+                    "  - {:<5} {:>5.1}% ({:>3}/{:<3}) {}",
+                    u.urusan_code, u.fill_pct, u.filled, u.total, u.urusan_name
+                );
+            }
+        }
+    }
+
+    if let Some(db) = &r.database {
+        println!();
+        println!(
+            "4. Status PostgreSQL 16 Live: {} obs aktif | {} dokumen FTS ({} chunk) | {} geo | {} graf | {} konteks",
+            db.total_observations_current,
+            db.total_knowledge_documents,
+            db.total_document_chunks,
+            db.total_geo_units,
+            db.total_entity_links,
+            db.total_expert_contexts
+        );
+        if !db.tiers_with_zero_observations.is_empty() {
+            println!(
+                "   Tingkatan 0 observasi: {}",
+                db.tiers_with_zero_observations.join(", ")
+            );
+        }
     }
 }
 

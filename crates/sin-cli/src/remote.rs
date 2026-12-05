@@ -2,9 +2,9 @@ use reqwest::{Client, RequestBuilder, StatusCode};
 use serde::de::DeserializeOwned;
 use serde_json::{Value, json};
 use sin_core::{
-    EntityLinkInput, EntityLinkRecord, GeoUnitRecord, GovernanceTier, GraphQueryResult,
-    ProvenanceTrace, QualityReport, QueryFilter, QueryResult, SearchResult, SinError, SinResult,
-    TodoQuery, TodoReport,
+    DiversityFocus, DiversityReport, EntityLinkInput, EntityLinkRecord, GeoUnitRecord,
+    GovernanceTier, GraphQueryResult, ProvenanceTrace, QualityReport, QueryFilter, QueryResult,
+    SearchResult, SinError, SinResult, TodoQuery, TodoReport,
 };
 
 /// Lightweight HTTP+JSON client allowing `sin` CLI to operate seamlessly against a remote `sin-server`
@@ -223,6 +223,19 @@ impl RemoteClient {
             .cloned()
             .unwrap_or_else(|| Value::Array(Vec::new()));
         Ok(serde_json::from_value(arr)?)
+    }
+
+    pub async fn diversity(
+        &self,
+        focus: DiversityFocus,
+        with_db: bool,
+    ) -> SinResult<DiversityReport> {
+        let url = format!("{}/api/v1/diversity", self.base_url);
+        let params = vec![
+            ("focus", focus.as_str().to_string()),
+            ("with_db", with_db.to_string()),
+        ];
+        self.send_json(self.http.get(&url).query(&params)).await
     }
 
     pub async fn ping(&self) -> SinResult<Value> {

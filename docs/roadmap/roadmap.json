@@ -5,8 +5,8 @@
   "source_policy": "Single Source of Truth terstruktur untuk sin-core, sin-cli (Agent-Ready CLI), dan sin-server (laravel/rust-framework); diselaraskan dengan docs/roadmap/phases/*.md dan kalender-tenggat.json.",
   "summary": {
     "total_items": 103,
-    "done": 32,
-    "todo": 63,
+    "done": 33,
+    "todo": 62,
     "deferred": 8,
     "by_executor": {
       "human_only": 22,
@@ -1326,7 +1326,7 @@
       "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
       "executor": "agent_only",
       "executor_label": "AGENT - Cepat",
-      "status": "todo",
+      "status": "done",
       "on_demand": false,
       "priority_tier": "P2-terjadwal",
       "human_roles": [],
@@ -1338,7 +1338,7 @@
       "title": "Kontrak Pengukuran Dampak (Outcome Attribution Matrix)",
       "description": "Kontrak Pengukuran Dampak (Outcome Attribution Matrix):** Susun dokumen kontrak yang mengaitkan setiap keluaran Insight Engine dengan dampak kesejahteraan mikro serta alat ukur cermin/efek samping resmi: 26 Target RPJMD 2025–2029, IPS EPSS (fokus pemulihan `30302`, `20501`, `20502`, `20302`), TPSS SPESIAL (`99,09`), dan keterisian DSSD SIPD.",
       "next_actions": [
-        "Eksekusi PH-0022B sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
+        "Gunakan 10-kontrak-pengukuran-dampak-outcome-attribution.md & `sin diversity --with-db` untuk meninjau capaian tiap kuartal"
       ]
     },
     {

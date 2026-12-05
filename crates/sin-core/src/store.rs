@@ -7,6 +7,7 @@ use sqlx::postgres::PgPoolOptions;
 use sqlx::{PgPool, Row};
 use uuid::Uuid;
 
+use crate::diversity::DatabaseDiversitySnapshot;
 use crate::error::{SinError, SinResult};
 use crate::models::{
     ActorRecord, BatchUpsertStats, DataClassification, DeckReactionInput, DeckReactionRecord,
@@ -1840,6 +1841,118 @@ impl CentralStore {
             });
         }
         Ok(out)
+    }
+
+    /// Aggregate live PostgreSQL 16 diversity metrics across all 6 governance tiers,
+    /// formats, FTS documents, geo units, entity graph, expert contexts, and failed GSBPM checks.
+    pub async fn database_diversity_snapshot(&self) -> SinResult<DatabaseDiversitySnapshot> {
+        let total_observations_current: i64 = sqlx::query_scalar(
+            "SELECT COUNT(*) FROM observations WHERE is_current = TRUE",
+        )
+        .fetch_one(&self.pool)
+        .await?;
+        let total_observations_all_revisions: i64 =
+            sqlx::query_scalar("SELECT COUNT(*) FROM observations")
+                .fetch_one(&self.pool)
+                .await?;
+        let total_raw_artifacts: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM raw_artifacts")
+            .fetch_one(&self.pool)
+            .await?;
+        let total_knowledge_documents: i64 =
+            sqlx::query_scalar("SELECT COUNT(*) FROM knowledge_documents")
+                .fetch_one(&self.pool)
+                .await?;
+        let total_document_chunks: i64 =
+            sqlx::query_scalar("SELECT COUNT(*) FROM document_chunks")
+                .fetch_one(&self.pool)
+                .await?;
+        let total_geo_units: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM geo_units")
+            .fetch_one(&self.pool)
+            .await?;
+        let total_entity_links: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM entity_links")
+            .fetch_one(&self.pool)
+            .await?;
+        let total_expert_contexts: i64 =
+            sqlx::query_scalar("SELECT COUNT(*) FROM expert_contexts")
+                .fetch_one(&self.pool)
+                .await?;
+
+        let mut observations_by_tier = BTreeMap::new();
+        for r in sqlx::query(
+            "SELECT ref_area_tier, COUNT(*) AS cnt FROM observations WHERE is_current = TRUE GROUP BY ref_area_tier",
+        )
+        .fetch_all(&self.pool)
+        .await?
+        {
+            let k: String = r.try_get("ref_area_tier")?;
+            let v: i64 = r.try_get("cnt")?;
+            observations_by_tier.insert(k, v);
+        }
+
+        let mut observations_by_status = BTreeMap::new();
+        for r in sqlx::query(
+            "SELECT obs_status, COUNT(*) AS cnt FROM observations WHERE is_current = TRUE GROUP BY obs_status",
+        )
+        .fetch_all(&self.pool)
+        .await?
+        {
+            let k: String = r.try_get("obs_status")?;
+            let v: i64 = r.try_get("cnt")?;
+            observations_by_status.insert(k, v);
+        }
+
+        let mut artifacts_by_format = BTreeMap::new();
+        for r in sqlx::query(
+            "SELECT source_format, COUNT(*) AS cnt FROM raw_artifacts GROUP BY source_format",
+        )
+        .fetch_all(&self.pool)
+        .await?
+        {
+            let k: String = r.try_get("source_format")?;
+            let v: i64 = r.try_get("cnt")?;
+            artifacts_by_format.insert(k, v);
+        }
+
+        let mut geo_units_by_tier = BTreeMap::new();
+        for r in sqlx::query("SELECT tier, COUNT(*) AS cnt FROM geo_units GROUP BY tier")
+            .fetch_all(&self.pool)
+            .await?
+        {
+            let k: String = r.try_get("tier")?;
+            let v: i64 = r.try_get("cnt")?;
+            geo_units_by_tier.insert(k, v);
+        }
+
+        let failed_validation_rules: Vec<String> = sqlx::query_scalar(
+            "SELECT DISTINCT rule_name FROM validation_checks WHERE passed = FALSE ORDER BY rule_name",
+        )
+        .fetch_all(&self.pool)
+        .await?;
+
+        let all_tiers = ["desa", "kecamatan", "opd", "kabkot", "provinsi", "nasional"];
+        let tiers_with_zero_observations: Vec<String> = all_tiers
+            .iter()
+            .filter(|t| *observations_by_tier.get(**t).unwrap_or(&0) == 0)
+            .map(|t| (*t).to_string())
+            .collect();
+
+        Ok(DatabaseDiversitySnapshot {
+            connected: true,
+            total_observations_current,
+            total_observations_all_revisions,
+            total_raw_artifacts,
+            total_knowledge_documents,
+            total_document_chunks,
+            total_geo_units,
+            total_entity_links,
+            total_expert_contexts,
+            observations_by_tier,
+            observations_by_status,
+            artifacts_by_format,
+            geo_units_by_tier,
+            failed_validation_rules,
+            tiers_with_zero_observations,
+        })
     }
 }
 
