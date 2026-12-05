@@ -2,8 +2,9 @@ use reqwest::{Client, RequestBuilder, StatusCode};
 use serde::de::DeserializeOwned;
 use serde_json::{Value, json};
 use sin_core::{
-    ProvenanceTrace, QualityReport, QueryFilter, QueryResult, SinError, SinResult, TodoQuery,
-    TodoReport,
+    EntityLinkInput, EntityLinkRecord, GeoUnitRecord, GovernanceTier, GraphQueryResult,
+    ProvenanceTrace, QualityReport, QueryFilter, QueryResult, SearchResult, SinError, SinResult,
+    TodoQuery, TodoReport,
 };
 
 /// Lightweight HTTP+JSON client allowing `sin` CLI to operate seamlessly against a remote `sin-server`
@@ -131,6 +132,12 @@ impl RemoteClient {
         if let Some(v) = &filter.dimension_filter {
             params.push(("dim_json", serde_json::to_string(v)?));
         }
+        if let Some(v) = &filter.as_of {
+            params.push(("as_of", v.clone()));
+        }
+        if filter.include_history {
+            params.push(("include_history", "true".to_string()));
+        }
         self.send_json(self.http.get(&url).query(&params)).await
     }
 
@@ -158,6 +165,64 @@ impl RemoteClient {
     pub async fn dispatch_ingest(&self, payload: &Value) -> SinResult<Value> {
         let url = format!("{}/api/v1/ingest/dispatch", self.base_url);
         self.send_json(self.http.post(&url).json(payload)).await
+    }
+
+    pub async fn search_knowledge(
+        &self,
+        query: &str,
+        tier: Option<GovernanceTier>,
+        limit: i64,
+    ) -> SinResult<SearchResult> {
+        let url = format!("{}/api/v1/search", self.base_url);
+        let mut params = vec![("q", query.to_string()), ("limit", limit.to_string())];
+        if let Some(t) = tier {
+            params.push(("tier", t.as_str().to_string()));
+        }
+        self.send_json(self.http.get(&url).query(&params)).await
+    }
+
+    pub async fn query_graph(
+        &self,
+        node: Option<&str>,
+        relation: Option<&str>,
+        limit: i64,
+    ) -> SinResult<GraphQueryResult> {
+        let url = format!("{}/api/v1/graph", self.base_url);
+        let mut params = vec![("limit", limit.to_string())];
+        if let Some(n) = node {
+            params.push(("node", n.to_string()));
+        }
+        if let Some(r) = relation {
+            params.push(("relation", r.to_string()));
+        }
+        self.send_json(self.http.get(&url).query(&params)).await
+    }
+
+    pub async fn create_graph_link(&self, input: &EntityLinkInput) -> SinResult<EntityLinkRecord> {
+        let url = format!("{}/api/v1/graph/links", self.base_url);
+        self.send_json(self.http.post(&url).json(input)).await
+    }
+
+    pub async fn list_geo_units(
+        &self,
+        parent: Option<&str>,
+        tier: Option<GovernanceTier>,
+        limit: i64,
+    ) -> SinResult<Vec<GeoUnitRecord>> {
+        let url = format!("{}/api/v1/geo", self.base_url);
+        let mut params = vec![("limit", limit.to_string())];
+        if let Some(p) = parent {
+            params.push(("parent", p.to_string()));
+        }
+        if let Some(t) = tier {
+            params.push(("tier", t.as_str().to_string()));
+        }
+        let resp: Value = self.send_json(self.http.get(&url).query(&params)).await?;
+        let arr = resp
+            .get("geo_units")
+            .cloned()
+            .unwrap_or_else(|| Value::Array(Vec::new()));
+        Ok(serde_json::from_value(arr)?)
     }
 
     pub async fn ping(&self) -> SinResult<Value> {

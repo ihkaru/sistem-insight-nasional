@@ -10,8 +10,9 @@ use sha2::{Digest, Sha256};
 
 use crate::error::{SinError, SinResult};
 use crate::models::{
-    DataClassification, ExpertContextInput, GovernanceTier, ObservationInput, SourceFormat,
-    StatisticalActivityInput, ValidationCheckInput, assert_no_bnba_or_secret,
+    DataClassification, DocumentChunkInput, EntityLinkInput, ExpertContextInput, GovernanceTier,
+    KnowledgeDocumentInput, ObservationInput, SourceFormat, StatisticalActivityInput,
+    ValidationCheckInput, assert_no_bnba_or_secret,
 };
 use crate::store::CentralStore;
 
@@ -57,7 +58,17 @@ pub struct IngestReport {
     pub artifact_id: Option<String>,
     pub run_id: Option<String>,
     pub observations_parsed: usize,
+    #[serde(default)]
+    pub observations_inserted: usize,
+    #[serde(default)]
+    pub observations_revised: usize,
+    #[serde(default)]
+    pub observations_unchanged: usize,
     pub observations_rejected: usize,
+    #[serde(default)]
+    pub documents_stored: usize,
+    #[serde(default)]
+    pub chunks_stored: usize,
     pub sample_obs_ids: Vec<String>,
     pub validation_checks: Vec<ValidationCheckInput>,
     pub next_actions: Vec<String>,
@@ -92,7 +103,8 @@ pub async fn ingest_file(
     let (observations, rejected, checks, meta) = match format {
         SourceFormat::Csv => parse_csv_bytes(&bytes, req)?,
         SourceFormat::Excel => parse_excel_file(path, req)?,
-        SourceFormat::Pdf => parse_pdf_bytes(&bytes, req)?,
+        SourceFormat::Pdf => parse_pdf_bytes(&bytes, path, req)?,
+        SourceFormat::TextDoc => parse_text_doc_bytes(&bytes, req)?,
         SourceFormat::ApiJson | SourceFormat::GeoJson | SourceFormat::Sdmx => {
             parse_json_bytes(&bytes, req)?
         }
@@ -121,7 +133,12 @@ pub async fn ingest_file(
             artifact_id: None,
             run_id: None,
             observations_parsed: observations.len(),
+            observations_inserted: 0,
+            observations_revised: 0,
+            observations_unchanged: 0,
             observations_rejected: rejected,
+            documents_stored: 0,
+            chunks_stored: 0,
             sample_obs_ids: Vec::new(),
             validation_checks: checks,
             next_actions: vec![
@@ -173,15 +190,74 @@ pub async fn ingest_file(
         )
         .await?;
 
-    let obs_ids = store.insert_observations(&run.run_id, &observations).await?;
+    let stats = store
+        .upsert_observations_bitemporal(&run.run_id, &observations)
+        .await?;
+    let mut documents_stored = 0usize;
+    let mut chunks_stored = 0usize;
+
+    // For PDF and Markdown/Text documents, index full-text searchable chunks directly in `knowledge_documents` + `document_chunks` (GIN tsvector).
+    if format == SourceFormat::Pdf || format == SourceFormat::TextDoc {
+        let chunks: Vec<DocumentChunkInput> = observations
+            .iter()
+            .enumerate()
+            .filter_map(|(idx, obs)| {
+                let text = obs.obs_value_text.as_deref()?.trim();
+                if text.is_empty() {
+                    return None;
+                }
+                let page_num = obs
+                    .dimensions
+                    .get("page")
+                    .or_else(|| obs.dimensions.get("chunk"))
+                    .and_then(Value::as_i64)
+                    .map(|p| p as i32);
+                Some(DocumentChunkInput {
+                    chunk_index: idx as i32,
+                    page_number: page_num,
+                    section_heading: Some(obs.indicator_name.clone()),
+                    content: text.to_string(),
+                    metadata: json!({ "source_uri": req.path }),
+                })
+            })
+            .collect();
+        if !chunks.is_empty() {
+            let doc_rec = store
+                .store_knowledge_document(
+                    &KnowledgeDocumentInput {
+                        artifact_id: artifact.artifact_id.clone(),
+                        collector_entity_id: req.collector_entity_id.clone(),
+                        title: req.activity_name.clone(),
+                        doc_type: format.as_str().to_string(),
+                        tier: req.tier,
+                        ref_area_code: Some(req.ref_area_code.clone()),
+                        published_date: Some(now[..10].to_string()),
+                        classification: DataClassification::Terbuka,
+                        source_uri: req.path.clone(),
+                        sha256: sha256.clone(),
+                        metadata: meta.clone(),
+                    },
+                    &chunks,
+                )
+                .await?;
+            documents_stored = 1;
+            chunks_stored = doc_rec.chunks_stored;
+        }
+    }
+
     for chk in &checks {
         store.record_validation_check(&run.run_id, chk).await?;
     }
     store
-        .finish_ingestion_run(&run.run_id, "completed", obs_ids.len() as i64, rejected as i64)
+        .finish_ingestion_run(
+            &run.run_id,
+            "completed",
+            (stats.inserted + stats.revised) as i64,
+            rejected as i64,
+        )
         .await?;
 
-    let sample_obs_ids: Vec<String> = obs_ids.into_iter().take(5).collect();
+    let sample_obs_ids: Vec<String> = stats.obs_ids.into_iter().take(5).collect();
     let mut next_actions = vec![format!(
         "Periksa kualitas hasil ingest: sin quality --collector {} --json",
         req.collector_entity_id
@@ -190,6 +266,11 @@ pub async fn ingest_file(
         next_actions.push(format!(
             "Telusuri sumber sampai pengumpul data: sin trace {first_id} --json"
         ));
+    }
+    if documents_stored > 0 {
+        next_actions.push(
+            "Cari isi dokumen dengan Full-Text Search PostgreSQL: sin search \"<kata kunci>\" --json".into(),
+        );
     }
 
     Ok(IngestReport {
@@ -203,7 +284,12 @@ pub async fn ingest_file(
         artifact_id: Some(artifact.artifact_id),
         run_id: Some(run.run_id),
         observations_parsed: observations.len(),
+        observations_inserted: stats.inserted,
+        observations_revised: stats.revised,
+        observations_unchanged: stats.unchanged,
         observations_rejected: rejected,
+        documents_stored,
+        chunks_stored,
         sample_obs_ids,
         validation_checks: checks,
         next_actions,
@@ -265,6 +351,12 @@ pub async fn ingest_api(
                     obs_value: extract_first_number(item),
                     obs_value_text: None,
                     unit: req.unit.clone(),
+                    obs_status: None,
+                    rse_pct: None,
+                    ci_lower: None,
+                    ci_upper: None,
+                    sample_n: None,
+                    reliability_grade: None,
                     dimensions: json!({ "row_index": idx, "payload": item }),
                     attributes: json!({ "source_type": "public_api" }),
                 });
@@ -280,6 +372,12 @@ pub async fn ingest_api(
                 obs_value: extract_first_number(&cleaned),
                 obs_value_text: Some(format!("json_object_keys={}", map.len())),
                 unit: req.unit.clone(),
+                obs_status: None,
+                rse_pct: None,
+                ci_lower: None,
+                ci_upper: None,
+                sample_n: None,
+                reliability_grade: None,
                 dimensions: json!({ "top_level_keys": map.keys().collect::<Vec<_>>() }),
                 attributes: json!({ "source_type": "public_api" }),
             });
@@ -309,7 +407,12 @@ pub async fn ingest_api(
             artifact_id: None,
             run_id: None,
             observations_parsed: observations.len(),
+            observations_inserted: 0,
+            observations_revised: 0,
+            observations_unchanged: 0,
             observations_rejected: 0,
+            documents_stored: 0,
+            chunks_stored: 0,
             sample_obs_ids: Vec::new(),
             validation_checks: checks,
             next_actions: vec!["Jalankan ulang tanpa `--dry-run` untuk menyimpan hasil API".into()],
@@ -357,12 +460,19 @@ pub async fn ingest_api(
             option_env!("SIN_GIT_COMMIT"),
         )
         .await?;
-    let obs_ids = store.insert_observations(&run.run_id, &observations).await?;
+    let stats = store
+        .upsert_observations_bitemporal(&run.run_id, &observations)
+        .await?;
     for chk in &checks {
         store.record_validation_check(&run.run_id, chk).await?;
     }
     store
-        .finish_ingestion_run(&run.run_id, "completed", obs_ids.len() as i64, 0)
+        .finish_ingestion_run(
+            &run.run_id,
+            "completed",
+            (stats.inserted + stats.revised) as i64,
+            0,
+        )
         .await?;
 
     Ok(IngestReport {
@@ -376,8 +486,13 @@ pub async fn ingest_api(
         artifact_id: Some(artifact.artifact_id),
         run_id: Some(run.run_id),
         observations_parsed: observations.len(),
+        observations_inserted: stats.inserted,
+        observations_revised: stats.revised,
+        observations_unchanged: stats.unchanged,
         observations_rejected: 0,
-        sample_obs_ids: obs_ids.into_iter().take(5).collect(),
+        documents_stored: 0,
+        chunks_stored: 0,
+        sample_obs_ids: stats.obs_ids.into_iter().take(5).collect(),
         validation_checks: checks,
         next_actions: vec![format!(
             "Query data API yang baru masuk: sin query --indicator {} --json",
@@ -461,6 +576,12 @@ pub async fn ingest_mempawah_snapshot(
                                 obs_value: Some(num),
                                 obs_value_text: None,
                                 unit: unit.to_string(),
+                                obs_status: None,
+                                rse_pct: None,
+                                ci_lower: None,
+                                ci_upper: None,
+                                sample_n: None,
+                                reliability_grade: None,
                                 dimensions: json!({
                                     "source_channel": "webapi_bps",
                                     "row_key": row_key,
@@ -522,6 +643,12 @@ pub async fn ingest_mempawah_snapshot(
                 },
                 obs_value_text: Some(slug.to_string()),
                 unit: "tahun".into(),
+                obs_status: None,
+                rse_pct: None,
+                ci_lower: None,
+                ci_upper: None,
+                sample_n: None,
+                reliability_grade: None,
                 dimensions: json!({
                     "organization": org,
                     "dataset_slug": slug,
@@ -581,7 +708,12 @@ pub async fn ingest_mempawah_snapshot(
             artifact_id: None,
             run_id: None,
             observations_parsed: observations.len(),
+            observations_inserted: 0,
+            observations_revised: 0,
+            observations_unchanged: 0,
             observations_rejected: 0,
+            documents_stored: 0,
+            chunks_stored: 0,
             sample_obs_ids: Vec::new(),
             validation_checks: checks,
             next_actions: vec![
@@ -596,6 +728,7 @@ pub async fn ingest_mempawah_snapshot(
         )
     })?;
     store.seed_actors_from_registry(repo_root).await?;
+    let _ = store.seed_mempawah_geo_units(repo_root).await;
     store
         .upsert_activity(&StatisticalActivityInput {
             activity_id: "act-mempawah-snapshot-publik".into(),
@@ -633,13 +766,47 @@ pub async fn ingest_mempawah_snapshot(
         )
         .await?;
 
-    let obs_ids = store.insert_observations(&run.run_id, &observations).await?;
+    let stats = store
+        .upsert_observations_bitemporal(&run.run_id, &observations)
+        .await?;
     for chk in &checks {
         store.record_validation_check(&run.run_id, chk).await?;
     }
     store
-        .finish_ingestion_run(&run.run_id, "completed", obs_ids.len() as i64, 0)
+        .finish_ingestion_run(
+            &run.run_id,
+            "completed",
+            (stats.inserted + stats.revised) as i64,
+            0,
+        )
         .await?;
+
+    // Seed baseline cross-entity links (indicator <-> geo <-> OPD <-> EPSS)
+    let baseline_links = [
+        ("indicator", "bps.tpt", "measured_for", "geo", "geo-6104", "data-publik"),
+        ("indicator", "bps.miskin", "measured_for", "geo", "geo-6104", "data-publik"),
+        ("indicator", "bps.tpt", "policy_partner", "actor", "kab-6102-disperindagnaker", "dokumen-lokal"),
+        ("epss", "20302", "evaluated_on_locus", "actor", "kab-6102-bpkad", "dokumen-lokal"),
+        ("epss", "20201", "evaluated_on_locus", "actor", "kab-6102-bpkad", "dokumen-lokal"),
+        ("epss", "20302", "evaluated_on_locus", "actor", "kab-6102-dpmptsp", "dokumen-lokal"),
+    ];
+    for (st, sid, rel, tt, tid, ev) in baseline_links {
+        let _ = store
+            .upsert_entity_link(&EntityLinkInput {
+                source_type: st.into(),
+                source_id: sid.into(),
+                relation_type: rel.into(),
+                target_type: tt.into(),
+                target_id: tid.into(),
+                weight: Some(1.0),
+                valid_from: Some("2026-01-01".into()),
+                valid_to: None,
+                evidence_label: ev.into(),
+                source_ref: Some(snapshot_rel.to_string()),
+                metadata: json!({ "seeded_by": "ingest_mempawah_snapshot" }),
+            })
+            .await;
+    }
 
     // Pair baseline expert contexts so queries immediately carry methodology guardrails!
     store
@@ -666,9 +833,10 @@ pub async fn ingest_mempawah_snapshot(
         })
         .await?;
 
-    let sample_obs_ids: Vec<String> = obs_ids.into_iter().take(5).collect();
+    let sample_obs_ids: Vec<String> = stats.obs_ids.into_iter().take(5).collect();
     let mut next_actions = vec![
         "Query data berpasangan konteks: sin query --indicator bps.tpt --area 6104 --json".into(),
+        "Telusur graf relasi indikator/OPD/EPSS: sin graph query --node geo:geo-6104 --json".into(),
         "Pantau kualitas GSBPM/EPSS: sin quality --json".into(),
     ];
     if let Some(first) = sample_obs_ids.first() {
@@ -686,7 +854,12 @@ pub async fn ingest_mempawah_snapshot(
         artifact_id: Some(artifact.artifact_id),
         run_id: Some(run.run_id),
         observations_parsed: observations.len(),
+        observations_inserted: stats.inserted,
+        observations_revised: stats.revised,
+        observations_unchanged: stats.unchanged,
         observations_rejected: 0,
+        documents_stored: 0,
+        chunks_stored: 0,
         sample_obs_ids,
         validation_checks: checks,
         next_actions,
@@ -773,6 +946,12 @@ fn parse_csv_bytes(
             obs_value: first_num,
             obs_value_text: None,
             unit: req.default_unit.clone(),
+            obs_status: None,
+            rse_pct: None,
+            ci_lower: None,
+            ci_upper: None,
+            sample_n: None,
+            reliability_grade: None,
             dimensions: Value::Object(dim_map),
             attributes: json!({ "delimiter": (delimiter as char).to_string() }),
         });
@@ -874,6 +1053,12 @@ fn parse_excel_file(
                 obs_value: first_num,
                 obs_value_text: None,
                 unit: req.default_unit.clone(),
+                obs_status: None,
+                rse_pct: None,
+                ci_lower: None,
+                ci_upper: None,
+                sample_n: None,
+                reliability_grade: None,
                 dimensions: Value::Object(dim_map),
                 attributes: json!({ "sheet": sheet }),
             });
@@ -900,6 +1085,7 @@ fn parse_excel_file(
 
 fn parse_pdf_bytes(
     bytes: &[u8],
+    path: &Path,
     req: &FileIngestRequest,
 ) -> SinResult<(Vec<ObservationInput>, usize, Vec<ValidationCheckInput>, Value)> {
     let doc = PdfDocument::load_mem(bytes).map_err(|e| SinError::Parse {
@@ -924,7 +1110,7 @@ fn parse_pdf_bytes(
         if extracted.is_empty() {
             empty_pages += 1;
         }
-        let preview: String = extracted.chars().take(1500).collect();
+        let preview: String = extracted.chars().take(2000).collect();
         observations.push(ObservationInput {
             indicator_id: format!("{}.pdf_page", req.indicator_prefix),
             indicator_name: format!("{} — Halaman {pnum}", req.activity_name),
@@ -934,22 +1120,42 @@ fn parse_pdf_bytes(
             obs_value: Some(extracted.len() as f64),
             obs_value_text: Some(preview),
             unit: "karakter".into(),
+            obs_status: None,
+            rse_pct: None,
+            ci_lower: None,
+            ci_upper: None,
+            sample_n: None,
+            reliability_grade: None,
             dimensions: json!({ "page": pnum, "total_pages": page_count }),
             attributes: json!({ "needs_ocr": extracted.is_empty() }),
         });
     }
 
+    // Auto-fallback for scanned PDFs: check companion OCR/extracted text (`<stem>.txt` or `../extracted/<stem>.txt`).
+    let mut companion_used: Option<String> = None;
+    if page_count > 0 && empty_pages == page_count
+        && let Some((comp_path, comp_text)) = find_companion_extracted_text(path)
+    {
+        let (comp_obs, _, _, _) = parse_text_doc_bytes(comp_text.as_bytes(), req)?;
+        if !comp_obs.is_empty() {
+            observations = comp_obs;
+            companion_used = Some(comp_path.to_string_lossy().to_string());
+        }
+    }
+
+    let has_text = (page_count > 0 && empty_pages < page_count) || companion_used.is_some();
     let checks = vec![ValidationCheckInput {
         gsbpm_phase: "4.3 Run Collection / Extract".into(),
         epss_indicator_code: Some("20201".into()),
         rule_name: "pdf_text_layer_check".into(),
-        passed: page_count > 0 && empty_pages < page_count,
+        passed: has_text,
         rows_checked: page_count,
-        rows_failed: empty_pages,
+        rows_failed: if companion_used.is_some() { 0 } else { empty_pages },
         detail: json!({
             "page_count": page_count,
             "pages_without_text_layer": empty_pages,
-            "ocr_recommended": empty_pages == page_count
+            "companion_extracted_used": companion_used,
+            "ocr_recommended": !has_text
         }),
     }];
 
@@ -957,8 +1163,112 @@ fn parse_pdf_bytes(
         observations,
         0,
         checks,
-        json!({ "page_count": page_count, "empty_pages": empty_pages }),
+        json!({
+            "page_count": page_count,
+            "empty_pages": empty_pages,
+            "companion_extracted_used": companion_used
+        }),
     ))
+}
+
+fn find_companion_extracted_text(pdf_path: &Path) -> Option<(std::path::PathBuf, String)> {
+    let stem = pdf_path.file_stem()?.to_str()?;
+    let parent = pdf_path.parent()?;
+    let mut candidates = vec![
+        parent.join(format!("{stem}.txt")),
+        parent.join(format!("{stem}.md")),
+    ];
+    if let Some(grand) = parent.parent() {
+        candidates.push(grand.join("extracted").join(format!("{stem}.txt")));
+        candidates.push(grand.join("extracted").join(format!("{stem}.md")));
+    }
+    for c in candidates {
+        if c.is_file()
+            && let Ok(text) = std::fs::read_to_string(&c)
+            && !text.trim().is_empty()
+        {
+            return Some((c, text));
+        }
+    }
+    None
+}
+
+fn parse_text_doc_bytes(
+    bytes: &[u8],
+    req: &FileIngestRequest,
+) -> SinResult<(Vec<ObservationInput>, usize, Vec<ValidationCheckInput>, Value)> {
+    let full = String::from_utf8_lossy(bytes).trim().to_string();
+    let year_now = Utc::now().format("%Y").to_string();
+    let mut observations = Vec::new();
+
+    // Split cleanly into ~1400-char chunks along paragraph/line boundaries for PostgreSQL tsvector search.
+    let mut current = String::new();
+    let mut chunk_idx = 0usize;
+    for para in full.split("\n\n") {
+        let trimmed = para.trim();
+        if trimmed.is_empty() {
+            continue;
+        }
+        if !current.is_empty() && current.len() + trimmed.len() + 2 > 1400 {
+            chunk_idx += 1;
+            observations.push(ObservationInput {
+                indicator_id: format!("{}.doc_chunk", req.indicator_prefix),
+                indicator_name: format!("{} — Bagian {chunk_idx}", req.activity_name),
+                ref_area_code: req.ref_area_code.clone(),
+                ref_area_tier: req.tier,
+                time_period: year_now.clone(),
+                obs_value: Some(current.len() as f64),
+                obs_value_text: Some(current.clone()),
+                unit: "karakter".into(),
+                obs_status: None,
+                rse_pct: None,
+                ci_lower: None,
+                ci_upper: None,
+                sample_n: None,
+                reliability_grade: None,
+                dimensions: json!({ "chunk": chunk_idx }),
+                attributes: json!({ "format": "text_doc" }),
+            });
+            current.clear();
+        }
+        if !current.is_empty() {
+            current.push_str("\n\n");
+        }
+        current.push_str(trimmed);
+    }
+    if !current.is_empty() {
+        chunk_idx += 1;
+        observations.push(ObservationInput {
+            indicator_id: format!("{}.doc_chunk", req.indicator_prefix),
+            indicator_name: format!("{} — Bagian {chunk_idx}", req.activity_name),
+            ref_area_code: req.ref_area_code.clone(),
+            ref_area_tier: req.tier,
+            time_period: year_now,
+            obs_value: Some(current.len() as f64),
+            obs_value_text: Some(current),
+            unit: "karakter".into(),
+            obs_status: None,
+            rse_pct: None,
+            ci_lower: None,
+            ci_upper: None,
+            sample_n: None,
+            reliability_grade: None,
+            dimensions: json!({ "chunk": chunk_idx }),
+            attributes: json!({ "format": "text_doc" }),
+        });
+    }
+
+    let count = observations.len();
+    let checks = vec![ValidationCheckInput {
+        gsbpm_phase: "4.3 Run Collection / Extract".into(),
+        epss_indicator_code: Some("20201".into()),
+        rule_name: "text_document_non_empty".into(),
+        passed: count > 0,
+        rows_checked: count as i64,
+        rows_failed: 0,
+        detail: json!({ "chunks": count, "chars": full.len() }),
+    }];
+    Ok((observations, 0, checks, json!({ "chunks": count })))
 }
 
 fn parse_json_bytes(
@@ -982,6 +1292,12 @@ fn parse_json_bytes(
                     obs_value: extract_first_number(item),
                     obs_value_text: None,
                     unit: req.default_unit.clone(),
+                    obs_status: None,
+                    rse_pct: None,
+                    ci_lower: None,
+                    ci_upper: None,
+                    sample_n: None,
+                    reliability_grade: None,
                     dimensions: json!({ "index": i, "record": item }),
                     attributes: json!({ "format": "json_array" }),
                 });
@@ -1005,6 +1321,12 @@ fn parse_json_bytes(
                 } else {
                     req.default_unit.clone()
                 },
+                obs_status: None,
+                rse_pct: None,
+                ci_lower: None,
+                ci_upper: None,
+                sample_n: None,
+                reliability_grade: None,
                 dimensions: json!({ "keys": map.keys().collect::<Vec<_>>() }),
                 attributes: json!({ "format": "json_object" }),
             });

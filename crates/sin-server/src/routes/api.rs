@@ -8,12 +8,16 @@ pub fn routes(route: &mut Router) {
     // Public liveness/metadata endpoint for Coolify & `sin config ping`
     route.get("/health", api::health);
 
-    // Authenticated data, provenance, quality, roadmap, and ingestion endpoints
+    // Authenticated data, provenance, quality, roadmap, search, graph, geo, and ingestion endpoints
     route.middleware(require_api_key).group(|route| {
         route.get("/todos", api::todos);
         route.get("/observations", api::observations);
         route.get("/trace/{obs_id}", api::trace);
         route.get("/quality", api::quality);
+        route.get("/search", api::search);
+        route.get("/graph", api::graph_query);
+        route.post("/graph/links", api::graph_link_store);
+        route.get("/geo", api::geo_list);
         route.post("/ingest/dispatch", api::dispatch_ingest);
         route.get("/deck/reactions", api::list_deck_reactions);
         route.post("/deck/reactions", api::store_deck_reaction);

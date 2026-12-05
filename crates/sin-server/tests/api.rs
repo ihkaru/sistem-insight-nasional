@@ -12,7 +12,7 @@ async fn health_and_up_endpoints_respond_ok(app: Application) {
             "service": "sin-server",
             "framework": "laravel-rust",
             "database_driver": "postgres",
-            "storage_engine": "postgresql-jsonb-gin",
+            "storage_engine": "postgresql-16-unified-v2",
             "privacy_zone": "zona-2-agregat-tanpa-bnba",
         }));
 }
@@ -66,6 +66,19 @@ async fn snapshot_ingest_query_jsonb_trace_quality_and_deck_reactions_work_on_po
         .expect("sample obs id")
         .to_string();
 
+    // 1b. Idempotent re-ingest of the exact same snapshot -> 0 newly inserted, >= 900 unchanged!
+    let ingest_again = app
+        .post("/api/v1/ingest/dispatch")
+        .json(json!({
+            "kind": "snapshot",
+            "async_mode": false
+        }))
+        .await;
+    ingest_again.assert_ok();
+    let again_json: Value = ingest_again.json();
+    assert_eq!(again_json["observations_inserted"].as_u64(), Some(0));
+    assert!(again_json["observations_unchanged"].as_u64().unwrap_or(0) >= 900);
+
     // 2. Query observations using native PostgreSQL JSONB containment (@>) via `dim_json`
     let query_resp = app
         .get("/api/v1/observations?area=6104&dim_json=%7B%22source_channel%22%3A%22webapi_bps%22%7D&limit=20")
@@ -73,6 +86,37 @@ async fn snapshot_ingest_query_jsonb_trace_quality_and_deck_reactions_work_on_po
     query_resp.assert_ok();
     let query: Value = query_resp.json();
     assert!(query["count"].as_u64().unwrap_or(0) >= 4);
+
+    // 2b. Temporal geo units seeded from Wilkerstat 2026_1 (9 kecamatan, 67 desa)
+    let geo_resp = app.get("/api/v1/geo?parent=geo-6104&tier=kecamatan").await;
+    geo_resp.assert_ok();
+    let geo_json: Value = geo_resp.json();
+    assert_eq!(geo_json["count"].as_u64(), Some(9));
+
+    // 2c. Full-text search across expert contexts & knowledge documents
+    let search_resp = app.get("/api/v1/search?q=TPT+RSE").await;
+    search_resp.assert_ok();
+    let search_json: Value = search_resp.json();
+    assert!(search_json["count"].as_u64().unwrap_or(0) >= 1);
+
+    // 2d. Cross-entity knowledge graph query & link creation
+    let graph_resp = app.get("/api/v1/graph?node=geo:geo-6104").await;
+    graph_resp.assert_ok();
+    let graph_json: Value = graph_resp.json();
+    assert!(graph_json["count"].as_u64().unwrap_or(0) >= 2);
+
+    app.post("/api/v1/graph/links")
+        .json(json!({
+            "source_type": "subkegiatan",
+            "source_id": "2.09.01.2.01",
+            "relation_type": "targets_indicator",
+            "target_type": "indicator",
+            "target_id": "bps.miskin",
+            "weight": 0.9,
+            "evidence_label": "dokumen-lokal"
+        }))
+        .await
+        .assert_created();
 
     // 3. Full W3C PROV-O trace back to canonical collector `kab-6102-bps`
     let trace_resp = app.get(&format!("/api/v1/trace/{first_obs_id}")).await;

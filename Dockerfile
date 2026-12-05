@@ -38,10 +38,11 @@ WORKDIR /app
 COPY --from=builder /build/target/release/sin-server /usr/local/bin/sin-server
 COPY --from=builder /build/target/release/sin /usr/local/bin/sin
 
-# Read-only governance & public snapshot data needed by runtime endpoints and scheduled sync
+# Read-only governance, Wilkerstat geo hierarchy & public snapshot data needed by runtime endpoints and scheduled sync
 COPY --chown=sin:sin docs/roadmap/roadmap.json /app/docs/roadmap/roadmap.json
 COPY --chown=sin:sin docs/references/00-index/actor-registry.json /app/docs/references/00-index/actor-registry.json
 COPY --chown=sin:sin docs/references/03-kabupaten-kota/61.02-mempawah/snapshot-data/ /app/docs/references/03-kabupaten-kota/61.02-mempawah/snapshot-data/
+COPY --chown=sin:sin docs/references/04-desa-kelurahan/61.02-mempawah/wilkerstat-2026/6104_muatan.csv /app/docs/references/04-desa-kelurahan/61.02-mempawah/wilkerstat-2026/6104_muatan.csv
 
 USER sin
 

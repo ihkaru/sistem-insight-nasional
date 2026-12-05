@@ -1,30 +1,36 @@
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::path::Path;
 
-use chrono::Utc;
-use serde_json::Value;
+use chrono::{DateTime, Utc};
+use serde_json::{Value, json};
 use sqlx::postgres::PgPoolOptions;
 use sqlx::{PgPool, Row};
 use uuid::Uuid;
 
 use crate::error::{SinError, SinResult};
 use crate::models::{
-    ActorRecord, DataClassification, DeckReactionInput, DeckReactionRecord, EpssQualitySummary,
-    ExpertContextInput, ExpertContextRecord, GovernanceTier, IngestionRunRecord, ObservationInput,
+    ActorRecord, BatchUpsertStats, DataClassification, DeckReactionInput, DeckReactionRecord,
+    DocumentChunkInput, EntityLinkInput, EntityLinkRecord, EpssQualitySummary, ExpertContextInput,
+    ExpertContextRecord, GeoUnitInput, GeoUnitRecord, GovernanceTier, GraphQueryResult,
+    IngestionRunRecord, KnowledgeDocumentInput, KnowledgeDocumentRecord, ObservationInput,
     ObservationRecord, ProvenanceTrace, QualityReport, QueryFilter, QueryResult, RawArtifactRecord,
-    SourceFormat, StatisticalActivityInput, ValidationCheckInput, ValidationCheckRecord,
-    assert_no_bnba_or_secret,
+    SearchHit, SearchResult, SourceFormat, StatisticalActivityInput, ValidationCheckInput,
+    ValidationCheckRecord, assert_no_bnba_or_secret, canonical_series_key,
 };
 
-/// Central PostgreSQL persistence layer backing both CLI (`sin`) and Backend (`sin-server`)
-/// with native JSONB + GIN indexing for flexible SDMX+ dimensions, GSBPM/EPSS validation
-/// monitoring, expert context, and full W3C PROV-O provenance back to data collectors.
+/// Unified Multi-Model PostgreSQL 16 v2 persistence layer:
+/// 1. Shredded SDMX+ (`JSONB` + GIN) with first-class survey uncertainty (`rse_pct`, `ci_lower/upper`, `reliability_grade`)
+/// 2. Bitemporal versioning (`revision_no`, `is_current`, `valid_from/valid_to`, `superseded_by`) + idempotent Bronze (`SHA-256`)
+/// 3. Temporal geographic hierarchy (`geo_units`, opt-in PostGIS ready)
+/// 4. Unstructured document store (`knowledge_documents` + `document_chunks` with `tsvector` GIN full-text, opt-in pgvector ready)
+/// 5. Lightweight cross-entity property graph (`entity_links`: APBD <-> RPJMD <-> OPD <-> Desa <-> EPSS)
 #[derive(Debug, Clone)]
 pub struct CentralStore {
     pool: PgPool,
 }
 
 const POSTGRES_DDL: &[&str] = &[
+    // 1. Canonical actors (W3C PROV-O Agent)
     r#"CREATE TABLE IF NOT EXISTS actors (
         entity_id TEXT PRIMARY KEY,
         display_name TEXT NOT NULL,
@@ -32,20 +38,37 @@ const POSTGRES_DDL: &[&str] = &[
         role TEXT NOT NULL,
         updated_at TEXT NOT NULL
     )"#,
+    // 2. Temporal geographic hierarchy (10-digit Kemendagri <-> BPS crosswalk; opt-in PostGIS ready)
+    r#"CREATE TABLE IF NOT EXISTS geo_units (
+        geo_id TEXT PRIMARY KEY,
+        kemendagri_code TEXT,
+        bps_code TEXT NOT NULL,
+        name TEXT NOT NULL,
+        tier TEXT NOT NULL,
+        parent_geo_id TEXT REFERENCES geo_units(geo_id) ON DELETE SET NULL,
+        valid_from TEXT,
+        valid_to TEXT,
+        replaced_by TEXT,
+        aliases JSONB NOT NULL DEFAULT '[]'::jsonb,
+        metadata JSONB NOT NULL DEFAULT '{}'::jsonb,
+        updated_at TEXT NOT NULL
+    )"#,
+    // 3. Statistical activities (ROMANTIK / ARC / GSBPM scope)
     r#"CREATE TABLE IF NOT EXISTS statistical_activities (
         activity_id TEXT PRIMARY KEY,
         name TEXT NOT NULL,
-        collector_entity_id TEXT NOT NULL,
+        collector_entity_id TEXT NOT NULL REFERENCES actors(entity_id),
         tier TEXT NOT NULL,
         romantik_code TEXT,
         arc_schedule TEXT,
         gsbpm_scope TEXT NOT NULL,
         created_at TEXT NOT NULL
     )"#,
+    // 4. Immutable Bronze raw artifacts (idempotent per activity + sha256)
     r#"CREATE TABLE IF NOT EXISTS raw_artifacts (
         artifact_id TEXT PRIMARY KEY,
-        activity_id TEXT NOT NULL,
-        collector_entity_id TEXT NOT NULL,
+        activity_id TEXT NOT NULL REFERENCES statistical_activities(activity_id),
+        collector_entity_id TEXT NOT NULL REFERENCES actors(entity_id),
         tier TEXT NOT NULL,
         source_format TEXT NOT NULL,
         source_uri TEXT NOT NULL,
@@ -54,8 +77,10 @@ const POSTGRES_DDL: &[&str] = &[
         collected_at TEXT NOT NULL,
         fetched_at TEXT NOT NULL,
         classification TEXT NOT NULL,
-        metadata JSONB NOT NULL DEFAULT '{}'::jsonb
+        metadata JSONB NOT NULL DEFAULT '{}'::jsonb,
+        UNIQUE (activity_id, sha256)
     )"#,
+    // 5. Indicators registry (SDMX / SDSN)
     r#"CREATE TABLE IF NOT EXISTS indicators (
         indicator_id TEXT PRIMARY KEY,
         name TEXT NOT NULL,
@@ -63,6 +88,7 @@ const POSTGRES_DDL: &[&str] = &[
         unit TEXT NOT NULL,
         higher_is_better BOOLEAN
     )"#,
+    // 6. Codelists with temporal validity
     r#"CREATE TABLE IF NOT EXISTS codelists (
         codelist_id TEXT NOT NULL,
         code TEXT NOT NULL,
@@ -72,9 +98,10 @@ const POSTGRES_DDL: &[&str] = &[
         valid_to TEXT,
         PRIMARY KEY (codelist_id, code)
     )"#,
+    // 7. Ingestion runs (W3C PROV-O Activity execution)
     r#"CREATE TABLE IF NOT EXISTS ingestion_runs (
         run_id TEXT PRIMARY KEY,
-        artifact_id TEXT NOT NULL,
+        artifact_id TEXT NOT NULL REFERENCES raw_artifacts(artifact_id),
         executor_mode TEXT NOT NULL,
         ingestor_name TEXT NOT NULL,
         skill_version TEXT,
@@ -85,10 +112,12 @@ const POSTGRES_DDL: &[&str] = &[
         rows_ingested BIGINT NOT NULL,
         rows_rejected BIGINT NOT NULL
     )"#,
+    // 8. Bitemporal SDMX+ observations with first-class survey uncertainty & JSONB+GIN dimensions
     r#"CREATE TABLE IF NOT EXISTS observations (
         obs_id TEXT PRIMARY KEY,
-        ingestion_run_id TEXT NOT NULL,
-        indicator_id TEXT NOT NULL,
+        series_key TEXT NOT NULL,
+        ingestion_run_id TEXT NOT NULL REFERENCES ingestion_runs(run_id),
+        indicator_id TEXT NOT NULL REFERENCES indicators(indicator_id),
         indicator_name TEXT NOT NULL,
         ref_area_code TEXT NOT NULL,
         ref_area_tier TEXT NOT NULL,
@@ -96,13 +125,25 @@ const POSTGRES_DDL: &[&str] = &[
         obs_value DOUBLE PRECISION,
         obs_value_text TEXT,
         unit TEXT NOT NULL,
+        obs_status TEXT NOT NULL DEFAULT 'final',
+        rse_pct DOUBLE PRECISION,
+        ci_lower DOUBLE PRECISION,
+        ci_upper DOUBLE PRECISION,
+        sample_n BIGINT,
+        reliability_grade TEXT,
+        revision_no INTEGER NOT NULL DEFAULT 1,
+        is_current BOOLEAN NOT NULL DEFAULT TRUE,
+        superseded_by TEXT,
+        valid_from TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        valid_to TIMESTAMPTZ,
         dimensions JSONB NOT NULL DEFAULT '{}'::jsonb,
         attributes JSONB NOT NULL DEFAULT '{}'::jsonb,
         created_at TEXT NOT NULL
     )"#,
+    // 9. GSBPM / EPSS validation checks
     r#"CREATE TABLE IF NOT EXISTS validation_checks (
         check_id TEXT PRIMARY KEY,
-        run_id TEXT NOT NULL,
+        run_id TEXT NOT NULL REFERENCES ingestion_runs(run_id),
         gsbpm_phase TEXT NOT NULL,
         epss_indicator_code TEXT,
         rule_name TEXT NOT NULL,
@@ -113,6 +154,7 @@ const POSTGRES_DDL: &[&str] = &[
         detail JSONB NOT NULL DEFAULT '{}'::jsonb,
         checked_at TEXT NOT NULL
     )"#,
+    // 10. Expert context annotations (EA-04)
     r#"CREATE TABLE IF NOT EXISTS expert_contexts (
         context_id TEXT PRIMARY KEY,
         indicator_id TEXT,
@@ -124,14 +166,64 @@ const POSTGRES_DDL: &[&str] = &[
         source_ref TEXT NOT NULL,
         created_at TEXT NOT NULL
     )"#,
+    // 11. Unstructured knowledge documents (Perda, SK, SOP, Dosier, PDFs)
+    r#"CREATE TABLE IF NOT EXISTS knowledge_documents (
+        doc_id TEXT PRIMARY KEY,
+        artifact_id TEXT NOT NULL REFERENCES raw_artifacts(artifact_id),
+        collector_entity_id TEXT NOT NULL REFERENCES actors(entity_id),
+        title TEXT NOT NULL,
+        doc_type TEXT NOT NULL,
+        tier TEXT NOT NULL,
+        ref_area_code TEXT,
+        published_date TEXT,
+        classification TEXT NOT NULL,
+        source_uri TEXT NOT NULL,
+        sha256 TEXT NOT NULL,
+        metadata JSONB NOT NULL DEFAULT '{}'::jsonb,
+        created_at TEXT NOT NULL,
+        UNIQUE (artifact_id)
+    )"#,
+    // 12. Full-text searchable document chunks (PostgreSQL tsvector + GIN; opt-in pgvector ready)
+    r#"CREATE TABLE IF NOT EXISTS document_chunks (
+        chunk_id TEXT PRIMARY KEY,
+        doc_id TEXT NOT NULL REFERENCES knowledge_documents(doc_id) ON DELETE CASCADE,
+        chunk_index INTEGER NOT NULL,
+        page_number INTEGER,
+        section_heading TEXT,
+        content TEXT NOT NULL,
+        content_tsv TSVECTOR GENERATED ALWAYS AS (
+            to_tsvector('simple', coalesce(section_heading, '') || ' ' || content)
+        ) STORED,
+        metadata JSONB NOT NULL DEFAULT '{}'::jsonb,
+        UNIQUE (doc_id, chunk_index)
+    )"#,
+    // 13. Lightweight cross-entity property graph (APBD <-> RPJMD <-> OPD <-> Desa <-> EPSS)
+    r#"CREATE TABLE IF NOT EXISTS entity_links (
+        link_id TEXT PRIMARY KEY,
+        source_type TEXT NOT NULL,
+        source_id TEXT NOT NULL,
+        relation_type TEXT NOT NULL,
+        target_type TEXT NOT NULL,
+        target_id TEXT NOT NULL,
+        weight DOUBLE PRECISION,
+        valid_from TEXT,
+        valid_to TEXT,
+        evidence_label TEXT NOT NULL DEFAULT 'data-publik',
+        source_ref TEXT,
+        metadata JSONB NOT NULL DEFAULT '{}'::jsonb,
+        created_at TEXT NOT NULL,
+        UNIQUE (source_type, source_id, relation_type, target_type, target_id)
+    )"#,
+    // 14. Output citation graph
     r#"CREATE TABLE IF NOT EXISTS insight_citations (
         citation_id TEXT PRIMARY KEY,
         publication_id TEXT NOT NULL,
         publication_type TEXT NOT NULL,
-        obs_id TEXT NOT NULL,
-        context_id TEXT,
+        obs_id TEXT NOT NULL REFERENCES observations(obs_id),
+        context_id TEXT REFERENCES expert_contexts(context_id),
         created_at TEXT NOT NULL
     )"#,
+    // 15. Slide 14 prototype deck user feedback
     r#"CREATE TABLE IF NOT EXISTS deck_reactions (
         reaction_id TEXT PRIMARY KEY,
         role TEXT NOT NULL,
@@ -141,13 +233,37 @@ const POSTGRES_DDL: &[&str] = &[
         requested_addition TEXT,
         created_at TEXT NOT NULL
     )"#,
+    // Safe idempotent upgrades if an existing v1 database connects to v2
+    r#"ALTER TABLE observations ADD COLUMN IF NOT EXISTS series_key TEXT NOT NULL DEFAULT ''"#,
+    r#"ALTER TABLE observations ADD COLUMN IF NOT EXISTS obs_status TEXT NOT NULL DEFAULT 'final'"#,
+    r#"ALTER TABLE observations ADD COLUMN IF NOT EXISTS rse_pct DOUBLE PRECISION"#,
+    r#"ALTER TABLE observations ADD COLUMN IF NOT EXISTS ci_lower DOUBLE PRECISION"#,
+    r#"ALTER TABLE observations ADD COLUMN IF NOT EXISTS ci_upper DOUBLE PRECISION"#,
+    r#"ALTER TABLE observations ADD COLUMN IF NOT EXISTS sample_n BIGINT"#,
+    r#"ALTER TABLE observations ADD COLUMN IF NOT EXISTS reliability_grade TEXT"#,
+    r#"ALTER TABLE observations ADD COLUMN IF NOT EXISTS revision_no INTEGER NOT NULL DEFAULT 1"#,
+    r#"ALTER TABLE observations ADD COLUMN IF NOT EXISTS is_current BOOLEAN NOT NULL DEFAULT TRUE"#,
+    r#"ALTER TABLE observations ADD COLUMN IF NOT EXISTS superseded_by TEXT"#,
+    r#"ALTER TABLE observations ADD COLUMN IF NOT EXISTS valid_from TIMESTAMPTZ NOT NULL DEFAULT NOW()"#,
+    r#"ALTER TABLE observations ADD COLUMN IF NOT EXISTS valid_to TIMESTAMPTZ"#,
+    // High-performance indexes (B-Tree, Partial Unique, GIN JSONB, GIN Full-Text)
+    r#"CREATE INDEX IF NOT EXISTS idx_geo_bps ON geo_units (bps_code)"#,
+    r#"CREATE INDEX IF NOT EXISTS idx_geo_kemendagri ON geo_units (kemendagri_code)"#,
+    r#"CREATE INDEX IF NOT EXISTS idx_geo_parent ON geo_units (parent_geo_id)"#,
+    r#"CREATE INDEX IF NOT EXISTS idx_geo_aliases_gin ON geo_units USING gin (aliases jsonb_path_ops)"#,
+    r#"CREATE UNIQUE INDEX IF NOT EXISTS uq_obs_current_series ON observations (series_key) WHERE is_current = TRUE AND series_key <> ''"#,
     r#"CREATE INDEX IF NOT EXISTS idx_obs_ind_area_time ON observations (indicator_id, ref_area_code, time_period)"#,
     r#"CREATE INDEX IF NOT EXISTS idx_obs_run ON observations (ingestion_run_id)"#,
+    r#"CREATE INDEX IF NOT EXISTS idx_obs_valid_window ON observations (valid_from, valid_to)"#,
     r#"CREATE INDEX IF NOT EXISTS idx_obs_dimensions_gin ON observations USING gin (dimensions jsonb_path_ops)"#,
     r#"CREATE INDEX IF NOT EXISTS idx_obs_attributes_gin ON observations USING gin (attributes jsonb_path_ops)"#,
     r#"CREATE INDEX IF NOT EXISTS idx_val_run ON validation_checks (run_id)"#,
     r#"CREATE INDEX IF NOT EXISTS idx_val_epss ON validation_checks (epss_indicator_code)"#,
     r#"CREATE INDEX IF NOT EXISTS idx_ctx_ind_area ON expert_contexts (indicator_id, ref_area_code)"#,
+    r#"CREATE INDEX IF NOT EXISTS idx_doc_chunks_tsv_gin ON document_chunks USING gin (content_tsv)"#,
+    r#"CREATE INDEX IF NOT EXISTS idx_entity_links_src ON entity_links (source_type, source_id)"#,
+    r#"CREATE INDEX IF NOT EXISTS idx_entity_links_tgt ON entity_links (target_type, target_id)"#,
+    r#"CREATE INDEX IF NOT EXISTS idx_entity_links_rel ON entity_links (relation_type)"#,
 ];
 
 impl CentralStore {
@@ -195,6 +311,21 @@ impl CentralStore {
         Ok(())
     }
 
+    async fn ensure_actor_exists(&self, entity_id: &str, tier: &str) -> SinResult<()> {
+        let now = Utc::now().to_rfc3339();
+        sqlx::query(
+            "INSERT INTO actors (entity_id, display_name, tier, role, updated_at)
+             VALUES ($1, $1, $2, 'produsen_data', $3)
+             ON CONFLICT (entity_id) DO NOTHING",
+        )
+        .bind(entity_id)
+        .bind(tier)
+        .bind(&now)
+        .execute(&self.pool)
+        .await?;
+        Ok(())
+    }
+
     pub async fn seed_actors_from_registry(&self, repo_root: &Path) -> SinResult<usize> {
         let path = repo_root.join("docs/references/00-index/actor-registry.json");
         let Ok(raw) = std::fs::read_to_string(&path) else {
@@ -236,7 +367,249 @@ impl CentralStore {
         Ok(count)
     }
 
+    pub async fn upsert_geo_unit(&self, geo: &GeoUnitInput) -> SinResult<()> {
+        assert_no_bnba_or_secret(&geo.metadata, "geo_unit.metadata")?;
+        let now = Utc::now().to_rfc3339();
+        sqlx::query(
+            "INSERT INTO geo_units
+             (geo_id, kemendagri_code, bps_code, name, tier, parent_geo_id, valid_from, valid_to, replaced_by, aliases, metadata, updated_at)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
+             ON CONFLICT (geo_id) DO UPDATE SET
+               kemendagri_code = COALESCE(EXCLUDED.kemendagri_code, geo_units.kemendagri_code),
+               bps_code = EXCLUDED.bps_code,
+               name = EXCLUDED.name,
+               tier = EXCLUDED.tier,
+               parent_geo_id = EXCLUDED.parent_geo_id,
+               valid_from = COALESCE(EXCLUDED.valid_from, geo_units.valid_from),
+               valid_to = EXCLUDED.valid_to,
+               replaced_by = EXCLUDED.replaced_by,
+               aliases = EXCLUDED.aliases,
+               metadata = EXCLUDED.metadata,
+               updated_at = EXCLUDED.updated_at",
+        )
+        .bind(&geo.geo_id)
+        .bind(&geo.kemendagri_code)
+        .bind(&geo.bps_code)
+        .bind(&geo.name)
+        .bind(geo.tier.as_str())
+        .bind(&geo.parent_geo_id)
+        .bind(&geo.valid_from)
+        .bind(&geo.valid_to)
+        .bind(&geo.replaced_by)
+        .bind(&geo.aliases)
+        .bind(&geo.metadata)
+        .bind(&now)
+        .execute(&self.pool)
+        .await?;
+        Ok(())
+    }
+
+    /// Seed official Kabupaten Mempawah temporal geographic hierarchy (1 prov, 1 kab, 9 kec, 67 desa)
+    /// directly from Wilkerstat `2026_1` (`6104_muatan.csv`) with known historical nomenclature aliases.
+    pub async fn seed_mempawah_geo_units(&self, repo_root: &Path) -> SinResult<usize> {
+        let csv_path = repo_root
+            .join("docs/references/04-desa-kelurahan/61.02-mempawah/wilkerstat-2026/6104_muatan.csv");
+        if !csv_path.is_file() {
+            return Ok(0);
+        }
+
+        // Seed Province 6100 and Kabupaten 6104 first for FK parent_geo_id
+        self.upsert_geo_unit(&GeoUnitInput {
+            geo_id: "geo-6100".into(),
+            kemendagri_code: Some("61".into()),
+            bps_code: "6100".into(),
+            name: "KALIMANTAN BARAT".into(),
+            tier: GovernanceTier::Provinsi,
+            parent_geo_id: None,
+            valid_from: Some("2020-01-01".into()),
+            valid_to: None,
+            replaced_by: None,
+            aliases: json!(["Kalbar"]),
+            metadata: json!({ "source": "wilkerstat-2026_1" }),
+        })
+        .await?;
+
+        self.upsert_geo_unit(&GeoUnitInput {
+            geo_id: "geo-6104".into(),
+            kemendagri_code: Some("61.02".into()),
+            bps_code: "6104".into(),
+            name: "KABUPATEN MEMPAWAH".into(),
+            tier: GovernanceTier::Kabkot,
+            parent_geo_id: Some("geo-6100".into()),
+            valid_from: Some("2014-07-21".into()),
+            valid_to: None,
+            replaced_by: None,
+            aliases: json!(["Kabupaten Pontianak (historis)"]),
+            metadata: json!({ "source": "wilkerstat-2026_1" }),
+        })
+        .await?;
+
+        let mut rdr = csv::ReaderBuilder::new()
+            .has_headers(true)
+            .from_path(&csv_path)
+            .map_err(|e| SinError::Parse {
+                format: "csv".into(),
+                message: e.to_string(),
+            })?;
+        let headers = rdr
+            .headers()
+            .map_err(|e| SinError::Parse {
+                format: "csv".into(),
+                message: e.to_string(),
+            })?
+            .clone();
+        let col_idx = |name: &str| headers.iter().position(|h| h.trim().eq_ignore_ascii_case(name));
+        let (Some(i_kdkec), Some(i_nmkec), Some(i_kddesa), Some(i_nmdesa)) = (
+            col_idx("kdkec"),
+            col_idx("nmkec"),
+            col_idx("kddesa"),
+            col_idx("nmdesa"),
+        ) else {
+            return Ok(2);
+        };
+        let i_kk = col_idx("kk");
+        let i_usaha = col_idx("usaha");
+
+        let mut kecs: BTreeMap<String, (String, i64, i64, i64)> = BTreeMap::new();
+        let mut desas: BTreeMap<String, (String, String, i64, i64, i64)> = BTreeMap::new();
+
+        for rec in rdr.records().flatten() {
+            let kdkec = rec.get(i_kdkec).unwrap_or("").trim().to_string();
+            let nmkec = rec.get(i_nmkec).unwrap_or("").trim().to_string();
+            let kddesa = rec.get(i_kddesa).unwrap_or("").trim().to_string();
+            let nmdesa = rec.get(i_nmdesa).unwrap_or("").trim().to_string();
+            if kdkec.is_empty() || kddesa.is_empty() {
+                continue;
+            }
+            let kk: i64 = i_kk
+                .and_then(|i| rec.get(i))
+                .and_then(|s| s.trim().parse().ok())
+                .unwrap_or(0);
+            let usaha: i64 = i_usaha
+                .and_then(|i| rec.get(i))
+                .and_then(|s| s.trim().parse().ok())
+                .unwrap_or(0);
+
+            let kec_code = format!("6104{kdkec}");
+            let desa_code = format!("6104{kdkec}{kddesa}");
+
+            let ke = kecs.entry(kec_code.clone()).or_insert((nmkec, 0, 0, 0));
+            ke.1 += 1;
+            ke.2 += kk;
+            ke.3 += usaha;
+
+            let de = desas
+                .entry(desa_code)
+                .or_insert((nmdesa, kec_code, 0, 0, 0));
+            de.2 += 1;
+            de.3 += kk;
+            de.4 += usaha;
+        }
+
+        let mut count = 2usize;
+        for (kec_code, (name, sls, kk, usaha)) in &kecs {
+            let aliases = if name.eq_ignore_ascii_case("JONGKAT") {
+                json!(["SIANTAN", "Kec. Siantan (nomenklatur lama)"])
+            } else {
+                json!([])
+            };
+            self.upsert_geo_unit(&GeoUnitInput {
+                geo_id: format!("geo-{kec_code}"),
+                kemendagri_code: None,
+                bps_code: kec_code.clone(),
+                name: name.clone(),
+                tier: GovernanceTier::Kecamatan,
+                parent_geo_id: Some("geo-6104".into()),
+                valid_from: Some("2020-01-01".into()),
+                valid_to: None,
+                replaced_by: None,
+                aliases,
+                metadata: json!({
+                    "source": "wilkerstat-2026_1",
+                    "total_sls": sls,
+                    "total_kk_agregat": kk,
+                    "total_usaha_agregat": usaha,
+                }),
+            })
+            .await?;
+            count += 1;
+        }
+
+        for (desa_code, (name, kec_code, sls, kk, usaha)) in &desas {
+            let aliases = if name.to_ascii_uppercase().starts_with("SUNGAI ") {
+                json!([name.replacen("SUNGAI ", "SEI ", 1)])
+            } else {
+                json!([])
+            };
+            self.upsert_geo_unit(&GeoUnitInput {
+                geo_id: format!("geo-{desa_code}"),
+                kemendagri_code: None,
+                bps_code: desa_code.clone(),
+                name: name.clone(),
+                tier: GovernanceTier::Desa,
+                parent_geo_id: Some(format!("geo-{kec_code}")),
+                valid_from: Some("2020-01-01".into()),
+                valid_to: None,
+                replaced_by: None,
+                aliases,
+                metadata: json!({
+                    "source": "wilkerstat-2026_1",
+                    "total_sls": sls,
+                    "total_kk_agregat": kk,
+                    "total_usaha_agregat": usaha,
+                }),
+            })
+            .await?;
+            count += 1;
+        }
+
+        Ok(count)
+    }
+
+    pub async fn list_geo_units(
+        &self,
+        parent_geo_id: Option<&str>,
+        tier: Option<GovernanceTier>,
+        limit: i64,
+    ) -> SinResult<Vec<GeoUnitRecord>> {
+        let rows = sqlx::query(
+            "SELECT geo_id, kemendagri_code, bps_code, name, tier, parent_geo_id,
+                    valid_from, valid_to, replaced_by, aliases, metadata, updated_at
+             FROM geo_units
+             WHERE ($1::text IS NULL OR parent_geo_id = $1)
+               AND ($2::text IS NULL OR tier = $2)
+             ORDER BY bps_code ASC
+             LIMIT $3",
+        )
+        .bind(parent_geo_id)
+        .bind(tier.map(|t| t.as_str().to_string()))
+        .bind(limit.clamp(1, 1000))
+        .fetch_all(&self.pool)
+        .await?;
+
+        let mut out = Vec::with_capacity(rows.len());
+        for r in rows {
+            out.push(GeoUnitRecord {
+                geo_id: r.try_get("geo_id")?,
+                kemendagri_code: r.try_get("kemendagri_code")?,
+                bps_code: r.try_get("bps_code")?,
+                name: r.try_get("name")?,
+                tier: r.try_get("tier")?,
+                parent_geo_id: r.try_get("parent_geo_id")?,
+                valid_from: r.try_get("valid_from")?,
+                valid_to: r.try_get("valid_to")?,
+                replaced_by: r.try_get("replaced_by")?,
+                aliases: r.try_get("aliases")?,
+                metadata: r.try_get("metadata")?,
+                updated_at: r.try_get("updated_at")?,
+            });
+        }
+        Ok(out)
+    }
+
     pub async fn upsert_activity(&self, act: &StatisticalActivityInput) -> SinResult<()> {
+        self.ensure_actor_exists(&act.collector_entity_id, act.tier.as_str())
+            .await?;
         let now = Utc::now().to_rfc3339();
         sqlx::query(
             "INSERT INTO statistical_activities
@@ -283,16 +656,23 @@ impl CentralStore {
                 "artefak berklasifikasi TERTUTUP tidak boleh masuk database sentral Zona 2; proses hanya di Enklave Zona 1 (EA-02)".into(),
             ));
         }
+        self.ensure_actor_exists(collector_entity_id, tier.as_str())
+            .await?;
 
-        let artifact_id = format!("art-{}", Uuid::new_v4());
+        let candidate_id = format!("art-{}", Uuid::new_v4());
         let fetched_at = Utc::now().to_rfc3339();
 
-        sqlx::query(
+        // Idempotent Bronze registration: identical (activity_id, sha256) reuses existing artifact_id.
+        let row = sqlx::query(
             "INSERT INTO raw_artifacts
              (artifact_id, activity_id, collector_entity_id, tier, source_format, source_uri, sha256, byte_size, collected_at, fetched_at, classification, metadata)
-             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)",
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
+             ON CONFLICT (activity_id, sha256) DO UPDATE SET
+               source_uri = EXCLUDED.source_uri,
+               metadata = EXCLUDED.metadata
+             RETURNING artifact_id, fetched_at",
         )
-        .bind(&artifact_id)
+        .bind(&candidate_id)
         .bind(activity_id)
         .bind(collector_entity_id)
         .bind(tier.as_str())
@@ -304,8 +684,11 @@ impl CentralStore {
         .bind(&fetched_at)
         .bind(classification.as_str())
         .bind(metadata)
-        .execute(&self.pool)
+        .fetch_one(&self.pool)
         .await?;
+
+        let artifact_id: String = row.try_get("artifact_id")?;
+        let actual_fetched_at: String = row.try_get("fetched_at")?;
 
         Ok(RawArtifactRecord {
             artifact_id,
@@ -317,7 +700,7 @@ impl CentralStore {
             sha256: sha256.to_string(),
             byte_size,
             collected_at: collected_at.to_string(),
-            fetched_at,
+            fetched_at: actual_fetched_at,
             classification: classification.as_str().to_string(),
             metadata_json: metadata.clone(),
         })
@@ -386,16 +769,21 @@ impl CentralStore {
         Ok(())
     }
 
-    pub async fn insert_observations(
+    /// Idempotent & bitemporal batch upsert for SDMX+ observations:
+    /// - Identical value & status for an existing active `series_key` -> skipped (zero duplicate rows).
+    /// - Changed value, status (`provisional` -> `audited`), or uncertainty -> closes prior row
+    ///   (`is_current = FALSE`, `valid_to = NOW()`, `superseded_by = new_id`) and inserts `revision_no + 1`.
+    pub async fn upsert_observations_bitemporal(
         &self,
         run_id: &str,
         observations: &[ObservationInput],
-    ) -> SinResult<Vec<String>> {
-        let mut ids = Vec::with_capacity(observations.len());
-        let now = Utc::now().to_rfc3339();
+    ) -> SinResult<BatchUpsertStats> {
+        let mut stats = BatchUpsertStats::default();
+        let now_dt = Utc::now();
+        let now_str = now_dt.to_rfc3339();
         let mut seen_indicators = HashSet::new();
 
-        // Validate privacy & secrets across the full batch before opening DB transaction.
+        // Validate privacy & secrets across the entire batch before opening transaction.
         for obs in observations {
             assert_no_bnba_or_secret(&obs.dimensions, "observation.dimensions")?;
             assert_no_bnba_or_secret(&obs.attributes, "observation.attributes")?;
@@ -403,8 +791,6 @@ impl CentralStore {
 
         let mut tx = self.pool.begin().await?;
         for obs in observations {
-            let obs_id = format!("obs-{}", Uuid::new_v4());
-
             if seen_indicators.insert(obs.indicator_id.as_str()) {
                 sqlx::query(
                     "INSERT INTO indicators (indicator_id, name, sdsn_code, unit, higher_is_better)
@@ -418,12 +804,121 @@ impl CentralStore {
                 .await?;
             }
 
+            let series_key = canonical_series_key(
+                &obs.indicator_id,
+                &obs.ref_area_code,
+                &obs.time_period,
+                &obs.dimensions,
+            );
+            let new_status = obs
+                .obs_status
+                .as_deref()
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
+                .unwrap_or("final");
+
+            let existing = sqlx::query(
+                "SELECT obs_id, obs_value, obs_value_text, obs_status, rse_pct, reliability_grade, revision_no
+                 FROM observations
+                 WHERE series_key = $1 AND is_current = TRUE",
+            )
+            .bind(&series_key)
+            .fetch_optional(&mut *tx)
+            .await?;
+
+            let mut revision_no = 1i32;
+            if let Some(prev) = existing {
+                let prev_id: String = prev.try_get("obs_id")?;
+                let prev_val: Option<f64> = prev.try_get("obs_value")?;
+                let prev_txt: Option<String> = prev.try_get("obs_value_text")?;
+                let prev_status: String = prev.try_get("obs_status")?;
+                let prev_rse: Option<f64> = prev.try_get("rse_pct")?;
+                let prev_grade: Option<String> = prev.try_get("reliability_grade")?;
+                let prev_rev: i32 = prev.try_get("revision_no")?;
+
+                let same_val = match (prev_val, obs.obs_value) {
+                    (Some(a), Some(b)) => (a - b).abs() < 1e-9,
+                    (None, None) => true,
+                    _ => false,
+                };
+                let same_rse = match (prev_rse, obs.rse_pct) {
+                    (Some(a), Some(b)) => (a - b).abs() < 1e-9,
+                    (None, None) => true,
+                    _ => false,
+                };
+
+                if same_val
+                    && prev_txt == obs.obs_value_text
+                    && prev_status == new_status
+                    && same_rse
+                    && prev_grade == obs.reliability_grade
+                {
+                    stats.unchanged += 1;
+                    stats.obs_ids.push(prev_id);
+                    continue;
+                }
+
+                // Close out previous version bitemporally
+                let new_obs_id = format!("obs-{}", Uuid::new_v4());
+                sqlx::query(
+                    "UPDATE observations
+                     SET is_current = FALSE, valid_to = $1, superseded_by = $2
+                     WHERE obs_id = $3",
+                )
+                .bind(now_dt)
+                .bind(&new_obs_id)
+                .bind(&prev_id)
+                .execute(&mut *tx)
+                .await?;
+
+                revision_no = prev_rev + 1;
+                sqlx::query(
+                    "INSERT INTO observations
+                     (obs_id, series_key, ingestion_run_id, indicator_id, indicator_name, ref_area_code, ref_area_tier, time_period,
+                      obs_value, obs_value_text, unit, obs_status, rse_pct, ci_lower, ci_upper, sample_n, reliability_grade,
+                      revision_no, is_current, superseded_by, valid_from, valid_to, dimensions, attributes, created_at)
+                     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, TRUE, NULL, $19, NULL, $20, $21, $22)",
+                )
+                .bind(&new_obs_id)
+                .bind(&series_key)
+                .bind(run_id)
+                .bind(&obs.indicator_id)
+                .bind(&obs.indicator_name)
+                .bind(&obs.ref_area_code)
+                .bind(obs.ref_area_tier.as_str())
+                .bind(&obs.time_period)
+                .bind(obs.obs_value)
+                .bind(&obs.obs_value_text)
+                .bind(&obs.unit)
+                .bind(new_status)
+                .bind(obs.rse_pct)
+                .bind(obs.ci_lower)
+                .bind(obs.ci_upper)
+                .bind(obs.sample_n)
+                .bind(&obs.reliability_grade)
+                .bind(revision_no)
+                .bind(now_dt)
+                .bind(&obs.dimensions)
+                .bind(&obs.attributes)
+                .bind(&now_str)
+                .execute(&mut *tx)
+                .await?;
+
+                stats.revised += 1;
+                stats.obs_ids.push(new_obs_id);
+                continue;
+            }
+
+            let obs_id = format!("obs-{}", Uuid::new_v4());
             sqlx::query(
                 "INSERT INTO observations
-                 (obs_id, ingestion_run_id, indicator_id, indicator_name, ref_area_code, ref_area_tier, time_period, obs_value, obs_value_text, unit, dimensions, attributes, created_at)
-                 VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)",
+                 (obs_id, series_key, ingestion_run_id, indicator_id, indicator_name, ref_area_code, ref_area_tier, time_period,
+                  obs_value, obs_value_text, unit, obs_status, rse_pct, ci_lower, ci_upper, sample_n, reliability_grade,
+                  revision_no, is_current, superseded_by, valid_from, valid_to, dimensions, attributes, created_at)
+                 VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, TRUE, NULL, $19, NULL, $20, $21, $22)",
             )
             .bind(&obs_id)
+            .bind(&series_key)
             .bind(run_id)
             .bind(&obs.indicator_id)
             .bind(&obs.indicator_name)
@@ -433,16 +928,36 @@ impl CentralStore {
             .bind(obs.obs_value)
             .bind(&obs.obs_value_text)
             .bind(&obs.unit)
+            .bind(new_status)
+            .bind(obs.rse_pct)
+            .bind(obs.ci_lower)
+            .bind(obs.ci_upper)
+            .bind(obs.sample_n)
+            .bind(&obs.reliability_grade)
+            .bind(revision_no)
+            .bind(now_dt)
             .bind(&obs.dimensions)
             .bind(&obs.attributes)
-            .bind(&now)
+            .bind(&now_str)
             .execute(&mut *tx)
             .await?;
 
-            ids.push(obs_id);
+            stats.inserted += 1;
+            stats.obs_ids.push(obs_id);
         }
         tx.commit().await?;
-        Ok(ids)
+        Ok(stats)
+    }
+
+    pub async fn insert_observations(
+        &self,
+        run_id: &str,
+        observations: &[ObservationInput],
+    ) -> SinResult<Vec<String>> {
+        let stats = self
+            .upsert_observations_bitemporal(run_id, observations)
+            .await?;
+        Ok(stats.obs_ids)
     }
 
     pub async fn record_validation_check(
@@ -530,11 +1045,329 @@ impl CentralStore {
         })
     }
 
-    pub async fn query_observations(&self, filter: &QueryFilter) -> SinResult<QueryResult> {
+    /// Store an unstructured knowledge document (PDF Perda, SK, SOP, dossier) + full-text indexed chunks.
+    pub async fn store_knowledge_document(
+        &self,
+        doc: &KnowledgeDocumentInput,
+        chunks: &[DocumentChunkInput],
+    ) -> SinResult<KnowledgeDocumentRecord> {
+        assert_no_bnba_or_secret(&doc.metadata, "knowledge_document.metadata")?;
+        if doc.classification == DataClassification::Tertutup {
+            return Err(SinError::PolicyBlocked(
+                "dokumen berklasifikasi TERTUTUP tidak boleh masuk gudang pengetahuan Zona 2 (EA-02)".into(),
+            ));
+        }
+        self.ensure_actor_exists(&doc.collector_entity_id, doc.tier.as_str())
+            .await?;
+
+        let candidate_id = format!("doc-{}", Uuid::new_v4());
+        let created_at = Utc::now().to_rfc3339();
+
+        let mut tx = self.pool.begin().await?;
+        let row = sqlx::query(
+            "INSERT INTO knowledge_documents
+             (doc_id, artifact_id, collector_entity_id, title, doc_type, tier, ref_area_code, published_date, classification, source_uri, sha256, metadata, created_at)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
+             ON CONFLICT (artifact_id) DO UPDATE SET
+               title = EXCLUDED.title,
+               metadata = EXCLUDED.metadata
+             RETURNING doc_id, created_at",
+        )
+        .bind(&candidate_id)
+        .bind(&doc.artifact_id)
+        .bind(&doc.collector_entity_id)
+        .bind(&doc.title)
+        .bind(&doc.doc_type)
+        .bind(doc.tier.as_str())
+        .bind(&doc.ref_area_code)
+        .bind(&doc.published_date)
+        .bind(doc.classification.as_str())
+        .bind(&doc.source_uri)
+        .bind(&doc.sha256)
+        .bind(&doc.metadata)
+        .bind(&created_at)
+        .fetch_one(&mut *tx)
+        .await?;
+
+        let doc_id: String = row.try_get("doc_id")?;
+        let actual_created: String = row.try_get("created_at")?;
+
+        for ch in chunks {
+            assert_no_bnba_or_secret(&ch.metadata, "document_chunk.metadata")?;
+            let chunk_id = format!("chkdoc-{}", Uuid::new_v4());
+            sqlx::query(
+                "INSERT INTO document_chunks
+                 (chunk_id, doc_id, chunk_index, page_number, section_heading, content, metadata)
+                 VALUES ($1, $2, $3, $4, $5, $6, $7)
+                 ON CONFLICT (doc_id, chunk_index) DO UPDATE SET
+                   page_number = EXCLUDED.page_number,
+                   section_heading = EXCLUDED.section_heading,
+                   content = EXCLUDED.content,
+                   metadata = EXCLUDED.metadata",
+            )
+            .bind(&chunk_id)
+            .bind(&doc_id)
+            .bind(ch.chunk_index)
+            .bind(ch.page_number)
+            .bind(&ch.section_heading)
+            .bind(&ch.content)
+            .bind(&ch.metadata)
+            .execute(&mut *tx)
+            .await?;
+        }
+        tx.commit().await?;
+
+        Ok(KnowledgeDocumentRecord {
+            doc_id,
+            artifact_id: doc.artifact_id.clone(),
+            collector_entity_id: doc.collector_entity_id.clone(),
+            title: doc.title.clone(),
+            doc_type: doc.doc_type.clone(),
+            tier: doc.tier.as_str().to_string(),
+            ref_area_code: doc.ref_area_code.clone(),
+            published_date: doc.published_date.clone(),
+            classification: doc.classification.as_str().to_string(),
+            source_uri: doc.source_uri.clone(),
+            sha256: doc.sha256.clone(),
+            chunks_stored: chunks.len(),
+            created_at: actual_created,
+        })
+    }
+
+    /// Unified PostgreSQL Full-Text Search (`tsvector` + GIN + `ts_rank`) across unstructured
+    /// `document_chunks` (PDFs/Perda/SK/dossiers) AND `expert_contexts`.
+    pub async fn search_knowledge(
+        &self,
+        query: &str,
+        tier: Option<GovernanceTier>,
+        limit: i64,
+    ) -> SinResult<SearchResult> {
+        let q = query.trim();
+        if q.is_empty() {
+            return Err(SinError::Validation(
+                "kata kunci pencarian tidak boleh kosong".into(),
+            ));
+        }
+        let max_rows = limit.clamp(1, 100);
+        let tier_str = tier.map(|t| t.as_str().to_string());
+
+        let doc_rows = sqlx::query(
+            "SELECT c.chunk_id, d.title, d.collector_entity_id, d.ref_area_code, d.source_uri,
+                    c.page_number,
+                    ts_headline('simple', c.content, websearch_to_tsquery('simple', $1), 'MaxWords=32, MinWords=12') AS snippet,
+                    ts_rank(c.content_tsv, websearch_to_tsquery('simple', $1))::double precision AS rank
+             FROM document_chunks c
+             JOIN knowledge_documents d ON d.doc_id = c.doc_id
+             WHERE c.content_tsv @@ websearch_to_tsquery('simple', $1)
+               AND ($2::text IS NULL OR d.tier = $2)
+             ORDER BY rank DESC, c.page_number ASC NULLS LAST
+             LIMIT $3",
+        )
+        .bind(q)
+        .bind(&tier_str)
+        .bind(max_rows)
+        .fetch_all(&self.pool)
+        .await?;
+
+        let ctx_rows = sqlx::query(
+            "SELECT context_id, coalesce(indicator_id, 'konteks-pakar') AS title,
+                    ref_area_code, source_ref, evidence_label,
+                    ts_headline('simple', summary, websearch_to_tsquery('simple', $1), 'MaxWords=32, MinWords=12') AS snippet,
+                    ts_rank(to_tsvector('simple', summary), websearch_to_tsquery('simple', $1))::double precision AS rank
+             FROM expert_contexts
+             WHERE to_tsvector('simple', summary) @@ websearch_to_tsquery('simple', $1)
+             ORDER BY rank DESC
+             LIMIT $2",
+        )
+        .bind(q)
+        .bind(max_rows)
+        .fetch_all(&self.pool)
+        .await?;
+
+        let mut hits = Vec::with_capacity(doc_rows.len() + ctx_rows.len());
+        for r in doc_rows {
+            hits.push(SearchHit {
+                hit_type: "document_chunk".into(),
+                id: r.try_get("chunk_id")?,
+                title: r.try_get("title")?,
+                snippet: r.try_get("snippet")?,
+                rank: r.try_get("rank")?,
+                collector_entity_id: r.try_get("collector_entity_id")?,
+                ref_area_code: r.try_get("ref_area_code")?,
+                page_number: r.try_get("page_number")?,
+                source_ref: r.try_get("source_uri")?,
+                evidence_label: Some("dokumen-lokal".into()),
+            });
+        }
+        for r in ctx_rows {
+            hits.push(SearchHit {
+                hit_type: "expert_context".into(),
+                id: r.try_get("context_id")?,
+                title: r.try_get("title")?,
+                snippet: r.try_get("snippet")?,
+                rank: r.try_get("rank")?,
+                collector_entity_id: None,
+                ref_area_code: r.try_get("ref_area_code")?,
+                page_number: None,
+                source_ref: r.try_get("source_ref")?,
+                evidence_label: r.try_get("evidence_label")?,
+            });
+        }
+
+        hits.sort_by(|a, b| {
+            b.rank
+                .partial_cmp(&a.rank)
+                .unwrap_or(std::cmp::Ordering::Equal)
+        });
+        hits.truncate(max_rows as usize);
+
+        Ok(SearchResult {
+            query: q.to_string(),
+            count: hits.len(),
+            hits,
+        })
+    }
+
+    pub async fn upsert_entity_link(&self, link: &EntityLinkInput) -> SinResult<EntityLinkRecord> {
+        let meta = if link.metadata.is_null() {
+            json!({})
+        } else {
+            link.metadata.clone()
+        };
+        assert_no_bnba_or_secret(&meta, "entity_link.metadata")?;
+
+        let candidate_id = format!("lnk-{}", Uuid::new_v4());
+        let created_at = Utc::now().to_rfc3339();
+
+        let row = sqlx::query(
+            "INSERT INTO entity_links
+             (link_id, source_type, source_id, relation_type, target_type, target_id, weight, valid_from, valid_to, evidence_label, source_ref, metadata, created_at)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
+             ON CONFLICT (source_type, source_id, relation_type, target_type, target_id) DO UPDATE SET
+               weight = EXCLUDED.weight,
+               valid_from = COALESCE(EXCLUDED.valid_from, entity_links.valid_from),
+               valid_to = EXCLUDED.valid_to,
+               evidence_label = EXCLUDED.evidence_label,
+               source_ref = COALESCE(EXCLUDED.source_ref, entity_links.source_ref),
+               metadata = EXCLUDED.metadata
+             RETURNING link_id, created_at",
+        )
+        .bind(&candidate_id)
+        .bind(&link.source_type)
+        .bind(&link.source_id)
+        .bind(&link.relation_type)
+        .bind(&link.target_type)
+        .bind(&link.target_id)
+        .bind(link.weight)
+        .bind(&link.valid_from)
+        .bind(&link.valid_to)
+        .bind(&link.evidence_label)
+        .bind(&link.source_ref)
+        .bind(&meta)
+        .bind(&created_at)
+        .fetch_one(&self.pool)
+        .await?;
+
+        Ok(EntityLinkRecord {
+            link_id: row.try_get("link_id")?,
+            source_type: link.source_type.clone(),
+            source_id: link.source_id.clone(),
+            relation_type: link.relation_type.clone(),
+            target_type: link.target_type.clone(),
+            target_id: link.target_id.clone(),
+            weight: link.weight,
+            valid_from: link.valid_from.clone(),
+            valid_to: link.valid_to.clone(),
+            evidence_label: link.evidence_label.clone(),
+            source_ref: link.source_ref.clone(),
+            metadata: meta,
+            created_at: row.try_get("created_at")?,
+        })
+    }
+
+    /// Traverse lightweight cross-entity knowledge graph by node (`type:id` or bare id) and/or relation type.
+    pub async fn query_entity_graph(
+        &self,
+        node: Option<&str>,
+        relation_type: Option<&str>,
+        limit: i64,
+    ) -> SinResult<GraphQueryResult> {
+        let (node_type, node_id) = match node.map(str::trim).filter(|s| !s.is_empty()) {
+            Some(raw) => match raw.split_once(':') {
+                Some((t, id)) => (Some(t.trim().to_string()), Some(id.trim().to_string())),
+                None => (None, Some(raw.to_string())),
+            },
+            None => (None, None),
+        };
+
         let rows = sqlx::query(
-            "SELECT o.obs_id, o.ingestion_run_id, o.indicator_id, o.indicator_name,
+            "SELECT link_id, source_type, source_id, relation_type, target_type, target_id,
+                    weight, valid_from, valid_to, evidence_label, source_ref, metadata, created_at
+             FROM entity_links
+             WHERE ($1::text IS NULL OR relation_type = $1)
+               AND (
+                 $2::text IS NULL
+                 OR (source_id = $2 AND ($3::text IS NULL OR source_type = $3))
+                 OR (target_id = $2 AND ($3::text IS NULL OR target_type = $3))
+               )
+             ORDER BY created_at DESC
+             LIMIT $4",
+        )
+        .bind(relation_type)
+        .bind(&node_id)
+        .bind(&node_type)
+        .bind(limit.clamp(1, 500))
+        .fetch_all(&self.pool)
+        .await?;
+
+        let mut links = Vec::with_capacity(rows.len());
+        for r in rows {
+            links.push(EntityLinkRecord {
+                link_id: r.try_get("link_id")?,
+                source_type: r.try_get("source_type")?,
+                source_id: r.try_get("source_id")?,
+                relation_type: r.try_get("relation_type")?,
+                target_type: r.try_get("target_type")?,
+                target_id: r.try_get("target_id")?,
+                weight: r.try_get("weight")?,
+                valid_from: r.try_get("valid_from")?,
+                valid_to: r.try_get("valid_to")?,
+                evidence_label: r.try_get("evidence_label")?,
+                source_ref: r.try_get("source_ref")?,
+                metadata: r.try_get("metadata")?,
+                created_at: r.try_get("created_at")?,
+            });
+        }
+
+        Ok(GraphQueryResult {
+            node_filter: node.map(ToOwned::to_owned),
+            relation_filter: relation_type.map(ToOwned::to_owned),
+            count: links.len(),
+            links,
+        })
+    }
+
+    pub async fn query_observations(&self, filter: &QueryFilter) -> SinResult<QueryResult> {
+        let as_of_dt: Option<DateTime<Utc>> = match filter.as_of.as_deref() {
+            Some(raw) if !raw.trim().is_empty() => Some(
+                DateTime::parse_from_rfc3339(raw.trim())
+                    .map_err(|e| {
+                        SinError::Validation(format!(
+                            "`as_of` harus berformat RFC3339 (contoh: 2026-12-05T09:00:00Z): {e}"
+                        ))
+                    })?
+                    .with_timezone(&Utc),
+            ),
+            _ => None,
+        };
+
+        let rows = sqlx::query(
+            "SELECT o.obs_id, o.series_key, o.ingestion_run_id, o.indicator_id, o.indicator_name,
                     o.ref_area_code, o.ref_area_tier, o.time_period,
-                    o.obs_value, o.obs_value_text, o.unit, o.dimensions, o.attributes,
+                    o.obs_value, o.obs_value_text, o.unit, o.obs_status,
+                    o.rse_pct, o.ci_lower, o.ci_upper, o.sample_n, o.reliability_grade,
+                    o.revision_no, o.is_current, o.superseded_by, o.valid_from, o.valid_to,
+                    o.dimensions, o.attributes,
                     a.collector_entity_id, a.source_format, a.sha256
              FROM observations o
              JOIN ingestion_runs r ON r.run_id = o.ingestion_run_id
@@ -545,8 +1378,12 @@ impl CentralStore {
                AND ($4::text IS NULL OR o.time_period = $4)
                AND ($5::text IS NULL OR a.collector_entity_id = $5)
                AND ($6::jsonb IS NULL OR o.dimensions @> $6::jsonb)
-             ORDER BY o.indicator_id ASC, o.time_period DESC, o.ref_area_code ASC
-             LIMIT $7",
+               AND (
+                   ($7::timestamptz IS NOT NULL AND o.valid_from <= $7::timestamptz AND (o.valid_to IS NULL OR o.valid_to > $7::timestamptz))
+                   OR ($7::timestamptz IS NULL AND ($8::boolean = TRUE OR o.is_current = TRUE))
+               )
+             ORDER BY o.indicator_id ASC, o.time_period DESC, o.ref_area_code ASC, o.revision_no DESC
+             LIMIT $9",
         )
         .bind(&filter.indicator_id)
         .bind(&filter.ref_area_code)
@@ -554,6 +1391,8 @@ impl CentralStore {
         .bind(&filter.time_period)
         .bind(&filter.collector_entity_id)
         .bind(&filter.dimension_filter)
+        .bind(as_of_dt)
+        .bind(filter.include_history)
         .bind(filter.limit.clamp(1, 5000))
         .fetch_all(&self.pool)
         .await?;
@@ -565,8 +1404,11 @@ impl CentralStore {
             if !run_ids.contains(&run_id) {
                 run_ids.push(run_id.clone());
             }
+            let vf: DateTime<Utc> = r.try_get("valid_from")?;
+            let vt: Option<DateTime<Utc>> = r.try_get("valid_to")?;
             observations.push(ObservationRecord {
                 obs_id: r.try_get("obs_id")?,
+                series_key: r.try_get("series_key")?,
                 ingestion_run_id: run_id,
                 indicator_id: r.try_get("indicator_id")?,
                 indicator_name: r.try_get("indicator_name")?,
@@ -576,6 +1418,17 @@ impl CentralStore {
                 obs_value: r.try_get("obs_value")?,
                 obs_value_text: r.try_get("obs_value_text")?,
                 unit: r.try_get("unit")?,
+                obs_status: r.try_get("obs_status")?,
+                rse_pct: r.try_get("rse_pct")?,
+                ci_lower: r.try_get("ci_lower")?,
+                ci_upper: r.try_get("ci_upper")?,
+                sample_n: r.try_get("sample_n")?,
+                reliability_grade: r.try_get("reliability_grade")?,
+                revision_no: r.try_get("revision_no")?,
+                is_current: r.try_get("is_current")?,
+                superseded_by: r.try_get("superseded_by")?,
+                valid_from: vf.to_rfc3339(),
+                valid_to: vt.map(|t| t.to_rfc3339()),
                 dimensions: r.try_get("dimensions")?,
                 attributes: r.try_get("attributes")?,
                 collector_entity_id: r.try_get("collector_entity_id")?,
@@ -624,9 +1477,12 @@ impl CentralStore {
 
     pub async fn trace_observation(&self, obs_id: &str) -> SinResult<ProvenanceTrace> {
         let row = sqlx::query(
-            "SELECT o.obs_id, o.ingestion_run_id, o.indicator_id, o.indicator_name,
+            "SELECT o.obs_id, o.series_key, o.ingestion_run_id, o.indicator_id, o.indicator_name,
                     o.ref_area_code, o.ref_area_tier, o.time_period,
-                    o.obs_value, o.obs_value_text, o.unit, o.dimensions, o.attributes,
+                    o.obs_value, o.obs_value_text, o.unit, o.obs_status,
+                    o.rse_pct, o.ci_lower, o.ci_upper, o.sample_n, o.reliability_grade,
+                    o.revision_no, o.is_current, o.superseded_by, o.valid_from, o.valid_to,
+                    o.dimensions, o.attributes,
                     r.artifact_id, r.executor_mode, r.ingestor_name, r.skill_version, r.git_commit,
                     r.started_at, r.finished_at, r.status, r.rows_ingested, r.rows_rejected,
                     a.activity_id, a.collector_entity_id, a.tier AS art_tier, a.source_format,
@@ -650,9 +1506,12 @@ impl CentralStore {
         let indicator_id: String = row.try_get("indicator_id")?;
         let ref_area_code: String = row.try_get("ref_area_code")?;
         let collector_entity_id: String = row.try_get("collector_entity_id")?;
+        let vf: DateTime<Utc> = row.try_get("valid_from")?;
+        let vt: Option<DateTime<Utc>> = row.try_get("valid_to")?;
 
         let observation = ObservationRecord {
             obs_id: row.try_get("obs_id")?,
+            series_key: row.try_get("series_key")?,
             ingestion_run_id: run_id.clone(),
             indicator_id: indicator_id.clone(),
             indicator_name: row.try_get("indicator_name")?,
@@ -662,6 +1521,17 @@ impl CentralStore {
             obs_value: row.try_get("obs_value")?,
             obs_value_text: row.try_get("obs_value_text")?,
             unit: row.try_get("unit")?,
+            obs_status: row.try_get("obs_status")?,
+            rse_pct: row.try_get("rse_pct")?,
+            ci_lower: row.try_get("ci_lower")?,
+            ci_upper: row.try_get("ci_upper")?,
+            sample_n: row.try_get("sample_n")?,
+            reliability_grade: row.try_get("reliability_grade")?,
+            revision_no: row.try_get("revision_no")?,
+            is_current: row.try_get("is_current")?,
+            superseded_by: row.try_get("superseded_by")?,
+            valid_from: vf.to_rfc3339(),
+            valid_to: vt.map(|t| t.to_rfc3339()),
             dimensions: row.try_get("dimensions")?,
             attributes: row.try_get("attributes")?,
             collector_entity_id: collector_entity_id.clone(),
@@ -735,10 +1605,11 @@ impl CentralStore {
             .fetch_one(&self.pool)
             .await?
             .try_get("c")?;
-        let total_observations: i64 = sqlx::query("SELECT COUNT(*) AS c FROM observations")
-            .fetch_one(&self.pool)
-            .await?
-            .try_get("c")?;
+        let total_observations: i64 =
+            sqlx::query("SELECT COUNT(*) AS c FROM observations WHERE is_current = TRUE")
+                .fetch_one(&self.pool)
+                .await?
+                .try_get("c")?;
 
         let rows = sqlx::query(
             "SELECT v.check_id, v.run_id, v.gsbpm_phase, v.epss_indicator_code, v.rule_name,

@@ -10,9 +10,10 @@ use schemars::schema_for;
 use serde_json::{Value, json};
 use sin_core::ingest::{ingest_api, ingest_file, ingest_mempawah_snapshot};
 use sin_core::{
-    ApiIngestRequest, CentralStore, EXIT_OK, ExecutorFilter, FileIngestRequest, GovernanceTier,
-    IngestReport, ProvenanceTrace, QualityReport, QueryFilter, QueryResult, SinError, SinResult,
-    SourceFormat, TodoQuery, TodoReport, mask_items, query_todos,
+    ApiIngestRequest, CentralStore, EXIT_OK, EntityLinkInput, ExecutorFilter, FileIngestRequest,
+    GeoUnitRecord, GovernanceTier, GraphQueryResult, IngestReport, ProvenanceTrace, QualityReport,
+    QueryFilter, QueryResult, SearchResult, SinError, SinResult, SourceFormat, TodoQuery,
+    TodoReport, mask_items, query_todos,
 };
 
 use crate::config::{
@@ -118,6 +119,12 @@ enum Commands {
         /// Filter dimensi fleksibel berbentuk JSON mentah (`--dim-json '{"komoditas":"Padi"}'`).
         #[arg(long)]
         dim_json: Option<String>,
+        /// Kueri time-travel bitemporal (`AS OF` RFC3339, mis. `2026-12-05T09:00:00Z`).
+        #[arg(long)]
+        as_of: Option<String>,
+        /// Tampilkan seluruh riwayat revisi (`revision_no = 1, 2, ...`), bukan hanya versi aktif terkini.
+        #[arg(long)]
+        include_history: bool,
         #[arg(long, default_value_t = 50)]
         limit: i64,
         #[arg(long)]
@@ -139,10 +146,74 @@ enum Commands {
         epss: Option<String>,
     },
 
-    /// Introspeksi JSON Schema offline untuk agen AI (todo | ingest | query | trace | quality).
+    /// Pencarian Full-Text (`tsvector` GIN) lintas dokumen PDF/Perda/SK/dosier dan konteks pakar.
+    Search {
+        query: String,
+        #[arg(long)]
+        tier: Option<String>,
+        #[arg(long, default_value_t = 20)]
+        limit: i64,
+    },
+
+    /// Kelola & telusuri graf relasi lintas entitas (APBD <-> RPJMD <-> OPD <-> Desa <-> EPSS).
+    Graph {
+        #[command(subcommand)]
+        action: GraphCommands,
+    },
+
+    /// Jelajahi atau muat hierarki wilayah temporal (`geo_units`: 1 kab, 9 kec, 67 desa).
+    Geo {
+        #[command(subcommand)]
+        action: GeoCommands,
+    },
+
+    /// Introspeksi JSON Schema offline untuk agen AI (todo | ingest | query | trace | quality | search | graph | geo).
     Schema {
         target: String,
     },
+}
+
+#[derive(Subcommand)]
+enum GraphCommands {
+    /// Telusuri relasi graf dari simpul tertentu (`--node indicator:bps.tpt` atau `--node geo:geo-6104`).
+    Query {
+        #[arg(long)]
+        node: Option<String>,
+        #[arg(long)]
+        relation: Option<String>,
+        #[arg(long, default_value_t = 50)]
+        limit: i64,
+    },
+    /// Tautkan dua entitas secara idempoten (mis. `--from subkegiatan:2.09 --relation funds --to indicator:bps.miskin`).
+    Link {
+        #[arg(long)]
+        from: String,
+        #[arg(long)]
+        relation: String,
+        #[arg(long)]
+        to: String,
+        #[arg(long)]
+        weight: Option<f64>,
+        #[arg(long, default_value = "dokumen-lokal")]
+        evidence: String,
+        #[arg(long)]
+        source_ref: Option<String>,
+    },
+}
+
+#[derive(Subcommand)]
+enum GeoCommands {
+    /// Daftar unit wilayah temporal (`geo_units`).
+    List {
+        #[arg(long)]
+        parent: Option<String>,
+        #[arg(long)]
+        tier: Option<String>,
+        #[arg(long, default_value_t = 100)]
+        limit: i64,
+    },
+    /// Muat 78 unit wilayah resmi Kabupaten Mempawah (1 prov, 1 kab, 9 kec, 67 desa) dari Wilkerstat 2026_1.
+    Seed,
 }
 
 #[derive(Subcommand)]
@@ -538,6 +609,8 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
             collector,
             dims,
             dim_json,
+            as_of,
+            include_history,
             limit,
             no_context,
             no_quality,
@@ -554,6 +627,8 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                 time_period: period,
                 collector_entity_id: collector,
                 dimension_filter,
+                as_of,
+                include_history,
                 limit,
                 with_context: !no_context,
                 with_quality: !no_quality,
@@ -596,6 +671,141 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
             emit_output(&report, json_mode, print_quality_human)?;
         }
 
+        Commands::Search { query, tier, limit } => {
+            let parsed_tier = match tier {
+                Some(t) => Some(GovernanceTier::parse(&t)?),
+                None => None,
+            };
+            let res = match &remote {
+                Some(client) => client.search_knowledge(&query, parsed_tier, limit).await?,
+                None => {
+                    let store = CentralStore::connect(&eff.raw_database_url).await?;
+                    store.search_knowledge(&query, parsed_tier, limit).await?
+                }
+            };
+            emit_output(&res, json_mode, print_search_human)?;
+        }
+
+        Commands::Graph { action } => match action {
+            GraphCommands::Query {
+                node,
+                relation,
+                limit,
+            } => {
+                let res = match &remote {
+                    Some(client) => {
+                        client
+                            .query_graph(node.as_deref(), relation.as_deref(), limit)
+                            .await?
+                    }
+                    None => {
+                        let store = CentralStore::connect(&eff.raw_database_url).await?;
+                        store
+                            .query_entity_graph(node.as_deref(), relation.as_deref(), limit)
+                            .await?
+                    }
+                };
+                emit_output(&res, json_mode, print_graph_human)?;
+            }
+            GraphCommands::Link {
+                from,
+                relation,
+                to,
+                weight,
+                evidence,
+                source_ref,
+            } => {
+                let (st, sid) = split_typed_node(&from, "--from")?;
+                let (tt, tid) = split_typed_node(&to, "--to")?;
+                let input = EntityLinkInput {
+                    source_type: st,
+                    source_id: sid,
+                    relation_type: relation,
+                    target_type: tt,
+                    target_id: tid,
+                    weight,
+                    valid_from: None,
+                    valid_to: None,
+                    evidence_label: evidence,
+                    source_ref,
+                    metadata: json!({}),
+                };
+                let saved = match &remote {
+                    Some(client) => client.create_graph_link(&input).await?,
+                    None => {
+                        let store = CentralStore::connect(&eff.raw_database_url).await?;
+                        store.upsert_entity_link(&input).await?
+                    }
+                };
+                if json_mode {
+                    println!("{}", serde_json::to_string_pretty(&saved)?);
+                } else {
+                    println!(
+                        "Tautan tersimpan: {}:{} --[{}]--> {}:{} ({})",
+                        saved.source_type,
+                        saved.source_id,
+                        saved.relation_type,
+                        saved.target_type,
+                        saved.target_id,
+                        saved.link_id
+                    );
+                }
+            }
+        },
+
+        Commands::Geo { action } => match action {
+            GeoCommands::List {
+                parent,
+                tier,
+                limit,
+            } => {
+                let parsed_tier = match tier {
+                    Some(t) => Some(GovernanceTier::parse(&t)?),
+                    None => None,
+                };
+                let units = match &remote {
+                    Some(client) => {
+                        client
+                            .list_geo_units(parent.as_deref(), parsed_tier, limit)
+                            .await?
+                    }
+                    None => {
+                        let store = CentralStore::connect(&eff.raw_database_url).await?;
+                        store
+                            .list_geo_units(parent.as_deref(), parsed_tier, limit)
+                            .await?
+                    }
+                };
+                if json_mode {
+                    println!(
+                        "{}",
+                        serde_json::to_string_pretty(&json!({
+                            "count": units.len(),
+                            "geo_units": units,
+                        }))?
+                    );
+                } else {
+                    print_geo_human(&units);
+                }
+            }
+            GeoCommands::Seed => {
+                let store = CentralStore::connect(&eff.raw_database_url).await?;
+                let count = store.seed_mempawah_geo_units(&repo_root).await?;
+                if json_mode {
+                    println!(
+                        "{}",
+                        serde_json::to_string_pretty(&json!({
+                            "ok": true,
+                            "geo_units_seeded": count,
+                            "source": "wilkerstat-2026_1",
+                        }))?
+                    );
+                } else {
+                    println!("Berhasil memuat {count} unit wilayah Mempawah (Wilkerstat 2026_1).");
+                }
+            }
+        },
+
         Commands::Schema { target } => {
             let schema: Value = match target.to_ascii_lowercase().as_str() {
                 "todo" => serde_json::to_value(schema_for!(TodoReport))?,
@@ -603,9 +813,12 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                 "query" => serde_json::to_value(schema_for!(QueryResult))?,
                 "trace" => serde_json::to_value(schema_for!(ProvenanceTrace))?,
                 "quality" => serde_json::to_value(schema_for!(QualityReport))?,
+                "search" => serde_json::to_value(schema_for!(SearchResult))?,
+                "graph" => serde_json::to_value(schema_for!(GraphQueryResult))?,
+                "geo" => serde_json::to_value(schema_for!(GeoUnitRecord))?,
                 other => {
                     return Err(SinError::Validation(format!(
-                        "schema `{other}` tidak dikenal (pilih: todo, ingest, query, trace, quality)"
+                        "schema `{other}` tidak dikenal (pilih: todo, ingest, query, trace, quality, search, graph, geo)"
                     )));
                 }
             };
@@ -788,11 +1001,12 @@ fn parse_format(raw: &str) -> SinResult<SourceFormat> {
         "csv" | "tsv" => Ok(SourceFormat::Csv),
         "excel" | "xlsx" | "xls" | "ods" => Ok(SourceFormat::Excel),
         "pdf" => Ok(SourceFormat::Pdf),
+        "md" | "txt" | "text" | "text_doc" => Ok(SourceFormat::TextDoc),
         "api" | "api_json" | "json" => Ok(SourceFormat::ApiJson),
         "sdmx" => Ok(SourceFormat::Sdmx),
         "geojson" => Ok(SourceFormat::GeoJson),
         other => Err(SinError::Validation(format!(
-            "format `{other}` tidak dikenal (pilih: csv, excel, pdf, api_json, sdmx, geojson)"
+            "format `{other}` tidak dikenal (pilih: csv, excel, pdf, md/txt, api_json, sdmx, geojson)"
         ))),
     }
 }
@@ -848,15 +1062,70 @@ fn print_todo_human(r: &TodoReport) {
 
 fn print_ingest_human(r: &IngestReport) {
     println!(
-        "Ingest [{}] format={} collector={} tier={} obs={} ditolak={} sha256={}",
+        "Ingest [{}] format={} collector={} tier={} parsed={} (baru={}, revisi={}, tetap={}, ditolak={}) docs={} chunks={} sha256={}",
         if r.dry_run { "DRY-RUN" } else { "TERSIMPAN" },
         r.source_format,
         r.collector_entity_id,
         r.tier,
         r.observations_parsed,
+        r.observations_inserted,
+        r.observations_revised,
+        r.observations_unchanged,
         r.observations_rejected,
+        r.documents_stored,
+        r.chunks_stored,
         &r.sha256[..12.min(r.sha256.len())]
     );
+}
+
+fn print_search_human(r: &SearchResult) {
+    println!("Hasil Pencarian `{}`: {} temuan", r.query, r.count);
+    for h in &r.hits {
+        println!(
+            "- [{} | skor={:.3}] {} — {} ({})",
+            h.hit_type, h.rank, h.title, h.snippet, h.source_ref
+        );
+    }
+}
+
+fn print_graph_human(r: &GraphQueryResult) {
+    println!("Graf Relasi ({} tautan):", r.count);
+    for l in &r.links {
+        println!(
+            "- {}:{} --[{}]--> {}:{} [{}]",
+            l.source_type, l.source_id, l.relation_type, l.target_type, l.target_id, l.evidence_label
+        );
+    }
+}
+
+fn print_geo_human(units: &[GeoUnitRecord]) {
+    println!("Unit Wilayah Temporal ({} entri):", units.len());
+    for g in units.iter().take(40) {
+        println!(
+            "- {} [bps={} | tier={} | parent={}] {}",
+            g.geo_id,
+            g.bps_code,
+            g.tier,
+            g.parent_geo_id.as_deref().unwrap_or("-"),
+            g.name
+        );
+    }
+}
+
+fn split_typed_node(raw: &str, flag: &str) -> SinResult<(String, String)> {
+    let Some((t, id)) = raw.split_once(':') else {
+        return Err(SinError::Validation(format!(
+            "`{flag}` harus berformat `type:id` (contoh: `indicator:bps.tpt` atau `geo:geo-6104`), diterima: `{raw}`"
+        )));
+    };
+    let t = t.trim();
+    let id = id.trim();
+    if t.is_empty() || id.is_empty() {
+        return Err(SinError::Validation(format!(
+            "`{flag}` tipe dan id tidak boleh kosong: `{raw}`"
+        )));
+    }
+    Ok((t.to_string(), id.to_string()))
 }
 
 fn print_query_human(r: &QueryResult) {

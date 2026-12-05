@@ -1,6 +1,9 @@
+use std::collections::BTreeMap;
+
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
+use sha2::{Digest, Sha256};
 
 use crate::error::{SinError, SinResult};
 
@@ -52,6 +55,7 @@ pub enum SourceFormat {
     ApiJson,
     Sdmx,
     GeoJson,
+    TextDoc,
     Snapshot,
 }
 
@@ -64,6 +68,7 @@ impl SourceFormat {
             Self::ApiJson => "api_json",
             Self::Sdmx => "sdmx",
             Self::GeoJson => "geojson",
+            Self::TextDoc => "text_doc",
             Self::Snapshot => "snapshot",
         }
     }
@@ -80,13 +85,15 @@ impl SourceFormat {
             Ok(Self::Excel)
         } else if lower.ends_with(".pdf") {
             Ok(Self::Pdf)
+        } else if lower.ends_with(".md") || lower.ends_with(".txt") {
+            Ok(Self::TextDoc)
         } else if lower.ends_with(".geojson") {
             Ok(Self::GeoJson)
         } else if lower.ends_with(".json") {
             Ok(Self::ApiJson)
         } else {
             Err(SinError::Validation(format!(
-                "tidak dapat mendeteksi format berkas dari `{path}`; tentukan --format (csv, excel, pdf, api_json, sdmx, geojson)"
+                "tidak dapat mendeteksi format berkas dari `{path}`; tentukan --format (csv, excel, pdf, md/txt, api_json, sdmx, geojson)"
             )))
         }
     }
@@ -116,6 +123,37 @@ pub struct ActorRecord {
     pub display_name: String,
     pub tier: String,
     pub role: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+pub struct GeoUnitInput {
+    pub geo_id: String,
+    pub kemendagri_code: Option<String>,
+    pub bps_code: String,
+    pub name: String,
+    pub tier: GovernanceTier,
+    pub parent_geo_id: Option<String>,
+    pub valid_from: Option<String>,
+    pub valid_to: Option<String>,
+    pub replaced_by: Option<String>,
+    pub aliases: Value,
+    pub metadata: Value,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+pub struct GeoUnitRecord {
+    pub geo_id: String,
+    pub kemendagri_code: Option<String>,
+    pub bps_code: String,
+    pub name: String,
+    pub tier: String,
+    pub parent_geo_id: Option<String>,
+    pub valid_from: Option<String>,
+    pub valid_to: Option<String>,
+    pub replaced_by: Option<String>,
+    pub aliases: Value,
+    pub metadata: Value,
+    pub updated_at: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
@@ -170,6 +208,18 @@ pub struct ObservationInput {
     pub obs_value: Option<f64>,
     pub obs_value_text: Option<String>,
     pub unit: String,
+    #[serde(default)]
+    pub obs_status: Option<String>,
+    #[serde(default)]
+    pub rse_pct: Option<f64>,
+    #[serde(default)]
+    pub ci_lower: Option<f64>,
+    #[serde(default)]
+    pub ci_upper: Option<f64>,
+    #[serde(default)]
+    pub sample_n: Option<i64>,
+    #[serde(default)]
+    pub reliability_grade: Option<String>,
     pub dimensions: Value,
     pub attributes: Value,
 }
@@ -177,6 +227,7 @@ pub struct ObservationInput {
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
 pub struct ObservationRecord {
     pub obs_id: String,
+    pub series_key: String,
     pub ingestion_run_id: String,
     pub indicator_id: String,
     pub indicator_name: String,
@@ -186,11 +237,30 @@ pub struct ObservationRecord {
     pub obs_value: Option<f64>,
     pub obs_value_text: Option<String>,
     pub unit: String,
+    pub obs_status: String,
+    pub rse_pct: Option<f64>,
+    pub ci_lower: Option<f64>,
+    pub ci_upper: Option<f64>,
+    pub sample_n: Option<i64>,
+    pub reliability_grade: Option<String>,
+    pub revision_no: i32,
+    pub is_current: bool,
+    pub superseded_by: Option<String>,
+    pub valid_from: String,
+    pub valid_to: Option<String>,
     pub dimensions: Value,
     pub attributes: Value,
     pub collector_entity_id: String,
     pub source_format: String,
     pub artifact_sha256: String,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, JsonSchema)]
+pub struct BatchUpsertStats {
+    pub inserted: usize,
+    pub revised: usize,
+    pub unchanged: usize,
+    pub obs_ids: Vec<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
@@ -244,6 +314,118 @@ pub struct ExpertContextRecord {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+pub struct KnowledgeDocumentInput {
+    pub artifact_id: String,
+    pub collector_entity_id: String,
+    pub title: String,
+    pub doc_type: String,
+    pub tier: GovernanceTier,
+    pub ref_area_code: Option<String>,
+    pub published_date: Option<String>,
+    pub classification: DataClassification,
+    pub source_uri: String,
+    pub sha256: String,
+    pub metadata: Value,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+pub struct DocumentChunkInput {
+    pub chunk_index: i32,
+    pub page_number: Option<i32>,
+    pub section_heading: Option<String>,
+    pub content: String,
+    pub metadata: Value,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+pub struct KnowledgeDocumentRecord {
+    pub doc_id: String,
+    pub artifact_id: String,
+    pub collector_entity_id: String,
+    pub title: String,
+    pub doc_type: String,
+    pub tier: String,
+    pub ref_area_code: Option<String>,
+    pub published_date: Option<String>,
+    pub classification: String,
+    pub source_uri: String,
+    pub sha256: String,
+    pub chunks_stored: usize,
+    pub created_at: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+pub struct SearchHit {
+    pub hit_type: String,
+    pub id: String,
+    pub title: String,
+    pub snippet: String,
+    pub rank: f64,
+    pub collector_entity_id: Option<String>,
+    pub ref_area_code: Option<String>,
+    pub page_number: Option<i32>,
+    pub source_ref: String,
+    pub evidence_label: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+pub struct SearchResult {
+    pub query: String,
+    pub count: usize,
+    pub hits: Vec<SearchHit>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+pub struct EntityLinkInput {
+    pub source_type: String,
+    pub source_id: String,
+    pub relation_type: String,
+    pub target_type: String,
+    pub target_id: String,
+    #[serde(default)]
+    pub weight: Option<f64>,
+    #[serde(default)]
+    pub valid_from: Option<String>,
+    #[serde(default)]
+    pub valid_to: Option<String>,
+    #[serde(default = "default_evidence_label")]
+    pub evidence_label: String,
+    #[serde(default)]
+    pub source_ref: Option<String>,
+    #[serde(default)]
+    pub metadata: Value,
+}
+
+fn default_evidence_label() -> String {
+    "data-publik".to_string()
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+pub struct EntityLinkRecord {
+    pub link_id: String,
+    pub source_type: String,
+    pub source_id: String,
+    pub relation_type: String,
+    pub target_type: String,
+    pub target_id: String,
+    pub weight: Option<f64>,
+    pub valid_from: Option<String>,
+    pub valid_to: Option<String>,
+    pub evidence_label: String,
+    pub source_ref: Option<String>,
+    pub metadata: Value,
+    pub created_at: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+pub struct GraphQueryResult {
+    pub node_filter: Option<String>,
+    pub relation_filter: Option<String>,
+    pub count: usize,
+    pub links: Vec<EntityLinkRecord>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
 pub struct QueryFilter {
     pub indicator_id: Option<String>,
     pub ref_area_code: Option<String>,
@@ -252,6 +434,10 @@ pub struct QueryFilter {
     pub collector_entity_id: Option<String>,
     /// Flexible PostgreSQL JSONB containment filter (`dimensions @> $filter::jsonb`).
     pub dimension_filter: Option<Value>,
+    /// Optional bitemporal timestamp (RFC3339) to query historical values AS OF a specific moment.
+    pub as_of: Option<String>,
+    /// Set true to return all historical revisions instead of only `is_current = TRUE`.
+    pub include_history: bool,
     pub limit: i64,
     pub with_context: bool,
     pub with_quality: bool,
@@ -266,6 +452,8 @@ impl Default for QueryFilter {
             time_period: None,
             collector_entity_id: None,
             dimension_filter: None,
+            as_of: None,
+            include_history: false,
             limit: 100,
             with_context: true,
             with_quality: true,
@@ -338,6 +526,48 @@ pub struct DeckReactionRecord {
     pub created_at: String,
 }
 
+/// Deterministically normalize a JSON value with recursively sorted object keys
+/// so identical dimension sets always produce the exact same `series_key` hash.
+fn canonicalize_json(val: &Value) -> Value {
+    match val {
+        Value::Object(map) => {
+            let sorted: BTreeMap<&String, Value> = map
+                .iter()
+                .map(|(k, v)| (k, canonicalize_json(v)))
+                .collect();
+            let mut out = serde_json::Map::new();
+            for (k, v) in sorted {
+                out.insert(k.clone(), v);
+            }
+            Value::Object(out)
+        }
+        Value::Array(arr) => Value::Array(arr.iter().map(canonicalize_json).collect()),
+        other => other.clone(),
+    }
+}
+
+/// Compute a stable SHA-256 natural key for an SDMX+ observation series
+/// (`indicator_id | ref_area_code | time_period | canonical_dimensions_json`)
+/// enabling idempotent re-ingestion and bitemporal revision tracking.
+pub fn canonical_series_key(
+    indicator_id: &str,
+    ref_area_code: &str,
+    time_period: &str,
+    dimensions: &Value,
+) -> String {
+    let canonical_dims = serde_json::to_string(&canonicalize_json(dimensions))
+        .unwrap_or_else(|_| "{}".to_string());
+    let mut hasher = Sha256::new();
+    hasher.update(indicator_id.trim().as_bytes());
+    hasher.update(b"|");
+    hasher.update(ref_area_code.trim().as_bytes());
+    hasher.update(b"|");
+    hasher.update(time_period.trim().as_bytes());
+    hasher.update(b"|");
+    hasher.update(canonical_dims.as_bytes());
+    hex::encode(hasher.finalize())
+}
+
 const FORBIDDEN_PII_KEYS: &[&str] = &[
     "nik",
     "no_kk",
@@ -364,7 +594,10 @@ pub fn assert_no_bnba_or_secret(value: &Value, context_label: &str) -> SinResult
         Value::Object(map) => {
             for (k, v) in map {
                 let lower = k.to_ascii_lowercase();
-                if FORBIDDEN_PII_KEYS.iter().any(|bad| lower == *bad || lower.ends_with("_by_user")) {
+                if FORBIDDEN_PII_KEYS
+                    .iter()
+                    .any(|bad| lower == *bad || lower.ends_with("_by_user"))
+                {
                     return Err(SinError::PolicyBlocked(format!(
                         "kolom PII/BNBA terlarang `{k}` terdeteksi pada {context_label}; data mikro individu wajib tetap di Enklave Zona 1 (EA-02)"
                     )));

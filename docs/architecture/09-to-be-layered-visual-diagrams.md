@@ -46,7 +46,7 @@ flowchart TD
     BPS["Arsitek Sistem BPS"]
     PRK["Prakom & Statistisi Diskominfo"]
     SSOT["SSOT Repo & Arsip Bronze SHA-256<br/>roadmap.json + kalender + bukti mentah"]
-    DB[("Database Sentral PostgreSQL 16<br/>SDMX+ JSONB + GIN Index<br/>Observasi + Validasi EPSS + Provenance")]
+    DB[("Database Sentral PostgreSQL 16 v2<br/>SDMX+ Bitemporal JSONB/GIN + RSE/CI<br/>Geo Temporal + Dokumen Full-Text + Graf Relasi")]
 
     CORE["crates/sin-core<br/>Pure Rust: Ingestor (calamine/csv/lopdf/reqwest)<br/>Agregator + Trace Provenance + Roadmap"]
     CLI["crates/sin-cli<br/>Agent-Ready CLI (clap: todo/ingest/query/trace/quality)"]

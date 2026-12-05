@@ -1,6 +1,6 @@
 ---
 name: data-ingestor
-description: Use when building, testing, or running a multi-format data ingestor (PDF, Excel .xlsx/.xls/.ods, CSV/TSV, REST/JSON/CKAN/WebAPI/SP2KP API, SDMX, GeoJSON) from village (desa) to national level into the Central PostgreSQL 16 SDMX+/GSBPM/Provenance database using `sin-core`, `sin-cli`, or queued `sin-server` jobs.
+description: Use when building, testing, or running a multi-format data ingestor (PDF + scanned-PDF OCR fallback, Markdown/Text, Excel .xlsx/.xls/.ods, CSV/TSV, REST/JSON/CKAN/WebAPI/SP2KP API, SDMX, GeoJSON) from village (desa) to national level into the Central PostgreSQL 16 Unified Multi-Model v2 (SDMX+ bitemporal, RSE/CI, geo_units, full-text tsvector, entity graph, GSBPM/Provenance) database using `sin-core`, `sin-cli`, or queued `sin-server` jobs.
 license: MIT
 compatibility: Requires Rust (>=1.99) workspace (`crates/sin-core`, `crates/sin-cli`, `crates/sin-server`) and PostgreSQL 16 (`DATABASE_URL`) for live persistence; `--dry-run` runs fully offline.
 metadata:

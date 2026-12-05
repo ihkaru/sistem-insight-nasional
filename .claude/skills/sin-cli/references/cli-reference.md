@@ -44,9 +44,12 @@ Dijalankan dari satu binary `sin-server` (port default `8000`, siap di belakang 
 | `GET /up` | Healthcheck kontainer Docker/Coolify | — |
 | `GET /api/v1/health` | Status layanan, versi `laravel-rust`, engine `postgresql-jsonb-gin`, zona privasi | — |
 | `GET /api/v1/todos` | Daftar to-do terpilah dari `roadmap.json` | `executor`, `ready`, `wave`, `priority_tier`, `include_done`, `include_deferred` |
-| `GET /api/v1/observations` | Kueri observasi SDMX+ + konteks pakar + validasi | `indicator`, `area`, `tier`, `period`, `collector`, `dim_json` (JSONB `@>`), `limit` |
+| `GET /api/v1/observations` | Kueri observasi SDMX+ bitemporal + konteks pakar + validasi | `indicator`, `area`, `tier`, `period`, `collector`, `dim_json` (JSONB `@>`), `as_of` (RFC3339), `include_history`, `limit` |
 | `GET /api/v1/trace/{obs_id}` | Silsilah W3C PROV-O utuh dari `obs_id` sampai pengumpul data & SHA-256 | path `obs_id` |
 | `GET /api/v1/quality` | Rapor kualitas validasi GSBPM & ringkasan per indikator EPSS | `collector`, `epss` |
+| `GET /api/v1/search` | Full-Text Search (`tsvector` GIN) lintas PDF/dokumen dan konteks pakar | `q`, `tier`, `limit` |
+| `GET /api/v1/graph` & `POST /api/v1/graph/links` | Telusuri & simpan tautan graf lintas entitas (APBD ↔ RPJMD ↔ OPD ↔ Desa ↔ EPSS) | `node` (`type:id`), `relation`, `limit` |
+| `GET /api/v1/geo` | Daftar hierarki wilayah temporal (`geo_units`: 1 prov, 1 kab, 9 kec, 67 desa) | `parent`, `tier`, `limit` |
 | `POST /api/v1/ingest/dispatch` | Jalankan ingest langsung (`async_mode: false`) atau dorong ke antrean `laravel::queue` (`async_mode: true`, HTTP `202`) | JSON `{ kind: "snapshot"\|"file"\|"api", source, collector_entity_id, tier, dry_run, async_mode }` |
 | `GET / POST /api/v1/deck/reactions` | Baca & simpan kartu reaksi audiens Slide 14 prototipe deck | JSON `{ role, forum, makes_sense, useful, requested_addition }` |
 

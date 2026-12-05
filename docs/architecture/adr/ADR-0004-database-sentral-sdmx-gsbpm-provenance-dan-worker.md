@@ -1,8 +1,8 @@
-# ADR-0004: Database Sentral PostgreSQL 16 (SDMX+ JSONB + GIN), Konteks GSBPM, Provenance Penuh, & Worker/Scheduler Rust
+# ADR-0004: Database Sentral Unified Multi-Model PostgreSQL 16 v2 (SDMX+ Bitemporal, Geo Temporal, Full-Text, Knowledge Graph, & Worker/Scheduler Rust)
 
-- **Tanggal:** `2026-12-05` *(direvisi: konsolidasi PostgreSQL-only oleh arsitek)*
+- **Tanggal:** `2026-12-05` *(revisi v2: peningkatan ke Unified Multi-Model PostgreSQL 16)*
 - **Status:** Diterima
-- **Terkait:** [`ADR-0002`](ADR-0002-roadmap-terstruktur-json-dan-agent-ready-cli.md), [`ADR-0003`](ADR-0003-rust-workspace-core-cli-dan-laravel-rust-server.md), `EA-01`, `EA-02`, `EA-04`, `EA-09`
+- **Terkait:** [`ADR-0002`](ADR-0002-roadmap-terstruktur-json-dan-agent-ready-cli.md), [`ADR-0003`](ADR-0003-rust-workspace-core-cli-dan-laravel-rust-server.md), `EA-01`, `EA-02`, `EA-04`, `EA-06`, `EA-09`
 
 ## Konteks
 Pengambilan keputusan berbasis bukti lintas tingkatan (**Desa → Kecamatan → OPD → Kabupaten/Kota → Provinsi → Nasional**) agar program pemerintah benar-benar terasa di kesejahteraan mikro warga membutuhkan penyimpanan sentral yang:
@@ -12,10 +12,16 @@ Pengambilan keputusan berbasis bukti lintas tingkatan (**Desa → Kecamatan → 
 4. **Mendukung worker & scheduler** murni Rust yang siap dideploy di Docker/Coolify (ThinkStation) tanpa perbedaan perilaku (*dev/prod parity drift*) antara mesin pengembang dan server produksi.
 
 ## Keputusan
-1. **Database Sentral Tunggal: PostgreSQL 16 (`JSONB` Native + GIN Index + Arsip Mentah Ber-SHA256):**
-   - **Bronze (Arsip Mentah Tak Berubah):** berkas/payload asli disimpan berdasar hash `SHA-256` dengan label privasi (`TERBUKA`/`TERBATAS`/`TERTUTUP`) dan metadata pengumpul data (`metadata JSONB`).
-   - **Silver & Gold + Konteks GSBPM + Provenance (`sqlx::PgPool`):** 11 tabel relasional PostgreSQL native dengan kolom `dimensions JSONB`, `attributes JSONB`, `detail JSONB`, `passed BOOLEAN`, dan **GIN Index (`USING gin (dimensions jsonb_path_ops)`)** untuk filter dimensi dinamis (`dimensions @> $filter::jsonb` lewat `sin query --dim key=value` maupun `GET /api/v1/observations?dim_json=...`).
-   - **Satu Engine Konsisten (PostgreSQL-Only):** baik pengembangan lokal (kontainer `postgres:16-alpine` via Docker/Podman) maupun produksi di **Coolify (ThinkStation)** memakai PostgreSQL 16 yang sama persis. Operasi CLI ringan (`sin todo`, `sin schema`, dan `sin ingest --dry-run`) tetap berjalan 100% offline tanpa memerlukan koneksi database.
+1. **Database Sentral Tunggal: *Unified Multi-Model* PostgreSQL 16 v2 (15 Tabel Terikat `FOREIGN KEY`, Nol Database Tambahan):**
+   - **Bronze Idempoten (Arsip Mentah Tak Berubah):** berkas/payload asli disimpan berdasar kunci unik `(activity_id, sha256)` dengan label privasi (`TERBUKA`/`TERBATAS`), `metadata JSONB`, dan referensi `actors(entity_id)`.
+   - **SDMX+ *Shredded* + *Bitemporal* + Ketidakpastian Survei (`observations`):**
+     - Kolom inti terindeks B-Tree (`indicator_id`, `ref_area_code`, `ref_area_tier`, `time_period`, `obs_value`) + kolom ketidakpastian kelas satu (`obs_status`: `provisional|final|audited|revised`, `rse_pct`, `ci_lower`, `ci_upper`, `sample_n`, `reliability_grade`) + kolom dimensi/atribut dinamis `JSONB` berindeks GIN (`jsonb_path_ops`).
+     - **Idempotent & Bitemporal Versioning:** setiap series memiliki `series_key` (SHA-256 kanonis). Ingest ulang nilai identik tidak menggandakan baris; revisi nilai (*Unaudited → Audited*) menutup baris lama (`is_current = FALSE`, `valid_to = NOW()`, `superseded_by`) dan menambah `revision_no + 1` sehingga kueri *time-travel* (`--as-of`) bekerja akurat.
+   - **Hierarki Wilayah Temporal (`geo_units`, siap *opt-in* PostGIS):** menyimpan crosswalk 10-digit Kemendagri ↔ BPS, `parent_geo_id`, `valid_from/valid_to`, `replaced_by`, dan `aliases JSONB` (mis. *Siantan ↔ Jongkat*), diisi otomatis dari `Wilkerstat 2026_1` (`1` kab, `9` kec, `67` desa).
+   - **Gudang Dokumen & Pencarian Full-Text (`knowledge_documents`, `document_chunks`, siap *opt-in* `pgvector`):** PDF Perda/SK/notulensi/dosier dipecah ke `document_chunks` dengan kolom `content_tsv TSVECTOR GENERATED ALWAYS ... STORED` + indeks GIN untuk pencarian teks cepat (`sin search`).
+   - **Graf Relasi Lintas Entitas (`entity_links`):** tabel *property graph* ringan (terinspirasi DDI-CDI) yang menghubungkan `subkegiatan APBD` ↔ `program OPD` ↔ `indikator RPJMD` ↔ `wilayah desa` ↔ `indikator EPSS`.
+   - **Konteks Proses Bisnis GSBPM, Validasi EPSS, & Umpan Balik (`ingestion_runs`, `validation_checks`, `expert_contexts`, `insight_citations`, `deck_reactions`).**
+   - **Satu Engine Konsisten (PostgreSQL-Only):** pengembangan lokal (kontainer `postgres:16-alpine` via Docker/Podman) maupun produksi di **Coolify (ThinkStation)** memakai PostgreSQL 16 yang sama; CLI ringan (`todo`, `schema`, `ingest --dry-run`) tetap 100% offline. Ekstensi `PostGIS` dan `pgvector` bersifat *opt-in* di masa depan tanpa mengubah skema inti.
 2. **Pustaka Ingesti & Worker Murni Rust yang Matang:**
    - Tabular Excel/ODS: **`calamine`**; CSV/TSV: **`csv`**; PDF: **`lopdf`**; API HTTP/REST/CKAN/WebAPI/SP2KP: **`reqwest`** (`rustls-tls`); Hashing bukti mentah: **`sha2`**; Database: **`sqlx`** (`postgres`, `json`, `chrono`).
    - **Worker & Scheduler:** menggunakan fitur bawaan **`laravel-rust` (`0.2`, `github.com/laravel/rust-framework`, feature `database-postgres`)** yaitu `laravel::queue` (`#[job]`, retries, chains, batches pada tabel `jobs`/`failed_jobs` PostgreSQL) dan `laravel::schedule` (`#[schedule::tasks]`) dalam satu binary `sin-server` yang sama.

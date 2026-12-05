@@ -63,29 +63,47 @@ sin ingest snapshot --json
 ```
 Untuk panduan lengkap membangun/menjalankan ingestor lintas format (PDF, Excel, CSV, API, GeoJSON, SDMX) dari level desa hingga nasional, aktifkan juga skill **`data-ingestor`**.
 
-### 3. Kueri Observasi SDMX+ Fleksibel (`JSONB @>` + Konteks Pakar)
+### 3. Kueri Observasi SDMX+ Fleksibel (`JSONB @>`, Bitemporal `--as-of`, & Konteks Pakar)
 ```bash
 # Filter standar + filter dimensi dinamis PostgreSQL JSONB (indeks GIN)
 sin query --indicator bps.tpt --area 6104 --dim source_channel=webapi_bps --json
 sin query --tier desa --dim-json '{"komoditas":"Padi"}' --json
+
+# Time-travel bitemporal (angka yang berlaku pada tanggal rapat tertentu) & riwayat revisi
+sin query --indicator bps.miskin --area 6104 --as-of 2026-12-01T00:00:00Z --json
+sin query --indicator bps.miskin --area 6104 --include-history --json
 ```
 
-### 4. Lacak Asal-Usul Data Sampai Pengumpul Data (W3C PROV-O)
+### 4. Pencarian Full-Text Dokumen, Graf Relasi, & Hierarki Wilayah
+```bash
+# Full-Text Search (tsvector GIN) atas PDF Perda/SK/dosier + konteks pakar
+sin search "produktivitas padi Mempawah" --json
+
+# Graf relasi lintas entitas (Subkegiatan APBD <-> Indikator RPJMD <-> OPD <-> Desa <-> EPSS)
+sin graph query --node geo:geo-6104 --json
+sin graph link --from subkegiatan:2.09.01 --relation funds_indicator --to indicator:bps.miskin --json
+
+# Hierarki wilayah temporal (9 kecamatan & 67 desa Wilkerstat 2026_1)
+sin geo list --parent geo-6104 --tier kecamatan --json
+```
+
+### 5. Lacak Asal-Usul Data Sampai Pengumpul Data (W3C PROV-O)
 ```bash
 sin trace <obs_id> --json
 ```
 
-### 5. Monitor Kualitas Proses Bisnis GSBPM & Indikator EPSS
+### 6. Monitor Kualitas Proses Bisnis GSBPM & Indikator EPSS
 ```bash
 sin quality --json
 sin quality --collector kab-6102-bps --epss 20302 --json
 ```
 
-### 6. Introspeksi Skema JSON (*Offline*)
+### 7. Introspeksi Skema JSON (*Offline*)
 ```bash
 sin schema todo
 sin schema query
-sin schema trace
+sin schema search
+sin schema graph
 ```
 
 ## Referensi Tambahan (*Load on Demand*)

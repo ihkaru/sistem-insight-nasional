@@ -1,40 +1,30 @@
-# Skema Database Sentral PostgreSQL 16 (SDMX+ / GSBPM / W3C PROV-O)
+# Skema Database Sentral Unified Multi-Model PostgreSQL 16 v2 (15 Tabel)
 
-Seluruh skema berada di **Zona 2 (Data Terbuka & Agregat Aman — Nol BNBA/PII)** dan dibuat otomatis secara idempoten oleh `CentralStore::connect` di `crates/sin-core/src/store.rs`.
+Seluruh skema berada di **Zona 2 (Data Terbuka & Agregat Aman — Nol BNBA/PII)**, terikat `FOREIGN KEY` ketat, dan dibuat/di-upgrade otomatis secara idempoten oleh `CentralStore::connect` di `crates/sin-core/src/store.rs`.
 
-## 5 Kelompok Tabel (11 Tabel Inti)
+## 5 Kelompok Tabel (15 Tabel Inti)
 
-1. **Pemeran & Kegiatan Statistik (W3C PROV-O `Agent` & `Activity`):**
-   - `actors (entity_id, display_name, tier, role, updated_at)` — diisi otomatis dari `docs/references/00-index/actor-registry.json` agar tahan perubahan nomenklatur dinas/wilayah (`EA-06`).
-   - `statistical_activities (activity_id, name, collector_entity_id, tier, romantik_code, arc_schedule, gsbpm_scope, created_at)` — mengikat kegiatan ke kode ROMANTIK dan jadwal rilis (ARC).
-   - `raw_artifacts (artifact_id, activity_id, collector_entity_id, tier, source_format, source_uri, sha256, byte_size, collected_at, fetched_at, classification, metadata JSONB)` — bukti *Bronze* tak berubah.
+1. **Pemeran, Wilayah Temporal, & Arsip *Bronze* Idempoten:**
+   - `actors (entity_id PK, display_name, tier, role, updated_at)` — diisi otomatis dari `actor-registry.json`.
+   - `geo_units (geo_id PK, kemendagri_code, bps_code, name, tier, parent_geo_id FK, valid_from, valid_to, replaced_by, aliases JSONB, metadata JSONB)` — crosswalk 10-digit & hierarki wilayah tahan pemekaran (`1` prov, `1` kab, `9` kec, `67` desa dari Wilkerstat `2026_1`; siap *opt-in* PostGIS).
+   - `statistical_activities (activity_id PK, ..., collector_entity_id FK -> actors)`
+   - `raw_artifacts (artifact_id PK, activity_id FK, collector_entity_id FK, ..., sha256, metadata JSONB, UNIQUE(activity_id, sha256))` — bukti *Bronze* idempoten.
 
 2. **Kamus & Standar Data (SDMX / SDSN):**
-   - `indicators (indicator_id, name, sdsn_code, unit, higher_is_better BOOLEAN)`
+   - `indicators (indicator_id PK, name, sdsn_code, unit, higher_is_better BOOLEAN)`
    - `codelists (codelist_id, code, label, parent_code, valid_from, valid_to)`
 
-3. **Observasi Multi-Dimensi Fleksibel (SDMX+ `JSONB` + GIN Index):**
-   - `observations (obs_id, ingestion_run_id, indicator_id, indicator_name, ref_area_code, ref_area_tier, time_period, obs_value, obs_value_text, unit, dimensions JSONB, attributes JSONB, created_at)`
-   - Indeks utama:
-     - `idx_obs_ind_area_time (indicator_id, ref_area_code, time_period)`
-     - `idx_obs_dimensions_gin USING gin (dimensions jsonb_path_ops)` — memungkinkan penyaringan dimensi apa pun (`dimensions @> '{"komoditas":"Padi"}'::jsonb`) tanpa migrasi skema!
-     - `idx_obs_attributes_gin USING gin (attributes jsonb_path_ops)`
+3. **Observasi SDMX+ *Bitemporal*, *Idempotent*, & Ketidakpastian Survei (`observations`):**
+   - Kolom inti + `series_key` (SHA-256 kanonis dari indicator + area + period + sorted dimensions) dengan partial unique index `uq_obs_current_series ON (series_key) WHERE is_current = TRUE`.
+   - **Ketidakpastian Survei Kelas Satu:** `obs_status` (`provisional|final|audited|revised`), `rse_pct`, `ci_lower`, `ci_upper`, `sample_n`, `reliability_grade` (`A|B|C|NA`).
+   - **Bitemporal Versioning:** `revision_no`, `is_current BOOLEAN`, `superseded_by`, `valid_from TIMESTAMPTZ`, `valid_to TIMESTAMPTZ` (mendukung kueri `--as-of` & `--include-history`).
+   - **Dimensi Fleksibel:** `dimensions JSONB` & `attributes JSONB` berindeks GIN (`jsonb_path_ops`).
 
-4. **Konteks Proses Bisnis GSBPM, Validasi EPSS, & Pakar Lapangan:**
-   - `ingestion_runs (run_id, artifact_id, executor_mode, ingestor_name, skill_version, git_commit, started_at, finished_at, status, rows_ingested, rows_rejected)`
-   - `validation_checks (check_id, run_id, gsbpm_phase, epss_indicator_code, rule_name, passed BOOLEAN, rows_checked, rows_failed, error_rate, detail JSONB, checked_at)`
-   - `expert_contexts (context_id, indicator_id, ref_area_code, time_period, evidence_label, author_role, summary, source_ref, created_at)`
+4. **Proses Bisnis GSBPM, Konteks Pakar, & Gudang Dokumen Full-Text:**
+   - `ingestion_runs`, `validation_checks` (fase GSBPM & kode EPSS), `expert_contexts`.
+   - `knowledge_documents (doc_id PK, artifact_id FK, collector_entity_id FK, title, doc_type, tier, ...)` — menyimpan PDF Perda/SK/SOP/dosier.
+   - `document_chunks (chunk_id PK, doc_id FK, chunk_index, page_number, section_heading, content, content_tsv TSVECTOR GENERATED ALWAYS ... STORED)` + GIN index `idx_doc_chunks_tsv_gin` untuk `sin search` (siap *opt-in* `pgvector`).
 
-5. **Sitasi Keluaran & Umpan Balik Pengguna:**
-   - `insight_citations (citation_id, publication_id, publication_type, obs_id, context_id, created_at)`
-   - `deck_reactions (reaction_id, role, forum, makes_sense, useful, requested_addition, created_at)`
-
-## Rantai Pelacakan Penuh (`sin trace <obs_id>`)
-```text
-observations (obs_id)
-  ──► ingestion_runs (run_id, ingestor_name, skill_version, git_commit)
-        ├──► validation_checks (gsbpm_phase, epss_indicator_code, passed, error_rate)
-        └──► raw_artifacts (sha256, source_format, source_uri, classification)
-               ├──► statistical_activities (activity_name, romantik_code, arc_schedule)
-               └──► actors (collector_entity_id, display_name, tier)
-```
+5. **Graf Relasi Lintas Entitas (*Knowledge Graph* Ringan) & Umpan Balik:**
+   - `entity_links (link_id PK, source_type, source_id, relation_type, target_type, target_id, weight, valid_from, valid_to, evidence_label, source_ref, metadata JSONB)` — menautkan `subkegiatan APBD` ↔ `program OPD` ↔ `indikator RPJMD` ↔ `wilayah desa` ↔ `indikator EPSS`.
+   - `insight_citations` & `deck_reactions`.

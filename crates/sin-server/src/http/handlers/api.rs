@@ -4,8 +4,8 @@ use laravel::prelude::*;
 use serde::Deserialize;
 use serde_json::{Value, json};
 use sin_core::{
-    DeckReactionInput, ExecutorFilter, GovernanceTier, QueryFilter, SinError, SourceFormat,
-    TodoQuery, query_todos,
+    DeckReactionInput, EntityLinkInput, ExecutorFilter, GovernanceTier, QueryFilter, SinError,
+    SourceFormat, TodoQuery, query_todos,
 };
 
 use crate::http::middleware::SinAuthConfig;
@@ -52,6 +52,9 @@ pub struct ObservationQueryParams {
     pub period: Option<String>,
     pub collector: Option<String>,
     pub dim_json: Option<String>,
+    pub as_of: Option<String>,
+    #[default]
+    pub include_history: bool,
     #[default = 100]
     pub limit: i64,
     #[default = true]
@@ -64,6 +67,30 @@ pub struct ObservationQueryParams {
 pub struct QualityQueryParams {
     pub collector: Option<String>,
     pub epss: Option<String>,
+}
+
+#[laravel::query]
+pub struct SearchQueryParams {
+    pub q: Option<String>,
+    pub tier: Option<String>,
+    #[default = 20]
+    pub limit: i64,
+}
+
+#[laravel::query]
+pub struct GraphQueryParams {
+    pub node: Option<String>,
+    pub relation: Option<String>,
+    #[default = 50]
+    pub limit: i64,
+}
+
+#[laravel::query]
+pub struct GeoQueryParams {
+    pub parent: Option<String>,
+    pub tier: Option<String>,
+    #[default = 100]
+    pub limit: i64,
 }
 
 #[derive(Debug, Deserialize)]
@@ -109,7 +136,16 @@ pub async fn health(
         "framework": "laravel-rust",
         "framework_version": laravel::VERSION,
         "database_driver": runtime.database_driver,
-        "storage_engine": "postgresql-jsonb-gin",
+        "storage_engine": "postgresql-16-unified-v2",
+        "capabilities": [
+            "sdmx-jsonb-gin",
+            "bitemporal-as-of",
+            "survey-uncertainty-rse-ci",
+            "geo-temporal",
+            "fulltext-tsvector",
+            "entity-graph",
+            "w3c-prov-o"
+        ],
         "auth_required": auth.is_enabled(),
         "privacy_zone": "zona-2-agregat-tanpa-bnba",
     }))
@@ -180,6 +216,8 @@ pub async fn observations(
         time_period: params.period,
         collector_entity_id: params.collector,
         dimension_filter,
+        as_of: params.as_of,
+        include_history: params.include_history,
         limit: params.limit.clamp(1, 500),
         with_context: params.with_context,
         with_quality: params.with_quality,
@@ -346,6 +384,114 @@ pub async fn store_deck_reaction(runtime: Inject<SinRuntime>, request: Request) 
     };
     match store.record_deck_reaction(&input).await {
         Ok(saved) => (StatusCode::CREATED, Json(json!(saved))),
+        Err(err) => sin_error_response(err),
+    }
+}
+
+/// GET /api/v1/search?q=...
+pub async fn search(
+    runtime: Inject<SinRuntime>,
+    Query(params): Query<SearchQueryParams>,
+) -> ApiResponse {
+    let Some(q) = params.q.as_deref().filter(|s| !s.trim().is_empty()) else {
+        return sin_error_response(SinError::Validation(
+            "parameter `q` wajib diisi untuk pencarian Full-Text".into(),
+        ));
+    };
+    let tier = match params.tier.as_deref() {
+        Some(raw) if !raw.trim().is_empty() => match GovernanceTier::parse(raw) {
+            Ok(t) => Some(t),
+            Err(e) => return sin_error_response(e),
+        },
+        _ => None,
+    };
+    let store = match runtime.store().await {
+        Ok(s) => s,
+        Err(err) => return sin_error_response(err),
+    };
+    match store.search_knowledge(q, tier, params.limit).await {
+        Ok(res) => (StatusCode::OK, Json(json!(res))),
+        Err(err) => sin_error_response(err),
+    }
+}
+
+/// GET /api/v1/graph?node=...&relation=...
+pub async fn graph_query(
+    runtime: Inject<SinRuntime>,
+    Query(params): Query<GraphQueryParams>,
+) -> ApiResponse {
+    let store = match runtime.store().await {
+        Ok(s) => s,
+        Err(err) => return sin_error_response(err),
+    };
+    match store
+        .query_entity_graph(
+            params.node.as_deref(),
+            params.relation.as_deref(),
+            params.limit,
+        )
+        .await
+    {
+        Ok(res) => (StatusCode::OK, Json(json!(res))),
+        Err(err) => sin_error_response(err),
+    }
+}
+
+/// POST /api/v1/graph/links
+pub async fn graph_link_store(runtime: Inject<SinRuntime>, request: Request) -> ApiResponse {
+    let raw = match request.content() {
+        Some(text) => text,
+        None => {
+            return sin_error_response(SinError::Validation(
+                "body JSON wajib dikirim untuk /api/v1/graph/links".into(),
+            ));
+        }
+    };
+    let input: EntityLinkInput = match serde_json::from_slice(raw) {
+        Ok(val) => val,
+        Err(e) => {
+            return sin_error_response(SinError::Validation(format!(
+                "payload entity link tidak valid: {e}"
+            )));
+        }
+    };
+    let store = match runtime.store().await {
+        Ok(s) => s,
+        Err(err) => return sin_error_response(err),
+    };
+    match store.upsert_entity_link(&input).await {
+        Ok(saved) => (StatusCode::CREATED, Json(json!(saved))),
+        Err(err) => sin_error_response(err),
+    }
+}
+
+/// GET /api/v1/geo?parent=...&tier=...
+pub async fn geo_list(
+    runtime: Inject<SinRuntime>,
+    Query(params): Query<GeoQueryParams>,
+) -> ApiResponse {
+    let tier = match params.tier.as_deref() {
+        Some(raw) if !raw.trim().is_empty() => match GovernanceTier::parse(raw) {
+            Ok(t) => Some(t),
+            Err(e) => return sin_error_response(e),
+        },
+        _ => None,
+    };
+    let store = match runtime.store().await {
+        Ok(s) => s,
+        Err(err) => return sin_error_response(err),
+    };
+    match store
+        .list_geo_units(params.parent.as_deref(), tier, params.limit)
+        .await
+    {
+        Ok(units) => (
+            StatusCode::OK,
+            Json(json!({
+                "count": units.len(),
+                "geo_units": units,
+            })),
+        ),
         Err(err) => sin_error_response(err),
     }
 }

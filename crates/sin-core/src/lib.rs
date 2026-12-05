@@ -10,11 +10,13 @@ pub use error::{
 };
 pub use ingest::{ApiIngestRequest, FileIngestRequest, IngestReport};
 pub use models::{
-    ActorRecord, DataClassification, DeckReactionInput, DeckReactionRecord, EpssQualitySummary,
-    ExpertContextInput, ExpertContextRecord, GovernanceTier, IngestionRunRecord, ObservationInput,
+    ActorRecord, BatchUpsertStats, DataClassification, DeckReactionInput, DeckReactionRecord,
+    DocumentChunkInput, EntityLinkInput, EntityLinkRecord, EpssQualitySummary, ExpertContextInput,
+    ExpertContextRecord, GeoUnitInput, GeoUnitRecord, GovernanceTier, GraphQueryResult,
+    IngestionRunRecord, KnowledgeDocumentInput, KnowledgeDocumentRecord, ObservationInput,
     ObservationRecord, ProvenanceTrace, QualityReport, QueryFilter, QueryResult, RawArtifactRecord,
-    SourceFormat, StatisticalActivityInput, ValidationCheckInput, ValidationCheckRecord,
-    assert_no_bnba_or_secret,
+    SearchHit, SearchResult, SourceFormat, StatisticalActivityInput, ValidationCheckInput,
+    ValidationCheckRecord, assert_no_bnba_or_secret, canonical_series_key,
 };
 pub use roadmap::{
     EnrichedTodoItem, ExecutorFilter, ExecutorKind, RoadmapDocument, RoadmapItem, TodoQuery,
@@ -41,6 +43,25 @@ mod tests {
 
         let safe = json!({ "iddesa": "6104020001", "kbli": "47", "usaha": 42 });
         assert!(assert_no_bnba_or_secret(&safe, "test").is_ok());
+    }
+
+    #[test]
+    fn canonical_series_key_is_deterministic_across_json_key_order() {
+        let k1 = canonical_series_key(
+            "bps.tpt",
+            "6104",
+            "2025",
+            &json!({ "a": 1, "b": { "y": "x", "z": "w" } }),
+        );
+        let k2 = canonical_series_key(
+            "bps.tpt",
+            "6104",
+            "2025",
+            &json!({ "b": { "z": "w", "y": "x" }, "a": 1 }),
+        );
+        assert_eq!(k1, k2);
+        let k3 = canonical_series_key("bps.tpt", "6104", "2024", &json!({ "a": 1 }));
+        assert_ne!(k1, k3);
     }
 
     #[tokio::test]
@@ -94,11 +115,11 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn postgres_ingest_query_jsonb_trace_and_quality_end_to_end() {
+    async fn postgres_v2_bitemporal_geo_fulltext_graph_and_trace_end_to_end() {
         let Ok(url) = std::env::var("TEST_DATABASE_URL").or_else(|_| std::env::var("DATABASE_URL"))
         else {
             eprintln!(
-                "SKIP postgres_ingest_query_jsonb_trace_and_quality_end_to_end: set TEST_DATABASE_URL or DATABASE_URL (postgres://...) to run live PostgreSQL tests"
+                "SKIP postgres_v2_bitemporal_geo_fulltext_graph_and_trace_end_to_end: set TEST_DATABASE_URL or DATABASE_URL (postgres://...) to run live PostgreSQL v2 tests"
             );
             return;
         };
@@ -107,7 +128,28 @@ mod tests {
         }
 
         let store = CentralStore::connect(&url).await.unwrap();
-        let unique_prefix = format!("desa.padi.{}", uuid::Uuid::new_v4().simple());
+        let repo_root = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .parent()
+            .unwrap()
+            .parent()
+            .unwrap();
+
+        // 1. Seed temporal geo hierarchy from official Wilkerstat 2026_1 (1 prov + 1 kab + 9 kec + 67 desa = 78)
+        let geo_count = store.seed_mempawah_geo_units(repo_root).await.unwrap();
+        assert_eq!(geo_count, 78);
+        let kecs = store
+            .list_geo_units(Some("geo-6104"), Some(GovernanceTier::Kecamatan), 50)
+            .await
+            .unwrap();
+        assert_eq!(kecs.len(), 9);
+        let desas = store
+            .list_geo_units(None, Some(GovernanceTier::Desa), 100)
+            .await
+            .unwrap();
+        assert_eq!(desas.len(), 67);
+
+        // 2. Bitemporal + Idempotent observation upsert + RSE/CI uncertainty
+        let unique_ind = format!("desa.padi.{}", uuid::Uuid::new_v4().simple());
         store
             .upsert_actor(&ActorRecord {
                 entity_id: "desa-6102-pemdes".into(),
@@ -117,64 +159,212 @@ mod tests {
             })
             .await
             .unwrap();
-
-        let tmp = std::env::temp_dir().join(format!("sin_pg_{}.csv", uuid::Uuid::new_v4()));
-        std::fs::write(
-            &tmp,
-            "tahun;iddesa;komoditas;produksi_ton\n2025;6104020001;Padi;124,5\n2026;6104020001;Jagung;88,0\n",
-        )
-        .unwrap();
-
-        let live = ingest::ingest_file(
-            Some(&store),
-            &FileIngestRequest {
-                path: tmp.to_string_lossy().to_string(),
-                format: None,
-                activity_id: "act-desa-padi".into(),
-                activity_name: "Pendataan Produksi Padi Desa Cantik".into(),
+        store
+            .upsert_activity(&StatisticalActivityInput {
+                activity_id: format!("act-{unique_ind}"),
+                name: "Uji Bitemporal Desa".into(),
                 collector_entity_id: "desa-6102-pemdes".into(),
                 tier: GovernanceTier::Desa,
-                ref_area_code: "6104020001".into(),
-                indicator_prefix: unique_prefix.clone(),
-                default_unit: "ton".into(),
-                executor_mode: "hybrid".into(),
-                dry_run: false,
-            },
-        )
-        .await
-        .unwrap();
-        let _ = std::fs::remove_file(&tmp);
+                romantik_code: None,
+                arc_schedule: None,
+                gsbpm_scope: "4.Collect -> 5.Process".into(),
+            })
+            .await
+            .unwrap();
+        let art = store
+            .register_raw_artifact(
+                &format!("act-{unique_ind}"),
+                "desa-6102-pemdes",
+                GovernanceTier::Desa,
+                SourceFormat::Csv,
+                "test://padi.csv",
+                &format!("sha-{unique_ind}"),
+                128,
+                "2026-12-05",
+                DataClassification::Terbuka,
+                &json!({ "source": "unit_test" }),
+            )
+            .await
+            .unwrap();
+        // Re-registering identical (activity, sha256) reuses same Bronze artifact_id!
+        let art_dup = store
+            .register_raw_artifact(
+                &format!("act-{unique_ind}"),
+                "desa-6102-pemdes",
+                GovernanceTier::Desa,
+                SourceFormat::Csv,
+                "test://padi.csv",
+                &format!("sha-{unique_ind}"),
+                128,
+                "2026-12-05",
+                DataClassification::Terbuka,
+                &json!({ "source": "unit_test" }),
+            )
+            .await
+            .unwrap();
+        assert_eq!(art.artifact_id, art_dup.artifact_id);
 
-        assert!(!live.dry_run);
-        assert_eq!(live.observations_parsed, 2);
-        let first_obs = live.sample_obs_ids[0].clone();
+        let run1 = store
+            .start_ingestion_run(&art.artifact_id, "hybrid", "test", None, None)
+            .await
+            .unwrap();
+        let obs_v1 = ObservationInput {
+            indicator_id: unique_ind.clone(),
+            indicator_name: "Produksi Padi Desa Sejegi".into(),
+            ref_area_code: "6104100001".into(),
+            ref_area_tier: GovernanceTier::Desa,
+            time_period: "2026".into(),
+            obs_value: Some(124.5),
+            obs_value_text: None,
+            unit: "ton".into(),
+            obs_status: Some("provisional".into()),
+            rse_pct: Some(12.4),
+            ci_lower: Some(110.0),
+            ci_upper: Some(139.0),
+            sample_n: Some(45),
+            reliability_grade: Some("A".into()),
+            dimensions: json!({ "komoditas": "Padi" }),
+            attributes: json!({ "metode": "ubinan" }),
+        };
 
-        // Test native PostgreSQL JSONB containment (@>) + GIN index slicing!
-        let q = store
+        let s1 = store
+            .upsert_observations_bitemporal(&run1.run_id, &[obs_v1.clone()])
+            .await
+            .unwrap();
+        assert_eq!(s1.inserted, 1);
+        assert_eq!(s1.revised, 0);
+
+        // Idempotent re-ingest of identical value -> 0 inserted, 0 revised, 1 unchanged!
+        let s_dup = store
+            .upsert_observations_bitemporal(&run1.run_id, &[obs_v1.clone()])
+            .await
+            .unwrap();
+        assert_eq!(s_dup.inserted, 0);
+        assert_eq!(s_dup.revised, 0);
+        assert_eq!(s_dup.unchanged, 1);
+
+        // Snapshot timestamp BEFORE revision for bitemporal AS OF time-travel test
+        tokio::time::sleep(std::time::Duration::from_millis(25)).await;
+        let ts_before_revision = chrono::Utc::now().to_rfc3339();
+        tokio::time::sleep(std::time::Duration::from_millis(25)).await;
+
+        // Revised (audited) observation -> closes v1 and creates revision_no = 2
+        let mut obs_v2 = obs_v1.clone();
+        obs_v2.obs_value = Some(131.8);
+        obs_v2.obs_status = Some("audited".into());
+        let s2 = store
+            .upsert_observations_bitemporal(&run1.run_id, &[obs_v2])
+            .await
+            .unwrap();
+        assert_eq!(s2.inserted, 0);
+        assert_eq!(s2.revised, 1);
+
+        // Current query returns ONLY v2 (131.8, audited, revision_no = 2) with JSONB @> GIN filter
+        let cur = store
             .query_observations(&QueryFilter {
-                indicator_id: Some(format!("{unique_prefix}.row")),
-                ref_area_tier: Some(GovernanceTier::Desa),
+                indicator_id: Some(unique_ind.clone()),
                 dimension_filter: Some(json!({ "komoditas": "Padi" })),
                 ..Default::default()
             })
             .await
             .unwrap();
-        assert_eq!(q.count, 1);
-        assert_eq!(q.observations[0].collector_entity_id, "desa-6102-pemdes");
-        assert_eq!(q.observations[0].dimensions["komoditas"], "Padi");
+        assert_eq!(cur.count, 1);
+        assert_eq!(cur.observations[0].obs_value, Some(131.8));
+        assert_eq!(cur.observations[0].obs_status, "audited");
+        assert_eq!(cur.observations[0].revision_no, 2);
+        assert_eq!(cur.observations[0].rse_pct, Some(12.4));
+        assert_eq!(cur.observations[0].reliability_grade.as_deref(), Some("A"));
 
-        let trace = store.trace_observation(&first_obs).await.unwrap();
-        assert_eq!(trace.collector_entity_id, "desa-6102-pemdes");
-        assert_eq!(trace.collector_display_name, "Pemerintah Desa Sejegi");
-        assert_eq!(trace.raw_artifact.sha256, live.sha256);
-        assert!(!trace.validation_checks.is_empty());
-
-        let qr = store
-            .quality_report(Some("desa-6102-pemdes"), None)
+        // Bitemporal AS OF query returns historical v1 (124.5, provisional, revision_no = 1)!
+        let past = store
+            .query_observations(&QueryFilter {
+                indicator_id: Some(unique_ind.clone()),
+                as_of: Some(ts_before_revision),
+                ..Default::default()
+            })
             .await
             .unwrap();
-        assert!(qr.total_checks >= 1);
-        assert!(qr.passed_checks >= 1);
+        assert_eq!(past.count, 1);
+        assert_eq!(past.observations[0].obs_value, Some(124.5));
+        assert_eq!(past.observations[0].obs_status, "provisional");
+        assert_eq!(past.observations[0].revision_no, 1);
+
+        // History query returns BOTH revisions (v2 and v1)
+        let hist = store
+            .query_observations(&QueryFilter {
+                indicator_id: Some(unique_ind.clone()),
+                include_history: true,
+                ..Default::default()
+            })
+            .await
+            .unwrap();
+        assert_eq!(hist.count, 2);
+
+        // 3. Knowledge document + Full-Text Search (tsvector + GIN)
+        let doc_rec = store
+            .store_knowledge_document(
+                &KnowledgeDocumentInput {
+                    artifact_id: art.artifact_id.clone(),
+                    collector_entity_id: "desa-6102-pemdes".into(),
+                    title: "Perda RPJMD Mempawah Ketahanan Pangan".into(),
+                    doc_type: "perda".into(),
+                    tier: GovernanceTier::Kabkot,
+                    ref_area_code: Some("6104".into()),
+                    published_date: Some("2025-05-01".into()),
+                    classification: DataClassification::Terbuka,
+                    source_uri: "docs/perda-rpjmd.pdf".into(),
+                    sha256: art.sha256.clone(),
+                    metadata: json!({ "pages": 1 }),
+                },
+                &[DocumentChunkInput {
+                    chunk_index: 0,
+                    page_number: Some(1),
+                    section_heading: Some("Bab III Ketahanan Pangan".into()),
+                    content: "Peningkatan produktivitas padi sawah irigasi dan kesejahteraan petani mikro di Kabupaten Mempawah.".into(),
+                    metadata: json!({}),
+                }],
+            )
+            .await
+            .unwrap();
+        assert_eq!(doc_rec.chunks_stored, 1);
+
+        let search = store
+            .search_knowledge("produktivitas padi Mempawah", None, 10)
+            .await
+            .unwrap();
+        assert!(search.count >= 1);
+        assert_eq!(search.hits[0].hit_type, "document_chunk");
+
+        // 4. Lightweight Cross-Entity Property Graph (`entity_links`)
+        let link = store
+            .upsert_entity_link(&EntityLinkInput {
+                source_type: "subkegiatan".into(),
+                source_id: format!("apbd-padi-{unique_ind}"),
+                relation_type: "funds_indicator".into(),
+                target_type: "indicator".into(),
+                target_id: unique_ind.clone(),
+                weight: Some(0.85),
+                valid_from: Some("2026-01-01".into()),
+                valid_to: None,
+                evidence_label: "dokumen-lokal".into(),
+                source_ref: Some("dssd-sipd".into()),
+                metadata: json!({ "opd": "distan-kpkp" }),
+            })
+            .await
+            .unwrap();
+        assert_eq!(link.relation_type, "funds_indicator");
+
+        let graph = store
+            .query_entity_graph(Some(&format!("indicator:{unique_ind}")), Some("funds_indicator"), 20)
+            .await
+            .unwrap();
+        assert_eq!(graph.count, 1);
+        assert_eq!(graph.links[0].source_type, "subkegiatan");
+
+        // 5. Provenance trace still works end-to-end
+        let trace = store.trace_observation(&s2.obs_ids[0]).await.unwrap();
+        assert_eq!(trace.collector_entity_id, "desa-6102-pemdes");
+        assert_eq!(trace.observation.revision_no, 2);
     }
 
     #[test]

@@ -39,7 +39,7 @@
       "unique-id": "db-central-sdmx-gsbpm",
       "node-type": "database",
       "name": "Database Sentral SDMX+ Konteks GSBPM dan Provenance",
-      "description": "Persisten sentral PostgreSQL 16 (JSONB native + GIN index) menyimpan observasi multi-dimensi SDMX+, log validasi kualitas GSBPM/EPSS, konteks pakar, dan silsilah W3C PROV-O sampai pengumpul data."
+      "description": "Persisten sentral Unified Multi-Model PostgreSQL 16 v2 (15 tabel FK ketat) menyimpan observasi SDMX+ bitemporal JSONB+GIN + RSE/CI, hierarki wilayah temporal geo_units, dokumen PDF full-text tsvector, graf relasi entity_links, validasi GSBPM/EPSS, dan provenance W3C PROV-O."
     },
     {
       "unique-id": "sys-sin-core",
