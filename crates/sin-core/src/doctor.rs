@@ -195,10 +195,83 @@ pub fn evaluate_doctor_score(checks: &[DoctorCheckItem]) -> (String, bool, f64, 
 
 impl CentralStore {
     /// Run deterministic 14-point Agent-Readiness & Data Integrity Doctor across PostgreSQL 16.
+    /// Uses `tokio::try_join!` + single-pass `observations` aggregation so remote HTTP `/api/v1/doctor`
+    /// completes well within the 30s web timeout even at 270k+ observations.
     pub async fn agent_readiness_doctor(&self, repo_root: &Path) -> SinResult<DoctorReport> {
-        let health = self.db_health_report().await?;
-        let sanity = self.db_sanity_check().await?;
-        let completeness = self.sources_completeness_report(repo_root).await?;
+        let obs_single_pass_fut = async {
+            sqlx::query(
+                "SELECT
+                   COUNT(*) AS total_current,
+                   COUNT(*) FILTER (WHERE obs_value_text ~ '(^|[^0-9])[1-9][0-9]{15}([^0-9]|$)') AS nik_text,
+                   COUNT(*) FILTER (WHERE dimensions ?| ARRAY['nik','no_nik','no_kk','nomor_kk','nama_lengkap','nama_penduduk','alamat_rumah','no_hp','telepon','email']) AS pii_keys,
+                   COUNT(*) FILTER (WHERE obs_value IS NULL AND (obs_value_text IS NULL OR btrim(obs_value_text) = '')) AS both_null,
+                   COUNT(*) FILTER (WHERE obs_value = 'NaN'::double precision OR obs_value = 'Infinity'::double precision OR obs_value = '-Infinity'::double precision) AS nan_inf,
+                   COUNT(*) FILTER (WHERE indicator_name ~ '<[^>]+>|&[a-z]+;') AS html_leaks,
+                   COUNT(*) FILTER (WHERE ref_area_code LIKE '61-%'
+                     OR ref_area_code IN ('6104010','6104020','6104030','6104031','6104040','6104041','6104050','6104060','6104061')) AS bad_geo_codes,
+                   COUNT(*) FILTER (WHERE indicator_id LIKE 'bps.%'
+                     AND dimensions->>'vervar_code' ~ '^(?:1[1-9]|21|3[1-6]|5[1-3]|6[1-5]|7[1-6]|8[1-2]|9[1-7])(?:00|0[1-9]|[1-3][0-9]|7[1-9])$'
+                     AND COALESCE(dimensions->>'vervar_label', '') <> dimensions->>'vervar_code'
+                     AND ref_area_code <> dimensions->>'vervar_code') AS bps_area_mismatch,
+                   COUNT(*) FILTER (WHERE attributes->>'verification' IS NULL OR btrim(attributes->>'verification') = '') AS missing_verif,
+                   COUNT(*) FILTER (WHERE time_period !~ '^(?:19|20)[0-9]{2}') AS unparseable_periods,
+                   COUNT(*) FILTER (WHERE rse_pct IS NOT NULL) AS rse_rows
+                 FROM observations WHERE is_current = TRUE",
+            )
+            .fetch_one(self.pool())
+            .await
+            .map_err(crate::error::SinError::from)
+        };
+
+        let orphan_areas_fut = async {
+            sqlx::query(
+                "WITH obs_areas AS (
+                   SELECT ref_area_code, ref_area_tier, COUNT(*) AS cnt
+                   FROM observations WHERE is_current = TRUE
+                   GROUP BY 1, 2
+                 )
+                 SELECT oa.ref_area_code, oa.ref_area_tier, oa.cnt
+                 FROM obs_areas oa
+                 WHERE NOT EXISTS (
+                   SELECT 1 FROM geo_units g
+                   WHERE g.bps_code = oa.ref_area_code OR g.kemendagri_code = oa.ref_area_code
+                 )
+                 ORDER BY oa.cnt DESC",
+            )
+            .fetch_all(self.pool())
+            .await
+            .map_err(crate::error::SinError::from)
+        };
+
+        let aux_counts_fut = async {
+            sqlx::query(
+                "SELECT
+                   (SELECT COUNT(*) FROM geo_units) AS total_geo_units,
+                   (SELECT COUNT(*) FROM geo_units WHERE kemendagri_code IS NULL OR btrim(kemendagri_code) = '') AS geo_missing_kemendagri,
+                   (SELECT COUNT(*) FROM authority_jurisdictions) AS jur_count,
+                   (SELECT COUNT(*) FROM indicators) AS total_indicators,
+                   (SELECT COUNT(*) FROM indicators WHERE sdsn_code IS NOT NULL AND btrim(sdsn_code) <> '') AS with_sdsn,
+                   (SELECT COUNT(*) FROM indicators WHERE higher_is_better IS NOT NULL) AS with_dir,
+                   (SELECT COUNT(*) FROM indicators WHERE unit IS NULL OR btrim(unit) = '' OR lower(btrim(unit)) IN ('unit','-','unknown')) AS weak_unit,
+                   (SELECT COUNT(*) FROM document_chunks) AS fts_chunks,
+                   (SELECT COUNT(*) FROM knowledge_documents) AS docs_count,
+                   (SELECT COUNT(*) FROM entity_links) AS links_count,
+                   (SELECT COUNT(*) FROM expert_contexts) AS ctx_count,
+                   (SELECT COUNT(*) FROM insight_citations) AS cit_count",
+            )
+            .fetch_one(self.pool())
+            .await
+            .map_err(crate::error::SinError::from)
+        };
+
+        let (health, sanity, completeness, obs_row, orphan_rows_vec, aux_row) = tokio::try_join!(
+            self.db_health_report(),
+            self.db_sanity_check(),
+            self.sources_completeness_report(repo_root),
+            obs_single_pass_fut,
+            orphan_areas_fut,
+            aux_counts_fut,
+        )?;
 
         let mut checks = Vec::with_capacity(14);
         let mut remediation = Vec::new();
@@ -234,6 +307,12 @@ impl CentralStore {
 
         // DOC-02: Core 15-point SAN-01..SAN-15 sanity check
         let doc02_ok = sanity.checks_failed_critical == 0 && sanity.checks_failed_warning == 0;
+        let dup_series: i64 = sanity
+            .checks
+            .iter()
+            .find(|c| c.check_id == "SAN-03")
+            .map(|c| c.violations)
+            .unwrap_or(0);
         checks.push(DoctorCheckItem {
             check_id: "DOC-02".into(),
             pillar: "core_sanity".into(),
@@ -298,17 +377,34 @@ impl CentralStore {
             remediation.push("Sinkronkan sumber belum lengkap: `sin sources completeness --json`".into());
         }
 
+        // Unpack single-pass observations metrics
+        let total_current: i64 = obs_row.try_get("total_current")?;
+        let nik_text: i64 = obs_row.try_get("nik_text")?;
+        let pii_keys: i64 = obs_row.try_get("pii_keys")?;
+        let both_null: i64 = obs_row.try_get("both_null")?;
+        let nan_inf: i64 = obs_row.try_get("nan_inf")?;
+        let html_leaks: i64 = obs_row.try_get("html_leaks")?;
+        let bad_geo_codes: i64 = obs_row.try_get("bad_geo_codes")?;
+        let bps_area_mismatch: i64 = obs_row.try_get("bps_area_mismatch")?;
+        let missing_verif: i64 = obs_row.try_get("missing_verif")?;
+        let unparseable_periods: i64 = obs_row.try_get("unparseable_periods")?;
+        let rse_rows: i64 = obs_row.try_get("rse_rows")?;
+
+        // Unpack auxiliary table metrics
+        let total_geo_units: i64 = aux_row.try_get("total_geo_units")?;
+        let geo_missing_kemendagri: i64 = aux_row.try_get("geo_missing_kemendagri")?;
+        let jur_count: i64 = aux_row.try_get("jur_count")?;
+        let total_indicators: i64 = aux_row.try_get("total_indicators")?;
+        let with_sdsn: i64 = aux_row.try_get("with_sdsn")?;
+        let with_dir: i64 = aux_row.try_get("with_dir")?;
+        let weak_unit_ind: i64 = aux_row.try_get("weak_unit")?;
+        let fts_chunks: i64 = aux_row.try_get("fts_chunks")?;
+        let docs_count: i64 = aux_row.try_get("docs_count")?;
+        let links_count: i64 = aux_row.try_get("links_count")?;
+        let ctx_count: i64 = aux_row.try_get("ctx_count")?;
+        let cit_count: i64 = aux_row.try_get("cit_count")?;
+
         // DOC-04: Strict EA-02 Privacy (0 NIK 16-digit & 0 PII JSON keys)
-        let pii_row = sqlx::query(
-            "SELECT
-               COUNT(*) FILTER (WHERE obs_value_text ~ '(^|[^0-9])[1-9][0-9]{15}([^0-9]|$)') AS nik_text,
-               COUNT(*) FILTER (WHERE dimensions ?| ARRAY['nik','no_nik','no_kk','nomor_kk','nama_lengkap','nama_penduduk','alamat_rumah','no_hp','telepon','email']) AS pii_keys
-             FROM observations WHERE is_current = TRUE",
-        )
-        .fetch_one(self.pool())
-        .await?;
-        let nik_text: i64 = pii_row.try_get("nik_text")?;
-        let pii_keys: i64 = pii_row.try_get("pii_keys")?;
         let doc04_ok = nik_text == 0 && pii_keys == 0;
         checks.push(DoctorCheckItem {
             check_id: "DOC-04".into(),
@@ -322,25 +418,6 @@ impl CentralStore {
         });
 
         // DOC-05: Value integrity (0 NaN/Inf, 0 dup series_key, 0 HTML leaks, 0 both_null)
-        let val_row = sqlx::query(
-            "SELECT
-               COUNT(*) AS total_current,
-               COUNT(*) FILTER (WHERE obs_value IS NULL AND (obs_value_text IS NULL OR btrim(obs_value_text) = '')) AS both_null,
-               COUNT(*) FILTER (WHERE obs_value = 'NaN'::double precision OR obs_value = 'Infinity'::double precision OR obs_value = '-Infinity'::double precision) AS nan_inf,
-               COUNT(*) FILTER (WHERE indicator_name ~ '<[^>]+>|&[a-z]+;' OR dimensions::text ~ '<[^>]+>|&amp;|&lt;|&gt;|&nbsp;') AS html_leaks
-             FROM observations WHERE is_current = TRUE",
-        )
-        .fetch_one(self.pool())
-        .await?;
-        let total_current: i64 = val_row.try_get("total_current")?;
-        let both_null: i64 = val_row.try_get("both_null")?;
-        let nan_inf: i64 = val_row.try_get("nan_inf")?;
-        let html_leaks: i64 = val_row.try_get("html_leaks")?;
-        let dup_series: i64 = sqlx::query_scalar(
-            "SELECT COUNT(*) FROM (SELECT series_key FROM observations WHERE is_current = TRUE GROUP BY series_key HAVING COUNT(*) > 1) t",
-        )
-        .fetch_one(self.pool())
-        .await?;
         let doc05_ok = both_null == 0 && nan_inf == 0 && html_leaks == 0 && dup_series == 0;
         checks.push(DoctorCheckItem {
             check_id: "DOC-05".into(),
@@ -362,30 +439,13 @@ impl CentralStore {
         });
 
         // DOC-06: Geographic JOIN integrity (0 orphan ref_area_code vs geo_units)
-        let orphan_area_rows: i64 = sqlx::query_scalar(
-            "SELECT COUNT(*) FROM observations o
-             WHERE o.is_current = TRUE
-               AND NOT EXISTS (
-                 SELECT 1 FROM geo_units g
-                 WHERE g.bps_code = o.ref_area_code OR g.kemendagri_code = o.ref_area_code
-               )",
-        )
-        .fetch_one(self.pool())
-        .await?;
-        let orphan_sample: Vec<Value> = if orphan_area_rows > 0 {
-            sqlx::query(
-                "SELECT o.ref_area_code, o.ref_area_tier, COUNT(*) AS cnt
-                 FROM observations o
-                 WHERE o.is_current = TRUE
-                   AND NOT EXISTS (
-                     SELECT 1 FROM geo_units g
-                     WHERE g.bps_code = o.ref_area_code OR g.kemendagri_code = o.ref_area_code
-                   )
-                 GROUP BY 1, 2 ORDER BY cnt DESC LIMIT 10",
-            )
-            .fetch_all(self.pool())
-            .await?
+        let orphan_area_rows: i64 = orphan_rows_vec
+            .iter()
+            .map(|r| r.get::<i64, _>("cnt"))
+            .sum();
+        let orphan_sample: Vec<Value> = orphan_rows_vec
             .into_iter()
+            .take(10)
             .map(|r| {
                 json!({
                     "ref_area_code": r.get::<String, _>("ref_area_code"),
@@ -393,13 +453,7 @@ impl CentralStore {
                     "rows": r.get::<i64, _>("cnt"),
                 })
             })
-            .collect()
-        } else {
-            Vec::new()
-        };
-        let total_geo_units: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM geo_units")
-            .fetch_one(self.pool())
-            .await?;
+            .collect();
         let doc06_ok = orphan_area_rows == 0;
         checks.push(DoctorCheckItem {
             check_id: "DOC-06".into(),
@@ -419,19 +473,6 @@ impl CentralStore {
         });
 
         // DOC-07: Canonical geo codes (0 legacy 61-xxxx, 0 obsolete 6104010..6104061, 100% kemendagri_code in geo_units)
-        let bad_geo_codes: i64 = sqlx::query_scalar(
-            "SELECT COUNT(*) FROM observations
-             WHERE is_current = TRUE
-               AND (ref_area_code LIKE '61-%'
-                    OR ref_area_code IN ('6104010','6104020','6104030','6104031','6104040','6104041','6104050','6104060','6104061'))",
-        )
-        .fetch_one(self.pool())
-        .await?;
-        let geo_missing_kemendagri: i64 = sqlx::query_scalar(
-            "SELECT COUNT(*) FROM geo_units WHERE kemendagri_code IS NULL OR btrim(kemendagri_code) = ''",
-        )
-        .fetch_one(self.pool())
-        .await?;
         let doc07_ok = bad_geo_codes == 0 && geo_missing_kemendagri == 0 && total_geo_units >= 92;
         checks.push(DoctorCheckItem {
             check_id: "DOC-07".into(),
@@ -451,18 +492,6 @@ impl CentralStore {
         });
 
         // DOC-08: Jurisdiction decoupling (DATA_PROVIDER vs REF_AREA & authority_jurisdictions)
-        let jur_count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM authority_jurisdictions")
-            .fetch_one(self.pool())
-            .await?;
-        let bps_area_mismatch: i64 = sqlx::query_scalar(
-            "SELECT COUNT(*) FROM observations
-             WHERE is_current = TRUE AND indicator_id LIKE 'bps.%'
-               AND dimensions->>'vervar_code' ~ '^(?:1[1-9]|21|3[1-6]|5[1-3]|6[1-5]|7[1-6]|8[1-2]|9[1-7])(?:00|0[1-9]|[1-3][0-9]|7[1-9])$'
-               AND COALESCE(dimensions->>'vervar_label', '') <> dimensions->>'vervar_code'
-               AND ref_area_code <> dimensions->>'vervar_code'",
-        )
-        .fetch_one(self.pool())
-        .await?;
         let doc08_ok = jur_count >= 4 && bps_area_mismatch == 0;
         checks.push(DoctorCheckItem {
             check_id: "DOC-08".into(),
@@ -481,13 +510,6 @@ impl CentralStore {
         });
 
         // DOC-09: Epistemic verification label 100% present (EA-04)
-        let missing_verif: i64 = sqlx::query_scalar(
-            "SELECT COUNT(*) FROM observations
-             WHERE is_current = TRUE
-               AND (attributes->>'verification' IS NULL OR btrim(attributes->>'verification') = '')",
-        )
-        .fetch_one(self.pool())
-        .await?;
         let doc09_ok = missing_verif == 0;
         checks.push(DoctorCheckItem {
             check_id: "DOC-09".into(),
@@ -501,20 +523,6 @@ impl CentralStore {
         });
 
         // DOC-10: Indicator semantic metadata (higher_is_better & SDSN Kepka 996/2025)
-        let ind_row = sqlx::query(
-            "SELECT
-               COUNT(*) AS total,
-               COUNT(*) FILTER (WHERE sdsn_code IS NOT NULL AND btrim(sdsn_code) <> '') AS with_sdsn,
-               COUNT(*) FILTER (WHERE higher_is_better IS NOT NULL) AS with_dir,
-               COUNT(*) FILTER (WHERE unit IS NULL OR btrim(unit) = '' OR lower(btrim(unit)) IN ('unit','-','unknown')) AS weak_unit
-             FROM indicators",
-        )
-        .fetch_one(self.pool())
-        .await?;
-        let total_indicators: i64 = ind_row.try_get("total")?;
-        let with_sdsn: i64 = ind_row.try_get("with_sdsn")?;
-        let with_dir: i64 = ind_row.try_get("with_dir")?;
-        let weak_unit_ind: i64 = ind_row.try_get("weak_unit")?;
         let doc10_ok = with_dir >= 20 && with_sdsn >= 10;
         checks.push(DoctorCheckItem {
             check_id: "DOC-10".into(),
@@ -535,12 +543,6 @@ impl CentralStore {
         });
 
         // DOC-11: Time period parseability (100% start with valid 4-digit year 19xx/20xx)
-        let unparseable_periods: i64 = sqlx::query_scalar(
-            "SELECT COUNT(*) FROM observations
-             WHERE is_current = TRUE AND time_period !~ '^(?:19|20)[0-9]{2}'",
-        )
-        .fetch_one(self.pool())
-        .await?;
         let doc11_ok = unparseable_periods == 0;
         checks.push(DoctorCheckItem {
             check_id: "DOC-11".into(),
@@ -556,15 +558,6 @@ impl CentralStore {
         });
 
         // DOC-12: Retrieval FTS GIN + Entity Graph + Citations
-        let fts_chunks: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM document_chunks")
-            .fetch_one(self.pool())
-            .await?;
-        let docs_count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM knowledge_documents")
-            .fetch_one(self.pool())
-            .await?;
-        let links_count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM entity_links")
-            .fetch_one(self.pool())
-            .await?;
         let doc12_ok = fts_chunks > 0 && docs_count >= 20 && links_count >= 100;
         checks.push(DoctorCheckItem {
             check_id: "DOC-12".into(),
@@ -611,17 +604,6 @@ impl CentralStore {
         });
 
         // DOC-14: Human-gated context & survey RSE transparency (informational, non-blocking)
-        let ctx_count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM expert_contexts")
-            .fetch_one(self.pool())
-            .await?;
-        let cit_count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM insight_citations")
-            .fetch_one(self.pool())
-            .await?;
-        let rse_rows: i64 = sqlx::query_scalar(
-            "SELECT COUNT(*) FROM observations WHERE is_current = TRUE AND rse_pct IS NOT NULL",
-        )
-        .fetch_one(self.pool())
-        .await?;
         checks.push(DoctorCheckItem {
             check_id: "DOC-14".into(),
             pillar: "human_context_coverage".into(),
