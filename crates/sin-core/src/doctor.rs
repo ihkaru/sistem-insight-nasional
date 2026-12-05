@@ -559,7 +559,17 @@ impl CentralStore {
             .map_err(crate::error::SinError::from)
         };
 
-        let (health, sanity, completeness, obs_row, orphan_rows_vec, aux_row, bps_vervar_groups, forensics) = tokio::try_join!(
+        let (
+            health,
+            sanity,
+            completeness,
+            obs_row,
+            orphan_rows_vec,
+            aux_row,
+            bps_vervar_groups,
+            forensics,
+            comp_forensics,
+        ) = tokio::try_join!(
             self.db_health_report(),
             self.db_sanity_check(),
             self.sources_completeness_report(repo_root),
@@ -568,9 +578,10 @@ impl CentralStore {
             aux_counts_fut,
             bps_geo_axis_fut,
             self.scan_statistical_forensics(),
+            self.scan_comprehensive_forensics(),
         )?;
 
-        let mut checks = Vec::with_capacity(20);
+        let mut checks = Vec::with_capacity(24);
         let mut remediation = Vec::new();
 
         // DOC-01: Schema health (17 tables + 7 indexes)
@@ -1103,6 +1114,140 @@ impl CentralStore {
             auto_fixable: !doc20_ok,
         });
 
+        // DOC-21: Dynamic cross-source same-concept reconciliation & PDRB ADHB/ADHK macro identity
+        let doc21_ok = comp_forensics.unflagged_cross_source_rows == 0
+            && comp_forensics.pdrb_deflator_violations == 0;
+        checks.push(DoctorCheckItem {
+            check_id: "DOC-21".into(),
+            pillar: "cross_source_reconciliation".into(),
+            severity: "warning".into(),
+            passed: doc21_ok,
+            title: "Rekonsiliasi dinamis data sejenis lintas-sumber (PDRB/IPM/TPT/SDSN/judul) & identitas deflator".into(),
+            detail: format!(
+                "klaster_konsep={}, sel_dibandingkan={}, diskrepansi>2.5%={} (beda_skala>=5x={}), belum_bertanda_flag={}, deflator_pdrb_err={}/{}",
+                comp_forensics.concept_clusters_paired,
+                comp_forensics.cross_source_compared_cells,
+                comp_forensics.cross_source_discrepant_cells,
+                comp_forensics.cross_source_scale_mismatch_cells,
+                comp_forensics.unflagged_cross_source_rows,
+                comp_forensics.pdrb_deflator_violations,
+                comp_forensics.pdrb_deflator_checked_cells
+            ),
+            evidence: json!({
+                "concept_clusters_paired": comp_forensics.concept_clusters_paired,
+                "cross_source_compared_cells": comp_forensics.cross_source_compared_cells,
+                "cross_source_discrepant_cells": comp_forensics.cross_source_discrepant_cells,
+                "cross_source_scale_mismatch_cells": comp_forensics.cross_source_scale_mismatch_cells,
+                "unflagged_cross_source_rows": comp_forensics.unflagged_cross_source_rows,
+                "pdrb_deflator_checked_cells": comp_forensics.pdrb_deflator_checked_cells,
+                "pdrb_deflator_violations": comp_forensics.pdrb_deflator_violations,
+                "top_samples": comp_forensics.cross_source_samples,
+            }),
+            auto_fixable: comp_forensics.unflagged_cross_source_rows > 0,
+        });
+
+        // DOC-22: Universal robust statistical outliers across ALL variables (Temporal MAD + Spatial Peer MAD)
+        let doc22_ok = comp_forensics.unflagged_temporal_outlier_rows == 0
+            && comp_forensics.unflagged_peer_outlier_rows == 0;
+        checks.push(DoctorCheckItem {
+            check_id: "DOC-22".into(),
+            pillar: "universal_outlier_forensics".into(),
+            severity: "warning".into(),
+            passed: doc22_ok,
+            title: "Deteksi outlier statistik robust (Modified Z-Score MAD temporal & peer wilayah) ke seluruh variabel".into(),
+            detail: format!(
+                "outlier_temporal={} baris/{} indikator (unflagged={}), outlier_peer_wilayah={} baris/{} indikator (unflagged={})",
+                comp_forensics.temporal_outlier_rows,
+                comp_forensics.temporal_outlier_indicators,
+                comp_forensics.unflagged_temporal_outlier_rows,
+                comp_forensics.peer_outlier_rows,
+                comp_forensics.peer_outlier_indicators,
+                comp_forensics.unflagged_peer_outlier_rows
+            ),
+            evidence: json!({
+                "temporal_outlier_rows": comp_forensics.temporal_outlier_rows,
+                "temporal_outlier_indicators": comp_forensics.temporal_outlier_indicators,
+                "unflagged_temporal_outlier_rows": comp_forensics.unflagged_temporal_outlier_rows,
+                "peer_outlier_rows": comp_forensics.peer_outlier_rows,
+                "peer_outlier_indicators": comp_forensics.peer_outlier_indicators,
+                "unflagged_peer_outlier_rows": comp_forensics.unflagged_peer_outlier_rows,
+                "top_samples": comp_forensics.outlier_samples,
+            }),
+            auto_fixable: !doc22_ok,
+        });
+
+        // DOC-23: Universal bounds, integer-count thousands-dot locale bug, & composition sum != 100%
+        let doc23_ok = comp_forensics.unflagged_fractional_count_rows == 0
+            && comp_forensics.unflagged_pct_oob_rows == 0
+            && comp_forensics.unflagged_dist_bad_rows == 0;
+        checks.push(DoctorCheckItem {
+            check_id: "DOC-23".into(),
+            pillar: "bounds_and_additivity".into(),
+            severity: "warning".into(),
+            passed: doc23_ok,
+            title: "Integritas batas universal (persen [0..100], cacah bulat titik ribuan .ddd, & distribusi=100%)".into(),
+            detail: format!(
+                "cacah_desimal_ribuan={} baris/{} ind (unflagged={}), persen_oob={} baris/{} ind (unflagged={}), distribusi!=100%={} irisan/{} ind (unflagged={})",
+                comp_forensics.fractional_count_rows,
+                comp_forensics.fractional_count_indicators,
+                comp_forensics.unflagged_fractional_count_rows,
+                comp_forensics.pct_oob_rows,
+                comp_forensics.pct_oob_indicators,
+                comp_forensics.unflagged_pct_oob_rows,
+                comp_forensics.dist_bad_slices,
+                comp_forensics.dist_bad_indicators,
+                comp_forensics.unflagged_dist_bad_rows
+            ),
+            evidence: json!({
+                "fractional_count_rows": comp_forensics.fractional_count_rows,
+                "fractional_count_indicators": comp_forensics.fractional_count_indicators,
+                "unflagged_fractional_count_rows": comp_forensics.unflagged_fractional_count_rows,
+                "pct_oob_rows": comp_forensics.pct_oob_rows,
+                "pct_oob_indicators": comp_forensics.pct_oob_indicators,
+                "unflagged_pct_oob_rows": comp_forensics.unflagged_pct_oob_rows,
+                "dist_bad_slices": comp_forensics.dist_bad_slices,
+                "dist_bad_indicators": comp_forensics.dist_bad_indicators,
+                "unflagged_dist_bad_rows": comp_forensics.unflagged_dist_bad_rows,
+                "top_samples": comp_forensics.bounds_samples,
+            }),
+            auto_fixable: !doc23_ok,
+        });
+
+        // DOC-24: Structural source-health forensics (sudden zero-collapse, geo-rollup additivity, missing-year holes)
+        let doc24_ok = comp_forensics.unflagged_zero_collapse_rows == 0
+            && comp_forensics.unflagged_rollup_rows == 0;
+        checks.push(DoctorCheckItem {
+            check_id: "DOC-24".into(),
+            pillar: "structural_source_forensics".into(),
+            severity: "warning".into(),
+            passed: doc24_ok,
+            title: "Forensik struktural sumber (jatuh-nol mendadak, aditivitas rollup 14 kab/kota, & lubang tahun)".into(),
+            detail: format!(
+                "jatuh_nol={} seri/{} ind (unflagged={}), rollup_wilayah_selisih={}/{} ({} ind, unflagged={}), lubang_tahun={} seri/{} ind",
+                comp_forensics.zero_collapse_rows,
+                comp_forensics.zero_collapse_indicators,
+                comp_forensics.unflagged_zero_collapse_rows,
+                comp_forensics.rollup_mismatch_slices,
+                comp_forensics.rollup_checked_slices,
+                comp_forensics.rollup_mismatch_indicators,
+                comp_forensics.unflagged_rollup_rows,
+                comp_forensics.missing_year_gap_series,
+                comp_forensics.missing_year_gap_indicators
+            ),
+            evidence: json!({
+                "zero_collapse_rows": comp_forensics.zero_collapse_rows,
+                "zero_collapse_indicators": comp_forensics.zero_collapse_indicators,
+                "unflagged_zero_collapse_rows": comp_forensics.unflagged_zero_collapse_rows,
+                "rollup_checked_slices": comp_forensics.rollup_checked_slices,
+                "rollup_mismatch_slices": comp_forensics.rollup_mismatch_slices,
+                "rollup_mismatch_indicators": comp_forensics.rollup_mismatch_indicators,
+                "unflagged_rollup_rows": comp_forensics.unflagged_rollup_rows,
+                "missing_year_gap_series": comp_forensics.missing_year_gap_series,
+                "missing_year_gap_indicators": comp_forensics.missing_year_gap_indicators,
+            }),
+            auto_fixable: !doc24_ok,
+        });
+
         let has_auto_fixable = checks.iter().any(|c| !c.passed && c.auto_fixable);
         if has_auto_fixable {
             remediation.push(
@@ -1225,7 +1370,7 @@ impl CentralStore {
              SET attributes = COALESCE(attributes, '{}'::jsonb) || '{\"verification\":\"data-publik\"}'::jsonb
              WHERE is_current = TRUE
                AND (attributes->>'verification' IS NULL OR btrim(attributes->>'verification') = '')
-               AND split_part(indicator_id, '.', 1) IN ('bps', 'ckan', 'djpk', 'dssd')",
+               AND split_part(indicator_id, '.', 1) IN ('bps', 'ckan', 'ckan_kalbar', 'djpk', 'dssd')",
         )
         .execute(self.pool())
         .await?
@@ -1311,6 +1456,15 @@ impl CentralStore {
             action_id: "FIX-FLAG-01".into(),
             description: "Sematkan tag peringatan epistemik attributes.data_quality_flags pada anomali hulu (negatif fisik, multi-satuan, flatline carry-forward, lompatan skala >=100x)".into(),
             rows_affected: flags_attached,
+            status: "applied".into(),
+        });
+
+        // FIX-FLAG-02: Attach comprehensive universal forensics flags (DOC-21..DOC-24) across ALL variables
+        let comp_flags_attached = self.flag_comprehensive_forensics().await?;
+        actions.push(DoctorFixAction {
+            action_id: "FIX-FLAG-02".into(),
+            description: "Sematkan tag forensik komprehensif lintas-sumber, outlier MAD temporal/wilayah, salah-parse titik ribuan, persen >100, distribusi!=100%, jatuh-nol, & aditivitas rollup (DOC-21..DOC-24)".into(),
+            rows_affected: comp_flags_attached,
             status: "applied".into(),
         });
 

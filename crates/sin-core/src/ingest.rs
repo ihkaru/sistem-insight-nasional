@@ -3360,6 +3360,9 @@ pub fn pick_best_measure_from_cells(
     let mut numeric_candidates: Vec<(String, f64)> = Vec::new();
     let mut categorical_candidates: Vec<(String, String)> = Vec::new();
 
+    let is_discrete_count =
+        crate::forensics::is_discrete_integer_count_metric(indicator_name, unit);
+
     for (key, raw_val) in cells {
         let trimmed = raw_val.trim();
         if trimmed.is_empty() || trimmed == "-" {
@@ -3369,7 +3372,13 @@ pub fn pick_best_measure_from_cells(
             continue;
         }
         let low = key.trim().to_ascii_lowercase();
-        if let Some(n) = parse_flexible_number(trimmed) {
+        let parsed_num = if is_discrete_count {
+            crate::forensics::parse_integer_count_thousands_dot(trimmed)
+                .or_else(|| parse_flexible_number(trimmed))
+        } else {
+            parse_flexible_number(trimmed)
+        };
+        if let Some(n) = parsed_num {
             if n.is_finite() {
                 numeric_candidates.push((low, n));
             }

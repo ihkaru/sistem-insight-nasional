@@ -3,6 +3,7 @@ pub mod db_health;
 pub mod diversity;
 pub mod doctor;
 pub mod error;
+pub mod forensics;
 pub mod ingest;
 pub mod kalbar_ckan;
 pub mod models;
@@ -32,6 +33,12 @@ pub use doctor::{
 pub use error::{
     EXIT_DRIFT_OR_NOT_FOUND, EXIT_EXTERNAL_OR_IO, EXIT_OK, EXIT_POLICY_OR_GATE_BLOCKED,
     EXIT_USAGE_OR_VALIDATION, SinError, SinResult,
+};
+pub use forensics::{
+    AnomalySample, ComprehensiveForensicsSnapshot, classify_semantic_concept,
+    is_bounded_share_percentage_metric, is_discrete_integer_count_metric,
+    is_three_decimal_thousands_bug, normalize_generic_concept_title,
+    parse_integer_count_thousands_dot,
 };
 pub use ingest::{
     ApiIngestRequest, DEFAULT_DSSD_CATALOG_REL, FileIngestRequest, IngestReport,
