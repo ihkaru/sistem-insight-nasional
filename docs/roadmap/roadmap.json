@@ -5,8 +5,8 @@
   "source_policy": "Single Source of Truth terstruktur untuk sin-core, sin-cli (Agent-Ready CLI), dan sin-server (laravel/rust-framework); diselaraskan dengan docs/roadmap/phases/*.md dan kalender-tenggat.json.",
   "summary": {
     "total_items": 103,
-    "done": 28,
-    "todo": 67,
+    "done": 30,
+    "todo": 65,
     "deferred": 8,
     "by_executor": {
       "human_only": 22,
@@ -370,7 +370,7 @@
       "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
       "executor": "agent_only",
       "executor_label": "AGENT - Cepat",
-      "status": "todo",
+      "status": "done",
       "on_demand": false,
       "priority_tier": "P2-terjadwal",
       "human_roles": [],
@@ -387,7 +387,7 @@
       "title": "Kurasi Awal 23 OPD & 4 Desa Cantik dari Arsip Lokal",
       "description": "Kurasi Awal 23 OPD & 4 Desa Cantik dari Arsip Lokal: Ekspor pemetaan awal variabel unggulan 23 OPD (`Kamus SDS Hari 2`) ke profil awal `opd-dinas/` serta kurasi profil/SOP 4 Desa Cantik (`Sejegi`, `Pasir Palembang`, `Pasir Wan Salim`, `Sungai Bakau Kecil`) ke `04-desa-kelurahan/61.02-mempawah/`.",
       "next_actions": [
-        "Ekspor profil awal 23 OPD dan 4 Desa Cantik dari arsip lokal ke docs/references/"
+        "Gunakan profil-awal-23-opd-mempawah.md dan profil-4-desa-cantik-mempawah.md sebagai baseline pembinaan OPD 2027 dan Musrenbang/RKP Desa"
       ]
     },
     {
@@ -664,7 +664,7 @@
       "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
       "executor": "agent_only",
       "executor_label": "AGENT - Cepat",
-      "status": "todo",
+      "status": "done",
       "on_demand": false,
       "priority_tier": "P1-segera",
       "human_roles": [],
@@ -684,7 +684,7 @@
       "title": "Pemetaan 26 Target RPJMD ke Kolom RKPD/Renja dan Format Indikator LPPD",
       "description": "(progres parsial `2026-12-04`: `Perpres 29/2014` dan `Permendesa PDTT 21/2020` sudah diarsipkan serta masuk kalender. `Permendagri 114/2014` tidak ditemukan di BPK dan dipantau oleh pengawas regulasi.) Tersisa: petakan 26 target RPJMD ke kolom tabel RKPD/Renja dan format indikator LPPD agar lembar bahan memakai format yang dipakai OPD.",
       "next_actions": [
-        "Petakan 26 target RPJMD ke kolom tabel RKPD/Renja dan format indikator LPPD"
+        "Gunakan peta-26-rpjmd-rkpd-renja-lppd-dssd.md untuk menyusun lembar bahan Form 3 RKPD 2027 (<=14 Feb) dan LPPD/LKPJ (<=31 Mar)"
       ]
     },
     {

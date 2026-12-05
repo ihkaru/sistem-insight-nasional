@@ -867,6 +867,69 @@ pub async fn ingest_mempawah_snapshot(
         }
     }
 
+    // Enrich snapshot with 4 Desa Cantik Wilkerstat 2026_1 non-PII village aggregates (PH-0013E)
+    let desa_rel = "docs/references/04-desa-kelurahan/61.02-mempawah/profil-4-desa-cantik-mempawah.json";
+    let desa_path = repo_root.join(desa_rel);
+    let mut desa_cantik_entries: Vec<(String, String, String)> = Vec::new();
+    if desa_path.is_file() {
+        if let Ok(desa_bytes) = std::fs::read(&desa_path) {
+            if let Ok(desa_json) = serde_json::from_slice::<Value>(&desa_bytes) {
+                if let Some(villages) = desa_json.get("villages").and_then(Value::as_array) {
+                    for v in villages {
+                        let bps_code = v.get("bps_code").and_then(Value::as_str).unwrap_or("");
+                        let geo_id = v.get("geo_id").and_then(Value::as_str).unwrap_or("");
+                        let name = v.get("name").and_then(Value::as_str).unwrap_or("");
+                        let cohort = v
+                            .get("desa_cantik_cohort")
+                            .and_then(Value::as_str)
+                            .unwrap_or("Desa Cantik");
+                        if bps_code.is_empty() {
+                            continue;
+                        }
+                        desa_cantik_entries.push((geo_id.to_string(), name.to_string(), cohort.to_string()));
+                        let w = v.get("wilkerstat_2026_1");
+                        let lm = v.get("landmark_teranonimisasi");
+                        let v_metrics: [(&str, &str, Option<f64>, &str); 4] = [
+                            ("desa.wilkerstat.kk", "Jumlah Kepala Keluarga (Wilkerstat 2026_1)", w.and_then(|x| x.get("kk")).and_then(Value::as_f64), "kk"),
+                            ("desa.wilkerstat.usaha", "Jumlah Muatan Usaha (Wilkerstat 2026_1)", w.and_then(|x| x.get("usaha")).and_then(Value::as_f64), "unit_usaha"),
+                            ("desa.wilkerstat.bku", "Jumlah Bangunan Khusus Usaha (Wilkerstat 2026_1)", w.and_then(|x| x.get("bku")).and_then(Value::as_f64), "bangunan"),
+                            ("desa.wilkerstat.titik_bangunan", "Jumlah Titik Bangunan Teranonimisasi (Wilkerstat 2026_1)", lm.and_then(|x| x.get("titik_bangunan")).and_then(Value::as_f64), "titik"),
+                        ];
+                        for (ind_id, ind_name, val, unit) in v_metrics {
+                            if let Some(num) = val {
+                                observations.push(ObservationInput {
+                                    indicator_id: ind_id.into(),
+                                    indicator_name: ind_name.into(),
+                                    ref_area_code: bps_code.to_string(),
+                                    ref_area_tier: GovernanceTier::Desa,
+                                    time_period: "2026".into(),
+                                    obs_value: Some(num),
+                                    obs_value_text: None,
+                                    unit: unit.into(),
+                                    obs_status: Some("final".into()),
+                                    rse_pct: None,
+                                    ci_lower: None,
+                                    ci_upper: None,
+                                    sample_n: None,
+                                    reliability_grade: None,
+                                    dimensions: json!({
+                                        "village_name": name,
+                                        "kecamatan": "Mempawah Timur",
+                                        "desa_cantik_cohort": cohort,
+                                    }),
+                                    attributes: json!({
+                                        "verification": "dokumen-lokal",
+                                        "source_ref": desa_rel,
+                                    }),
+                                });
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     if dry_run {
         return Ok(IngestReport {
             dry_run: true,
@@ -978,6 +1041,112 @@ pub async fn ingest_mempawah_snapshot(
                 evidence_label: ev.into(),
                 source_ref: Some(snapshot_rel.to_string()),
                 metadata: json!({ "seeded_by": "ingest_mempawah_snapshot" }),
+            })
+            .await;
+    }
+
+    // Seed 26 RPJMD <-> OPD <-> DSSD cross-entity graph links (PH-0019F)
+    let rpjmd_bridge_rel = "docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/peta-26-rpjmd-rkpd-renja-lppd-dssd.json";
+    let rpjmd_bridge_path = repo_root.join(rpjmd_bridge_rel);
+    if rpjmd_bridge_path.is_file() {
+        if let Ok(b_bytes) = std::fs::read(&rpjmd_bridge_path) {
+            if let Ok(b_json) = serde_json::from_slice::<Value>(&b_bytes) {
+                if let Some(mappings) = b_json.get("mappings").and_then(Value::as_array) {
+                    for m in mappings {
+                        let rid = m.get("rpjmd_id").and_then(Value::as_str).unwrap_or("");
+                        let ind_name = m.get("indicator_name").and_then(Value::as_str).unwrap_or("");
+                        let rkpd_slot = m.get("rkpd_renja_slot").and_then(Value::as_str).unwrap_or("");
+                        let lppd_slot = m.get("lppd_lkpj_slot").and_then(Value::as_str).unwrap_or("");
+                        if rid.is_empty() {
+                            continue;
+                        }
+                        let _ = store
+                            .upsert_entity_link(&EntityLinkInput {
+                                source_type: "indicator".into(),
+                                source_id: rid.into(),
+                                relation_type: "target_rpjmd_for".into(),
+                                target_type: "geo".into(),
+                                target_id: "geo-6104".into(),
+                                weight: Some(1.0),
+                                valid_from: Some("2025-01-01".into()),
+                                valid_to: Some("2029-12-31".into()),
+                                evidence_label: "teks".into(),
+                                source_ref: Some(rpjmd_bridge_rel.to_string()),
+                                metadata: json!({
+                                    "indicator_name": ind_name,
+                                    "rkpd_renja_slot": rkpd_slot,
+                                    "lppd_lkpj_slot": lppd_slot,
+                                }),
+                            })
+                            .await;
+                        if let Some(orgs) = m.get("ckan_organizations").and_then(Value::as_array) {
+                            for org in orgs {
+                                if let Some(slug) = org.as_str() {
+                                    let _ = store
+                                        .upsert_entity_link(&EntityLinkInput {
+                                            source_type: "indicator".into(),
+                                            source_id: rid.into(),
+                                            relation_type: "stewarded_by_opd".into(),
+                                            target_type: "opd".into(),
+                                            target_id: slug.into(),
+                                            weight: Some(1.0),
+                                            valid_from: Some("2025-01-01".into()),
+                                            valid_to: None,
+                                            evidence_label: "dokumen-lokal".into(),
+                                            source_ref: Some(rpjmd_bridge_rel.to_string()),
+                                            metadata: json!({ "indicator_name": ind_name }),
+                                        })
+                                        .await;
+                                }
+                            }
+                        }
+                        if let Some(dssds) = m
+                            .get("dssd_supporting_indicators")
+                            .and_then(Value::as_array)
+                        {
+                            for d in dssds {
+                                if let Some(code) = d.get("kode").and_then(Value::as_str) {
+                                    let _ = store
+                                        .upsert_entity_link(&EntityLinkInput {
+                                            source_type: "indicator".into(),
+                                            source_id: rid.into(),
+                                            relation_type: "supported_by_dssd_output".into(),
+                                            target_type: "dssd".into(),
+                                            target_id: code.into(),
+                                            weight: Some(1.0),
+                                            valid_from: Some("2025-01-01".into()),
+                                            valid_to: None,
+                                            evidence_label: "data-publik".into(),
+                                            source_ref: Some(rpjmd_bridge_rel.to_string()),
+                                            metadata: json!({
+                                                "dssd_urai": d.get("urai").and_then(Value::as_str).unwrap_or("")
+                                            }),
+                                        })
+                                        .await;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // Seed 4 Desa Cantik graph links (PH-0013E)
+    for (geo_id, v_name, cohort) in &desa_cantik_entries {
+        let _ = store
+            .upsert_entity_link(&EntityLinkInput {
+                source_type: "geo".into(),
+                source_id: geo_id.clone(),
+                relation_type: "enrolled_in_program".into(),
+                target_type: "program".into(),
+                target_id: "desa-cantik".into(),
+                weight: Some(1.0),
+                valid_from: Some("2025-01-01".into()),
+                valid_to: None,
+                evidence_label: "dokumen-lokal".into(),
+                source_ref: Some(desa_rel.to_string()),
+                metadata: json!({ "village_name": v_name, "cohort": cohort }),
             })
             .await;
     }

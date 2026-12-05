@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.0.0",
+  "phase_id": "PH-0013E",
+  "verified_date": "2026-12-05",
+  "privacy_zone": "zona-2-agregat-tanpa-bnba",
+  "rkp_desa_deadlines": {
+    "penyusunan": "Juli tahun berjalan (Permendesa PDTT 21/2020)",
+    "penetapan": "Paling lambat 30 September",
+    "daftar_usulan_ke_bupati_via_camat": "Paling lambat 31 Desember"
+  },
+  "totals_4_desa_cantik": {
+    "sls_total": 91,
+    "sls_berpenghuni": 86,
+    "kk": 4312,
+    "titik_bangunan": 5334,
+    "usaha": 2098,
+    "bku": 283
+  },
+  "villages": [
+    {
+      "geo_id": "geo-6104101007",
+      "bps_code": "6104101007",
+      "kemendagri_code": "61.02.18.2004",
+      "name": "Desa Sejegi",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Mempawah Timur",
+      "kecamatan_bps_code": "6104101",
+      "kecamatan_kemendagri_code": "61.02.18",
+      "desa_cantik_cohort": "Desa Cantik 2025 (Baseline Rintisan)",
+      "wilkerstat_2026_1": {
+        "sls_total": 19,
+        "sls_berpenghuni": 18,
+        "sls_non_berpenghuni": 1,
+        "kk": 699,
+        "btt": 699,
+        "bttk": 135,
+        "bku": 43,
+        "bbtt_nonusaha": 35,
+        "usaha": 450
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 912,
+        "kb_1_bku": 43,
+        "kb_2_usaha": 50,
+        "kb_3_btt": 649,
+        "kb_12_bttk": 135,
+        "kb_lainnya": 35,
+        "usaha_landmark": 450
+      },
+      "deliverables_wajib_desa_cantik": [
+        "Monografi / Desa-Kelurahan dalam Angka terstandar 10-digit",
+        "Publikasi Potensi Desa/Kelurahan berbasis agregat SLS",
+        "Metadata kegiatan statistik desa (GSBPM sederhana)",
+        "SOP Permintaan & Pemutakhiran Data Desa (bebas PII/BNBA untuk rilis terbuka)"
+      ]
+    },
+    {
+      "geo_id": "geo-6104101004",
+      "bps_code": "6104101004",
+      "kemendagri_code": "61.02.18.2005",
+      "name": "Desa Pasir Palembang",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Mempawah Timur",
+      "kecamatan_bps_code": "6104101",
+      "kecamatan_kemendagri_code": "61.02.18",
+      "desa_cantik_cohort": "Desa Cantik 2026 (Lokus Prioritas)",
+      "wilkerstat_2026_1": {
+        "sls_total": 17,
+        "sls_berpenghuni": 14,
+        "sls_non_berpenghuni": 3,
+        "kk": 1043,
+        "btt": 1043,
+        "bttk": 86,
+        "bku": 37,
+        "bbtt_nonusaha": 42,
+        "usaha": 467
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 1208,
+        "kb_1_bku": 37,
+        "kb_2_usaha": 41,
+        "kb_3_btt": 1002,
+        "kb_12_bttk": 86,
+        "kb_lainnya": 42,
+        "usaha_landmark": 467
+      },
+      "deliverables_wajib_desa_cantik": [
+        "Monografi / Desa-Kelurahan dalam Angka terstandar 10-digit",
+        "Publikasi Potensi Desa/Kelurahan berbasis agregat SLS",
+        "Metadata kegiatan statistik desa (GSBPM sederhana)",
+        "SOP Permintaan & Pemutakhiran Data Desa (bebas PII/BNBA untuk rilis terbuka)"
+      ]
+    },
+    {
+      "geo_id": "geo-6104101001",
+      "bps_code": "6104101001",
+      "kemendagri_code": "61.02.18.1002",
+      "name": "Kelurahan Pasir Wan Salim",
+      "status_administrasi": "Kelurahan",
+      "kecamatan_name": "Mempawah Timur",
+      "kecamatan_bps_code": "6104101",
+      "kecamatan_kemendagri_code": "61.02.18",
+      "desa_cantik_cohort": "Desa Cantik 2026 (Lokus Prioritas)",
+      "wilkerstat_2026_1": {
+        "sls_total": 17,
+        "sls_berpenghuni": 17,
+        "sls_non_berpenghuni": 0,
+        "kk": 947,
+        "btt": 947,
+        "bttk": 162,
+        "bku": 96,
+        "bbtt_nonusaha": 40,
+        "usaha": 430
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 1245,
+        "kb_1_bku": 96,
+        "kb_2_usaha": 118,
+        "kb_3_btt": 829,
+        "kb_12_bttk": 162,
+        "kb_lainnya": 40,
+        "usaha_landmark": 430
+      },
+      "deliverables_wajib_desa_cantik": [
+        "Monografi / Desa-Kelurahan dalam Angka terstandar 10-digit",
+        "Publikasi Potensi Desa/Kelurahan berbasis agregat SLS",
+        "Metadata kegiatan statistik desa (GSBPM sederhana)",
+        "SOP Permintaan & Pemutakhiran Data Desa (bebas PII/BNBA untuk rilis terbuka)"
+      ]
+    },
+    {
+      "geo_id": "geo-6104101002",
+      "bps_code": "6104101002",
+      "kemendagri_code": "61.02.18.2007",
+      "name": "Desa Sungai Bakau Kecil",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Mempawah Timur",
+      "kecamatan_bps_code": "6104101",
+      "kecamatan_kemendagri_code": "61.02.18",
+      "desa_cantik_cohort": "Desa Cantik 2026 (Lokus Prioritas)",
+      "wilkerstat_2026_1": {
+        "sls_total": 38,
+        "sls_berpenghuni": 37,
+        "sls_non_berpenghuni": 1,
+        "kk": 1623,
+        "btt": 1623,
+        "bttk": 175,
+        "bku": 107,
+        "bbtt_nonusaha": 64,
+        "usaha": 751
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 1969,
+        "kb_1_bku": 107,
+        "kb_2_usaha": 83,
+        "kb_3_btt": 1540,
+        "kb_12_bttk": 175,
+        "kb_lainnya": 64,
+        "usaha_landmark": 751
+      },
+      "deliverables_wajib_desa_cantik": [
+        "Monografi / Desa-Kelurahan dalam Angka terstandar 10-digit",
+        "Publikasi Potensi Desa/Kelurahan berbasis agregat SLS",
+        "Metadata kegiatan statistik desa (GSBPM sederhana)",
+        "SOP Permintaan & Pemutakhiran Data Desa (bebas PII/BNBA untuk rilis terbuka)"
+      ]
+    }
+  ]
+}

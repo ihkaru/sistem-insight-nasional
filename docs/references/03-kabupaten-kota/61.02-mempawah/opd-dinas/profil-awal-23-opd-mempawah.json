@@ -1,0 +1,614 @@
+{
+  "schema_version": "1.0.0",
+  "phase_id": "PH-0013E",
+  "verified_date": "2026-12-05",
+  "summary": {
+    "total_opds": 23,
+    "lk01_filled_count": 19,
+    "lk01_missing_opds": [
+      "Dinsos P3APMPD",
+      "Setda",
+      "Dispusip",
+      "Bapperida"
+    ],
+    "schema_profiled_count": 6,
+    "total_ckan_datasets": 426,
+    "total_ckan_resources": 3915
+  },
+  "opds": [
+    {
+      "ckan_slug": "dinas-kesehatan-pengendalian-penduduk-dan-keluarga-berencana",
+      "short_name": "Dinkes-PPKB",
+      "official_ckan_title": "Dinas Kesehatan, Pengendalian Penduduk dan Keluarga Berencana",
+      "pembinaan_role": "Lokus EPSS 2026",
+      "lk01_kamus_sds_filled": true,
+      "variabel_unggulan_sds": "Prevalensi Stunting pada Balita (SDSN 10410162)",
+      "ckan_datasets": 121,
+      "ckan_resources": 1530,
+      "ckan_xls_legacy_count": 0,
+      "ckan_lowercase_format_count": 68,
+      "dssd_urusan_codes": [
+        "1.02",
+        "2.14"
+      ],
+      "dssd_indicators_total": 420,
+      "dssd_indicators_non_zero": 287,
+      "rpjmd_links": [
+        "rpjmd.09",
+        "rpjmd.10",
+        "rpjmd.14"
+      ],
+      "schema_profiled_ph0013c": true,
+      "year_range_profiled": [
+        2019,
+        2025
+      ],
+      "defect_summary_ph0013c": {
+        "double_underscore_column_typo": 8,
+        "overlong_sentence_column_name": 6,
+        "wide_table_needs_unpivot": 8,
+        "csv_semicolon_delimiter": 4
+      }
+    },
+    {
+      "ckan_slug": "dinas-pertanian-ketahanan-pangan-dan-perikanan",
+      "short_name": "Distan KPKP",
+      "official_ckan_title": "Dinas Pertanian, Ketahanan Pangan dan Perikanan",
+      "pembinaan_role": "Prioritas Volume & Pangan",
+      "lk01_kamus_sds_filled": true,
+      "variabel_unggulan_sds": "Produksi Padi Sawah dan Ladang (Standar Daerah)",
+      "ckan_datasets": 65,
+      "ckan_resources": 387,
+      "ckan_xls_legacy_count": 9,
+      "ckan_lowercase_format_count": 0,
+      "dssd_urusan_codes": [
+        "2.09",
+        "3.25",
+        "3.27"
+      ],
+      "dssd_indicators_total": 831,
+      "dssd_indicators_non_zero": 305,
+      "rpjmd_links": [],
+      "schema_profiled_ph0013c": true,
+      "year_range_profiled": [
+        2019,
+        2023
+      ],
+      "defect_summary_ph0013c": {
+        "csv_semicolon_delimiter": 3
+      }
+    },
+    {
+      "ckan_slug": "rsud-dr-rubini",
+      "short_name": "RSUD dr. Rubini",
+      "official_ckan_title": "RSUD dr. Rubini",
+      "pembinaan_role": "Prioritas Layanan Kesehatan",
+      "lk01_kamus_sds_filled": true,
+      "variabel_unggulan_sds": "Jumlah Kunjungan Pasien RSUD (Standar Daerah)",
+      "ckan_datasets": 39,
+      "ckan_resources": 404,
+      "ckan_xls_legacy_count": 0,
+      "ckan_lowercase_format_count": 126,
+      "dssd_urusan_codes": [
+        "1.02"
+      ],
+      "dssd_indicators_total": 301,
+      "dssd_indicators_non_zero": 218,
+      "rpjmd_links": [
+        "rpjmd.09"
+      ],
+      "schema_profiled_ph0013c": true,
+      "year_range_profiled": [
+        2019,
+        2025
+      ],
+      "defect_summary_ph0013c": {}
+    },
+    {
+      "ckan_slug": "dinas-penanaman-modal-koperasi-ukm-dan-pelayanan-terpadu-satu-pintu",
+      "short_name": "DPMPTSPKUKM",
+      "official_ckan_title": "Dinas Penanaman Modal, Koperasi UKM dan Pelayanan Terpadu Satu Pintu",
+      "pembinaan_role": "Lokus Emas EPSS 2028",
+      "lk01_kamus_sds_filled": true,
+      "variabel_unggulan_sds": "Jumlah Izin Usaha / NIB Diterbitkan (SDSN 23010100)",
+      "ckan_datasets": 25,
+      "ckan_resources": 134,
+      "ckan_xls_legacy_count": 0,
+      "ckan_lowercase_format_count": 0,
+      "dssd_urusan_codes": [
+        "2.17",
+        "2.18"
+      ],
+      "dssd_indicators_total": 92,
+      "dssd_indicators_non_zero": 18,
+      "rpjmd_links": [
+        "rpjmd.06",
+        "rpjmd.24"
+      ],
+      "schema_profiled_ph0013c": true,
+      "year_range_profiled": [
+        2019,
+        2025
+      ],
+      "defect_summary_ph0013c": {
+        "csv_semicolon_delimiter": 4,
+        "wide_table_needs_unpivot": 4,
+        "empty_spacer_rows": 1,
+        "phantom_trailing_empty_columns": 1
+      }
+    },
+    {
+      "ckan_slug": "dinas-pendidikan-pemuda-olahraga-dan-pariwisata",
+      "short_name": "Disdikporapar",
+      "official_ckan_title": "Dinas Pendidikan, Pemuda, Olahraga dan Pariwisata",
+      "pembinaan_role": "Gelombang Pembinaan 2027",
+      "lk01_kamus_sds_filled": true,
+      "variabel_unggulan_sds": "Jumlah Ruang Kelas Menurut Kondisi (SDSN 10310066)",
+      "ckan_datasets": 24,
+      "ckan_resources": 134,
+      "ckan_xls_legacy_count": 0,
+      "ckan_lowercase_format_count": 0,
+      "dssd_urusan_codes": [
+        "1.01",
+        "2.19",
+        "2.22",
+        "3.26"
+      ],
+      "dssd_indicators_total": 1310,
+      "dssd_indicators_non_zero": 558,
+      "rpjmd_links": [
+        "rpjmd.08",
+        "rpjmd.11",
+        "rpjmd.12"
+      ],
+      "schema_profiled_ph0013c": false,
+      "year_range_profiled": null,
+      "defect_summary_ph0013c": null
+    },
+    {
+      "ckan_slug": "dinsospppapmpemdes",
+      "short_name": "Dinsos P3APMPD",
+      "official_ckan_title": "DINSOSPPPAPMPEMDES",
+      "pembinaan_role": "Prioritas LK-01 & Kemiskinan/Desa",
+      "lk01_kamus_sds_filled": false,
+      "variabel_unggulan_sds": "(Belum mengisi LK-01 Kamus SDS)",
+      "ckan_datasets": 21,
+      "ckan_resources": 58,
+      "ckan_xls_legacy_count": 7,
+      "ckan_lowercase_format_count": 0,
+      "dssd_urusan_codes": [
+        "1.06",
+        "2.08",
+        "2.13"
+      ],
+      "dssd_indicators_total": 357,
+      "dssd_indicators_non_zero": 128,
+      "rpjmd_links": [
+        "rpjmd.10",
+        "rpjmd.15",
+        "rpjmd.25"
+      ],
+      "schema_profiled_ph0013c": false,
+      "year_range_profiled": null,
+      "defect_summary_ph0013c": null
+    },
+    {
+      "ckan_slug": "dinas-perindustrian-perdagangan-dan-tenaga-kerja",
+      "short_name": "Disperindagnaker",
+      "official_ckan_title": "Dinas Perindustrian, Perdagangan dan Tenaga Kerja",
+      "pembinaan_role": "Lokus EPSS 2026 & TPID/TPT",
+      "lk01_kamus_sds_filled": true,
+      "variabel_unggulan_sds": "Jumlah Pencari Kerja Terdaftar AK-1 (SDSN 10210029)",
+      "ckan_datasets": 20,
+      "ckan_resources": 223,
+      "ckan_xls_legacy_count": 0,
+      "ckan_lowercase_format_count": 0,
+      "dssd_urusan_codes": [
+        "2.07",
+        "3.30",
+        "3.31"
+      ],
+      "dssd_indicators_total": 331,
+      "dssd_indicators_non_zero": 82,
+      "rpjmd_links": [
+        "rpjmd.26"
+      ],
+      "schema_profiled_ph0013c": true,
+      "year_range_profiled": [
+        2019,
+        2025
+      ],
+      "defect_summary_ph0013c": {
+        "divergent_geo_column_naming_vs_sdi_template": 6,
+        "csv_semicolon_delimiter": 3,
+        "empty_spacer_rows": 1,
+        "wide_table_needs_unpivot": 2
+      }
+    },
+    {
+      "ckan_slug": "sekretariat-daerah",
+      "short_name": "Setda",
+      "official_ckan_title": "Sekretariat Daerah",
+      "pembinaan_role": "Prioritas LK-01 & Tata Kelola",
+      "lk01_kamus_sds_filled": false,
+      "variabel_unggulan_sds": "(Belum mengisi LK-01 Kamus SDS)",
+      "ckan_datasets": 17,
+      "ckan_resources": 198,
+      "ckan_xls_legacy_count": 0,
+      "ckan_lowercase_format_count": 0,
+      "dssd_urusan_codes": [
+        "4.01"
+      ],
+      "dssd_indicators_total": 156,
+      "dssd_indicators_non_zero": 68,
+      "rpjmd_links": [
+        "rpjmd.01",
+        "rpjmd.02",
+        "rpjmd.06"
+      ],
+      "schema_profiled_ph0013c": false,
+      "year_range_profiled": null,
+      "defect_summary_ph0013c": null
+    },
+    {
+      "ckan_slug": "dinas-perhubungan-dan-lingkungan-hidup",
+      "short_name": "Dishub-LH",
+      "official_ckan_title": "Dinas Perhubungan dan Lingkungan Hidup",
+      "pembinaan_role": "Gelombang Pembinaan 2027",
+      "lk01_kamus_sds_filled": true,
+      "variabel_unggulan_sds": "Jumlah Timbulan Sampah (SDSN 31010153)",
+      "ckan_datasets": 13,
+      "ckan_resources": 99,
+      "ckan_xls_legacy_count": 0,
+      "ckan_lowercase_format_count": 6,
+      "dssd_urusan_codes": [
+        "2.11",
+        "2.15"
+      ],
+      "dssd_indicators_total": 659,
+      "dssd_indicators_non_zero": 150,
+      "rpjmd_links": [
+        "rpjmd.19"
+      ],
+      "schema_profiled_ph0013c": false,
+      "year_range_profiled": null,
+      "defect_summary_ph0013c": null
+    },
+    {
+      "ckan_slug": "dinas-perpustakaan-dan-kearsipan",
+      "short_name": "Dispusip",
+      "official_ckan_title": "Dinas Perpustakaan dan Kearsipan",
+      "pembinaan_role": "Prioritas LK-01 & IPLM",
+      "lk01_kamus_sds_filled": false,
+      "variabel_unggulan_sds": "(Belum mengisi LK-01 Kamus SDS)",
+      "ckan_datasets": 13,
+      "ckan_resources": 164,
+      "ckan_xls_legacy_count": 0,
+      "ckan_lowercase_format_count": 0,
+      "dssd_urusan_codes": [
+        "2.23",
+        "2.24"
+      ],
+      "dssd_indicators_total": 114,
+      "dssd_indicators_non_zero": 39,
+      "rpjmd_links": [
+        "rpjmd.13"
+      ],
+      "schema_profiled_ph0013c": false,
+      "year_range_profiled": null,
+      "defect_summary_ph0013c": null
+    },
+    {
+      "ckan_slug": "dinas-pekerjaan-umum-dan-penataan-ruang",
+      "short_name": "DPUPR",
+      "official_ckan_title": "Dinas Pekerjaan Umum dan Penataan Ruang",
+      "pembinaan_role": "Gelombang Pembinaan 2027",
+      "lk01_kamus_sds_filled": true,
+      "variabel_unggulan_sds": "Panjang Jalan Kabupaten Menurut Kondisi (SDSN 24410046)",
+      "ckan_datasets": 10,
+      "ckan_resources": 76,
+      "ckan_xls_legacy_count": 0,
+      "ckan_lowercase_format_count": 6,
+      "dssd_urusan_codes": [
+        "1.03"
+      ],
+      "dssd_indicators_total": 699,
+      "dssd_indicators_non_zero": 134,
+      "rpjmd_links": [
+        "rpjmd.16",
+        "rpjmd.17"
+      ],
+      "schema_profiled_ph0013c": false,
+      "year_range_profiled": null,
+      "defect_summary_ph0013c": null
+    },
+    {
+      "ckan_slug": "badan-penanggulangan-bencana-daerah",
+      "short_name": "BPBD",
+      "official_ckan_title": "Badan Penanggulangan Bencana Daerah",
+      "pembinaan_role": "Gelombang Pembinaan 2027",
+      "lk01_kamus_sds_filled": true,
+      "variabel_unggulan_sds": "Jumlah Kejadian Bencana Daerah (SDSN 31010045)",
+      "ckan_datasets": 8,
+      "ckan_resources": 64,
+      "ckan_xls_legacy_count": 0,
+      "ckan_lowercase_format_count": 0,
+      "dssd_urusan_codes": [
+        "1.05"
+      ],
+      "dssd_indicators_total": 386,
+      "dssd_indicators_non_zero": 90,
+      "rpjmd_links": [
+        "rpjmd.20"
+      ],
+      "schema_profiled_ph0013c": false,
+      "year_range_profiled": null,
+      "defect_summary_ph0013c": null
+    },
+    {
+      "ckan_slug": "sekretariat-dprd",
+      "short_name": "Setwan DPRD",
+      "official_ckan_title": "Sekretariat DPRD",
+      "pembinaan_role": "Gelombang Pembinaan 2027",
+      "lk01_kamus_sds_filled": true,
+      "variabel_unggulan_sds": "Jumlah Pelaksanaan Rapat Paripurna DPRD (Standar Daerah)",
+      "ckan_datasets": 8,
+      "ckan_resources": 102,
+      "ckan_xls_legacy_count": 0,
+      "ckan_lowercase_format_count": 0,
+      "dssd_urusan_codes": [
+        "4.02"
+      ],
+      "dssd_indicators_total": 50,
+      "dssd_indicators_non_zero": 47,
+      "rpjmd_links": [],
+      "schema_profiled_ph0013c": false,
+      "year_range_profiled": null,
+      "defect_summary_ph0013c": null
+    },
+    {
+      "ckan_slug": "dinas-perumahan-kawasan-permukiman-dan-pertanahan",
+      "short_name": "Disperkimtan",
+      "official_ckan_title": "Dinas Perumahan, Kawasan Permukiman dan Pertanahan",
+      "pembinaan_role": "Gelombang Pembinaan 2027",
+      "lk01_kamus_sds_filled": true,
+      "variabel_unggulan_sds": "Jumlah RTLH Terverifikasi (SDSN 10710076)",
+      "ckan_datasets": 7,
+      "ckan_resources": 58,
+      "ckan_xls_legacy_count": 0,
+      "ckan_lowercase_format_count": 0,
+      "dssd_urusan_codes": [
+        "1.04",
+        "2.10"
+      ],
+      "dssd_indicators_total": 486,
+      "dssd_indicators_non_zero": 41,
+      "rpjmd_links": [
+        "rpjmd.18"
+      ],
+      "schema_profiled_ph0013c": false,
+      "year_range_profiled": null,
+      "defect_summary_ph0013c": null
+    },
+    {
+      "ckan_slug": "badan-pengelola-pajak-dan-retribusi-daerah",
+      "short_name": "BPPRD",
+      "official_ckan_title": "Badan Pengelola Pajak dan Retribusi Daerah",
+      "pembinaan_role": "Mitra PAD / Fiskal 2027",
+      "lk01_kamus_sds_filled": true,
+      "variabel_unggulan_sds": "Jumlah Retribusi Daerah (SDSN 25010026)",
+      "ckan_datasets": 6,
+      "ckan_resources": 58,
+      "ckan_xls_legacy_count": 0,
+      "ckan_lowercase_format_count": 0,
+      "dssd_urusan_codes": [
+        "5.02"
+      ],
+      "dssd_indicators_total": 103,
+      "dssd_indicators_non_zero": 71,
+      "rpjmd_links": [
+        "rpjmd.04"
+      ],
+      "schema_profiled_ph0013c": false,
+      "year_range_profiled": null,
+      "defect_summary_ph0013c": null
+    },
+    {
+      "ckan_slug": "badan-kepegawaian-dan-sumber-daya-manusia",
+      "short_name": "BKPSDM",
+      "official_ckan_title": "Badan Kepegawaian dan Sumber Daya Manusia",
+      "pembinaan_role": "Gelombang Pembinaan 2027",
+      "lk01_kamus_sds_filled": true,
+      "variabel_unggulan_sds": "Jumlah Pegawai ASN (SDSN 25010050)",
+      "ckan_datasets": 6,
+      "ckan_resources": 52,
+      "ckan_xls_legacy_count": 0,
+      "ckan_lowercase_format_count": 0,
+      "dssd_urusan_codes": [
+        "5.03",
+        "5.04"
+      ],
+      "dssd_indicators_total": 74,
+      "dssd_indicators_non_zero": 55,
+      "rpjmd_links": [
+        "rpjmd.05"
+      ],
+      "schema_profiled_ph0013c": false,
+      "year_range_profiled": null,
+      "defect_summary_ph0013c": null
+    },
+    {
+      "ckan_slug": "dinas-kependudukan-dan-pencatatan-sipil",
+      "short_name": "Disdukcapil",
+      "official_ckan_title": "Dinas Kependudukan dan Pencatatan Sipil",
+      "pembinaan_role": "Mitra Data Induk & DTSEN",
+      "lk01_kamus_sds_filled": true,
+      "variabel_unggulan_sds": "Kepemilikan Akta Kelahiran Anak 0-17 Th (SDSN 25010031)",
+      "ckan_datasets": 4,
+      "ckan_resources": 28,
+      "ckan_xls_legacy_count": 0,
+      "ckan_lowercase_format_count": 10,
+      "dssd_urusan_codes": [
+        "2.12"
+      ],
+      "dssd_indicators_total": 100,
+      "dssd_indicators_non_zero": 50,
+      "rpjmd_links": [],
+      "schema_profiled_ph0013c": false,
+      "year_range_profiled": null,
+      "defect_summary_ph0013c": null
+    },
+    {
+      "ckan_slug": "satuan-polisi-pamong-praja",
+      "short_name": "Satpol PP",
+      "official_ckan_title": "Satuan Polisi Pamong Praja",
+      "pembinaan_role": "Gelombang Pembinaan 2027",
+      "lk01_kamus_sds_filled": true,
+      "variabel_unggulan_sds": "Jumlah Pelanggaran Perda Ditindaklanjuti (SDSN 10810028)",
+      "ckan_datasets": 4,
+      "ckan_resources": 28,
+      "ckan_xls_legacy_count": 0,
+      "ckan_lowercase_format_count": 0,
+      "dssd_urusan_codes": [
+        "1.05"
+      ],
+      "dssd_indicators_total": 386,
+      "dssd_indicators_non_zero": 90,
+      "rpjmd_links": [],
+      "schema_profiled_ph0013c": false,
+      "year_range_profiled": null,
+      "defect_summary_ph0013c": null
+    },
+    {
+      "ckan_slug": "inspektorat-daerah",
+      "short_name": "Inspektorat",
+      "official_ckan_title": "Inspektorat Daerah",
+      "pembinaan_role": "Validator LPPD (PP 13/2019 Ps.10)",
+      "lk01_kamus_sds_filled": true,
+      "variabel_unggulan_sds": "Nilai SAKIP (Standar Daerah)",
+      "ckan_datasets": 4,
+      "ckan_resources": 28,
+      "ckan_xls_legacy_count": 0,
+      "ckan_lowercase_format_count": 0,
+      "dssd_urusan_codes": [
+        "6.01"
+      ],
+      "dssd_indicators_total": 16,
+      "dssd_indicators_non_zero": 14,
+      "rpjmd_links": [
+        "rpjmd.01",
+        "rpjmd.02",
+        "rpjmd.03"
+      ],
+      "schema_profiled_ph0013c": false,
+      "year_range_profiled": null,
+      "defect_summary_ph0013c": null
+    },
+    {
+      "ckan_slug": "badan-perencanaan-pembangunan-daerah",
+      "short_name": "Bapperida",
+      "official_ckan_title": "Badan Perencanaan Pembangunan, Riset, dan Inovasi Daerah",
+      "pembinaan_role": "Koordinator Forum SDI & Prioritas LK-01",
+      "lk01_kamus_sds_filled": false,
+      "variabel_unggulan_sds": "(Belum mengisi LK-01 Kamus SDS)",
+      "ckan_datasets": 3,
+      "ckan_resources": 10,
+      "ckan_xls_legacy_count": 0,
+      "ckan_lowercase_format_count": 0,
+      "dssd_urusan_codes": [
+        "5.01",
+        "5.05"
+      ],
+      "dssd_indicators_total": 146,
+      "dssd_indicators_non_zero": 70,
+      "rpjmd_links": [
+        "rpjmd.16",
+        "rpjmd.21",
+        "rpjmd.22",
+        "rpjmd.23",
+        "rpjmd.25"
+      ],
+      "schema_profiled_ph0013c": false,
+      "year_range_profiled": null,
+      "defect_summary_ph0013c": null
+    },
+    {
+      "ckan_slug": "badan-kesatuan-bangsa-dan-politik",
+      "short_name": "Bakesbangpol",
+      "official_ckan_title": "Badan Kesatuan Bangsa dan Politik",
+      "pembinaan_role": "Gelombang Pembinaan 2027",
+      "lk01_kamus_sds_filled": true,
+      "variabel_unggulan_sds": "Jumlah Ormas Terdaftar (Standar Daerah)",
+      "ckan_datasets": 3,
+      "ckan_resources": 36,
+      "ckan_xls_legacy_count": 0,
+      "ckan_lowercase_format_count": 0,
+      "dssd_urusan_codes": [
+        "8.01"
+      ],
+      "dssd_indicators_total": 77,
+      "dssd_indicators_non_zero": 43,
+      "rpjmd_links": [],
+      "schema_profiled_ph0013c": false,
+      "year_range_profiled": null,
+      "defect_summary_ph0013c": null
+    },
+    {
+      "ckan_slug": "badan-pengelola-keuangan-dan-aset-daerah",
+      "short_name": "BPKAD",
+      "official_ckan_title": "Badan Pengelola Keuangan dan Aset Daerah",
+      "pembinaan_role": "Lokus Emas EPSS 2028",
+      "lk01_kamus_sds_filled": true,
+      "variabel_unggulan_sds": "Realisasi Pendapatan Daerah (SDSN 25010023)",
+      "ckan_datasets": 3,
+      "ckan_resources": 19,
+      "ckan_xls_legacy_count": 0,
+      "ckan_lowercase_format_count": 0,
+      "dssd_urusan_codes": [
+        "5.02"
+      ],
+      "dssd_indicators_total": 103,
+      "dssd_indicators_non_zero": 71,
+      "rpjmd_links": [
+        "rpjmd.04"
+      ],
+      "schema_profiled_ph0013c": true,
+      "year_range_profiled": [
+        2020,
+        2023
+      ],
+      "defect_summary_ph0013c": {
+        "empty_spacer_rows": 6,
+        "column_spelling_typo": 6,
+        "csv_semicolon_delimiter": 3,
+        "copy_paste_mislabeled_category_column": 2,
+        "ghost_empty_rows_in_xlsx": 2
+      }
+    },
+    {
+      "ckan_slug": "dinas-komunikasi-dan-informatika",
+      "short_name": "Diskominfo",
+      "official_ckan_title": "Dinas Komunikasi dan Informatika",
+      "pembinaan_role": "Walidata Daerah & Co-Operator Coding Agent",
+      "lk01_kamus_sds_filled": true,
+      "variabel_unggulan_sds": "Indeks SPBE (Standar Daerah)",
+      "ckan_datasets": 2,
+      "ckan_resources": 25,
+      "ckan_xls_legacy_count": 0,
+      "ckan_lowercase_format_count": 25,
+      "dssd_urusan_codes": [
+        "2.16",
+        "2.20",
+        "2.21"
+      ],
+      "dssd_indicators_total": 155,
+      "dssd_indicators_non_zero": 78,
+      "rpjmd_links": [
+        "rpjmd.07"
+      ],
+      "schema_profiled_ph0013c": false,
+      "year_range_profiled": null,
+      "defect_summary_ph0013c": null
+    }
+  ]
+}

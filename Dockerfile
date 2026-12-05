@@ -44,6 +44,8 @@ COPY --chown=sin:sin docs/references/00-index/actor-registry.json /app/docs/refe
 COPY --chown=sin:sin docs/references/03-kabupaten-kota/61.02-mempawah/snapshot-data/ /app/docs/references/03-kabupaten-kota/61.02-mempawah/snapshot-data/
 COPY --chown=sin:sin docs/references/03-kabupaten-kota/61.02-mempawah/opd-dinas/konteks-fiskal-djpk-apbd-mempawah-2020-2026.json /app/docs/references/03-kabupaten-kota/61.02-mempawah/opd-dinas/konteks-fiskal-djpk-apbd-mempawah-2020-2026.json
 COPY --chown=sin:sin docs/references/03-kabupaten-kota/61.02-mempawah/opd-dinas/profil-skema-bank-oneda-6-opd-prioritas.json /app/docs/references/03-kabupaten-kota/61.02-mempawah/opd-dinas/profil-skema-bank-oneda-6-opd-prioritas.json
+COPY --chown=sin:sin docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/peta-26-rpjmd-rkpd-renja-lppd-dssd.json /app/docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/peta-26-rpjmd-rkpd-renja-lppd-dssd.json
+COPY --chown=sin:sin docs/references/04-desa-kelurahan/61.02-mempawah/profil-4-desa-cantik-mempawah.json /app/docs/references/04-desa-kelurahan/61.02-mempawah/profil-4-desa-cantik-mempawah.json
 COPY --chown=sin:sin docs/references/04-desa-kelurahan/61.02-mempawah/wilkerstat-2026/6104_muatan.csv /app/docs/references/04-desa-kelurahan/61.02-mempawah/wilkerstat-2026/6104_muatan.csv
 
 USER sin

@@ -1,0 +1,1403 @@
+{
+  "schema_version": "1.0.0",
+  "phase_id": "PH-0019F",
+  "verified_date": "2026-12-05",
+  "legal_anchors": {
+    "rpjmd": "Perda Kab. Mempawah No. 3 Tahun 2025 (Tabel 3.3 hal. III-20 s.d. III-22)",
+    "rkpd_2027_form3": "Permendagri No. 14 Tahun 2026 Lampiran hal. 104 (Form 3: 6 kolom — No, Indikator, Target RKPD Prov 2027, Target Kab/Kota sesuai RKPD Prov 2027, Target RKPD Kab/Kota 2027, Keterangan)",
+    "rkpd_2027_form4": "Permendagri No. 14 Tahun 2026 Lampiran hal. 105 (Form 4: Keselarasan Outcome Prioritas Asta Cita dengan RKPD 2027 — termasuk Urusan 2.20 Statistik / IPS)",
+    "renja_opd": "Permendagri No. 86 Tahun 2017 Pasal 129 (Evaluasi Renja tahun lalu, Tujuan & Sasaran PD, Rencana Kerja & Pendanaan: Program, Kegiatan, Subkegiatan, Indikator, Target, Pagu Indikatif, Lokasi)",
+    "lppd_lkpj": "PP No. 13 Tahun 2019 Pasal 5, 6, 7, 8, 10 (LPPD: 6 Indikator Makro Ps.6 + Urusan Ps.7 + Akuntabilitas Ps.8; verifikasi Inspektorat Ps.10(3); batas <= 31 Mar) & Pasal 16 (LKPJ <= 31 Mar)",
+    "sakip": "Perpres No. 29 Tahun 2014 (LKjIP SKPD <= 28 Feb)"
+  },
+  "structural_finding_dssd_gap": "Dari 5.338 indikator kabupaten pada DSSD SIPD e-Walidata (6102), 6 indikator kinerja makro wajib LPPD (PP 13/2019 Ps. 6: IPM, Kemiskinan, TPT, Pertumbuhan Ekonomi, PDRB/Kapita, Rasio Gini) tidak tersedia sebagai baris langsung di DSSD — seluruhnya bersumber primer dari BPS (WebAPI 6104), sementara DSSD menyediakan indikator output/penopang dan kode subkegiatan APBD per urusan.",
+  "totals": {
+    "rpjmd_indicators": 26,
+    "lppd_pasal6_macro_exact": 6,
+    "rkpd_form3_macro_exact": 5,
+    "priority_wave1_dossiers": 6,
+    "mapped_with_dssd_supporting_indicators": 17
+  },
+  "mappings": [
+    {
+      "rpjmd_id": "rpjmd.01",
+      "misi": 1,
+      "indicator_name": "Indeks Reformasi Birokrasi",
+      "unit": "Indeks",
+      "targets": {
+        "2025": "71.70",
+        "2026": "71.80",
+        "2027": "71.90",
+        "2028": "72.00",
+        "2029": "73.00",
+        "2030": "75.08"
+      },
+      "priority_wave1_dossier": false,
+      "rkpd_renja_slot": "Form 4 Outcome Urusan / Renja Ps.129",
+      "lppd_lkpj_slot": "LPPD Ps.5(c) & Ps.8 (Akuntabilitas Kinerja) + LKPJ Ps.16",
+      "dssd_urusan_code": "4.01",
+      "dssd_urusan_coverage": {
+        "urusan_code": "4.01",
+        "urusan_name": "SEKRETARIAT DAERAH",
+        "total_indicators": 156,
+        "non_zero_filled": 68,
+        "unique_subkegiatan": 197
+      },
+      "dssd_supporting_indicators": [
+        {
+          "kode": "4.01.000004",
+          "urai": "Dokumen Hasil Pelaksanaan Reformasi Birokrasi",
+          "tags": [],
+          "subkegiatan_count": 1,
+          "latest_values": {
+            "2020": "1",
+            "2021": "1",
+            "2022": "1",
+            "2023": "1",
+            "2024": "1",
+            "2025": "1"
+          }
+        },
+        {
+          "kode": "6.01.000013",
+          "urai": "Perangkat Daerah yang Dilakukan Pendampingan, Asistensi, Verifikasi, dan Penilaian Reformasi Birokrasi",
+          "tags": [],
+          "subkegiatan_count": 2,
+          "latest_values": {
+            "2020": "1",
+            "2021": "3",
+            "2022": "11",
+            "2023": "11",
+            "2024": "11",
+            "2025": "11"
+          }
+        }
+      ],
+      "ckan_organizations": [
+        "sekretariat-daerah",
+        "inspektorat-daerah"
+      ],
+      "primary_data_source": "KemenPAN-RB + Setda/Inspektorat",
+      "dossier_file": "../dosier-indikator/01-indeks-reformasi-birokrasi.md"
+    },
+    {
+      "rpjmd_id": "rpjmd.02",
+      "misi": 1,
+      "indicator_name": "Nilai Sakip",
+      "unit": "Nilai",
+      "targets": {
+        "2025": "67.85",
+        "2026": "70.90",
+        "2027": "73.45",
+        "2028": "76.00",
+        "2029": "78.55",
+        "2030": "81.10"
+      },
+      "priority_wave1_dossier": false,
+      "rkpd_renja_slot": "Form 4 Outcome Urusan / Renja Ps.129 / SAKIP Perpres 29/2014",
+      "lppd_lkpj_slot": "LPPD Ps.5(c) & Ps.8 (Akuntabilitas Kinerja) + LKjIP (28 Feb)",
+      "dssd_urusan_code": "4.01",
+      "dssd_urusan_coverage": {
+        "urusan_code": "4.01",
+        "urusan_name": "SEKRETARIAT DAERAH",
+        "total_indicators": 156,
+        "non_zero_filled": 68,
+        "unique_subkegiatan": 197
+      },
+      "dssd_supporting_indicators": [
+        {
+          "kode": "4.01.000005",
+          "urai": "Dokumen Hasil Monitoring dan Evaluasi Akuntabilitas Kinerja",
+          "tags": [],
+          "subkegiatan_count": 1,
+          "latest_values": {
+            "2020": "1",
+            "2021": "1",
+            "2022": "1",
+            "2023": "1",
+            "2024": "1",
+            "2025": "1"
+          }
+        }
+      ],
+      "ckan_organizations": [
+        "inspektorat-daerah",
+        "sekretariat-daerah"
+      ],
+      "primary_data_source": "KemenPAN-RB + Inspektorat/Setda",
+      "dossier_file": "../dosier-indikator/02-nilai-sakip.md"
+    },
+    {
+      "rpjmd_id": "rpjmd.03",
+      "misi": 1,
+      "indicator_name": "MCP KPK",
+      "unit": "%",
+      "targets": {
+        "2025": "88",
+        "2026": "88.5",
+        "2027": "89",
+        "2028": "89.5",
+        "2029": "90",
+        "2030": "90.5"
+      },
+      "priority_wave1_dossier": false,
+      "rkpd_renja_slot": "Form 4 Outcome Urusan / Renja Ps.129",
+      "lppd_lkpj_slot": "LPPD Ps.5(c) & Ps.8 (Akuntabilitas) + LKPJ Ps.16",
+      "dssd_urusan_code": "6.01",
+      "dssd_urusan_coverage": {
+        "urusan_code": "6.01",
+        "urusan_name": "INSPEKTORAT DAERAH",
+        "total_indicators": 16,
+        "non_zero_filled": 14,
+        "unique_subkegiatan": 30
+      },
+      "dssd_supporting_indicators": [
+        {
+          "kode": "6.01.000014",
+          "urai": "Kegiatan Koordinasi, Monitoring dan Evaluasi serta Verifikasi Pencegahan dan Pemberantasan Korupsi",
+          "tags": [],
+          "subkegiatan_count": 2,
+          "latest_values": {
+            "2020": "3",
+            "2021": "3",
+            "2022": "4",
+            "2023": "4",
+            "2024": "4",
+            "2025": "4"
+          }
+        }
+      ],
+      "ckan_organizations": [
+        "inspektorat-daerah"
+      ],
+      "primary_data_source": "KPK (JAGA) + Inspektorat",
+      "dossier_file": "../dosier-indikator/03-mcp-kpk.md"
+    },
+    {
+      "rpjmd_id": "rpjmd.04",
+      "misi": 1,
+      "indicator_name": "Indeks Pengelolaan Keuangan Daerah",
+      "unit": "Angka",
+      "targets": {
+        "2025": "75.58",
+        "2026": "75.95",
+        "2027": "76.33",
+        "2028": "76.72",
+        "2029": "77.10",
+        "2030": "77.48"
+      },
+      "priority_wave1_dossier": false,
+      "rkpd_renja_slot": "Form 4 Outcome Urusan / Renja Ps.129 + KUA-PPAS PP 12/2019",
+      "lppd_lkpj_slot": "LPPD Ps.5(c) & Ps.8 + LKPJ Ps.16 (Keuangan Daerah)",
+      "dssd_urusan_code": "5.02",
+      "dssd_urusan_coverage": {
+        "urusan_code": "5.02",
+        "urusan_name": "KEUANGAN",
+        "total_indicators": 103,
+        "non_zero_filled": 71,
+        "unique_subkegiatan": 164
+      },
+      "dssd_supporting_indicators": [
+        {
+          "kode": "5.02.000009",
+          "urai": "Dokumen Regulasi serta Kebijakan Bidang Anggaran",
+          "tags": [],
+          "subkegiatan_count": 2,
+          "latest_values": {
+            "2020": "1",
+            "2021": "1",
+            "2022": "1",
+            "2023": "1",
+            "2024": "4",
+            "2025": "4"
+          }
+        },
+        {
+          "kode": "5.02.000026",
+          "urai": "Dokumen Hasil Koordinasi dan Pengelolaan Kas Daerah",
+          "tags": [],
+          "subkegiatan_count": 2,
+          "latest_values": {
+            "2020": "1",
+            "2021": "1",
+            "2022": "1",
+            "2023": "1",
+            "2024": "1",
+            "2025": "1"
+          }
+        }
+      ],
+      "ckan_organizations": [
+        "badan-pengelola-keuangan-dan-aset-daerah"
+      ],
+      "primary_data_source": "Kemendagri + BPKAD + SIKD DJPK (14/05)",
+      "dossier_file": "../dosier-indikator/04-indeks-pengelolaan-keuangan-daerah.md"
+    },
+    {
+      "rpjmd_id": "rpjmd.05",
+      "misi": 1,
+      "indicator_name": "Indeks Sistem Merit",
+      "unit": "Angka",
+      "targets": {
+        "2025": "223.45",
+        "2026": "229.44",
+        "2027": "235.65",
+        "2028": "242.08",
+        "2029": "248.72",
+        "2030": "255.58"
+      },
+      "priority_wave1_dossier": false,
+      "rkpd_renja_slot": "Form 4 Outcome Urusan / Renja Ps.129",
+      "lppd_lkpj_slot": "LPPD Ps.5(c) & Ps.8 (Kepegawaian/Akuntabilitas)",
+      "dssd_urusan_code": "5.03",
+      "dssd_urusan_coverage": {
+        "urusan_code": "5.03",
+        "urusan_name": "KEPEGAWAIAN",
+        "total_indicators": 48,
+        "non_zero_filled": 35,
+        "unique_subkegiatan": 78
+      },
+      "dssd_supporting_indicators": [],
+      "ckan_organizations": [
+        "badan-kepegawaian-dan-sumber-daya-manusia"
+      ],
+      "primary_data_source": "BKN/KASN + BKPSDM",
+      "dossier_file": "../dosier-indikator/05-indeks-sistem-merit.md"
+    },
+    {
+      "rpjmd_id": "rpjmd.06",
+      "misi": 1,
+      "indicator_name": "Indeks Pelayanan Publik",
+      "unit": "Indeks",
+      "targets": {
+        "2025": "4.08",
+        "2026": "4.10",
+        "2027": "4.12",
+        "2028": "4.14",
+        "2029": "4.16",
+        "2030": "4.18"
+      },
+      "priority_wave1_dossier": false,
+      "rkpd_renja_slot": "Form 4 Outcome Urusan / Renja Ps.129",
+      "lppd_lkpj_slot": "LPPD Ps.5(b) & Ps.7 + LKPJ Ps.16",
+      "dssd_urusan_code": "2.18",
+      "dssd_urusan_coverage": {
+        "urusan_code": "2.18",
+        "urusan_name": "URUSAN PEMERINTAHAN BIDANG PENANAMAN MODAL",
+        "total_indicators": 40,
+        "non_zero_filled": 12,
+        "unique_subkegiatan": 77
+      },
+      "dssd_supporting_indicators": [
+        {
+          "kode": "2.18.000004",
+          "urai": "Data Perizinan Berbasis Sistem Elektronik;",
+          "tags": [
+            "LPPD",
+            "RPJMN"
+          ],
+          "subkegiatan_count": 11,
+          "latest_values": {
+            "2023": "10028",
+            "2024": "4083",
+            "2025": "2799"
+          }
+        },
+        {
+          "kode": "2.18.000007",
+          "urai": "Pelaku usaha yang dilayani Pengaduannya terkait Non Perizinan.",
+          "tags": [
+            "LPPD",
+            "RPJMN"
+          ],
+          "subkegiatan_count": 2,
+          "latest_values": {
+            "2023": "452",
+            "2024": "463"
+          }
+        }
+      ],
+      "ckan_organizations": [
+        "sekretariat-daerah",
+        "dinas-penanaman-modal-koperasi-ukm-dan-pelayanan-terpadu-satu-pintu"
+      ],
+      "primary_data_source": "KemenPAN-RB + Setda + DPMPTSPKUKM",
+      "dossier_file": "../dosier-indikator/06-indeks-pelayanan-publik.md"
+    },
+    {
+      "rpjmd_id": "rpjmd.07",
+      "misi": 1,
+      "indicator_name": "Indeks SPBE",
+      "unit": "Indeks",
+      "targets": {
+        "2025": "2.8",
+        "2026": "2.9",
+        "2027": "3",
+        "2028": "3.1",
+        "2029": "3.2",
+        "2030": "3.3"
+      },
+      "priority_wave1_dossier": false,
+      "rkpd_renja_slot": "Form 4 Outcome Urusan (2.16 Kominfo & 2.20 Statistik/IPS)",
+      "lppd_lkpj_slot": "LPPD Ps.5(b) & Ps.7 + LKPJ Ps.16",
+      "dssd_urusan_code": "2.16",
+      "dssd_urusan_coverage": {
+        "urusan_code": "2.16",
+        "urusan_name": "URUSAN PEMERINTAHAN BIDANG KOMUNIKASI DAN INFORMATIKA",
+        "total_indicators": 121,
+        "non_zero_filled": 55,
+        "unique_subkegiatan": 107
+      },
+      "dssd_supporting_indicators": [
+        {
+          "kode": "2.16.000094",
+          "urai": "Aplikasi Umum yang telah dimanfaatkan",
+          "tags": [],
+          "subkegiatan_count": 8,
+          "latest_values": {
+            "2020": "5",
+            "2021": "5",
+            "2022": "5",
+            "2023": "5",
+            "2024": "5",
+            "2025": "5"
+          }
+        },
+        {
+          "kode": "2.16.000105",
+          "urai": "Dokumen Pelaksanaan Manajemen Aset SPBE",
+          "tags": [],
+          "subkegiatan_count": 6,
+          "latest_values": {
+            "2024": "1",
+            "2025": "1"
+          }
+        },
+        {
+          "kode": "2.20.000050",
+          "urai": "Jumlah seluruh kegiatan statistik sektoral yang dilaksanakan Pemerintah Daerah",
+          "tags": [],
+          "subkegiatan_count": 8,
+          "latest_values": {
+            "2020": "10",
+            "2021": "10",
+            "2022": "10",
+            "2023": "10",
+            "2024": "14",
+            "2025": "14"
+          }
+        }
+      ],
+      "ckan_organizations": [
+        "dinas-komunikasi-dan-informatika"
+      ],
+      "primary_data_source": "KemenPAN-RB + Diskominfo (Walidata)",
+      "dossier_file": "../dosier-indikator/07-indeks-spbe.md"
+    },
+    {
+      "rpjmd_id": "rpjmd.08",
+      "misi": 2,
+      "indicator_name": "Indeks Pembangunan Manusia",
+      "unit": "Indeks",
+      "targets": {
+        "2025": "70.42",
+        "2026": "70.82",
+        "2027": "71.23",
+        "2028": "71.64",
+        "2029": "72.05",
+        "2030": "72.46"
+      },
+      "priority_wave1_dossier": true,
+      "rkpd_renja_slot": "Form 3 Makro Permendagri 14/2026 (Proksi IMM*) + Renja Lintas OPD",
+      "lppd_lkpj_slot": "LPPD Ps.5(a) & Ps.6 WAJIB MAKRO ('indeks pembangunan manusia') + LKPJ",
+      "dssd_urusan_code": "1.01",
+      "dssd_urusan_coverage": {
+        "urusan_code": "1.01",
+        "urusan_name": "URUSAN PEMERINTAHAN BIDANG PENDIDIKAN",
+        "total_indicators": 846,
+        "non_zero_filled": 502,
+        "unique_subkegiatan": 944
+      },
+      "dssd_supporting_indicators": [],
+      "ckan_organizations": [
+        "dinas-kesehatan-pengendalian-penduduk-dan-keluarga-berencana",
+        "dinas-pendidikan-pemuda-olahraga-dan-pariwisata"
+      ],
+      "primary_data_source": "BPS WebAPI 6104 (utama; tidak tersedia di DSSD)",
+      "dossier_file": "../dosier-indikator/08-indeks-pembangunan-manusia.md"
+    },
+    {
+      "rpjmd_id": "rpjmd.09",
+      "misi": 2,
+      "indicator_name": "Usia Harapan Hidup (UHH)",
+      "unit": "tahun",
+      "targets": {
+        "2025": "74.56",
+        "2026": "74.82",
+        "2027": "75.08",
+        "2028": "75.34",
+        "2029": "75.60",
+        "2030": "75.86"
+      },
+      "priority_wave1_dossier": false,
+      "rkpd_renja_slot": "Form 3 Komponen IPM/IMM + Form 4 Urusan 1.02 Kesehatan",
+      "lppd_lkpj_slot": "LPPD Ps.6 (komponen IPM) + Ps.7 Urusan 1.02 Kesehatan",
+      "dssd_urusan_code": "1.02",
+      "dssd_urusan_coverage": {
+        "urusan_code": "1.02",
+        "urusan_name": "URUSAN PEMERINTAHAN BIDANG KESEHATAN",
+        "total_indicators": 301,
+        "non_zero_filled": 218,
+        "unique_subkegiatan": 324
+      },
+      "dssd_supporting_indicators": [
+        {
+          "kode": "1.02.000119",
+          "urai": "orang terduga menderita tuberkulosis yang mendapatkan pelayanan",
+          "tags": [
+            "SPM",
+            "RPJMN"
+          ],
+          "subkegiatan_count": 3,
+          "latest_values": {
+            "2020": "3323",
+            "2021": "3323",
+            "2022": "3323",
+            "2023": "3323",
+            "2024": "4488",
+            "2025": "4743"
+          }
+        },
+        {
+          "kode": "1.02.000265",
+          "urai": "penduduk mendapatkan Jaminan Kesehatan Masyarakat",
+          "tags": [
+            "SPM",
+            "Stunting"
+          ],
+          "subkegiatan_count": 2,
+          "latest_values": {
+            "2020": "248993",
+            "2021": "248993",
+            "2022": "248993",
+            "2023": "248993",
+            "2024": "256723",
+            "2025": "310191"
+          }
+        }
+      ],
+      "ckan_organizations": [
+        "dinas-kesehatan-pengendalian-penduduk-dan-keluarga-berencana",
+        "rsud-dr-rubini"
+      ],
+      "primary_data_source": "BPS WebAPI 6104 + Dinkes-PPKB/RSUD",
+      "dossier_file": "../dosier-indikator/09-usia-harapan-hidup-uhh.md"
+    },
+    {
+      "rpjmd_id": "rpjmd.10",
+      "misi": 2,
+      "indicator_name": "Prevalensi Stunting (pendek dan sangat pendek)",
+      "unit": "%",
+      "targets": {
+        "2025": "18.8",
+        "2026": "17.5",
+        "2027": "16.3",
+        "2028": "15.2",
+        "2029": "14.2",
+        "2030": "14.0"
+      },
+      "priority_wave1_dossier": true,
+      "rkpd_renja_slot": "Form 4 Outcome Prioritas Kesehatan/Gizi + Renja Dinkes-PPKB",
+      "lppd_lkpj_slot": "LPPD Ps.7 Urusan 1.02 (SPM & Tag Stunting: 120 ind. DSSD) + LKPJ",
+      "dssd_urusan_code": "1.02",
+      "dssd_urusan_coverage": {
+        "urusan_code": "1.02",
+        "urusan_name": "URUSAN PEMERINTAHAN BIDANG KESEHATAN",
+        "total_indicators": 301,
+        "non_zero_filled": 218,
+        "unique_subkegiatan": 324
+      },
+      "dssd_supporting_indicators": [
+        {
+          "kode": "1.02.000265",
+          "urai": "penduduk mendapatkan Jaminan Kesehatan Masyarakat",
+          "tags": [
+            "SPM",
+            "Stunting"
+          ],
+          "subkegiatan_count": 2,
+          "latest_values": {
+            "2020": "248993",
+            "2021": "248993",
+            "2022": "248993",
+            "2023": "248993",
+            "2024": "256723",
+            "2025": "310191"
+          }
+        },
+        {
+          "kode": "1.02.000014",
+          "urai": "Balita",
+          "tags": [
+            "SPM"
+          ],
+          "subkegiatan_count": 1,
+          "latest_values": {
+            "2020": "15386",
+            "2021": "15386",
+            "2022": "15386",
+            "2023": "15386",
+            "2024": "20222",
+            "2025": "27812"
+          }
+        },
+        {
+          "kode": "2.14.000038",
+          "urai": "Kampung KB yang melaksanakan pengelolaan Program KKBPK (Bangga Kencana)",
+          "tags": [
+            "SDGs",
+            "Stunting"
+          ],
+          "subkegiatan_count": 8,
+          "latest_values": {
+            "2020": "18",
+            "2021": "18",
+            "2022": "18",
+            "2023": "18",
+            "2024": "18",
+            "2025": "67"
+          }
+        }
+      ],
+      "ckan_organizations": [
+        "dinas-kesehatan-pengendalian-penduduk-dan-keluarga-berencana",
+        "dinsospppapmpemdes"
+      ],
+      "primary_data_source": "SSGI/SKI Kemenkes + e-PPGBM Dinkes-PPKB (SDSN 10410162)",
+      "dossier_file": "../dosier-indikator/10-prevalensi-stunting-pendek-dan-sangat-pendek.md"
+    },
+    {
+      "rpjmd_id": "rpjmd.11",
+      "misi": 2,
+      "indicator_name": "Rata-Rata Lama Sekolah",
+      "unit": "Tahun",
+      "targets": {
+        "2025": "7.41",
+        "2026": "7.50",
+        "2027": "7.59",
+        "2028": "7.69",
+        "2029": "7.78",
+        "2030": "7.88"
+      },
+      "priority_wave1_dossier": false,
+      "rkpd_renja_slot": "Form 3 Komponen IPM/IMM + Form 4 Urusan 1.01 Pendidikan",
+      "lppd_lkpj_slot": "LPPD Ps.6 (komponen IPM) + Ps.7 Urusan 1.01 (SPM Pendidikan)",
+      "dssd_urusan_code": "1.01",
+      "dssd_urusan_coverage": {
+        "urusan_code": "1.01",
+        "urusan_name": "URUSAN PEMERINTAHAN BIDANG PENDIDIKAN",
+        "total_indicators": 846,
+        "non_zero_filled": 502,
+        "unique_subkegiatan": 944
+      },
+      "dssd_supporting_indicators": [],
+      "ckan_organizations": [
+        "dinas-pendidikan-pemuda-olahraga-dan-pariwisata"
+      ],
+      "primary_data_source": "BPS Susenas (WebAPI 6104) + Disdikporapar",
+      "dossier_file": "../dosier-indikator/11-rata-rata-lama-sekolah.md"
+    },
+    {
+      "rpjmd_id": "rpjmd.12",
+      "misi": 2,
+      "indicator_name": "Harapan Lama Sekolah",
+      "unit": "Tahun",
+      "targets": {
+        "2025": "13.15",
+        "2026": "13.24",
+        "2027": "13.32",
+        "2028": "13.41",
+        "2029": "13.50",
+        "2030": "13.59"
+      },
+      "priority_wave1_dossier": false,
+      "rkpd_renja_slot": "Form 3 Komponen IPM/IMM + Form 4 Urusan 1.01 Pendidikan",
+      "lppd_lkpj_slot": "LPPD Ps.6 (komponen IPM) + Ps.7 Urusan 1.01 (SPM Pendidikan)",
+      "dssd_urusan_code": "1.01",
+      "dssd_urusan_coverage": {
+        "urusan_code": "1.01",
+        "urusan_name": "URUSAN PEMERINTAHAN BIDANG PENDIDIKAN",
+        "total_indicators": 846,
+        "non_zero_filled": 502,
+        "unique_subkegiatan": 944
+      },
+      "dssd_supporting_indicators": [],
+      "ckan_organizations": [
+        "dinas-pendidikan-pemuda-olahraga-dan-pariwisata"
+      ],
+      "primary_data_source": "BPS Susenas (WebAPI 6104) + Disdikporapar",
+      "dossier_file": "../dosier-indikator/12-harapan-lama-sekolah.md"
+    },
+    {
+      "rpjmd_id": "rpjmd.13",
+      "misi": 2,
+      "indicator_name": "Indeks pembangunan literasi masyarakat",
+      "unit": "Indeks",
+      "targets": {
+        "2025": "81.08",
+        "2026": "81.5",
+        "2027": "81.7",
+        "2028": "82.0",
+        "2029": "82.2",
+        "2030": "82.5"
+      },
+      "priority_wave1_dossier": false,
+      "rkpd_renja_slot": "Form 4 Outcome Urusan 2.23 Perpustakaan / Renja Dispusip",
+      "lppd_lkpj_slot": "LPPD Ps.7 Urusan 2.23 (Tag IPLM: 77 ind. DSSD)",
+      "dssd_urusan_code": "2.23",
+      "dssd_urusan_coverage": {
+        "urusan_code": "2.23",
+        "urusan_name": "URUSAN PEMERINTAHAN BIDANG PERPUSTAKAAN",
+        "total_indicators": 88,
+        "non_zero_filled": 26,
+        "unique_subkegiatan": 66
+      },
+      "dssd_supporting_indicators": [
+        {
+          "kode": "2.23.000095",
+          "urai": "Perpustakaan Umum kewenangan Kabupaten/Kota",
+          "tags": [
+            "IPLM"
+          ],
+          "subkegiatan_count": 11,
+          "latest_values": {
+            "2020": "1",
+            "2021": "1",
+            "2022": "1",
+            "2023": "1",
+            "2024": "1",
+            "2025": "1"
+          }
+        },
+        {
+          "kode": "2.23.000098",
+          "urai": "Perpustakaan Khusus kewenangan Kabupaten/kota",
+          "tags": [
+            "IPLM"
+          ],
+          "subkegiatan_count": 11,
+          "latest_values": {
+            "2020": "32",
+            "2021": "32",
+            "2022": "32",
+            "2023": "32",
+            "2024": "32",
+            "2025": "32"
+          }
+        },
+        {
+          "kode": "2.23.000101",
+          "urai": "Perpustakaan Kecamatan",
+          "tags": [
+            "IPLM"
+          ],
+          "subkegiatan_count": 9,
+          "latest_values": {
+            "2020": "9",
+            "2021": "9",
+            "2022": "9",
+            "2023": "9",
+            "2024": "8",
+            "2025": "9"
+          }
+        }
+      ],
+      "ckan_organizations": [
+        "dinas-perpustakaan-dan-kearsipan"
+      ],
+      "primary_data_source": "Perpusnas + Dispusip (DSSD 2.23)",
+      "dossier_file": "../dosier-indikator/13-indeks-pembangunan-literasi-masyarakat.md"
+    },
+    {
+      "rpjmd_id": "rpjmd.14",
+      "misi": 2,
+      "indicator_name": "Indeks pembangunan keluarga",
+      "unit": "Angka",
+      "targets": {
+        "2025": "58",
+        "2026": "61",
+        "2027": "63",
+        "2028": "65",
+        "2029": "68",
+        "2030": "71"
+      },
+      "priority_wave1_dossier": false,
+      "rkpd_renja_slot": "Form 4 Outcome Urusan 2.14 PP&KB / Renja Dinkes-PPKB",
+      "lppd_lkpj_slot": "LPPD Ps.7 Urusan 2.14 (iBangga / SDGs)",
+      "dssd_urusan_code": "2.14",
+      "dssd_urusan_coverage": {
+        "urusan_code": "2.14",
+        "urusan_name": "URUSAN PEMERINTAHAN BIDANG PENGENDALIAN PENDUDUK DAN KELUARGA BERENCANA",
+        "total_indicators": 119,
+        "non_zero_filled": 69,
+        "unique_subkegiatan": 240
+      },
+      "dssd_supporting_indicators": [
+        {
+          "kode": "2.14.000038",
+          "urai": "Kampung KB yang melaksanakan pengelolaan Program KKBPK (Bangga Kencana)",
+          "tags": [
+            "SDGs",
+            "Stunting"
+          ],
+          "subkegiatan_count": 8,
+          "latest_values": {
+            "2020": "18",
+            "2021": "18",
+            "2022": "18",
+            "2023": "18",
+            "2024": "18",
+            "2025": "67"
+          }
+        },
+        {
+          "kode": "2.14.000056",
+          "urai": "Materi IPK (iBangga) yang telah tersedia dan dikembangkan",
+          "tags": [
+            "SDGs"
+          ],
+          "subkegiatan_count": 2,
+          "latest_values": {
+            "2020": "1",
+            "2021": "1",
+            "2022": "1",
+            "2023": "1",
+            "2024": "9",
+            "2025": "9"
+          }
+        },
+        {
+          "kode": "2.14.000070",
+          "urai": "Orang yang telah menerima sosialisasi Indeks Pembangunan Keluarga (iBangga)",
+          "tags": [
+            "SDGs"
+          ],
+          "subkegiatan_count": 2,
+          "latest_values": {
+            "2020": "1",
+            "2021": "1",
+            "2022": "1",
+            "2023": "1",
+            "2024": "786",
+            "2025": "9"
+          }
+        }
+      ],
+      "ckan_organizations": [
+        "dinas-kesehatan-pengendalian-penduduk-dan-keluarga-berencana"
+      ],
+      "primary_data_source": "BKKBN (iBangga) + Dinkes-PPKB",
+      "dossier_file": "../dosier-indikator/14-indeks-pembangunan-keluarga.md"
+    },
+    {
+      "rpjmd_id": "rpjmd.15",
+      "misi": 2,
+      "indicator_name": "Indeks Pembangunan Gender",
+      "unit": "%",
+      "targets": {
+        "2025": "89.61",
+        "2026": "89.91",
+        "2027": "90.21",
+        "2028": "90.51",
+        "2029": "90.82",
+        "2030": "91.13"
+      },
+      "priority_wave1_dossier": false,
+      "rkpd_renja_slot": "Form 4 Outcome Urusan 2.08 PPPA / Renja Dinsos P3APMPD",
+      "lppd_lkpj_slot": "LPPD Ps.7 Urusan 2.08 + LKPJ Ps.16",
+      "dssd_urusan_code": "2.08",
+      "dssd_urusan_coverage": {
+        "urusan_code": "2.08",
+        "urusan_name": "URUSAN PEMERINTAHAN BIDANG PEMBERDAYAAN PEREMPUAN DAN PERLINDUNGAN ANAK",
+        "total_indicators": 74,
+        "non_zero_filled": 11,
+        "unique_subkegiatan": 351
+      },
+      "dssd_supporting_indicators": [],
+      "ckan_organizations": [
+        "dinsospppapmpemdes"
+      ],
+      "primary_data_source": "BPS WebAPI 6104 + KemenPPPA + Dinsos P3APMPD",
+      "dossier_file": "../dosier-indikator/15-indeks-pembangunan-gender.md"
+    },
+    {
+      "rpjmd_id": "rpjmd.16",
+      "misi": 3,
+      "indicator_name": "Indeks Infrastruktur",
+      "unit": "Angka",
+      "targets": {
+        "2025": "81.47",
+        "2026": "83.62",
+        "2027": "85.77",
+        "2028": "87.92",
+        "2029": "90.07",
+        "2030": "92.21"
+      },
+      "priority_wave1_dossier": false,
+      "rkpd_renja_slot": "Form 4 Outcome Urusan 1.03 PUPR / Renja DPUPR & Bapperida",
+      "lppd_lkpj_slot": "LPPD Ps.7 Urusan 1.03 (SPM Air Minum/Sanitasi/Jalan) + LKPJ",
+      "dssd_urusan_code": "1.03",
+      "dssd_urusan_coverage": {
+        "urusan_code": "1.03",
+        "urusan_name": "URUSAN PEMERINTAHAN BIDANG PEKERJAAN UMUM DAN PENATAAN RUANG",
+        "total_indicators": 699,
+        "non_zero_filled": 134,
+        "unique_subkegiatan": 701
+      },
+      "dssd_supporting_indicators": [
+        {
+          "kode": "1.03.910254",
+          "urai": "Sambungan Rumah/Sub-sistem pelayanan Air Limbah Domestik",
+          "tags": [
+            "SPM",
+            "SDGs",
+            "Stunting"
+          ],
+          "subkegiatan_count": 17,
+          "latest_values": {
+            "2020": "400",
+            "2021": "400",
+            "2022": "400",
+            "2023": "400",
+            "2024": "825"
+          }
+        },
+        {
+          "kode": "1.03.000558",
+          "urai": "Jumlah Sistem Penyediaan Air Minum (SPAM)",
+          "tags": [
+            "SPM",
+            "SDGs",
+            "Stunting"
+          ],
+          "subkegiatan_count": 9,
+          "latest_values": {
+            "2020": "5",
+            "2021": "5",
+            "2022": "5",
+            "2023": "5",
+            "2024": "1"
+          }
+        }
+      ],
+      "ckan_organizations": [
+        "dinas-pekerjaan-umum-dan-penataan-ruang",
+        "badan-perencanaan-pembangunan-daerah"
+      ],
+      "primary_data_source": "DPUPR + Bapperida (Komposit Daerah)",
+      "dossier_file": "../dosier-indikator/16-indeks-infrastruktur.md"
+    },
+    {
+      "rpjmd_id": "rpjmd.17",
+      "misi": 3,
+      "indicator_name": "Persentase jalan mantap",
+      "unit": "%",
+      "targets": {
+        "2025": "41.9",
+        "2026": "43.74",
+        "2027": "45.23",
+        "2028": "46.26",
+        "2029": "47.29",
+        "2030": "48.32"
+      },
+      "priority_wave1_dossier": false,
+      "rkpd_renja_slot": "Form 4 Outcome Urusan 1.03 PUPR / Renja DPUPR",
+      "lppd_lkpj_slot": "LPPD Ps.7 Urusan 1.03 + LKPJ Ps.16",
+      "dssd_urusan_code": "1.03",
+      "dssd_urusan_coverage": {
+        "urusan_code": "1.03",
+        "urusan_name": "URUSAN PEMERINTAHAN BIDANG PEKERJAAN UMUM DAN PENATAAN RUANG",
+        "total_indicators": 699,
+        "non_zero_filled": 134,
+        "unique_subkegiatan": 701
+      },
+      "dssd_supporting_indicators": [
+        {
+          "kode": "1.03.000107",
+          "urai": "Dokumen Pelaporan Capaian SPM Air Minum",
+          "tags": [
+            "SPM",
+            "SDGs",
+            "Stunting"
+          ],
+          "subkegiatan_count": 5,
+          "latest_values": {
+            "2020": "1",
+            "2021": "1",
+            "2022": "1",
+            "2023": "1",
+            "2024": "1"
+          }
+        }
+      ],
+      "ckan_organizations": [
+        "dinas-pekerjaan-umum-dan-penataan-ruang"
+      ],
+      "primary_data_source": "DPUPR (SDSN 24410046, Bank Oneda)",
+      "dossier_file": "../dosier-indikator/17-persentase-jalan-mantap.md"
+    },
+    {
+      "rpjmd_id": "rpjmd.18",
+      "misi": 3,
+      "indicator_name": "Rasio Rumah Layak Huni",
+      "unit": "%",
+      "targets": {
+        "2025": "0.18663",
+        "2026": "0.18559",
+        "2027": "0.18488",
+        "2028": "0.18402",
+        "2029": "0.18409",
+        "2030": "0.18567"
+      },
+      "priority_wave1_dossier": false,
+      "rkpd_renja_slot": "Form 4 Outcome Urusan 1.04 Perkimtan / Renja Disperkimtan",
+      "lppd_lkpj_slot": "LPPD Ps.7 Urusan 1.04 (SPM Perumahan) + LKPJ",
+      "dssd_urusan_code": "1.04",
+      "dssd_urusan_coverage": {
+        "urusan_code": "1.04",
+        "urusan_name": "URUSAN PEMERINTAHAN BIDANG PERUMAHAN DAN KAWASAN PERMUKIMAN",
+        "total_indicators": 272,
+        "non_zero_filled": 23,
+        "unique_subkegiatan": 142
+      },
+      "dssd_supporting_indicators": [
+        {
+          "kode": "1.04.000154",
+          "urai": "Rumah bagi Korban bencana kabupaten/kota yang terbangun",
+          "tags": [
+            "SPM"
+          ],
+          "subkegiatan_count": 1,
+          "latest_values": {}
+        },
+        {
+          "kode": "1.04.000168",
+          "urai": "Rumah Korban Bencana Kabupaten/Kota yang Terehabilitasi",
+          "tags": [
+            "SPM"
+          ],
+          "subkegiatan_count": 1,
+          "latest_values": {
+            "2021": "38",
+            "2022": "38",
+            "2023": "38",
+            "2024": "38"
+          }
+        },
+        {
+          "kode": "1.04.000318",
+          "urai": "Rumah Baru Layak Huni bagi Masyarakat yang Terdampak Relokasi Program Kabupaten/Kota yang Terbangun",
+          "tags": [
+            "SPM"
+          ],
+          "subkegiatan_count": 1,
+          "latest_values": {}
+        }
+      ],
+      "ckan_organizations": [
+        "dinas-perumahan-kawasan-permukiman-dan-pertanahan"
+      ],
+      "primary_data_source": "Disperkimtan (SDSN 10710076) + Susenas BPS",
+      "dossier_file": "../dosier-indikator/18-rasio-rumah-layak-huni.md"
+    },
+    {
+      "rpjmd_id": "rpjmd.19",
+      "misi": 3,
+      "indicator_name": "Indeks Kualitas Lingkungan Hidup",
+      "unit": "Indeks",
+      "targets": {
+        "2025": "73.74",
+        "2026": "73.88",
+        "2027": "74.01",
+        "2028": "74.14",
+        "2029": "74.28",
+        "2030": "74.41"
+      },
+      "priority_wave1_dossier": false,
+      "rkpd_renja_slot": "Form 4 Outcome Urusan 2.11 LH + Sasaran Nasional Permendagri 14/2026",
+      "lppd_lkpj_slot": "LPPD Ps.7 Urusan 2.11 + LKPJ Ps.16",
+      "dssd_urusan_code": "2.11",
+      "dssd_urusan_coverage": {
+        "urusan_code": "2.11",
+        "urusan_name": "URUSAN PEMERINTAHAN BIDANG LINGKUNGAN HIDUP",
+        "total_indicators": 339,
+        "non_zero_filled": 101,
+        "unique_subkegiatan": 235
+      },
+      "dssd_supporting_indicators": [
+        {
+          "kode": "2.11.000130",
+          "urai": "Nilai IKLH n-1",
+          "tags": [],
+          "subkegiatan_count": 2,
+          "latest_values": {
+            "2020": "65,41",
+            "2021": "65,41",
+            "2022": "65,41",
+            "2023": "65,41",
+            "2024": "67,98",
+            "2025": "67,30"
+          }
+        },
+        {
+          "kode": "2.11.000281",
+          "urai": "Tersusunnya dokumen IKLH",
+          "tags": [],
+          "subkegiatan_count": 2,
+          "latest_values": {}
+        },
+        {
+          "kode": "2.11.000004",
+          "urai": "Data Capaian IKLH Per tahun",
+          "tags": [],
+          "subkegiatan_count": 1,
+          "latest_values": {
+            "2020": "62,11",
+            "2021": "66,21",
+            "2022": "66,28",
+            "2023": "65,41",
+            "2024": "67,98",
+            "2025": "67,30"
+          }
+        }
+      ],
+      "ckan_organizations": [
+        "dinas-perhubungan-dan-lingkungan-hidup"
+      ],
+      "primary_data_source": "KLHK + Dishub-LH (DSSD 2.11.000130)",
+      "dossier_file": "../dosier-indikator/19-indeks-kualitas-lingkungan-hidup.md"
+    },
+    {
+      "rpjmd_id": "rpjmd.20",
+      "misi": 3,
+      "indicator_name": "Indeks Ketahanan Daerah",
+      "unit": "Angka",
+      "targets": {
+        "2025": "0.46",
+        "2026": "0.5",
+        "2027": "0.57",
+        "2028": "0.65",
+        "2029": "0.75",
+        "2030": "0.8"
+      },
+      "priority_wave1_dossier": false,
+      "rkpd_renja_slot": "Form 4 Outcome Urusan 1.05 Trantibum/Bencana / Renja BPBD",
+      "lppd_lkpj_slot": "LPPD Ps.7 Urusan 1.05 (SPM Sub-urusan Bencana) + LKPJ",
+      "dssd_urusan_code": "1.05",
+      "dssd_urusan_coverage": {
+        "urusan_code": "1.05",
+        "urusan_name": "URUSAN PEMERINTAHAN BIDANGKETENTERAMAN DAN KETERTIBAN UMUM SERTA PERLINDUNGAN MASYARAKAT",
+        "total_indicators": 386,
+        "non_zero_filled": 90,
+        "unique_subkegiatan": 302
+      },
+      "dssd_supporting_indicators": [
+        {
+          "kode": "1.05.000091",
+          "urai": "Dokumen Tata Kelola Kelembagaan Bencana Daerah",
+          "tags": [],
+          "subkegiatan_count": 3,
+          "latest_values": {
+            "2024": "1"
+          }
+        },
+        {
+          "kode": "1.05.000208",
+          "urai": "Laporan Pelaksanaan Aktivasi Sistem Komando Penanganan Darurat Bencana",
+          "tags": [],
+          "subkegiatan_count": 4,
+          "latest_values": {
+            "2025": "2"
+          }
+        }
+      ],
+      "ckan_organizations": [
+        "badan-penanggulangan-bencana-daerah"
+      ],
+      "primary_data_source": "BNPB + BPBD (SDSN 31010045)",
+      "dossier_file": "../dosier-indikator/20-indeks-ketahanan-daerah.md"
+    },
+    {
+      "rpjmd_id": "rpjmd.21",
+      "misi": 4,
+      "indicator_name": "Pertumbuhan Ekonomi",
+      "unit": "%",
+      "targets": {
+        "2025": "6.65-6.87",
+        "2026": "6.70-7.08",
+        "2027": "6.80-7.20",
+        "2028": "6.90-7.50",
+        "2029": "7.10-8.00",
+        "2030": "7.25-8.25"
+      },
+      "priority_wave1_dossier": true,
+      "rkpd_renja_slot": "Form 3 Makro Permendagri 14/2026 Baris 1 ('Laju Pertumbuhan Ekonomi (%)')",
+      "lppd_lkpj_slot": "LPPD Ps.5(a) & Ps.6 WAJIB MAKRO ('pertumbuhan ekonomi') + LKPJ",
+      "dssd_urusan_code": "5.01",
+      "dssd_urusan_coverage": {
+        "urusan_code": "5.01",
+        "urusan_name": "PERENCANAAN",
+        "total_indicators": 64,
+        "non_zero_filled": 57,
+        "unique_subkegiatan": 81
+      },
+      "dssd_supporting_indicators": [],
+      "ckan_organizations": [
+        "badan-perencanaan-pembangunan-daerah"
+      ],
+      "primary_data_source": "BPS PDRB 6104 (utama; tidak tersedia di DSSD) + Bapperida",
+      "dossier_file": "../dosier-indikator/21-pertumbuhan-ekonomi.md"
+    },
+    {
+      "rpjmd_id": "rpjmd.22",
+      "misi": 4,
+      "indicator_name": "Rasio Gini",
+      "unit": "Indeks",
+      "targets": {
+        "2025": "0.2471",
+        "2026": "0.2385",
+        "2027": "0.2298",
+        "2028": "0.2212",
+        "2029": "0.2124",
+        "2030": "0.2038"
+      },
+      "priority_wave1_dossier": true,
+      "rkpd_renja_slot": "Form 3 Makro Permendagri 14/2026 Baris 4 ('Rasio Gini')",
+      "lppd_lkpj_slot": "LPPD Ps.5(a) & Ps.6 WAJIB MAKRO ('ketimpangan pendapatan') + LKPJ",
+      "dssd_urusan_code": "5.01",
+      "dssd_urusan_coverage": {
+        "urusan_code": "5.01",
+        "urusan_name": "PERENCANAAN",
+        "total_indicators": 64,
+        "non_zero_filled": 57,
+        "unique_subkegiatan": 81
+      },
+      "dssd_supporting_indicators": [],
+      "ckan_organizations": [
+        "badan-perencanaan-pembangunan-daerah"
+      ],
+      "primary_data_source": "BPS Susenas 6104 (utama; tidak tersedia di DSSD)",
+      "dossier_file": "../dosier-indikator/22-rasio-gini.md"
+    },
+    {
+      "rpjmd_id": "rpjmd.23",
+      "misi": 4,
+      "indicator_name": "Produk Domestik Regional Bruto per Kapita",
+      "unit": "Rp Juta",
+      "targets": {
+        "2025": "42.48",
+        "2026": "47.66",
+        "2027": "48.46",
+        "2028": "51.58",
+        "2029": "55.02",
+        "2030": "59.10"
+      },
+      "priority_wave1_dossier": false,
+      "rkpd_renja_slot": "Form 3 Lampiran Makro / Narasi Bab II RKPD Permendagri 86/2017",
+      "lppd_lkpj_slot": "LPPD Ps.5(a) & Ps.6 WAJIB MAKRO ('pendapatan per kapita') + LKPJ",
+      "dssd_urusan_code": "5.01",
+      "dssd_urusan_coverage": {
+        "urusan_code": "5.01",
+        "urusan_name": "PERENCANAAN",
+        "total_indicators": 64,
+        "non_zero_filled": 57,
+        "unique_subkegiatan": 81
+      },
+      "dssd_supporting_indicators": [],
+      "ckan_organizations": [
+        "badan-perencanaan-pembangunan-daerah"
+      ],
+      "primary_data_source": "BPS PDRB 6104 (utama; tidak tersedia di DSSD)",
+      "dossier_file": "../dosier-indikator/23-produk-domestik-regional-bruto-per-kapita.md"
+    },
+    {
+      "rpjmd_id": "rpjmd.24",
+      "misi": 4,
+      "indicator_name": "Realisasi investasi PMA/PMDN",
+      "unit": "triliun rupiah",
+      "targets": {
+        "2025": "4.88",
+        "2026": "4.91",
+        "2027": "4.93",
+        "2028": "4.96",
+        "2029": "4.99",
+        "2030": "5.02"
+      },
+      "priority_wave1_dossier": false,
+      "rkpd_renja_slot": "Form 4 Outcome Urusan 2.18 Penanaman Modal / Renja DPMPTSPKUKM",
+      "lppd_lkpj_slot": "LPPD Ps.7 Urusan 2.18 & 2.17 (Tag LPPD: 2.18.000004, 2.17.000055)",
+      "dssd_urusan_code": "2.18",
+      "dssd_urusan_coverage": {
+        "urusan_code": "2.18",
+        "urusan_name": "URUSAN PEMERINTAHAN BIDANG PENANAMAN MODAL",
+        "total_indicators": 40,
+        "non_zero_filled": 12,
+        "unique_subkegiatan": 77
+      },
+      "dssd_supporting_indicators": [
+        {
+          "kode": "2.18.000004",
+          "urai": "Data Perizinan Berbasis Sistem Elektronik;",
+          "tags": [
+            "LPPD",
+            "RPJMN"
+          ],
+          "subkegiatan_count": 11,
+          "latest_values": {
+            "2023": "10028",
+            "2024": "4083",
+            "2025": "2799"
+          }
+        },
+        {
+          "kode": "2.18.000030",
+          "urai": "Rencana Minat Investasi di dalam negeri;",
+          "tags": [
+            "LPPD",
+            "RPJMN"
+          ],
+          "subkegiatan_count": 7,
+          "latest_values": {}
+        },
+        {
+          "kode": "2.17.000055",
+          "urai": "Usaha Mikro Yang Telah Mendapatkan Perizinan",
+          "tags": [
+            "LPPD",
+            "RPJMN"
+          ],
+          "subkegiatan_count": 1,
+          "latest_values": {
+            "2023": "8200",
+            "2024": "13.190",
+            "2025": "10.093"
+          }
+        }
+      ],
+      "ckan_organizations": [
+        "dinas-penanaman-modal-koperasi-ukm-dan-pelayanan-terpadu-satu-pintu"
+      ],
+      "primary_data_source": "BKPM/OSS + DPMPTSPKUKM (Lokus Emas 2028, SDSN 23010100)",
+      "dossier_file": "../dosier-indikator/24-realisasi-investasi-pma-pmdn.md"
+    },
+    {
+      "rpjmd_id": "rpjmd.25",
+      "misi": 4,
+      "indicator_name": "Tingkat Kemiskinan",
+      "unit": "%",
+      "targets": {
+        "2025": "4.80",
+        "2026": "4.77",
+        "2027": "4.74",
+        "2028": "4.71",
+        "2029": "4.68",
+        "2030": "4.65"
+      },
+      "priority_wave1_dossier": true,
+      "rkpd_renja_slot": "Form 3 Makro Permendagri 14/2026 Baris 2 ('Tingkat Kemiskinan (%)')",
+      "lppd_lkpj_slot": "LPPD Ps.5(a) & Ps.6 WAJIB MAKRO ('angka kemiskinan') + LKPJ",
+      "dssd_urusan_code": "1.06",
+      "dssd_urusan_coverage": {
+        "urusan_code": "1.06",
+        "urusan_name": "URUSAN PEMERINTAHAN BIDANG SOSIAL",
+        "total_indicators": 230,
+        "non_zero_filled": 96,
+        "unique_subkegiatan": 251
+      },
+      "dssd_supporting_indicators": [],
+      "ckan_organizations": [
+        "dinsospppapmpemdes",
+        "badan-perencanaan-pembangunan-daerah"
+      ],
+      "primary_data_source": "BPS Susenas 6104 (utama; tidak di DSSD) + DTSEN (Enklave) + Dinsos",
+      "dossier_file": "../dosier-indikator/25-tingkat-kemiskinan.md"
+    },
+    {
+      "rpjmd_id": "rpjmd.26",
+      "misi": 4,
+      "indicator_name": "Tingkat Pengangguran Terbuka",
+      "unit": "%",
+      "targets": {
+        "2025": "6.57",
+        "2026": "6.42",
+        "2027": "6.40",
+        "2028": "6.37",
+        "2029": "6.26",
+        "2030": "6.16"
+      },
+      "priority_wave1_dossier": true,
+      "rkpd_renja_slot": "Form 3 Makro Permendagri 14/2026 Baris 3 ('Tingkat Pengangguran Terbuka (%)')",
+      "lppd_lkpj_slot": "LPPD Ps.5(a) & Ps.6 WAJIB MAKRO ('angka pengangguran') + LKPJ",
+      "dssd_urusan_code": "2.07",
+      "dssd_urusan_coverage": {
+        "urusan_code": "2.07",
+        "urusan_name": "URUSAN PEMERINTAHAN BIDANG TENAGA KERJA",
+        "total_indicators": 61,
+        "non_zero_filled": 44,
+        "unique_subkegiatan": 86
+      },
+      "dssd_supporting_indicators": [
+        {
+          "kode": "2.07.000056",
+          "urai": "Pencari Kerja",
+          "tags": [
+            "Kondisi Daerah",
+            "Indikator",
+            "RPJMN"
+          ],
+          "subkegiatan_count": 7,
+          "latest_values": {
+            "2023": "1042",
+            "2024": "2458",
+            "2025": "1125"
+          }
+        },
+        {
+          "kode": "2.07.000057",
+          "urai": "Pencari kerja ditempatkan",
+          "tags": [
+            "Kondisi Daerah",
+            "Indikator",
+            "RPJMN"
+          ],
+          "subkegiatan_count": 5,
+          "latest_values": {
+            "2023": "693",
+            "2024": "655",
+            "2025": "391"
+          }
+        },
+        {
+          "kode": "2.07.000046",
+          "urai": "Lulusan pelatihan pemerintah",
+          "tags": [
+            "Kondisi Daerah",
+            "Indikator",
+            "RPJMN"
+          ],
+          "subkegiatan_count": 7,
+          "latest_values": {
+            "2023": "384",
+            "2024": "110",
+            "2025": "128"
+          }
+        }
+      ],
+      "ckan_organizations": [
+        "dinas-perindustrian-perdagangan-dan-tenaga-kerja"
+      ],
+      "primary_data_source": "BPS Sakernas 6104 (utama; wajib cek RSE) + Disperindagnaker (DSSD 2.07)",
+      "dossier_file": "../dosier-indikator/26-tingkat-pengangguran-terbuka.md"
+    }
+  ]
+}
