@@ -21,7 +21,7 @@ from lib.calm_diagram_safety import audit_calm_diagram_safety
 from lib.evidence_audit import audit_evidence_files
 from lib.facts_audit import audit_facts
 from lib.guard_registry import BEGIN, END, audit_guard_registry, render_table, sync_policy_doc
-from lib.skill_mirror import audit_skill_mirror, sync_skill_mirror
+from lib.skill_mirror import audit_agent_skills_spec, audit_skill_mirror, sync_skill_mirror
 from test_check_repo_drift import _seed_minimal_valid_repo, seed_calendar
 
 
@@ -319,6 +319,26 @@ class SkillMirrorTest(unittest.TestCase):
             self.assertEqual(len(audit_skill_mirror(root)["errors"]), 2)
             sync_skill_mirror(root)
             self.assertEqual(audit_skill_mirror(root)["errors"], [])
+
+    def test_agent_skills_open_standard_spec_validation(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ok_dir = root / ".agents/skills/my-skill"
+            ok_dir.mkdir(parents=True)
+            (ok_dir / "SKILL.md").write_text(
+                "---\nname: my-skill\ndescription: >-\n  Valid multiline description.\n---\n# Ok\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(audit_agent_skills_spec(root), [])
+
+            bad_dir = root / ".agents/skills/bad-skill"
+            bad_dir.mkdir(parents=True)
+            (bad_dir / "SKILL.md").write_text(
+                "---\nname: wrong-name\ndescription: \"\"\n---\n# Bad\n",
+                encoding="utf-8",
+            )
+            errs = audit_agent_skills_spec(root)
+            self.assertEqual(len(errs), 2)
 
 
 class UpcomingTest(unittest.TestCase):

@@ -1,0 +1,111 @@
+name: Repository Governance, CALM, & Rust PostgreSQL Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  governance-gate:
+    name: Validate CALM Model, Docs, Roadmap, Agent Skills & Portability
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Run governance unit tests
+        run: bun run check:governance:test
+
+      - name: Run slice unit tests
+        run: bun test
+
+      - name: Check indicator dossiers are fresh
+        run: bun run dossier:check
+
+      - name: Check deck model and presentation are fresh
+        run: bun run deck:check && bun run deck:html-check
+
+      - name: Run FINOS CALM (As-Is + To-Be L1/L2 + Timeline) and anti-drift checks
+        run: bun run calm:validate:all && bun run check:all
+
+  rust-postgres-gate:
+    name: Rust Workspace Tests & Live PostgreSQL 16 (JSONB + GIN + laravel-rust)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: sin_ci
+          POSTGRES_USER: sin_app
+          POSTGRES_PASSWORD: sin_ci_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U sin_app -d sin_ci"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      DATABASE_URL: postgres://sin_app:sin_ci_password@127.0.0.1:5432/sin_ci
+      TEST_DATABASE_URL: postgres://sin_app:sin_ci_password@127.0.0.1:5432/sin_ci
+      SIN_DATABASE_URL: postgres://sin_app:sin_ci_password@127.0.0.1:5432/sin_ci
+      DB_CONNECTION: postgres
+      CARGO_TERM_COLOR: always
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Run full Rust workspace test suite against PostgreSQL 16
+        run: cargo test --workspace
+
+      - name: Build CLI and Server binaries & verify migrations + offline CLI
+        run: |
+          cargo build --bins
+          target/debug/sin-server migrate --force
+          target/debug/sin --local todo --executor agent --ready --json > /dev/null
+          target/debug/sin ingest snapshot --dry-run --json > /dev/null
+
+  diagrams-gate:
+    name: CALM docs and SVG diagrams match the model
+    runs-on: ubuntu-latest
+    # Needs a browser. Not yet proven green on CI, so it reports without blocking until its first green run.
+    continue-on-error: true
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Check exported diagrams against the model
+        run: bun run check:diagrams

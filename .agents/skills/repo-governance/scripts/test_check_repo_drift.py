@@ -32,7 +32,10 @@ def _seed_minimal_valid_repo(root: Path) -> None:
         encoding="utf-8",
     )
     (root / ".agents" / "skills" / "repo-governance").mkdir(parents=True)
-    (root / ".agents" / "skills" / "repo-governance" / "SKILL.md").write_text("# Skill\n", encoding="utf-8")
+    (root / ".agents" / "skills" / "repo-governance" / "SKILL.md").write_text(
+        "---\nname: repo-governance\ndescription: Governance fixture skill.\n---\n# Skill\n",
+        encoding="utf-8",
+    )
 
     (root / "architecture" / "as-is").mkdir(parents=True)
     (root / "architecture" / "as-is" / "ssn-sdi-mempawah-as-is.architecture.json").write_text("{}", encoding="utf-8")

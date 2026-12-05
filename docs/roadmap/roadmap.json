@@ -5,8 +5,8 @@
   "source_policy": "Single Source of Truth terstruktur untuk sin-core, sin-cli (Agent-Ready CLI), dan sin-server (laravel/rust-framework); diselaraskan dengan docs/roadmap/phases/*.md dan kalender-tenggat.json.",
   "summary": {
     "total_items": 103,
-    "done": 24,
-    "todo": 71,
+    "done": 26,
+    "todo": 69,
     "deferred": 8,
     "by_executor": {
       "human_only": 22,
@@ -328,7 +328,7 @@
         "P7"
       ],
       "gate": null,
-      "title": "Schema Profiling* 3.915 Berkas Aktual Bank Oneda",
+      "title": "Schema Profiling 3.915 Berkas Aktual Bank Oneda",
       "description": "Schema Profiling* 3.915 Berkas Aktual Bank Oneda:** Unduh sampel representatif berkas XLSX/CSV (prioritas 5 OPD: `Dinkes-PPKB`, `Distan KPKP`, `RSUD dr. Rubini`, `DPMPTSPKUKM`, `BPKAD`) untuk memetakan variasi header bertingkat, sel tergabung (merged cells), pemisah ribuan, dan kolom wilayah.",
       "next_actions": [
         "Profilkan sampel CSV/XLSX 5 OPD prioritas Bank Oneda (BPKAD, DPMPTSP-UKM, Dinkes-PPKB, Distan KPKP, RSUD)"
@@ -681,7 +681,7 @@
         "P1"
       ],
       "gate": null,
-      "title": "(progres parsial `2026-12-04`",
+      "title": "Pemetaan 26 Target RPJMD ke Kolom RKPD/Renja dan Format Indikator LPPD",
       "description": "(progres parsial `2026-12-04`: `Perpres 29/2014` dan `Permendesa PDTT 21/2020` sudah diarsipkan serta masuk kalender. `Permendagri 114/2014` tidak ditemukan di BPK dan dipantau oleh pengawas regulasi.) Tersisa: petakan 26 target RPJMD ke kolom tabel RKPD/Renja dan format indikator LPPD agar lembar bahan memakai format yang dipakai OPD.",
       "next_actions": [
         "Petakan 26 target RPJMD ke kolom tabel RKPD/Renja dan format indikator LPPD"
@@ -1207,7 +1207,7 @@
       "title": "Ko-Adopsi Coding Agent Hub-and-Spoke (BPS ↔ Prakom & Statistisi Diskominfo)",
       "description": "Ko-Adopsi Coding Agent Hub-and-Spoke (BPS ↔ Prakom & Statistisi Diskominfo):** Susun playbook singkat pemakaian aman Coding Agent (`EA-02`, nol BNBA/PII ke LLM eksternal, cara menjalankan CLI `sin`, `deck:build`, `brief:tpid`, dan Agent Skills berstandar terbuka `.agents/skills/sin-cli` & `data-ingestor`) lalu uji langsung bersama fungsional Pranata Komputer & Statistisi Diskominfo (Walidata). Tujuannya menjadikan Coding Agent bahan bakar low-cost, high-impact lintas instansi tanpa membebani 23 OPD non-teknis dan memutus ketergantungan tunggal (`RISK-18`, `RISK-19`). Tunggangan: koordinasi rutin Walidata & Forum SDI.",
       "next_actions": [
-        "Uji langsung CLI sin, Agent Skills (.agents/skills/sin-cli & data-ingestor), dan deck bersama Prakom/Statistisi Diskominfo (nol BNBA/PII)"
+        "Bagian draf playbook selesai (`playbook-coding-agent-hub-and-spoke.md`); lanjutkan sesi demo & uji bersama Prakom/Statistisi Diskominfo (`sin config ping` + `--dry-run`)"
       ]
     },
     {
@@ -1216,7 +1216,7 @@
       "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
       "executor": "agent_only",
       "executor_label": "AGENT - Cepat",
-      "status": "todo",
+      "status": "done",
       "on_demand": false,
       "priority_tier": "P0-kritis",
       "human_roles": [],
@@ -1236,7 +1236,7 @@
       "title": "Paket Quick-Win Bukti Dukung 2026 untuk EPSS 2028 (5 Indikator Non-Analitik)",
       "description": "Paket Quick-Win Bukti Dukung 2026 untuk EPSS 2028 (5 Indikator Non-Analitik): Sebelum batas 31 Desember 2026**, bangkitkan draf siap koreksi (`<= 1` jam review) untuk 5 indikator EPSS berbasis dokumen/SOP: draf Rencana Aksi SDI 2027–2029 (`50301`), templat klausul aktualitas KAK (`20301`), templat Advance Release Calendar (`20302`), pakta netralitas metodologi (`40102`), dan SOP Quality Gate Walidata (`40103`), diprioritaskan bagi BPKAD, DPMPTSP-UKM, dan Diskominfo — sebagai bukti nyata low-cost, high-impact Coding Agent. Tunggangan: Forum SDI & persiapan pembinaan 2027.",
       "next_actions": [
-        "Bangkitkan draf Rencana Aksi SDI 2027-2029 (50301) dan 4 templat dokumen EPSS (20301, 20302, 40102, 40103) sebelum 31 Des 2026"
+        "Selesai 2026-12-05 (`paket-quick-win-2026/`); serahkan ke manusia (BPS/Bapperida/Diskominfo/BPKAD/DPMPTSP-UKM) untuk koreksi <= 1 jam sebelum 31 Des 2026"
       ]
     },
     {
@@ -1347,7 +1347,7 @@
       "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
       "executor": "agent_only",
       "executor_label": "AGENT - Cepat",
-      "status": "todo",
+      "status": "done",
       "on_demand": false,
       "priority_tier": "P2-terjadwal",
       "human_roles": [],
@@ -1359,7 +1359,7 @@
       "title": "Skema Kontrak Konteks Pakar (`expert-context.schema.json`) & GitHub Actions CI Gate",
       "description": "Skema Kontrak Konteks Pakar (`expert-context.schema.json`) & GitHub Actions CI Gate: (progres parsial `2026-12-05`: `.github/workflows/governance.yml` sudah aktif menjalankan `calm:validate`, uji anti-leak portabilitas, dan uji governance pada setiap PR) — tersisa penyusunan `expert-context.schema.json` untuk validasi berkas wawancara pakar lapangan.",
       "next_actions": [
-        "Eksekusi PH-0022C sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
+        "Selesai 2026-12-05 (`expert-context.schema.json`, validator `agentskills.io`, CI aktif di `.github/workflows/governance.yml`, & templat job Rust+PostgreSQL 16 di `docs/architecture/ci-rust-postgres-workflow.example.yml`)"
       ]
     },
     {

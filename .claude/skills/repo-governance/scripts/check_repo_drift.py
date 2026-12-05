@@ -47,7 +47,7 @@ def run_all_checks(root: Path, with_calm: bool = False, check_anchors: bool = Tr
         "facts": audit_facts(root),
         "evidence": audit_evidence_files(root),
         "guard_registry": audit_guard_registry(root),
-        "skill_mirror": audit_skill_mirror(root),
+        "skill_mirror": audit_skill_mirror(root, validate_spec=True),
     }
     errors: list[str] = []
     warnings: list[str] = []

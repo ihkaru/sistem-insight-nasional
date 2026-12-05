@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sistem-insight-nasional.local/schemas/expert-context.schema.json",
+  "title": "Kontrak Konteks Pakar Lapangan & Guardrail Metodologi (Sistem Insight Nasional)",
+  "description": "Skema wajib bagi berkas konteks pakar lapangan dan entri tabel `expert_contexts` PostgreSQL (`EA-02`, `EA-04`, `PH-0022C`). Memastikan setiap angka yang diolah Coding Agent terikat pada label bukti jujur, batas metodologi (RSE, break-in-series), peran penulis tanpa nama pribadi, dan bebas data individu BNBA/PII.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "context_id",
+    "topic",
+    "collector_entity_id",
+    "tier",
+    "evidence_label",
+    "author_role",
+    "recorded_at",
+    "summary",
+    "source_ref",
+    "privacy_attestation"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "context_id": {
+      "type": "string",
+      "pattern": "^ctx-[a-z0-9-]+$",
+      "description": "Pengenal unik catatan konteks pakar."
+    },
+    "topic": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 160,
+      "description": "Judul singkat isu metodologi, anomali lapangan, atau konteks kebijakan."
+    },
+    "indicator_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 2
+      },
+      "description": "Daftar indicator_id di database sentral PostgreSQL (mis. `bps.tpt`, `bps.miskin`) yang terpengaruh."
+    },
+    "ref_area_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9.-]+$"
+      },
+      "description": "Kode wilayah BPS/Kemendagri terkait (mis. `6104`, `61.02`, atau kode desa 10-digit)."
+    },
+    "time_periods": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Periode referensi terkait (mis. `2025`, `2026-Q4`)."
+    },
+    "collector_entity_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "ID kanonis instansi dari `docs/references/00-index/actor-registry.json` (contoh: `kab-6102-bps`, `kab-6102-bpkad`)."
+    },
+    "tier": {
+      "type": "string",
+      "enum": ["desa", "kecamatan", "opd", "kabkot", "provinsi", "nasional"]
+    },
+    "evidence_label": {
+      "type": "string",
+      "enum": ["teks", "data-publik", "dokumen-lokal", "praktisi", "hipotesis"],
+      "description": "Label kejujuran epistemik wajib (`EA-04` / `EA-10`)."
+    },
+    "author_role": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "description": "Peran jabatan pemberi konteks (bukan nama pribadi, sesuai aturan peran repositori)."
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date",
+      "description": "Tanggal pencatatan dalam format YYYY-MM-DD."
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 2000,
+      "description": "Penjelasan substansial mengenai konteks lapangan, batasan angka, atau peringatan interpretasi."
+    },
+    "source_ref": {
+      "type": "string",
+      "minLength": 3,
+      "description": "Path relatif di dalam repositori atau rujukan regulasi/notulensi resmi."
+    },
+    "methodological_guardrails": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rse_status": {
+          "type": "string",
+          "enum": ["aman_lte_25", "hati_hati_25_50", "tidak_rilis_gt_50", "bukan_survei_sampel", "belum_diukur"]
+        },
+        "break_in_series": {
+          "type": "boolean"
+        },
+        "causal_claim_allowed": {
+          "type": "boolean",
+          "const": false,
+          "description": "Klaim sebab-akibat tanpa desain kausal tetap dilarang (`RISK-07`)."
+        },
+        "caveats": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "epss_indicator_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9]{5}$"
+      },
+      "description": "Kode indikator EPSS terkait (mis. `20201`, `20302`, `20501`, `20502`, `30302`)."
+    },
+    "privacy_attestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contains_bnba_or_pii", "classification"],
+      "properties": {
+        "contains_bnba_or_pii": {
+          "type": "boolean",
+          "const": false,
+          "description": "Wajib `false`: data individu BNBA/PII dilarang keras masuk Zona 2 (`EA-02`)."
+        },
+        "classification": {
+          "type": "string",
+          "enum": ["TERBUKA", "TERBATAS"]
+        }
+      }
+    }
+  }
+}
