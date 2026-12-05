@@ -1,0 +1,3296 @@
+{
+  "schema_version": "1.0.0",
+  "phase_id": "PH-0072",
+  "retrieved_date": "2026-12-05",
+  "privacy_attestation": {
+    "privacy_zone": "zona_2_agregat_non_pii",
+    "contains_pii_or_bnba": false,
+    "min_cell_suppression_threshold": 5,
+    "legal_basis": [
+      "UU No. 16 Tahun 1997 tentang Statistik",
+      "UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi",
+      "Perbup Mempawah No. 70 Tahun 2020 tentang Satu Data Daerah (Ps. 7 ayat 2 Walidata Pendukung Kecamatan)"
+    ]
+  },
+  "ref_kabupaten": {
+    "bps_code": "6104",
+    "kemendagri_code": "61.02",
+    "name": "Kabupaten Mempawah",
+    "wilkerstat_release": "2026_1"
+  },
+  "summary": {
+    "total_kecamatan": 9,
+    "total_desa_kelurahan": 67,
+    "desa_count": 60,
+    "kelurahan_count": 7,
+    "desa_cantik_intensive_count": 4,
+    "sls_total": 1333,
+    "kk_total": 73640,
+    "btt_total": 73637,
+    "bttk_total": 8357,
+    "bku_total": 5738,
+    "bbtt_nonusaha_total": 3183,
+    "usaha_total": 40363,
+    "titik_bangunan_total": 90915
+  },
+  "kecamatan": [
+    {
+      "geo_id": "geo-6104080",
+      "bps_code": "6104080",
+      "kemendagri_code": "61.02.08",
+      "name": "Jongkat",
+      "historical_aliases": [
+        "Siantan"
+      ],
+      "desa_kelurahan_count": 5,
+      "desa_cantik_count": 0,
+      "wilkerstat_2026_1": {
+        "sls_total": 236,
+        "sls_berpenghuni": 226,
+        "sls_non_berpenghuni": 10,
+        "kk": 12344,
+        "btt": 12344,
+        "bttk": 1595,
+        "bku": 845,
+        "bbtt_nonusaha": 369,
+        "usaha": 5911
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 15153,
+        "kb_1_bku": 845,
+        "kb_2_usaha": 864,
+        "kb_3_btt": 11480,
+        "kb_12_bttk": 1595,
+        "kb_lainnya": 369,
+        "usaha_landmark": 5911
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 47.89,
+        "kk_per_sls": 52.31,
+        "bttk_pct_of_btt_plus_bttk": 11.44
+      }
+    },
+    {
+      "geo_id": "geo-6104081",
+      "bps_code": "6104081",
+      "kemendagri_code": "61.02.15",
+      "name": "Segedong",
+      "historical_aliases": [],
+      "desa_kelurahan_count": 6,
+      "desa_cantik_count": 0,
+      "wilkerstat_2026_1": {
+        "sls_total": 134,
+        "sls_berpenghuni": 125,
+        "sls_non_berpenghuni": 9,
+        "kk": 6340,
+        "btt": 6340,
+        "bttk": 406,
+        "bku": 461,
+        "bbtt_nonusaha": 252,
+        "usaha": 4627
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 7459,
+        "kb_1_bku": 461,
+        "kb_2_usaha": 634,
+        "kb_3_btt": 5706,
+        "kb_12_bttk": 406,
+        "kb_lainnya": 252,
+        "usaha_landmark": 4627
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 72.98,
+        "kk_per_sls": 47.31,
+        "bttk_pct_of_btt_plus_bttk": 6.02
+      }
+    },
+    {
+      "geo_id": "geo-6104090",
+      "bps_code": "6104090",
+      "kemendagri_code": "61.02.07",
+      "name": "Sungai Pinyuh",
+      "historical_aliases": [],
+      "desa_kelurahan_count": 9,
+      "desa_cantik_count": 0,
+      "wilkerstat_2026_1": {
+        "sls_total": 210,
+        "sls_berpenghuni": 197,
+        "sls_non_berpenghuni": 13,
+        "kk": 13780,
+        "btt": 13778,
+        "bttk": 1919,
+        "bku": 1378,
+        "bbtt_nonusaha": 722,
+        "usaha": 5998
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 17797,
+        "kb_1_bku": 1378,
+        "kb_2_usaha": 986,
+        "kb_3_btt": 12792,
+        "kb_12_bttk": 1919,
+        "kb_lainnya": 722,
+        "usaha_landmark": 5998
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 43.53,
+        "kk_per_sls": 65.62,
+        "bttk_pct_of_btt_plus_bttk": 12.23
+      }
+    },
+    {
+      "geo_id": "geo-6104091",
+      "bps_code": "6104091",
+      "kemendagri_code": "61.02.16",
+      "name": "Anjongan",
+      "historical_aliases": [],
+      "desa_kelurahan_count": 5,
+      "desa_cantik_count": 0,
+      "wilkerstat_2026_1": {
+        "sls_total": 80,
+        "sls_berpenghuni": 72,
+        "sls_non_berpenghuni": 8,
+        "kk": 5242,
+        "btt": 5242,
+        "bttk": 503,
+        "bku": 371,
+        "bbtt_nonusaha": 287,
+        "usaha": 3054
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 6403,
+        "kb_1_bku": 371,
+        "kb_2_usaha": 662,
+        "kb_3_btt": 4580,
+        "kb_12_bttk": 503,
+        "kb_lainnya": 287,
+        "usaha_landmark": 3054
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 58.26,
+        "kk_per_sls": 65.53,
+        "bttk_pct_of_btt_plus_bttk": 8.76
+      }
+    },
+    {
+      "geo_id": "geo-6104100",
+      "bps_code": "6104100",
+      "kemendagri_code": "61.02.01",
+      "name": "Mempawah Hilir",
+      "historical_aliases": [],
+      "desa_kelurahan_count": 8,
+      "desa_cantik_count": 0,
+      "wilkerstat_2026_1": {
+        "sls_total": 187,
+        "sls_berpenghuni": 180,
+        "sls_non_berpenghuni": 7,
+        "kk": 10697,
+        "btt": 10697,
+        "bttk": 1372,
+        "bku": 1168,
+        "bbtt_nonusaha": 503,
+        "usaha": 4729
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 13740,
+        "kb_1_bku": 1168,
+        "kb_2_usaha": 641,
+        "kb_3_btt": 10056,
+        "kb_12_bttk": 1372,
+        "kb_lainnya": 503,
+        "usaha_landmark": 4729
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 44.21,
+        "kk_per_sls": 57.2,
+        "bttk_pct_of_btt_plus_bttk": 11.37
+      }
+    },
+    {
+      "geo_id": "geo-6104101",
+      "bps_code": "6104101",
+      "kemendagri_code": "61.02.18",
+      "name": "Mempawah Timur",
+      "historical_aliases": [],
+      "desa_kelurahan_count": 8,
+      "desa_cantik_count": 4,
+      "wilkerstat_2026_1": {
+        "sls_total": 163,
+        "sls_berpenghuni": 156,
+        "sls_non_berpenghuni": 7,
+        "kk": 8536,
+        "btt": 8536,
+        "bttk": 1059,
+        "bku": 578,
+        "bbtt_nonusaha": 369,
+        "usaha": 4301
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 10542,
+        "kb_1_bku": 578,
+        "kb_2_usaha": 686,
+        "kb_3_btt": 7850,
+        "kb_12_bttk": 1059,
+        "kb_lainnya": 369,
+        "usaha_landmark": 4301
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 50.39,
+        "kk_per_sls": 52.37,
+        "bttk_pct_of_btt_plus_bttk": 11.04
+      }
+    },
+    {
+      "geo_id": "geo-6104110",
+      "bps_code": "6104110",
+      "kemendagri_code": "61.02.12",
+      "name": "Sungai Kunyit",
+      "historical_aliases": [],
+      "desa_kelurahan_count": 12,
+      "desa_cantik_count": 0,
+      "wilkerstat_2026_1": {
+        "sls_total": 139,
+        "sls_berpenghuni": 130,
+        "sls_non_berpenghuni": 9,
+        "kk": 7962,
+        "btt": 7962,
+        "bttk": 1200,
+        "bku": 585,
+        "bbtt_nonusaha": 308,
+        "usaha": 5240
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 10055,
+        "kb_1_bku": 585,
+        "kb_2_usaha": 721,
+        "kb_3_btt": 7241,
+        "kb_12_bttk": 1200,
+        "kb_lainnya": 308,
+        "usaha_landmark": 5240
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 65.81,
+        "kk_per_sls": 57.28,
+        "bttk_pct_of_btt_plus_bttk": 13.1
+      }
+    },
+    {
+      "geo_id": "geo-6104120",
+      "bps_code": "6104120",
+      "kemendagri_code": "61.02.06",
+      "name": "Toho",
+      "historical_aliases": [],
+      "desa_kelurahan_count": 8,
+      "desa_cantik_count": 0,
+      "wilkerstat_2026_1": {
+        "sls_total": 101,
+        "sls_berpenghuni": 94,
+        "sls_non_berpenghuni": 7,
+        "kk": 5630,
+        "btt": 5630,
+        "bttk": 238,
+        "bku": 285,
+        "bbtt_nonusaha": 268,
+        "usaha": 4325
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 6421,
+        "kb_1_bku": 285,
+        "kb_2_usaha": 390,
+        "kb_3_btt": 5240,
+        "kb_12_bttk": 238,
+        "kb_lainnya": 268,
+        "usaha_landmark": 4325
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 76.82,
+        "kk_per_sls": 55.74,
+        "bttk_pct_of_btt_plus_bttk": 4.06
+      }
+    },
+    {
+      "geo_id": "geo-6104121",
+      "bps_code": "6104121",
+      "kemendagri_code": "61.02.17",
+      "name": "Sadaniang",
+      "historical_aliases": [],
+      "desa_kelurahan_count": 6,
+      "desa_cantik_count": 0,
+      "wilkerstat_2026_1": {
+        "sls_total": 83,
+        "sls_berpenghuni": 71,
+        "sls_non_berpenghuni": 12,
+        "kk": 3109,
+        "btt": 3108,
+        "bttk": 65,
+        "bku": 67,
+        "bbtt_nonusaha": 105,
+        "usaha": 2178
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 3345,
+        "kb_1_bku": 67,
+        "kb_2_usaha": 168,
+        "kb_3_btt": 2940,
+        "kb_12_bttk": 65,
+        "kb_lainnya": 105,
+        "usaha_landmark": 2178
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 70.05,
+        "kk_per_sls": 37.46,
+        "bttk_pct_of_btt_plus_bttk": 2.05
+      }
+    }
+  ],
+  "villages": [
+    {
+      "geo_id": "geo-6104080001",
+      "bps_code": "6104080001",
+      "kemendagri_code": "61.02.08.2002",
+      "name": "Sungai Nipah",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Jongkat",
+      "kecamatan_bps_code": "6104080",
+      "kecamatan_kemendagri_code": "61.02.08",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 24,
+        "sls_berpenghuni": 24,
+        "sls_non_berpenghuni": 0,
+        "kk": 1324,
+        "btt": 1324,
+        "bttk": 172,
+        "bku": 76,
+        "bbtt_nonusaha": 33,
+        "usaha": 484
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 1605,
+        "kb_1_bku": 76,
+        "kb_2_usaha": 116,
+        "kb_3_btt": 1208,
+        "kb_12_bttk": 172,
+        "kb_lainnya": 33,
+        "usaha_landmark": 484
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 36.56,
+        "kk_per_sls": 55.17,
+        "bttk_pct_of_btt_plus_bttk": 11.5
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104080002",
+      "bps_code": "6104080002",
+      "kemendagri_code": "61.02.08.2010",
+      "name": "Jungkat",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Jongkat",
+      "kecamatan_bps_code": "6104080",
+      "kecamatan_kemendagri_code": "61.02.08",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 70,
+        "sls_berpenghuni": 70,
+        "sls_non_berpenghuni": 0,
+        "kk": 3698,
+        "btt": 3698,
+        "bttk": 441,
+        "bku": 258,
+        "bbtt_nonusaha": 100,
+        "usaha": 1821
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 4497,
+        "kb_1_bku": 258,
+        "kb_2_usaha": 327,
+        "kb_3_btt": 3371,
+        "kb_12_bttk": 441,
+        "kb_lainnya": 100,
+        "usaha_landmark": 1821
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 49.24,
+        "kk_per_sls": 52.83,
+        "bttk_pct_of_btt_plus_bttk": 10.65
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104080003",
+      "bps_code": "6104080003",
+      "kemendagri_code": "61.02.08.2001",
+      "name": "Wajok Hilir",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Jongkat",
+      "kecamatan_bps_code": "6104080",
+      "kecamatan_kemendagri_code": "61.02.08",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 48,
+        "sls_berpenghuni": 41,
+        "sls_non_berpenghuni": 7,
+        "kk": 2756,
+        "btt": 2756,
+        "bttk": 285,
+        "bku": 201,
+        "bbtt_nonusaha": 72,
+        "usaha": 1365
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 3314,
+        "kb_1_bku": 201,
+        "kb_2_usaha": 124,
+        "kb_3_btt": 2632,
+        "kb_12_bttk": 285,
+        "kb_lainnya": 72,
+        "usaha_landmark": 1365
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 49.53,
+        "kk_per_sls": 57.42,
+        "bttk_pct_of_btt_plus_bttk": 9.37
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104080004",
+      "bps_code": "6104080004",
+      "kemendagri_code": "61.02.08.2009",
+      "name": "Wajok Hulu",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Jongkat",
+      "kecamatan_bps_code": "6104080",
+      "kecamatan_kemendagri_code": "61.02.08",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 75,
+        "sls_berpenghuni": 72,
+        "sls_non_berpenghuni": 3,
+        "kk": 3600,
+        "btt": 3600,
+        "bttk": 477,
+        "bku": 239,
+        "bbtt_nonusaha": 128,
+        "usaha": 1649
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 4444,
+        "kb_1_bku": 239,
+        "kb_2_usaha": 196,
+        "kb_3_btt": 3404,
+        "kb_12_bttk": 477,
+        "kb_lainnya": 128,
+        "usaha_landmark": 1649
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 45.81,
+        "kk_per_sls": 48.0,
+        "bttk_pct_of_btt_plus_bttk": 11.7
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104080006",
+      "bps_code": "6104080006",
+      "kemendagri_code": "61.02.08.2006",
+      "name": "Peniti Luar",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Jongkat",
+      "kecamatan_bps_code": "6104080",
+      "kecamatan_kemendagri_code": "61.02.08",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 19,
+        "sls_berpenghuni": 19,
+        "sls_non_berpenghuni": 0,
+        "kk": 966,
+        "btt": 966,
+        "bttk": 220,
+        "bku": 71,
+        "bbtt_nonusaha": 36,
+        "usaha": 592
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 1293,
+        "kb_1_bku": 71,
+        "kb_2_usaha": 101,
+        "kb_3_btt": 865,
+        "kb_12_bttk": 220,
+        "kb_lainnya": 36,
+        "usaha_landmark": 592
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 61.28,
+        "kk_per_sls": 50.84,
+        "bttk_pct_of_btt_plus_bttk": 18.55
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104081001",
+      "bps_code": "6104081001",
+      "kemendagri_code": "61.02.15.2004",
+      "name": "Peniti Dalam I",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Segedong",
+      "kecamatan_bps_code": "6104081",
+      "kecamatan_kemendagri_code": "61.02.15",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 24,
+        "sls_berpenghuni": 24,
+        "sls_non_berpenghuni": 0,
+        "kk": 998,
+        "btt": 998,
+        "bttk": 58,
+        "bku": 44,
+        "bbtt_nonusaha": 51,
+        "usaha": 606
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 1151,
+        "kb_1_bku": 44,
+        "kb_2_usaha": 67,
+        "kb_3_btt": 931,
+        "kb_12_bttk": 58,
+        "kb_lainnya": 51,
+        "usaha_landmark": 606
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 60.72,
+        "kk_per_sls": 41.58,
+        "bttk_pct_of_btt_plus_bttk": 5.49
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104081002",
+      "bps_code": "6104081002",
+      "kemendagri_code": "61.02.15.2006",
+      "name": "Sungai Burung",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Segedong",
+      "kecamatan_bps_code": "6104081",
+      "kecamatan_kemendagri_code": "61.02.15",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 14,
+        "sls_berpenghuni": 9,
+        "sls_non_berpenghuni": 5,
+        "kk": 812,
+        "btt": 812,
+        "bttk": 33,
+        "bku": 77,
+        "bbtt_nonusaha": 25,
+        "usaha": 532
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 947,
+        "kb_1_bku": 77,
+        "kb_2_usaha": 136,
+        "kb_3_btt": 676,
+        "kb_12_bttk": 33,
+        "kb_lainnya": 25,
+        "usaha_landmark": 532
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 65.52,
+        "kk_per_sls": 58.0,
+        "bttk_pct_of_btt_plus_bttk": 3.91
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104081003",
+      "bps_code": "6104081003",
+      "kemendagri_code": "61.02.15.2002",
+      "name": "Sungai Purun Besar",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Segedong",
+      "kecamatan_bps_code": "6104081",
+      "kecamatan_kemendagri_code": "61.02.15",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 23,
+        "sls_berpenghuni": 21,
+        "sls_non_berpenghuni": 2,
+        "kk": 1458,
+        "btt": 1458,
+        "bttk": 41,
+        "bku": 91,
+        "bbtt_nonusaha": 41,
+        "usaha": 924
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 1631,
+        "kb_1_bku": 91,
+        "kb_2_usaha": 168,
+        "kb_3_btt": 1290,
+        "kb_12_bttk": 41,
+        "kb_lainnya": 41,
+        "usaha_landmark": 924
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 63.37,
+        "kk_per_sls": 63.39,
+        "bttk_pct_of_btt_plus_bttk": 2.74
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104081004",
+      "bps_code": "6104081004",
+      "kemendagri_code": "61.02.15.2003",
+      "name": "Parit Bugis",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Segedong",
+      "kecamatan_bps_code": "6104081",
+      "kecamatan_kemendagri_code": "61.02.15",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 10,
+        "sls_berpenghuni": 10,
+        "sls_non_berpenghuni": 0,
+        "kk": 623,
+        "btt": 623,
+        "bttk": 53,
+        "bku": 55,
+        "bbtt_nonusaha": 20,
+        "usaha": 304
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 751,
+        "kb_1_bku": 55,
+        "kb_2_usaha": 42,
+        "kb_3_btt": 581,
+        "kb_12_bttk": 53,
+        "kb_lainnya": 20,
+        "usaha_landmark": 304
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 48.8,
+        "kk_per_sls": 62.3,
+        "bttk_pct_of_btt_plus_bttk": 7.84
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104081005",
+      "bps_code": "6104081005",
+      "kemendagri_code": "61.02.15.2001",
+      "name": "Peniti Besar",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Segedong",
+      "kecamatan_bps_code": "6104081",
+      "kecamatan_kemendagri_code": "61.02.15",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 37,
+        "sls_berpenghuni": 36,
+        "sls_non_berpenghuni": 1,
+        "kk": 1410,
+        "btt": 1410,
+        "bttk": 201,
+        "bku": 151,
+        "bbtt_nonusaha": 70,
+        "usaha": 1243
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 1832,
+        "kb_1_bku": 151,
+        "kb_2_usaha": 156,
+        "kb_3_btt": 1254,
+        "kb_12_bttk": 201,
+        "kb_lainnya": 70,
+        "usaha_landmark": 1243
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 88.16,
+        "kk_per_sls": 38.11,
+        "bttk_pct_of_btt_plus_bttk": 12.48
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104081006",
+      "bps_code": "6104081006",
+      "kemendagri_code": "61.02.15.2005",
+      "name": "Peniti Dalam II",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Segedong",
+      "kecamatan_bps_code": "6104081",
+      "kecamatan_kemendagri_code": "61.02.15",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 26,
+        "sls_berpenghuni": 25,
+        "sls_non_berpenghuni": 1,
+        "kk": 1039,
+        "btt": 1039,
+        "bttk": 20,
+        "bku": 43,
+        "bbtt_nonusaha": 45,
+        "usaha": 1018
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 1147,
+        "kb_1_bku": 43,
+        "kb_2_usaha": 65,
+        "kb_3_btt": 974,
+        "kb_12_bttk": 20,
+        "kb_lainnya": 45,
+        "usaha_landmark": 1018
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 97.98,
+        "kk_per_sls": 39.96,
+        "bttk_pct_of_btt_plus_bttk": 1.89
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104090001",
+      "bps_code": "6104090001",
+      "kemendagri_code": "61.02.07.2003",
+      "name": "Sungai Purun Kecil",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Sungai Pinyuh",
+      "kecamatan_bps_code": "6104090",
+      "kecamatan_kemendagri_code": "61.02.07",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 24,
+        "sls_berpenghuni": 22,
+        "sls_non_berpenghuni": 2,
+        "kk": 1227,
+        "btt": 1227,
+        "bttk": 127,
+        "bku": 87,
+        "bbtt_nonusaha": 83,
+        "usaha": 543
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 1524,
+        "kb_1_bku": 87,
+        "kb_2_usaha": 100,
+        "kb_3_btt": 1127,
+        "kb_12_bttk": 127,
+        "kb_lainnya": 83,
+        "usaha_landmark": 543
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 44.25,
+        "kk_per_sls": 51.12,
+        "bttk_pct_of_btt_plus_bttk": 9.38
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104090003",
+      "bps_code": "6104090003",
+      "kemendagri_code": "61.02.07.2006",
+      "name": "Peniraman",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Sungai Pinyuh",
+      "kecamatan_bps_code": "6104090",
+      "kecamatan_kemendagri_code": "61.02.07",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 24,
+        "sls_berpenghuni": 22,
+        "sls_non_berpenghuni": 2,
+        "kk": 2198,
+        "btt": 2198,
+        "bttk": 174,
+        "bku": 180,
+        "bbtt_nonusaha": 90,
+        "usaha": 1156
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 2642,
+        "kb_1_bku": 180,
+        "kb_2_usaha": 175,
+        "kb_3_btt": 2023,
+        "kb_12_bttk": 174,
+        "kb_lainnya": 90,
+        "usaha_landmark": 1156
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 52.59,
+        "kk_per_sls": 91.58,
+        "bttk_pct_of_btt_plus_bttk": 7.34
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104090004",
+      "bps_code": "6104090004",
+      "kemendagri_code": "61.02.07.2007",
+      "name": "Nusapati",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Sungai Pinyuh",
+      "kecamatan_bps_code": "6104090",
+      "kecamatan_kemendagri_code": "61.02.07",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 28,
+        "sls_berpenghuni": 24,
+        "sls_non_berpenghuni": 4,
+        "kk": 1947,
+        "btt": 1947,
+        "bttk": 231,
+        "bku": 141,
+        "bbtt_nonusaha": 61,
+        "usaha": 798
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 2380,
+        "kb_1_bku": 141,
+        "kb_2_usaha": 132,
+        "kb_3_btt": 1815,
+        "kb_12_bttk": 231,
+        "kb_lainnya": 61,
+        "usaha_landmark": 798
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 40.99,
+        "kk_per_sls": 69.54,
+        "bttk_pct_of_btt_plus_bttk": 10.61
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104090005",
+      "bps_code": "6104090005",
+      "kemendagri_code": "61.02.07.2008",
+      "name": "Galang",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Sungai Pinyuh",
+      "kecamatan_bps_code": "6104090",
+      "kecamatan_kemendagri_code": "61.02.07",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 17,
+        "sls_berpenghuni": 16,
+        "sls_non_berpenghuni": 1,
+        "kk": 1259,
+        "btt": 1259,
+        "bttk": 190,
+        "bku": 109,
+        "bbtt_nonusaha": 85,
+        "usaha": 683
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 1643,
+        "kb_1_bku": 109,
+        "kb_2_usaha": 80,
+        "kb_3_btt": 1179,
+        "kb_12_bttk": 190,
+        "kb_lainnya": 85,
+        "usaha_landmark": 683
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 54.25,
+        "kk_per_sls": 74.06,
+        "bttk_pct_of_btt_plus_bttk": 13.11
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104090008",
+      "bps_code": "6104090008",
+      "kemendagri_code": "61.02.07.2001",
+      "name": "Sungai Rasau",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Sungai Pinyuh",
+      "kecamatan_bps_code": "6104090",
+      "kecamatan_kemendagri_code": "61.02.07",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 10,
+        "sls_berpenghuni": 9,
+        "sls_non_berpenghuni": 1,
+        "kk": 575,
+        "btt": 575,
+        "bttk": 20,
+        "bku": 21,
+        "bbtt_nonusaha": 38,
+        "usaha": 267
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 654,
+        "kb_1_bku": 21,
+        "kb_2_usaha": 21,
+        "kb_3_btt": 554,
+        "kb_12_bttk": 20,
+        "kb_lainnya": 38,
+        "usaha_landmark": 267
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 46.43,
+        "kk_per_sls": 57.5,
+        "bttk_pct_of_btt_plus_bttk": 3.36
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104090009",
+      "bps_code": "6104090009",
+      "kemendagri_code": "61.02.07.1011",
+      "name": "Sungai Pinyuh",
+      "status_administrasi": "Kelurahan",
+      "kecamatan_name": "Sungai Pinyuh",
+      "kecamatan_bps_code": "6104090",
+      "kecamatan_kemendagri_code": "61.02.07",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 58,
+        "sls_berpenghuni": 58,
+        "sls_non_berpenghuni": 0,
+        "kk": 3841,
+        "btt": 3839,
+        "bttk": 973,
+        "bku": 713,
+        "bbtt_nonusaha": 245,
+        "usaha": 1694
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 5770,
+        "kb_1_bku": 713,
+        "kb_2_usaha": 342,
+        "kb_3_btt": 3497,
+        "kb_12_bttk": 973,
+        "kb_lainnya": 245,
+        "usaha_landmark": 1694
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 44.1,
+        "kk_per_sls": 66.22,
+        "bttk_pct_of_btt_plus_bttk": 20.22
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104090010",
+      "bps_code": "6104090010",
+      "kemendagri_code": "61.02.07.2005",
+      "name": "Sungai Batang",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Sungai Pinyuh",
+      "kecamatan_bps_code": "6104090",
+      "kecamatan_kemendagri_code": "61.02.07",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 10,
+        "sls_berpenghuni": 9,
+        "sls_non_berpenghuni": 1,
+        "kk": 610,
+        "btt": 610,
+        "bttk": 150,
+        "bku": 41,
+        "bbtt_nonusaha": 48,
+        "usaha": 226
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 849,
+        "kb_1_bku": 41,
+        "kb_2_usaha": 63,
+        "kb_3_btt": 547,
+        "kb_12_bttk": 150,
+        "kb_lainnya": 48,
+        "usaha_landmark": 226
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 37.05,
+        "kk_per_sls": 61.0,
+        "bttk_pct_of_btt_plus_bttk": 19.74
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104090011",
+      "bps_code": "6104090011",
+      "kemendagri_code": "61.02.07.2004",
+      "name": "Sungai Bakau Besar Laut",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Sungai Pinyuh",
+      "kecamatan_bps_code": "6104090",
+      "kecamatan_kemendagri_code": "61.02.07",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 18,
+        "sls_berpenghuni": 17,
+        "sls_non_berpenghuni": 1,
+        "kk": 972,
+        "btt": 972,
+        "bttk": 27,
+        "bku": 50,
+        "bbtt_nonusaha": 34,
+        "usaha": 253
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 1083,
+        "kb_1_bku": 50,
+        "kb_2_usaha": 44,
+        "kb_3_btt": 928,
+        "kb_12_bttk": 27,
+        "kb_lainnya": 34,
+        "usaha_landmark": 253
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 26.03,
+        "kk_per_sls": 54.0,
+        "bttk_pct_of_btt_plus_bttk": 2.7
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104090012",
+      "bps_code": "6104090012",
+      "kemendagri_code": "61.02.07.2002",
+      "name": "Sungai Bakau Besar Darat",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Sungai Pinyuh",
+      "kecamatan_bps_code": "6104090",
+      "kecamatan_kemendagri_code": "61.02.07",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 21,
+        "sls_berpenghuni": 20,
+        "sls_non_berpenghuni": 1,
+        "kk": 1151,
+        "btt": 1151,
+        "bttk": 27,
+        "bku": 36,
+        "bbtt_nonusaha": 38,
+        "usaha": 378
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 1252,
+        "kb_1_bku": 36,
+        "kb_2_usaha": 29,
+        "kb_3_btt": 1122,
+        "kb_12_bttk": 27,
+        "kb_lainnya": 38,
+        "usaha_landmark": 378
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 32.84,
+        "kk_per_sls": 54.81,
+        "bttk_pct_of_btt_plus_bttk": 2.29
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104091002",
+      "bps_code": "6104091002",
+      "kemendagri_code": "61.02.16.1001",
+      "name": "Anjungan Melancar",
+      "status_administrasi": "Kelurahan",
+      "kecamatan_name": "Anjongan",
+      "kecamatan_bps_code": "6104091",
+      "kecamatan_kemendagri_code": "61.02.16",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 27,
+        "sls_berpenghuni": 23,
+        "sls_non_berpenghuni": 4,
+        "kk": 1966,
+        "btt": 1966,
+        "bttk": 315,
+        "bku": 218,
+        "bbtt_nonusaha": 98,
+        "usaha": 902
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 2597,
+        "kb_1_bku": 218,
+        "kb_2_usaha": 306,
+        "kb_3_btt": 1660,
+        "kb_12_bttk": 315,
+        "kb_lainnya": 98,
+        "usaha_landmark": 902
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 45.88,
+        "kk_per_sls": 72.81,
+        "bttk_pct_of_btt_plus_bttk": 13.81
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104091003",
+      "bps_code": "6104091003",
+      "kemendagri_code": "61.02.16.2002",
+      "name": "Anjungan Dalam",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Anjongan",
+      "kecamatan_bps_code": "6104091",
+      "kecamatan_kemendagri_code": "61.02.16",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 12,
+        "sls_berpenghuni": 11,
+        "sls_non_berpenghuni": 1,
+        "kk": 774,
+        "btt": 774,
+        "bttk": 32,
+        "bku": 51,
+        "bbtt_nonusaha": 32,
+        "usaha": 396
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 889,
+        "kb_1_bku": 51,
+        "kb_2_usaha": 84,
+        "kb_3_btt": 690,
+        "kb_12_bttk": 32,
+        "kb_lainnya": 32,
+        "usaha_landmark": 396
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 51.16,
+        "kk_per_sls": 64.5,
+        "bttk_pct_of_btt_plus_bttk": 3.97
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104091004",
+      "bps_code": "6104091004",
+      "kemendagri_code": "61.02.16.2004",
+      "name": "Pak Bulu",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Anjongan",
+      "kecamatan_bps_code": "6104091",
+      "kecamatan_kemendagri_code": "61.02.16",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 9,
+        "sls_berpenghuni": 8,
+        "sls_non_berpenghuni": 1,
+        "kk": 514,
+        "btt": 514,
+        "bttk": 37,
+        "bku": 35,
+        "bbtt_nonusaha": 31,
+        "usaha": 346
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 617,
+        "kb_1_bku": 35,
+        "kb_2_usaha": 52,
+        "kb_3_btt": 462,
+        "kb_12_bttk": 37,
+        "kb_lainnya": 31,
+        "usaha_landmark": 346
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 67.32,
+        "kk_per_sls": 57.11,
+        "bttk_pct_of_btt_plus_bttk": 6.72
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104091005",
+      "bps_code": "6104091005",
+      "kemendagri_code": "61.02.16.2005",
+      "name": "Dema",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Anjongan",
+      "kecamatan_bps_code": "6104091",
+      "kecamatan_kemendagri_code": "61.02.16",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 12,
+        "sls_berpenghuni": 12,
+        "sls_non_berpenghuni": 0,
+        "kk": 725,
+        "btt": 725,
+        "bttk": 18,
+        "bku": 16,
+        "bbtt_nonusaha": 9,
+        "usaha": 622
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 768,
+        "kb_1_bku": 16,
+        "kb_2_usaha": 132,
+        "kb_3_btt": 593,
+        "kb_12_bttk": 18,
+        "kb_lainnya": 9,
+        "usaha_landmark": 622
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 85.79,
+        "kk_per_sls": 60.42,
+        "bttk_pct_of_btt_plus_bttk": 2.42
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104091006",
+      "bps_code": "6104091006",
+      "kemendagri_code": "61.02.16.2003",
+      "name": "Kepayang",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Anjongan",
+      "kecamatan_bps_code": "6104091",
+      "kecamatan_kemendagri_code": "61.02.16",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 20,
+        "sls_berpenghuni": 18,
+        "sls_non_berpenghuni": 2,
+        "kk": 1263,
+        "btt": 1263,
+        "bttk": 101,
+        "bku": 51,
+        "bbtt_nonusaha": 117,
+        "usaha": 788
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 1532,
+        "kb_1_bku": 51,
+        "kb_2_usaha": 88,
+        "kb_3_btt": 1175,
+        "kb_12_bttk": 101,
+        "kb_lainnya": 117,
+        "usaha_landmark": 788
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 62.39,
+        "kk_per_sls": 63.15,
+        "bttk_pct_of_btt_plus_bttk": 7.4
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104100001",
+      "bps_code": "6104100001",
+      "kemendagri_code": "61.02.01.1006",
+      "name": "Tanjung",
+      "status_administrasi": "Kelurahan",
+      "kecamatan_name": "Mempawah Hilir",
+      "kecamatan_bps_code": "6104100",
+      "kecamatan_kemendagri_code": "61.02.01",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 6,
+        "sls_berpenghuni": 6,
+        "sls_non_berpenghuni": 0,
+        "kk": 284,
+        "btt": 284,
+        "bttk": 23,
+        "bku": 5,
+        "bbtt_nonusaha": 7,
+        "usaha": 94
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 319,
+        "kb_1_bku": 5,
+        "kb_2_usaha": 12,
+        "kb_3_btt": 272,
+        "kb_12_bttk": 23,
+        "kb_lainnya": 7,
+        "usaha_landmark": 94
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 33.1,
+        "kk_per_sls": 47.33,
+        "bttk_pct_of_btt_plus_bttk": 7.49
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104100002",
+      "bps_code": "6104100002",
+      "kemendagri_code": "61.02.01.2013",
+      "name": "Kuala Secapah",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Mempawah Hilir",
+      "kecamatan_bps_code": "6104100",
+      "kecamatan_kemendagri_code": "61.02.01",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 16,
+        "sls_berpenghuni": 15,
+        "sls_non_berpenghuni": 1,
+        "kk": 1117,
+        "btt": 1117,
+        "bttk": 106,
+        "bku": 59,
+        "bbtt_nonusaha": 29,
+        "usaha": 261
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 1311,
+        "kb_1_bku": 59,
+        "kb_2_usaha": 57,
+        "kb_3_btt": 1060,
+        "kb_12_bttk": 106,
+        "kb_lainnya": 29,
+        "usaha_landmark": 261
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 23.37,
+        "kk_per_sls": 69.81,
+        "bttk_pct_of_btt_plus_bttk": 8.67
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104100007",
+      "bps_code": "6104100007",
+      "kemendagri_code": "61.02.01.1007",
+      "name": "Tengah",
+      "status_administrasi": "Kelurahan",
+      "kecamatan_name": "Mempawah Hilir",
+      "kecamatan_bps_code": "6104100",
+      "kecamatan_kemendagri_code": "61.02.01",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 25,
+        "sls_berpenghuni": 25,
+        "sls_non_berpenghuni": 0,
+        "kk": 1628,
+        "btt": 1628,
+        "bttk": 416,
+        "bku": 114,
+        "bbtt_nonusaha": 82,
+        "usaha": 572
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 2240,
+        "kb_1_bku": 114,
+        "kb_2_usaha": 130,
+        "kb_3_btt": 1498,
+        "kb_12_bttk": 416,
+        "kb_lainnya": 82,
+        "usaha_landmark": 572
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 35.14,
+        "kk_per_sls": 65.12,
+        "bttk_pct_of_btt_plus_bttk": 20.35
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104100008",
+      "bps_code": "6104100008",
+      "kemendagri_code": "61.02.01.1009",
+      "name": "Terusan",
+      "status_administrasi": "Kelurahan",
+      "kecamatan_name": "Mempawah Hilir",
+      "kecamatan_bps_code": "6104100",
+      "kecamatan_kemendagri_code": "61.02.01",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 41,
+        "sls_berpenghuni": 41,
+        "sls_non_berpenghuni": 0,
+        "kk": 3068,
+        "btt": 3068,
+        "bttk": 603,
+        "bku": 678,
+        "bbtt_nonusaha": 263,
+        "usaha": 1390
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 4612,
+        "kb_1_bku": 678,
+        "kb_2_usaha": 251,
+        "kb_3_btt": 2817,
+        "kb_12_bttk": 603,
+        "kb_lainnya": 263,
+        "usaha_landmark": 1390
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 45.31,
+        "kk_per_sls": 74.83,
+        "bttk_pct_of_btt_plus_bttk": 16.43
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104100012",
+      "bps_code": "6104100012",
+      "kemendagri_code": "61.02.01.2003",
+      "name": "Pasir",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Mempawah Hilir",
+      "kecamatan_bps_code": "6104100",
+      "kecamatan_kemendagri_code": "61.02.01",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 37,
+        "sls_berpenghuni": 34,
+        "sls_non_berpenghuni": 3,
+        "kk": 2007,
+        "btt": 2007,
+        "bttk": 111,
+        "bku": 136,
+        "bbtt_nonusaha": 50,
+        "usaha": 908
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 2304,
+        "kb_1_bku": 136,
+        "kb_2_usaha": 82,
+        "kb_3_btt": 1925,
+        "kb_12_bttk": 111,
+        "kb_lainnya": 50,
+        "usaha_landmark": 908
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 45.24,
+        "kk_per_sls": 54.24,
+        "bttk_pct_of_btt_plus_bttk": 5.24
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104100013",
+      "bps_code": "6104100013",
+      "kemendagri_code": "61.02.01.2002",
+      "name": "Penibung",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Mempawah Hilir",
+      "kecamatan_bps_code": "6104100",
+      "kecamatan_kemendagri_code": "61.02.01",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 17,
+        "sls_berpenghuni": 16,
+        "sls_non_berpenghuni": 1,
+        "kk": 545,
+        "btt": 545,
+        "bttk": 34,
+        "bku": 30,
+        "bbtt_nonusaha": 21,
+        "usaha": 208
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 630,
+        "kb_1_bku": 30,
+        "kb_2_usaha": 26,
+        "kb_3_btt": 519,
+        "kb_12_bttk": 34,
+        "kb_lainnya": 21,
+        "usaha_landmark": 208
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 38.17,
+        "kk_per_sls": 32.06,
+        "bttk_pct_of_btt_plus_bttk": 5.87
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104100014",
+      "bps_code": "6104100014",
+      "kemendagri_code": "61.02.01.2001",
+      "name": "Sengkubang",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Mempawah Hilir",
+      "kecamatan_bps_code": "6104100",
+      "kecamatan_kemendagri_code": "61.02.01",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 17,
+        "sls_berpenghuni": 16,
+        "sls_non_berpenghuni": 1,
+        "kk": 1009,
+        "btt": 1009,
+        "bttk": 62,
+        "bku": 100,
+        "bbtt_nonusaha": 34,
+        "usaha": 847
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 1205,
+        "kb_1_bku": 100,
+        "kb_2_usaha": 50,
+        "kb_3_btt": 959,
+        "kb_12_bttk": 62,
+        "kb_lainnya": 34,
+        "usaha_landmark": 847
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 83.94,
+        "kk_per_sls": 59.35,
+        "bttk_pct_of_btt_plus_bttk": 5.79
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104100015",
+      "bps_code": "6104100015",
+      "kemendagri_code": "61.02.01.2015",
+      "name": "Malikian",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Mempawah Hilir",
+      "kecamatan_bps_code": "6104100",
+      "kecamatan_kemendagri_code": "61.02.01",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 28,
+        "sls_berpenghuni": 27,
+        "sls_non_berpenghuni": 1,
+        "kk": 1039,
+        "btt": 1039,
+        "bttk": 17,
+        "bku": 46,
+        "bbtt_nonusaha": 17,
+        "usaha": 449
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 1119,
+        "kb_1_bku": 46,
+        "kb_2_usaha": 33,
+        "kb_3_btt": 1006,
+        "kb_12_bttk": 17,
+        "kb_lainnya": 17,
+        "usaha_landmark": 449
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 43.21,
+        "kk_per_sls": 37.11,
+        "bttk_pct_of_btt_plus_bttk": 1.61
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104101001",
+      "bps_code": "6104101001",
+      "kemendagri_code": "61.02.18.1002",
+      "name": "Pasir Wan Salim",
+      "status_administrasi": "Kelurahan",
+      "kecamatan_name": "Mempawah Timur",
+      "kecamatan_bps_code": "6104101",
+      "kecamatan_kemendagri_code": "61.02.18",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "desa_cantik_intensif",
+      "desa_cantik_cohort": "Desa Cantik 2026 (Lokus Prioritas)",
+      "wilkerstat_2026_1": {
+        "sls_total": 17,
+        "sls_berpenghuni": 17,
+        "sls_non_berpenghuni": 0,
+        "kk": 947,
+        "btt": 947,
+        "bttk": 162,
+        "bku": 96,
+        "bbtt_nonusaha": 40,
+        "usaha": 430
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 1245,
+        "kb_1_bku": 96,
+        "kb_2_usaha": 118,
+        "kb_3_btt": 829,
+        "kb_12_bttk": 162,
+        "kb_lainnya": 40,
+        "usaha_landmark": 430
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 45.41,
+        "kk_per_sls": 55.71,
+        "bttk_pct_of_btt_plus_bttk": 14.61
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104101002",
+      "bps_code": "6104101002",
+      "kemendagri_code": "61.02.18.2007",
+      "name": "Sungai Bakau Kecil",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Mempawah Timur",
+      "kecamatan_bps_code": "6104101",
+      "kecamatan_kemendagri_code": "61.02.18",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "desa_cantik_intensif",
+      "desa_cantik_cohort": "Desa Cantik 2026 (Lokus Prioritas)",
+      "wilkerstat_2026_1": {
+        "sls_total": 38,
+        "sls_berpenghuni": 37,
+        "sls_non_berpenghuni": 1,
+        "kk": 1623,
+        "btt": 1623,
+        "bttk": 175,
+        "bku": 107,
+        "bbtt_nonusaha": 64,
+        "usaha": 751
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 1969,
+        "kb_1_bku": 107,
+        "kb_2_usaha": 83,
+        "kb_3_btt": 1540,
+        "kb_12_bttk": 175,
+        "kb_lainnya": 64,
+        "usaha_landmark": 751
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 46.27,
+        "kk_per_sls": 42.71,
+        "bttk_pct_of_btt_plus_bttk": 9.73
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104101003",
+      "bps_code": "6104101003",
+      "kemendagri_code": "61.02.18.2006",
+      "name": "Pasir Panjang",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Mempawah Timur",
+      "kecamatan_bps_code": "6104101",
+      "kecamatan_kemendagri_code": "61.02.18",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 15,
+        "sls_berpenghuni": 14,
+        "sls_non_berpenghuni": 1,
+        "kk": 870,
+        "btt": 870,
+        "bttk": 69,
+        "bku": 48,
+        "bbtt_nonusaha": 17,
+        "usaha": 268
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 1004,
+        "kb_1_bku": 48,
+        "kb_2_usaha": 43,
+        "kb_3_btt": 827,
+        "kb_12_bttk": 69,
+        "kb_lainnya": 17,
+        "usaha_landmark": 268
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 30.8,
+        "kk_per_sls": 58.0,
+        "bttk_pct_of_btt_plus_bttk": 7.35
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104101004",
+      "bps_code": "6104101004",
+      "kemendagri_code": "61.02.18.2005",
+      "name": "Pasir Palembang",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Mempawah Timur",
+      "kecamatan_bps_code": "6104101",
+      "kecamatan_kemendagri_code": "61.02.18",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "desa_cantik_intensif",
+      "desa_cantik_cohort": "Desa Cantik 2026 (Lokus Prioritas)",
+      "wilkerstat_2026_1": {
+        "sls_total": 17,
+        "sls_berpenghuni": 14,
+        "sls_non_berpenghuni": 3,
+        "kk": 1043,
+        "btt": 1043,
+        "bttk": 86,
+        "bku": 37,
+        "bbtt_nonusaha": 42,
+        "usaha": 467
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 1208,
+        "kb_1_bku": 37,
+        "kb_2_usaha": 41,
+        "kb_3_btt": 1002,
+        "kb_12_bttk": 86,
+        "kb_lainnya": 42,
+        "usaha_landmark": 467
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 44.77,
+        "kk_per_sls": 61.35,
+        "bttk_pct_of_btt_plus_bttk": 7.62
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104101005",
+      "bps_code": "6104101005",
+      "kemendagri_code": "61.02.18.1001",
+      "name": "Pulau Pedalaman",
+      "status_administrasi": "Kelurahan",
+      "kecamatan_name": "Mempawah Timur",
+      "kecamatan_bps_code": "6104101",
+      "kecamatan_kemendagri_code": "61.02.18",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 4,
+        "sls_berpenghuni": 4,
+        "sls_non_berpenghuni": 0,
+        "kk": 203,
+        "btt": 203,
+        "bttk": 34,
+        "bku": 8,
+        "bbtt_nonusaha": 11,
+        "usaha": 49
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 256,
+        "kb_1_bku": 8,
+        "kb_2_usaha": 14,
+        "kb_3_btt": 189,
+        "kb_12_bttk": 34,
+        "kb_lainnya": 11,
+        "usaha_landmark": 49
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 24.14,
+        "kk_per_sls": 50.75,
+        "bttk_pct_of_btt_plus_bttk": 14.35
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104101006",
+      "bps_code": "6104101006",
+      "kemendagri_code": "61.02.18.2003",
+      "name": "Antibar",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Mempawah Timur",
+      "kecamatan_bps_code": "6104101",
+      "kecamatan_kemendagri_code": "61.02.18",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 33,
+        "sls_berpenghuni": 32,
+        "sls_non_berpenghuni": 1,
+        "kk": 2242,
+        "btt": 2242,
+        "bttk": 301,
+        "bku": 179,
+        "bbtt_nonusaha": 120,
+        "usaha": 1162
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 2842,
+        "kb_1_bku": 179,
+        "kb_2_usaha": 164,
+        "kb_3_btt": 2078,
+        "kb_12_bttk": 301,
+        "kb_lainnya": 120,
+        "usaha_landmark": 1162
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 51.83,
+        "kk_per_sls": 67.94,
+        "bttk_pct_of_btt_plus_bttk": 11.84
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104101007",
+      "bps_code": "6104101007",
+      "kemendagri_code": "61.02.18.2004",
+      "name": "Sejegi",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Mempawah Timur",
+      "kecamatan_bps_code": "6104101",
+      "kecamatan_kemendagri_code": "61.02.18",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "desa_cantik_intensif",
+      "desa_cantik_cohort": "Desa Cantik 2025 (Baseline Rintisan)",
+      "wilkerstat_2026_1": {
+        "sls_total": 19,
+        "sls_berpenghuni": 18,
+        "sls_non_berpenghuni": 1,
+        "kk": 699,
+        "btt": 699,
+        "bttk": 135,
+        "bku": 43,
+        "bbtt_nonusaha": 35,
+        "usaha": 450
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 912,
+        "kb_1_bku": 43,
+        "kb_2_usaha": 50,
+        "kb_3_btt": 649,
+        "kb_12_bttk": 135,
+        "kb_lainnya": 35,
+        "usaha_landmark": 450
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 64.38,
+        "kk_per_sls": 36.79,
+        "bttk_pct_of_btt_plus_bttk": 16.19
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104101008",
+      "bps_code": "6104101008",
+      "kemendagri_code": "61.02.18.2008",
+      "name": "Parit Banjar",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Mempawah Timur",
+      "kecamatan_bps_code": "6104101",
+      "kecamatan_kemendagri_code": "61.02.18",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 20,
+        "sls_berpenghuni": 20,
+        "sls_non_berpenghuni": 0,
+        "kk": 909,
+        "btt": 909,
+        "bttk": 97,
+        "bku": 60,
+        "bbtt_nonusaha": 40,
+        "usaha": 724
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 1106,
+        "kb_1_bku": 60,
+        "kb_2_usaha": 173,
+        "kb_3_btt": 736,
+        "kb_12_bttk": 97,
+        "kb_lainnya": 40,
+        "usaha_landmark": 724
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 79.65,
+        "kk_per_sls": 45.45,
+        "bttk_pct_of_btt_plus_bttk": 9.64
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104110001",
+      "bps_code": "6104110001",
+      "kemendagri_code": "61.02.12.2012",
+      "name": "Semudun",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Sungai Kunyit",
+      "kecamatan_bps_code": "6104110",
+      "kecamatan_kemendagri_code": "61.02.12",
+      "crosswalk_match_status": "matched_wilkerstat_2026_1",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 16,
+        "sls_berpenghuni": 16,
+        "sls_non_berpenghuni": 0,
+        "kk": 572,
+        "btt": 572,
+        "bttk": 134,
+        "bku": 42,
+        "bbtt_nonusaha": 34,
+        "usaha": 234
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 782,
+        "kb_1_bku": 42,
+        "kb_2_usaha": 69,
+        "kb_3_btt": 503,
+        "kb_12_bttk": 134,
+        "kb_lainnya": 34,
+        "usaha_landmark": 234
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 40.91,
+        "kk_per_sls": 35.75,
+        "bttk_pct_of_btt_plus_bttk": 18.98
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104110002",
+      "bps_code": "6104110002",
+      "kemendagri_code": "61.02.12.2011",
+      "name": "Semparong Parit Raden",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Sungai Kunyit",
+      "kecamatan_bps_code": "6104110",
+      "kecamatan_kemendagri_code": "61.02.12",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 10,
+        "sls_berpenghuni": 9,
+        "sls_non_berpenghuni": 1,
+        "kk": 538,
+        "btt": 538,
+        "bttk": 36,
+        "bku": 14,
+        "bbtt_nonusaha": 30,
+        "usaha": 673
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 618,
+        "kb_1_bku": 14,
+        "kb_2_usaha": 34,
+        "kb_3_btt": 504,
+        "kb_12_bttk": 36,
+        "kb_lainnya": 30,
+        "usaha_landmark": 673
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 125.09,
+        "kk_per_sls": 53.8,
+        "bttk_pct_of_btt_plus_bttk": 6.27
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104110003",
+      "bps_code": "6104110003",
+      "kemendagri_code": "61.02.12.2010",
+      "name": "Mendalok",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Sungai Kunyit",
+      "kecamatan_bps_code": "6104110",
+      "kecamatan_kemendagri_code": "61.02.12",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 11,
+        "sls_berpenghuni": 11,
+        "sls_non_berpenghuni": 0,
+        "kk": 565,
+        "btt": 565,
+        "bttk": 79,
+        "bku": 61,
+        "bbtt_nonusaha": 10,
+        "usaha": 458
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 715,
+        "kb_1_bku": 61,
+        "kb_2_usaha": 66,
+        "kb_3_btt": 499,
+        "kb_12_bttk": 79,
+        "kb_lainnya": 10,
+        "usaha_landmark": 458
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 81.06,
+        "kk_per_sls": 51.36,
+        "bttk_pct_of_btt_plus_bttk": 12.27
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104110004",
+      "bps_code": "6104110004",
+      "kemendagri_code": "61.02.12.2009",
+      "name": "Sungai Dungun",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Sungai Kunyit",
+      "kecamatan_bps_code": "6104110",
+      "kecamatan_kemendagri_code": "61.02.12",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 9,
+        "sls_berpenghuni": 9,
+        "sls_non_berpenghuni": 0,
+        "kk": 627,
+        "btt": 627,
+        "bttk": 115,
+        "bku": 36,
+        "bbtt_nonusaha": 23,
+        "usaha": 356
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 801,
+        "kb_1_bku": 36,
+        "kb_2_usaha": 39,
+        "kb_3_btt": 588,
+        "kb_12_bttk": 115,
+        "kb_lainnya": 23,
+        "usaha_landmark": 356
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 56.78,
+        "kk_per_sls": 69.67,
+        "bttk_pct_of_btt_plus_bttk": 15.5
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104110005",
+      "bps_code": "6104110005",
+      "kemendagri_code": "61.02.12.2008",
+      "name": "Sungai Limau",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Sungai Kunyit",
+      "kecamatan_bps_code": "6104110",
+      "kecamatan_kemendagri_code": "61.02.12",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 9,
+        "sls_berpenghuni": 9,
+        "sls_non_berpenghuni": 0,
+        "kk": 566,
+        "btt": 566,
+        "bttk": 90,
+        "bku": 58,
+        "bbtt_nonusaha": 15,
+        "usaha": 231
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 729,
+        "kb_1_bku": 58,
+        "kb_2_usaha": 27,
+        "kb_3_btt": 539,
+        "kb_12_bttk": 90,
+        "kb_lainnya": 15,
+        "usaha_landmark": 231
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 40.81,
+        "kk_per_sls": 62.89,
+        "bttk_pct_of_btt_plus_bttk": 13.72
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104110006",
+      "bps_code": "6104110006",
+      "kemendagri_code": "61.02.12.2005",
+      "name": "Sungai Kunyit Laut",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Sungai Kunyit",
+      "kecamatan_bps_code": "6104110",
+      "kecamatan_kemendagri_code": "61.02.12",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 16,
+        "sls_berpenghuni": 13,
+        "sls_non_berpenghuni": 3,
+        "kk": 904,
+        "btt": 904,
+        "bttk": 248,
+        "bku": 104,
+        "bbtt_nonusaha": 47,
+        "usaha": 590
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 1303,
+        "kb_1_bku": 104,
+        "kb_2_usaha": 83,
+        "kb_3_btt": 821,
+        "kb_12_bttk": 248,
+        "kb_lainnya": 47,
+        "usaha_landmark": 590
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 65.27,
+        "kk_per_sls": 56.5,
+        "bttk_pct_of_btt_plus_bttk": 21.53
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104110007",
+      "bps_code": "6104110007",
+      "kemendagri_code": "61.02.12.2006",
+      "name": "Sungai Kunyit Dalam",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Sungai Kunyit",
+      "kecamatan_bps_code": "6104110",
+      "kecamatan_kemendagri_code": "61.02.12",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 9,
+        "sls_berpenghuni": 9,
+        "sls_non_berpenghuni": 0,
+        "kk": 489,
+        "btt": 489,
+        "bttk": 56,
+        "bku": 28,
+        "bbtt_nonusaha": 11,
+        "usaha": 298
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 584,
+        "kb_1_bku": 28,
+        "kb_2_usaha": 35,
+        "kb_3_btt": 454,
+        "kb_12_bttk": 56,
+        "kb_lainnya": 11,
+        "usaha_landmark": 298
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 60.94,
+        "kk_per_sls": 54.33,
+        "bttk_pct_of_btt_plus_bttk": 10.28
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104110008",
+      "bps_code": "6104110008",
+      "kemendagri_code": "61.02.12.2007",
+      "name": "Sungai Kunyit Hulu",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Sungai Kunyit",
+      "kecamatan_bps_code": "6104110",
+      "kecamatan_kemendagri_code": "61.02.12",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 12,
+        "sls_berpenghuni": 10,
+        "sls_non_berpenghuni": 2,
+        "kk": 973,
+        "btt": 973,
+        "bttk": 71,
+        "bku": 41,
+        "bbtt_nonusaha": 37,
+        "usaha": 754
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 1122,
+        "kb_1_bku": 41,
+        "kb_2_usaha": 121,
+        "kb_3_btt": 852,
+        "kb_12_bttk": 71,
+        "kb_lainnya": 37,
+        "usaha_landmark": 754
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 77.49,
+        "kk_per_sls": 81.08,
+        "bttk_pct_of_btt_plus_bttk": 6.8
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104110009",
+      "bps_code": "6104110009",
+      "kemendagri_code": "61.02.12.2003",
+      "name": "Bukit Batu",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Sungai Kunyit",
+      "kecamatan_bps_code": "6104110",
+      "kecamatan_kemendagri_code": "61.02.12",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 12,
+        "sls_berpenghuni": 10,
+        "sls_non_berpenghuni": 2,
+        "kk": 771,
+        "btt": 771,
+        "bttk": 82,
+        "bku": 70,
+        "bbtt_nonusaha": 31,
+        "usaha": 572
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 954,
+        "kb_1_bku": 70,
+        "kb_2_usaha": 56,
+        "kb_3_btt": 715,
+        "kb_12_bttk": 82,
+        "kb_lainnya": 31,
+        "usaha_landmark": 572
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 74.19,
+        "kk_per_sls": 64.25,
+        "bttk_pct_of_btt_plus_bttk": 9.61
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104110010",
+      "bps_code": "6104110010",
+      "kemendagri_code": "61.02.12.2004",
+      "name": "Sungai Bundung Laut",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Sungai Kunyit",
+      "kecamatan_bps_code": "6104110",
+      "kecamatan_kemendagri_code": "61.02.12",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 12,
+        "sls_berpenghuni": 11,
+        "sls_non_berpenghuni": 1,
+        "kk": 634,
+        "btt": 634,
+        "bttk": 87,
+        "bku": 42,
+        "bbtt_nonusaha": 23,
+        "usaha": 454
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 786,
+        "kb_1_bku": 42,
+        "kb_2_usaha": 60,
+        "kb_3_btt": 574,
+        "kb_12_bttk": 87,
+        "kb_lainnya": 23,
+        "usaha_landmark": 454
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 71.61,
+        "kk_per_sls": 52.83,
+        "bttk_pct_of_btt_plus_bttk": 12.07
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104110011",
+      "bps_code": "6104110011",
+      "kemendagri_code": "61.02.12.2001",
+      "name": "Sungai Duri I",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Sungai Kunyit",
+      "kecamatan_bps_code": "6104110",
+      "kecamatan_kemendagri_code": "61.02.12",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 12,
+        "sls_berpenghuni": 12,
+        "sls_non_berpenghuni": 0,
+        "kk": 681,
+        "btt": 681,
+        "bttk": 57,
+        "bku": 42,
+        "bbtt_nonusaha": 25,
+        "usaha": 265
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 805,
+        "kb_1_bku": 42,
+        "kb_2_usaha": 69,
+        "kb_3_btt": 612,
+        "kb_12_bttk": 57,
+        "kb_lainnya": 25,
+        "usaha_landmark": 265
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 38.91,
+        "kk_per_sls": 56.75,
+        "bttk_pct_of_btt_plus_bttk": 7.72
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104110012",
+      "bps_code": "6104110012",
+      "kemendagri_code": "61.02.12.2002",
+      "name": "Sungai Duri II",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Sungai Kunyit",
+      "kecamatan_bps_code": "6104110",
+      "kecamatan_kemendagri_code": "61.02.12",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 11,
+        "sls_berpenghuni": 11,
+        "sls_non_berpenghuni": 0,
+        "kk": 642,
+        "btt": 642,
+        "bttk": 145,
+        "bku": 47,
+        "bbtt_nonusaha": 22,
+        "usaha": 355
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 856,
+        "kb_1_bku": 47,
+        "kb_2_usaha": 62,
+        "kb_3_btt": 580,
+        "kb_12_bttk": 145,
+        "kb_lainnya": 22,
+        "usaha_landmark": 355
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 55.3,
+        "kk_per_sls": 58.36,
+        "bttk_pct_of_btt_plus_bttk": 18.42
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104120002",
+      "bps_code": "6104120002",
+      "kemendagri_code": "61.02.06.2008",
+      "name": "Sambora",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Toho",
+      "kecamatan_bps_code": "6104120",
+      "kecamatan_kemendagri_code": "61.02.06",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 17,
+        "sls_berpenghuni": 15,
+        "sls_non_berpenghuni": 2,
+        "kk": 807,
+        "btt": 807,
+        "bttk": 12,
+        "bku": 39,
+        "bbtt_nonusaha": 33,
+        "usaha": 648
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 891,
+        "kb_1_bku": 39,
+        "kb_2_usaha": 89,
+        "kb_3_btt": 718,
+        "kb_12_bttk": 12,
+        "kb_lainnya": 33,
+        "usaha_landmark": 648
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 80.3,
+        "kk_per_sls": 47.47,
+        "bttk_pct_of_btt_plus_bttk": 1.47
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104120003",
+      "bps_code": "6104120003",
+      "kemendagri_code": "61.02.06.2007",
+      "name": "Benuang",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Toho",
+      "kecamatan_bps_code": "6104120",
+      "kecamatan_kemendagri_code": "61.02.06",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 10,
+        "sls_berpenghuni": 9,
+        "sls_non_berpenghuni": 1,
+        "kk": 484,
+        "btt": 484,
+        "bttk": 23,
+        "bku": 13,
+        "bbtt_nonusaha": 39,
+        "usaha": 401
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 559,
+        "kb_1_bku": 13,
+        "kb_2_usaha": 35,
+        "kb_3_btt": 449,
+        "kb_12_bttk": 23,
+        "kb_lainnya": 39,
+        "usaha_landmark": 401
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 82.85,
+        "kk_per_sls": 48.4,
+        "bttk_pct_of_btt_plus_bttk": 4.54
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104120004",
+      "bps_code": "6104120004",
+      "kemendagri_code": "61.02.06.2006",
+      "name": "Pak Utan",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Toho",
+      "kecamatan_bps_code": "6104120",
+      "kecamatan_kemendagri_code": "61.02.06",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 13,
+        "sls_berpenghuni": 13,
+        "sls_non_berpenghuni": 0,
+        "kk": 805,
+        "btt": 805,
+        "bttk": 19,
+        "bku": 23,
+        "bbtt_nonusaha": 45,
+        "usaha": 421
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 892,
+        "kb_1_bku": 23,
+        "kb_2_usaha": 63,
+        "kb_3_btt": 742,
+        "kb_12_bttk": 19,
+        "kb_lainnya": 45,
+        "usaha_landmark": 421
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 52.3,
+        "kk_per_sls": 61.92,
+        "bttk_pct_of_btt_plus_bttk": 2.31
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104120005",
+      "bps_code": "6104120005",
+      "kemendagri_code": "61.02.06.2005",
+      "name": "Sepang",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Toho",
+      "kecamatan_bps_code": "6104120",
+      "kecamatan_kemendagri_code": "61.02.06",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 15,
+        "sls_berpenghuni": 15,
+        "sls_non_berpenghuni": 0,
+        "kk": 926,
+        "btt": 926,
+        "bttk": 27,
+        "bku": 70,
+        "bbtt_nonusaha": 30,
+        "usaha": 781
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 1053,
+        "kb_1_bku": 70,
+        "kb_2_usaha": 45,
+        "kb_3_btt": 881,
+        "kb_12_bttk": 27,
+        "kb_lainnya": 30,
+        "usaha_landmark": 781
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 84.34,
+        "kk_per_sls": 61.73,
+        "bttk_pct_of_btt_plus_bttk": 2.83
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104120006",
+      "bps_code": "6104120006",
+      "kemendagri_code": "61.02.06.2002",
+      "name": "Pak Laheng",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Toho",
+      "kecamatan_bps_code": "6104120",
+      "kecamatan_kemendagri_code": "61.02.06",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 11,
+        "sls_berpenghuni": 10,
+        "sls_non_berpenghuni": 1,
+        "kk": 655,
+        "btt": 655,
+        "bttk": 22,
+        "bku": 49,
+        "bbtt_nonusaha": 25,
+        "usaha": 543
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 751,
+        "kb_1_bku": 49,
+        "kb_2_usaha": 41,
+        "kb_3_btt": 614,
+        "kb_12_bttk": 22,
+        "kb_lainnya": 25,
+        "usaha_landmark": 543
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 82.9,
+        "kk_per_sls": 59.55,
+        "bttk_pct_of_btt_plus_bttk": 3.25
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104120007",
+      "bps_code": "6104120007",
+      "kemendagri_code": "61.02.06.2004",
+      "name": "Terap",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Toho",
+      "kecamatan_bps_code": "6104120",
+      "kecamatan_kemendagri_code": "61.02.06",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 13,
+        "sls_berpenghuni": 12,
+        "sls_non_berpenghuni": 1,
+        "kk": 748,
+        "btt": 748,
+        "bttk": 68,
+        "bku": 31,
+        "bbtt_nonusaha": 37,
+        "usaha": 521
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 884,
+        "kb_1_bku": 31,
+        "kb_2_usaha": 24,
+        "kb_3_btt": 724,
+        "kb_12_bttk": 68,
+        "kb_lainnya": 37,
+        "usaha_landmark": 521
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 69.65,
+        "kk_per_sls": 57.54,
+        "bttk_pct_of_btt_plus_bttk": 8.33
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104120008",
+      "bps_code": "6104120008",
+      "kemendagri_code": "61.02.06.2003",
+      "name": "Kecurit",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Toho",
+      "kecamatan_bps_code": "6104120",
+      "kecamatan_kemendagri_code": "61.02.06",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 9,
+        "sls_berpenghuni": 7,
+        "sls_non_berpenghuni": 2,
+        "kk": 498,
+        "btt": 498,
+        "bttk": 26,
+        "bku": 21,
+        "bbtt_nonusaha": 32,
+        "usaha": 378
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 577,
+        "kb_1_bku": 21,
+        "kb_2_usaha": 26,
+        "kb_3_btt": 472,
+        "kb_12_bttk": 26,
+        "kb_lainnya": 32,
+        "usaha_landmark": 378
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 75.9,
+        "kk_per_sls": 55.33,
+        "bttk_pct_of_btt_plus_bttk": 4.96
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104120009",
+      "bps_code": "6104120009",
+      "kemendagri_code": "61.02.06.2001",
+      "name": "Toho Ilir",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Toho",
+      "kecamatan_bps_code": "6104120",
+      "kecamatan_kemendagri_code": "61.02.06",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 13,
+        "sls_berpenghuni": 13,
+        "sls_non_berpenghuni": 0,
+        "kk": 707,
+        "btt": 707,
+        "bttk": 41,
+        "bku": 39,
+        "bbtt_nonusaha": 27,
+        "usaha": 632
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 814,
+        "kb_1_bku": 39,
+        "kb_2_usaha": 67,
+        "kb_3_btt": 640,
+        "kb_12_bttk": 41,
+        "kb_lainnya": 27,
+        "usaha_landmark": 632
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 89.39,
+        "kk_per_sls": 54.38,
+        "bttk_pct_of_btt_plus_bttk": 5.48
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104121001",
+      "bps_code": "6104121001",
+      "kemendagri_code": "61.02.17.2002",
+      "name": "Pentek",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Sadaniang",
+      "kecamatan_bps_code": "6104121",
+      "kecamatan_kemendagri_code": "61.02.17",
+      "crosswalk_match_status": "matched_wilkerstat_2026_1",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 16,
+        "sls_berpenghuni": 12,
+        "sls_non_berpenghuni": 4,
+        "kk": 551,
+        "btt": 551,
+        "bttk": 29,
+        "bku": 13,
+        "bbtt_nonusaha": 31,
+        "usaha": 263
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 624,
+        "kb_1_bku": 13,
+        "kb_2_usaha": 33,
+        "kb_3_btt": 518,
+        "kb_12_bttk": 29,
+        "kb_lainnya": 31,
+        "usaha_landmark": 263
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 47.73,
+        "kk_per_sls": 34.44,
+        "bttk_pct_of_btt_plus_bttk": 5.0
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104121002",
+      "bps_code": "6104121002",
+      "kemendagri_code": "61.02.17.2001",
+      "name": "Sekabuk",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Sadaniang",
+      "kecamatan_bps_code": "6104121",
+      "kecamatan_kemendagri_code": "61.02.17",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 12,
+        "sls_berpenghuni": 11,
+        "sls_non_berpenghuni": 1,
+        "kk": 597,
+        "btt": 597,
+        "bttk": 2,
+        "bku": 15,
+        "bbtt_nonusaha": 18,
+        "usaha": 373
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 632,
+        "kb_1_bku": 15,
+        "kb_2_usaha": 32,
+        "kb_3_btt": 565,
+        "kb_12_bttk": 2,
+        "kb_lainnya": 18,
+        "usaha_landmark": 373
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 62.48,
+        "kk_per_sls": 49.75,
+        "bttk_pct_of_btt_plus_bttk": 0.33
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104121003",
+      "bps_code": "6104121003",
+      "kemendagri_code": "61.02.17.2003",
+      "name": "Bum-bun",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Sadaniang",
+      "kecamatan_bps_code": "6104121",
+      "kecamatan_kemendagri_code": "61.02.17",
+      "crosswalk_match_status": "matched_wilkerstat_2026_1",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 13,
+        "sls_berpenghuni": 13,
+        "sls_non_berpenghuni": 0,
+        "kk": 631,
+        "btt": 631,
+        "bttk": 23,
+        "bku": 14,
+        "bbtt_nonusaha": 22,
+        "usaha": 663
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 690,
+        "kb_1_bku": 14,
+        "kb_2_usaha": 33,
+        "kb_3_btt": 598,
+        "kb_12_bttk": 23,
+        "kb_lainnya": 22,
+        "usaha_landmark": 663
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 105.07,
+        "kk_per_sls": 48.54,
+        "bttk_pct_of_btt_plus_bttk": 3.52
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104121004",
+      "bps_code": "6104121004",
+      "kemendagri_code": "61.02.17.2004",
+      "name": "Amawang",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Sadaniang",
+      "kecamatan_bps_code": "6104121",
+      "kecamatan_kemendagri_code": "61.02.17",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 17,
+        "sls_berpenghuni": 16,
+        "sls_non_berpenghuni": 1,
+        "kk": 610,
+        "btt": 609,
+        "bttk": 9,
+        "bku": 10,
+        "bbtt_nonusaha": 20,
+        "usaha": 406
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 648,
+        "kb_1_bku": 10,
+        "kb_2_usaha": 47,
+        "kb_3_btt": 562,
+        "kb_12_bttk": 9,
+        "kb_lainnya": 20,
+        "usaha_landmark": 406
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 66.56,
+        "kk_per_sls": 35.88,
+        "bttk_pct_of_btt_plus_bttk": 1.46
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104121005",
+      "bps_code": "6104121005",
+      "kemendagri_code": "61.02.17.2005",
+      "name": "Ansiap",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Sadaniang",
+      "kecamatan_bps_code": "6104121",
+      "kecamatan_kemendagri_code": "61.02.17",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 10,
+        "sls_berpenghuni": 9,
+        "sls_non_berpenghuni": 1,
+        "kk": 342,
+        "btt": 342,
+        "bttk": 0,
+        "bku": 10,
+        "bbtt_nonusaha": 0,
+        "usaha": 107
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 352,
+        "kb_1_bku": 10,
+        "kb_2_usaha": 17,
+        "kb_3_btt": 325,
+        "kb_12_bttk": 0,
+        "kb_lainnya": 0,
+        "usaha_landmark": 107
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 31.29,
+        "kk_per_sls": 34.2,
+        "bttk_pct_of_btt_plus_bttk": 0.0
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    },
+    {
+      "geo_id": "geo-6104121006",
+      "bps_code": "6104121006",
+      "kemendagri_code": "61.02.17.2006",
+      "name": "Suak Barangan",
+      "status_administrasi": "Desa",
+      "kecamatan_name": "Sadaniang",
+      "kecamatan_bps_code": "6104121",
+      "kecamatan_kemendagri_code": "61.02.17",
+      "crosswalk_match_status": "matched",
+      "profile_tier": "baseline_wilkerstat_2026_1",
+      "desa_cantik_cohort": null,
+      "wilkerstat_2026_1": {
+        "sls_total": 15,
+        "sls_berpenghuni": 10,
+        "sls_non_berpenghuni": 5,
+        "kk": 378,
+        "btt": 378,
+        "bttk": 2,
+        "bku": 5,
+        "bbtt_nonusaha": 14,
+        "usaha": 366
+      },
+      "landmark_teranonimisasi": {
+        "titik_bangunan": 399,
+        "kb_1_bku": 5,
+        "kb_2_usaha": 6,
+        "kb_3_btt": 372,
+        "kb_12_bttk": 2,
+        "kb_lainnya": 14,
+        "usaha_landmark": 366
+      },
+      "derived_ratios": {
+        "usaha_per_100_kk": 96.83,
+        "kk_per_sls": 25.2,
+        "bttk_pct_of_btt_plus_bttk": 0.53
+      },
+      "optional_grassroots_slots": {
+        "prodeskel_status": "menunggu_sinkronisasi_dinsos_pmpemdes",
+        "sdgs_desa_skor": null,
+        "idm_status_kemendesa": null,
+        "dtsen_desil_1_2_enclave_only": "enklave_internal_bps_dinsos_tanpa_bnba"
+      }
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 # Pelacak Lintasan 26 Target RPJMD 2025–2029 & Konteks Kapasitas Fiskal Mempawah
 
-> **Fase Roadmap:** `PH-0035B` | **Tahun Acuan:** `2026` | **Terisi Data Publik:** `5/26` indikator (`3` tercapai, `1` mendekati, `1` perlu percepatan, `21` belum ada data di snapshot)  
+> **Fase Roadmap:** `PH-0035B` | **Tahun Acuan:** `2026` | **Terisi Data Publik:** `10/26` indikator (`8` tercapai, `2` mendekati, `0` perlu percepatan, `16` belum ada data di snapshot)  
 > **Tunggangan Kegiatan Rutin:** Form 3 RKPD 2027 (`Permendagri 14/2026` hal. 104, SE Awal <= 14 Feb 2027), Bab Makro LPPD & LKPJ (`PP 13/2019` Ps. 6 & 16, <= 31 Mar 2027).
 
 ---
@@ -23,12 +23,12 @@
 
 | ID | Indikator Makro (Satuan) | Realisasi Terakhir (Thn) | Target RPJMD 2027 | Target RPJMD 2029 | Laju/Thn ke 2027 | Laju/Thn ke 2029 | Status & Catatan Kejujuran |
 |---|---|---:|---:|---:|---:|---:|---|
-| `rpjmd.08` | **Indeks Pembangunan Manusia** (Indeks) | 70,59 (2025) | `71.23` | `72.05` | +0,32/thn | +0,36/thn | `tercapai` — Perbandingan bersifat deskriptif terhadap Tabel 3.3 RPJMD 2025–2029, bukan klaim sebab-akibat program tertentu. |
-| `rpjmd.21` | **Pertumbuhan Ekonomi** (%) | 5,09 (2023) | `6.80-7.20` | `7.10-8.00` | +0,43/thn | +0,34/thn | `perlu-percepatan` — Data publik terakhir baru tersedia hingga 2023 (dibandingkan terhadap target awal 2025); lengkapi angka 2024–2025 lewat PH-0019W. |
-| `rpjmd.22` | **Rasio Gini** (Indeks) | 0,254 (2024) | `0.2298` | `0.2124` | -0,008/thn | -0,008/thn | `mendekati` — Data publik terakhir baru tersedia hingga 2024 (dibandingkan terhadap target awal 2025); lengkapi angka 2025 lewat PH-0019W. |
-| `rpjmd.23` | **Produk Domestik Regional Bruto per Kapita** (Rp Juta) | belum ada data | `48.46` | `55.02` | - | - | `belum-ada-data` — Realisasi terbaru belum terverifikasi di snapshot publik repo; isi lewat data OPD/BPS sebelum digunakan di LKPJ/RKPD (PH-0019W). |
-| `rpjmd.25` | **Tingkat Kemiskinan** (%) | 4,49 (2025) | `4.74` | `4.68` | 0 (sudah memenuhi) | 0 (sudah memenuhi) | `tercapai` — Perbandingan bersifat deskriptif terhadap Tabel 3.3 RPJMD 2025–2029, bukan klaim sebab-akibat program tertentu. |
-| `rpjmd.26` | **Tingkat Pengangguran Terbuka** (%) | 4,74 (2025) | `6.40` | `6.26` | 0 (sudah memenuhi) | 0 (sudah memenuhi) | `tercapai` — TPT 2025 (4,74%) berada di bawah target 2025 (6,57%), namun wajib memeriksa RSE kabupaten Sakernas dan pergeseran TPAK sebelum mengklaim penyebab (RISK-07). |
+| `rpjmd.08` | **Indeks Pembangunan Manusia** (Indeks) | 71,49 (2026) | `71.23` | `72.05` | 0 (sudah memenuhi) | +0,19/thn | `tercapai` — Perbandingan bersifat deskriptif terhadap Tabel 3.3 RPJMD 2025–2029, bukan klaim sebab-akibat program tertentu. |
+| `rpjmd.21` | **Pertumbuhan Ekonomi** (%) | 8,24 (2025) | `6.80-7.20` | `7.10-8.00` | 0 (sudah memenuhi) | 0 (sudah memenuhi) | `tercapai` — LPE 2025 (8,24%; 2026 Q1 8,25%, Q2 8,16% YoY) melampaui target, namun didominasi Industri Pengolahan (+44,05%) sementara Pertanian (-4,05%) & Konstruksi (-7,68%) terkontraksi — wajib jelaskan ketimpangan sektoral. |
+| `rpjmd.22` | **Rasio Gini** (Indeks) | 0,257 (2025) | `0.2298` | `0.2124` | -0,014/thn | -0,011/thn | `mendekati` — Perbandingan bersifat deskriptif terhadap Tabel 3.3 RPJMD 2025–2029, bukan klaim sebab-akibat program tertentu. |
+| `rpjmd.23` | **Produk Domestik Regional Bruto per Kapita** (Rp Juta) | 43,16 (2025) | `48.46` | `55.02` | +2,65/thn | +2,96/thn | `tercapai` — Turunan resmi WebAPI BPS (PDRB ADHB [6100:443] / Proyeksi Penduduk [6100:42]); konfirmasi angka pembulatan dengan publikasi cetak PDRB Kabupaten Mempawah. |
+| `rpjmd.25` | **Tingkat Kemiskinan** (%) | 4,01 (2026) | `4.74` | `4.68` | 0 (sudah memenuhi) | 0 (sudah memenuhi) | `tercapai` — Perbandingan bersifat deskriptif terhadap Tabel 3.3 RPJMD 2025–2029, bukan klaim sebab-akibat program tertentu. |
+| `rpjmd.26` | **Tingkat Pengangguran Terbuka** (%) | 4,30 (2026) | `6.40` | `6.26` | 0 (sudah memenuhi) | 0 (sudah memenuhi) | `tercapai` — TPT 2026 (4,3%) berada di bawah target 2026, namun TPAK juga turun dari 73,07% (2024) ke 69,03% (2026); wajib periksa RSE kabupaten Sakernas sebelum mengklaim penyebab (RISK-07). |
 
 ---
 
@@ -43,22 +43,22 @@
 | `rpjmd.05` | 1 | Indeks Sistem Merit (Angka) | belum ada data | `235.65` | `248.72` | - | `belum-ada-data` | BKN/KASN + BKPSDM |
 | `rpjmd.06` | 1 | Indeks Pelayanan Publik (Indeks) | belum ada data | `4.12` | `4.16` | - | `belum-ada-data` | KemenPAN-RB + Setda + DPMPTSPKUKM |
 | `rpjmd.07` | 1 | Indeks SPBE (Indeks) | belum ada data | `3` | `3.2` | - | `belum-ada-data` | KemenPAN-RB + Diskominfo (Walidata) |
-| `rpjmd.08` | 2 | Indeks Pembangunan Manusia (Indeks) | 70,59 (2025) | `71.23` | `72.05` | +0,36/thn | `tercapai` | BPS WebAPI 6104 (utama; tidak tersedia di DSSD) |
-| `rpjmd.09` | 2 | Usia Harapan Hidup (UHH) (tahun) | belum ada data | `75.08` | `75.60` | - | `belum-ada-data` | BPS WebAPI 6104 + Dinkes-PPKB/RSUD |
+| `rpjmd.08` | 2 | Indeks Pembangunan Manusia (Indeks) | 71,49 (2026) | `71.23` | `72.05` | +0,19/thn | `tercapai` | BPS WebAPI 6104 (utama; tidak tersedia di DSSD) |
+| `rpjmd.09` | 2 | Usia Harapan Hidup (UHH) (tahun) | 75,13 (2026) | `75.08` | `75.60` | +0,16/thn | `tercapai` | BPS WebAPI 6104 + Dinkes-PPKB/RSUD |
 | `rpjmd.10` | 2 | Prevalensi Stunting (pendek dan sangat pendek) (%) | belum ada data | `16.3` | `14.2` | - | `belum-ada-data` | SSGI/SKI Kemenkes + e-PPGBM Dinkes-PPKB (SDSN 10410162) |
-| `rpjmd.11` | 2 | Rata-Rata Lama Sekolah (Tahun) | belum ada data | `7.59` | `7.78` | - | `belum-ada-data` | BPS Susenas (WebAPI 6104) + Disdikporapar |
-| `rpjmd.12` | 2 | Harapan Lama Sekolah (Tahun) | belum ada data | `13.32` | `13.50` | - | `belum-ada-data` | BPS Susenas (WebAPI 6104) + Disdikporapar |
+| `rpjmd.11` | 2 | Rata-Rata Lama Sekolah (Tahun) | 7,41 (2026) | `7.59` | `7.78` | +0,12/thn | `mendekati` | BPS Susenas (WebAPI 6104) + Disdikporapar |
+| `rpjmd.12` | 2 | Harapan Lama Sekolah (Tahun) | 13,31 (2026) | `13.32` | `13.50` | +0,06/thn | `tercapai` | BPS Susenas (WebAPI 6104) + Disdikporapar |
 | `rpjmd.13` | 2 | Indeks pembangunan literasi masyarakat (Indeks) | belum ada data | `81.7` | `82.2` | - | `belum-ada-data` | Perpusnas + Dispusip (DSSD 2.23) |
 | `rpjmd.14` | 2 | Indeks pembangunan keluarga (Angka) | belum ada data | `63` | `68` | - | `belum-ada-data` | BKKBN (iBangga) + Dinkes-PPKB |
-| `rpjmd.15` | 2 | Indeks Pembangunan Gender (%) | belum ada data | `90.21` | `90.82` | - | `belum-ada-data` | BPS WebAPI 6104 + KemenPPPA + Dinsos P3APMPD |
+| `rpjmd.15` | 2 | Indeks Pembangunan Gender (%) | 89,87 (2025) | `90.21` | `90.82` | +0,24/thn | `tercapai` | BPS WebAPI 6104 + KemenPPPA + Dinsos P3APMPD |
 | `rpjmd.16` | 3 | Indeks Infrastruktur (Angka) | belum ada data | `85.77` | `90.07` | - | `belum-ada-data` | DPUPR + Bapperida (Komposit Daerah) |
 | `rpjmd.17` | 3 | Persentase jalan mantap (%) | belum ada data | `45.23` | `47.29` | - | `belum-ada-data` | DPUPR (SDSN 24410046, Bank Oneda) |
 | `rpjmd.18` | 3 | Rasio Rumah Layak Huni (%) | belum ada data | `0.18488` | `0.18409` | - | `belum-ada-data` | Disperkimtan (SDSN 10710076) + Susenas BPS |
 | `rpjmd.19` | 3 | Indeks Kualitas Lingkungan Hidup (Indeks) | belum ada data | `74.01` | `74.28` | - | `belum-ada-data` | KLHK + Dishub-LH (DSSD 2.11.000130) |
 | `rpjmd.20` | 3 | Indeks Ketahanan Daerah (Angka) | belum ada data | `0.57` | `0.75` | - | `belum-ada-data` | BNPB + BPBD (SDSN 31010045) |
-| `rpjmd.21` | 4 | Pertumbuhan Ekonomi (%) | 5,09 (2023) | `6.80-7.20` | `7.10-8.00` | +0,34/thn | `perlu-percepatan` | BPS PDRB 6104 (utama; tidak tersedia di DSSD) + Bapperida |
-| `rpjmd.22` | 4 | Rasio Gini (Indeks) | 0,254 (2024) | `0.2298` | `0.2124` | -0,008/thn | `mendekati` | BPS Susenas 6104 (utama; tidak tersedia di DSSD) |
-| `rpjmd.23` | 4 | Produk Domestik Regional Bruto per Kapita (Rp Juta) | belum ada data | `48.46` | `55.02` | - | `belum-ada-data` | BPS PDRB 6104 (utama; tidak tersedia di DSSD) |
+| `rpjmd.21` | 4 | Pertumbuhan Ekonomi (%) | 8,24 (2025) | `6.80-7.20` | `7.10-8.00` | 0 (sudah memenuhi) | `tercapai` | BPS PDRB 6104 (utama; tidak tersedia di DSSD) + Bapperida |
+| `rpjmd.22` | 4 | Rasio Gini (Indeks) | 0,257 (2025) | `0.2298` | `0.2124` | -0,011/thn | `mendekati` | BPS Susenas 6104 (utama; tidak tersedia di DSSD) |
+| `rpjmd.23` | 4 | Produk Domestik Regional Bruto per Kapita (Rp Juta) | 43,16 (2025) | `48.46` | `55.02` | +2,96/thn | `tercapai` | BPS PDRB 6104 (utama; tidak tersedia di DSSD) |
 | `rpjmd.24` | 4 | Realisasi investasi PMA/PMDN (triliun rupiah) | belum ada data | `4.93` | `4.99` | - | `belum-ada-data` | BKPM/OSS + DPMPTSPKUKM (Lokus Emas 2028, SDSN 23010100) |
-| `rpjmd.25` | 4 | Tingkat Kemiskinan (%) | 4,49 (2025) | `4.74` | `4.68` | 0 (sudah memenuhi) | `tercapai` | BPS Susenas 6104 (utama; tidak di DSSD) + DTSEN (Enklave) + Dinsos |
-| `rpjmd.26` | 4 | Tingkat Pengangguran Terbuka (%) | 4,74 (2025) | `6.40` | `6.26` | 0 (sudah memenuhi) | `tercapai` | BPS Sakernas 6104 (utama; wajib cek RSE) + Disperindagnaker (DSSD 2.07) |
+| `rpjmd.25` | 4 | Tingkat Kemiskinan (%) | 4,01 (2026) | `4.74` | `4.68` | 0 (sudah memenuhi) | `tercapai` | BPS Susenas 6104 (utama; tidak di DSSD) + DTSEN (Enklave) + Dinsos |
+| `rpjmd.26` | 4 | Tingkat Pengangguran Terbuka (%) | 4,30 (2026) | `6.40` | `6.26` | 0 (sudah memenuhi) | `tercapai` | BPS Sakernas 6104 (utama; wajib cek RSE) + Disperindagnaker (DSSD 2.07) |

@@ -119,6 +119,10 @@ pub struct DesaDiversitySummary {
     pub total_kecamatan: usize,
     pub total_desa_kelurahan: usize,
     pub crosswalk_matched: usize,
+    #[serde(default)]
+    pub kecamatan_profiled: usize,
+    #[serde(default)]
+    pub villages_baseline_profiled: usize,
     pub desa_cantik_profiled: usize,
     pub kecamatan_with_desa_cantik: usize,
     pub kecamatan_without_desa_cantik: Vec<String>,
@@ -233,6 +237,9 @@ pub fn analyze_data_diversity(
     let deck = read_json_opt(
         &repo_root.join("docs/references/03-kabupaten-kota/61.02-mempawah/snapshot-data/deck-model.json"),
     );
+    let bps_strat = read_json_opt(
+        &repo_root.join("docs/references/03-kabupaten-kota/61.02-mempawah/bps-kabkot/data-strategis-bps-mempawah-6104.json"),
+    );
     let dossier_readme = std::fs::read_to_string(
         repo_root.join("docs/references/03-kabupaten-kota/61.02-mempawah/dosier-indikator/README.md"),
     )
@@ -253,6 +260,21 @@ pub fn analyze_data_diversity(
                         .get("year")?
                         .as_i64()?;
                     Some((id.to_string(), yr))
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+
+    let bps_strat_latest: BTreeMap<String, i64> = bps_strat
+        .as_ref()
+        .and_then(|d| d.get("indicators"))
+        .and_then(Value::as_array)
+        .map(|arr| {
+            arr.iter()
+                .filter_map(|ind| {
+                    let rid = ind.get("rpjmd_id")?.as_str()?;
+                    let yr = ind.get("latest_year")?.as_i64()?;
+                    Some((rid.to_string(), yr))
                 })
                 .collect()
         })
@@ -279,14 +301,21 @@ pub fn analyze_data_diversity(
         for m in mappings {
             let rid = m.get("rpjmd_id").and_then(Value::as_str).unwrap_or("");
             let name = m.get("indicator_name").and_then(Value::as_str).unwrap_or("");
-            if let Some(dk) = rpjmd_to_deck.get(rid) {
-                if let Some(&yr) = deck_latest.get(*dk) {
-                    rpjmd_with_data += 1;
-                    if yr < 2025 {
-                        stale_before_2025.push(format!("{name} (terakhir {yr})"));
-                    }
-                    continue;
+            let best_yr = match (
+                bps_strat_latest.get(rid).copied(),
+                rpjmd_to_deck.get(rid).and_then(|dk| deck_latest.get(*dk).copied()),
+            ) {
+                (Some(a), Some(b)) => Some(a.max(b)),
+                (Some(a), None) => Some(a),
+                (None, Some(b)) => Some(b),
+                (None, None) => None,
+            };
+            if let Some(yr) = best_yr {
+                rpjmd_with_data += 1;
+                if yr < 2025 {
+                    stale_before_2025.push(format!("{name} (terakhir {yr})"));
                 }
+                continue;
             }
             missing_indicator_names.push(format!("{rid}: {name}"));
         }
@@ -437,17 +466,26 @@ pub fn analyze_data_diversity(
             recommended_action: "Prioritaskan pendampingan pengisian LK-01 & SDSN bagi 4 OPD tersebut pada sesi Forum SDI/PSS 2027.".into(),
         });
     }
-    if opd_summary.schema_unprofiled_opds > 0 || !thin_opds.is_empty() {
-        gaps.push(UnderutilizedGap {
-            gap_id: "GAP-OPD-02".into(),
-            dimension: "opd".into(),
-            severity: "tinggi".into(),
-            title: format!(
+    if opd_summary.schema_unprofiled_opds > 0 || !thin_opds.is_empty() || !stale_opds.is_empty() {
+        let title = if opd_summary.schema_unprofiled_opds > 0 {
+            format!(
                 "Ketimpangan dataset OPD tinggi (Top-3 kuasai {}%) & {}/{} OPD belum diprofilkan skemanya",
                 opd_summary.top3_dataset_share_pct,
                 opd_summary.schema_unprofiled_opds,
                 opd_summary.total_opds
-            ),
+            )
+        } else {
+            format!(
+                "Skema 23/23 OPD sudah 100% terprofil, namun ketimpangan volume tinggi (Top-3 kuasai {}%) & {} OPD terhenti <=2023",
+                opd_summary.top3_dataset_share_pct,
+                stale_opds.len()
+            )
+        };
+        gaps.push(UnderutilizedGap {
+            gap_id: "GAP-OPD-02".into(),
+            dimension: "opd".into(),
+            severity: if opd_summary.schema_unprofiled_opds > 0 { "tinggi".into() } else { "sedang".into() },
+            title,
             detail: format!(
                 "{} OPD baru punya <=5 dataset ({}); {} berkas masih .XLS lawas; OPD terhenti <=2023: {}.",
                 thin_opds.len(),
@@ -456,7 +494,7 @@ pub fn analyze_data_diversity(
                 if stale_opds.is_empty() { "-".to_string() } else { stale_opds.join(", ") }
             ),
             roadmap_refs: vec!["PH-0017".into(), "PH-0036C".into()],
-            recommended_action: "Jalankan `bun run release:gate` pada berkas OPD prioritas dan terapkan ARC 2027 (EPSS 20302) bagi BPKAD & Distan KPKP.".into(),
+            recommended_action: "Jalankan `bun run release:gate` pada berkas OPD prioritas dan terapkan ARC 2027 (EPSS 20302) bagi OPD terhenti <=2023.".into(),
         });
     }
 
@@ -590,6 +628,9 @@ pub fn analyze_data_diversity(
     let desa_cantik = read_json_opt(
         &repo_root.join("docs/references/04-desa-kelurahan/61.02-mempawah/profil-4-desa-cantik-mempawah.json"),
     );
+    let desa_all67 = read_json_opt(
+        &repo_root.join("docs/references/04-desa-kelurahan/61.02-mempawah/profil-67-desa-dan-9-kecamatan-mempawah.json"),
+    );
 
     let mut all_kecs: BTreeSet<String> = BTreeSet::new();
     let mut total_desa = 0usize;
@@ -604,7 +645,11 @@ pub fn analyze_data_diversity(
             if let Some(k) = r.get("kemendagri_kec").and_then(Value::as_str) {
                 all_kecs.insert(k.to_string());
             }
-            if r.get("match_status").and_then(Value::as_str) == Some("matched") {
+            if r.get("match_status")
+                .and_then(Value::as_str)
+                .map(|s| s.starts_with("matched"))
+                .unwrap_or(false)
+            {
                 cw_matched += 1;
             }
         }
@@ -623,36 +668,56 @@ pub fn analyze_data_diversity(
             }
         }
     }
+    let kec_profiled = desa_all67
+        .as_ref()
+        .and_then(|d| d.get("kecamatan").and_then(Value::as_array).map(|a| a.len()))
+        .unwrap_or(dc_kecs.len());
+    let villages_baseline_profiled = desa_all67
+        .as_ref()
+        .and_then(|d| d.get("villages").and_then(Value::as_array).map(|a| a.len()))
+        .unwrap_or(dc_count);
     let kec_without: Vec<String> = all_kecs.difference(&dc_kecs).cloned().collect();
     let desa_summary = DesaDiversitySummary {
         total_kecamatan: all_kecs.len(),
         total_desa_kelurahan: total_desa,
         crosswalk_matched: cw_matched,
+        kecamatan_profiled: kec_profiled,
+        villages_baseline_profiled,
         desa_cantik_profiled: dc_count,
         kecamatan_with_desa_cantik: dc_kecs.len(),
         kecamatan_without_desa_cantik: kec_without.clone(),
     };
 
     if dc_count < total_desa {
+        let title = if villages_baseline_profiled >= total_desa && total_desa > 0 {
+            format!(
+                "Profil baseline Wilkerstat sudah {}/{} desa (100%), namun pembinaan intensif Desa Cantik baru {}/{} di 1 kecamatan",
+                villages_baseline_profiled, total_desa, dc_count, total_desa
+            )
+        } else {
+            format!(
+                "Profil & data desa terkurasi baru mencakup {}/{} desa ({:.1}%) di 1 dari {} kecamatan",
+                villages_baseline_profiled,
+                total_desa,
+                pct(villages_baseline_profiled, total_desa),
+                all_kecs.len()
+            )
+        };
         gaps.push(UnderutilizedGap {
             gap_id: "GAP-DESA-01".into(),
             dimension: "desa".into(),
             severity: "sedang".into(),
-            title: format!(
-                "Profil & data desa terkurasi baru mencakup {}/{} desa ({:.1}%) di 1 dari {} kecamatan",
-                dc_count,
-                total_desa,
-                pct(dc_count, total_desa),
-                all_kecs.len()
-            ),
+            title,
             detail: format!(
-                "Crosswalk 10-digit & Wilkerstat sudah 100% ({}/{}), tetapi 8 kecamatan belum punya lokus Desa Cantik: {}.",
+                "Crosswalk 10-digit ({}/{}) & profil baseline Wilkerstat ({}/{}) lengkap; 8 kecamatan belum punya lokus intensif Desa Cantik: {}.",
                 cw_matched,
+                total_desa,
+                villages_baseline_profiled,
                 total_desa,
                 kec_without.join(", ")
             ),
-            roadmap_refs: vec!["PH-0073..PH-0078".into()],
-            recommended_action: "Gunakan agregat 6104_muatan.csv untuk menghasilkan profil awal 63 desa lain menjelang siklus RKP Desa (Juli-Desember).".into(),
+            roadmap_refs: vec!["PH-0071".into(), "PH-0073..PH-0078".into()],
+            recommended_action: "Gunakan profil 67 desa & skema PH-0072 untuk perluasan lokus Desa Cantik 2027 dan sinkronisasi Prodeskel/RKP Desa pada 8 kecamatan lain.".into(),
         });
     }
 
@@ -660,12 +725,22 @@ pub fn analyze_data_diversity(
     let bps_6104_vars = read_json_opt(
         &repo_root.join("docs/references/05-standar-teknis-interoperabilitas/webapi-bps-katalog-6104.json"),
     )
-    .and_then(|v| v.pointer("/counts/variables").or_else(|| v.pointer("/variables")).and_then(|x| x.as_u64().or_else(|| x.as_array().map(|a| a.len() as u64))))
+    .and_then(|v| {
+        v.pointer("/counts/var")
+            .or_else(|| v.pointer("/counts/variables"))
+            .or_else(|| v.pointer("/var"))
+            .and_then(|x| x.as_u64().or_else(|| x.as_array().map(|a| a.len() as u64)))
+    })
     .unwrap_or(0) as usize;
     let bps_6100_vars = read_json_opt(
         &repo_root.join("docs/references/05-standar-teknis-interoperabilitas/webapi-bps-katalog-6100.json"),
     )
-    .and_then(|v| v.pointer("/counts/variables").or_else(|| v.pointer("/variables")).and_then(|x| x.as_u64().or_else(|| x.as_array().map(|a| a.len() as u64))))
+    .and_then(|v| {
+        v.pointer("/counts/var")
+            .or_else(|| v.pointer("/counts/variables"))
+            .or_else(|| v.pointer("/var"))
+            .and_then(|x| x.as_u64().or_else(|| x.as_array().map(|a| a.len() as u64)))
+    })
     .unwrap_or(0) as usize;
     let pdf_count = count_files_with_ext(&repo_root.join("docs/references"), "pdf");
     let transcript_md_count = count_files_with_ext(
@@ -699,7 +774,11 @@ pub fn analyze_data_diversity(
             tier: "opd".into(),
             format: "CKAN JSON + CSV/XLSX/XLS".into(),
             items_available: total_datasets,
-            status: "teraudit_6opd_terprofil".into(),
+            status: if schema_profiled_opds >= total_opds && total_opds > 0 {
+                "teraudit_23opd_100pct_terprofil".into()
+            } else {
+                format!("teraudit_{schema_profiled_opds}opd_terprofil")
+            },
         },
         SourceChannelRow {
             channel: "DSSD SIPD e-Walidata (6102)".into(),
@@ -808,7 +887,7 @@ pub fn analyze_data_diversity(
     let opd_profile_pct = pct(schema_profiled_opds, total_opds);
     let lk01_pct = pct(lk01_filled, total_opds);
     let dssd_pct = dssd_summary.overall_fill_pct;
-    let desa_pct = pct(dc_count, total_desa);
+    let desa_pct = pct(villages_baseline_profiled, total_desa);
     let active_channels = source_channels.iter().filter(|s| s.items_available > 0).count();
     let src_pct = pct(active_channels, source_channels.len());
 
@@ -847,7 +926,11 @@ pub fn analyze_data_diversity(
             total: total_opds,
             coverage_pct: opd_profile_pct,
             status: status_from_pct(opd_profile_pct),
-            highlight: format!("6 OPD prioritas = 64,1% dataset; {} OPD menyusul", opd_summary.schema_unprofiled_opds),
+            highlight: if opd_summary.schema_unprofiled_opds == 0 {
+                format!("{}/{} OPD (100%) terprofil berkas aktualnya; {} OPD terhenti <=2023", schema_profiled_opds, total_opds, stale_opds.len())
+            } else {
+                format!("{} OPD terprofil; {} OPD menyusul", schema_profiled_opds, opd_summary.schema_unprofiled_opds)
+            },
         },
         DimensionScore {
             dimension: "dssd".into(),
@@ -860,12 +943,15 @@ pub fn analyze_data_diversity(
         },
         DimensionScore {
             dimension: "desa".into(),
-            label: "Profil Terkurasi Desa Cantik (67 Desa/Kel)".into(),
-            covered: dc_count,
+            label: "Profil Terstandar 67 Desa/Kel & 9 Kec (PH-0072)".into(),
+            covered: villages_baseline_profiled,
             total: total_desa,
             coverage_pct: desa_pct,
             status: status_from_pct(desa_pct),
-            highlight: format!("Crosswalk 10-digit 67/67 (100%); profil desa baru 4/67 di Kec. Mempawah Timur"),
+            highlight: format!(
+                "Crosswalk 10-digit {}/{}; baseline Wilkerstat {}/{} ({} kec); Desa Cantik intensif {}/{}",
+                cw_matched, total_desa, villages_baseline_profiled, total_desa, kec_profiled, dc_count, total_desa
+            ),
         },
         DimensionScore {
             dimension: "sources".into(),
@@ -874,7 +960,11 @@ pub fn analyze_data_diversity(
             total: source_channels.len(),
             coverage_pct: src_pct,
             status: status_from_pct(src_pct),
-            highlight: format!("{}/{} kanal aktif; kanal transkrip video masih 0", active_channels, source_channels.len()),
+            highlight: if active_channels == source_channels.len() {
+                format!("{}/{} kanal multimodal aktif (100%, termasuk transkrip video via yt-api-gateway)", active_channels, source_channels.len())
+            } else {
+                format!("{}/{} kanal aktif; {} kanal masih 0", active_channels, source_channels.len(), source_channels.len() - active_channels)
+            },
         },
     ];
 

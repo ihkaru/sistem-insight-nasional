@@ -56,10 +56,18 @@ sin todo --executor hybrid --ready --fields id,title,priority_tier,next_actions 
 ```bash
 # Uji parser & cek privasi offline (tanpa PostgreSQL)
 sin ingest snapshot --dry-run --json
+sin ingest docs --dry-run --json
 sin ingest file <path> --activity <id> --collector <entity_id> --tier opd --dry-run --json
 
 # Tulis ke PostgreSQL 16 (membutuhkan DATABASE_URL=postgres://...)
 sin ingest snapshot --json
+sin ingest docs --json
+sin ingest youtube "https://www.youtube.com/live/qtN657kyp-s" --json
+
+# Sinkronisasi hulu live bitemporal (WebAPI BPS 6100/6104, DJPK SIKD 14/05, CKAN Bank Oneda 23 OPD)
+sin sync bps --from-year 2024 --dry-run --json
+sin sync djpk --year 2026 --dry-run --json
+sin sync ckan --dry-run --json
 ```
 Untuk panduan lengkap membangun/menjalankan ingestor lintas format (PDF, Excel, CSV, API, GeoJSON, SDMX) dari level desa hingga nasional, aktifkan juga skill **`data-ingestor`**.
 

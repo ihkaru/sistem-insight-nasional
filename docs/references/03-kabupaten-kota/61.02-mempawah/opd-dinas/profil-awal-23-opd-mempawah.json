@@ -11,9 +11,10 @@
       "Dispusip",
       "Bapperida"
     ],
-    "schema_profiled_count": 6,
+    "schema_profiled_count": 23,
     "total_ckan_datasets": 426,
-    "total_ckan_resources": 3915
+    "total_ckan_resources": 3915,
+    "schema_profile_source": "profil-skema-bank-oneda-23-opd-mempawah.json"
   },
   "opds": [
     {
@@ -161,9 +162,14 @@
         "rpjmd.11",
         "rpjmd.12"
       ],
-      "schema_profiled_ph0013c": false,
-      "year_range_profiled": null,
-      "defect_summary_ph0013c": null
+      "schema_profiled_ph0013c": true,
+      "year_range_profiled": [
+        2019,
+        2022
+      ],
+      "defect_summary_ph0013c": {
+        "csv_semicolon_delimiter": 2
+      }
     },
     {
       "ckan_slug": "dinsospppapmpemdes",
@@ -188,9 +194,14 @@
         "rpjmd.15",
         "rpjmd.25"
       ],
-      "schema_profiled_ph0013c": false,
-      "year_range_profiled": null,
-      "defect_summary_ph0013c": null
+      "schema_profiled_ph0013c": true,
+      "year_range_profiled": [
+        2019,
+        2023
+      ],
+      "defect_summary_ph0013c": {
+        "csv_semicolon_delimiter": 3
+      }
     },
     {
       "ckan_slug": "dinas-perindustrian-perdagangan-dan-tenaga-kerja",
@@ -246,9 +257,17 @@
         "rpjmd.02",
         "rpjmd.06"
       ],
-      "schema_profiled_ph0013c": false,
-      "year_range_profiled": null,
-      "defect_summary_ph0013c": null
+      "schema_profiled_ph0013c": true,
+      "year_range_profiled": [
+        2018,
+        2025
+      ],
+      "defect_summary_ph0013c": {
+        "csv_semicolon_delimiter": 2,
+        "empty_spacer_rows": 1,
+        "phantom_trailing_empty_columns": 2,
+        "ghost_empty_rows_in_xlsx": 1
+      }
     },
     {
       "ckan_slug": "dinas-perhubungan-dan-lingkungan-hidup",
@@ -270,9 +289,14 @@
       "rpjmd_links": [
         "rpjmd.19"
       ],
-      "schema_profiled_ph0013c": false,
-      "year_range_profiled": null,
-      "defect_summary_ph0013c": null
+      "schema_profiled_ph0013c": true,
+      "year_range_profiled": [
+        2019,
+        2025
+      ],
+      "defect_summary_ph0013c": {
+        "csv_semicolon_delimiter": 2
+      }
     },
     {
       "ckan_slug": "dinas-perpustakaan-dan-kearsipan",
@@ -294,9 +318,15 @@
       "rpjmd_links": [
         "rpjmd.13"
       ],
-      "schema_profiled_ph0013c": false,
-      "year_range_profiled": null,
-      "defect_summary_ph0013c": null
+      "schema_profiled_ph0013c": true,
+      "year_range_profiled": [
+        2019,
+        2025
+      ],
+      "defect_summary_ph0013c": {
+        "divergent_geo_column_naming_vs_sdi_template": 3,
+        "csv_semicolon_delimiter": 2
+      }
     },
     {
       "ckan_slug": "dinas-pekerjaan-umum-dan-penataan-ruang",
@@ -318,9 +348,15 @@
         "rpjmd.16",
         "rpjmd.17"
       ],
-      "schema_profiled_ph0013c": false,
-      "year_range_profiled": null,
-      "defect_summary_ph0013c": null
+      "schema_profiled_ph0013c": true,
+      "year_range_profiled": [
+        2019,
+        2025
+      ],
+      "defect_summary_ph0013c": {
+        "csv_semicolon_delimiter": 2,
+        "wide_table_needs_unpivot": 1
+      }
     },
     {
       "ckan_slug": "badan-penanggulangan-bencana-daerah",
@@ -341,9 +377,15 @@
       "rpjmd_links": [
         "rpjmd.20"
       ],
-      "schema_profiled_ph0013c": false,
-      "year_range_profiled": null,
-      "defect_summary_ph0013c": null
+      "schema_profiled_ph0013c": true,
+      "year_range_profiled": [
+        2019,
+        2024
+      ],
+      "defect_summary_ph0013c": {
+        "csv_semicolon_delimiter": 2,
+        "wide_table_needs_unpivot": 1
+      }
     },
     {
       "ckan_slug": "sekretariat-dprd",
@@ -362,9 +404,14 @@
       "dssd_indicators_total": 50,
       "dssd_indicators_non_zero": 47,
       "rpjmd_links": [],
-      "schema_profiled_ph0013c": false,
-      "year_range_profiled": null,
-      "defect_summary_ph0013c": null
+      "schema_profiled_ph0013c": true,
+      "year_range_profiled": [
+        2019,
+        2025
+      ],
+      "defect_summary_ph0013c": {
+        "csv_semicolon_delimiter": 2
+      }
     },
     {
       "ckan_slug": "dinas-perumahan-kawasan-permukiman-dan-pertanahan",
@@ -386,9 +433,14 @@
       "rpjmd_links": [
         "rpjmd.18"
       ],
-      "schema_profiled_ph0013c": false,
-      "year_range_profiled": null,
-      "defect_summary_ph0013c": null
+      "schema_profiled_ph0013c": true,
+      "year_range_profiled": [
+        2019,
+        2025
+      ],
+      "defect_summary_ph0013c": {
+        "csv_semicolon_delimiter": 2
+      }
     },
     {
       "ckan_slug": "badan-pengelola-pajak-dan-retribusi-daerah",
@@ -409,9 +461,15 @@
       "rpjmd_links": [
         "rpjmd.04"
       ],
-      "schema_profiled_ph0013c": false,
-      "year_range_profiled": null,
-      "defect_summary_ph0013c": null
+      "schema_profiled_ph0013c": true,
+      "year_range_profiled": [
+        2019,
+        2025
+      ],
+      "defect_summary_ph0013c": {
+        "wide_table_needs_unpivot": 3,
+        "csv_semicolon_delimiter": 2
+      }
     },
     {
       "ckan_slug": "badan-kepegawaian-dan-sumber-daya-manusia",
@@ -433,9 +491,17 @@
       "rpjmd_links": [
         "rpjmd.05"
       ],
-      "schema_profiled_ph0013c": false,
-      "year_range_profiled": null,
-      "defect_summary_ph0013c": null
+      "schema_profiled_ph0013c": true,
+      "year_range_profiled": [
+        2018,
+        2022
+      ],
+      "defect_summary_ph0013c": {
+        "phantom_trailing_empty_columns": 1,
+        "wide_table_needs_unpivot": 3,
+        "csv_semicolon_delimiter": 2,
+        "empty_spacer_rows": 1
+      }
     },
     {
       "ckan_slug": "dinas-kependudukan-dan-pencatatan-sipil",
@@ -454,9 +520,15 @@
       "dssd_indicators_total": 100,
       "dssd_indicators_non_zero": 50,
       "rpjmd_links": [],
-      "schema_profiled_ph0013c": false,
-      "year_range_profiled": null,
-      "defect_summary_ph0013c": null
+      "schema_profiled_ph0013c": true,
+      "year_range_profiled": [
+        2019,
+        2023
+      ],
+      "defect_summary_ph0013c": {
+        "wide_table_needs_unpivot": 3,
+        "csv_semicolon_delimiter": 2
+      }
     },
     {
       "ckan_slug": "satuan-polisi-pamong-praja",
@@ -475,9 +547,14 @@
       "dssd_indicators_total": 386,
       "dssd_indicators_non_zero": 90,
       "rpjmd_links": [],
-      "schema_profiled_ph0013c": false,
-      "year_range_profiled": null,
-      "defect_summary_ph0013c": null
+      "schema_profiled_ph0013c": true,
+      "year_range_profiled": [
+        2019,
+        2022
+      ],
+      "defect_summary_ph0013c": {
+        "csv_semicolon_delimiter": 2
+      }
     },
     {
       "ckan_slug": "inspektorat-daerah",
@@ -500,9 +577,15 @@
         "rpjmd.02",
         "rpjmd.03"
       ],
-      "schema_profiled_ph0013c": false,
-      "year_range_profiled": null,
-      "defect_summary_ph0013c": null
+      "schema_profiled_ph0013c": true,
+      "year_range_profiled": [
+        2019,
+        2025
+      ],
+      "defect_summary_ph0013c": {
+        "csv_semicolon_delimiter": 2,
+        "download_or_parse_error": 1
+      }
     },
     {
       "ckan_slug": "badan-perencanaan-pembangunan-daerah",
@@ -528,9 +611,16 @@
         "rpjmd.23",
         "rpjmd.25"
       ],
-      "schema_profiled_ph0013c": false,
-      "year_range_profiled": null,
-      "defect_summary_ph0013c": null
+      "schema_profiled_ph0013c": true,
+      "year_range_profiled": [
+        2021,
+        2023
+      ],
+      "defect_summary_ph0013c": {
+        "wide_table_needs_unpivot": 3,
+        "csv_semicolon_delimiter": 2,
+        "phantom_trailing_empty_columns": 1
+      }
     },
     {
       "ckan_slug": "badan-kesatuan-bangsa-dan-politik",
@@ -549,9 +639,16 @@
       "dssd_indicators_total": 77,
       "dssd_indicators_non_zero": 43,
       "rpjmd_links": [],
-      "schema_profiled_ph0013c": false,
-      "year_range_profiled": null,
-      "defect_summary_ph0013c": null
+      "schema_profiled_ph0013c": true,
+      "year_range_profiled": [
+        2019,
+        2025
+      ],
+      "defect_summary_ph0013c": {
+        "csv_semicolon_delimiter": 2,
+        "non_canonical_geo_naming": 1,
+        "wide_table_needs_unpivot": 1
+      }
     },
     {
       "ckan_slug": "badan-pengelola-keuangan-dan-aset-daerah",
@@ -606,9 +703,14 @@
       "rpjmd_links": [
         "rpjmd.07"
       ],
-      "schema_profiled_ph0013c": false,
-      "year_range_profiled": null,
-      "defect_summary_ph0013c": null
+      "schema_profiled_ph0013c": true,
+      "year_range_profiled": [
+        2019,
+        2025
+      ],
+      "defect_summary_ph0013c": {
+        "csv_semicolon_delimiter": 1
+      }
     }
   ]
 }

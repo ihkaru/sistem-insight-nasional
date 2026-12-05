@@ -4,6 +4,7 @@ pub mod ingest;
 pub mod models;
 pub mod roadmap;
 pub mod store;
+pub mod sync;
 
 pub use diversity::{
     DatabaseDiversitySnapshot, DesaDiversitySummary, DimensionScore, DiversityFocus,
@@ -16,6 +17,10 @@ pub use error::{
     EXIT_USAGE_OR_VALIDATION, SinError, SinResult,
 };
 pub use ingest::{ApiIngestRequest, FileIngestRequest, IngestReport};
+pub use sync::{
+    DEFAULT_YT_GATEWAY_URL, YoutubeIngestRequest, extract_youtube_video_id,
+    ingest_youtube_transcript, sync_bps_live, sync_ckan_live, sync_djpk_live,
+};
 pub use models::{
     ActorRecord, BatchUpsertStats, DataClassification, DeckReactionInput, DeckReactionRecord,
     DocumentChunkInput, EntityLinkInput, EntityLinkRecord, EpssQualitySummary, ExpertContextInput,
@@ -208,13 +213,38 @@ mod tests {
         assert!(!rep.underutilized_gaps.is_empty());
         let rpjmd = rep.rpjmd.unwrap();
         assert_eq!(rpjmd.total_indicators, 26);
-        assert_eq!(rpjmd.missing_snapshot_data_count, 21);
+        assert_eq!(rpjmd.with_verified_snapshot_data, 10);
+        assert_eq!(rpjmd.missing_snapshot_data_count, 16);
+        assert!(rpjmd.stale_before_2025.is_empty());
         let opd = rep.opd.unwrap();
         assert_eq!(opd.total_opds, 23);
+        assert_eq!(opd.schema_profiled_opds, 23);
         assert_eq!(opd.lk01_missing_opds.len(), 4);
         let desa = rep.desa.unwrap();
         assert_eq!(desa.total_desa_kelurahan, 67);
+        assert_eq!(desa.crosswalk_matched, 67);
+        assert_eq!(desa.villages_baseline_profiled, 67);
+        assert_eq!(desa.kecamatan_profiled, 9);
         assert_eq!(desa.desa_cantik_profiled, 4);
+        let channels = rep.source_channels.unwrap();
+        let active_ch = channels.iter().filter(|c| c.items_available > 0).count();
+        assert_eq!(active_ch, 8);
+    }
+
+    #[tokio::test]
+    async fn dry_run_core_documents_fts_manifest_parses_pdfs_and_markdown() {
+        let repo_root = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .parent()
+            .unwrap()
+            .parent()
+            .unwrap();
+        let rep = ingest::ingest_core_documents(None, repo_root, true)
+            .await
+            .unwrap();
+        assert!(rep.dry_run);
+        assert_eq!(rep.source_format, "docs_batch");
+        assert!(rep.documents_stored >= 15);
+        assert!(rep.chunks_stored >= 50);
     }
 
     #[tokio::test]

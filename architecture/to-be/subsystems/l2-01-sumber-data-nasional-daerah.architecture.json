@@ -55,6 +55,13 @@
       "interfaces": [{ "unique-id": "if-kalbar-ckan", "protocol": "HTTPS" }]
     },
     {
+      "unique-id": "sys-yt-api-gateway",
+      "node-type": "service",
+      "name": "Gateway Transkrip YouTube (yt-api-gateway)",
+      "description": "Microservice internal teraudit (yt.dvlpid.my.id, ipds6104/yt-api-gateway) dengan rotasi kunci least-used, constant-time auth, dan guard batch untuk menarik transkrip resmi rapat DPR dan bimtek BPS tanpa scraping/bypass.",
+      "interfaces": [{ "unique-id": "if-yt-gateway-rest", "protocol": "HTTPS" }]
+    },
+    {
       "unique-id": "data-rpjmd-2025-2029-target",
       "node-type": "data-asset",
       "name": "Tabel 3.3 Target RPJMD 2025-2029",
@@ -63,8 +70,8 @@
     {
       "unique-id": "sys-on-demand-ingestion-adapters",
       "node-type": "service",
-      "name": "Adaptor Ingesti On-Demand dan Normalizer",
-      "description": "Kumpulan adaptor tipis (dibangun hanya bila dibutuhkan >= 2 keluaran) dengan backoff 429, whitelist kolom, dan crosswalk wilayah 10-digit.",
+      "name": "Adaptor Ingesti Terjadwal dan Normalizer (sin-core + Scheduler)",
+      "description": "Konektor sinkronisasi Rust terjadwal (sin-core::sync + sin-server schedule:work & queue:work) untuk WebAPI BPS 6104/6100, DJPK SIKD 14/05, Bank Oneda CKAN 23 OPD, yt-api-gateway, dan FTS dokumen dengan backoff 429, idempotensi bitemporal, SHA-256 Bronze, dan crosswalk wilayah 10-digit.",
       "interfaces": [{ "unique-id": "if-adapters-in", "protocol": "HTTPS" }]
     },
     {
@@ -137,6 +144,17 @@
       "relationship-type": {
         "connects": {
           "source": { "node": "sys-portal-sdi-kalbar", "interface": "if-kalbar-ckan" },
+          "destination": { "node": "sys-on-demand-ingestion-adapters", "interface": "if-adapters-in" }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l2-01-ytgw-to-adapters",
+      "description": "Adaptor menarik transkrip rapat DPR dan bimtek BPS terverifikasi dari yt-api-gateway ke indeks FTS PostgreSQL",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "sys-yt-api-gateway", "interface": "if-yt-gateway-rest" },
           "destination": { "node": "sys-on-demand-ingestion-adapters", "interface": "if-adapters-in" }
         }
       }

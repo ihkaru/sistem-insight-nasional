@@ -17,6 +17,10 @@ const DJPK_PATH = resolve(
   REPO_ROOT,
   "docs/references/03-kabupaten-kota/61.02-mempawah/opd-dinas/konteks-fiskal-djpk-apbd-mempawah-2020-2026.json"
 );
+const BPS_STRATEGIC_PATH = resolve(
+  REPO_ROOT,
+  "docs/references/03-kabupaten-kota/61.02-mempawah/bps-kabkot/data-strategis-bps-mempawah-6104.json"
+);
 const DEFAULT_OUT_MD = resolve(
   REPO_ROOT,
   "docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/lintasan-26-target-rpjmd-dan-fiskal-mempawah.md"
@@ -28,8 +32,11 @@ function main(): void {
   const bridge = JSON.parse(readFileSync(BRIDGE_PATH, "utf-8"));
   const deck = JSON.parse(readFileSync(DECK_PATH, "utf-8"));
   const djpk = JSON.parse(readFileSync(DJPK_PATH, "utf-8"));
+  const bpsStrategic = existsSync(BPS_STRATEGIC_PATH)
+    ? JSON.parse(readFileSync(BPS_STRATEGIC_PATH, "utf-8"))
+    : undefined;
 
-  const report = buildTrajectoryReport(bridge, deck, djpk, 2026);
+  const report = buildTrajectoryReport(bridge, deck, djpk, 2026, bpsStrategic);
   const md = renderTrajectoryMarkdown(report);
 
   if (cmd === "check") {

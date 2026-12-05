@@ -722,6 +722,198 @@ pub async fn ingest_mempawah_snapshot(
         },
     ];
 
+    // Enrich snapshot with official BPS Strategic Indicators 2020-2026 (Mempawah 6104, Kalbar 6100, & Nasional Inflasi benchmark)
+    let bps_strat_rel =
+        "docs/references/03-kabupaten-kota/61.02-mempawah/bps-kabkot/data-strategis-bps-mempawah-6104.json";
+    let bps_strat_path = repo_root.join(bps_strat_rel);
+    let mut bps_strat_loaded_rows = 0usize;
+    if bps_strat_path.is_file() {
+        if let Ok(b_bytes) = std::fs::read(&bps_strat_path) {
+            if let Ok(b_json) = serde_json::from_slice::<Value>(&b_bytes) {
+                let strat_retrieved = b_json
+                    .get("retrieved_date")
+                    .and_then(Value::as_str)
+                    .unwrap_or(&retrieved)
+                    .to_string();
+                if let Some(inds) = b_json.get("indicators").and_then(Value::as_array) {
+                    for ind in inds {
+                        let ind_id = ind
+                            .get("indicator_id")
+                            .and_then(Value::as_str)
+                            .unwrap_or("bps.strategis");
+                        let ind_name = ind
+                            .get("name")
+                            .and_then(Value::as_str)
+                            .unwrap_or(ind_id);
+                        let unit = ind.get("unit").and_then(Value::as_str).unwrap_or("nilai");
+                        let rpjmd_id = ind.get("rpjmd_id").and_then(Value::as_str);
+                        let src_domain = ind
+                            .pointer("/source/domain")
+                            .and_then(Value::as_str)
+                            .unwrap_or("6100");
+                        let src_var_id = ind
+                            .pointer("/source/var_id")
+                            .and_then(Value::as_i64)
+                            .unwrap_or(0);
+                        let derived = ind
+                            .pointer("/source/derived_formula")
+                            .and_then(Value::as_str);
+
+                        for (field, area_code, tier) in [
+                            ("mempawah_6104", "6104", GovernanceTier::Kabkot),
+                            ("kalbar_6100", "6100", GovernanceTier::Provinsi),
+                        ] {
+                            if let Some(series_map) = ind.get(field).and_then(Value::as_object) {
+                                for (yr, val) in series_map {
+                                    let Some(num) = val.as_f64() else {
+                                        continue;
+                                    };
+                                    observations.push(ObservationInput {
+                                        indicator_id: ind_id.to_string(),
+                                        indicator_name: ind_name.to_string(),
+                                        ref_area_code: area_code.to_string(),
+                                        ref_area_tier: tier,
+                                        time_period: yr.clone(),
+                                        obs_value: Some(num),
+                                        obs_value_text: None,
+                                        unit: unit.to_string(),
+                                        obs_status: Some(if derived.is_some() {
+                                            "provisional".into()
+                                        } else {
+                                            "final".into()
+                                        }),
+                                        rse_pct: None,
+                                        ci_lower: None,
+                                        ci_upper: None,
+                                        sample_n: None,
+                                        reliability_grade: None,
+                                        dimensions: json!({
+                                            "source_channel": "webapi_bps_2026",
+                                            "bps_domain": src_domain,
+                                            "bps_var_id": src_var_id,
+                                            "rpjmd_id": rpjmd_id,
+                                        }),
+                                        attributes: json!({
+                                            "verification": "data-publik",
+                                            "retrieved": strat_retrieved,
+                                            "derived_formula": derived,
+                                            "source_ref": bps_strat_rel,
+                                        }),
+                                    });
+                                    bps_strat_loaded_rows += 1;
+                                }
+                            }
+                        }
+                    }
+                }
+                // Quarterly PDRB LPE Mempawah (2024 Q1 - 2026 Q2)
+                if let Some(qrows) = b_json
+                    .get("pdrb_quarterly_mempawah_2024_2026")
+                    .and_then(Value::as_array)
+                {
+                    for q in qrows {
+                        let period = q.get("period").and_then(Value::as_str).unwrap_or("");
+                        if period.is_empty() {
+                            continue;
+                        }
+                        if let Some(yoy) = q.get("lpe_yoy_pct").and_then(Value::as_f64) {
+                            observations.push(ObservationInput {
+                                indicator_id: "bps.lpe_triwulan_yoy".into(),
+                                indicator_name: "Laju Pertumbuhan PDRB Triwulanan (y-on-y) Mempawah".into(),
+                                ref_area_code: "6104".into(),
+                                ref_area_tier: GovernanceTier::Kabkot,
+                                time_period: period.to_string(),
+                                obs_value: Some(yoy),
+                                obs_value_text: None,
+                                unit: "Persen".into(),
+                                obs_status: Some(if period.starts_with("2026") {
+                                    "provisional".into()
+                                } else {
+                                    "final".into()
+                                }),
+                                rse_pct: None,
+                                ci_lower: None,
+                                ci_upper: None,
+                                sample_n: None,
+                                reliability_grade: None,
+                                dimensions: json!({
+                                    "source_channel": "webapi_bps_2026",
+                                    "bps_domain": "6100",
+                                    "bps_var_id": 445,
+                                    "frequency": "quarterly",
+                                }),
+                                attributes: json!({
+                                    "verification": "data-publik",
+                                    "source_ref": bps_strat_rel,
+                                }),
+                            });
+                            bps_strat_loaded_rows += 1;
+                        }
+                    }
+                }
+                // National (Indonesia 0000) & Kalbar (6100) Inflation YoY benchmark (covers GovernanceTier::Nasional in DB!)
+                if let Some(irows) = b_json
+                    .get("inflasi_yoy_kalbar_2024_2026")
+                    .and_then(Value::as_array)
+                {
+                    for r in irows {
+                        let period = r.get("period").and_then(Value::as_str).unwrap_or("");
+                        if period.is_empty() {
+                            continue;
+                        }
+                        for (field, area_code, tier) in [
+                            ("indonesia_yoy_pct", "0000", GovernanceTier::Nasional),
+                            ("kalbar_yoy_pct", "6100", GovernanceTier::Provinsi),
+                        ] {
+                            if let Some(v) = r.get(field).and_then(Value::as_f64) {
+                                observations.push(ObservationInput {
+                                    indicator_id: "bps.inflasi_yoy".into(),
+                                    indicator_name: "Inflasi Tahunan (y-on-y, 2022=100)".into(),
+                                    ref_area_code: area_code.into(),
+                                    ref_area_tier: tier,
+                                    time_period: period.to_string(),
+                                    obs_value: Some(v),
+                                    obs_value_text: None,
+                                    unit: "Persen".into(),
+                                    obs_status: Some("final".into()),
+                                    rse_pct: None,
+                                    ci_lower: None,
+                                    ci_upper: None,
+                                    sample_n: None,
+                                    reliability_grade: None,
+                                    dimensions: json!({
+                                        "source_channel": "webapi_bps_2026",
+                                        "bps_domain": "6100",
+                                        "bps_var_id": 439,
+                                        "base_year": "2022=100",
+                                    }),
+                                    attributes: json!({
+                                        "verification": "data-publik",
+                                        "source_ref": bps_strat_rel,
+                                    }),
+                                });
+                                bps_strat_loaded_rows += 1;
+                            }
+                        }
+                    }
+                }
+                checks.push(ValidationCheckInput {
+                    gsbpm_phase: "6.2 Validate Outputs".into(),
+                    epss_indicator_code: Some("20301".into()),
+                    rule_name: "bps_strategic_2020_2026_up_to_date".into(),
+                    passed: bps_strat_loaded_rows > 0,
+                    rows_checked: bps_strat_loaded_rows as i64,
+                    rows_failed: 0,
+                    detail: json!({
+                        "rpjmd_bps_indicators_covered": b_json.pointer("/summary/rpjmd_bps_indicators_covered"),
+                        "indicators_with_2026_data": b_json.pointer("/summary/indicators_with_2026_data"),
+                        "source": bps_strat_rel
+                    }),
+                });
+            }
+        }
+    }
+
     // Enrich snapshot with official DJPK Kemenkeu SIKD APBD & TKDD (PH-0013D) if archived in repo
     let djpk_rel = "docs/references/03-kabupaten-kota/61.02-mempawah/opd-dinas/konteks-fiskal-djpk-apbd-mempawah-2020-2026.json";
     let djpk_path = repo_root.join(djpk_rel);
@@ -808,14 +1000,24 @@ pub async fn ingest_mempawah_snapshot(
         }
     }
 
-    // Enrich GSBPM/EPSS validation_checks with actual 6-OPD Bank Oneda schema profile (PH-0013C)
-    let profile_rel = "docs/references/03-kabupaten-kota/61.02-mempawah/opd-dinas/profil-skema-bank-oneda-6-opd-prioritas.json";
-    let profile_path = repo_root.join(profile_rel);
+    // Enrich GSBPM/EPSS validation_checks with actual Bank Oneda schema profile (prefer full 23-OPD over 6-OPD fallback)
+    let profile_23_rel = "docs/references/03-kabupaten-kota/61.02-mempawah/opd-dinas/profil-skema-bank-oneda-23-opd-mempawah.json";
+    let profile_6_rel = "docs/references/03-kabupaten-kota/61.02-mempawah/opd-dinas/profil-skema-bank-oneda-6-opd-prioritas.json";
+    let (profile_rel, profile_path) = if repo_root.join(profile_23_rel).is_file() {
+        (profile_23_rel, repo_root.join(profile_23_rel))
+    } else {
+        (profile_6_rel, repo_root.join(profile_6_rel))
+    };
     if profile_path.is_file() {
         if let Ok(prof_bytes) = std::fs::read(&profile_path) {
             if let Ok(prof_json) = serde_json::from_slice::<Value>(&prof_bytes) {
                 let sampled = prof_json
                     .pointer("/totals/files_downloaded_ok")
+                    .and_then(Value::as_i64)
+                    .unwrap_or(0);
+                let opds_prof = prof_json
+                    .pointer("/totals/opds_profiled")
+                    .or_else(|| prof_json.pointer("/totals/priority_opds_profiled"))
                     .and_then(Value::as_i64)
                     .unwrap_or(0);
                 let pii_hits = prof_json
@@ -841,11 +1043,12 @@ pub async fn ingest_mempawah_snapshot(
                 checks.push(ValidationCheckInput {
                     gsbpm_phase: "5.3 Review and Validate".into(),
                     epss_indicator_code: Some("40103".into()),
-                    rule_name: "ckan_6opd_schema_profile_zero_pii_and_merged".into(),
+                    rule_name: "ckan_all_opd_schema_profile_zero_pii_and_merged".into(),
                     passed: pii_hits == 0 && sampled > 0,
                     rows_checked: sampled.max(1),
                     rows_failed: pii_hits,
                     detail: json!({
+                        "opds_profiled": opds_prof,
                         "files_sampled": sampled,
                         "pii_header_hits": pii_hits,
                         "source": profile_rel
@@ -854,11 +1057,12 @@ pub async fn ingest_mempawah_snapshot(
                 checks.push(ValidationCheckInput {
                     gsbpm_phase: "5.2 Classify and Code".into(),
                     epss_indicator_code: Some("20501".into()),
-                    rule_name: "ckan_6opd_header_standardization_audit".into(),
+                    rule_name: "ckan_all_opd_header_standardization_audit".into(),
                     passed: schema_anomalies == 0,
                     rows_checked: sampled.max(1),
                     rows_failed: schema_anomalies,
                     detail: json!({
+                        "opds_profiled": opds_prof,
                         "global_defect_counts": defects,
                         "source": profile_rel
                     }),
@@ -867,26 +1071,96 @@ pub async fn ingest_mempawah_snapshot(
         }
     }
 
-    // Enrich snapshot with 4 Desa Cantik Wilkerstat 2026_1 non-PII village aggregates (PH-0013E)
-    let desa_rel = "docs/references/04-desa-kelurahan/61.02-mempawah/profil-4-desa-cantik-mempawah.json";
-    let desa_path = repo_root.join(desa_rel);
+    // Enrich snapshot with ALL 9 Kecamatan (tier=kecamatan) & 67 Desa/Kelurahan (tier=desa) Wilkerstat 2026_1 non-PII aggregates (PH-0072),
+    // falling back to 4 Desa Cantik if the 67-desa file is absent.
+    let desa67_rel =
+        "docs/references/04-desa-kelurahan/61.02-mempawah/profil-67-desa-dan-9-kecamatan-mempawah.json";
+    let desa4_rel =
+        "docs/references/04-desa-kelurahan/61.02-mempawah/profil-4-desa-cantik-mempawah.json";
+    let (desa_rel, desa_path) = if repo_root.join(desa67_rel).is_file() {
+        (desa67_rel, repo_root.join(desa67_rel))
+    } else {
+        (desa4_rel, repo_root.join(desa4_rel))
+    };
     let mut desa_cantik_entries: Vec<(String, String, String)> = Vec::new();
     if desa_path.is_file() {
         if let Ok(desa_bytes) = std::fs::read(&desa_path) {
             if let Ok(desa_json) = serde_json::from_slice::<Value>(&desa_bytes) {
+                // 1. All 9 Kecamatan (closes GovernanceTier::Kecamatan in PostgreSQL!)
+                if let Some(kecs) = desa_json.get("kecamatan").and_then(Value::as_array) {
+                    for k in kecs {
+                        let bps_code = k.get("bps_code").and_then(Value::as_str).unwrap_or("");
+                        let name = k.get("name").and_then(Value::as_str).unwrap_or("");
+                        if bps_code.is_empty() {
+                            continue;
+                        }
+                        let w = k.get("wilkerstat_2026_1");
+                        let lm = k.get("landmark_teranonimisasi");
+                        let k_metrics: [(&str, &str, Option<f64>, &str); 4] = [
+                            ("kecamatan.wilkerstat.kk", "Jumlah Kepala Keluarga Kecamatan (Wilkerstat 2026_1)", w.and_then(|x| x.get("kk")).and_then(Value::as_f64), "kk"),
+                            ("kecamatan.wilkerstat.usaha", "Jumlah Muatan Usaha Kecamatan (Wilkerstat 2026_1)", w.and_then(|x| x.get("usaha")).and_then(Value::as_f64), "unit_usaha"),
+                            ("kecamatan.wilkerstat.sls", "Jumlah SLS/Sub-SLS Kecamatan (Wilkerstat 2026_1)", w.and_then(|x| x.get("sls_total")).and_then(Value::as_f64), "sls"),
+                            ("kecamatan.wilkerstat.titik_bangunan", "Jumlah Titik Bangunan Teranonimisasi Kecamatan (Wilkerstat 2026_1)", lm.and_then(|x| x.get("titik_bangunan")).and_then(Value::as_f64), "titik"),
+                        ];
+                        for (ind_id, ind_name, val, unit) in k_metrics {
+                            if let Some(num) = val {
+                                observations.push(ObservationInput {
+                                    indicator_id: ind_id.into(),
+                                    indicator_name: ind_name.into(),
+                                    ref_area_code: bps_code.to_string(),
+                                    ref_area_tier: GovernanceTier::Kecamatan,
+                                    time_period: "2026".into(),
+                                    obs_value: Some(num),
+                                    obs_value_text: None,
+                                    unit: unit.into(),
+                                    obs_status: Some("final".into()),
+                                    rse_pct: None,
+                                    ci_lower: None,
+                                    ci_upper: None,
+                                    sample_n: None,
+                                    reliability_grade: None,
+                                    dimensions: json!({
+                                        "kecamatan": name,
+                                        "wilkerstat_release": "2026_1",
+                                    }),
+                                    attributes: json!({
+                                        "verification": "dokumen-lokal",
+                                        "source_ref": desa_rel,
+                                    }),
+                                });
+                            }
+                        }
+                    }
+                }
+                // 2. All 67 Desa/Kelurahan (or 4 Desa Cantik fallback)
                 if let Some(villages) = desa_json.get("villages").and_then(Value::as_array) {
                     for v in villages {
                         let bps_code = v.get("bps_code").and_then(Value::as_str).unwrap_or("");
                         let geo_id = v.get("geo_id").and_then(Value::as_str).unwrap_or("");
                         let name = v.get("name").and_then(Value::as_str).unwrap_or("");
-                        let cohort = v
-                            .get("desa_cantik_cohort")
+                        let kec_name = v
+                            .get("kecamatan_name")
                             .and_then(Value::as_str)
-                            .unwrap_or("Desa Cantik");
+                            .unwrap_or("Mempawah Timur");
+                        let cohort_opt = v.get("desa_cantik_cohort").and_then(Value::as_str);
+                        let profile_tier = v
+                            .get("profile_tier")
+                            .and_then(Value::as_str)
+                            .unwrap_or(if cohort_opt.is_some() {
+                                "desa_cantik_intensif"
+                            } else {
+                                "baseline_wilkerstat_2026_1"
+                            });
                         if bps_code.is_empty() {
                             continue;
                         }
-                        desa_cantik_entries.push((geo_id.to_string(), name.to_string(), cohort.to_string()));
+                        if let Some(cohort) = cohort_opt {
+                            desa_cantik_entries.push((
+                                geo_id.to_string(),
+                                name.to_string(),
+                                cohort.to_string(),
+                            ));
+                        }
                         let w = v.get("wilkerstat_2026_1");
                         let lm = v.get("landmark_teranonimisasi");
                         let v_metrics: [(&str, &str, Option<f64>, &str); 4] = [
@@ -914,8 +1188,9 @@ pub async fn ingest_mempawah_snapshot(
                                     reliability_grade: None,
                                     dimensions: json!({
                                         "village_name": name,
-                                        "kecamatan": "Mempawah Timur",
-                                        "desa_cantik_cohort": cohort,
+                                        "kecamatan": kec_name,
+                                        "profile_tier": profile_tier,
+                                        "desa_cantik_cohort": cohort_opt,
                                     }),
                                     attributes: json!({
                                         "verification": "dokumen-lokal",
@@ -1190,11 +1465,36 @@ pub async fn ingest_mempawah_snapshot(
             .await?;
     }
 
+    if bps_strat_loaded_rows > 0 {
+        store
+            .add_expert_context(&ExpertContextInput {
+                indicator_id: Some("bps.lpe".into()),
+                ref_area_code: Some("6104".into()),
+                time_period: Some("2025".into()),
+                evidence_label: "data-publik".into(),
+                author_role: "Arsitek Sistem BPS Mempawah".into(),
+                summary: "LPE Mempawah 2025 mencapai 8,24% (berlanjut 8,25% Q1 & 8,16% Q2 2026 YoY), tetapi sangat timpang antarsektor: Industri Pengolahan +44,05%, sedangkan Pertanian terkontraksi -4,05% (produksi padi KSA turun 63.064 -> 44.561 ton di 2026) dan Konstruksi -7,68%. Makro tinggi belum otomatis merata di rumah tangga petani.".into(),
+                source_ref: bps_strat_rel.to_string(),
+            })
+            .await?;
+        store
+            .add_expert_context(&ExpertContextInput {
+                indicator_id: Some("bps.rls".into()),
+                ref_area_code: Some("6104".into()),
+                time_period: Some("2026".into()),
+                evidence_label: "data-publik".into(),
+                author_role: "Arsitek Sistem BPS Mempawah".into(),
+                summary: "RLS Mempawah 2026 (7,41 tahun) nyaris stagnan dari 2025 (7,40), masih di bawah target RPJMD 2026 (7,50) dan tertinggal 0,75 tahun dari rata-rata Kalbar (8,16) meski IPM, UHH, dan HLS sudah melampaui target.".into(),
+                source_ref: bps_strat_rel.to_string(),
+            })
+            .await?;
+    }
+
     let sample_obs_ids: Vec<String> = stats.obs_ids.into_iter().take(5).collect();
     let mut next_actions = vec![
-        "Query data berpasangan konteks: sin query --indicator bps.tpt --area 6104 --json".into(),
-        "Telusur graf relasi indikator/OPD/EPSS: sin graph query --node geo:geo-6104 --json".into(),
-        "Pantau kualitas GSBPM/EPSS: sin quality --json".into(),
+        "Query data berpasangan konteks: sin query --indicator bps.lpe --area 6104 --json".into(),
+        "Indeks dokumen regulasi & EPSS ke Full-Text Search: sin ingest docs --json".into(),
+        "Audit keragaman 6 tingkatan live: sin diversity --with-db --json".into(),
     ];
     if let Some(first) = sample_obs_ids.first() {
         next_actions.push(format!("Telusur provenance penuh: sin trace {first} --json"));
@@ -1220,6 +1520,336 @@ pub async fn ingest_mempawah_snapshot(
         sample_obs_ids,
         validation_checks: checks,
         next_actions,
+    })
+}
+
+/// Bulk Full-Text Search indexer for core regulatory PDFs (with automatic companion-OCR fallback),
+/// 5 Quick-Win EPSS drafts, and curated analytical documents into PostgreSQL `knowledge_documents` & `document_chunks` (GIN tsvector).
+pub async fn ingest_core_documents(
+    store: Option<&CentralStore>,
+    repo_root: &Path,
+    dry_run: bool,
+) -> SinResult<IngestReport> {
+    struct CoreDocSpec<'a> {
+        rel_path: &'a str,
+        activity_id: &'a str,
+        title: &'a str,
+        collector: &'a str,
+        tier: GovernanceTier,
+        area: &'a str,
+        prefix: &'a str,
+    }
+
+    let manifest: &[CoreDocSpec<'_>] = &[
+        // 1. Regulasi Nasional Inti (PDF + auto companion OCR fallback)
+        CoreDocSpec {
+            rel_path: "docs/references/01-nasional/regulasi/raw/UU-16-1997-Statistik.pdf",
+            activity_id: "act-doc-uu-16-1997",
+            title: "UU No. 16 Tahun 1997 tentang Statistik",
+            collector: "nat-stat-authority",
+            tier: GovernanceTier::Nasional,
+            area: "0000",
+            prefix: "reg.uu16_1997",
+        },
+        CoreDocSpec {
+            rel_path: "docs/references/01-nasional/regulasi/raw/UU-27-2022-PDP.pdf",
+            activity_id: "act-doc-uu-27-2022",
+            title: "UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi",
+            collector: "nat-sdi-coordinator",
+            tier: GovernanceTier::Nasional,
+            area: "0000",
+            prefix: "reg.uu27_2022",
+        },
+        CoreDocSpec {
+            rel_path: "docs/references/01-nasional/regulasi/raw/Perpres-39-2019-Satu-Data-Indonesia.pdf",
+            activity_id: "act-doc-perpres-39-2019",
+            title: "Perpres No. 39 Tahun 2019 tentang Satu Data Indonesia",
+            collector: "nat-sdi-coordinator",
+            tier: GovernanceTier::Nasional,
+            area: "0000",
+            prefix: "reg.perpres39_2019",
+        },
+        CoreDocSpec {
+            rel_path: "docs/references/01-nasional/regulasi/raw/PP-13-2019-Laporan-dan-Evaluasi-Penyelenggaraan-Pemda.pdf",
+            activity_id: "act-doc-pp-13-2019",
+            title: "PP No. 13 Tahun 2019 tentang Laporan dan Evaluasi Penyelenggaraan Pemda (LPPD/LKPJ)",
+            collector: "nat-home-affairs",
+            tier: GovernanceTier::Nasional,
+            area: "0000",
+            prefix: "reg.pp13_2019",
+        },
+        CoreDocSpec {
+            rel_path: "docs/references/01-nasional/regulasi/raw/Perban-BPS-3-2022-EPSS.pdf",
+            activity_id: "act-doc-perban-bps-3-2022",
+            title: "Peraturan BPS No. 3 Tahun 2022 tentang Evaluasi Penyelenggaraan Statistik Sektoral (EPSS)",
+            collector: "nat-stat-authority",
+            tier: GovernanceTier::Nasional,
+            area: "0000",
+            prefix: "reg.perban3_2022",
+        },
+        CoreDocSpec {
+            rel_path: "docs/references/01-nasional/regulasi/raw/Permendagri-14-2026-Pedoman-RKPD-2027.pdf",
+            activity_id: "act-doc-permendagri-14-2026",
+            title: "Permendagri No. 14 Tahun 2026 tentang Pedoman Penyusunan RKPD 2027",
+            collector: "nat-home-affairs",
+            tier: GovernanceTier::Nasional,
+            area: "0000",
+            prefix: "reg.permendagri14_2026",
+        },
+        CoreDocSpec {
+            rel_path: "docs/references/01-nasional/regulasi/raw/Inpres-4-2025-DTSEN.pdf",
+            activity_id: "act-doc-inpres-4-2025",
+            title: "Inpres No. 4 Tahun 2025 tentang Data Tunggal Sosial dan Ekonomi Nasional (DTSEN)",
+            collector: "nat-stat-authority",
+            tier: GovernanceTier::Nasional,
+            area: "0000",
+            prefix: "reg.inpres4_2025",
+        },
+        // 2. Regulasi Daerah Mempawah (scanned PDF -> auto companion OCR fallback!)
+        CoreDocSpec {
+            rel_path: "docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/raw/Perda-Mempawah-3-2025-RPJMD-2025-2029.pdf",
+            activity_id: "act-doc-perda-3-2025-rpjmd",
+            title: "Perda Kabupaten Mempawah No. 3 Tahun 2025 tentang RPJMD 2025–2029",
+            collector: "kab-6102-sekda-hukum",
+            tier: GovernanceTier::Kabkot,
+            area: "6104",
+            prefix: "reg.perda3_2025_rpjmd",
+        },
+        CoreDocSpec {
+            rel_path: "docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/raw/Perbup-Mempawah-70-2020-Penyelenggara-SDI.pdf",
+            activity_id: "act-doc-perbup-70-2020",
+            title: "Perbup Mempawah No. 70 Tahun 2020 tentang Penyelenggara Satu Data Indonesia Daerah",
+            collector: "kab-6102-sekda-hukum",
+            tier: GovernanceTier::Kabkot,
+            area: "6104",
+            prefix: "reg.perbup70_2020",
+        },
+        CoreDocSpec {
+            rel_path: "docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/raw/Perbup-Mempawah-71-2020-Tata-Kelola-SDI.pdf",
+            activity_id: "act-doc-perbup-71-2020",
+            title: "Perbup Mempawah No. 71 Tahun 2020 tentang Tata Kelola Satu Data Indonesia Daerah",
+            collector: "kab-6102-sekda-hukum",
+            tier: GovernanceTier::Kabkot,
+            area: "6104",
+            prefix: "reg.perbup71_2020",
+        },
+        // 3. Paket 5 Quick-Win EPSS 2026–2027
+        CoreDocSpec {
+            rel_path: "docs/references/03-kabupaten-kota/61.02-mempawah/paket-quick-win-2026/01-draf-rencana-aksi-sdi-mempawah-2027-2029.md",
+            activity_id: "act-doc-qw-01-renaksi-sdi",
+            title: "Quick-Win 01: Draf Rencana Aksi SDI Mempawah 2027–2029",
+            collector: "kab-6102-koordinator-daerah",
+            tier: GovernanceTier::Kabkot,
+            area: "6104",
+            prefix: "qw.renaksi_sdi",
+        },
+        CoreDocSpec {
+            rel_path: "docs/references/03-kabupaten-kota/61.02-mempawah/paket-quick-win-2026/02-templat-klausul-aktualitas-kak-opd.md",
+            activity_id: "act-doc-qw-02-kak-aktualitas",
+            title: "Quick-Win 02: Templat Klausul Aktualitas KAK OPD (EPSS 20301)",
+            collector: "kab-6102-bps",
+            tier: GovernanceTier::Opd,
+            area: "6104",
+            prefix: "qw.kak_aktualitas",
+        },
+        CoreDocSpec {
+            rel_path: "docs/references/03-kabupaten-kota/61.02-mempawah/paket-quick-win-2026/03-templat-advance-release-calendar-opd-2027.md",
+            activity_id: "act-doc-qw-03-arc-2027",
+            title: "Quick-Win 03: Templat Advance Release Calendar OPD 2027 (EPSS 20302)",
+            collector: "kab-6102-walidata",
+            tier: GovernanceTier::Opd,
+            area: "6104",
+            prefix: "qw.arc_2027",
+        },
+        CoreDocSpec {
+            rel_path: "docs/references/03-kabupaten-kota/61.02-mempawah/paket-quick-win-2026/04-templat-pakta-netralitas-dan-transparansi-metodologi.md",
+            activity_id: "act-doc-qw-04-netralitas",
+            title: "Quick-Win 04: Templat Pakta Netralitas & Transparansi Metodologi (EPSS 30302)",
+            collector: "kab-6102-bps",
+            tier: GovernanceTier::Kabkot,
+            area: "6104",
+            prefix: "qw.pakta_netralitas",
+        },
+        CoreDocSpec {
+            rel_path: "docs/references/03-kabupaten-kota/61.02-mempawah/paket-quick-win-2026/05-draf-sop-quality-gate-walidata-diskominfo.md",
+            activity_id: "act-doc-qw-05-sop-walidata",
+            title: "Quick-Win 05: Draf SOP Quality Gate Walidata Diskominfo (EPSS 40103)",
+            collector: "kab-6102-walidata",
+            tier: GovernanceTier::Opd,
+            area: "6104",
+            prefix: "qw.sop_walidata",
+        },
+        // 4. Laporan Analitis & Hulu Data Terkurasi 2026
+        CoreDocSpec {
+            rel_path: "docs/references/03-kabupaten-kota/61.02-mempawah/bps-kabkot/data-strategis-bps-mempawah-6104.md",
+            activity_id: "act-doc-bps-strategis-2026",
+            title: "Arsip Data Strategis BPS Kabupaten Mempawah (2020–2026)",
+            collector: "kab-6102-bps",
+            tier: GovernanceTier::Kabkot,
+            area: "6104",
+            prefix: "doc.bps_strategis_2026",
+        },
+        CoreDocSpec {
+            rel_path: "docs/references/03-kabupaten-kota/61.02-mempawah/opd-dinas/konteks-fiskal-djpk-apbd-mempawah-2020-2026.md",
+            activity_id: "act-doc-djpk-fiskal-2026",
+            title: "Konteks Fiskal DJPK APBD & TKDD Mempawah (2020–2026)",
+            collector: "nat-fiscal-authority",
+            tier: GovernanceTier::Kabkot,
+            area: "6104",
+            prefix: "doc.djpk_fiskal",
+        },
+        CoreDocSpec {
+            rel_path: "docs/references/03-kabupaten-kota/61.02-mempawah/opd-dinas/profil-skema-bank-oneda-23-opd-mempawah.md",
+            activity_id: "act-doc-profil-23-opd",
+            title: "Profil Skema Aktual Bank Oneda 23/23 OPD Mempawah",
+            collector: "kab-6102-walidata",
+            tier: GovernanceTier::Opd,
+            area: "6104",
+            prefix: "doc.profil_23_opd",
+        },
+        CoreDocSpec {
+            rel_path: "docs/references/04-desa-kelurahan/61.02-mempawah/profil-67-desa-dan-9-kecamatan-mempawah.md",
+            activity_id: "act-doc-profil-67-desa",
+            title: "Profil Akar Rumput 67 Desa/Kelurahan & 9 Kecamatan Mempawah (Wilkerstat 2026_1)",
+            collector: "desa-6102-pemdes",
+            tier: GovernanceTier::Desa,
+            area: "6104",
+            prefix: "doc.profil_67_desa",
+        },
+        CoreDocSpec {
+            rel_path: "docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/lintasan-26-target-rpjmd-dan-fiskal-mempawah.md",
+            activity_id: "act-doc-lintasan-rpjmd",
+            title: "Pelacak Lintasan 26 Target RPJMD 2025–2029 & Konteks Fiskal Mempawah",
+            collector: "kab-6102-koordinator-daerah",
+            tier: GovernanceTier::Kabkot,
+            area: "6104",
+            prefix: "doc.lintasan_rpjmd",
+        },
+        CoreDocSpec {
+            rel_path: "docs/references/03-kabupaten-kota/61.02-mempawah/kegiatan-rutin/peta-kegiatan-rutin-tunggangan.md",
+            activity_id: "act-doc-peta-kegiatan-rutin",
+            title: "Peta Kegiatan Rutin Tunggangan Mempawah (Prinsip EA-09)",
+            collector: "kab-6102-bps",
+            tier: GovernanceTier::Kabkot,
+            area: "6104",
+            prefix: "doc.kegiatan_rutin",
+        },
+        // 5. Transkrip Video Rapat DPR / Bimtek (diambil resmi lewat yt-api-gateway)
+        CoreDocSpec {
+            rel_path: "docs/references/01-nasional/transkrip-video/2026-11-30-tvr-parlemen-panja-ruu-statistik-qtN657kyp-s.md",
+            activity_id: "act-doc-yt-panja-ruu-statistik",
+            title: "Transkrip Rapat Panja RUU Statistik Komisi X DPR RI & Pemerintah (2026-11-30)",
+            collector: "nat-stat-authority",
+            tier: GovernanceTier::Nasional,
+            area: "0000",
+            prefix: "video.panja_ruu_statistik",
+        },
+    ];
+
+    if !dry_run {
+        let s = store.ok_or_else(|| {
+            SinError::Validation(
+                "koneksi PostgreSQL wajib tersedia saat menulis tanpa `--dry-run` (setel DATABASE_URL=postgres://...)".into(),
+            )
+        })?;
+        s.seed_actors_from_registry(repo_root).await?;
+    }
+
+    let mut total_bytes = 0i64;
+    let mut total_parsed = 0usize;
+    let mut total_inserted = 0usize;
+    let mut total_revised = 0usize;
+    let mut total_unchanged = 0usize;
+    let mut total_rejected = 0usize;
+    let mut total_docs = 0usize;
+    let mut total_chunks = 0usize;
+    let mut files_processed = 0usize;
+    let mut files_missing = 0usize;
+    let mut sample_obs_ids: Vec<String> = Vec::new();
+    let mut hasher = Sha256::new();
+
+    for spec in manifest {
+        let full = repo_root.join(spec.rel_path);
+        if !full.is_file() {
+            files_missing += 1;
+            continue;
+        }
+        let req = FileIngestRequest {
+            path: full.to_string_lossy().to_string(),
+            format: None,
+            activity_id: spec.activity_id.to_string(),
+            activity_name: spec.title.to_string(),
+            collector_entity_id: spec.collector.to_string(),
+            tier: spec.tier,
+            ref_area_code: spec.area.to_string(),
+            indicator_prefix: spec.prefix.to_string(),
+            default_unit: "teks".into(),
+            executor_mode: "agent_only".into(),
+            dry_run,
+        };
+        let rep = ingest_file(store, &req).await?;
+        files_processed += 1;
+        total_bytes += rep.byte_size;
+        total_parsed += rep.observations_parsed;
+        total_inserted += rep.observations_inserted;
+        total_revised += rep.observations_revised;
+        total_unchanged += rep.observations_unchanged;
+        total_rejected += rep.observations_rejected;
+        total_docs += if dry_run { 1 } else { rep.documents_stored };
+        total_chunks += if dry_run {
+            rep.observations_parsed
+        } else {
+            rep.chunks_stored
+        };
+        hasher.update(rep.sha256.as_bytes());
+        for oid in rep.sample_obs_ids {
+            if sample_obs_ids.len() < 5 {
+                sample_obs_ids.push(oid);
+            }
+        }
+    }
+
+    let batch_sha = hex::encode(hasher.finalize());
+    let checks = vec![ValidationCheckInput {
+        gsbpm_phase: "5.1 Integrate Data".into(),
+        epss_indicator_code: Some("40103".into()),
+        rule_name: "core_documents_fts_index_coverage".into(),
+        passed: files_processed > 0 && total_chunks > 0,
+        rows_checked: manifest.len() as i64,
+        rows_failed: files_missing as i64,
+        detail: json!({
+            "manifest_total": manifest.len(),
+            "files_processed": files_processed,
+            "files_missing": files_missing,
+            "documents_stored": total_docs,
+            "chunks_stored": total_chunks,
+        }),
+    }];
+
+    Ok(IngestReport {
+        dry_run,
+        source_format: "docs_batch".into(),
+        source_uri: format!("manifest://core-documents ({files_processed}/{} files)", manifest.len()),
+        sha256: batch_sha,
+        byte_size: total_bytes,
+        collector_entity_id: "kab-6102-bps".into(),
+        tier: GovernanceTier::Kabkot.as_str().to_string(),
+        artifact_id: None,
+        run_id: None,
+        observations_parsed: total_parsed,
+        observations_inserted: total_inserted,
+        observations_revised: total_revised,
+        observations_unchanged: total_unchanged,
+        observations_rejected: total_rejected,
+        documents_stored: total_docs,
+        chunks_stored: total_chunks,
+        sample_obs_ids,
+        validation_checks: checks,
+        next_actions: vec![
+            "Uji pencarian Full-Text Search: sin search \"RPJMD Mempawah\" --json".into(),
+            "Uji pencarian regulasi LPPD/RKPD: sin search \"LPPD Permendagri RKPD\" --json".into(),
+            "Audit keragaman live pasca-indeksasi: sin diversity --with-db --json".into(),
+        ],
     })
 }
 

@@ -122,6 +122,21 @@ interface DjpkFiscalFile {
   }>;
 }
 
+interface BpsStrategicFile {
+  indicators?: Array<{
+    indicator_id: string;
+    rpjmd_id?: string | null;
+    latest_year?: number | null;
+    latest_value?: number | null;
+    methodology_note?: string;
+    source?: {
+      domain?: string;
+      var_id?: number;
+      derived_formula?: string | null;
+    };
+  }>;
+}
+
 function toMiliar(rp: number | null | undefined): number | null {
   if (rp === null || rp === undefined) return null;
   return Math.round((rp / 1e9) * 100) / 100;
@@ -136,10 +151,16 @@ export function buildTrajectoryReport(
   bridge: RpjmdBridgeFile,
   deckModel: DeckModelFile,
   djpk: DjpkFiscalFile,
-  referenceYear = 2026
+  referenceYear = 2026,
+  bpsStrategic?: BpsStrategicFile
 ): TrajectoryReport {
   const deckById = new Map(
     (deckModel.indicators ?? []).map((ind) => [ind.id, ind])
+  );
+  const bpsByRpjmd = new Map(
+    (bpsStrategic?.indicators ?? [])
+      .filter((ind) => typeof ind.rpjmd_id === "string" && ind.rpjmd_id.length > 0)
+      .map((ind) => [ind.rpjmd_id as string, ind])
   );
 
   const indicators: IndicatorTrajectory[] = bridge.mappings.map((m) => {
@@ -148,12 +169,26 @@ export function buildTrajectoryReport(
     const t2029 = parseTargetBound(m.targets["2029"]);
     const t2030 = parseTargetBound(m.targets["2030"]);
 
+    const bpsInd = bpsByRpjmd.get(m.rpjmd_id);
     const deckKey = DECK_ID_BY_RPJMD[m.rpjmd_id];
     const deckInd = deckKey ? deckById.get(deckKey) : undefined;
     const series = deckInd?.series ?? [];
-    const latestPoint = series.length > 0 ? series[series.length - 1] : null;
-    const latestYear = latestPoint ? latestPoint.year : null;
-    const latestValue = latestPoint ? latestPoint.value : null;
+    const deckLatest = series.length > 0 ? series[series.length - 1] : null;
+
+    let latestYear: number | null = deckLatest ? deckLatest.year : null;
+    let latestValue: number | null = deckLatest ? deckLatest.value : null;
+    let fromBpsStrategic = false;
+
+    if (
+      bpsInd &&
+      typeof bpsInd.latest_year === "number" &&
+      typeof bpsInd.latest_value === "number" &&
+      (latestYear === null || bpsInd.latest_year >= latestYear)
+    ) {
+      latestYear = bpsInd.latest_year;
+      latestValue = bpsInd.latest_value;
+      fromBpsStrategic = true;
+    }
 
     // Pick target year closest to latestYear (2025 baseline if latestYear <= 2025)
     let targetAtLatest: TargetBound | null = null;
@@ -184,8 +219,16 @@ export function buildTrajectoryReport(
       caveat =
         "Realisasi terbaru belum terverifikasi di snapshot publik repo; isi lewat data OPD/BPS sebelum digunakan di LKPJ/RKPD (PH-0019W).";
     } else if (m.rpjmd_id === "rpjmd.26") {
+      caveat = `TPT ${latestYear} (${String(latestValue).replace(".", ",")}%) berada di bawah target ${latestYear}, namun TPAK juga turun dari 73,07% (2024) ke 69,03% (2026); wajib periksa RSE kabupaten Sakernas sebelum mengklaim penyebab (RISK-07).`;
+    } else if (m.rpjmd_id === "rpjmd.21" && fromBpsStrategic) {
       caveat =
-        "TPT 2025 (4,74%) berada di bawah target 2025 (6,57%), namun wajib memeriksa RSE kabupaten Sakernas dan pergeseran TPAK sebelum mengklaim penyebab (RISK-07).";
+        "LPE 2025 (8,24%; 2026 Q1 8,25%, Q2 8,16% YoY) melampaui target, namun didominasi Industri Pengolahan (+44,05%) sementara Pertanian (-4,05%) & Konstruksi (-7,68%) terkontraksi — wajib jelaskan ketimpangan sektoral.";
+    } else if (m.rpjmd_id === "rpjmd.23" && fromBpsStrategic) {
+      caveat =
+        "Turunan resmi WebAPI BPS (PDRB ADHB [6100:443] / Proyeksi Penduduk [6100:42]); konfirmasi angka pembulatan dengan publikasi cetak PDRB Kabupaten Mempawah.";
+    } else if (m.rpjmd_id === "rpjmd.11" && fromBpsStrategic) {
+      caveat =
+        "RLS 2026 (7,41 tahun) nyaris stagnan dari 2025 (7,40), masih di bawah target RPJMD 2026 (7,50) dan tertinggal dari rata-rata Kalbar (8,16 tahun).";
     } else if (latestYear !== null && latestYear < 2025) {
       const missingSpan = latestYear + 1 === 2025 ? "2025" : `${latestYear + 1}–2025`;
       caveat = `Data publik terakhir baru tersedia hingga ${latestYear} (dibandingkan terhadap target awal 2025); lengkapi angka ${missingSpan} lewat PH-0019W.`;

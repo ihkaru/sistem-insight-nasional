@@ -1,0 +1,1499 @@
+{
+  "schema_version": "1.0.0",
+  "phase_id": "PH-0019W-BPS2026",
+  "retrieved_date": "2026-12-05",
+  "ref_area": {
+    "bps_code": "6104",
+    "kemendagri_code": "61.02",
+    "name": "Kabupaten Mempawah",
+    "province_bps_code": "6100",
+    "province_name": "Kalimantan Barat"
+  },
+  "provenance_note": "Seluruh angka ditarik langsung melalui endpoint resmi BPS RI WebAPI v1 (domain 6104 BPS Kab. Mempawah & domain 6100 BPS Prov. Kalimantan Barat untuk tabel rincian kab/kota yang lebih mutakhir hingga rilis November–Desember 2026). Kunci API diinjeksikan lewat Infisical saat runtime dan tidak pernah disimpan di berkas.",
+  "summary": {
+    "total_strategic_indicators": 26,
+    "rpjmd_bps_indicators_covered": 10,
+    "rpjmd_ids_covered": [
+      "rpjmd.08",
+      "rpjmd.09",
+      "rpjmd.11",
+      "rpjmd.12",
+      "rpjmd.15",
+      "rpjmd.21",
+      "rpjmd.23",
+      "rpjmd.22",
+      "rpjmd.25",
+      "rpjmd.26"
+    ],
+    "indicators_with_2026_data": 16,
+    "indicators_with_2025_data": 8,
+    "indicators_older_than_2025": 2
+  },
+  "indicators": [
+    {
+      "indicator_id": "bps.ipm",
+      "rpjmd_id": "rpjmd.08",
+      "name": "Indeks Pembangunan Manusia (IPM — UHH Long Form SP2020)",
+      "category": "Pembangunan Manusia",
+      "unit": "Indeks",
+      "higher_is_better": true,
+      "source": {
+        "provider": "BPS RI WebAPI v1",
+        "domain": "6100",
+        "collector_entity_id": "prov-61-bps",
+        "var_id": 407,
+        "var_title": "Indeks Pembangunan Manusia menurut Kabupaten/Kota (Umur Harapan Hidup Hasil Long Form SP2020)",
+        "last_update": "2026-11-05 14:01:41",
+        "derived_formula": null
+      },
+      "latest_year": 2026,
+      "latest_value": 71.49,
+      "kalbar_at_latest_year": 72.95,
+      "mempawah_6104": {
+        "2020": 66.71,
+        "2021": 67,
+        "2022": 67.91,
+        "2023": 68.91,
+        "2024": 69.63,
+        "2025": 70.59,
+        "2026": 71.49
+      },
+      "kalbar_6100": {
+        "2020": 68.76,
+        "2021": 68.99,
+        "2022": 69.71,
+        "2023": 70.47,
+        "2024": 71.19,
+        "2025": 72.09,
+        "2026": 72.95
+      },
+      "methodology_note": "Seri resmi menggunakan UHH hasil Long Form SP2020 (konsisten dengan [6104:658] 2023–2026 dan [6104:30] 2023–2026; hindari mencampur seri SP2010 pra-2023 di [6104:30])."
+    },
+    {
+      "indicator_id": "bps.uhh",
+      "rpjmd_id": "rpjmd.09",
+      "name": "Usia Harapan Hidup saat Lahir (UHH — Long Form SP2020)",
+      "category": "Pembangunan Manusia",
+      "unit": "Tahun",
+      "higher_is_better": true,
+      "source": {
+        "provider": "BPS RI WebAPI v1",
+        "domain": "6100",
+        "collector_entity_id": "prov-61-bps",
+        "var_id": 408,
+        "var_title": "Umur Harapan Hidup Saat Lahir (UHH) Hasil Long Form SP2020",
+        "last_update": "2026-11-05 14:07:14",
+        "derived_formula": null
+      },
+      "latest_year": 2026,
+      "latest_value": 75.13,
+      "kalbar_at_latest_year": 74.5,
+      "mempawah_6104": {
+        "2020": 73.33,
+        "2021": 73.47,
+        "2022": 73.75,
+        "2023": 74.04,
+        "2024": 74.34,
+        "2025": 74.82,
+        "2026": 75.13
+      },
+      "kalbar_6100": {
+        "2020": 73.21,
+        "2021": 73.26,
+        "2022": 73.47,
+        "2023": 73.71,
+        "2024": 73.94,
+        "2025": 74.28,
+        "2026": 74.5
+      },
+      "methodology_note": "Hasil Long Form SP2020; konsisten dengan tabel dimensi IPM Mempawah [6104:658]. Mempawah 2026 (75,13) melampaui rata-rata Kalbar (74,50) dan target RPJMD 2026 (74,82)."
+    },
+    {
+      "indicator_id": "bps.rls",
+      "rpjmd_id": "rpjmd.11",
+      "name": "Rata-Rata Lama Sekolah (RLS)",
+      "category": "Pembangunan Manusia",
+      "unit": "Tahun",
+      "higher_is_better": true,
+      "source": {
+        "provider": "BPS RI WebAPI v1",
+        "domain": "6100",
+        "collector_entity_id": "prov-61-bps",
+        "var_id": 85,
+        "var_title": "Rata-Rata Lama Sekolah Menurut Kab/Kota",
+        "last_update": "2026-11-05 14:04:00",
+        "derived_formula": null
+      },
+      "latest_year": 2026,
+      "latest_value": 7.41,
+      "kalbar_at_latest_year": 8.16,
+      "mempawah_6104": {
+        "2020": 7.03,
+        "2021": 7.04,
+        "2022": 7.17,
+        "2023": 7.2,
+        "2024": 7.21,
+        "2025": 7.4,
+        "2026": 7.41
+      },
+      "kalbar_6100": {
+        "2020": 7.37,
+        "2021": 7.45,
+        "2022": 7.59,
+        "2023": 7.71,
+        "2024": 7.78,
+        "2025": 8.07,
+        "2026": 8.16
+      },
+      "methodology_note": "Penduduk usia 25 tahun ke atas (Susenas). Konsisten dengan [6104:658]. Perhatian strategis: RLS 2026 (7,41 tahun) nyaris stagnan dari 2025 (7,40), masih di bawah target RPJMD 2026 (7,50) dan tertinggal 0,75 tahun dari Kalbar (8,16)."
+    },
+    {
+      "indicator_id": "bps.hls",
+      "rpjmd_id": "rpjmd.12",
+      "name": "Harapan Lama Sekolah (HLS)",
+      "category": "Pembangunan Manusia",
+      "unit": "Tahun",
+      "higher_is_better": true,
+      "source": {
+        "provider": "BPS RI WebAPI v1",
+        "domain": "6100",
+        "collector_entity_id": "prov-61-bps",
+        "var_id": 83,
+        "var_title": "Harapan Lama Sekolah Menurut Kabupaten/Kota",
+        "last_update": "2026-11-05 14:05:45",
+        "derived_formula": null
+      },
+      "latest_year": 2026,
+      "latest_value": 13.31,
+      "kalbar_at_latest_year": 12.95,
+      "mempawah_6104": {
+        "2020": 12.39,
+        "2021": 12.65,
+        "2022": 12.87,
+        "2023": 12.88,
+        "2024": 12.9,
+        "2025": 13,
+        "2026": 13.31
+      },
+      "kalbar_6100": {
+        "2020": 12.6,
+        "2021": 12.65,
+        "2022": 12.66,
+        "2023": 12.67,
+        "2024": 12.68,
+        "2025": 12.69,
+        "2026": 12.95
+      },
+      "methodology_note": "Penduduk usia 7 tahun ke atas (Susenas). Konsisten dengan [6104:658]. Mempawah 2026 (13,31 tahun) melampaui Kalbar (12,95) dan target RPJMD 2026 (13,24)."
+    },
+    {
+      "indicator_id": "bps.pengeluaran_per_kapita_disesuaikan",
+      "rpjmd_id": null,
+      "name": "Pengeluaran Riil per Kapita per Tahun yang Disesuaikan",
+      "category": "Pembangunan Manusia",
+      "unit": "Ribu Rupiah/Tahun",
+      "higher_is_better": true,
+      "source": {
+        "provider": "BPS RI WebAPI v1",
+        "domain": "6100",
+        "collector_entity_id": "prov-61-bps",
+        "var_id": 84,
+        "var_title": "Pengeluaran Perkapita Pertahun Disesuaikan Menurut Kabupaten/Kota",
+        "last_update": "2026-11-05 14:11:51",
+        "derived_formula": null
+      },
+      "latest_year": 2026,
+      "latest_value": 9904,
+      "kalbar_at_latest_year": 11089,
+      "mempawah_6104": {
+        "2020": 7801,
+        "2021": 7758,
+        "2022": 8049,
+        "2023": 8690,
+        "2024": 9163,
+        "2025": 9518,
+        "2026": 9904
+      },
+      "kalbar_6100": {
+        "2020": 8930,
+        "2021": 8974,
+        "2022": 9355,
+        "2023": 9810,
+        "2024": 10321,
+        "2025": 10689,
+        "2026": 11089
+      },
+      "methodology_note": "Komponen standar hidup layak IPM (konsisten dengan [6104:658]). Mempawah 2026 (Rp 9.904 ribu/tahun) naik +4,06% YoY, namun masih Rp 1.185 ribu di bawah rata-rata Kalbar (Rp 11.089 ribu)."
+    },
+    {
+      "indicator_id": "bps.ipg",
+      "rpjmd_id": "rpjmd.15",
+      "name": "Indeks Pembangunan Gender (IPG — UHH Long Form SP2020)",
+      "category": "Gender",
+      "unit": "Indeks (0–100)",
+      "higher_is_better": true,
+      "source": {
+        "provider": "BPS RI WebAPI v1",
+        "domain": "6100",
+        "collector_entity_id": "prov-61-bps",
+        "var_id": 415,
+        "var_title": "Indeks Pembangunan Gender (menggunakan UHH hasil SP2020 LF) Menurut Kabupaten/Kota",
+        "last_update": "2026-03-13 03:20:37",
+        "derived_formula": null
+      },
+      "latest_year": 2025,
+      "latest_value": 89.87,
+      "kalbar_at_latest_year": 88.95,
+      "mempawah_6104": {
+        "2020": 88.14,
+        "2021": 88.04,
+        "2022": 88.82,
+        "2023": 89.39,
+        "2024": 89.64,
+        "2025": 89.87
+      },
+      "kalbar_6100": {
+        "2020": 87.1,
+        "2021": 87.19,
+        "2022": 87.92,
+        "2023": 88.43,
+        "2024": 88.67,
+        "2025": 88.95
+      },
+      "methodology_note": "Rasio IPM perempuan terhadap IPM laki-laki berbasis UHH LF SP2020. Mempawah 2025 (89,87) melampaui target RPJMD 2025 (89,61) dan Kalbar (88,95). Rilis 2026 belum dipublikasikan BPS per 2026-12-05."
+    },
+    {
+      "indicator_id": "bps.ikg",
+      "rpjmd_id": null,
+      "name": "Indeks Ketimpangan Gender (IKG)",
+      "category": "Gender",
+      "unit": "Indeks (0–1)",
+      "higher_is_better": false,
+      "source": {
+        "provider": "BPS RI WebAPI v1",
+        "domain": "6100",
+        "collector_entity_id": "prov-61-bps",
+        "var_id": 401,
+        "var_title": "Indeks Ketimpangan Gender Menurut Kabupaten/Kota",
+        "last_update": "2026-05-05 02:42:55",
+        "derived_formula": null
+      },
+      "latest_year": 2025,
+      "latest_value": 0.493,
+      "kalbar_at_latest_year": 0.488,
+      "mempawah_6104": {
+        "2020": 0.57,
+        "2021": 0.546,
+        "2022": 0.567,
+        "2023": 0.555,
+        "2024": 0.546,
+        "2025": 0.493
+      },
+      "kalbar_6100": {
+        "2020": 0.558,
+        "2021": 0.547,
+        "2022": 0.522,
+        "2023": 0.519,
+        "2024": 0.493,
+        "2025": 0.488
+      },
+      "methodology_note": "Semakin rendah semakin setara (konsisten dengan [6104:645]). Mempawah membaik signifikan dari 0,546 (2024) menjadi 0,493 (2025)."
+    },
+    {
+      "indicator_id": "bps.idg",
+      "rpjmd_id": null,
+      "name": "Indeks Pemberdayaan Gender (IDG)",
+      "category": "Gender",
+      "unit": "Indeks (0–100)",
+      "higher_is_better": true,
+      "source": {
+        "provider": "BPS RI WebAPI v1",
+        "domain": "6100",
+        "collector_entity_id": "prov-61-bps",
+        "var_id": 325,
+        "var_title": "Indeks Pemberdayaan Gender menurut Kabupaten/Kota",
+        "last_update": "2025-04-28 03:30:30",
+        "derived_formula": null
+      },
+      "latest_year": 2024,
+      "latest_value": 63.03,
+      "kalbar_at_latest_year": 77.14,
+      "mempawah_6104": {
+        "2020": 62.27,
+        "2021": 62.29,
+        "2022": 62.21,
+        "2023": 61.79,
+        "2024": 63.03
+      },
+      "kalbar_6100": {
+        "2020": 68.07,
+        "2021": 71.14,
+        "2022": 73.18,
+        "2023": 73.05,
+        "2024": 77.14
+      },
+      "methodology_note": "Tersedia hingga 2024 (63,03) pada WebAPI BPS Kalbar."
+    },
+    {
+      "indicator_id": "bps.lpe",
+      "rpjmd_id": "rpjmd.21",
+      "name": "Laju Pertumbuhan Ekonomi (LPE / PDRB ADHK 2010)",
+      "category": "Ekonomi Makro & PDRB",
+      "unit": "Persen",
+      "higher_is_better": true,
+      "source": {
+        "provider": "BPS RI WebAPI v1",
+        "domain": "6100",
+        "collector_entity_id": "prov-61-bps",
+        "var_id": 459,
+        "var_title": "[Seri 2010] Laju Pertumbuhan PDRB Menurut Lapangan Usaha dan Kabupaten/Kota",
+        "last_update": "2026-07-14 08:36:48",
+        "derived_formula": null
+      },
+      "latest_year": 2025,
+      "latest_value": 8.24,
+      "kalbar_at_latest_year": 5.39,
+      "mempawah_6104": {
+        "2020": 0.18,
+        "2021": 4.1,
+        "2022": 4.7,
+        "2023": 5.09,
+        "2024": 6.62,
+        "2025": 8.24
+      },
+      "kalbar_6100": {
+        "2020": -1.82,
+        "2021": 4.8,
+        "2022": 5.07,
+        "2023": 4.46,
+        "2024": 4.9,
+        "2025": 5.39
+      },
+      "methodology_note": "Menutup celah seri lama [6104:595] yang berhenti di 2023. Tahun 2025 tumbuh 8,24% (dan 2026 Q1: 8,25% YoY; Q2: 8,16% YoY), TETAPI sangat timpang antarsektor: Industri Pengolahan +44,05%, sedangkan Pertanian terkontraksi -4,05% dan Konstruksi -7,68% (konteks penting agar tidak salah tafsir kesejahteraan warga mikro)."
+    },
+    {
+      "indicator_id": "bps.pdrb_adhb",
+      "rpjmd_id": null,
+      "name": "PDRB Atas Dasar Harga Berlaku (ADHB)",
+      "category": "Ekonomi Makro & PDRB",
+      "unit": "Miliar Rupiah",
+      "higher_is_better": true,
+      "source": {
+        "provider": "BPS RI WebAPI v1",
+        "domain": "6100",
+        "collector_entity_id": "prov-61-bps",
+        "var_id": 443,
+        "var_title": "[Seri 2010] Produk Domestik Regional Bruto (PDRB) Triwulanan Menurut Kabupaten/Kota",
+        "last_update": "2026-09-07 10:43:08",
+        "derived_formula": null
+      },
+      "latest_year": 2025,
+      "latest_value": 13837.04,
+      "kalbar_at_latest_year": null,
+      "mempawah_6104": {
+        "2020": 8545.29,
+        "2021": 9084.52,
+        "2022": 9955.62,
+        "2023": 11075.21,
+        "2024": 12512.59,
+        "2025": 13837.04
+      },
+      "kalbar_6100": {
+        "2020": 214001.75,
+        "2021": 231321.16,
+        "2022": 255797.28,
+        "2023": 274468.58,
+        "2024": 300166.89
+      },
+      "methodology_note": "Gabungan [6100:43] (2020–2024) dan [6100:443] turtahun Tahunan (2024–2025: 13.837,04 Miliar Rp). Catatan teknis WebAPI: pada [6100:443], kode 6100 diberi label 'Sambas', sedangkan 6104 valid 'Mempawah'."
+    },
+    {
+      "indicator_id": "bps.pdrb_adhk",
+      "rpjmd_id": null,
+      "name": "PDRB Atas Dasar Harga Konstan 2010 (ADHK)",
+      "category": "Ekonomi Makro & PDRB",
+      "unit": "Miliar Rupiah",
+      "higher_is_better": true,
+      "source": {
+        "provider": "BPS RI WebAPI v1",
+        "domain": "6100",
+        "collector_entity_id": "prov-61-bps",
+        "var_id": 457,
+        "var_title": "[Seri 2010] PDRB Menurut Lapangan Usaha dan Kabupaten/Kota Atas Dasar Harga Konstan",
+        "last_update": "2026-07-13 03:13:37",
+        "derived_formula": null
+      },
+      "latest_year": 2025,
+      "latest_value": 6941.41,
+      "kalbar_at_latest_year": null,
+      "mempawah_6104": {
+        "2020": 5251.04,
+        "2021": 5466.32,
+        "2022": 5723.03,
+        "2023": 6014.54,
+        "2024": 6412.73,
+        "2025": 6941.41
+      },
+      "kalbar_6100": {
+        "2020": 134743.38,
+        "2021": 141187.04,
+        "2022": 148368.94,
+        "2023": 154980.81,
+        "2024": 162574.47
+      },
+      "methodology_note": "Seri 2010 Menurut Lapangan Usaha [6100:457] (turvar 193 Mempawah, vervar 18 PDRB)."
+    },
+    {
+      "indicator_id": "bps.pdrb_per_kapita_adhb",
+      "rpjmd_id": "rpjmd.23",
+      "name": "PDRB per Kapita Atas Dasar Harga Berlaku (Turunan Resmi BPS)",
+      "category": "Ekonomi Makro & PDRB",
+      "unit": "Rp Juta",
+      "higher_is_better": true,
+      "source": {
+        "provider": "BPS RI WebAPI v1",
+        "domain": "6100",
+        "collector_entity_id": "prov-61-bps",
+        "var_id": 443,
+        "var_title": "[Seri 2010] Produk Domestik Regional Bruto (PDRB) Triwulanan Menurut Kabupaten/Kota",
+        "last_update": "2026-09-07 10:43:08",
+        "derived_formula": "(PDRB ADHB Miliar Rp [6100:43/443] * 1000) / Jumlah Penduduk Proyeksi [6100:42]"
+      },
+      "latest_year": 2025,
+      "latest_value": 43.16,
+      "kalbar_at_latest_year": null,
+      "mempawah_6104": {
+        "2020": 28.41,
+        "2021": 29.81,
+        "2022": 32.24,
+        "2023": 35.41,
+        "2024": 39.51,
+        "2025": 43.16
+      },
+      "kalbar_6100": {
+        "2020": 39.65,
+        "2021": 42.25,
+        "2022": 46.09,
+        "2023": 48.81,
+        "2024": 52.7
+      },
+      "methodology_note": "Dihitung deterministik dari 2 tabel resmi WebAPI BPS: PDRB ADHB ([6100:43/443]) dibagi Jumlah Penduduk ([6100:42]). Tahun 2025 = Rp 43,16 Juta (vs target RPJMD 2025 Rp 42,48 Juta). Wajib dikonfirmasi dengan angka publikasi cetak PDRB Kabupaten Mempawah jika ada pembulatan penduduk pertengahan tahun."
+    },
+    {
+      "indicator_id": "bps.gini",
+      "rpjmd_id": "rpjmd.22",
+      "name": "Rasio Gini Pengeluaran",
+      "category": "Kemiskinan & Ketimpangan",
+      "unit": "Indeks (0–1)",
+      "higher_is_better": false,
+      "source": {
+        "provider": "BPS RI WebAPI v1",
+        "domain": "6100",
+        "collector_entity_id": "prov-61-bps",
+        "var_id": 41,
+        "var_title": "Gini Rasio Menurut Kabupaten/Kota",
+        "last_update": "2026-05-08 03:12:45",
+        "derived_formula": null
+      },
+      "latest_year": 2025,
+      "latest_value": 0.257,
+      "kalbar_at_latest_year": 0.316,
+      "mempawah_6104": {
+        "2020": 0.273,
+        "2021": 0.283,
+        "2022": 0.302,
+        "2023": 0.291,
+        "2024": 0.254,
+        "2025": 0.257
+      },
+      "kalbar_6100": {
+        "2020": 0.317,
+        "2021": 0.313,
+        "2022": 0.314,
+        "2023": 0.321,
+        "2024": 0.31,
+        "2025": 0.316
+      },
+      "methodology_note": "Menutup celah 2025 dari [6104:288] yang berhenti di 2024. Mempawah 2025 = 0,257 (naik tipis dari 0,254 pada 2024; masih di atas target RPJMD 2025 sebesar 0,2471). Rilis kabupaten 2026 belum tersedia (provinsi Kalbar Maret 2026 = 0,311)."
+    },
+    {
+      "indicator_id": "bps.miskin_persen",
+      "rpjmd_id": "rpjmd.25",
+      "name": "Persentase Penduduk Miskin (P0)",
+      "category": "Kemiskinan & Ketimpangan",
+      "unit": "Persen",
+      "higher_is_better": false,
+      "source": {
+        "provider": "BPS RI WebAPI v1",
+        "domain": "6100",
+        "collector_entity_id": "prov-61-bps",
+        "var_id": 40,
+        "var_title": "Kemiskinan Menurut Kabupaten/Kota",
+        "last_update": "2026-10-12 09:34:20",
+        "derived_formula": null
+      },
+      "latest_year": 2026,
+      "latest_value": 4.01,
+      "kalbar_at_latest_year": 5.78,
+      "mempawah_6104": {
+        "2020": 4.95,
+        "2021": 5.18,
+        "2022": 5.32,
+        "2023": 5.21,
+        "2024": 4.83,
+        "2025": 4.49,
+        "2026": 4.01
+      },
+      "kalbar_6100": {
+        "2020": 7.17,
+        "2021": 7.15,
+        "2022": 6.73,
+        "2023": 6.71,
+        "2024": 6.32,
+        "2025": 6.16,
+        "2026": 5.78
+      },
+      "methodology_note": "Susenas Maret [6100:40] turvar=78. Mempawah turun ke 4,01% pada 2026 (11,13 ribu jiwa), melampaui target RPJMD 2026 (4,77%) maupun target akhir 2030 (4,65%). Wajib periksa kelompok rentan tepat di atas Garis Kemiskinan (Rp 521.666/kapita/bulan) lewat DTSEN di enklave privasi."
+    },
+    {
+      "indicator_id": "bps.miskin_jumlah",
+      "rpjmd_id": null,
+      "name": "Jumlah Penduduk Miskin",
+      "category": "Kemiskinan & Ketimpangan",
+      "unit": "Ribu Jiwa",
+      "higher_is_better": false,
+      "source": {
+        "provider": "BPS RI WebAPI v1",
+        "domain": "6100",
+        "collector_entity_id": "prov-61-bps",
+        "var_id": 40,
+        "var_title": "Kemiskinan Menurut Kabupaten/Kota",
+        "last_update": "2026-10-12 09:34:20",
+        "derived_formula": null
+      },
+      "latest_year": 2026,
+      "latest_value": 11.13,
+      "kalbar_at_latest_year": 313.37,
+      "mempawah_6104": {
+        "2020": 13.18,
+        "2021": 13.82,
+        "2022": 14.3,
+        "2023": 14.15,
+        "2024": 13.22,
+        "2025": 12.38,
+        "2026": 11.13
+      },
+      "kalbar_6100": {
+        "2020": 366.77,
+        "2021": 367.89,
+        "2022": 350.25,
+        "2023": 353.35,
+        "2024": 336.08,
+        "2025": 330.95,
+        "2026": 313.37
+      },
+      "methodology_note": "Susenas Maret [6100:40] turvar=79. Turun dari 12,38 ribu jiwa (2025) menjadi 11,13 ribu jiwa (2026)."
+    },
+    {
+      "indicator_id": "bps.garis_kemiskinan",
+      "rpjmd_id": null,
+      "name": "Garis Kemiskinan",
+      "category": "Kemiskinan & Ketimpangan",
+      "unit": "Rupiah/Kapita/Bulan",
+      "higher_is_better": null,
+      "source": {
+        "provider": "BPS RI WebAPI v1",
+        "domain": "6100",
+        "collector_entity_id": "prov-61-bps",
+        "var_id": 40,
+        "var_title": "Kemiskinan Menurut Kabupaten/Kota",
+        "last_update": "2026-10-12 09:34:20",
+        "derived_formula": null
+      },
+      "latest_year": 2026,
+      "latest_value": 521666,
+      "kalbar_at_latest_year": 675653,
+      "mempawah_6104": {
+        "2020": 379808,
+        "2021": 387948,
+        "2022": 414334,
+        "2023": 444790,
+        "2024": 471845,
+        "2025": 494531,
+        "2026": 521666
+      },
+      "kalbar_6100": {
+        "2020": 471200,
+        "2021": 483454,
+        "2022": 520660,
+        "2023": 563288,
+        "2024": 595509,
+        "2025": 622882,
+        "2026": 675653
+      },
+      "methodology_note": "Susenas Maret [6100:40] turvar=77. Naik +5,49% dari Rp 494.531 (2025) menjadi Rp 521.666 (2026) — relevan dengan tekanan harga pangan TPID."
+    },
+    {
+      "indicator_id": "bps.kemiskinan_p1",
+      "rpjmd_id": null,
+      "name": "Indeks Kedalaman Kemiskinan (P1)",
+      "category": "Kemiskinan & Ketimpangan",
+      "unit": "Indeks",
+      "higher_is_better": false,
+      "source": {
+        "provider": "BPS RI WebAPI v1",
+        "domain": "6100",
+        "collector_entity_id": "prov-61-bps",
+        "var_id": 40,
+        "var_title": "Kemiskinan Menurut Kabupaten/Kota",
+        "last_update": "2026-10-12 09:34:20",
+        "derived_formula": null
+      },
+      "latest_year": 2026,
+      "latest_value": 0.36,
+      "kalbar_at_latest_year": 0.85,
+      "mempawah_6104": {
+        "2020": 0.41,
+        "2021": 0.52,
+        "2022": 0.42,
+        "2023": 0.51,
+        "2024": 0.49,
+        "2025": 0.47,
+        "2026": 0.36
+      },
+      "kalbar_6100": {
+        "2020": 1.01,
+        "2021": 1.03,
+        "2022": 1.04,
+        "2023": 1.02,
+        "2024": 0.86,
+        "2025": 0.86,
+        "2026": 0.85
+      },
+      "methodology_note": "Susenas Maret [6100:40] turvar=98. Membaik dari 0,47 (2025) menjadi 0,36 (2026)."
+    },
+    {
+      "indicator_id": "bps.kemiskinan_p2",
+      "rpjmd_id": null,
+      "name": "Indeks Keparahan Kemiskinan (P2)",
+      "category": "Kemiskinan & Ketimpangan",
+      "unit": "Indeks",
+      "higher_is_better": false,
+      "source": {
+        "provider": "BPS RI WebAPI v1",
+        "domain": "6100",
+        "collector_entity_id": "prov-61-bps",
+        "var_id": 40,
+        "var_title": "Kemiskinan Menurut Kabupaten/Kota",
+        "last_update": "2026-10-12 09:34:20",
+        "derived_formula": null
+      },
+      "latest_year": 2026,
+      "latest_value": 0.06,
+      "kalbar_at_latest_year": 0.19,
+      "mempawah_6104": {
+        "2020": 0.05,
+        "2021": 0.11,
+        "2022": 0.06,
+        "2023": 0.07,
+        "2024": 0.09,
+        "2025": 0.09,
+        "2026": 0.06
+      },
+      "kalbar_6100": {
+        "2020": 0.23,
+        "2021": 0.23,
+        "2022": 0.24,
+        "2023": 0.24,
+        "2024": 0.18,
+        "2025": 0.18,
+        "2026": 0.19
+      },
+      "methodology_note": "Susenas Maret [6100:40] turvar=99. Membaik dari 0,09 (2025) menjadi 0,06 (2026)."
+    },
+    {
+      "indicator_id": "bps.tpt",
+      "rpjmd_id": "rpjmd.26",
+      "name": "Tingkat Pengangguran Terbuka (TPT)",
+      "category": "Ketenagakerjaan",
+      "unit": "Persen",
+      "higher_is_better": false,
+      "source": {
+        "provider": "BPS RI WebAPI v1",
+        "domain": "6100",
+        "collector_entity_id": "prov-61-bps",
+        "var_id": 51,
+        "var_title": "Tingkat Pengangguran Terbuka (TPT) Menurut Kab/Kota",
+        "last_update": "2026-11-05 15:06:30",
+        "derived_formula": null
+      },
+      "latest_year": 2026,
+      "latest_value": 4.3,
+      "kalbar_at_latest_year": 4.87,
+      "mempawah_6104": {
+        "2020": 7.55,
+        "2021": 7.71,
+        "2022": 7.48,
+        "2023": 7.33,
+        "2024": 6.78,
+        "2025": 4.74,
+        "2026": 4.3
+      },
+      "kalbar_6100": {
+        "2020": 5.81,
+        "2021": 5.82,
+        "2022": 5.11,
+        "2023": 5.05,
+        "2024": 4.86,
+        "2025": 4.82,
+        "2026": 4.87
+      },
+      "methodology_note": "Sakernas Agustus [6100:51]. Mempawah turun menjadi 4,30% pada 2026 (lebih rendah dari Kalbar 4,87% dan target RPJMD 2026 sebesar 6,42%). GUARDRAIL WAJIB: TPAK juga turun dari 73,07% (2024) -> 71,26% (2025) -> 69,03% (2026); wajib verifikasi RSE kabupaten Sakernas dan penduduk yang keluar dari angkatan kerja sebelum mengklaim perbaikan penyerapan kerja murni (RISK-07)."
+    },
+    {
+      "indicator_id": "bps.tpak",
+      "rpjmd_id": null,
+      "name": "Tingkat Partisipasi Angkatan Kerja (TPAK)",
+      "category": "Ketenagakerjaan",
+      "unit": "Persen",
+      "higher_is_better": null,
+      "source": {
+        "provider": "BPS RI WebAPI v1",
+        "domain": "6100",
+        "collector_entity_id": "prov-61-bps",
+        "var_id": 50,
+        "var_title": "Tingkat Partisipasi Angkatan Kerja (TPAK) Menurut Kab/Kota",
+        "last_update": "2026-11-19 08:22:20",
+        "derived_formula": null
+      },
+      "latest_year": 2026,
+      "latest_value": 69.03,
+      "kalbar_at_latest_year": 69.3,
+      "mempawah_6104": {
+        "2020": 64.14,
+        "2021": 60.86,
+        "2022": 63.31,
+        "2023": 68.27,
+        "2024": 73.07,
+        "2025": 71.26,
+        "2026": 69.03
+      },
+      "kalbar_6100": {
+        "2020": 68.83,
+        "2021": 68.45,
+        "2022": 68.97,
+        "2023": 69.42,
+        "2024": 70.44,
+        "2025": 70.9,
+        "2026": 69.3
+      },
+      "methodology_note": "Sakernas Agustus [6100:50]. Pasangan tafsir wajib TPT: turun 4,04 poin persentase dalam 2 tahun (73,07% di 2024 -> 69,03% di 2026)."
+    },
+    {
+      "indicator_id": "bps.penduduk",
+      "rpjmd_id": null,
+      "name": "Jumlah Penduduk Proyeksi",
+      "category": "Kependudukan",
+      "unit": "Jiwa",
+      "higher_is_better": null,
+      "source": {
+        "provider": "BPS RI WebAPI v1",
+        "domain": "6100",
+        "collector_entity_id": "prov-61-bps",
+        "var_id": 42,
+        "var_title": "Jumlah Penduduk Menurut Kabupaten/Kota",
+        "last_update": "2026-11-02 10:20:02",
+        "derived_formula": null
+      },
+      "latest_year": 2026,
+      "latest_value": 324456,
+      "kalbar_at_latest_year": 5834955,
+      "mempawah_6104": {
+        "2020": 300759,
+        "2021": 304781,
+        "2022": 308804,
+        "2023": 312785,
+        "2024": 316728,
+        "2025": 320630,
+        "2026": 324456
+      },
+      "kalbar_6100": {
+        "2020": 5396821,
+        "2021": 5474713,
+        "2022": 5549704,
+        "2023": 5623328,
+        "2024": 5695475,
+        "2025": 5766030,
+        "2026": 5834955
+      },
+      "methodology_note": "Proyeksi penduduk BPS [6100:42] (2020–2026). Tahun 2026 = 324.456 jiwa."
+    },
+    {
+      "indicator_id": "bps.sanitasi_layak",
+      "rpjmd_id": null,
+      "name": "Rumah Tangga dengan Akses Sanitasi Layak",
+      "category": "Perumahan & Layanan Dasar",
+      "unit": "Persen",
+      "higher_is_better": true,
+      "source": {
+        "provider": "BPS RI WebAPI v1",
+        "domain": "6100",
+        "collector_entity_id": "prov-61-bps",
+        "var_id": 368,
+        "var_title": "Persentase Rumah Tangga yang Memiliki Akses Terhadap Layanan Sanitasi Layak menurut Kabupaten/Kota",
+        "last_update": "2026-08-24 03:01:26",
+        "derived_formula": null
+      },
+      "latest_year": 2025,
+      "latest_value": 80.8,
+      "kalbar_at_latest_year": 81.56,
+      "mempawah_6104": {
+        "2020": 82.16,
+        "2021": 83.95,
+        "2022": 79.44,
+        "2023": 81.92,
+        "2024": 90.04,
+        "2025": 80.8
+      },
+      "kalbar_6100": {
+        "2020": 75.81,
+        "2021": 78.39,
+        "2022": 77.41,
+        "2023": 79.89,
+        "2024": 88.37,
+        "2025": 81.56
+      },
+      "methodology_note": "Susenas [6100:368]. Catatan penting: penurunan serentak pada 2025 di Mempawah (90,04% -> 80,80%) maupun Kalbar (88,37% -> 81,56%) perlu diverifikasi terhadap perubahan kriteria/metadata Susenas 2025 bersama pakar BPS sebelum dijadikan klaim degradasi layanan."
+    },
+    {
+      "indicator_id": "bps.air_minum_layak",
+      "rpjmd_id": null,
+      "name": "Rumah Tangga dengan Akses Sumber Air Minum Layak",
+      "category": "Perumahan & Layanan Dasar",
+      "unit": "Persen",
+      "higher_is_better": true,
+      "source": {
+        "provider": "BPS RI WebAPI v1",
+        "domain": "6100",
+        "collector_entity_id": "prov-61-bps",
+        "var_id": 370,
+        "var_title": "Persentase Rumah Tangga yang Memiliki Akses Terhadap Layanan Sumber Air Minum Layak menurut Kabupaten/ Kota",
+        "last_update": "2025-08-27 09:32:46",
+        "derived_formula": null
+      },
+      "latest_year": 2024,
+      "latest_value": 90.19,
+      "kalbar_at_latest_year": 82.13,
+      "mempawah_6104": {
+        "2020": 90.75,
+        "2021": 88.86,
+        "2022": 85.21,
+        "2023": 87.16,
+        "2024": 90.19
+      },
+      "kalbar_6100": {
+        "2020": 78.83,
+        "2021": 78.76,
+        "2022": 80.43,
+        "2023": 82.08,
+        "2024": 82.13
+      },
+      "methodology_note": "Susenas [6100:370] hingga 2024 (Mempawah 90,19% vs Kalbar 82,13%)."
+    },
+    {
+      "indicator_id": "bps.luas_panen_padi",
+      "rpjmd_id": null,
+      "name": "Luas Panen Padi Tahunan (KSA)",
+      "category": "Pangan & Pertanian",
+      "unit": "Hektar",
+      "higher_is_better": true,
+      "source": {
+        "provider": "BPS RI WebAPI v1",
+        "domain": "6100",
+        "collector_entity_id": "prov-61-bps",
+        "var_id": 198,
+        "var_title": "Luas Panen Padi Tahunan",
+        "last_update": "2026-11-02 14:15:32",
+        "derived_formula": null
+      },
+      "latest_year": 2026,
+      "latest_value": 11493,
+      "kalbar_at_latest_year": 209394,
+      "mempawah_6104": {
+        "2020": 20728,
+        "2021": 14979,
+        "2022": 15126,
+        "2023": 15335,
+        "2024": 17913,
+        "2025": 12548,
+        "2026": 11493
+      },
+      "kalbar_6100": {
+        "2020": 256575,
+        "2021": 223166,
+        "2022": 241479,
+        "2023": 224069,
+        "2024": 247208,
+        "2025": 263551,
+        "2026": 209394
+      },
+      "methodology_note": "Kerangka Sampel Area (KSA) BPS [6100:198] hingga 2026. Turun tajam dari 17.913 ha (2024) menjadi 12.548 ha (2025) dan 11.493 ha (2026) — sinyal penting untuk Distan KPKP & TPID."
+    },
+    {
+      "indicator_id": "bps.produksi_padi",
+      "rpjmd_id": null,
+      "name": "Produksi Padi GKG (KSA)",
+      "category": "Pangan & Pertanian",
+      "unit": "Ton",
+      "higher_is_better": true,
+      "source": {
+        "provider": "BPS RI WebAPI v1",
+        "domain": "6100",
+        "collector_entity_id": "prov-61-bps",
+        "var_id": 199,
+        "var_title": "Produksi Padi [Hasil KSA]",
+        "last_update": "2026-11-02 14:24:46",
+        "derived_formula": null
+      },
+      "latest_year": 2026,
+      "latest_value": 44561,
+      "kalbar_at_latest_year": 764522,
+      "mempawah_6104": {
+        "2020": 70116,
+        "2021": 51025,
+        "2022": 50190,
+        "2023": 48852,
+        "2024": 63064,
+        "2025": 49532,
+        "2026": 44561
+      },
+      "kalbar_6100": {
+        "2020": 778170,
+        "2021": 711898,
+        "2022": 731226,
+        "2023": 700291,
+        "2024": 764784,
+        "2025": 885931,
+        "2026": 764522
+      },
+      "methodology_note": "KSA BPS [6100:199] hingga 2026. Turun -29,3% dari 63.064 ton (2024) menjadi 44.561 ton (2026)."
+    },
+    {
+      "indicator_id": "bps.produksi_beras",
+      "rpjmd_id": null,
+      "name": "Produksi Beras untuk Konsumsi Pangan Penduduk",
+      "category": "Pangan & Pertanian",
+      "unit": "Ton",
+      "higher_is_better": true,
+      "source": {
+        "provider": "BPS RI WebAPI v1",
+        "domain": "6100",
+        "collector_entity_id": "prov-61-bps",
+        "var_id": 301,
+        "var_title": "Produksi Beras",
+        "last_update": "2026-11-02 14:19:06",
+        "derived_formula": null
+      },
+      "latest_year": 2026,
+      "latest_value": 22550,
+      "kalbar_at_latest_year": 386886,
+      "mempawah_6104": {
+        "2020": 41266,
+        "2021": 30186,
+        "2022": 29692,
+        "2023": 28900,
+        "2024": 37308,
+        "2025": 25066,
+        "2026": 22550
+      },
+      "kalbar_6100": {
+        "2020": 457987,
+        "2021": 421153,
+        "2022": 432587,
+        "2023": 414286,
+        "2024": 452440,
+        "2025": 448325,
+        "2026": 386886
+      },
+      "methodology_note": "KSA BPS [6100:301] hingga 2026. Turun -39,6% dari 37.308 ton (2024) menjadi 22.550 ton (2026); konsisten dengan kontraksi PDRB sektor Pertanian -4,05% di 2025."
+    }
+  ],
+  "pdrb_quarterly_mempawah_2024_2026": [
+    {
+      "period": "2024-Q1",
+      "year": 2024,
+      "quarter": "Q1",
+      "lpe_yoy_pct": 5.18,
+      "lpe_qoq_pct": -0.54,
+      "lpe_ctc_pct": 5.18,
+      "pdrb_adhb_miliar_rp": 2949.07,
+      "pdrb_adhk_miliar_rp": 1543.83
+    },
+    {
+      "period": "2024-Q2",
+      "year": 2024,
+      "quarter": "Q2",
+      "lpe_yoy_pct": 5.74,
+      "lpe_qoq_pct": 1.91,
+      "lpe_ctc_pct": 5.46,
+      "pdrb_adhb_miliar_rp": 3091.78,
+      "pdrb_adhk_miliar_rp": 1573.28
+    },
+    {
+      "period": "2024-Q3",
+      "year": 2024,
+      "quarter": "Q3",
+      "lpe_yoy_pct": 5.56,
+      "lpe_qoq_pct": 1.08,
+      "lpe_ctc_pct": 5.49,
+      "pdrb_adhb_miliar_rp": 3126.64,
+      "pdrb_adhk_miliar_rp": 1590.31
+    },
+    {
+      "period": "2024-Q4",
+      "year": 2024,
+      "quarter": "Q4",
+      "lpe_yoy_pct": 9.86,
+      "lpe_qoq_pct": 7.23,
+      "lpe_ctc_pct": 6.62,
+      "pdrb_adhb_miliar_rp": 3345.1,
+      "pdrb_adhk_miliar_rp": 1705.3
+    },
+    {
+      "period": "2025-Q1",
+      "year": 2025,
+      "quarter": "Q1",
+      "lpe_yoy_pct": 5.93,
+      "lpe_qoq_pct": -4.1,
+      "lpe_ctc_pct": 5.93,
+      "pdrb_adhb_miliar_rp": 3238.86,
+      "pdrb_adhk_miliar_rp": 1635.37
+    },
+    {
+      "period": "2025-Q2",
+      "year": 2025,
+      "quarter": "Q2",
+      "lpe_yoy_pct": 6.93,
+      "lpe_qoq_pct": 2.87,
+      "lpe_ctc_pct": 6.43,
+      "pdrb_adhb_miliar_rp": 3333.29,
+      "pdrb_adhk_miliar_rp": 1682.3
+    },
+    {
+      "period": "2025-Q3",
+      "year": 2025,
+      "quarter": "Q3",
+      "lpe_yoy_pct": 9.76,
+      "lpe_qoq_pct": 3.76,
+      "lpe_ctc_pct": 7.56,
+      "pdrb_adhb_miliar_rp": 3497.39,
+      "pdrb_adhk_miliar_rp": 1745.55
+    },
+    {
+      "period": "2025-Q4",
+      "year": 2025,
+      "quarter": "Q4",
+      "lpe_yoy_pct": 8.24,
+      "lpe_qoq_pct": 7.6,
+      "lpe_ctc_pct": 8.24,
+      "pdrb_adhb_miliar_rp": 3767.49,
+      "pdrb_adhk_miliar_rp": 1878.19
+    },
+    {
+      "period": "2026-Q1",
+      "year": 2026,
+      "quarter": "Q1",
+      "lpe_yoy_pct": 8.25,
+      "lpe_qoq_pct": -5.74,
+      "lpe_ctc_pct": 8.25,
+      "pdrb_adhb_miliar_rp": 3604.96,
+      "pdrb_adhk_miliar_rp": 1770.29
+    },
+    {
+      "period": "2026-Q2",
+      "year": 2026,
+      "quarter": "Q2",
+      "lpe_yoy_pct": 8.16,
+      "lpe_qoq_pct": 2.78,
+      "lpe_ctc_pct": 8.2,
+      "pdrb_adhb_miliar_rp": 3750.5,
+      "pdrb_adhk_miliar_rp": 1819.57
+    }
+  ],
+  "pdrb_sectoral_lpe_mempawah_2023_2026": [
+    {
+      "sector_no": 1,
+      "sector_name": "Pertanian, Kehutanan dan Perikanan",
+      "lpe_2023_pct": -0.5,
+      "lpe_2024_pct": 1.37,
+      "lpe_2025_pct": -4.05,
+      "lpe_2026_q1_yoy_pct": 13.2,
+      "lpe_2026_q2_yoy_pct": -5.52
+    },
+    {
+      "sector_no": 2,
+      "sector_name": "Pertambangan dan Penggalian",
+      "lpe_2023_pct": 8.85,
+      "lpe_2024_pct": 2.52,
+      "lpe_2025_pct": 4.13,
+      "lpe_2026_q1_yoy_pct": -1.91,
+      "lpe_2026_q2_yoy_pct": -3.56
+    },
+    {
+      "sector_no": 3,
+      "sector_name": "Industri Pengolahan",
+      "lpe_2023_pct": 1.83,
+      "lpe_2024_pct": 19.46,
+      "lpe_2025_pct": 44.05,
+      "lpe_2026_q1_yoy_pct": 41.08,
+      "lpe_2026_q2_yoy_pct": 58.19
+    },
+    {
+      "sector_no": 4,
+      "sector_name": "Pengadaan Listrik, Gas",
+      "lpe_2023_pct": 14.87,
+      "lpe_2024_pct": 7.98,
+      "lpe_2025_pct": 3.85,
+      "lpe_2026_q1_yoy_pct": 10.92,
+      "lpe_2026_q2_yoy_pct": 13.78
+    },
+    {
+      "sector_no": 5,
+      "sector_name": "Pengadaan Air, Pengelolaan Sampah, Limbah dan Daur Ulang",
+      "lpe_2023_pct": 4.6,
+      "lpe_2024_pct": 0.16,
+      "lpe_2025_pct": 6.08,
+      "lpe_2026_q1_yoy_pct": 12.98,
+      "lpe_2026_q2_yoy_pct": 9.46
+    },
+    {
+      "sector_no": 6,
+      "sector_name": "Konstruksi",
+      "lpe_2023_pct": 11.28,
+      "lpe_2024_pct": 3.25,
+      "lpe_2025_pct": -7.68,
+      "lpe_2026_q1_yoy_pct": -56.08,
+      "lpe_2026_q2_yoy_pct": -45.98
+    },
+    {
+      "sector_no": 7,
+      "sector_name": "Perdagangan Besar dan Eceran, dan Reparasi Mobil dan Sepeda Motor",
+      "lpe_2023_pct": 8.7,
+      "lpe_2024_pct": 7.28,
+      "lpe_2025_pct": 6.4,
+      "lpe_2026_q1_yoy_pct": 4.28,
+      "lpe_2026_q2_yoy_pct": 5.7
+    },
+    {
+      "sector_no": 8,
+      "sector_name": "Transportasi dan Pergudangan",
+      "lpe_2023_pct": 8.1,
+      "lpe_2024_pct": 8.61,
+      "lpe_2025_pct": 4.3,
+      "lpe_2026_q1_yoy_pct": 14.23,
+      "lpe_2026_q2_yoy_pct": 14.19
+    },
+    {
+      "sector_no": 9,
+      "sector_name": "Penyediaan Akomodasi dan Makan Minum",
+      "lpe_2023_pct": 7.79,
+      "lpe_2024_pct": 5.23,
+      "lpe_2025_pct": 4.95,
+      "lpe_2026_q1_yoy_pct": 9.37,
+      "lpe_2026_q2_yoy_pct": 7.19
+    },
+    {
+      "sector_no": 10,
+      "sector_name": "Informasi dan Komunikasi",
+      "lpe_2023_pct": 8.72,
+      "lpe_2024_pct": 5.05,
+      "lpe_2025_pct": 5.98,
+      "lpe_2026_q1_yoy_pct": 2.97,
+      "lpe_2026_q2_yoy_pct": -0.22
+    },
+    {
+      "sector_no": 11,
+      "sector_name": "Jasa Keuangan",
+      "lpe_2023_pct": 4.09,
+      "lpe_2024_pct": 3.9,
+      "lpe_2025_pct": 3.66,
+      "lpe_2026_q1_yoy_pct": 2.63,
+      "lpe_2026_q2_yoy_pct": 1.78
+    },
+    {
+      "sector_no": 12,
+      "sector_name": "Real Estate",
+      "lpe_2023_pct": 11.23,
+      "lpe_2024_pct": 6.89,
+      "lpe_2025_pct": 4.7,
+      "lpe_2026_q1_yoy_pct": 3.14,
+      "lpe_2026_q2_yoy_pct": 5.1
+    },
+    {
+      "sector_no": 13,
+      "sector_name": "Jasa Perusahaan",
+      "lpe_2023_pct": 7.24,
+      "lpe_2024_pct": 3.07,
+      "lpe_2025_pct": 2.14,
+      "lpe_2026_q1_yoy_pct": 2.51,
+      "lpe_2026_q2_yoy_pct": 1.35
+    },
+    {
+      "sector_no": 14,
+      "sector_name": "Administrasi Pemerintahan, Pertahanan dan Jaminan Sosial Wajib",
+      "lpe_2023_pct": 5.29,
+      "lpe_2024_pct": 4.22,
+      "lpe_2025_pct": 2.39,
+      "lpe_2026_q1_yoy_pct": 0.17,
+      "lpe_2026_q2_yoy_pct": -3.33
+    },
+    {
+      "sector_no": 15,
+      "sector_name": "Jasa Pendidikan",
+      "lpe_2023_pct": 8.22,
+      "lpe_2024_pct": 7.93,
+      "lpe_2025_pct": 0.55,
+      "lpe_2026_q1_yoy_pct": 7.36,
+      "lpe_2026_q2_yoy_pct": 2.62
+    },
+    {
+      "sector_no": 16,
+      "sector_name": "Jasa Kesehatan dan Kegiatan Sosial",
+      "lpe_2023_pct": 18.8,
+      "lpe_2024_pct": 3.2,
+      "lpe_2025_pct": 1.69,
+      "lpe_2026_q1_yoy_pct": -4.69,
+      "lpe_2026_q2_yoy_pct": -7.41
+    },
+    {
+      "sector_no": 17,
+      "sector_name": "Jasa Lainnya",
+      "lpe_2023_pct": 11.93,
+      "lpe_2024_pct": 10.01,
+      "lpe_2025_pct": 1.04,
+      "lpe_2026_q1_yoy_pct": 4.34,
+      "lpe_2026_q2_yoy_pct": 10.71
+    },
+    {
+      "sector_no": 18,
+      "sector_name": "PDRB",
+      "lpe_2023_pct": 5.09,
+      "lpe_2024_pct": 6.62,
+      "lpe_2025_pct": 8.24,
+      "lpe_2026_q1_yoy_pct": 8.25,
+      "lpe_2026_q2_yoy_pct": 8.16
+    }
+  ],
+  "inflasi_yoy_kalbar_2024_2026": [
+    {
+      "period": "2024-01",
+      "kalbar_yoy_pct": 2.75,
+      "kota_pontianak_yoy_pct": 2.12,
+      "indonesia_yoy_pct": 2.57
+    },
+    {
+      "period": "2024-02",
+      "kalbar_yoy_pct": 2.56,
+      "kota_pontianak_yoy_pct": 2.05,
+      "indonesia_yoy_pct": 2.75
+    },
+    {
+      "period": "2024-03",
+      "kalbar_yoy_pct": 2.51,
+      "kota_pontianak_yoy_pct": 2.31,
+      "indonesia_yoy_pct": 3.05
+    },
+    {
+      "period": "2024-04",
+      "kalbar_yoy_pct": 2.72,
+      "kota_pontianak_yoy_pct": 2.77,
+      "indonesia_yoy_pct": 3
+    },
+    {
+      "period": "2024-05",
+      "kalbar_yoy_pct": 2.84,
+      "kota_pontianak_yoy_pct": 2.65,
+      "indonesia_yoy_pct": 2.84
+    },
+    {
+      "period": "2024-06",
+      "kalbar_yoy_pct": 2.28,
+      "kota_pontianak_yoy_pct": 1.98,
+      "indonesia_yoy_pct": 2.51
+    },
+    {
+      "period": "2024-07",
+      "kalbar_yoy_pct": 1.58,
+      "kota_pontianak_yoy_pct": 1.26,
+      "indonesia_yoy_pct": 2.13
+    },
+    {
+      "period": "2024-08",
+      "kalbar_yoy_pct": 1.47,
+      "kota_pontianak_yoy_pct": 1.31,
+      "indonesia_yoy_pct": 2.12
+    },
+    {
+      "period": "2024-09",
+      "kalbar_yoy_pct": 1.79,
+      "kota_pontianak_yoy_pct": 1.73,
+      "indonesia_yoy_pct": 1.84
+    },
+    {
+      "period": "2024-10",
+      "kalbar_yoy_pct": 1.58,
+      "kota_pontianak_yoy_pct": 1.57,
+      "indonesia_yoy_pct": 1.71
+    },
+    {
+      "period": "2024-11",
+      "kalbar_yoy_pct": 1.61,
+      "kota_pontianak_yoy_pct": 1.77,
+      "indonesia_yoy_pct": 1.55
+    },
+    {
+      "period": "2024-12",
+      "kalbar_yoy_pct": 1.71,
+      "kota_pontianak_yoy_pct": 1.58,
+      "indonesia_yoy_pct": 1.57
+    },
+    {
+      "period": "2025-01",
+      "kalbar_yoy_pct": 0.15,
+      "kota_pontianak_yoy_pct": 0.02,
+      "indonesia_yoy_pct": 0.76
+    },
+    {
+      "period": "2025-02",
+      "kalbar_yoy_pct": 0.04,
+      "kota_pontianak_yoy_pct": -0.11,
+      "indonesia_yoy_pct": -0.09
+    },
+    {
+      "period": "2025-03",
+      "kalbar_yoy_pct": 0.94,
+      "kota_pontianak_yoy_pct": 0.38,
+      "indonesia_yoy_pct": 1.03
+    },
+    {
+      "period": "2025-04",
+      "kalbar_yoy_pct": 1.2,
+      "kota_pontianak_yoy_pct": 0.73,
+      "indonesia_yoy_pct": 1.95
+    },
+    {
+      "period": "2025-05",
+      "kalbar_yoy_pct": 0.59,
+      "kota_pontianak_yoy_pct": 0.01,
+      "indonesia_yoy_pct": 1.6
+    },
+    {
+      "period": "2025-06",
+      "kalbar_yoy_pct": 1.2,
+      "kota_pontianak_yoy_pct": 0.92,
+      "indonesia_yoy_pct": 1.87
+    },
+    {
+      "period": "2025-07",
+      "kalbar_yoy_pct": 2.14,
+      "kota_pontianak_yoy_pct": 1.94,
+      "indonesia_yoy_pct": 2.37
+    },
+    {
+      "period": "2025-08",
+      "kalbar_yoy_pct": 2.13,
+      "kota_pontianak_yoy_pct": 1.83,
+      "indonesia_yoy_pct": 2.31
+    },
+    {
+      "period": "2025-09",
+      "kalbar_yoy_pct": 1.94,
+      "kota_pontianak_yoy_pct": 1.49,
+      "indonesia_yoy_pct": 2.65
+    },
+    {
+      "period": "2025-10",
+      "kalbar_yoy_pct": 2.07,
+      "kota_pontianak_yoy_pct": 1.58,
+      "indonesia_yoy_pct": 2.86
+    },
+    {
+      "period": "2025-11",
+      "kalbar_yoy_pct": 2.04,
+      "kota_pontianak_yoy_pct": 1.61,
+      "indonesia_yoy_pct": 2.72
+    },
+    {
+      "period": "2025-12",
+      "kalbar_yoy_pct": 1.85,
+      "kota_pontianak_yoy_pct": 1.5,
+      "indonesia_yoy_pct": 2.92
+    },
+    {
+      "period": "2026-01",
+      "kalbar_yoy_pct": 3.33,
+      "kota_pontianak_yoy_pct": 2.74,
+      "indonesia_yoy_pct": 3.55
+    },
+    {
+      "period": "2026-02",
+      "kalbar_yoy_pct": 3.9,
+      "kota_pontianak_yoy_pct": 3.44,
+      "indonesia_yoy_pct": 4.76
+    },
+    {
+      "period": "2026-03",
+      "kalbar_yoy_pct": 2.89,
+      "kota_pontianak_yoy_pct": 2.81,
+      "indonesia_yoy_pct": 3.48
+    },
+    {
+      "period": "2026-04",
+      "kalbar_yoy_pct": 2.5,
+      "kota_pontianak_yoy_pct": 2.15,
+      "indonesia_yoy_pct": 2.42
+    },
+    {
+      "period": "2026-05",
+      "kalbar_yoy_pct": 3.29,
+      "kota_pontianak_yoy_pct": 3.15,
+      "indonesia_yoy_pct": 3.08
+    },
+    {
+      "period": "2026-06",
+      "kalbar_yoy_pct": 3.28,
+      "kota_pontianak_yoy_pct": 3.04,
+      "indonesia_yoy_pct": 3.34
+    },
+    {
+      "period": "2026-07",
+      "kalbar_yoy_pct": 3.18,
+      "kota_pontianak_yoy_pct": 2.9,
+      "indonesia_yoy_pct": 2.88
+    },
+    {
+      "period": "2026-08",
+      "kalbar_yoy_pct": 3.65,
+      "kota_pontianak_yoy_pct": 3.38,
+      "indonesia_yoy_pct": 3.19
+    },
+    {
+      "period": "2026-09",
+      "kalbar_yoy_pct": 4.35,
+      "kota_pontianak_yoy_pct": 3.96,
+      "indonesia_yoy_pct": 3.28
+    },
+    {
+      "period": "2026-10",
+      "kalbar_yoy_pct": 4.17,
+      "kota_pontianak_yoy_pct": 3.47,
+      "indonesia_yoy_pct": 3.23
+    },
+    {
+      "period": "2026-11",
+      "kalbar_yoy_pct": 3.5,
+      "kota_pontianak_yoy_pct": 3.03,
+      "indonesia_yoy_pct": 3.01
+    }
+  ]
+}

@@ -1,7 +1,12 @@
+use chrono::Datelike;
 use laravel::container::Inject;
 use laravel::queue::{Queueable, job};
 use serde::{Deserialize, Serialize};
-use sin_core::ingest::{ingest_api, ingest_file, ingest_mempawah_snapshot};
+use sin_core::ingest::{ingest_api, ingest_core_documents, ingest_file, ingest_mempawah_snapshot};
+use sin_core::sync::{
+    DEFAULT_YT_GATEWAY_URL, YoutubeIngestRequest, ingest_youtube_transcript, sync_bps_live,
+    sync_ckan_live, sync_djpk_live,
+};
 use sin_core::{ApiIngestRequest, FileIngestRequest, GovernanceTier, IngestReport, SourceFormat};
 
 use crate::services::SinRuntime;
@@ -14,6 +19,11 @@ pub const DEFAULT_MEMPAWAH_SNAPSHOT_REL: &str =
 #[serde(rename_all = "snake_case")]
 pub enum IngestKind {
     Snapshot,
+    Docs,
+    BpsSync,
+    DjpkSync,
+    CkanSync,
+    YoutubeTranscript,
     File,
     Api,
 }
@@ -104,6 +114,56 @@ impl IngestSourceJob {
         }
     }
 
+    pub fn docs() -> Self {
+        Self {
+            kind: IngestKind::Docs,
+            source: "manifest://core-documents".to_string(),
+            format: Some(SourceFormat::TextDoc),
+            activity_id: "act-core-documents-fts".to_string(),
+            activity_name: "Indeksasi Full-Text Search Dokumen Regulasi & EPSS".to_string(),
+            ..Self::snapshot()
+        }
+    }
+
+    pub fn ckan_sync() -> Self {
+        Self {
+            kind: IngestKind::CkanSync,
+            source: "ckan://satudata.mempawahkab.go.id".to_string(),
+            format: Some(SourceFormat::ApiJson),
+            activity_id: "act-sync-ckan-live".to_string(),
+            activity_name: "Sinkronisasi Terjadwal Bank Oneda CKAN 23 OPD".to_string(),
+            collector_entity_id: "kab-6102-walidata".to_string(),
+            tier: GovernanceTier::Opd,
+            ..Self::snapshot()
+        }
+    }
+
+    pub fn djpk_sync(year: i32) -> Self {
+        Self {
+            kind: IngestKind::DjpkSync,
+            source: year.to_string(),
+            format: Some(SourceFormat::ApiJson),
+            activity_id: format!("act-sync-djpk-{year}"),
+            activity_name: format!("Sinkronisasi Terjadwal SIKD DJPK TA {year}"),
+            collector_entity_id: "nat-fiscal-authority".to_string(),
+            tier: GovernanceTier::Kabkot,
+            ..Self::snapshot()
+        }
+    }
+
+    pub fn bps_sync() -> Self {
+        Self {
+            kind: IngestKind::BpsSync,
+            source: "2024:2026".to_string(),
+            format: Some(SourceFormat::ApiJson),
+            activity_id: "act-sync-bps-live".to_string(),
+            activity_name: "Sinkronisasi Terjadwal WebAPI BPS (6100/6104)".to_string(),
+            collector_entity_id: "kab-6102-bps".to_string(),
+            tier: GovernanceTier::Kabkot,
+            ..Self::snapshot()
+        }
+    }
+
     pub async fn execute(&self, runtime: &SinRuntime) -> laravel::Result<IngestReport> {
         let store = if self.dry_run {
             None
@@ -118,6 +178,64 @@ impl IngestSourceJob {
                     self.source.as_str()
                 };
                 ingest_mempawah_snapshot(store, &runtime.repo_root, rel, self.dry_run)
+                    .await
+                    .map_err(map_sin_error)
+            }
+            IngestKind::Docs => ingest_core_documents(store, &runtime.repo_root, self.dry_run)
+                .await
+                .map_err(map_sin_error),
+            IngestKind::BpsSync => {
+                let api_key = std::env::var("BPS_WEBAPI_KEY").unwrap_or_default();
+                let current_yr = chrono::Utc::now().year();
+                let (first_yr, last_yr) = self
+                    .source
+                    .split_once(':')
+                    .and_then(|(a, b)| Some((a.parse::<i32>().ok()?, b.parse::<i32>().ok()?)))
+                    .unwrap_or((current_yr - 2, current_yr));
+                sync_bps_live(
+                    store,
+                    &runtime.repo_root,
+                    &api_key,
+                    first_yr,
+                    last_yr,
+                    self.dry_run,
+                )
+                .await
+                .map_err(map_sin_error)
+            }
+            IngestKind::DjpkSync => {
+                let year = self
+                    .source
+                    .trim()
+                    .parse::<i32>()
+                    .unwrap_or_else(|_| chrono::Utc::now().year());
+                sync_djpk_live(store, &runtime.repo_root, year, self.dry_run)
+                    .await
+                    .map_err(map_sin_error)
+            }
+            IngestKind::CkanSync => sync_ckan_live(store, &runtime.repo_root, self.dry_run)
+                .await
+                .map_err(map_sin_error),
+            IngestKind::YoutubeTranscript => {
+                let gw_url = std::env::var("YT_GATEWAY_URL")
+                    .ok()
+                    .filter(|s| !s.trim().is_empty())
+                    .unwrap_or_else(|| DEFAULT_YT_GATEWAY_URL.to_string());
+                let gw_key = std::env::var("YT_GATEWAY_API_KEY")
+                    .ok()
+                    .filter(|s| !s.trim().is_empty());
+                let req = YoutubeIngestRequest {
+                    video_url_or_id: self.source.clone(),
+                    gateway_url: gw_url,
+                    gateway_api_key: gw_key,
+                    languages: "id".to_string(),
+                    collector_entity_id: self.collector_entity_id.clone(),
+                    tier: self.tier,
+                    ref_area_code: self.ref_area_code.clone(),
+                    executor_mode: self.executor_mode.clone(),
+                    dry_run: self.dry_run,
+                };
+                ingest_youtube_transcript(store, &runtime.repo_root, &req)
                     .await
                     .map_err(map_sin_error)
             }

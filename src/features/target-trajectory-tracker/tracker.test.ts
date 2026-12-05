@@ -66,21 +66,44 @@ describe("target-trajectory-tracker (PH-0035B)", () => {
         "utf-8"
       )
     );
+    const bpsStrategic = JSON.parse(
+      readFileSync(
+        resolve(
+          REPO_ROOT,
+          "docs/references/03-kabupaten-kota/61.02-mempawah/bps-kabkot/data-strategis-bps-mempawah-6104.json"
+        ),
+        "utf-8"
+      )
+    );
 
-    const r1 = buildTrajectoryReport(bridge, deck, djpk, 2026);
-    const r2 = buildTrajectoryReport(bridge, deck, djpk, 2026);
+    const r1 = buildTrajectoryReport(bridge, deck, djpk, 2026, bpsStrategic);
+    const r2 = buildTrajectoryReport(bridge, deck, djpk, 2026, bpsStrategic);
     expect(r1).toEqual(r2);
 
     expect(r1.counts.totalIndicators).toBe(26);
-    expect(r1.counts.withVerifiedLatestData).toBe(5);
-    expect(r1.counts.belumAdaData).toBe(21);
+    expect(r1.counts.withVerifiedLatestData).toBe(10);
+    expect(r1.counts.belumAdaData).toBe(16);
 
     const miskin = r1.indicators.find((i) => i.rpjmdId === "rpjmd.25");
     expect(miskin?.status).toBe("tercapai");
+    expect(miskin?.latestYear).toBe(2026);
+    expect(miskin?.latestValue).toBeCloseTo(4.01, 2);
 
     const lpe = r1.indicators.find((i) => i.rpjmdId === "rpjmd.21");
-    expect(lpe?.status).toBe("perlu-percepatan");
-    expect(lpe?.requiredAnnualPaceTo2027).toBeCloseTo(0.4275, 4);
+    expect(lpe?.latestYear).toBe(2025);
+    expect(lpe?.latestValue).toBeCloseTo(8.24, 2);
+    expect(lpe?.status).toBe("tercapai");
+    expect(lpe?.requiredAnnualPaceTo2027).toBe(0);
+
+    const rls = r1.indicators.find((i) => i.rpjmdId === "rpjmd.11");
+    expect(rls?.latestYear).toBe(2026);
+    expect(rls?.latestValue).toBeCloseTo(7.41, 2);
+    expect(rls?.status).toBe("mendekati");
+
+    const gini = r1.indicators.find((i) => i.rpjmdId === "rpjmd.22");
+    expect(gini?.latestYear).toBe(2025);
+    expect(gini?.latestValue).toBeCloseTo(0.257, 3);
+    expect(gini?.status).toBe("mendekati");
 
     // Fiscal squeeze metrics verified from DJPK JSON
     expect(r1.fiscalContext.djpkHistoricalLabel).toBe("Kab. Pontianak");

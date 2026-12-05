@@ -5,10 +5,15 @@ use std::io::IsTerminal;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
+use chrono::Datelike;
 use clap::{Parser, Subcommand};
 use schemars::schema_for;
 use serde_json::{Value, json};
-use sin_core::ingest::{ingest_api, ingest_file, ingest_mempawah_snapshot};
+use sin_core::ingest::{ingest_api, ingest_core_documents, ingest_file, ingest_mempawah_snapshot};
+use sin_core::sync::{
+    DEFAULT_YT_GATEWAY_URL, YoutubeIngestRequest, ingest_youtube_transcript, sync_bps_live,
+    sync_ckan_live, sync_djpk_live,
+};
 use sin_core::{
     ApiIngestRequest, CentralStore, DiversityFocus, DiversityReport, EXIT_OK, EntityLinkInput,
     ExecutorFilter, FileIngestRequest, GeoUnitRecord, GovernanceTier, GraphQueryResult,
@@ -96,10 +101,16 @@ enum Commands {
         fields: Option<String>,
     },
 
-    /// Ingest sumber data lintas format (CSV, Excel, PDF, API, Snapshot) dengan provenance penuh.
+    /// Ingest sumber data lintas format (CSV, Excel, PDF, API, Snapshot, Docs FTS, YouTube via yt-api-gateway) dengan provenance penuh.
     Ingest {
         #[command(subcommand)]
         source: IngestCommands,
+    },
+
+    /// Sinkronisasi hulu live (WebAPI BPS 6100/6104, DJPK SIKD 14/05, Bank Oneda CKAN 23 OPD) secara idempoten bitemporal.
+    Sync {
+        #[command(subcommand)]
+        target: SyncCommands,
     },
 
     /// Query observasi SDMX+ wajib berpasangan konteks pakar & status validasi.
@@ -320,7 +331,7 @@ enum IngestCommands {
         async_job: bool,
     },
 
-    /// Muat snapshot publik Mempawah (BPS WebAPI + Bank Oneda) ke database sentral.
+    /// Muat snapshot publik Mempawah (BPS WebAPI 2020-2026 + DJPK + Bank Oneda 23 OPD + 67 Desa & 9 Kec) ke database sentral.
     Snapshot {
         #[arg(
             long,
@@ -330,6 +341,68 @@ enum IngestCommands {
         #[arg(long)]
         dry_run: bool,
         /// Pada mode Remote API, dorong job ke antrean worker (`queue:work`) alih-alih sinkron.
+        #[arg(long)]
+        async_job: bool,
+    },
+
+    /// Indeks massal dokumen regulasi inti (PDF + auto OCR fallback), 5 Quick-Win EPSS, & laporan analitis ke Full-Text Search PostgreSQL (`knowledge_documents` & `document_chunks`).
+    Docs {
+        #[arg(long)]
+        dry_run: bool,
+        /// Pada mode Remote API, dorong job ke antrean worker (`queue:work`) alih-alih sinkron.
+        #[arg(long)]
+        async_job: bool,
+    },
+
+    /// Tarik & indeks transkrip video YouTube resmi (rapat DPR/bimtek BPS) lewat microservice `yt-api-gateway` (tanpa scraping/bypass).
+    Youtube {
+        /// URL atau video_id YouTube (contoh: `https://www.youtube.com/live/qtN657kyp-s` atau `qtN657kyp-s`).
+        video: String,
+        #[arg(long, env = "YT_GATEWAY_URL", default_value = DEFAULT_YT_GATEWAY_URL)]
+        gateway_url: String,
+        #[arg(long, env = "YT_GATEWAY_API_KEY")]
+        api_key: Option<String>,
+        #[arg(long, default_value = "id")]
+        languages: String,
+        #[arg(long, default_value = "nat-stat-authority")]
+        collector: String,
+        #[arg(long, default_value = "nasional")]
+        tier: String,
+        #[arg(long, default_value = "0000")]
+        area: String,
+        #[arg(long)]
+        dry_run: bool,
+        #[arg(long)]
+        async_job: bool,
+    },
+}
+
+#[derive(Subcommand)]
+enum SyncCommands {
+    /// Tarik indikator strategis terbaru langsung dari WebAPI BPS (`6100`/`6104`, butuh env `BPS_WEBAPI_KEY`).
+    Bps {
+        #[arg(long, default_value_t = 2024)]
+        from_year: i32,
+        #[arg(long)]
+        to_year: Option<i32>,
+        #[arg(long)]
+        dry_run: bool,
+        #[arg(long)]
+        async_job: bool,
+    },
+    /// Tarik realisasi APBD & TKDD Kabupaten Mempawah (`14/05`) langsung dari SIKD DJPK Kemenkeu.
+    Djpk {
+        #[arg(long)]
+        year: Option<i32>,
+        #[arg(long)]
+        dry_run: bool,
+        #[arg(long)]
+        async_job: bool,
+    },
+    /// Pindai status & kesegaran seluruh 23 OPD langsung dari CKAN Bank Oneda Mempawah.
+    Ckan {
+        #[arg(long)]
+        dry_run: bool,
         #[arg(long)]
         async_job: bool,
     },
@@ -442,7 +515,9 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
             let is_dry = match &source {
                 IngestCommands::File { dry_run, .. }
                 | IngestCommands::Api { dry_run, .. }
-                | IngestCommands::Snapshot { dry_run, .. } => *dry_run,
+                | IngestCommands::Snapshot { dry_run, .. }
+                | IngestCommands::Docs { dry_run, .. }
+                | IngestCommands::Youtube { dry_run, .. } => *dry_run,
             };
 
             if !is_dry
@@ -456,6 +531,29 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                     } => json!({
                         "kind": "snapshot",
                         "source": path,
+                        "dry_run": dry_run,
+                        "async_mode": async_job,
+                    }),
+                    IngestCommands::Docs { dry_run, async_job } => json!({
+                        "kind": "docs",
+                        "source": "manifest://core-documents",
+                        "dry_run": dry_run,
+                        "async_mode": async_job,
+                    }),
+                    IngestCommands::Youtube {
+                        video,
+                        collector,
+                        tier,
+                        area,
+                        dry_run,
+                        async_job,
+                        ..
+                    } => json!({
+                        "kind": "youtube_transcript",
+                        "source": video,
+                        "collector_entity_id": collector,
+                        "tier": tier,
+                        "ref_area_code": area,
                         "dry_run": dry_run,
                         "async_mode": async_job,
                     }),
@@ -607,6 +705,129 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                 }
                 IngestCommands::Snapshot { path, dry_run, .. } => {
                     ingest_mempawah_snapshot(store.as_ref(), &repo_root, &path, dry_run).await?
+                }
+                IngestCommands::Docs { dry_run, .. } => {
+                    ingest_core_documents(store.as_ref(), &repo_root, dry_run).await?
+                }
+                IngestCommands::Youtube {
+                    video,
+                    gateway_url,
+                    api_key,
+                    languages,
+                    collector,
+                    tier,
+                    area,
+                    dry_run,
+                    ..
+                } => {
+                    let req = YoutubeIngestRequest {
+                        video_url_or_id: video,
+                        gateway_url,
+                        gateway_api_key: api_key,
+                        languages,
+                        collector_entity_id: collector,
+                        tier: GovernanceTier::parse(&tier)?,
+                        ref_area_code: area,
+                        executor_mode: "agent_only".into(),
+                        dry_run,
+                    };
+                    ingest_youtube_transcript(store.as_ref(), &repo_root, &req).await?
+                }
+            };
+            emit_output(&report, json_mode, print_ingest_human)?;
+        }
+
+        Commands::Sync { target } => {
+            let is_dry = match &target {
+                SyncCommands::Bps { dry_run, .. }
+                | SyncCommands::Djpk { dry_run, .. }
+                | SyncCommands::Ckan { dry_run, .. } => *dry_run,
+            };
+            let current_year = chrono::Utc::now().year();
+
+            if !is_dry
+                && let Some(client) = &remote
+            {
+                let payload = match target {
+                    SyncCommands::Bps {
+                        from_year,
+                        to_year,
+                        dry_run,
+                        async_job,
+                    } => json!({
+                        "kind": "bps_sync",
+                        "source": format!("{from_year}:{}", to_year.unwrap_or(current_year)),
+                        "dry_run": dry_run,
+                        "async_mode": async_job,
+                    }),
+                    SyncCommands::Djpk {
+                        year,
+                        dry_run,
+                        async_job,
+                    } => json!({
+                        "kind": "djpk_sync",
+                        "source": year.unwrap_or(current_year).to_string(),
+                        "dry_run": dry_run,
+                        "async_mode": async_job,
+                    }),
+                    SyncCommands::Ckan { dry_run, async_job } => json!({
+                        "kind": "ckan_sync",
+                        "source": "ckan://satudata.mempawahkab.go.id",
+                        "dry_run": dry_run,
+                        "async_mode": async_job,
+                    }),
+                };
+                let resp = client.dispatch_ingest(&payload).await?;
+                if json_mode {
+                    println!("{}", serde_json::to_string_pretty(&resp)?);
+                } else if resp.get("queued").and_then(Value::as_bool) == Some(true) {
+                    println!(
+                        "Sync didorong ke antrean worker `{}` (job_id={})",
+                        resp["queue"].as_str().unwrap_or("ingest"),
+                        resp["job_id"].as_str().unwrap_or("-")
+                    );
+                } else if let Ok(report) = serde_json::from_value::<IngestReport>(resp.clone()) {
+                    print_ingest_human(&report);
+                } else {
+                    println!("{}", serde_json::to_string_pretty(&resp)?);
+                }
+                return Ok(());
+            }
+
+            let store = if is_dry {
+                None
+            } else {
+                Some(CentralStore::connect(&eff.raw_database_url).await?)
+            };
+            let report = match target {
+                SyncCommands::Bps {
+                    from_year,
+                    to_year,
+                    dry_run,
+                    ..
+                } => {
+                    let api_key = std::env::var("BPS_WEBAPI_KEY").unwrap_or_default();
+                    sync_bps_live(
+                        store.as_ref(),
+                        &repo_root,
+                        &api_key,
+                        from_year,
+                        to_year.unwrap_or(current_year),
+                        dry_run,
+                    )
+                    .await?
+                }
+                SyncCommands::Djpk { year, dry_run, .. } => {
+                    sync_djpk_live(
+                        store.as_ref(),
+                        &repo_root,
+                        year.unwrap_or(current_year),
+                        dry_run,
+                    )
+                    .await?
+                }
+                SyncCommands::Ckan { dry_run, .. } => {
+                    sync_ckan_live(store.as_ref(), &repo_root, dry_run).await?
                 }
             };
             emit_output(&report, json_mode, print_ingest_human)?;

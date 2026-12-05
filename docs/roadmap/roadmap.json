@@ -5,8 +5,8 @@
   "source_policy": "Single Source of Truth terstruktur untuk sin-core, sin-cli (Agent-Ready CLI), dan sin-server (laravel/rust-framework); diselaraskan dengan docs/roadmap/phases/*.md dan kalender-tenggat.json.",
   "summary": {
     "total_items": 103,
-    "done": 33,
-    "todo": 62,
+    "done": 34,
+    "todo": 61,
     "deferred": 8,
     "by_executor": {
       "human_only": 22,
@@ -2252,7 +2252,7 @@
       "phase_file": "docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md",
       "executor": "agent_only",
       "executor_label": "AGENT - Cepat",
-      "status": "todo",
+      "status": "done",
       "on_demand": false,
       "priority_tier": "P2-terjadwal",
       "human_roles": [],

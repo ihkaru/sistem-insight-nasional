@@ -49,6 +49,8 @@ services:
       SIN_REPO_ROOT: /app
       SIN_BRONZE_DIR: /data/bronze
       BPS_WEBAPI_KEY: ${BPS_WEBAPI_KEY:-}
+      YT_GATEWAY_URL: ${YT_GATEWAY_URL:-https://yt.dvlpid.my.id}
+      YT_GATEWAY_API_KEY: ${YT_GATEWAY_API_KEY:-}
       RUST_LOG: ${RUST_LOG:-info}
     volumes:
       - sin_bronze_data:/data/bronze

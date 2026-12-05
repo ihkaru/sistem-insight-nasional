@@ -12,6 +12,6 @@ Direktori ini menyimpan transkrip dan ringkasan terstruktur dari video YouTube r
 
 ## Antrean Video Prioritas (`PH-0010` / `PH-0011`)
 
-| Tanggal | Kanal | Judul Resmi (Terverifikasi `oEmbed`) | URL | Status & Catatan | Relevansi Roadmap |
+| Tanggal | Kanal | Judul Resmi (Terverifikasi `yt-api-gateway`) | URL | Status & Catatan | Relevansi Roadmap |
 |---|---|---|---|---|---|
-| `2026-11-30` | **TVR PARLEMEN** | KOMISI X DPR RI RAPAT PEMBICARAAN TINGKAT I PANJA RUU TENTANG STATISTIK DENGAN TIM PANJA PEMERINTAH | `https://www.youtube.com/live/qtN657kyp-s` | `menunggu-transkrip-manusia` *(ekstraksi CLI otomatis terblokir gerbang login anti-bot YouTube; tidak di-bypass sesuai `EA-05`. Salin transkrip dari fitur "Tampilkan transkrip" YouTube saat login browser lalu simpan sebagai `2026-11-30-tvr-parlemen-panja-ruu-statistik-tingkat-1.md` dan indeks via `sin ingest file`)* | `PH-0010`, `PH-0011`, `PH-0105`, `PH-0106` |
+| `2026-11-30` | **TVR PARLEMEN** | KOMISI X DPR RI RAPAT PEMBICARAAN TINGKAT I PANJA RUU TENTANG STATISTIK DENGAN TIM PANJA PEMERINTAH | `https://www.youtube.com/live/qtN657kyp-s` | **`terverifikasi-gateway`** — Diambil resmi melalui layanan internal `yt-api-gateway` (`https://yt.dvlpid.my.id`, `03:08:30`, `21.111` kata, `93` blok 2-menitan) → [`2026-11-30-tvr-parlemen-panja-ruu-statistik-qtN657kyp-s.md`](2026-11-30-tvr-parlemen-panja-ruu-statistik-qtN657kyp-s.md) (terindeks ke PostgreSQL FTS lewat `sin ingest docs` / `sin ingest youtube`). | `PH-0010`, `PH-0011`, `PH-0105`, `PH-0106` |
