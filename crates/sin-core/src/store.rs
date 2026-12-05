@@ -1021,6 +1021,35 @@ impl CentralStore {
         &self,
         ctx: &ExpertContextInput,
     ) -> SinResult<ExpertContextRecord> {
+        // Idempotent guard: reuse existing context_id if identical indicator/area/period/summary already exists.
+        if let Some(row) = sqlx::query(
+            "SELECT context_id, created_at FROM expert_contexts
+             WHERE COALESCE(indicator_id, '') = COALESCE($1, '')
+               AND COALESCE(ref_area_code, '') = COALESCE($2, '')
+               AND COALESCE(time_period, '') = COALESCE($3, '')
+               AND summary = $4
+             LIMIT 1",
+        )
+        .bind(&ctx.indicator_id)
+        .bind(&ctx.ref_area_code)
+        .bind(&ctx.time_period)
+        .bind(&ctx.summary)
+        .fetch_optional(&self.pool)
+        .await?
+        {
+            return Ok(ExpertContextRecord {
+                context_id: row.get("context_id"),
+                indicator_id: ctx.indicator_id.clone(),
+                ref_area_code: ctx.ref_area_code.clone(),
+                time_period: ctx.time_period.clone(),
+                evidence_label: ctx.evidence_label.clone(),
+                author_role: ctx.author_role.clone(),
+                summary: ctx.summary.clone(),
+                source_ref: ctx.source_ref.clone(),
+                created_at: row.get("created_at"),
+            });
+        }
+
         let context_id = format!("ctx-{}", Uuid::new_v4());
         let created_at = Utc::now().to_rfc3339();
 
@@ -1052,6 +1081,249 @@ impl CentralStore {
             source_ref: ctx.source_ref.clone(),
             created_at,
         })
+    }
+
+    pub async fn upsert_indicator_metadata(
+        &self,
+        indicator_id: &str,
+        name: &str,
+        sdsn_code: Option<&str>,
+        unit: &str,
+        higher_is_better: Option<bool>,
+    ) -> SinResult<()> {
+        sqlx::query(
+            "INSERT INTO indicators (indicator_id, name, sdsn_code, unit, higher_is_better)
+             VALUES ($1, $2, $3, $4, $5)
+             ON CONFLICT (indicator_id) DO UPDATE SET
+               name = EXCLUDED.name,
+               sdsn_code = COALESCE(EXCLUDED.sdsn_code, indicators.sdsn_code),
+               unit = EXCLUDED.unit,
+               higher_is_better = COALESCE(EXCLUDED.higher_is_better, indicators.higher_is_better)",
+        )
+        .bind(indicator_id)
+        .bind(name)
+        .bind(sdsn_code)
+        .bind(unit)
+        .bind(higher_is_better)
+        .execute(&self.pool)
+        .await?;
+        Ok(())
+    }
+
+    pub async fn upsert_codelist_entry(
+        &self,
+        codelist_id: &str,
+        code: &str,
+        label: &str,
+        parent_code: Option<&str>,
+        valid_from: Option<&str>,
+        valid_to: Option<&str>,
+    ) -> SinResult<()> {
+        sqlx::query(
+            "INSERT INTO codelists (codelist_id, code, label, parent_code, valid_from, valid_to)
+             VALUES ($1, $2, $3, $4, $5, $6)
+             ON CONFLICT (codelist_id, code) DO UPDATE SET
+               label = EXCLUDED.label,
+               parent_code = EXCLUDED.parent_code,
+               valid_from = COALESCE(EXCLUDED.valid_from, codelists.valid_from),
+               valid_to = EXCLUDED.valid_to",
+        )
+        .bind(codelist_id)
+        .bind(code)
+        .bind(label)
+        .bind(parent_code)
+        .bind(valid_from)
+        .bind(valid_to)
+        .execute(&self.pool)
+        .await?;
+        Ok(())
+    }
+
+    /// Seed real official classification codelists (SIPD urusan, GSBPM v5.1 phases, EPSS indicators,
+    /// PDRB 17 sectors, governance tiers, & evidence labels) from archived repo catalogs. Zero dummy entries.
+    pub async fn seed_official_codelists(&self, repo_root: &Path) -> SinResult<usize> {
+        let mut count = 0usize;
+
+        // 1. Official GSBPM v5.1 Phases
+        for (code, label) in [
+            ("1", "Specify Needs"),
+            ("2", "Design"),
+            ("3", "Build"),
+            ("4", "Collect"),
+            ("5", "Process"),
+            ("6", "Analyse"),
+            ("7", "Disseminate"),
+            ("8", "Evaluate"),
+        ] {
+            self.upsert_codelist_entry("gsbpm_phase", code, label, None, Some("2019-01-01"), None)
+                .await?;
+            count += 1;
+        }
+
+        // 2. Official Perban BPS No. 3/2022 EPSS priority indicators (Mempawah 2026-2028)
+        for (code, label, domain) in [
+            ("20201", "Tingkat Kematangan Pemeriksaan Akurasi Data", "Domain 2 - Kualitas Data"),
+            ("20301", "Tingkat Kematangan Aktualitas Data", "Domain 2 - Kualitas Data"),
+            ("20302", "Tingkat Kematangan Ketepatan Waktu Rilis (ARC)", "Domain 2 - Kualitas Data"),
+            ("20501", "Tingkat Kematangan Keterbandingan Data", "Domain 2 - Kualitas Data"),
+            ("20502", "Tingkat Kematangan Konsistensi Data", "Domain 2 - Kualitas Data"),
+            ("30302", "Tingkat Kematangan Transparansi Metodologi & Netralitas", "Domain 3 - Proses Bisnis"),
+            ("40102", "Tingkat Kematangan Profesionalitas & Pakta Netralitas", "Domain 4 - Kelembagaan"),
+            ("40103", "Tingkat Kematangan Penjaminan Kualitas Walidata (Quality Gate)", "Domain 4 - Kelembagaan"),
+            ("40302", "Tingkat Kematangan Forum Satu Data Indonesia Daerah", "Domain 4 - Kelembagaan"),
+            ("50103", "Tingkat Kematangan Pemanfaatan Data Statistik Nasional", "Domain 5 - SSN"),
+            ("50301", "Tingkat Kematangan Rencana Aksi SDI & Pembinaan Statistik", "Domain 5 - SSN"),
+        ] {
+            self.upsert_codelist_entry(
+                "epss_indikator",
+                code,
+                label,
+                Some(domain),
+                Some("2022-01-01"),
+                None,
+            )
+            .await?;
+            count += 1;
+        }
+
+        // 3. Official 6 Governance Tiers & 5 Evidence Labels (EA-04)
+        for (code, label) in [
+            ("desa", "Desa / Kelurahan"),
+            ("kecamatan", "Kecamatan (Walidata Pendukung)"),
+            ("opd", "OPD / Dinas Produsen Data"),
+            ("kabkot", "Kabupaten / Kota"),
+            ("provinsi", "Provinsi"),
+            ("nasional", "Nasional / Kementerian / Lembaga"),
+        ] {
+            self.upsert_codelist_entry("governance_tier", code, label, None, Some("2020-01-01"), None)
+                .await?;
+            count += 1;
+        }
+        for (code, label) in [
+            ("teks", "Kutipan Verbatim Peraturan / Dokumen Hukum"),
+            ("data-publik", "Data Resmi Publik (WebAPI BPS, DJPK, Bank Oneda, SIPD)"),
+            ("dokumen-lokal", "Dokumen Kurasi Daerah / Administrasi Internal"),
+            ("praktisi", "Keterangan Praktisi / Pakar Lapangan Terverifikasi"),
+            ("hipotesis", "Hipotesis Analitis Awal (Wajib Konfirmasi Lapangan)"),
+        ] {
+            self.upsert_codelist_entry("evidence_label", code, label, None, Some("2025-01-01"), None)
+                .await?;
+            count += 1;
+        }
+
+        // 4. Real Kemendagri SIPD Urusan Pemerintahan from DSSD 6102 catalog
+        let dssd_path = repo_root.join(
+            "docs/references/03-kabupaten-kota/61.02-mempawah/walidata-kabkot/dssd-sipd-ewalidata-6102-catalog.json",
+        );
+        if let Ok(raw) = std::fs::read_to_string(&dssd_path)
+            && let Ok(val) = serde_json::from_str::<Value>(&raw)
+            && let Some(lookup) = val.get("urusan_lookup").and_then(Value::as_object)
+        {
+            for (code, name_val) in lookup {
+                if let Some(label) = name_val.as_str() {
+                    let parent = code.split('.').next();
+                    self.upsert_codelist_entry(
+                        "sipd_urusan",
+                        code,
+                        label,
+                        parent,
+                        Some("2021-01-01"),
+                        None,
+                    )
+                    .await?;
+                    count += 1;
+                }
+            }
+        }
+
+        // 5. Real BPS 17 Lapangan Usaha PDRB categories from BPS strategic 2020-2026 archive
+        let bps_path = repo_root.join(
+            "docs/references/03-kabupaten-kota/61.02-mempawah/bps-kabkot/data-strategis-bps-mempawah-6104.json",
+        );
+        if let Ok(raw) = std::fs::read_to_string(&bps_path)
+            && let Ok(val) = serde_json::from_str::<Value>(&raw)
+            && let Some(sectors) = val
+                .get("pdrb_sectoral_lpe_mempawah_2023_2026")
+                .and_then(Value::as_array)
+        {
+            for s in sectors {
+                if let (Some(no), Some(name)) = (
+                    s.get("sector_no").and_then(Value::as_i64),
+                    s.get("sector_name").and_then(Value::as_str),
+                ) {
+                    self.upsert_codelist_entry(
+                        "pdrb_lapangan_usaha",
+                        &format!("{no:02}"),
+                        name,
+                        Some("PDRB_SERI_2010"),
+                        Some("2010-01-01"),
+                        None,
+                    )
+                    .await?;
+                    count += 1;
+                }
+            }
+        }
+
+        Ok(count)
+    }
+
+    /// Idempotently record a real publication citation linking a curated report/deck to an actual `obs_id` & `context_id`.
+    pub async fn record_insight_citation(
+        &self,
+        publication_id: &str,
+        publication_type: &str,
+        obs_id: &str,
+        context_id: Option<&str>,
+    ) -> SinResult<String> {
+        if let Some(row) = sqlx::query(
+            "SELECT citation_id FROM insight_citations
+             WHERE publication_id = $1 AND obs_id = $2
+             LIMIT 1",
+        )
+        .bind(publication_id)
+        .bind(obs_id)
+        .fetch_optional(&self.pool)
+        .await?
+        {
+            return Ok(row.get("citation_id"));
+        }
+        let citation_id = format!("cit-{}", Uuid::new_v4());
+        let created_at = Utc::now().to_rfc3339();
+        sqlx::query(
+            "INSERT INTO insight_citations (citation_id, publication_id, publication_type, obs_id, context_id, created_at)
+             VALUES ($1, $2, $3, $4, $5, $6)",
+        )
+        .bind(&citation_id)
+        .bind(publication_id)
+        .bind(publication_type)
+        .bind(obs_id)
+        .bind(context_id)
+        .bind(&created_at)
+        .execute(&self.pool)
+        .await?;
+        Ok(citation_id)
+    }
+
+    /// Find the active `obs_id` for a specific `(indicator_id, ref_area_code, time_period)` (for real citation linking).
+    pub async fn find_current_obs_id(
+        &self,
+        indicator_id: &str,
+        ref_area_code: &str,
+        time_period: &str,
+    ) -> SinResult<Option<String>> {
+        let row = sqlx::query(
+            "SELECT obs_id FROM observations
+             WHERE is_current = TRUE AND indicator_id = $1 AND ref_area_code = $2 AND time_period = $3
+             ORDER BY valid_from DESC
+             LIMIT 1",
+        )
+        .bind(indicator_id)
+        .bind(ref_area_code)
+        .bind(time_period)
+        .fetch_optional(&self.pool)
+        .await?;
+        Ok(row.map(|r| r.get("obs_id")))
     }
 
     /// Store an unstructured knowledge document (PDF Perda, SK, SOP, dossier) + full-text indexed chunks.

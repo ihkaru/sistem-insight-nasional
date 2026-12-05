@@ -2,9 +2,10 @@ use reqwest::{Client, RequestBuilder, StatusCode};
 use serde::de::DeserializeOwned;
 use serde_json::{Value, json};
 use sin_core::{
-    DiversityFocus, DiversityReport, EntityLinkInput, EntityLinkRecord, GeoUnitRecord,
-    GovernanceTier, GraphQueryResult, ProvenanceTrace, QualityReport, QueryFilter, QueryResult,
-    SearchResult, SinError, SinResult, TodoQuery, TodoReport,
+    DbHealthReport, DbSanityReport, DbTablesPreviewReport, DiversityFocus, DiversityReport,
+    EntityLinkInput, EntityLinkRecord, GeoUnitRecord, GovernanceTier, GraphQueryResult,
+    ProvenanceTrace, QualityReport, QueryFilter, QueryResult, SearchResult, SinError, SinResult,
+    TodoQuery, TodoReport,
 };
 
 /// Lightweight HTTP+JSON client allowing `sin` CLI to operate seamlessly against a remote `sin-server`
@@ -235,6 +236,22 @@ impl RemoteClient {
             ("focus", focus.as_str().to_string()),
             ("with_db", with_db.to_string()),
         ];
+        self.send_json(self.http.get(&url).query(&params)).await
+    }
+
+    pub async fn db_health(&self) -> SinResult<DbHealthReport> {
+        let url = format!("{}/api/v1/db/health", self.base_url);
+        self.send_json(self.http.get(&url)).await
+    }
+
+    pub async fn db_sanity(&self) -> SinResult<DbSanityReport> {
+        let url = format!("{}/api/v1/db/sanity", self.base_url);
+        self.send_json(self.http.get(&url)).await
+    }
+
+    pub async fn db_tables(&self, limit: i64) -> SinResult<DbTablesPreviewReport> {
+        let url = format!("{}/api/v1/db/tables", self.base_url);
+        let params = vec![("limit", limit.to_string())];
         self.send_json(self.http.get(&url).query(&params)).await
     }
 

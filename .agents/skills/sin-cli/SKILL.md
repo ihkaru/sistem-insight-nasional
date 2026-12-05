@@ -110,12 +110,18 @@ sin diversity --with-db --json
 # Monitor kualitas proses bisnis GSBPM & kode EPSS
 sin quality --json
 sin quality --collector kab-6102-bps --epss 20302 --json
+
+# Kesehatan database persisten PostgreSQL 16 & 14-point sanity check (NO DUMMY, EA-02, bitemporal, portabilitas)
+sin db health
+sin db sanity --strict --json
+sin db tables --limit 3
 ```
 
 ### 7. Introspeksi Skema JSON (*Offline*)
 ```bash
 sin schema todo
 sin schema diversity
+sin schema db
 sin schema query
 sin schema search
 sin schema graph

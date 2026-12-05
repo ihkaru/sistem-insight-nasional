@@ -15,6 +15,9 @@ pub fn routes(route: &mut Router) {
         route.get("/trace/{obs_id}", api::trace);
         route.get("/quality", api::quality);
         route.get("/diversity", api::diversity);
+        route.get("/db/health", api::db_health);
+        route.get("/db/sanity", api::db_sanity);
+        route.get("/db/tables", api::db_tables);
         route.get("/search", api::search);
         route.get("/graph", api::graph_query);
         route.post("/graph/links", api::graph_link_store);

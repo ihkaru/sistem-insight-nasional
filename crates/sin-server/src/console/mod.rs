@@ -175,3 +175,34 @@ async fn sin_quality(console: &mut Console, runtime: Inject<SinRuntime>) -> lara
     ));
     Ok(())
 }
+
+/// Run persistent PostgreSQL 16 health & 14-point NO-DUMMY sanity audit from container CLI / Coolify shell.
+#[command("sin:db-sanity")]
+async fn sin_db_sanity(
+    console: &mut Console,
+    runtime: Inject<SinRuntime>,
+) -> laravel::Result<()> {
+    let store = runtime.store().await.map_err(map_sin_error)?;
+    let health = store.db_health_report().await.map_err(map_sin_error)?;
+    let sanity = store.db_sanity_check().await.map_err(map_sin_error)?;
+    console.line(format!(
+        "DB Health: {} ({} MB, {:.2} ms, {}/{} tabel, {}/{} indeks)",
+        health.status,
+        health.database_size_mb,
+        health.ping_latency_ms,
+        health.tables_present,
+        health.tables_expected,
+        health.required_indexes_present,
+        health.required_indexes_expected
+    ));
+    console.line(format!(
+        "DB Sanity: {} ({}/{} lulus, no_dummy={}, privacy={}, portable={})",
+        sanity.overall_status,
+        sanity.checks_passed,
+        sanity.checks_total,
+        sanity.no_dummy_verified,
+        sanity.privacy_clean,
+        sanity.portable_clean
+    ));
+    Ok(())
+}

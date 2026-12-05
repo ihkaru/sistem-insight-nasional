@@ -1,3 +1,4 @@
+pub mod db_health;
 pub mod diversity;
 pub mod error;
 pub mod ingest;
@@ -6,6 +7,10 @@ pub mod roadmap;
 pub mod store;
 pub mod sync;
 
+pub use db_health::{
+    DbHealthReport, DbSanityReport, DbTablesPreviewReport, EXPECTED_V2_TABLES,
+    REQUIRED_V2_INDEXES, SanityCheckItem, TablePreview, TableStatusRow,
+};
 pub use diversity::{
     DatabaseDiversitySnapshot, DesaDiversitySummary, DimensionScore, DiversityFocus,
     DiversityReport, DssdDiversitySummary, OpdDiversitySummary, RpjmdDiversitySummary,
@@ -304,6 +309,7 @@ mod tests {
             })
             .await
             .unwrap();
+        let real_sha = ingest::sha256_bytes(unique_ind.as_bytes());
         let art = store
             .register_raw_artifact(
                 &format!("act-{unique_ind}"),
@@ -311,7 +317,7 @@ mod tests {
                 GovernanceTier::Desa,
                 SourceFormat::Csv,
                 "test://padi.csv",
-                &format!("sha-{unique_ind}"),
+                &real_sha,
                 128,
                 "2026-12-05",
                 DataClassification::Terbuka,
@@ -327,7 +333,7 @@ mod tests {
                 GovernanceTier::Desa,
                 SourceFormat::Csv,
                 "test://padi.csv",
-                &format!("sha-{unique_ind}"),
+                &real_sha,
                 128,
                 "2026-12-05",
                 DataClassification::Terbuka,
@@ -498,6 +504,24 @@ mod tests {
         let trace = store.trace_observation(&s2.obs_ids[0]).await.unwrap();
         assert_eq!(trace.collector_entity_id, "desa-6102-pemdes");
         assert_eq!(trace.observation.revision_no, 2);
+
+        // 6. Official codelists seed + DB health + 14-point sanity check (incl. NO DUMMY, EA-02, portability)
+        let cl_count = store.seed_official_codelists(repo_root).await.unwrap();
+        assert!(cl_count >= 50);
+        let health = store.db_health_report().await.unwrap();
+        assert_eq!(health.tables_present, EXPECTED_V2_TABLES.len());
+        assert_eq!(health.required_indexes_present, REQUIRED_V2_INDEXES.len());
+        assert_eq!(health.status, "healthy");
+
+        let sanity = store.db_sanity_check().await.unwrap();
+        assert_eq!(sanity.checks_total, 14);
+        assert!(sanity.no_dummy_verified);
+        assert!(sanity.privacy_clean);
+        assert!(sanity.portable_clean);
+        assert_eq!(sanity.checks_failed_critical, 0);
+
+        let preview = store.db_tables_preview(3).await.unwrap();
+        assert_eq!(preview.total_tables, EXPECTED_V2_TABLES.len());
     }
 
     #[test]

@@ -80,6 +80,23 @@ pub fn sha256_bytes(bytes: &[u8]) -> String {
     hex::encode(hasher.finalize())
 }
 
+/// Convert a local filesystem path into a portable repo-relative URI (zero `/home/` or `/Users/` leaks in PostgreSQL).
+pub fn portable_source_uri(path: &Path) -> String {
+    let s = path.to_string_lossy().replace('\\', "/");
+    for marker in ["/docs/", "/src/", "/crates/", "/architecture/"] {
+        if let Some(idx) = s.find(marker) {
+            return s[idx + 1..].to_string();
+        }
+    }
+    if s.starts_with("/home/") || s.starts_with("/Users/") || s.starts_with("/tmp/") {
+        return path
+            .file_name()
+            .map(|f| f.to_string_lossy().to_string())
+            .unwrap_or(s);
+    }
+    s
+}
+
 /// Flexible multi-format file ingestor supporting CSV/TSV, Excel (.xlsx/.xls/.ods), PDF, and JSON/GeoJSON.
 pub async fn ingest_file(
     store: Option<&CentralStore>,
@@ -99,6 +116,7 @@ pub async fn ingest_file(
     let bytes = std::fs::read(path)?;
     let sha256 = sha256_bytes(&bytes);
     let byte_size = bytes.len() as i64;
+    let portable_uri = portable_source_uri(path);
 
     let (observations, rejected, checks, meta) = match format {
         SourceFormat::Csv => parse_csv_bytes(&bytes, req)?,
@@ -125,7 +143,7 @@ pub async fn ingest_file(
         return Ok(IngestReport {
             dry_run: true,
             source_format: format.as_str().to_string(),
-            source_uri: req.path.clone(),
+            source_uri: portable_uri,
             sha256,
             byte_size,
             collector_entity_id: req.collector_entity_id.clone(),
@@ -171,7 +189,7 @@ pub async fn ingest_file(
             &req.collector_entity_id,
             req.tier,
             format,
-            &req.path,
+            &portable_uri,
             &sha256,
             byte_size,
             &now,
@@ -217,7 +235,7 @@ pub async fn ingest_file(
                     page_number: page_num,
                     section_heading: Some(obs.indicator_name.clone()),
                     content: text.to_string(),
-                    metadata: json!({ "source_uri": req.path }),
+                    metadata: json!({ "source_uri": portable_uri }),
                 })
             })
             .collect();
@@ -233,7 +251,7 @@ pub async fn ingest_file(
                         ref_area_code: Some(req.ref_area_code.clone()),
                         published_date: Some(now[..10].to_string()),
                         classification: DataClassification::Terbuka,
-                        source_uri: req.path.clone(),
+                        source_uri: portable_uri.clone(),
                         sha256: sha256.clone(),
                         metadata: meta.clone(),
                     },
@@ -276,7 +294,7 @@ pub async fn ingest_file(
     Ok(IngestReport {
         dry_run: false,
         source_format: format.as_str().to_string(),
-        source_uri: req.path.clone(),
+        source_uri: portable_uri,
         sha256,
         byte_size,
         collector_entity_id: req.collector_entity_id.clone(),
@@ -1238,6 +1256,7 @@ pub async fn ingest_mempawah_snapshot(
     })?;
     store.seed_actors_from_registry(repo_root).await?;
     let _ = store.seed_mempawah_geo_units(repo_root).await;
+    let _ = store.seed_official_codelists(repo_root).await;
     store
         .upsert_activity(&StatisticalActivityInput {
             activity_id: "act-mempawah-snapshot-publik".into(),
@@ -1427,7 +1446,7 @@ pub async fn ingest_mempawah_snapshot(
     }
 
     // Pair baseline expert contexts so queries immediately carry methodology guardrails!
-    store
+    let ctx_tpt = store
         .add_expert_context(&ExpertContextInput {
             indicator_id: Some("bps.tpt".into()),
             ref_area_code: Some("6104".into()),
@@ -1451,8 +1470,9 @@ pub async fn ingest_mempawah_snapshot(
         })
         .await?;
 
+    let mut ctx_djpk_id: Option<String> = None;
     if djpk_loaded_rows > 0 {
-        store
+        let c = store
             .add_expert_context(&ExpertContextInput {
                 indicator_id: Some("djpk.apbd.belanja_modal_share_pct".into()),
                 ref_area_code: Some("6104".into()),
@@ -1463,10 +1483,31 @@ pub async fn ingest_mempawah_snapshot(
                 source_ref: djpk_rel.to_string(),
             })
             .await?;
+        ctx_djpk_id = Some(c.context_id);
     }
 
+    let mut ctx_lpe_id: Option<String> = None;
+    let mut ctx_rls_id: Option<String> = None;
     if bps_strat_loaded_rows > 0 {
-        store
+        // Enrich indicators table with official BPS Indonesian titles & higher_is_better polarity
+        if let Ok(b_bytes) = std::fs::read(&bps_strat_path)
+            && let Ok(b_json) = serde_json::from_slice::<Value>(&b_bytes)
+            && let Some(inds) = b_json.get("indicators").and_then(Value::as_array)
+        {
+            for ind in inds {
+                if let (Some(iid), Some(iname), Some(iunit)) = (
+                    ind.get("indicator_id").and_then(Value::as_str),
+                    ind.get("name").and_then(Value::as_str),
+                    ind.get("unit").and_then(Value::as_str),
+                ) {
+                    let hib = ind.get("higher_is_better").and_then(Value::as_bool);
+                    let _ = store
+                        .upsert_indicator_metadata(iid, iname, None, iunit, hib)
+                        .await;
+                }
+            }
+        }
+        let c_lpe = store
             .add_expert_context(&ExpertContextInput {
                 indicator_id: Some("bps.lpe".into()),
                 ref_area_code: Some("6104".into()),
@@ -1477,7 +1518,8 @@ pub async fn ingest_mempawah_snapshot(
                 source_ref: bps_strat_rel.to_string(),
             })
             .await?;
-        store
+        ctx_lpe_id = Some(c_lpe.context_id);
+        let c_rls = store
             .add_expert_context(&ExpertContextInput {
                 indicator_id: Some("bps.rls".into()),
                 ref_area_code: Some("6104".into()),
@@ -1488,6 +1530,52 @@ pub async fn ingest_mempawah_snapshot(
                 source_ref: bps_strat_rel.to_string(),
             })
             .await?;
+        ctx_rls_id = Some(c_rls.context_id);
+    }
+
+    // Record real publication citations (zero dummy!) for curated publications actually present in this repo
+    let real_citations: [(&str, &str, &str, &str, &str, Option<&str>); 4] = [
+        (
+            "docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/lintasan-26-target-rpjmd-dan-fiskal-mempawah.md",
+            "rkpd_lppd_trajectory",
+            "bps.lpe",
+            "6104",
+            "2025",
+            ctx_lpe_id.as_deref(),
+        ),
+        (
+            "docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/lintasan-26-target-rpjmd-dan-fiskal-mempawah.md",
+            "rkpd_lppd_trajectory",
+            "bps.rls",
+            "6104",
+            "2026",
+            ctx_rls_id.as_deref(),
+        ),
+        (
+            "docs/architecture/07-prototipe-deck-insight.md",
+            "insight_deck",
+            "bps.tpt",
+            "6104",
+            "2025",
+            Some(ctx_tpt.context_id.as_str()),
+        ),
+        (
+            "docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/lintasan-26-target-rpjmd-dan-fiskal-mempawah.md",
+            "rkpd_lppd_trajectory",
+            "djpk.apbd.belanja_modal_share_pct",
+            "6104",
+            "2025",
+            ctx_djpk_id.as_deref(),
+        ),
+    ];
+    for (pub_id, pub_type, ind_id, area, period, ctx_id) in real_citations {
+        if repo_root.join(pub_id).is_file()
+            && let Ok(Some(obs_id)) = store.find_current_obs_id(ind_id, area, period).await
+        {
+            let _ = store
+                .record_insight_citation(pub_id, pub_type, &obs_id, ctx_id)
+                .await;
+        }
     }
 
     let sample_obs_ids: Vec<String> = stats.obs_ids.into_iter().take(5).collect();
@@ -2172,7 +2260,7 @@ fn parse_pdf_bytes(
         let (comp_obs, _, _, _) = parse_text_doc_bytes(comp_text.as_bytes(), req)?;
         if !comp_obs.is_empty() {
             observations = comp_obs;
-            companion_used = Some(comp_path.to_string_lossy().to_string());
+            companion_used = Some(portable_source_uri(&comp_path));
         }
     }
 

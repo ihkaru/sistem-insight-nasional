@@ -15,11 +15,11 @@ use sin_core::sync::{
     sync_ckan_live, sync_djpk_live,
 };
 use sin_core::{
-    ApiIngestRequest, CentralStore, DiversityFocus, DiversityReport, EXIT_OK, EntityLinkInput,
-    ExecutorFilter, FileIngestRequest, GeoUnitRecord, GovernanceTier, GraphQueryResult,
-    IngestReport, ProvenanceTrace, QualityReport, QueryFilter, QueryResult, SearchResult,
-    SinError, SinResult, SourceFormat, TodoQuery, TodoReport, analyze_data_diversity, mask_items,
-    query_todos,
+    ApiIngestRequest, CentralStore, DbHealthReport, DbSanityReport, DbTablesPreviewReport,
+    DiversityFocus, DiversityReport, EXIT_OK, EntityLinkInput, ExecutorFilter, FileIngestRequest,
+    GeoUnitRecord, GovernanceTier, GraphQueryResult, IngestReport, ProvenanceTrace, QualityReport,
+    QueryFilter, QueryResult, SearchResult, SinError, SinResult, SourceFormat, TodoQuery,
+    TodoReport, analyze_data_diversity, mask_items, query_todos,
 };
 
 use crate::config::{
@@ -189,9 +189,32 @@ enum Commands {
         action: GeoCommands,
     },
 
-    /// Introspeksi JSON Schema offline untuk agen AI (todo | ingest | query | trace | quality | diversity | search | graph | geo).
+    /// Kesehatan database persisten PostgreSQL 16, 14-point sanity check (NO DUMMY, privasi EA-02, bitemporal), & pratinjau tabel nyata.
+    Db {
+        #[command(subcommand)]
+        action: DbCommands,
+    },
+
+    /// Introspeksi JSON Schema offline untuk agen AI (todo | ingest | query | trace | quality | diversity | db | search | graph | geo).
     Schema {
         target: String,
+    },
+}
+
+#[derive(Subcommand)]
+enum DbCommands {
+    /// Cek kesehatan operasional PostgreSQL 16 (ping latency, ukuran DB, 15 tabel v2, & 5 indeks krusial GIN/bitemporal/FTS).
+    Health,
+    /// Jalankan 14 sanity check integritas data & invarian NO DUMMY, privasi EA-02, portabilitas URI, bitemporal, & RSE/CI.
+    Sanity {
+        /// Keluar dengan kode exit 3 (`EXIT_POLICY_OR_GATE_BLOCKED`) jika ada sanity check kritis yang gagal (ideal untuk CI/Coolify).
+        #[arg(long)]
+        strict: bool,
+    },
+    /// Tampilkan seluruh 15 tabel beserta jumlah baris dan contoh baris nyata langsung dari PostgreSQL.
+    Tables {
+        #[arg(long, default_value_t = 3)]
+        limit: i64,
     },
 }
 
@@ -1056,6 +1079,45 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
             emit_output(&report, json_mode, print_diversity_human)?;
         }
 
+        Commands::Db { action } => match action {
+            DbCommands::Health => {
+                let report = match &remote {
+                    Some(client) => client.db_health().await?,
+                    None => {
+                        let store = CentralStore::connect(&eff.raw_database_url).await?;
+                        store.db_health_report().await?
+                    }
+                };
+                emit_output(&report, json_mode, print_db_health_human)?;
+            }
+            DbCommands::Sanity { strict } => {
+                let report = match &remote {
+                    Some(client) => client.db_sanity().await?,
+                    None => {
+                        let store = CentralStore::connect(&eff.raw_database_url).await?;
+                        store.db_sanity_check().await?
+                    }
+                };
+                emit_output(&report, json_mode, print_db_sanity_human)?;
+                if strict && report.checks_failed_critical > 0 {
+                    return Err(SinError::PolicyBlocked(format!(
+                        "{} sanity check kritis gagal (status={})",
+                        report.checks_failed_critical, report.overall_status
+                    )));
+                }
+            }
+            DbCommands::Tables { limit } => {
+                let report = match &remote {
+                    Some(client) => client.db_tables(limit).await?,
+                    None => {
+                        let store = CentralStore::connect(&eff.raw_database_url).await?;
+                        store.db_tables_preview(limit).await?
+                    }
+                };
+                emit_output(&report, json_mode, print_db_tables_human)?;
+            }
+        },
+
         Commands::Schema { target } => {
             let schema: Value = match target.to_ascii_lowercase().as_str() {
                 "todo" => serde_json::to_value(schema_for!(TodoReport))?,
@@ -1064,6 +1126,9 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                 "trace" => serde_json::to_value(schema_for!(ProvenanceTrace))?,
                 "quality" => serde_json::to_value(schema_for!(QualityReport))?,
                 "diversity" => serde_json::to_value(schema_for!(DiversityReport))?,
+                "db" | "db-sanity" => serde_json::to_value(schema_for!(DbSanityReport))?,
+                "db-health" => serde_json::to_value(schema_for!(DbHealthReport))?,
+                "db-tables" => serde_json::to_value(schema_for!(DbTablesPreviewReport))?,
                 "search" => serde_json::to_value(schema_for!(SearchResult))?,
                 "graph" => serde_json::to_value(schema_for!(GraphQueryResult))?,
                 "geo" => serde_json::to_value(schema_for!(GeoUnitRecord))?,
@@ -1521,6 +1586,102 @@ fn print_diversity_human(r: &DiversityReport) {
                 "   Tingkatan 0 observasi: {}",
                 db.tiers_with_zero_observations.join(", ")
             );
+        }
+    }
+}
+
+fn print_db_health_human(h: &DbHealthReport) {
+    println!(
+        "=== KESEHATAN DATABASE PERSISTEN POSTGRESQL 16 (status={}) ===",
+        h.status.to_ascii_uppercase()
+    );
+    println!(
+        "  Database : {} | Ukuran: {:.2} MB | Ping: {:.2} ms | Koneksi aktif: {}",
+        h.database_name, h.database_size_mb, h.ping_latency_ms, h.active_connections
+    );
+    println!(
+        "  Skema    : {}/{} tabel v2 hadir | {}/{} indeks krusial (GIN/bitemporal/FTS) valid",
+        h.tables_present,
+        h.tables_expected,
+        h.required_indexes_present,
+        h.required_indexes_expected
+    );
+    if !h.missing_tables.is_empty() {
+        println!("  Tabel hilang : {}", h.missing_tables.join(", "));
+    }
+    if !h.missing_or_invalid_indexes.is_empty() {
+        println!(
+            "  Indeks hilang: {}",
+            h.missing_or_invalid_indexes.join(", ")
+        );
+    }
+    println!();
+    println!("  Ringkasan 15 Tabel:");
+    for t in &h.tables {
+        let mark = if t.present { "OK" } else { "MISSING" };
+        println!(
+            "    [{:<7}] {:<24} {:>6} baris | {}",
+            mark, t.table_name, t.row_count, t.role
+        );
+    }
+}
+
+fn print_db_sanity_human(s: &DbSanityReport) {
+    println!(
+        "=== SANITY CHECK DATABASE PERSISTEN ({}) ===",
+        s.overall_status.to_ascii_uppercase()
+    );
+    println!(
+        "  Lulus: {}/{} | Gagal kritis: {} | Peringatan: {} | NO DUMMY: {} | Privasi EA-02: {} | Portabel: {}",
+        s.checks_passed,
+        s.checks_total,
+        s.checks_failed_critical,
+        s.checks_failed_warning,
+        s.no_dummy_verified,
+        s.privacy_clean,
+        s.portable_clean
+    );
+    println!();
+    for c in &s.checks {
+        let badge = if c.passed {
+            "PASS"
+        } else if c.severity == "kritis" {
+            "FAIL"
+        } else {
+            "WARN"
+        };
+        println!(
+            "  [{}] {} ({:<11}) — {} (pelanggaran={})",
+            badge, c.check_id, c.category, c.summary, c.violations
+        );
+    }
+    println!();
+    println!("  Status Tabel Interaksi Manusia (Prinsip NO DUMMY):");
+    for (tbl, msg) in &s.human_input_tables_status {
+        println!("    - {:<20}: {}", tbl, msg);
+    }
+}
+
+fn print_db_tables_human(rep: &DbTablesPreviewReport) {
+    println!(
+        "=== PRATINJAU {} TABEL POSTGRESQL 16 (maks {} baris nyata/tabel) ===",
+        rep.total_tables, rep.limit_per_table
+    );
+    for t in &rep.tables {
+        println!();
+        println!(
+            "## {} ({} baris) — {}",
+            t.table_name, t.row_count, t.role
+        );
+        println!("   Kolom: {}", t.columns.join(", "));
+        if t.sample_rows.is_empty() {
+            println!("   (0 baris — tidak diisi data dummy)");
+        } else {
+            for (i, row) in t.sample_rows.iter().enumerate() {
+                let compact = serde_json::to_string(row).unwrap_or_default();
+                let clipped: String = compact.chars().take(180).collect();
+                println!("   [{}] {}{}", i + 1, clipped, if compact.len() > 180 { "..." } else { "" });
+            }
         }
     }
 }

@@ -527,3 +527,53 @@ pub async fn diversity(
         Err(err) => sin_error_response(err),
     }
 }
+
+#[laravel::query]
+#[derive(Debug)]
+pub struct DbTablesQueryParams {
+    #[serde(default = "default_db_preview_limit")]
+    pub limit: i64,
+}
+
+fn default_db_preview_limit() -> i64 {
+    3
+}
+
+/// GET /api/v1/db/health
+pub async fn db_health(runtime: Inject<SinRuntime>) -> ApiResponse {
+    let store = match runtime.store().await {
+        Ok(s) => s,
+        Err(err) => return sin_error_response(err),
+    };
+    match store.db_health_report().await {
+        Ok(report) => (StatusCode::OK, Json(json!(report))),
+        Err(err) => sin_error_response(err),
+    }
+}
+
+/// GET /api/v1/db/sanity
+pub async fn db_sanity(runtime: Inject<SinRuntime>) -> ApiResponse {
+    let store = match runtime.store().await {
+        Ok(s) => s,
+        Err(err) => return sin_error_response(err),
+    };
+    match store.db_sanity_check().await {
+        Ok(report) => (StatusCode::OK, Json(json!(report))),
+        Err(err) => sin_error_response(err),
+    }
+}
+
+/// GET /api/v1/db/tables?limit=3
+pub async fn db_tables(
+    runtime: Inject<SinRuntime>,
+    Query(params): Query<DbTablesQueryParams>,
+) -> ApiResponse {
+    let store = match runtime.store().await {
+        Ok(s) => s,
+        Err(err) => return sin_error_response(err),
+    };
+    match store.db_tables_preview(params.limit).await {
+        Ok(report) => (StatusCode::OK, Json(json!(report))),
+        Err(err) => sin_error_response(err),
+    }
+}
