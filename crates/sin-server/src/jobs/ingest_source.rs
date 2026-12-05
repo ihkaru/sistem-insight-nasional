@@ -370,7 +370,7 @@ impl IngestSourceJob {
     }
 }
 
-#[job(queue = "ingest")]
+#[job(queue = "ingest", timeout = 45.minutes(), tries = 2, backoff = 30.seconds())]
 impl IngestSourceJob {
     async fn handle(self, runtime: Inject<SinRuntime>) -> laravel::Result<()> {
         let report = self.execute(&runtime).await?;
