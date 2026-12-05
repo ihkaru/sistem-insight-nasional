@@ -37,31 +37,31 @@ flowchart LR
 
 ---
 
-## 2. Zoom-In Level 2 — Subsistem L2-03 (*Hub* Coding Agent & Cargo Workspace Rust 3-Crate)
+## 2. Zoom-In Level 2 — Subsistem L2-03 (*Hub* Coding Agent, Database Sentral SDMX+/GSBPM, & Cargo Workspace Rust 3-Crate)
 
-Sumber CALM: [`l2-03-hub-agent-dan-backend.architecture.json`](../../architecture/to-be/subsystems/l2-03-hub-agent-dan-backend.architecture.json) | Keputusan: [`ADR-0002`](adr/ADR-0002-roadmap-terstruktur-json-dan-agent-ready-cli.md) & [`ADR-0003`](adr/ADR-0003-rust-workspace-core-cli-dan-laravel-rust-server.md)
+Sumber CALM: [`l2-03-hub-agent-dan-backend.architecture.json`](../../architecture/to-be/subsystems/l2-03-hub-agent-dan-backend.architecture.json) | Keputusan: [`ADR-0002`](adr/ADR-0002-roadmap-terstruktur-json-dan-agent-ready-cli.md), [`ADR-0003`](adr/ADR-0003-rust-workspace-core-cli-dan-laravel-rust-server.md), & [`ADR-0004`](adr/ADR-0004-database-sentral-sdmx-gsbpm-provenance-dan-worker.md)
 
 ```mermaid
 flowchart TD
     BPS["Arsitek Sistem BPS"]
     PRK["Prakom & Statistisi Diskominfo"]
-    SSOT["SSOT Terstruktur<br/>roadmap.json + kalender-tenggat.json"]
-    CTX["Konteks Pakar & Regulasi<br/>docs/references/"]
+    SSOT["SSOT Repo & Arsip Bronze SHA-256<br/>roadmap.json + kalender + bukti mentah"]
+    DB[("Database Sentral SDMX+ & GSBPM<br/>SQLite Lokal / PostgreSQL JSONB Coolify<br/>Observasi + Validasi EPSS + Provenance")]
 
-    CORE["crates/sin-core<br/>Pure Rust Library (0 Web Framework)"]
-    CLI["crates/sin-cli<br/>Agent-Ready CLI (clap: --json, --fields, --dry-run)"]
-    SRV["crates/sin-server<br/>Backend API & Scheduler (laravel/rust-framework)"]
-    AGT["Coding Agent Harness<br/>AGY CLI / Codex / Claude + Skills"]
+    CORE["crates/sin-core<br/>Pure Rust: Ingestor (calamine/csv/lopdf/reqwest)<br/>Agregator + Trace Provenance + Roadmap"]
+    CLI["crates/sin-cli<br/>Agent-Ready CLI (clap: todo/ingest/query/trace/quality)"]
+    SRV["crates/sin-server<br/>laravel/rust-framework (API + queue:work + schedule:work)"]
+    AGT["Coding Agent Harness & Custom Skills<br/>AGY CLI / Codex / Claude"]
     BUN["Slice Generator Bun/TS<br/>insight-deck, dossier, tpid-brief"]
     GRD["Guardrails Deterministik<br/>CALM, Anti-Drift, RSE/CI, Anti-Leak"]
 
     SSOT --> CORE
+    CORE <--> DB
     CORE --> CLI
-    CORE -->|"Inject&lt;RoadmapService&gt;"| SRV
+    CORE -->|"API + Worker + Scheduler"| SRV
     BPS --> CLI
     PRK --> CLI
-    AGT -->|"sin todo --executor agent --json"| CLI
-    CTX --> AGT
+    AGT -->|"sin todo / ingest / query / trace --json"| CLI
     AGT --> BUN
     BUN --> GRD
 ```

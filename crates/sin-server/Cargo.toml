@@ -1,0 +1,27 @@
+[package]
+name = "sin-server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+description = "Backend REST API, Queue Worker (queue:work), dan Scheduler (schedule:work) untuk Sistem Insight Nasional berbasis laravel/rust-framework."
+
+# Keep `app` as the library name for laravel-rust conventions and integration tests.
+[lib]
+name = "app"
+
+[[bin]]
+name = "sin-server"
+path = "src/main.rs"
+
+[dependencies]
+chrono.workspace = true
+laravel-rust.workspace = true
+mimalloc.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sin-core = { path = "../sin-core" }
+tokio.workspace = true
+tracing.workspace = true
+uuid.workspace = true

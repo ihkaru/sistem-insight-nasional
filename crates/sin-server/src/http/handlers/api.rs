@@ -1,0 +1,306 @@
+use laravel::container::Inject;
+use laravel::prelude::*;
+use serde::Deserialize;
+use serde_json::{Value, json};
+use sin_core::{
+    DeckReactionInput, ExecutorFilter, GovernanceTier, QueryFilter, SinError, SourceFormat,
+    TodoQuery, query_todos,
+};
+
+use crate::jobs::{IngestKind, IngestSourceJob};
+use crate::services::SinRuntime;
+
+type ApiResponse = (StatusCode, Json<Value>);
+
+fn sin_error_response(err: SinError) -> ApiResponse {
+    let status = match &err {
+        SinError::Validation(_) => StatusCode::BAD_REQUEST,
+        SinError::NotFound(_) => StatusCode::NOT_FOUND,
+        SinError::PolicyBlocked(_) => StatusCode::FORBIDDEN,
+        _ => StatusCode::INTERNAL_SERVER_ERROR,
+    };
+    (
+        status,
+        Json(json!({
+            "error": true,
+            "exit_code": err.exit_code(),
+            "message": err.to_string(),
+        })),
+    )
+}
+
+#[laravel::query]
+pub struct TodoQueryParams {
+    pub executor: Option<String>,
+    #[default]
+    pub ready: bool,
+    pub wave: Option<String>,
+    pub priority_tier: Option<String>,
+    #[default]
+    pub include_done: bool,
+    #[default]
+    pub include_deferred: bool,
+}
+
+#[laravel::query]
+pub struct ObservationQueryParams {
+    pub indicator: Option<String>,
+    pub area: Option<String>,
+    pub tier: Option<String>,
+    pub period: Option<String>,
+    pub collector: Option<String>,
+    #[default = 100]
+    pub limit: i64,
+    #[default = true]
+    pub with_context: bool,
+    #[default = true]
+    pub with_quality: bool,
+}
+
+#[laravel::query]
+pub struct QualityQueryParams {
+    pub collector: Option<String>,
+    pub epss: Option<String>,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct DispatchIngestPayload {
+    pub kind: IngestKind,
+    #[serde(default)]
+    pub source: String,
+    #[serde(default)]
+    pub format: Option<SourceFormat>,
+    #[serde(default)]
+    pub activity_id: Option<String>,
+    #[serde(default)]
+    pub activity_name: Option<String>,
+    #[serde(default)]
+    pub collector_entity_id: Option<String>,
+    #[serde(default)]
+    pub tier: Option<String>,
+    #[serde(default)]
+    pub ref_area_code: Option<String>,
+    #[serde(default)]
+    pub indicator_id: Option<String>,
+    #[serde(default)]
+    pub indicator_name: Option<String>,
+    #[serde(default)]
+    pub unit: Option<String>,
+    #[serde(default)]
+    pub executor_mode: Option<String>,
+    #[serde(default)]
+    pub dry_run: bool,
+    /// Set `async_mode: true` to enqueue onto `laravel::queue` (`queue:work`), or `false` to execute immediately.
+    #[serde(default)]
+    pub async_mode: bool,
+}
+
+/// GET /api/v1/health
+pub async fn health(runtime: Inject<SinRuntime>) -> Json<Value> {
+    Json(json!({
+        "status": "ok",
+        "service": "sin-server",
+        "framework": "laravel-rust",
+        "framework_version": laravel::VERSION,
+        "database_driver": runtime.database_driver,
+        "privacy_zone": "zona-2-agregat-tanpa-bnba",
+    }))
+}
+
+/// GET /api/v1/todos
+pub async fn todos(
+    runtime: Inject<SinRuntime>,
+    Query(params): Query<TodoQueryParams>,
+) -> ApiResponse {
+    let executor = match params.executor.as_deref() {
+        Some(raw) if !raw.trim().is_empty() => match ExecutorFilter::parse(raw) {
+            Ok(val) => val,
+            Err(e) => return sin_error_response(e),
+        },
+        _ => ExecutorFilter::All,
+    };
+
+    let query = TodoQuery {
+        executor,
+        ready_only: params.ready,
+        wave: params.wave,
+        priority_tier: params.priority_tier,
+        include_done: params.include_done,
+        include_deferred: params.include_deferred,
+    };
+
+    match query_todos(&runtime.repo_root, &query) {
+        Ok(report) => (StatusCode::OK, Json(json!(report))),
+        Err(err) => sin_error_response(err),
+    }
+}
+
+/// GET /api/v1/observations
+pub async fn observations(
+    runtime: Inject<SinRuntime>,
+    Query(params): Query<ObservationQueryParams>,
+) -> ApiResponse {
+    let tier = match params.tier.as_deref() {
+        Some(raw) if !raw.trim().is_empty() => match GovernanceTier::parse(raw) {
+            Ok(t) => Some(t),
+            Err(e) => return sin_error_response(e),
+        },
+        _ => None,
+    };
+
+    let filter = QueryFilter {
+        indicator_id: params.indicator,
+        ref_area_code: params.area,
+        ref_area_tier: tier,
+        time_period: params.period,
+        collector_entity_id: params.collector,
+        limit: params.limit.clamp(1, 500),
+        with_context: params.with_context,
+        with_quality: params.with_quality,
+    };
+
+    match runtime.store.query_observations(&filter).await {
+        Ok(result) => (StatusCode::OK, Json(json!(result))),
+        Err(err) => sin_error_response(err),
+    }
+}
+
+/// GET /api/v1/trace/{obs_id}
+pub async fn trace(runtime: Inject<SinRuntime>, Params(obs_id): Params<String>) -> ApiResponse {
+    match runtime.store.trace_observation(&obs_id).await {
+        Ok(trace) => (StatusCode::OK, Json(json!(trace))),
+        Err(err) => sin_error_response(err),
+    }
+}
+
+/// GET /api/v1/quality
+pub async fn quality(
+    runtime: Inject<SinRuntime>,
+    Query(params): Query<QualityQueryParams>,
+) -> ApiResponse {
+    match runtime
+        .store
+        .quality_report(params.collector.as_deref(), params.epss.as_deref())
+        .await
+    {
+        Ok(report) => (StatusCode::OK, Json(json!(report))),
+        Err(err) => sin_error_response(err),
+    }
+}
+
+/// POST /api/v1/ingest/dispatch
+pub async fn dispatch_ingest(runtime: Inject<SinRuntime>, request: Request) -> ApiResponse {
+    let raw = match request.content() {
+        Some(text) => text,
+        None => {
+            return sin_error_response(SinError::Validation(
+                "body JSON wajib dikirim untuk /api/v1/ingest/dispatch".into(),
+            ));
+        }
+    };
+    let payload: DispatchIngestPayload = match serde_json::from_slice(raw) {
+        Ok(val) => val,
+        Err(e) => {
+            return sin_error_response(SinError::Validation(format!(
+                "payload JSON tidak valid: {e}"
+            )));
+        }
+    };
+
+    let tier = match payload.tier.as_deref() {
+        Some(raw_tier) if !raw_tier.trim().is_empty() => match GovernanceTier::parse(raw_tier) {
+            Ok(t) => t,
+            Err(e) => return sin_error_response(e),
+        },
+        _ => GovernanceTier::Kabkot,
+    };
+
+    let base = IngestSourceJob::snapshot();
+    let job = IngestSourceJob {
+        kind: payload.kind,
+        source: payload.source,
+        format: payload.format,
+        activity_id: payload.activity_id.unwrap_or(base.activity_id),
+        activity_name: payload.activity_name.unwrap_or(base.activity_name),
+        collector_entity_id: payload
+            .collector_entity_id
+            .unwrap_or(base.collector_entity_id),
+        tier,
+        ref_area_code: payload.ref_area_code.unwrap_or(base.ref_area_code),
+        indicator_id: payload.indicator_id.unwrap_or(base.indicator_id),
+        indicator_name: payload.indicator_name.unwrap_or(base.indicator_name),
+        unit: payload.unit.unwrap_or(base.unit),
+        executor_mode: payload.executor_mode.unwrap_or_else(|| "api_hybrid".into()),
+        dry_run: payload.dry_run,
+    };
+
+    if payload.async_mode {
+        match job.dispatch().await {
+            Ok(job_id) => (
+                StatusCode::ACCEPTED,
+                Json(json!({
+                    "queued": true,
+                    "queue": "ingest",
+                    "job_id": job_id.to_string(),
+                })),
+            ),
+            Err(err) => (
+                StatusCode::INTERNAL_SERVER_ERROR,
+                Json(json!({
+                    "error": true,
+                    "message": format!("gagal mendorong job ke antrean: {err}"),
+                })),
+            ),
+        }
+    } else {
+        match job.execute(&runtime).await {
+            Ok(report) => (StatusCode::OK, Json(json!(report))),
+            Err(err) => (
+                StatusCode::INTERNAL_SERVER_ERROR,
+                Json(json!({
+                    "error": true,
+                    "message": err.to_string(),
+                })),
+            ),
+        }
+    }
+}
+
+/// GET /api/v1/deck/reactions
+pub async fn list_deck_reactions(runtime: Inject<SinRuntime>) -> ApiResponse {
+    match runtime.store.list_deck_reactions().await {
+        Ok(items) => (
+            StatusCode::OK,
+            Json(json!({
+                "count": items.len(),
+                "reactions": items,
+            })),
+        ),
+        Err(err) => sin_error_response(err),
+    }
+}
+
+/// POST /api/v1/deck/reactions
+pub async fn store_deck_reaction(runtime: Inject<SinRuntime>, request: Request) -> ApiResponse {
+    let raw = match request.content() {
+        Some(text) => text,
+        None => {
+            return sin_error_response(SinError::Validation(
+                "body JSON wajib dikirim untuk /api/v1/deck/reactions".into(),
+            ));
+        }
+    };
+    let input: DeckReactionInput = match serde_json::from_slice(raw) {
+        Ok(val) => val,
+        Err(e) => {
+            return sin_error_response(SinError::Validation(format!(
+                "payload reaksi deck tidak valid: {e}"
+            )));
+        }
+    };
+
+    match runtime.store.record_deck_reaction(&input).await {
+        Ok(saved) => (StatusCode::CREATED, Json(json!(saved))),
+        Err(err) => sin_error_response(err),
+    }
+}

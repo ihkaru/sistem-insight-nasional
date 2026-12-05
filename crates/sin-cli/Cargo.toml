@@ -1,0 +1,19 @@
+[package]
+name = "sin-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Agent-Ready CLI for Sistem Insight Nasional (todo split human/agent/hybrid, multi-format ingest, SDMX+ query with context, provenance trace, GSBPM/EPSS quality monitor)."
+
+[[bin]]
+name = "sin"
+path = "src/main.rs"
+
+[dependencies]
+clap.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sin-core = { path = "../sin-core" }
+tokio.workspace = true

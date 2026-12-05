@@ -1,0 +1,92 @@
+# Docker Compose stack for Coolify deployment on ThinkStation (or any self-hosted Docker host).
+# Runs 4 cooperating containers from a single compiled Rust binary:
+#   1. postgres      — Central SDMX+ / GSBPM / W3C PROV-O database + Laravel Rust queue tables
+#   2. sin-api       — HTTP REST API (`/api/v1/*`, `/up`) powered by laravel/rust-framework
+#   3. sin-worker    — Background ingestion worker (`sin-server queue:work --queue=ingest,default`)
+#   4. sin-scheduler — Recurring source sync scheduler (`sin-server schedule:work`)
+#
+# Privacy Invariant (EA-02): Only Zona 2 aggregated/anonymized data is stored here.
+# NEVER connect Zona 1 raw BNBA/PII (SE2026/DTSEN microdata) to this stack.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-sin_central}
+      POSTGRES_USER: ${POSTGRES_USER:-sin_app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in Coolify environment}
+      TZ: Asia/Pontianak
+    volumes:
+      - sin_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sin_app} -d ${POSTGRES_DB:-sin_central}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  sin-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment: &sin_env
+      APP_ENV: ${APP_ENV:-production}
+      APP_DEBUG: ${APP_DEBUG:-false}
+      APP_KEY: ${APP_KEY:?Generate via sin-server key:generate --show and set in Coolify}
+      APP_URL: ${APP_URL:-http://localhost:8000}
+      SERVER_HOST: 0.0.0.0
+      SERVER_PORT: 8000
+      DB_CONNECTION: postgres
+      DATABASE_URL: postgres://${POSTGRES_USER:-sin_app}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-sin_central}
+      SIN_DATABASE_URL: postgres://${POSTGRES_USER:-sin_app}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-sin_central}
+      QUEUE_CONNECTION: database
+      SIN_REPO_ROOT: /app
+      SIN_BRONZE_DIR: /data/bronze
+      BPS_WEBAPI_KEY: ${BPS_WEBAPI_KEY:-}
+      RUST_LOG: ${RUST_LOG:-info}
+    volumes:
+      - sin_bronze_data:/data/bronze
+    # Run idempotent queue migrations on boot, then start HTTP server
+    command: ["/bin/sh", "-c", "sin-server migrate --force && exec sin-server"]
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/up"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  sin-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      sin-api:
+        condition: service_healthy
+    environment: *sin_env
+    volumes:
+      - sin_bronze_data:/data/bronze
+    command: ["sin-server", "queue:work", "--queue=ingest,default", "--sleep=3", "--tries=3"]
+
+  sin-scheduler:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      sin-api:
+        condition: service_healthy
+    environment: *sin_env
+    volumes:
+      - sin_bronze_data:/data/bronze
+    command: ["sin-server", "schedule:work"]
+
+volumes:
+  sin_pg_data:
+  sin_bronze_data:

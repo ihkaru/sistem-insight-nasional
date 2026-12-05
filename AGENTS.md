@@ -9,7 +9,8 @@
 4. **Skills on Demand:**
    - Architecture modeling: [`.agents/skills/calm/SKILL.md`](.agents/skills/calm/SKILL.md)
    - Docs, roadmap, `README.md`, & `GEMINI.md` updates: [`.agents/skills/repo-governance/SKILL.md`](.agents/skills/repo-governance/SKILL.md)
-5. **Runtime:** Always use **Bun** (`bun install`, `bun run ...`, `bun test`).
+   - Agent-Ready CLI (`sin`) & multi-format ingestion: [`.agents/skills/sin-cli/SKILL.md`](.agents/skills/sin-cli/SKILL.md) & [`.agents/skills/data-ingestor/SKILL.md`](.agents/skills/data-ingestor/SKILL.md)
+5. **Runtime:** Always use **Bun** (`bun install`, `bun run ...`, `bun test`) for TypeScript slices & governance, and **Rust** (`cargo test --workspace`) for `crates/` (`sin-core`, `sin-cli`, `sin-server`).
 6. **Mandatory Exit Gate Before Commit:**
    ```bash
    bun run check:all

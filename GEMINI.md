@@ -48,7 +48,7 @@ Sebelum menulis atau mengubah kode implementasi layanan/konektor apa pun, coding
 - **Gaya Arsitektur:** **Vertical Slice Architecture (VSA)** + **SOLID** + **Enterprise Integration Patterns (EIP)** di bawah `src/features/<slice_name>/` (untuk konektor CKAN, adaptor WebAPI BPS/SDMX, normalizer tabular, injeksi konteks pakar, dan generator insight).
 - **Batas Antar-Slice:** Impor silang langsung antar-slice dilarang; komunikasi antar-slice hanya melalui Domain Events / Message Bus / Shared Core Contracts.
 - **Runtime & Keamanan:**
-  - Gunakan **Bun** (`bun install`, `bun run ...`, `bun test`).
+  - Gunakan **Bun** (`bun install`, `bun run ...`, `bun test`) untuk slice & governance, serta **Rust** (`cargo test --workspace`) untuk `crates/` (`sin-core`, `sin-cli`, `sin-server` berbasis `laravel/rust-framework`).
   - Dilarang menyematkan `BPS_WEBAPI_KEY` atau kredensial lain ke dalam repositori; gunakan *environment variable* / secret manager saat runtime.
   - Dilarang mem-bypass WAF/anti-bot pada portal HTML (seperti JDIH atau halaman web CKAN); selalu gunakan endpoint JSON resmi atau dokumen terkurasi dari operator manusia.
 

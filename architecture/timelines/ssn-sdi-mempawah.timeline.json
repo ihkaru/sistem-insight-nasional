@@ -27,7 +27,8 @@
       "adrs": [
         "docs/architecture/adr/ADR-0001-arsitektur-bertingkat-calm-l1-l2.md",
         "docs/architecture/adr/ADR-0002-roadmap-terstruktur-json-dan-agent-ready-cli.md",
-        "docs/architecture/adr/ADR-0003-rust-workspace-core-cli-dan-laravel-rust-server.md"
+        "docs/architecture/adr/ADR-0003-rust-workspace-core-cli-dan-laravel-rust-server.md",
+        "docs/architecture/adr/ADR-0004-database-sentral-sdmx-gsbpm-provenance-dan-worker.md"
       ],
       "details": {
         "detailed-architecture": "https://sistem-insight-nasional.local/to-be/ssn-sdi-mempawah-to-be.architecture.json"

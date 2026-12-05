@@ -107,10 +107,15 @@ sistem-insight-nasional/
 ├── GEMINI.md                          # Aturan & pagar pengaman utama bagi AI Coding Agent
 ├── README.md                          # Halaman pengantar, urutan baca cepat, & peta navigasi
 ├── package.json                       # Skrip validasi arsitektur, pembangkit deck/dosier, & uji otomatis
+├── Cargo.toml                         # Workspace Rust 3-crate (`sin-core`, `sin-cli`, `sin-server`)
+├── Dockerfile                         # Build multi-tahap untuk `sin-server` & CLI `sin` (siap Coolify)
+├── docker-compose.coolify.yml         # Stack produksi ThinkStation: PostgreSQL 16 + API + Worker + Scheduler
+├── .env.example                       # Templat konfigurasi lingkungan lokal (SQLite) & Coolify (PostgreSQL)
 ├── .github/workflows/governance.yml   # Pemeriksa otomatis di GitHub (CALM, unit test, tautan & angka)
 ├── .githooks/pre-commit               # Pemeriksa lokal cepat (<2 detik) sebelum commit
-├── .agents/skills/                    # Keterampilan khusus agen: `calm` & `repo-governance`
+├── .agents/skills/                    # Keterampilan khusus agen: `calm`, `repo-governance`, `sin-cli`, `data-ingestor`
 ├── .claude/skills/                    # Salinan identik keterampilan agen untuk Claude Code
+├── crates/                            # Mesin data Rust: DB sentral SDMX+/GSBPM (`sin-core`), CLI (`sin-cli`), & Backend/Worker/Scheduler `laravel-rust` (`sin-server`)
 ├── src/features/                      # Alat bantu Bun/TypeScript: lembar TPID, katalog BPS, dosier, deck presentasi
 ├── src/shared/                        # Pustaka bersama lintas fitur (pembaca target RPJMD, HTTP dengan jeda)
 ├── prototype/                         # Hasil jadi presentasi web 1-klik (dibangkitkan otomatis dari data)
@@ -151,4 +156,12 @@ bun run check:all
 
 # Bangkitkan ulang situs dokumentasi dari peta CALM terbaru
 bun run calm:docify
+
+# Jalankan uji seluruh workspace Rust (DB sentral SDMX+/GSBPM, CLI `sin`, & backend `laravel-rust`)
+cargo test --workspace
+
+# Contoh CLI Agent-Ready: pisahkan to-do khusus manusia vs AI, ingest snapshot, & lacak sumber data
+cargo run -p sin-cli -- todo --executor human --ready --json
+cargo run -p sin-cli -- ingest snapshot --json
+cargo run -p sin-cli -- quality --json
 ```

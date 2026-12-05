@@ -43,7 +43,9 @@ __pycache__/
 .docusaurus/
 docs/architecture/*-generated/build/
 
-# Local runtime SQLite WAL/SHM
+# Local runtime SQLite DB, WAL/SHM, & Bronze archive
+.sin/
+*.sqlite
 *.sqlite-shm
 *.sqlite-wal
 *.db-shm
