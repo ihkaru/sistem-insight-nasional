@@ -5,8 +5,8 @@
   "source_policy": "Single Source of Truth terstruktur untuk sin-core, sin-cli (Agent-Ready CLI), dan sin-server (laravel/rust-framework); diselaraskan dengan docs/roadmap/phases/*.md dan kalender-tenggat.json.",
   "summary": {
     "total_items": 103,
-    "done": 26,
-    "todo": 69,
+    "done": 28,
+    "todo": 67,
     "deferred": 8,
     "by_executor": {
       "human_only": 22,
@@ -313,7 +313,7 @@
       "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
       "executor": "agent_only",
       "executor_label": "AGENT - Cepat",
-      "status": "todo",
+      "status": "done",
       "on_demand": false,
       "priority_tier": "P1-segera",
       "human_roles": [],
@@ -331,7 +331,7 @@
       "title": "Schema Profiling 3.915 Berkas Aktual Bank Oneda",
       "description": "Schema Profiling* 3.915 Berkas Aktual Bank Oneda:** Unduh sampel representatif berkas XLSX/CSV (prioritas 5 OPD: `Dinkes-PPKB`, `Distan KPKP`, `RSUD dr. Rubini`, `DPMPTSPKUKM`, `BPKAD`) untuk memetakan variasi header bertingkat, sel tergabung (merged cells), pemisah ribuan, dan kolom wilayah.",
       "next_actions": [
-        "Profilkan sampel CSV/XLSX 5 OPD prioritas Bank Oneda (BPKAD, DPMPTSP-UKM, Dinkes-PPKB, Distan KPKP, RSUD)"
+        "Gunakan 8 pola anomali pada profil-skema-bank-oneda-6-opd-prioritas.md sebagai 8 aturan awal Quality Gate Walidata (40103)"
       ]
     },
     {
@@ -340,7 +340,7 @@
       "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
       "executor": "agent_only",
       "executor_label": "AGENT - Cepat",
-      "status": "todo",
+      "status": "done",
       "on_demand": false,
       "priority_tier": "P0-kritis",
       "human_roles": [],
@@ -361,7 +361,7 @@
       "title": "Ingesti Konteks Fiskal Daerah (`DJPK Kemenkeu / APBD` — Prioritas Tinggi untuk `P7` & `BPKAD`)",
       "description": "Ingesti Konteks Fiskal Daerah (`DJPK Kemenkeu / APBD` — Prioritas Tinggi untuk `P7` & `BPKAD`): Tarik data realisasi/postur APBD, PAD, dan TKDD/Dana Desa terbaru Kabupaten Mempawah (`djpk.kemenkeu.go.id`) sebagai pasangan analitik bagi `BPKAD` (Lokus Emas 2028) sekaligus konteks deskriptif tekanan efisiensi fiskal vs lintasan target RPJMD (`RISK-19`), tanpa menunggu BPKAD mengunggah data 2023–2025 ke Bank Oneda.",
       "next_actions": [
-        "Tarik data publik postur/realisasi APBD & TKDD Mempawah dari DJPK Kemenkeu sebagai konteks efisiensi fiskal (P7) & BPKAD"
+        "Jalankan `sin ingest snapshot` untuk memuat 77 observasi fiskal DJPK 2020-2026 ke PostgreSQL 16 & sandingkan bersama BPKAD pada pembinaan 2027"
       ]
     },
     {

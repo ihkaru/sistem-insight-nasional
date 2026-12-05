@@ -439,8 +439,16 @@ impl CentralStore {
             valid_from: Some("2014-07-21".into()),
             valid_to: None,
             replaced_by: None,
-            aliases: json!(["Kabupaten Pontianak (historis)"]),
-            metadata: json!({ "source": "wilkerstat-2026_1" }),
+            aliases: json!([
+                "Kab. Pontianak",
+                "Kabupaten Pontianak (historis)",
+                "djpk:14-05"
+            ]),
+            metadata: json!({
+                "source": "wilkerstat-2026_1",
+                "djpk_sikd_code": "14/05",
+                "djpk_sikd_label": "Kab. Pontianak"
+            }),
         })
         .await?;
 

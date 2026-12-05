@@ -1,0 +1,4687 @@
+{
+  "schema_version": "1.0.0",
+  "phase_id": "PH-0013D",
+  "retrieved_date": "2026-12-05",
+  "collector_entity_id": "nat-fiscal-authority",
+  "local_counterpart_entity_id": "kab-6102-opd-produsen-data",
+  "local_counterpart_note": "BPKAD Kabupaten Mempawah (Lokus Emas EPSS 2028)",
+  "ref_area": {
+    "geo_id": "geo-6104",
+    "bps_code": "6104",
+    "kemendagri_code": "61.02",
+    "canonical_name": "Kabupaten Mempawah",
+    "djpk_sikd_provinsi_code": "14",
+    "djpk_sikd_pemda_code": "05",
+    "djpk_sikd_labels_by_year": {
+      "2020": "Kab. Mempawah",
+      "2021": "Kab. Mempawah",
+      "2022": "Kab. Mempawah",
+      "2023": "Kab. Pontianak",
+      "2024": "Kab. Pontianak",
+      "2025": "Kab. Pontianak",
+      "2026": "Kab. Pontianak"
+    },
+    "nomenclature_anomaly_note": "Di portal SIKD DJPK Kemenkeu (s.d. TA 2026), Kabupaten Mempawah masih menggunakan kode pemda 14/05 dengan label historis 'Kab. Pontianak' (sebelum perubahan nama berdasarkan PP No. 58 Tahun 2014). Kota Pontianak menggunakan kode 14/09."
+  },
+  "source_quirks_gsbpm": [
+    {
+      "code": "DJPK-Q1",
+      "gsbpm_phase": "4.3 Run Collection / Extract",
+      "epss_indicator_code": "20501",
+      "finding": "Nama historis 'Kab. Pontianak' masih dipakai di SIKD DJPK untuk Kab. Mempawah (kode 14/05) s.d. 2026; rawan gagal pencocokan otomatis bila tanpa alias temporal geo_units."
+    },
+    {
+      "code": "DJPK-Q2",
+      "gsbpm_phase": "5.1 Integrate Data",
+      "epss_indicator_code": "20201",
+      "finding": "Endpoint `/portal/csv_apbd` dan `/portal/csv?type=tkdd` mengembalikan XML Excel 2003 SpreadsheetML (`<Workbook>`), bukan CSV standar; APBD mengulang beberapa baris kategori/subkategori identik sementara TKDD memakai string satuan 'M' koma Indonesia."
+    },
+    {
+      "code": "DJPK-Q3",
+      "gsbpm_phase": "6.2 Validate Outputs",
+      "epss_indicator_code": "20302",
+      "finding": "BPKAD Mempawah di Bank Oneda terakhir memuat berkas s.d. tahun 2022 (jeda 3-4 tahun); SIKD DJPK Kemenkeu menutup celah fiskal 2023-2026 secara deterministik."
+    }
+  ],
+  "bpkad_bank_oneda_coverage": [
+    {
+      "ckan_title": "Realisasi Belanja Daerah Kabupaten Mempawah",
+      "resource_count": 6,
+      "years_detected": [
+        "2020",
+        "2021",
+        "2022"
+      ]
+    },
+    {
+      "ckan_title": "Realisasi Pembiayaan Daerah Kabupaten Mempawah",
+      "resource_count": 7,
+      "years_detected": [
+        "2020",
+        "2021",
+        "2022",
+        "2023"
+      ]
+    },
+    {
+      "ckan_title": "RealisasiPendapatan Daerah Kabupaten Mempawah",
+      "resource_count": 6,
+      "years_detected": [
+        "2020",
+        "2021",
+        "2022"
+      ]
+    }
+  ],
+  "summary_series_2020_2026": [
+    {
+      "year": 2020,
+      "status_tahun": "realisasi_penuh_sikd",
+      "pendapatan_anggaran_rp": 1053334372850.0,
+      "pendapatan_realisasi_rp": 976603858971.55,
+      "pendapatan_persen": 92.72,
+      "pad_anggaran_rp": 84911268000.0,
+      "pad_realisasi_rp": 98615210566.16,
+      "pad_persen": 116.14,
+      "tkdd_apbd_anggaran_rp": 878279246000.0,
+      "tkdd_apbd_realisasi_rp": 788619025192.0,
+      "belanja_anggaran_rp": 1076427686175.0,
+      "belanja_realisasi_rp": 946285163080.48,
+      "belanja_persen": 87.91,
+      "belanja_pegawai_anggaran_rp": 463304337514.0,
+      "belanja_pegawai_realisasi_rp": 393299678640.0,
+      "belanja_barjas_anggaran_rp": 252791683561.0,
+      "belanja_barjas_realisasi_rp": 200304799849.56,
+      "belanja_modal_anggaran_rp": 206655160000.0,
+      "belanja_modal_realisasi_rp": 158689807674.92,
+      "belanja_lainnya_anggaran_rp": 153676505100.0,
+      "belanja_lainnya_realisasi_rp": 193990876916.0,
+      "tkdd_portal_total_anggaran_rp": 792270000000.0,
+      "tkdd_portal_total_realisasi_rp": 789270000000.0,
+      "dak_fisik_anggaran_rp": 45390000000.0,
+      "dak_fisik_realisasi_rp": 44570000000.0,
+      "dak_nonfisik_anggaran_rp": 89140000000.0,
+      "dak_nonfisik_realisasi_rp": 89680000000.0,
+      "dana_desa_anggaran_rp": 66580000000.0,
+      "dana_desa_realisasi_rp": 66580000000.0,
+      "dana_desa_persen": 100.0,
+      "ratios_pct": {
+        "kemandirian_pad_dari_pendapatan_realisasi": 10.1,
+        "kemandirian_pad_dari_pendapatan_anggaran": 8.06,
+        "ketergantungan_tkdd_dari_pendapatan_realisasi": 80.75,
+        "porsi_belanja_pegawai_dari_belanja_realisasi": 41.56,
+        "porsi_belanja_pegawai_dari_belanja_anggaran": 43.04,
+        "porsi_belanja_modal_dari_belanja_realisasi": 16.77,
+        "porsi_belanja_modal_dari_belanja_anggaran": 19.2,
+        "porsi_belanja_barjas_dari_belanja_realisasi": 21.17
+      }
+    },
+    {
+      "year": 2021,
+      "status_tahun": "realisasi_penuh_sikd",
+      "pendapatan_anggaran_rp": 1008671324467.0,
+      "pendapatan_realisasi_rp": 1021982034016.0,
+      "pendapatan_persen": 101.32,
+      "pad_anggaran_rp": 100027111440.0,
+      "pad_realisasi_rp": 96153931297.0,
+      "pad_persen": 96.13,
+      "tkdd_apbd_anggaran_rp": 818905644000.0,
+      "tkdd_apbd_realisasi_rp": 815179816601.0,
+      "belanja_anggaran_rp": 1051019766735.0,
+      "belanja_realisasi_rp": 986967335863.0,
+      "belanja_persen": 93.91,
+      "belanja_pegawai_anggaran_rp": 442711706446.0,
+      "belanja_pegawai_realisasi_rp": 414322894102.0,
+      "belanja_barjas_anggaran_rp": 271748573196.0,
+      "belanja_barjas_realisasi_rp": 258907718938.0,
+      "belanja_modal_anggaran_rp": 179060538193.0,
+      "belanja_modal_realisasi_rp": 168060639724.0,
+      "belanja_lainnya_anggaran_rp": 157498948900.0,
+      "belanja_lainnya_realisasi_rp": 145676083099.0,
+      "tkdd_portal_total_anggaran_rp": 823900000000.0,
+      "tkdd_portal_total_realisasi_rp": 819600000000.0,
+      "dak_fisik_anggaran_rp": 77180000000.0,
+      "dak_fisik_realisasi_rp": 72880000000.0,
+      "dak_nonfisik_anggaran_rp": 89430000000.0,
+      "dak_nonfisik_realisasi_rp": 89430000000.0,
+      "dana_desa_anggaran_rp": 69500000000.0,
+      "dana_desa_realisasi_rp": 69500000000.0,
+      "dana_desa_persen": 100.0,
+      "ratios_pct": {
+        "kemandirian_pad_dari_pendapatan_realisasi": 9.41,
+        "kemandirian_pad_dari_pendapatan_anggaran": 9.92,
+        "ketergantungan_tkdd_dari_pendapatan_realisasi": 79.76,
+        "porsi_belanja_pegawai_dari_belanja_realisasi": 41.98,
+        "porsi_belanja_pegawai_dari_belanja_anggaran": 42.12,
+        "porsi_belanja_modal_dari_belanja_realisasi": 17.03,
+        "porsi_belanja_modal_dari_belanja_anggaran": 17.04,
+        "porsi_belanja_barjas_dari_belanja_realisasi": 26.23
+      }
+    },
+    {
+      "year": 2022,
+      "status_tahun": "realisasi_penuh_sikd",
+      "pendapatan_anggaran_rp": 1027002631866.0,
+      "pendapatan_realisasi_rp": 1049304823148.8,
+      "pendapatan_persen": 102.17,
+      "pad_anggaran_rp": 89782500000.0,
+      "pad_realisasi_rp": 154466054038.56,
+      "pad_persen": 172.04,
+      "tkdd_apbd_anggaran_rp": 866011241000.0,
+      "tkdd_apbd_realisasi_rp": 822176564243.0,
+      "belanja_anggaran_rp": 1086157049058.0,
+      "belanja_realisasi_rp": 1035892382407.2,
+      "belanja_persen": 95.37,
+      "belanja_pegawai_anggaran_rp": 468119642865.0,
+      "belanja_pegawai_realisasi_rp": 415688198930.85,
+      "belanja_barjas_anggaran_rp": 269363550972.0,
+      "belanja_barjas_realisasi_rp": 292476151666.35,
+      "belanja_modal_anggaran_rp": 196948702921.0,
+      "belanja_modal_realisasi_rp": 176450049278.0,
+      "belanja_lainnya_anggaran_rp": 151725152300.0,
+      "belanja_lainnya_realisasi_rp": 151277982532.0,
+      "tkdd_portal_total_anggaran_rp": 897620000000.0,
+      "tkdd_portal_total_realisasi_rp": 835250000000.0,
+      "dak_fisik_anggaran_rp": 114310000000.0,
+      "dak_fisik_realisasi_rp": 66660000000.0,
+      "dak_nonfisik_anggaran_rp": 130340000000.0,
+      "dak_nonfisik_realisasi_rp": 117430000000.0,
+      "dana_desa_anggaran_rp": 59670000000.0,
+      "dana_desa_realisasi_rp": 59670000000.0,
+      "dana_desa_persen": 100.0,
+      "ratios_pct": {
+        "kemandirian_pad_dari_pendapatan_realisasi": 14.72,
+        "kemandirian_pad_dari_pendapatan_anggaran": 8.74,
+        "ketergantungan_tkdd_dari_pendapatan_realisasi": 78.35,
+        "porsi_belanja_pegawai_dari_belanja_realisasi": 40.13,
+        "porsi_belanja_pegawai_dari_belanja_anggaran": 43.1,
+        "porsi_belanja_modal_dari_belanja_realisasi": 17.03,
+        "porsi_belanja_modal_dari_belanja_anggaran": 18.13,
+        "porsi_belanja_barjas_dari_belanja_realisasi": 28.23
+      }
+    },
+    {
+      "year": 2023,
+      "status_tahun": "realisasi_penuh_sikd",
+      "pendapatan_anggaran_rp": 1004688125905.0,
+      "pendapatan_realisasi_rp": 1021868318535.7,
+      "pendapatan_persen": 101.71,
+      "pad_anggaran_rp": 100007500000.0,
+      "pad_realisasi_rp": 141544827716.35,
+      "pad_persen": 141.53,
+      "tkdd_apbd_anggaran_rp": 831619864000.0,
+      "tkdd_apbd_realisasi_rp": 801284623739.0,
+      "belanja_anggaran_rp": 1054173854124.0,
+      "belanja_realisasi_rp": 1034640881963.4,
+      "belanja_persen": 98.15,
+      "belanja_pegawai_anggaran_rp": 458567345827.0,
+      "belanja_pegawai_realisasi_rp": 400623432263.55,
+      "belanja_barjas_anggaran_rp": 281162047710.0,
+      "belanja_barjas_realisasi_rp": 295774708890.88,
+      "belanja_modal_anggaran_rp": 157134863487.0,
+      "belanja_modal_realisasi_rp": 186955935659.0,
+      "belanja_lainnya_anggaran_rp": 157309597100.0,
+      "belanja_lainnya_realisasi_rp": 151286805150.0,
+      "tkdd_portal_total_anggaran_rp": 861300000000.0,
+      "tkdd_portal_total_realisasi_rp": 859020000000.0,
+      "dak_fisik_anggaran_rp": 63830000000.0,
+      "dak_fisik_realisasi_rp": 57900000000.0,
+      "dak_nonfisik_anggaran_rp": 137890000000.0,
+      "dak_nonfisik_realisasi_rp": 138860000000.0,
+      "dana_desa_anggaran_rp": 59310000000.0,
+      "dana_desa_realisasi_rp": 61130000000.0,
+      "dana_desa_persen": 103.06,
+      "ratios_pct": {
+        "kemandirian_pad_dari_pendapatan_realisasi": 13.85,
+        "kemandirian_pad_dari_pendapatan_anggaran": 9.95,
+        "ketergantungan_tkdd_dari_pendapatan_realisasi": 78.41,
+        "porsi_belanja_pegawai_dari_belanja_realisasi": 38.72,
+        "porsi_belanja_pegawai_dari_belanja_anggaran": 43.5,
+        "porsi_belanja_modal_dari_belanja_realisasi": 18.07,
+        "porsi_belanja_modal_dari_belanja_anggaran": 14.91,
+        "porsi_belanja_barjas_dari_belanja_realisasi": 28.59
+      }
+    },
+    {
+      "year": 2024,
+      "status_tahun": "realisasi_penuh_sikd",
+      "pendapatan_anggaran_rp": 1120613596563.0,
+      "pendapatan_realisasi_rp": 1196507616279.6,
+      "pendapatan_persen": 106.77,
+      "pad_anggaran_rp": 121672500000.0,
+      "pad_realisasi_rp": 147446161320.8,
+      "pad_persen": 121.18,
+      "tkdd_apbd_anggaran_rp": 921096965000.0,
+      "tkdd_apbd_realisasi_rp": 929001310878.0,
+      "belanja_anggaran_rp": 1206533982423.0,
+      "belanja_realisasi_rp": 1265047265955.7,
+      "belanja_persen": 104.85,
+      "belanja_pegawai_anggaran_rp": 483537827397.0,
+      "belanja_pegawai_realisasi_rp": 464156484306.5,
+      "belanja_barjas_anggaran_rp": 312319210791.0,
+      "belanja_barjas_realisasi_rp": 322588025167.03,
+      "belanja_modal_anggaran_rp": 229443031667.0,
+      "belanja_modal_realisasi_rp": 291575835482.15,
+      "belanja_lainnya_anggaran_rp": 181233912568.0,
+      "belanja_lainnya_realisasi_rp": 186726921000.0,
+      "tkdd_portal_total_anggaran_rp": 925930000000.0,
+      "tkdd_portal_total_realisasi_rp": 919940000000.0,
+      "dak_fisik_anggaran_rp": 112230000000.0,
+      "dak_fisik_realisasi_rp": 111090000000.0,
+      "dak_nonfisik_anggaran_rp": 121780000000.0,
+      "dak_nonfisik_realisasi_rp": 121420000000.0,
+      "dana_desa_anggaran_rp": 61830000000.0,
+      "dana_desa_realisasi_rp": 61440000000.0,
+      "dana_desa_persen": 99.36,
+      "ratios_pct": {
+        "kemandirian_pad_dari_pendapatan_realisasi": 12.32,
+        "kemandirian_pad_dari_pendapatan_anggaran": 10.86,
+        "ketergantungan_tkdd_dari_pendapatan_realisasi": 77.64,
+        "porsi_belanja_pegawai_dari_belanja_realisasi": 36.69,
+        "porsi_belanja_pegawai_dari_belanja_anggaran": 40.08,
+        "porsi_belanja_modal_dari_belanja_realisasi": 23.05,
+        "porsi_belanja_modal_dari_belanja_anggaran": 19.02,
+        "porsi_belanja_barjas_dari_belanja_realisasi": 25.5
+      }
+    },
+    {
+      "year": 2025,
+      "status_tahun": "realisasi_penuh_sikd",
+      "pendapatan_anggaran_rp": 1119052256663.0,
+      "pendapatan_realisasi_rp": 1078741684273.9,
+      "pendapatan_persen": 96.4,
+      "pad_anggaran_rp": 163957635201.0,
+      "pad_realisasi_rp": 179701920652.88,
+      "pad_persen": 109.6,
+      "tkdd_apbd_anggaran_rp": 891846973000.0,
+      "tkdd_apbd_realisasi_rp": 831071785306.0,
+      "belanja_anggaran_rp": 1215428215286.0,
+      "belanja_realisasi_rp": 1053029572877.2,
+      "belanja_persen": 86.64,
+      "belanja_pegawai_anggaran_rp": 512012452507.0,
+      "belanja_pegawai_realisasi_rp": 493024607304.03,
+      "belanja_barjas_anggaran_rp": 356521241005.0,
+      "belanja_barjas_realisasi_rp": 333697778495.12,
+      "belanja_modal_anggaran_rp": 174495327186.0,
+      "belanja_modal_realisasi_rp": 83302681825.0,
+      "belanja_lainnya_anggaran_rp": 172399194588.0,
+      "belanja_lainnya_realisasi_rp": 143004505253.0,
+      "tkdd_portal_total_anggaran_rp": 856770000000.0,
+      "tkdd_portal_total_realisasi_rp": 835880000000.0,
+      "dak_fisik_anggaran_rp": 31260000000.0,
+      "dak_fisik_realisasi_rp": 29710000000.0,
+      "dak_nonfisik_anggaran_rp": 136020000000.0,
+      "dak_nonfisik_realisasi_rp": 135790000000.0,
+      "dana_desa_anggaran_rp": 61540000000.0,
+      "dana_desa_realisasi_rp": 49470000000.0,
+      "dana_desa_persen": 80.39,
+      "ratios_pct": {
+        "kemandirian_pad_dari_pendapatan_realisasi": 16.66,
+        "kemandirian_pad_dari_pendapatan_anggaran": 14.65,
+        "ketergantungan_tkdd_dari_pendapatan_realisasi": 77.04,
+        "porsi_belanja_pegawai_dari_belanja_realisasi": 46.82,
+        "porsi_belanja_pegawai_dari_belanja_anggaran": 42.13,
+        "porsi_belanja_modal_dari_belanja_realisasi": 7.91,
+        "porsi_belanja_modal_dari_belanja_anggaran": 14.36,
+        "porsi_belanja_barjas_dari_belanja_realisasi": 31.69
+      }
+    },
+    {
+      "year": 2026,
+      "status_tahun": "tahun_berjalan_atau_preliminer",
+      "pendapatan_anggaran_rp": 930983986621.0,
+      "pendapatan_realisasi_rp": 630836207317.19,
+      "pendapatan_persen": 67.76,
+      "pad_anggaran_rp": 205204181641.0,
+      "pad_realisasi_rp": 163725038208.19,
+      "pad_persen": 79.79,
+      "tkdd_apbd_anggaran_rp": 675678871000.0,
+      "tkdd_apbd_realisasi_rp": 450072618978.0,
+      "belanja_anggaran_rp": 990304455364.23,
+      "belanja_realisasi_rp": 705461739197.5,
+      "belanja_persen": 71.24,
+      "belanja_pegawai_anggaran_rp": 470894709227.23,
+      "belanja_pegawai_realisasi_rp": 391703716433.0,
+      "belanja_barjas_anggaran_rp": 361779979816.0,
+      "belanja_barjas_realisasi_rp": 227705435887.5,
+      "belanja_modal_anggaran_rp": 50678473473.0,
+      "belanja_modal_realisasi_rp": 18496346917.0,
+      "belanja_lainnya_anggaran_rp": 106951292848.0,
+      "belanja_lainnya_realisasi_rp": 67556239960.0,
+      "tkdd_portal_total_anggaran_rp": 675680000000.0,
+      "tkdd_portal_total_realisasi_rp": 666240000000.0,
+      "dak_fisik_anggaran_rp": 3560000000.0,
+      "dak_fisik_realisasi_rp": 3520000000.0,
+      "dak_nonfisik_anggaran_rp": 136870000000.0,
+      "dak_nonfisik_realisasi_rp": 130420000000.0,
+      "dana_desa_anggaran_rp": 20140000000.0,
+      "dana_desa_realisasi_rp": 20000000000.0,
+      "dana_desa_persen": 99.3,
+      "ratios_pct": {
+        "kemandirian_pad_dari_pendapatan_realisasi": 25.95,
+        "kemandirian_pad_dari_pendapatan_anggaran": 22.04,
+        "ketergantungan_tkdd_dari_pendapatan_realisasi": 71.35,
+        "porsi_belanja_pegawai_dari_belanja_realisasi": 55.52,
+        "porsi_belanja_pegawai_dari_belanja_anggaran": 47.55,
+        "porsi_belanja_modal_dari_belanja_realisasi": 2.62,
+        "porsi_belanja_modal_dari_belanja_anggaran": 5.12,
+        "porsi_belanja_barjas_dari_belanja_realisasi": 32.28
+      }
+    }
+  ],
+  "apbd_by_year": {
+    "2020": {
+      "year": 2020,
+      "periode": 12,
+      "source_url": "https://djpk.kemenkeu.go.id/portal/csv_apbd?type=apbd&periode=12&tahun=2020&provinsi=14&pemda=05",
+      "sha256": "9edcab27a6ebb1ab96c036b8acea3e03d82e76b2adae59d17c0412bbe10e7e95",
+      "byte_size": 10319,
+      "raw_format": "spreadsheetml_xml",
+      "row_count_normalized": 41,
+      "accounts": [
+        {
+          "group": "Pendapatan Daerah",
+          "level": 1,
+          "account": "Pendapatan Daerah",
+          "anggaran_rp": 1053334372850.0,
+          "realisasi_rp": 976603858971.55,
+          "persen_realisasi": 92.72
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 2,
+          "account": "PAD",
+          "anggaran_rp": 84911268000.0,
+          "realisasi_rp": 98615210566.16,
+          "persen_realisasi": 116.14
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Pajak Daerah",
+          "anggaran_rp": 38300000000.0,
+          "realisasi_rp": 33853827005.35,
+          "persen_realisasi": 88.39
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Retribusi Daerah",
+          "anggaran_rp": 6196500000.0,
+          "realisasi_rp": 11950268100.0,
+          "persen_realisasi": 192.86
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Hasil Pengelolaan Kekayaan Daerah yang Dipisahkan",
+          "anggaran_rp": 4700000000.0,
+          "realisasi_rp": 4657419422.0,
+          "persen_realisasi": 99.09
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Lain-Lain PAD yang Sah",
+          "anggaran_rp": 35714768000.0,
+          "realisasi_rp": 48153696038.81,
+          "persen_realisasi": 134.83
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 2,
+          "account": "TKDD",
+          "anggaran_rp": 878279246000.0,
+          "realisasi_rp": 788619025192.0,
+          "persen_realisasi": 89.79
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Pendapatan Transfer Pemerintah Pusat",
+          "anggaran_rp": 878279246000.0,
+          "realisasi_rp": 788619025192.0,
+          "persen_realisasi": 89.79
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Pendapatan Transfer Antar Daerah",
+          "anggaran_rp": 61550858850.0,
+          "realisasi_rp": 56615497770.0,
+          "persen_realisasi": 91.98
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 2,
+          "account": "Pendapatan Lainnya",
+          "anggaran_rp": 90143858850.0,
+          "realisasi_rp": 89369623213.39,
+          "persen_realisasi": 99.14
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Pendapatan Hibah",
+          "anggaran_rp": 28593000000.0,
+          "realisasi_rp": 32754125443.39,
+          "persen_realisasi": 114.55
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Dana Darurat",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Lain-lain Pendapatan Sesuai dengan Ketentuan Peraturan Perundang-Undangan",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 1,
+          "account": "Belanja Daerah",
+          "anggaran_rp": 1076427686175.0,
+          "realisasi_rp": 946285163080.48,
+          "persen_realisasi": 87.91
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 2,
+          "account": "Belanja Pegawai",
+          "anggaran_rp": 463304337514.0,
+          "realisasi_rp": 393299678640.0,
+          "persen_realisasi": 84.89
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Barang Jasa",
+          "anggaran_rp": 252791683561.0,
+          "realisasi_rp": 200304799849.56,
+          "persen_realisasi": 79.24
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 2,
+          "account": "Belanja Barang dan Jasa",
+          "anggaran_rp": 252791683561.0,
+          "realisasi_rp": 200304799849.56,
+          "persen_realisasi": 79.24
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 2,
+          "account": "Belanja Modal",
+          "anggaran_rp": 206655160000.0,
+          "realisasi_rp": 158689807674.92,
+          "persen_realisasi": 76.79
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 2,
+          "account": "Belanja Lainnya",
+          "anggaran_rp": 153676505100.0,
+          "realisasi_rp": 193990876916.0,
+          "persen_realisasi": 126.23
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Bagi Hasil",
+          "anggaran_rp": 4449650000.0,
+          "realisasi_rp": 4840796600.0,
+          "persen_realisasi": 108.79
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Bantuan Keuangan",
+          "anggaran_rp": 131132855100.0,
+          "realisasi_rp": 124513308968.0,
+          "persen_realisasi": 94.95
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Bunga",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Subsidi",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Hibah",
+          "anggaran_rp": 14594000000.0,
+          "realisasi_rp": 57473533948.0,
+          "persen_realisasi": 393.82
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Bantuan Sosial",
+          "anggaran_rp": 2000000000.0,
+          "realisasi_rp": 2106987000.0,
+          "persen_realisasi": 105.35
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 2,
+          "account": "Belanja Lainnya",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Tidak Terduga",
+          "anggaran_rp": 1500000000.0,
+          "realisasi_rp": 5056250400.0,
+          "persen_realisasi": 337.08
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 1,
+          "account": "Pembiayaan Daerah",
+          "anggaran_rp": 23093313325.0,
+          "realisasi_rp": 58564618951.95,
+          "persen_realisasi": 253.6
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 2,
+          "account": "Penerimaan Pembiayaan Daerah",
+          "anggaran_rp": 23093313325.0,
+          "realisasi_rp": 58564618951.95,
+          "persen_realisasi": 253.6
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 3,
+          "account": "Sisa Lebih Perhitungan Anggaran Tahun Sebelumnya",
+          "anggaran_rp": 23093313325.0,
+          "realisasi_rp": 58564618951.95,
+          "persen_realisasi": 253.6
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 3,
+          "account": "Pencairan Dana Cadangan",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 3,
+          "account": "Penjualan Kekayaan Daerah yang Dipisahkan",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 3,
+          "account": "Penerimaan Pinjaman Daerah",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 3,
+          "account": "Penerimaan Kembali Pemberian Pinjaman Daerah",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 3,
+          "account": "Penerimaan Pembiayaan Lainnya Sesuai dengan Ketentuan Peraturan Perundang-Undangan",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 2,
+          "account": "Pengeluaran Pembiayaan Daerah",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 3,
+          "account": "Pembentukan Dana Cadangan",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 3,
+          "account": "Penyertaan Modal Daerah",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 3,
+          "account": "Pembayaran Cicilan Pokok Utang yang Jatuh Tempo",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 3,
+          "account": "Pemberian Pinjaman Daerah",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 3,
+          "account": "Pengeluaran Pembiayaan Lainnya Sesuai dengan Ketentuan Peraturan Perundang-Undangan",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        }
+      ]
+    },
+    "2021": {
+      "year": 2021,
+      "periode": 12,
+      "source_url": "https://djpk.kemenkeu.go.id/portal/csv_apbd?type=apbd&periode=12&tahun=2021&provinsi=14&pemda=05",
+      "sha256": "e4d61e927ed1e053409369d1f171cc37765b37324ef40a60e069092075f3b11c",
+      "byte_size": 10073,
+      "raw_format": "spreadsheetml_xml",
+      "row_count_normalized": 40,
+      "accounts": [
+        {
+          "group": "Pendapatan Daerah",
+          "level": 1,
+          "account": "Pendapatan Daerah",
+          "anggaran_rp": 1008671324467.0,
+          "realisasi_rp": 1021982034016.0,
+          "persen_realisasi": 101.32
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 2,
+          "account": "PAD",
+          "anggaran_rp": 100027111440.0,
+          "realisasi_rp": 96153931297.0,
+          "persen_realisasi": 96.13
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Pajak Daerah",
+          "anggaran_rp": 41820000000.0,
+          "realisasi_rp": 36937023725.0,
+          "persen_realisasi": 88.32
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Retribusi Daerah",
+          "anggaran_rp": 8216500000.0,
+          "realisasi_rp": 3346510680.0,
+          "persen_realisasi": 40.73
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Hasil Pengelolaan Kekayaan Daerah yang Dipisahkan",
+          "anggaran_rp": 5450000000.0,
+          "realisasi_rp": 4249673722.0,
+          "persen_realisasi": 77.98
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Lain-Lain PAD yang Sah",
+          "anggaran_rp": 44540611440.0,
+          "realisasi_rp": 51620723170.0,
+          "persen_realisasi": 115.9
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 2,
+          "account": "TKDD",
+          "anggaran_rp": 818905644000.0,
+          "realisasi_rp": 815179816601.0,
+          "persen_realisasi": 99.55
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Pendapatan Transfer Pemerintah Pusat",
+          "anggaran_rp": 818905644000.0,
+          "realisasi_rp": 815179816601.0,
+          "persen_realisasi": 99.55
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Pendapatan Transfer Antar Daerah",
+          "anggaran_rp": 56946569027.0,
+          "realisasi_rp": 63822113175.0,
+          "persen_realisasi": 112.07
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 2,
+          "account": "Pendapatan Lainnya",
+          "anggaran_rp": 89738569027.0,
+          "realisasi_rp": 110648286118.0,
+          "persen_realisasi": 123.3
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Pendapatan Hibah",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Dana Darurat",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Lain-lain Pendapatan Sesuai dengan Ketentuan Peraturan Perundang-Undangan",
+          "anggaran_rp": 32792000000.0,
+          "realisasi_rp": 46826172943.0,
+          "persen_realisasi": 142.8
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 1,
+          "account": "Belanja Daerah",
+          "anggaran_rp": 1051019766735.0,
+          "realisasi_rp": 986967335863.0,
+          "persen_realisasi": 93.91
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 2,
+          "account": "Belanja Pegawai",
+          "anggaran_rp": 442711706446.0,
+          "realisasi_rp": 414322894102.0,
+          "persen_realisasi": 93.59
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Barang Jasa",
+          "anggaran_rp": 271748573196.0,
+          "realisasi_rp": 258907718938.0,
+          "persen_realisasi": 95.27
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 2,
+          "account": "Belanja Barang dan Jasa",
+          "anggaran_rp": 271748573196.0,
+          "realisasi_rp": 258907718938.0,
+          "persen_realisasi": 95.27
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 2,
+          "account": "Belanja Modal",
+          "anggaran_rp": 179060538193.0,
+          "realisasi_rp": 168060639724.0,
+          "persen_realisasi": 93.86
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 2,
+          "account": "Belanja Lainnya",
+          "anggaran_rp": 157498948900.0,
+          "realisasi_rp": 145676083099.0,
+          "persen_realisasi": 92.49
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Bagi Hasil",
+          "anggaran_rp": 5003650000.0,
+          "realisasi_rp": 3779569000.0,
+          "persen_realisasi": 75.54
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Bantuan Keuangan",
+          "anggaran_rp": 128178808900.0,
+          "realisasi_rp": 125273672000.0,
+          "persen_realisasi": 97.73
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Bunga",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Subsidi",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Hibah",
+          "anggaran_rp": 17253490000.0,
+          "realisasi_rp": 11487142743.0,
+          "persen_realisasi": 66.58
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Bantuan Sosial",
+          "anggaran_rp": 2063000000.0,
+          "realisasi_rp": 1204111460.0,
+          "persen_realisasi": 58.37
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Tidak Terduga",
+          "anggaran_rp": 5000000000.0,
+          "realisasi_rp": 3931587896.0,
+          "persen_realisasi": 78.63
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 1,
+          "account": "Pembiayaan Daerah",
+          "anggaran_rp": 42348442268.0,
+          "realisasi_rp": 88883314843.0,
+          "persen_realisasi": 209.89
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 2,
+          "account": "Penerimaan Pembiayaan Daerah",
+          "anggaran_rp": 42348442268.0,
+          "realisasi_rp": 88883314843.0,
+          "persen_realisasi": 209.89
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 3,
+          "account": "Sisa Lebih Perhitungan Anggaran Tahun Sebelumnya",
+          "anggaran_rp": 42348442268.0,
+          "realisasi_rp": 88883314843.0,
+          "persen_realisasi": 209.89
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 3,
+          "account": "Pencairan Dana Cadangan",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 3,
+          "account": "Penjualan Kekayaan Daerah yang Dipisahkan",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 3,
+          "account": "Penerimaan Pinjaman Daerah",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 3,
+          "account": "Penerimaan Kembali Pemberian Pinjaman Daerah",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 3,
+          "account": "Penerimaan Pembiayaan Lainnya Sesuai dengan Ketentuan Peraturan Perundang-Undangan",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 2,
+          "account": "Pengeluaran Pembiayaan Daerah",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 3,
+          "account": "Pembentukan Dana Cadangan",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 3,
+          "account": "Penyertaan Modal Daerah",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 3,
+          "account": "Pembayaran Cicilan Pokok Utang yang Jatuh Tempo",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 3,
+          "account": "Pemberian Pinjaman Daerah",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 3,
+          "account": "Pengeluaran Pembiayaan Lainnya Sesuai dengan Ketentuan Peraturan Perundang-Undangan",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        }
+      ]
+    },
+    "2022": {
+      "year": 2022,
+      "periode": 12,
+      "source_url": "https://djpk.kemenkeu.go.id/portal/csv_apbd?type=apbd&periode=12&tahun=2022&provinsi=14&pemda=05",
+      "sha256": "0056d412c9564b4e96a8e0c7aee8ec509fa190733aed4fd7671ba6b1623b1a57",
+      "byte_size": 7288,
+      "raw_format": "spreadsheetml_xml",
+      "row_count_normalized": 27,
+      "accounts": [
+        {
+          "group": "Pendapatan Daerah",
+          "level": 1,
+          "account": "Pendapatan Daerah",
+          "anggaran_rp": 1027002631866.0,
+          "realisasi_rp": 1049304823148.8,
+          "persen_realisasi": 102.17
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 2,
+          "account": "PAD",
+          "anggaran_rp": 89782500000.0,
+          "realisasi_rp": 154466054038.56,
+          "persen_realisasi": 172.04
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Pajak Daerah",
+          "anggaran_rp": 44170000000.0,
+          "realisasi_rp": 79730682001.27,
+          "persen_realisasi": 180.51
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Retribusi Daerah",
+          "anggaran_rp": 8312500000.0,
+          "realisasi_rp": 7549809158.0,
+          "persen_realisasi": 90.82
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Hasil Pengelolaan Kekayaan Daerah yang Dipisahkan",
+          "anggaran_rp": 5450000000.0,
+          "realisasi_rp": 4189912872.0,
+          "persen_realisasi": 76.88
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Lain-Lain PAD yang Sah",
+          "anggaran_rp": 31850000000.0,
+          "realisasi_rp": 62995650007.29,
+          "persen_realisasi": 197.79
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 2,
+          "account": "TKDD",
+          "anggaran_rp": 866011241000.0,
+          "realisasi_rp": 822176564243.0,
+          "persen_realisasi": 94.94
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Pendapatan Transfer Pemerintah Pusat",
+          "anggaran_rp": 866011241000.0,
+          "realisasi_rp": 822176564243.0,
+          "persen_realisasi": 94.94
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 2,
+          "account": "Pendapatan Lainnya",
+          "anggaran_rp": 71208890866.0,
+          "realisasi_rp": 72662204867.25,
+          "persen_realisasi": 102.04
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Lain-lain Pendapatan Sesuai dengan Ketentuan Peraturan Perundang-Undangan",
+          "anggaran_rp": 13735611440.0,
+          "realisasi_rp": 11295776455.0,
+          "persen_realisasi": 82.24
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Pendapatan Transfer Antar Daerah",
+          "anggaran_rp": 57473279426.0,
+          "realisasi_rp": 61366428412.25,
+          "persen_realisasi": 106.77
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 1,
+          "account": "Belanja Daerah",
+          "anggaran_rp": 1086157049058.0,
+          "realisasi_rp": 1035892382407.2,
+          "persen_realisasi": 95.37
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 2,
+          "account": "Belanja Pegawai",
+          "anggaran_rp": 468119642865.0,
+          "realisasi_rp": 415688198930.85,
+          "persen_realisasi": 88.8
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Barang Jasa",
+          "anggaran_rp": 269363550972.0,
+          "realisasi_rp": 292476151666.35,
+          "persen_realisasi": 108.58
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 2,
+          "account": "Belanja Barang dan Jasa",
+          "anggaran_rp": 269363550972.0,
+          "realisasi_rp": 292476151666.35,
+          "persen_realisasi": 108.58
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 2,
+          "account": "Belanja Modal",
+          "anggaran_rp": 196948702921.0,
+          "realisasi_rp": 176450049278.0,
+          "persen_realisasi": 89.59
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 2,
+          "account": "Belanja Lainnya",
+          "anggaran_rp": 151725152300.0,
+          "realisasi_rp": 151277982532.0,
+          "persen_realisasi": 99.71
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Bagi Hasil",
+          "anggaran_rp": 5248250000.0,
+          "realisasi_rp": 8546578000.0,
+          "persen_realisasi": 162.85
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Bantuan Keuangan",
+          "anggaran_rp": 115012884500.0,
+          "realisasi_rp": 117476121800.0,
+          "persen_realisasi": 102.14
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Hibah",
+          "anggaran_rp": 18685417800.0,
+          "realisasi_rp": 17718872512.0,
+          "persen_realisasi": 94.83
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Bantuan Sosial",
+          "anggaran_rp": 1362600000.0,
+          "realisasi_rp": 3141989600.0,
+          "persen_realisasi": 230.59
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Tidak Terduga",
+          "anggaran_rp": 11416000000.0,
+          "realisasi_rp": 4394420620.0,
+          "persen_realisasi": 38.49
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 1,
+          "account": "Pembiayaan Daerah",
+          "anggaran_rp": 59154417192.0,
+          "realisasi_rp": 112098012996.39,
+          "persen_realisasi": 189.5
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 2,
+          "account": "Penerimaan Pembiayaan Daerah",
+          "anggaran_rp": 64154417192.0,
+          "realisasi_rp": 123898012996.39,
+          "persen_realisasi": 193.12
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 3,
+          "account": "Sisa Lebih Perhitungan Anggaran Tahun Sebelumnya",
+          "anggaran_rp": 64154417192.0,
+          "realisasi_rp": 123898012996.39,
+          "persen_realisasi": 193.12
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 2,
+          "account": "Pengeluaran Pembiayaan Daerah",
+          "anggaran_rp": 5000000000.0,
+          "realisasi_rp": 11800000000.0,
+          "persen_realisasi": 236.0
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 3,
+          "account": "Penyertaan Modal Daerah",
+          "anggaran_rp": 5000000000.0,
+          "realisasi_rp": 11800000000.0,
+          "persen_realisasi": 236.0
+        }
+      ]
+    },
+    "2023": {
+      "year": 2023,
+      "periode": 12,
+      "source_url": "https://djpk.kemenkeu.go.id/portal/csv_apbd?type=apbd&periode=12&tahun=2023&provinsi=14&pemda=05",
+      "sha256": "fdc7820133156f45e24a93e38aa2c9b2d0295fc8e9512577cfc14ec367032e8a",
+      "byte_size": 6789,
+      "raw_format": "spreadsheetml_xml",
+      "row_count_normalized": 24,
+      "accounts": [
+        {
+          "group": "Pendapatan Daerah",
+          "level": 1,
+          "account": "Pendapatan Daerah",
+          "anggaran_rp": 1004688125905.0,
+          "realisasi_rp": 1021868318535.7,
+          "persen_realisasi": 101.71
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 2,
+          "account": "PAD",
+          "anggaran_rp": 100007500000.0,
+          "realisasi_rp": 141544827716.35,
+          "persen_realisasi": 141.53
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Pajak Daerah",
+          "anggaran_rp": 50000000000.0,
+          "realisasi_rp": 72739387327.15,
+          "persen_realisasi": 145.48
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Retribusi Daerah",
+          "anggaran_rp": 8712500000.0,
+          "realisasi_rp": 6318939562.0,
+          "persen_realisasi": 72.53
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Hasil Pengelolaan Kekayaan Daerah yang Dipisahkan",
+          "anggaran_rp": 5450000000.0,
+          "realisasi_rp": 5159889045.0,
+          "persen_realisasi": 94.68
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Lain-Lain PAD yang Sah",
+          "anggaran_rp": 35845000000.0,
+          "realisasi_rp": 57326611782.2,
+          "persen_realisasi": 159.93
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 2,
+          "account": "TKDD",
+          "anggaran_rp": 831619864000.0,
+          "realisasi_rp": 801284623739.0,
+          "persen_realisasi": 96.35
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Pendapatan Transfer Pemerintah Pusat",
+          "anggaran_rp": 831619864000.0,
+          "realisasi_rp": 801284623739.0,
+          "persen_realisasi": 96.35
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 2,
+          "account": "Pendapatan Lainnya",
+          "anggaran_rp": 73060761905.0,
+          "realisasi_rp": 79038867080.3,
+          "persen_realisasi": 108.18
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Lain-lain Pendapatan Sesuai dengan Ketentuan Peraturan Perundang-Undangan",
+          "anggaran_rp": 13874944400.0,
+          "realisasi_rp": 14380728168.0,
+          "persen_realisasi": 103.65
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Pendapatan Transfer Antar Daerah",
+          "anggaran_rp": 59185817505.0,
+          "realisasi_rp": 64658138912.3,
+          "persen_realisasi": 109.25
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 1,
+          "account": "Belanja Daerah",
+          "anggaran_rp": 1054173854124.0,
+          "realisasi_rp": 1034640881963.4,
+          "persen_realisasi": 98.15
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 2,
+          "account": "Belanja Pegawai",
+          "anggaran_rp": 458567345827.0,
+          "realisasi_rp": 400623432263.55,
+          "persen_realisasi": 87.36
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 2,
+          "account": "Belanja Barang dan Jasa",
+          "anggaran_rp": 281162047710.0,
+          "realisasi_rp": 295774708890.88,
+          "persen_realisasi": 105.2
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 2,
+          "account": "Belanja Modal",
+          "anggaran_rp": 157134863487.0,
+          "realisasi_rp": 186955935659.0,
+          "persen_realisasi": 118.98
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 2,
+          "account": "Belanja Lainnya",
+          "anggaran_rp": 157309597100.0,
+          "realisasi_rp": 151286805150.0,
+          "persen_realisasi": 96.17
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Bagi Hasil",
+          "anggaran_rp": 5871250000.0,
+          "realisasi_rp": 6626299000.0,
+          "persen_realisasi": 112.86
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Bantuan Keuangan",
+          "anggaran_rp": 119558675400.0,
+          "realisasi_rp": 111046549850.0,
+          "persen_realisasi": 92.88
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Hibah",
+          "anggaran_rp": 22939671700.0,
+          "realisasi_rp": 28435150368.0,
+          "persen_realisasi": 123.96
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Bantuan Sosial",
+          "anggaran_rp": 1440000000.0,
+          "realisasi_rp": 2861404000.0,
+          "persen_realisasi": 198.71
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Tidak Terduga",
+          "anggaran_rp": 7500000000.0,
+          "realisasi_rp": 2317401932.0,
+          "persen_realisasi": 30.9
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 1,
+          "account": "Pembiayaan Daerah",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 2,
+          "account": "Penerimaan Pembiayaan Daerah",
+          "anggaran_rp": 49485728219.0,
+          "realisasi_rp": 125510299285.16,
+          "persen_realisasi": 253.63
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 3,
+          "account": "Sisa Lebih Perhitungan Anggaran Tahun Sebelumnya",
+          "anggaran_rp": 49485728219.0,
+          "realisasi_rp": 125510299285.16,
+          "persen_realisasi": 253.63
+        }
+      ]
+    },
+    "2024": {
+      "year": 2024,
+      "periode": 12,
+      "source_url": "https://djpk.kemenkeu.go.id/portal/csv_apbd?type=apbd&periode=12&tahun=2024&provinsi=14&pemda=05",
+      "sha256": "ea1267594ea8a3eb603377047c93bb21710b83b8d598f42077fe0cdfc238440c",
+      "byte_size": 7262,
+      "raw_format": "spreadsheetml_xml",
+      "row_count_normalized": 26,
+      "accounts": [
+        {
+          "group": "Pendapatan Daerah",
+          "level": 1,
+          "account": "Pendapatan Daerah",
+          "anggaran_rp": 1120613596563.0,
+          "realisasi_rp": 1196507616279.6,
+          "persen_realisasi": 106.77
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 2,
+          "account": "PAD",
+          "anggaran_rp": 121672500000.0,
+          "realisasi_rp": 147446161320.8,
+          "persen_realisasi": 121.18
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Pajak Daerah",
+          "anggaran_rp": 65000000000.0,
+          "realisasi_rp": 71214677140.36,
+          "persen_realisasi": 109.56
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Retribusi Daerah",
+          "anggaran_rp": 16127500000.0,
+          "realisasi_rp": 11134959453.8,
+          "persen_realisasi": 69.04
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Hasil Pengelolaan Kekayaan Daerah yang Dipisahkan",
+          "anggaran_rp": 5450000000.0,
+          "realisasi_rp": 6165230981.0,
+          "persen_realisasi": 113.12
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Lain-Lain PAD yang Sah",
+          "anggaran_rp": 35095000000.0,
+          "realisasi_rp": 58931293745.64,
+          "persen_realisasi": 167.92
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 2,
+          "account": "TKDD",
+          "anggaran_rp": 921096965000.0,
+          "realisasi_rp": 929001310878.0,
+          "persen_realisasi": 100.86
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Pendapatan Transfer Pemerintah Pusat",
+          "anggaran_rp": 921096965000.0,
+          "realisasi_rp": 929001310878.0,
+          "persen_realisasi": 100.86
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 2,
+          "account": "Pendapatan Lainnya",
+          "anggaran_rp": 77844131563.0,
+          "realisasi_rp": 120060144080.76,
+          "persen_realisasi": 154.23
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Lain-lain Pendapatan Sesuai dengan Ketentuan Peraturan Perundang-Undangan",
+          "anggaran_rp": 13874922400.0,
+          "realisasi_rp": 17046433150.76,
+          "persen_realisasi": 122.86
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Pendapatan Transfer Antar Daerah",
+          "anggaran_rp": 63969209163.0,
+          "realisasi_rp": 103013710930.0,
+          "persen_realisasi": 161.04
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 1,
+          "account": "Belanja Daerah",
+          "anggaran_rp": 1206533982423.0,
+          "realisasi_rp": 1265047265955.7,
+          "persen_realisasi": 104.85
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 2,
+          "account": "Belanja Pegawai",
+          "anggaran_rp": 483537827397.0,
+          "realisasi_rp": 464156484306.5,
+          "persen_realisasi": 95.99
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 2,
+          "account": "Belanja Barang dan Jasa",
+          "anggaran_rp": 312319210791.0,
+          "realisasi_rp": 322588025167.03,
+          "persen_realisasi": 103.29
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 2,
+          "account": "Belanja Modal",
+          "anggaran_rp": 229443031667.0,
+          "realisasi_rp": 291575835482.15,
+          "persen_realisasi": 127.08
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 2,
+          "account": "Belanja Lainnya",
+          "anggaran_rp": 181233912568.0,
+          "realisasi_rp": 186726921000.0,
+          "persen_realisasi": 103.03
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Bagi Hasil",
+          "anggaran_rp": 7362750000.0,
+          "realisasi_rp": 8636671000.0,
+          "persen_realisasi": 117.3
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Bantuan Keuangan",
+          "anggaran_rp": 122361808800.0,
+          "realisasi_rp": 126256901400.0,
+          "persen_realisasi": 103.18
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Hibah",
+          "anggaran_rp": 43762253768.0,
+          "realisasi_rp": 43998564410.0,
+          "persen_realisasi": 100.54
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Bantuan Sosial",
+          "anggaran_rp": 2747100000.0,
+          "realisasi_rp": 6605195240.0,
+          "persen_realisasi": 240.44
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Tidak Terduga",
+          "anggaran_rp": 5000000000.0,
+          "realisasi_rp": 1229588950.0,
+          "persen_realisasi": 24.59
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 1,
+          "account": "Pembiayaan Daerah",
+          "anggaran_rp": 85920385860.0,
+          "realisasi_rp": 102147780783.17,
+          "persen_realisasi": 118.89
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 2,
+          "account": "Penerimaan Pembiayaan Daerah",
+          "anggaran_rp": 85920385860.0,
+          "realisasi_rp": 102147780783.17,
+          "persen_realisasi": 118.89
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 3,
+          "account": "Sisa Lebih Perhitungan Anggaran Tahun Sebelumnya",
+          "anggaran_rp": 85920385860.0,
+          "realisasi_rp": 102147780783.17,
+          "persen_realisasi": 118.89
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 2,
+          "account": "Pengeluaran Pembiayaan Daerah",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 3,
+          "account": "Penyertaan Modal Daerah",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        }
+      ]
+    },
+    "2025": {
+      "year": 2025,
+      "periode": 12,
+      "source_url": "https://djpk.kemenkeu.go.id/portal/csv_apbd?type=apbd&periode=12&tahun=2025&provinsi=14&pemda=05",
+      "sha256": "cc644eab222415a03f02e79afaef074e896dc93c7d534e2aa9af5dac239872ab",
+      "byte_size": 6786,
+      "raw_format": "spreadsheetml_xml",
+      "row_count_normalized": 24,
+      "accounts": [
+        {
+          "group": "Pendapatan Daerah",
+          "level": 1,
+          "account": "Pendapatan Daerah",
+          "anggaran_rp": 1119052256663.0,
+          "realisasi_rp": 1078741684273.9,
+          "persen_realisasi": 96.4
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 2,
+          "account": "PAD",
+          "anggaran_rp": 163957635201.0,
+          "realisasi_rp": 179701920652.88,
+          "persen_realisasi": 109.6
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Pajak Daerah",
+          "anggaran_rp": 104291535601.0,
+          "realisasi_rp": 95624374194.75,
+          "persen_realisasi": 91.69
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Retribusi Daerah",
+          "anggaran_rp": 11454099600.0,
+          "realisasi_rp": 67485258391.19,
+          "persen_realisasi": 589.18
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Hasil Pengelolaan Kekayaan Daerah yang Dipisahkan",
+          "anggaran_rp": 6250000000.0,
+          "realisasi_rp": 6379837294.0,
+          "persen_realisasi": 102.08
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Lain-Lain PAD yang Sah",
+          "anggaran_rp": 41962000000.0,
+          "realisasi_rp": 10212450772.94,
+          "persen_realisasi": 24.34
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 2,
+          "account": "TKDD",
+          "anggaran_rp": 891846973000.0,
+          "realisasi_rp": 831071785306.0,
+          "persen_realisasi": 93.19
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Pendapatan Transfer Pemerintah Pusat",
+          "anggaran_rp": 891846973000.0,
+          "realisasi_rp": 831071785306.0,
+          "persen_realisasi": 93.19
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 2,
+          "account": "Pendapatan Lainnya",
+          "anggaran_rp": 63247648462.0,
+          "realisasi_rp": 67967978315.04,
+          "persen_realisasi": 107.46
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Lain-lain Pendapatan Sesuai dengan Ketentuan Peraturan Perundang-Undangan",
+          "anggaran_rp": 16922704000.0,
+          "realisasi_rp": 18194598429.04,
+          "persen_realisasi": 107.52
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Pendapatan Transfer Antar Daerah",
+          "anggaran_rp": 46324944462.0,
+          "realisasi_rp": 49773379886.0,
+          "persen_realisasi": 107.44
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 1,
+          "account": "Belanja Daerah",
+          "anggaran_rp": 1215428215286.0,
+          "realisasi_rp": 1053029572877.2,
+          "persen_realisasi": 86.64
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 2,
+          "account": "Belanja Pegawai",
+          "anggaran_rp": 512012452507.0,
+          "realisasi_rp": 493024607304.03,
+          "persen_realisasi": 96.29
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 2,
+          "account": "Belanja Barang dan Jasa",
+          "anggaran_rp": 356521241005.0,
+          "realisasi_rp": 333697778495.12,
+          "persen_realisasi": 93.6
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 2,
+          "account": "Belanja Modal",
+          "anggaran_rp": 174495327186.0,
+          "realisasi_rp": 83302681825.0,
+          "persen_realisasi": 47.74
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 2,
+          "account": "Belanja Lainnya",
+          "anggaran_rp": 172399194588.0,
+          "realisasi_rp": 143004505253.0,
+          "persen_realisasi": 82.95
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Bagi Hasil",
+          "anggaran_rp": 11274563520.0,
+          "realisasi_rp": 10395140000.0,
+          "persen_realisasi": 92.2
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Bantuan Keuangan",
+          "anggaran_rp": 125560114300.0,
+          "realisasi_rp": 110897750574.0,
+          "persen_realisasi": 88.32
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Hibah",
+          "anggaran_rp": 25060716768.0,
+          "realisasi_rp": 16699087840.0,
+          "persen_realisasi": 66.63
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Bantuan Sosial",
+          "anggaran_rp": 2503800000.0,
+          "realisasi_rp": 2477015085.0,
+          "persen_realisasi": 98.93
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Tidak Terduga",
+          "anggaran_rp": 8000000000.0,
+          "realisasi_rp": 2535511754.0,
+          "persen_realisasi": 31.69
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 1,
+          "account": "Pembiayaan Daerah",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 2,
+          "account": "Penerimaan Pembiayaan Daerah",
+          "anggaran_rp": 96375958623.0,
+          "realisasi_rp": 33608357346.46,
+          "persen_realisasi": 34.87
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 3,
+          "account": "Sisa Lebih Perhitungan Anggaran Tahun Sebelumnya",
+          "anggaran_rp": 96375958623.0,
+          "realisasi_rp": 33608357346.46,
+          "persen_realisasi": 34.87
+        }
+      ]
+    },
+    "2026": {
+      "year": 2026,
+      "periode": 12,
+      "source_url": "https://djpk.kemenkeu.go.id/portal/csv_apbd?type=apbd&periode=12&tahun=2026&provinsi=14&pemda=05",
+      "sha256": "4bab93d9027801613df6742bc0acd30717910938f99ce9b8ddd18ef2ba08cf56",
+      "byte_size": 7211,
+      "raw_format": "spreadsheetml_xml",
+      "row_count_normalized": 26,
+      "accounts": [
+        {
+          "group": "Pendapatan Daerah",
+          "level": 1,
+          "account": "Pendapatan Daerah",
+          "anggaran_rp": 930983986621.0,
+          "realisasi_rp": 630836207317.19,
+          "persen_realisasi": 67.76
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 2,
+          "account": "PAD",
+          "anggaran_rp": 205204181641.0,
+          "realisasi_rp": 163725038208.19,
+          "persen_realisasi": 79.79
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Pajak Daerah",
+          "anggaran_rp": 120047153905.0,
+          "realisasi_rp": 90468688652.0,
+          "persen_realisasi": 75.36
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Retribusi Daerah",
+          "anggaran_rp": 74643407132.0,
+          "realisasi_rp": 64520536981.33,
+          "persen_realisasi": 86.44
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Hasil Pengelolaan Kekayaan Daerah yang Dipisahkan",
+          "anggaran_rp": 6786620604.0,
+          "realisasi_rp": 6786620604.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Lain-Lain PAD yang Sah",
+          "anggaran_rp": 3727000000.0,
+          "realisasi_rp": 1949191970.86,
+          "persen_realisasi": 52.3
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 2,
+          "account": "TKDD",
+          "anggaran_rp": 675678871000.0,
+          "realisasi_rp": 450072618978.0,
+          "persen_realisasi": 66.61
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Pendapatan Transfer Pemerintah Pusat",
+          "anggaran_rp": 675678871000.0,
+          "realisasi_rp": 450072618978.0,
+          "persen_realisasi": 66.61
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 2,
+          "account": "Pendapatan Lainnya",
+          "anggaran_rp": 50100933980.0,
+          "realisasi_rp": 17038550131.0,
+          "persen_realisasi": 34.01
+        },
+        {
+          "group": "Pendapatan Daerah",
+          "level": 3,
+          "account": "Pendapatan Transfer Antar Daerah",
+          "anggaran_rp": 50100933980.0,
+          "realisasi_rp": 17038550131.0,
+          "persen_realisasi": 34.01
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 1,
+          "account": "Belanja Daerah",
+          "anggaran_rp": 990304455364.23,
+          "realisasi_rp": 705461739197.5,
+          "persen_realisasi": 71.24
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 2,
+          "account": "Belanja Pegawai",
+          "anggaran_rp": 470894709227.23,
+          "realisasi_rp": 391703716433.0,
+          "persen_realisasi": 83.18
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 2,
+          "account": "Belanja Barang dan Jasa",
+          "anggaran_rp": 361779979816.0,
+          "realisasi_rp": 227705435887.5,
+          "persen_realisasi": 62.94
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 2,
+          "account": "Belanja Modal",
+          "anggaran_rp": 50678473473.0,
+          "realisasi_rp": 18496346917.0,
+          "persen_realisasi": 36.5
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 2,
+          "account": "Belanja Lainnya",
+          "anggaran_rp": 106951292848.0,
+          "realisasi_rp": 67556239960.0,
+          "persen_realisasi": 63.17
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Bagi Hasil",
+          "anggaran_rp": 13777226191.0,
+          "realisasi_rp": 10490608000.0,
+          "persen_realisasi": 76.14
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Bantuan Keuangan",
+          "anggaran_rp": 73591323300.0,
+          "realisasi_rp": 44735132000.0,
+          "persen_realisasi": 60.79
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Hibah",
+          "anggaran_rp": 14374438960.0,
+          "realisasi_rp": 9076378960.0,
+          "persen_realisasi": 63.14
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Bantuan Sosial",
+          "anggaran_rp": 1423489100.0,
+          "realisasi_rp": 465000000.0,
+          "persen_realisasi": 32.67
+        },
+        {
+          "group": "Belanja Daerah",
+          "level": 3,
+          "account": "Belanja Tidak Terduga",
+          "anggaran_rp": 3784815297.0,
+          "realisasi_rp": 2789121000.0,
+          "persen_realisasi": 73.69
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 1,
+          "account": "Pembiayaan Daerah",
+          "anggaran_rp": 59320468743.23,
+          "realisasi_rp": 59320468743.23,
+          "persen_realisasi": 100.0
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 2,
+          "account": "Penerimaan Pembiayaan Daerah",
+          "anggaran_rp": 59320468743.23,
+          "realisasi_rp": 59320468743.23,
+          "persen_realisasi": 100.0
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 3,
+          "account": "Sisa Lebih Perhitungan Anggaran Tahun Sebelumnya",
+          "anggaran_rp": 59320468743.23,
+          "realisasi_rp": 59320468743.23,
+          "persen_realisasi": 100.0
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 3,
+          "account": "Penerimaan Pembiayaan Lainnya Sesuai dengan Ketentuan Peraturan Perundang-Undangan",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 2,
+          "account": "Pengeluaran Pembiayaan Daerah",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "group": "Pembiayaan Daerah",
+          "level": 3,
+          "account": "Penyertaan Modal Daerah",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        }
+      ]
+    }
+  },
+  "tkdd_by_year": {
+    "2020": {
+      "year": 2020,
+      "source_url": "https://djpk.kemenkeu.go.id/portal/csv?type=tkdd&tahun=2020&provinsi=14&pemda=05",
+      "sha256": "22bbf6de677af7eb846e32736a9bf35756f3b5301956bbcb30c05e2b4b4194af",
+      "byte_size": 8038,
+      "raw_format": "spreadsheetml_xml",
+      "row_count": 32,
+      "accounts": [
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 1,
+          "account": "TRANSFER KE DAERAH",
+          "anggaran_raw": "725,69 M",
+          "realisasi_raw": "722,69 M",
+          "anggaran_rp": 725690000000.0,
+          "realisasi_rp": 722690000000.0,
+          "persen_realisasi": 99.59
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 2,
+          "account": "Dana Bagi Hasil",
+          "anggaran_raw": "18,85 M",
+          "realisasi_raw": "18,85 M",
+          "anggaran_rp": 18850000000.0,
+          "realisasi_rp": 18850000000.0,
+          "persen_realisasi": 99.99
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH Cukai Hasil Tembakau",
+          "anggaran_raw": "0,01 M",
+          "realisasi_raw": "0,00 M",
+          "anggaran_rp": 10000000.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 81.62
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH PBB Bagi Rata",
+          "anggaran_raw": "2,71 M",
+          "realisasi_raw": "2,71 M",
+          "anggaran_rp": 2710000000.0,
+          "realisasi_rp": 2710000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH PBB Bagian Daerah untuk Kabupaten/Kota",
+          "anggaran_raw": "2,12 M",
+          "realisasi_raw": "2,12 M",
+          "anggaran_rp": 2120000000.0,
+          "realisasi_rp": 2120000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH PBB Biaya Pemungutan untuk Kabupaten/Kota",
+          "anggaran_raw": "0,08 M",
+          "realisasi_raw": "0,08 M",
+          "anggaran_rp": 80000000.0,
+          "realisasi_rp": 80000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH PPh Pasal 21",
+          "anggaran_raw": "5,34 M",
+          "realisasi_raw": "5,34 M",
+          "anggaran_rp": 5340000000.0,
+          "realisasi_rp": 5340000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH PPh Pasal 25/29 OP",
+          "anggaran_raw": "0,75 M",
+          "realisasi_raw": "0,75 M",
+          "anggaran_rp": 750000000.0,
+          "realisasi_rp": 750000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Kehutanan - PSDH",
+          "anggaran_raw": "0,68 M",
+          "realisasi_raw": "0,68 M",
+          "anggaran_rp": 680000000.0,
+          "realisasi_rp": 680000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Minerba - Iuran Tetap",
+          "anggaran_raw": "0,73 M",
+          "realisasi_raw": "0,73 M",
+          "anggaran_rp": 730000000.0,
+          "realisasi_rp": 730000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Minerba - Royalti",
+          "anggaran_raw": "5,66 M",
+          "realisasi_raw": "5,66 M",
+          "anggaran_rp": 5660000000.0,
+          "realisasi_rp": 5660000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Perikanan",
+          "anggaran_raw": "0,79 M",
+          "realisasi_raw": "0,79 M",
+          "anggaran_rp": 790000000.0,
+          "realisasi_rp": 790000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 2,
+          "account": "Dana Alokasi Umum",
+          "anggaran_raw": "542,27 M",
+          "realisasi_raw": "539,55 M",
+          "anggaran_rp": 542270000000.0,
+          "realisasi_rp": 539550000000.0,
+          "persen_realisasi": 99.5
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Alokasi Umum",
+          "anggaran_raw": "542,27 M",
+          "realisasi_raw": "539,55 M",
+          "anggaran_rp": 542270000000.0,
+          "realisasi_rp": 539550000000.0,
+          "persen_realisasi": 99.5
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 2,
+          "account": "Dana Alokasi Khusus Fisik",
+          "anggaran_raw": "45,39 M",
+          "realisasi_raw": "44,57 M",
+          "anggaran_rp": 45390000000.0,
+          "realisasi_rp": 44570000000.0,
+          "persen_realisasi": 98.21
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Alokasi Khusus Penugasan",
+          "anggaran_raw": "1,79 M",
+          "realisasi_raw": "1,72 M",
+          "anggaran_rp": 1790000000.0,
+          "realisasi_rp": 1720000000.0,
+          "persen_realisasi": 96.61
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Alokasi Khusus Reguler",
+          "anggaran_raw": "43,60 M",
+          "realisasi_raw": "42,85 M",
+          "anggaran_rp": 43600000000.0,
+          "realisasi_rp": 42850000000.0,
+          "persen_realisasi": 98.27
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 2,
+          "account": "Dana Insentif Daerah",
+          "anggaran_raw": "30,04 M",
+          "realisasi_raw": "30,04 M",
+          "anggaran_rp": 30040000000.0,
+          "realisasi_rp": 30040000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Insentif Daerah",
+          "anggaran_raw": "30,04 M",
+          "realisasi_raw": "30,04 M",
+          "anggaran_rp": 30040000000.0,
+          "realisasi_rp": 30040000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 2,
+          "account": "Dana Alokasi Khusus Nonfisik",
+          "anggaran_raw": "89,14 M",
+          "realisasi_raw": "89,68 M",
+          "anggaran_rp": 89140000000.0,
+          "realisasi_rp": 89680000000.0,
+          "persen_realisasi": 100.61
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Operasional Keluarga Berencana",
+          "anggaran_raw": "1,35 M",
+          "realisasi_raw": "1,35 M",
+          "anggaran_rp": 1350000000.0,
+          "realisasi_rp": 1350000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Operasional Kesehatan",
+          "anggaran_raw": "22,70 M",
+          "realisasi_raw": "22,70 M",
+          "anggaran_rp": 22700000000.0,
+          "realisasi_rp": 22700000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Operasional Penyelenggaraan (BOP) Pendidikan Kesetaraan",
+          "anggaran_raw": "1,86 M",
+          "realisasi_raw": "1,86 M",
+          "anggaran_rp": 1860000000.0,
+          "realisasi_rp": 1860000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Operasional Penyelenggaraan - Pendidikan Anak Usia Dini",
+          "anggaran_raw": "3,27 M",
+          "realisasi_raw": "3,27 M",
+          "anggaran_rp": 3270000000.0,
+          "realisasi_rp": 3270000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Pelayanan Administrasi Kependudukan",
+          "anggaran_raw": "1,09 M",
+          "realisasi_raw": "1,09 M",
+          "anggaran_rp": 1090000000.0,
+          "realisasi_rp": 1090000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Tambahan Penghasilan Guru Pegawai Negeri Sipil",
+          "anggaran_raw": "0,25 M",
+          "realisasi_raw": "0,56 M",
+          "anggaran_rp": 250000000.0,
+          "realisasi_rp": 560000000.0,
+          "persen_realisasi": 218.45
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Tunjangan Khusus Guru PNSD di Daerah Khusus",
+          "anggaran_raw": "0,89 M",
+          "realisasi_raw": "1,13 M",
+          "anggaran_rp": 890000000.0,
+          "realisasi_rp": 1130000000.0,
+          "persen_realisasi": 127.14
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Tunjangan Profesi Guru PNSD",
+          "anggaran_raw": "57,73 M",
+          "realisasi_raw": "57,73 M",
+          "anggaran_rp": 57730000000.0,
+          "realisasi_rp": 57730000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "DANA DESA",
+          "level": 1,
+          "account": "DANA DESA",
+          "anggaran_raw": "66,58 M",
+          "realisasi_raw": "66,58 M",
+          "anggaran_rp": 66580000000.0,
+          "realisasi_rp": 66580000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "DANA DESA",
+          "level": 2,
+          "account": "Dana Desa",
+          "anggaran_raw": "66,58 M",
+          "realisasi_raw": "66,58 M",
+          "anggaran_rp": 66580000000.0,
+          "realisasi_rp": 66580000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "DANA DESA",
+          "level": 3,
+          "account": "Dana Desa",
+          "anggaran_raw": "66,58 M",
+          "realisasi_raw": "66,58 M",
+          "anggaran_rp": 66580000000.0,
+          "realisasi_rp": 66580000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TOTAL TKDD",
+          "level": 1,
+          "account": "TOTAL TKDD",
+          "anggaran_raw": "792,27 M",
+          "realisasi_raw": "789,27 M",
+          "anggaran_rp": 792270000000.0,
+          "realisasi_rp": 789270000000.0,
+          "persen_realisasi": 99.62
+        }
+      ]
+    },
+    "2021": {
+      "year": 2021,
+      "source_url": "https://djpk.kemenkeu.go.id/portal/csv?type=tkdd&tahun=2021&provinsi=14&pemda=05",
+      "sha256": "52b9de2daf126f8173d60201440b84e164ffead478f3bc8b1c9a47d631038c97",
+      "byte_size": 8525,
+      "raw_format": "spreadsheetml_xml",
+      "row_count": 34,
+      "accounts": [
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 1,
+          "account": "TRANSFER KE DAERAH",
+          "anggaran_raw": "754,40 M",
+          "realisasi_raw": "750,10 M",
+          "anggaran_rp": 754400000000.0,
+          "realisasi_rp": 750100000000.0,
+          "persen_realisasi": 99.43
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 2,
+          "account": "Dana Bagi Hasil",
+          "anggaran_raw": "49,01 M",
+          "realisasi_raw": "49,01 M",
+          "anggaran_rp": 49010000000.0,
+          "realisasi_rp": 49010000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH Cukai Hasil Tembakau",
+          "anggaran_raw": "0,01 M",
+          "realisasi_raw": "0,01 M",
+          "anggaran_rp": 10000000.0,
+          "realisasi_rp": 10000000.0,
+          "persen_realisasi": 96.8
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH PBB Bagi Rata",
+          "anggaran_raw": "6,06 M",
+          "realisasi_raw": "6,06 M",
+          "anggaran_rp": 6060000000.0,
+          "realisasi_rp": 6060000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH PBB Bagian Daerah untuk Kabupaten/Kota",
+          "anggaran_raw": "7,54 M",
+          "realisasi_raw": "7,54 M",
+          "anggaran_rp": 7540000000.0,
+          "realisasi_rp": 7540000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH PBB Biaya Pemungutan untuk Kabupaten/Kota",
+          "anggaran_raw": "0,35 M",
+          "realisasi_raw": "0,35 M",
+          "anggaran_rp": 350000000.0,
+          "realisasi_rp": 350000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH PPh Pasal 21",
+          "anggaran_raw": "6,31 M",
+          "realisasi_raw": "6,31 M",
+          "anggaran_rp": 6310000000.0,
+          "realisasi_rp": 6310000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH PPh Pasal 25/29 OP",
+          "anggaran_raw": "0,53 M",
+          "realisasi_raw": "0,53 M",
+          "anggaran_rp": 530000000.0,
+          "realisasi_rp": 530000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Kehutanan - PSDH",
+          "anggaran_raw": "1,82 M",
+          "realisasi_raw": "1,82 M",
+          "anggaran_rp": 1820000000.0,
+          "realisasi_rp": 1820000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Minerba - Iuran Tetap",
+          "anggaran_raw": "0,65 M",
+          "realisasi_raw": "0,65 M",
+          "anggaran_rp": 650000000.0,
+          "realisasi_rp": 650000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Minerba - Royalti",
+          "anggaran_raw": "24,08 M",
+          "realisasi_raw": "24,08 M",
+          "anggaran_rp": 24080000000.0,
+          "realisasi_rp": 24080000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Perikanan",
+          "anggaran_raw": "1,67 M",
+          "realisasi_raw": "1,67 M",
+          "anggaran_rp": 1670000000.0,
+          "realisasi_rp": 1670000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 2,
+          "account": "Dana Alokasi Umum",
+          "anggaran_raw": "531,64 M",
+          "realisasi_raw": "531,64 M",
+          "anggaran_rp": 531640000000.0,
+          "realisasi_rp": 531640000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Alokasi Umum",
+          "anggaran_raw": "531,64 M",
+          "realisasi_raw": "531,64 M",
+          "anggaran_rp": 531640000000.0,
+          "realisasi_rp": 531640000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 2,
+          "account": "Dana Alokasi Khusus Fisik",
+          "anggaran_raw": "77,18 M",
+          "realisasi_raw": "72,88 M",
+          "anggaran_rp": 77180000000.0,
+          "realisasi_rp": 72880000000.0,
+          "persen_realisasi": 94.43
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Alokasi Khusus Penugasan",
+          "anggaran_raw": "20,74 M",
+          "realisasi_raw": "19,04 M",
+          "anggaran_rp": 20740000000.0,
+          "realisasi_rp": 19040000000.0,
+          "persen_realisasi": 91.79
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Alokasi Khusus Reguler",
+          "anggaran_raw": "56,44 M",
+          "realisasi_raw": "53,84 M",
+          "anggaran_rp": 56440000000.0,
+          "realisasi_rp": 53840000000.0,
+          "persen_realisasi": 95.4
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 2,
+          "account": "Dana Insentif Daerah",
+          "anggaran_raw": "7,15 M",
+          "realisasi_raw": "7,15 M",
+          "anggaran_rp": 7150000000.0,
+          "realisasi_rp": 7150000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Insentif Daerah",
+          "anggaran_raw": "7,15 M",
+          "realisasi_raw": "7,15 M",
+          "anggaran_rp": 7150000000.0,
+          "realisasi_rp": 7150000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 2,
+          "account": "Dana Alokasi Khusus Nonfisik",
+          "anggaran_raw": "89,43 M",
+          "realisasi_raw": "89,43 M",
+          "anggaran_rp": 89430000000.0,
+          "realisasi_rp": 89430000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Operasional Keluarga Berencana",
+          "anggaran_raw": "2,28 M",
+          "realisasi_raw": "2,28 M",
+          "anggaran_rp": 2280000000.0,
+          "realisasi_rp": 2280000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Operasional Kesehatan",
+          "anggaran_raw": "16,63 M",
+          "realisasi_raw": "16,63 M",
+          "anggaran_rp": 16630000000.0,
+          "realisasi_rp": 16630000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Operasional Penyelenggaraan (BOP) Pendidikan Kesetaraan",
+          "anggaran_raw": "1,89 M",
+          "realisasi_raw": "1,89 M",
+          "anggaran_rp": 1890000000.0,
+          "realisasi_rp": 1890000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Operasional Penyelenggaraan - Pendidikan Anak Usia Dini",
+          "anggaran_raw": "3,28 M",
+          "realisasi_raw": "3,28 M",
+          "anggaran_rp": 3280000000.0,
+          "realisasi_rp": 3280000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Fasilitasi Penanaman Modal",
+          "anggaran_raw": "0,34 M",
+          "realisasi_raw": "0,34 M",
+          "anggaran_rp": 340000000.0,
+          "realisasi_rp": 340000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Ketahanan Pangan dan Pertanian",
+          "anggaran_raw": "0,56 M",
+          "realisasi_raw": "0,56 M",
+          "anggaran_rp": 560000000.0,
+          "realisasi_rp": 560000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Pelayanan Administrasi Kependudukan",
+          "anggaran_raw": "1,10 M",
+          "realisasi_raw": "1,10 M",
+          "anggaran_rp": 1100000000.0,
+          "realisasi_rp": 1100000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Pelayanan Perlindungan Perempuan dan Anak",
+          "anggaran_raw": "0,29 M",
+          "realisasi_raw": "0,29 M",
+          "anggaran_rp": 290000000.0,
+          "realisasi_rp": 290000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Tambahan Penghasilan Guru Pegawai Negeri Sipil",
+          "anggaran_raw": "0,65 M",
+          "realisasi_raw": "0,65 M",
+          "anggaran_rp": 650000000.0,
+          "realisasi_rp": 650000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Tunjangan Profesi Guru PNSD",
+          "anggaran_raw": "62,42 M",
+          "realisasi_raw": "62,42 M",
+          "anggaran_rp": 62420000000.0,
+          "realisasi_rp": 62420000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "DANA DESA",
+          "level": 1,
+          "account": "DANA DESA",
+          "anggaran_raw": "69,50 M",
+          "realisasi_raw": "69,50 M",
+          "anggaran_rp": 69500000000.0,
+          "realisasi_rp": 69500000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "DANA DESA",
+          "level": 2,
+          "account": "Dana Desa",
+          "anggaran_raw": "69,50 M",
+          "realisasi_raw": "69,50 M",
+          "anggaran_rp": 69500000000.0,
+          "realisasi_rp": 69500000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "DANA DESA",
+          "level": 3,
+          "account": "Dana Desa",
+          "anggaran_raw": "69,50 M",
+          "realisasi_raw": "69,50 M",
+          "anggaran_rp": 69500000000.0,
+          "realisasi_rp": 69500000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TOTAL TKDD",
+          "level": 1,
+          "account": "TOTAL TKDD",
+          "anggaran_raw": "823,90 M",
+          "realisasi_raw": "819,60 M",
+          "anggaran_rp": 823900000000.0,
+          "realisasi_rp": 819600000000.0,
+          "persen_realisasi": 99.48
+        }
+      ]
+    },
+    "2022": {
+      "year": 2022,
+      "source_url": "https://djpk.kemenkeu.go.id/portal/csv?type=tkdd&tahun=2022&provinsi=14&pemda=05",
+      "sha256": "cb3d9b5e86562309e3077074988555351fde60488832b8a21b4912c50e54d2b2",
+      "byte_size": 10829,
+      "raw_format": "spreadsheetml_xml",
+      "row_count": 44,
+      "accounts": [
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 1,
+          "account": "TRANSFER KE DAERAH",
+          "anggaran_raw": "837,95 M",
+          "realisasi_raw": "775,58 M",
+          "anggaran_rp": 837950000000.0,
+          "realisasi_rp": 775580000000.0,
+          "persen_realisasi": 92.56
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 2,
+          "account": "Dana Bagi Hasil",
+          "anggaran_raw": "53,33 M",
+          "realisasi_raw": "51,53 M",
+          "anggaran_rp": 53330000000.0,
+          "realisasi_rp": 51530000000.0,
+          "persen_realisasi": 96.62
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH Cukai Hasil Tembakau",
+          "anggaran_raw": "0,01 M",
+          "realisasi_raw": "0,01 M",
+          "anggaran_rp": 10000000.0,
+          "realisasi_rp": 10000000.0,
+          "persen_realisasi": 97.65
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH PBB Bagi Rata",
+          "anggaran_raw": "4,64 M",
+          "realisasi_raw": "5,44 M",
+          "anggaran_rp": 4640000000.0,
+          "realisasi_rp": 5440000000.0,
+          "persen_realisasi": 117.33
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH PBB Bagian Daerah untuk Kabupaten/Kota",
+          "anggaran_raw": "3,86 M",
+          "realisasi_raw": "5,37 M",
+          "anggaran_rp": 3860000000.0,
+          "realisasi_rp": 5370000000.0,
+          "persen_realisasi": 138.9
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH PBB Biaya Pemungutan untuk Kabupaten/Kota",
+          "anggaran_raw": "0,17 M",
+          "realisasi_raw": "0,23 M",
+          "anggaran_rp": 170000000.0,
+          "realisasi_rp": 230000000.0,
+          "persen_realisasi": 141.21
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH PPh Pasal 21",
+          "anggaran_raw": "5,77 M",
+          "realisasi_raw": "6,39 M",
+          "anggaran_rp": 5770000000.0,
+          "realisasi_rp": 6390000000.0,
+          "persen_realisasi": 110.76
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH PPh Pasal 25/29 OP",
+          "anggaran_raw": "0,40 M",
+          "realisasi_raw": "0,89 M",
+          "anggaran_rp": 400000000.0,
+          "realisasi_rp": 890000000.0,
+          "persen_realisasi": 224.63
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Gas Bumi 0,5%",
+          "anggaran_raw": "0,00 M",
+          "realisasi_raw": "0,00 M",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Gas Bumi 30%",
+          "anggaran_raw": "0,00 M",
+          "realisasi_raw": "0,00 M",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Gas Bumi Otonomi Khusus",
+          "anggaran_raw": "0,00 M",
+          "realisasi_raw": "0,00 M",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Kehutanan - Dana Reboisasi",
+          "anggaran_raw": "0,67 M",
+          "realisasi_raw": "0,00 M",
+          "anggaran_rp": 670000000.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Kehutanan - IIUPH",
+          "anggaran_raw": "0,00 M",
+          "realisasi_raw": "0,00 M",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Kehutanan - PSDH",
+          "anggaran_raw": "0,61 M",
+          "realisasi_raw": "0,67 M",
+          "anggaran_rp": 610000000.0,
+          "realisasi_rp": 670000000.0,
+          "persen_realisasi": 110.81
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Minerba - Iuran Tetap",
+          "anggaran_raw": "2,49 M",
+          "realisasi_raw": "1,58 M",
+          "anggaran_rp": 2490000000.0,
+          "realisasi_rp": 1580000000.0,
+          "persen_realisasi": 63.53
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Minerba - Royalti",
+          "anggaran_raw": "30,59 M",
+          "realisasi_raw": "28,77 M",
+          "anggaran_rp": 30590000000.0,
+          "realisasi_rp": 28770000000.0,
+          "persen_realisasi": 94.04
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Minyak Bumi 0.5%",
+          "anggaran_raw": "0,00 M",
+          "realisasi_raw": "0,00 M",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Minyak Bumi 15%",
+          "anggaran_raw": "0,00 M",
+          "realisasi_raw": "0,00 M",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Minyak Bumi Otonomi Khusus",
+          "anggaran_raw": "0,00 M",
+          "realisasi_raw": "0,00 M",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Panas Bumi - Iuran Produksi",
+          "anggaran_raw": "0,00 M",
+          "realisasi_raw": "0,00 M",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Panas Bumi - Iuran Tetap",
+          "anggaran_raw": "0,00 M",
+          "realisasi_raw": "0,00 M",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Panas Bumi - Setoran Bagian Pemerintah",
+          "anggaran_raw": "0,00 M",
+          "realisasi_raw": "0,00 M",
+          "anggaran_rp": 0.0,
+          "realisasi_rp": 0.0,
+          "persen_realisasi": 0.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Perikanan",
+          "anggaran_raw": "4,13 M",
+          "realisasi_raw": "2,17 M",
+          "anggaran_rp": 4130000000.0,
+          "realisasi_rp": 2170000000.0,
+          "persen_realisasi": 52.56
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 2,
+          "account": "Dana Alokasi Umum",
+          "anggaran_raw": "531,67 M",
+          "realisasi_raw": "531,67 M",
+          "anggaran_rp": 531670000000.0,
+          "realisasi_rp": 531670000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Alokasi Umum",
+          "anggaran_raw": "531,67 M",
+          "realisasi_raw": "531,67 M",
+          "anggaran_rp": 531670000000.0,
+          "realisasi_rp": 531670000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 2,
+          "account": "Dana Alokasi Khusus Fisik",
+          "anggaran_raw": "114,31 M",
+          "realisasi_raw": "66,66 M",
+          "anggaran_rp": 114310000000.0,
+          "realisasi_rp": 66660000000.0,
+          "persen_realisasi": 58.31
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Alokasi Khusus Penugasan",
+          "anggaran_raw": "16,91 M",
+          "realisasi_raw": "16,75 M",
+          "anggaran_rp": 16910000000.0,
+          "realisasi_rp": 16750000000.0,
+          "persen_realisasi": 99.05
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Alokasi Khusus Reguler",
+          "anggaran_raw": "97,40 M",
+          "realisasi_raw": "49,90 M",
+          "anggaran_rp": 97400000000.0,
+          "realisasi_rp": 49900000000.0,
+          "persen_realisasi": 51.24
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 2,
+          "account": "Dana Insentif Daerah",
+          "anggaran_raw": "8,29 M",
+          "realisasi_raw": "8,29 M",
+          "anggaran_rp": 8290000000.0,
+          "realisasi_rp": 8290000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Insentif Daerah",
+          "anggaran_raw": "8,29 M",
+          "realisasi_raw": "8,29 M",
+          "anggaran_rp": 8290000000.0,
+          "realisasi_rp": 8290000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 2,
+          "account": "Dana Alokasi Khusus Nonfisik",
+          "anggaran_raw": "130,34 M",
+          "realisasi_raw": "117,43 M",
+          "anggaran_rp": 130340000000.0,
+          "realisasi_rp": 117430000000.0,
+          "persen_realisasi": 90.09
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Operasional Keluarga Berencana",
+          "anggaran_raw": "2,95 M",
+          "realisasi_raw": "2,95 M",
+          "anggaran_rp": 2950000000.0,
+          "realisasi_rp": 2950000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Operasional Kesehatan",
+          "anggaran_raw": "22,42 M",
+          "realisasi_raw": "22,42 M",
+          "anggaran_rp": 22420000000.0,
+          "realisasi_rp": 22420000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Operasional Penyelenggaraan (BOP) Pendidikan Kesetaraan",
+          "anggaran_raw": "1,85 M",
+          "realisasi_raw": "1,51 M",
+          "anggaran_rp": 1850000000.0,
+          "realisasi_rp": 1510000000.0,
+          "persen_realisasi": 81.4
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Operasional Penyelenggaraan - Pendidikan Anak Usia Dini",
+          "anggaran_raw": "3,66 M",
+          "realisasi_raw": "3,40 M",
+          "anggaran_rp": 3660000000.0,
+          "realisasi_rp": 3400000000.0,
+          "persen_realisasi": 92.81
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Operasional Sekolah",
+          "anggaran_raw": "37,69 M",
+          "realisasi_raw": "36,61 M",
+          "anggaran_rp": 37690000000.0,
+          "realisasi_rp": 36610000000.0,
+          "persen_realisasi": 97.12
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Fasilitasi Penanaman Modal",
+          "anggaran_raw": "0,41 M",
+          "realisasi_raw": "0,41 M",
+          "anggaran_rp": 410000000.0,
+          "realisasi_rp": 410000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Ketahanan Pangan dan Pertanian",
+          "anggaran_raw": "0,60 M",
+          "realisasi_raw": "0,60 M",
+          "anggaran_rp": 600000000.0,
+          "realisasi_rp": 600000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Tambahan Penghasilan Guru ASN Daerah",
+          "anggaran_raw": "2,35 M",
+          "realisasi_raw": "1,35 M",
+          "anggaran_rp": 2350000000.0,
+          "realisasi_rp": 1350000000.0,
+          "persen_realisasi": 57.29
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Tunjangan Profesi Guru PNSD",
+          "anggaran_raw": "58,41 M",
+          "realisasi_raw": "48,19 M",
+          "anggaran_rp": 58410000000.0,
+          "realisasi_rp": 48190000000.0,
+          "persen_realisasi": 82.51
+        },
+        {
+          "major_group": "DANA DESA",
+          "level": 1,
+          "account": "DANA DESA",
+          "anggaran_raw": "59,67 M",
+          "realisasi_raw": "59,67 M",
+          "anggaran_rp": 59670000000.0,
+          "realisasi_rp": 59670000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "DANA DESA",
+          "level": 2,
+          "account": "Dana Desa",
+          "anggaran_raw": "59,67 M",
+          "realisasi_raw": "59,67 M",
+          "anggaran_rp": 59670000000.0,
+          "realisasi_rp": 59670000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "DANA DESA",
+          "level": 3,
+          "account": "Dana Desa",
+          "anggaran_raw": "59,67 M",
+          "realisasi_raw": "59,67 M",
+          "anggaran_rp": 59670000000.0,
+          "realisasi_rp": 59670000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TOTAL TKDD",
+          "level": 1,
+          "account": "TOTAL TKDD",
+          "anggaran_raw": "897,62 M",
+          "realisasi_raw": "835,25 M",
+          "anggaran_rp": 897620000000.0,
+          "realisasi_rp": 835250000000.0,
+          "persen_realisasi": 93.05
+        }
+      ]
+    },
+    "2023": {
+      "year": 2023,
+      "source_url": "https://djpk.kemenkeu.go.id/portal/csv?type=tkdd&tahun=2023&provinsi=14&pemda=05",
+      "sha256": "f8a3b32f8aa265e8a8f1feae2a4da3e69d58746514a4de6e650193d741df7cbf",
+      "byte_size": 9298,
+      "raw_format": "spreadsheetml_xml",
+      "row_count": 37,
+      "accounts": [
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 1,
+          "account": "TRANSFER KE DAERAH",
+          "anggaran_raw": "801,98 M",
+          "realisasi_raw": "797,89 M",
+          "anggaran_rp": 801980000000.0,
+          "realisasi_rp": 797890000000.0,
+          "persen_realisasi": 99.49
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 2,
+          "account": "Dana Bagi Hasil",
+          "anggaran_raw": "37,94 M",
+          "realisasi_raw": "38,80 M",
+          "anggaran_rp": 37940000000.0,
+          "realisasi_rp": 38800000000.0,
+          "persen_realisasi": 102.26
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH Cukai Hasil Tembakau",
+          "anggaran_raw": "0,03 M",
+          "realisasi_raw": "0,03 M",
+          "anggaran_rp": 30000000.0,
+          "realisasi_rp": 30000000.0,
+          "persen_realisasi": 95.8
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH PBB Bagian Daerah untuk Kabupaten/Kota",
+          "anggaran_raw": "7,16 M",
+          "realisasi_raw": "8,02 M",
+          "anggaran_rp": 7160000000.0,
+          "realisasi_rp": 8020000000.0,
+          "persen_realisasi": 111.96
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH PPh Pasal 21",
+          "anggaran_raw": "6,26 M",
+          "realisasi_raw": "6,26 M",
+          "anggaran_rp": 6260000000.0,
+          "realisasi_rp": 6260000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH PPh Pasal 25/29 OP",
+          "anggaran_raw": "0,69 M",
+          "realisasi_raw": "0,69 M",
+          "anggaran_rp": 690000000.0,
+          "realisasi_rp": 690000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Kehutanan - PSDH",
+          "anggaran_raw": "0,67 M",
+          "realisasi_raw": "0,67 M",
+          "anggaran_rp": 670000000.0,
+          "realisasi_rp": 670000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Minerba - Iuran Tetap",
+          "anggaran_raw": "0,47 M",
+          "realisasi_raw": "0,47 M",
+          "anggaran_rp": 470000000.0,
+          "realisasi_rp": 470000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Minerba - Royalti",
+          "anggaran_raw": "20,45 M",
+          "realisasi_raw": "20,45 M",
+          "anggaran_rp": 20450000000.0,
+          "realisasi_rp": 20450000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Perikanan",
+          "anggaran_raw": "2,21 M",
+          "realisasi_raw": "2,21 M",
+          "anggaran_rp": 2210000000.0,
+          "realisasi_rp": 2210000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 2,
+          "account": "Dana Alokasi Umum",
+          "anggaran_raw": "556,89 M",
+          "realisasi_raw": "556,89 M",
+          "anggaran_rp": 556890000000.0,
+          "realisasi_rp": 556890000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Alokasi Umum",
+          "anggaran_raw": "395,83 M",
+          "realisasi_raw": "395,83 M",
+          "anggaran_rp": 395830000000.0,
+          "realisasi_rp": 395830000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Alokasi Umum Bidang Kesehatan",
+          "anggaran_raw": "43,88 M",
+          "realisasi_raw": "43,88 M",
+          "anggaran_rp": 43880000000.0,
+          "realisasi_rp": 43880000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Alokasi Umum Bidang Pekerjaan Umum",
+          "anggaran_raw": "14,81 M",
+          "realisasi_raw": "14,81 M",
+          "anggaran_rp": 14810000000.0,
+          "realisasi_rp": 14810000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Alokasi Umum Bidang Pendidikan",
+          "anggaran_raw": "69,37 M",
+          "realisasi_raw": "69,37 M",
+          "anggaran_rp": 69370000000.0,
+          "realisasi_rp": 69370000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Alokasi Umum Pendanaan Kelurahan",
+          "anggaran_raw": "1,40 M",
+          "realisasi_raw": "1,40 M",
+          "anggaran_rp": 1400000000.0,
+          "realisasi_rp": 1400000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Alokasi Umum Penggajian Formasi PPPK",
+          "anggaran_raw": "31,60 M",
+          "realisasi_raw": "31,60 M",
+          "anggaran_rp": 31600000000.0,
+          "realisasi_rp": 31600000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 2,
+          "account": "Dana Alokasi Khusus Fisik",
+          "anggaran_raw": "63,83 M",
+          "realisasi_raw": "57,90 M",
+          "anggaran_rp": 63830000000.0,
+          "realisasi_rp": 57900000000.0,
+          "persen_realisasi": 90.72
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Alokasi Khusus Penugasan",
+          "anggaran_raw": "63,83 M",
+          "realisasi_raw": "57,90 M",
+          "anggaran_rp": 63830000000.0,
+          "realisasi_rp": 57900000000.0,
+          "persen_realisasi": 90.72
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 2,
+          "account": "Dana Insentif Daerah",
+          "anggaran_raw": "5,44 M",
+          "realisasi_raw": "5,44 M",
+          "anggaran_rp": 5440000000.0,
+          "realisasi_rp": 5440000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Insentif Daerah",
+          "anggaran_raw": "5,44 M",
+          "realisasi_raw": "5,44 M",
+          "anggaran_rp": 5440000000.0,
+          "realisasi_rp": 5440000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 2,
+          "account": "Dana Alokasi Khusus Nonfisik",
+          "anggaran_raw": "137,89 M",
+          "realisasi_raw": "138,86 M",
+          "anggaran_rp": 137890000000.0,
+          "realisasi_rp": 138860000000.0,
+          "persen_realisasi": 100.71
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Operasional Keluarga Berencana",
+          "anggaran_raw": "3,82 M",
+          "realisasi_raw": "3,82 M",
+          "anggaran_rp": 3820000000.0,
+          "realisasi_rp": 3820000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Operasional Kesehatan",
+          "anggaran_raw": "21,68 M",
+          "realisasi_raw": "21,68 M",
+          "anggaran_rp": 21680000000.0,
+          "realisasi_rp": 21680000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Operasional Penyelenggaraan (BOP) Pendidikan Kesetaraan",
+          "anggaran_raw": "2,78 M",
+          "realisasi_raw": "2,78 M",
+          "anggaran_rp": 2780000000.0,
+          "realisasi_rp": 2780000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Operasional Penyelenggaraan - Pendidikan Anak Usia Dini",
+          "anggaran_raw": "3,93 M",
+          "realisasi_raw": "3,92 M",
+          "anggaran_rp": 3930000000.0,
+          "realisasi_rp": 3920000000.0,
+          "persen_realisasi": 99.72
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Operasional Sekolah",
+          "anggaran_raw": "37,58 M",
+          "realisasi_raw": "37,58 M",
+          "anggaran_rp": 37580000000.0,
+          "realisasi_rp": 37580000000.0,
+          "persen_realisasi": 99.99
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Pengembangan Program (BPP) Perpustakaan Daerah",
+          "anggaran_raw": "0,08 M",
+          "realisasi_raw": "0,08 M",
+          "anggaran_rp": 80000000.0,
+          "realisasi_rp": 80000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Fasilitasi Penanaman Modal",
+          "anggaran_raw": "0,43 M",
+          "realisasi_raw": "0,43 M",
+          "anggaran_rp": 430000000.0,
+          "realisasi_rp": 430000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Peningkatan Kapasitas Koperasi",
+          "anggaran_raw": "8,86 M",
+          "realisasi_raw": "8,86 M",
+          "anggaran_rp": 8860000000.0,
+          "realisasi_rp": 8860000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Tambahan Penghasilan Guru ASN Daerah",
+          "anggaran_raw": "1,86 M",
+          "realisasi_raw": "1,86 M",
+          "anggaran_rp": 1860000000.0,
+          "realisasi_rp": 1860000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Tunjangan Khusus Guru ASN Daerah",
+          "anggaran_raw": "2,98 M",
+          "realisasi_raw": "6,30 M",
+          "anggaran_rp": 2980000000.0,
+          "realisasi_rp": 6300000000.0,
+          "persen_realisasi": 211.32
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Tunjangan Profesi Guru ASN Daerah",
+          "anggaran_raw": "53,88 M",
+          "realisasi_raw": "51,55 M",
+          "anggaran_rp": 53880000000.0,
+          "realisasi_rp": 51550000000.0,
+          "persen_realisasi": 95.67
+        },
+        {
+          "major_group": "DANA DESA",
+          "level": 1,
+          "account": "DANA DESA",
+          "anggaran_raw": "59,31 M",
+          "realisasi_raw": "61,13 M",
+          "anggaran_rp": 59310000000.0,
+          "realisasi_rp": 61130000000.0,
+          "persen_realisasi": 103.06
+        },
+        {
+          "major_group": "DANA DESA",
+          "level": 2,
+          "account": "Dana Desa",
+          "anggaran_raw": "59,31 M",
+          "realisasi_raw": "61,13 M",
+          "anggaran_rp": 59310000000.0,
+          "realisasi_rp": 61130000000.0,
+          "persen_realisasi": 103.06
+        },
+        {
+          "major_group": "DANA DESA",
+          "level": 3,
+          "account": "Dana Desa",
+          "anggaran_raw": "59,31 M",
+          "realisasi_raw": "61,13 M",
+          "anggaran_rp": 59310000000.0,
+          "realisasi_rp": 61130000000.0,
+          "persen_realisasi": 103.06
+        },
+        {
+          "major_group": "TOTAL TKDD",
+          "level": 1,
+          "account": "TOTAL TKDD",
+          "anggaran_raw": "861,30 M",
+          "realisasi_raw": "859,02 M",
+          "anggaran_rp": 861300000000.0,
+          "realisasi_rp": 859020000000.0,
+          "persen_realisasi": 99.74
+        }
+      ]
+    },
+    "2024": {
+      "year": 2024,
+      "source_url": "https://djpk.kemenkeu.go.id/portal/csv?type=tkdd&tahun=2024&provinsi=14&pemda=05",
+      "sha256": "25251829056a3bfaf9666d7c3e9daf43d6d7e541559aace944a7e4c9100682d2",
+      "byte_size": 9295,
+      "raw_format": "spreadsheetml_xml",
+      "row_count": 37,
+      "accounts": [
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 1,
+          "account": "TRANSFER KE DAERAH",
+          "anggaran_raw": "864,10 M",
+          "realisasi_raw": "858,51 M",
+          "anggaran_rp": 864100000000.0,
+          "realisasi_rp": 858510000000.0,
+          "persen_realisasi": 99.35
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 2,
+          "account": "Dana Bagi Hasil",
+          "anggaran_raw": "26,97 M",
+          "realisasi_raw": "26,97 M",
+          "anggaran_rp": 26970000000.0,
+          "realisasi_rp": 26970000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bagi Hasil Perkebunan Sawit",
+          "anggaran_raw": "7,83 M",
+          "realisasi_raw": "7,83 M",
+          "anggaran_rp": 7830000000.0,
+          "realisasi_rp": 7830000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH Cukai Hasil Tembakau",
+          "anggaran_raw": "0,06 M",
+          "realisasi_raw": "0,06 M",
+          "anggaran_rp": 60000000.0,
+          "realisasi_rp": 60000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH PBB Bagian Daerah untuk Kabupaten/Kota",
+          "anggaran_raw": "5,79 M",
+          "realisasi_raw": "5,79 M",
+          "anggaran_rp": 5790000000.0,
+          "realisasi_rp": 5790000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH PPh Pasal 21",
+          "anggaran_raw": "5,63 M",
+          "realisasi_raw": "5,63 M",
+          "anggaran_rp": 5630000000.0,
+          "realisasi_rp": 5630000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH PPh Pasal 25/29 OP",
+          "anggaran_raw": "0,33 M",
+          "realisasi_raw": "0,33 M",
+          "anggaran_rp": 330000000.0,
+          "realisasi_rp": 330000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Kehutanan - PSDH",
+          "anggaran_raw": "0,37 M",
+          "realisasi_raw": "0,37 M",
+          "anggaran_rp": 370000000.0,
+          "realisasi_rp": 370000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Minerba - Iuran Tetap",
+          "anggaran_raw": "0,35 M",
+          "realisasi_raw": "0,35 M",
+          "anggaran_rp": 350000000.0,
+          "realisasi_rp": 350000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Minerba - Royalti",
+          "anggaran_raw": "4,68 M",
+          "realisasi_raw": "4,68 M",
+          "anggaran_rp": 4680000000.0,
+          "realisasi_rp": 4680000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Perikanan",
+          "anggaran_raw": "1,92 M",
+          "realisasi_raw": "1,92 M",
+          "anggaran_rp": 1920000000.0,
+          "realisasi_rp": 1920000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 2,
+          "account": "Dana Alokasi Umum",
+          "anggaran_raw": "589,10 M",
+          "realisasi_raw": "588,90 M",
+          "anggaran_rp": 589100000000.0,
+          "realisasi_rp": 588900000000.0,
+          "persen_realisasi": 99.97
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Alokasi Umum",
+          "anggaran_raw": "481,76 M",
+          "realisasi_raw": "481,76 M",
+          "anggaran_rp": 481760000000.0,
+          "realisasi_rp": 481760000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Alokasi Umum Bidang Kesehatan",
+          "anggaran_raw": "26,26 M",
+          "realisasi_raw": "26,26 M",
+          "anggaran_rp": 26260000000.0,
+          "realisasi_rp": 26260000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Alokasi Umum Bidang Pekerjaan Umum",
+          "anggaran_raw": "14,34 M",
+          "realisasi_raw": "14,34 M",
+          "anggaran_rp": 14340000000.0,
+          "realisasi_rp": 14340000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Alokasi Umum Bidang Pendidikan",
+          "anggaran_raw": "62,77 M",
+          "realisasi_raw": "62,77 M",
+          "anggaran_rp": 62770000000.0,
+          "realisasi_rp": 62770000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Alokasi Umum Pendanaan Kelurahan",
+          "anggaran_raw": "1,40 M",
+          "realisasi_raw": "1,40 M",
+          "anggaran_rp": 1400000000.0,
+          "realisasi_rp": 1400000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Alokasi Umum Penggajian Formasi PPPK",
+          "anggaran_raw": "2,57 M",
+          "realisasi_raw": "2,36 M",
+          "anggaran_rp": 2570000000.0,
+          "realisasi_rp": 2360000000.0,
+          "persen_realisasi": 91.98
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 2,
+          "account": "Dana Alokasi Khusus Fisik",
+          "anggaran_raw": "112,23 M",
+          "realisasi_raw": "111,09 M",
+          "anggaran_rp": 112230000000.0,
+          "realisasi_rp": 111090000000.0,
+          "persen_realisasi": 98.98
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Alokasi Khusus Penugasan",
+          "anggaran_raw": "112,23 M",
+          "realisasi_raw": "111,09 M",
+          "anggaran_rp": 112230000000.0,
+          "realisasi_rp": 111090000000.0,
+          "persen_realisasi": 98.98
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 2,
+          "account": "Dana Insentif Daerah",
+          "anggaran_raw": "14,02 M",
+          "realisasi_raw": "10,13 M",
+          "anggaran_rp": 14020000000.0,
+          "realisasi_rp": 10130000000.0,
+          "persen_realisasi": 72.26
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Insentif Daerah",
+          "anggaran_raw": "14,02 M",
+          "realisasi_raw": "10,13 M",
+          "anggaran_rp": 14020000000.0,
+          "realisasi_rp": 10130000000.0,
+          "persen_realisasi": 72.26
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 2,
+          "account": "Dana Alokasi Khusus Nonfisik",
+          "anggaran_raw": "121,78 M",
+          "realisasi_raw": "121,42 M",
+          "anggaran_rp": 121780000000.0,
+          "realisasi_rp": 121420000000.0,
+          "persen_realisasi": 99.71
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Operasional Keluarga Berencana",
+          "anggaran_raw": "3,35 M",
+          "realisasi_raw": "3,35 M",
+          "anggaran_rp": 3350000000.0,
+          "realisasi_rp": 3350000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Operasional Kesehatan",
+          "anggaran_raw": "19,67 M",
+          "realisasi_raw": "19,67 M",
+          "anggaran_rp": 19670000000.0,
+          "realisasi_rp": 19670000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Operasional Penyelenggaraan (BOP) Pendidikan Kesetaraan",
+          "anggaran_raw": "2,93 M",
+          "realisasi_raw": "2,84 M",
+          "anggaran_rp": 2930000000.0,
+          "realisasi_rp": 2840000000.0,
+          "persen_realisasi": 96.81
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Operasional Penyelenggaraan - Pendidikan Anak Usia Dini",
+          "anggaran_raw": "3,90 M",
+          "realisasi_raw": "3,87 M",
+          "anggaran_rp": 3900000000.0,
+          "realisasi_rp": 3870000000.0,
+          "persen_realisasi": 99.15
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Operasional Sekolah",
+          "anggaran_raw": "37,26 M",
+          "realisasi_raw": "37,19 M",
+          "anggaran_rp": 37260000000.0,
+          "realisasi_rp": 37190000000.0,
+          "persen_realisasi": 99.82
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Ketahanan Pangan dan Pertanian",
+          "anggaran_raw": "0,52 M",
+          "realisasi_raw": "0,52 M",
+          "anggaran_rp": 520000000.0,
+          "realisasi_rp": 520000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Peningkatan Kapasitas Koperasi dan Usaha Mikro Kecil",
+          "anggaran_raw": "0,31 M",
+          "realisasi_raw": "0,16 M",
+          "anggaran_rp": 310000000.0,
+          "realisasi_rp": 160000000.0,
+          "persen_realisasi": 50.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Tambahan Penghasilan Guru ASN Daerah",
+          "anggaran_raw": "2,34 M",
+          "realisasi_raw": "2,34 M",
+          "anggaran_rp": 2340000000.0,
+          "realisasi_rp": 2340000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Tunjangan Khusus Guru ASN Daerah",
+          "anggaran_raw": "1,72 M",
+          "realisasi_raw": "1,72 M",
+          "anggaran_rp": 1720000000.0,
+          "realisasi_rp": 1720000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Tunjangan Profesi Guru ASN Daerah",
+          "anggaran_raw": "49,78 M",
+          "realisasi_raw": "49,78 M",
+          "anggaran_rp": 49780000000.0,
+          "realisasi_rp": 49780000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "DANA DESA",
+          "level": 1,
+          "account": "DANA DESA",
+          "anggaran_raw": "61,83 M",
+          "realisasi_raw": "61,44 M",
+          "anggaran_rp": 61830000000.0,
+          "realisasi_rp": 61440000000.0,
+          "persen_realisasi": 99.36
+        },
+        {
+          "major_group": "DANA DESA",
+          "level": 2,
+          "account": "Dana Desa",
+          "anggaran_raw": "61,83 M",
+          "realisasi_raw": "61,44 M",
+          "anggaran_rp": 61830000000.0,
+          "realisasi_rp": 61440000000.0,
+          "persen_realisasi": 99.36
+        },
+        {
+          "major_group": "DANA DESA",
+          "level": 3,
+          "account": "Dana Desa",
+          "anggaran_raw": "61,83 M",
+          "realisasi_raw": "61,44 M",
+          "anggaran_rp": 61830000000.0,
+          "realisasi_rp": 61440000000.0,
+          "persen_realisasi": 99.36
+        },
+        {
+          "major_group": "TOTAL TKDD",
+          "level": 1,
+          "account": "TOTAL TKDD",
+          "anggaran_raw": "925,93 M",
+          "realisasi_raw": "919,94 M",
+          "anggaran_rp": 925930000000.0,
+          "realisasi_rp": 919940000000.0,
+          "persen_realisasi": 99.35
+        }
+      ]
+    },
+    "2025": {
+      "year": 2025,
+      "source_url": "https://djpk.kemenkeu.go.id/portal/csv?type=tkdd&tahun=2025&provinsi=14&pemda=05",
+      "sha256": "37ce98b447efba7eb29c97321310140846ea673dbeba0e160570d1ca3d2ad00a",
+      "byte_size": 8580,
+      "raw_format": "spreadsheetml_xml",
+      "row_count": 34,
+      "accounts": [
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 1,
+          "account": "TRANSFER KE DAERAH",
+          "anggaran_raw": "795,23 M",
+          "realisasi_raw": "786,40 M",
+          "anggaran_rp": 795230000000.0,
+          "realisasi_rp": 786400000000.0,
+          "persen_realisasi": 98.89
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 2,
+          "account": "Dana Bagi Hasil",
+          "anggaran_raw": "26,73 M",
+          "realisasi_raw": "22,27 M",
+          "anggaran_rp": 26730000000.0,
+          "realisasi_rp": 22270000000.0,
+          "persen_realisasi": 83.31
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bagi Hasil Perkebunan Sawit",
+          "anggaran_raw": "3,47 M",
+          "realisasi_raw": "3,47 M",
+          "anggaran_rp": 3470000000.0,
+          "realisasi_rp": 3470000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH Cukai Hasil Tembakau",
+          "anggaran_raw": "0,20 M",
+          "realisasi_raw": "0,20 M",
+          "anggaran_rp": 200000000.0,
+          "realisasi_rp": 200000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH PBB Bagian Daerah untuk Kabupaten/Kota",
+          "anggaran_raw": "8,98 M",
+          "realisasi_raw": "6,64 M",
+          "anggaran_rp": 8980000000.0,
+          "realisasi_rp": 6640000000.0,
+          "persen_realisasi": 74.02
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH PPh Pasal 21",
+          "anggaran_raw": "7,57 M",
+          "realisasi_raw": "5,54 M",
+          "anggaran_rp": 7570000000.0,
+          "realisasi_rp": 5540000000.0,
+          "persen_realisasi": 73.19
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH PPh Pasal 25/29 OP",
+          "anggaran_raw": "0,41 M",
+          "realisasi_raw": "0,31 M",
+          "anggaran_rp": 410000000.0,
+          "realisasi_rp": 310000000.0,
+          "persen_realisasi": 75.95
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Kehutanan - PSDH",
+          "anggaran_raw": "0,70 M",
+          "realisasi_raw": "0,70 M",
+          "anggaran_rp": 700000000.0,
+          "realisasi_rp": 700000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Minerba - Iuran Tetap",
+          "anggaran_raw": "0,45 M",
+          "realisasi_raw": "0,45 M",
+          "anggaran_rp": 450000000.0,
+          "realisasi_rp": 450000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Minerba - Royalti",
+          "anggaran_raw": "3,53 M",
+          "realisasi_raw": "3,53 M",
+          "anggaran_rp": 3530000000.0,
+          "realisasi_rp": 3530000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Perikanan",
+          "anggaran_raw": "1,43 M",
+          "realisasi_raw": "1,43 M",
+          "anggaran_rp": 1430000000.0,
+          "realisasi_rp": 1430000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 2,
+          "account": "Dana Alokasi Umum",
+          "anggaran_raw": "601,22 M",
+          "realisasi_raw": "598,64 M",
+          "anggaran_rp": 601220000000.0,
+          "realisasi_rp": 598640000000.0,
+          "persen_realisasi": 99.57
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Alokasi Umum",
+          "anggaran_raw": "491,67 M",
+          "realisasi_raw": "491,67 M",
+          "anggaran_rp": 491670000000.0,
+          "realisasi_rp": 491670000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Alokasi Umum Bidang Kesehatan",
+          "anggaran_raw": "41,51 M",
+          "realisasi_raw": "41,51 M",
+          "anggaran_rp": 41510000000.0,
+          "realisasi_rp": 41510000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Alokasi Umum Bidang Pendidikan",
+          "anggaran_raw": "48,44 M",
+          "realisasi_raw": "48,44 M",
+          "anggaran_rp": 48440000000.0,
+          "realisasi_rp": 48440000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Alokasi Umum Pendanaan Kelurahan",
+          "anggaran_raw": "1,40 M",
+          "realisasi_raw": "1,40 M",
+          "anggaran_rp": 1400000000.0,
+          "realisasi_rp": 1400000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Alokasi Umum Penggajian Formasi PPPK",
+          "anggaran_raw": "18,21 M",
+          "realisasi_raw": "15,63 M",
+          "anggaran_rp": 18210000000.0,
+          "realisasi_rp": 15630000000.0,
+          "persen_realisasi": 85.84
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 2,
+          "account": "Dana Alokasi Khusus Fisik",
+          "anggaran_raw": "31,26 M",
+          "realisasi_raw": "29,71 M",
+          "anggaran_rp": 31260000000.0,
+          "realisasi_rp": 29710000000.0,
+          "persen_realisasi": 95.03
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Alokasi Khusus Penugasan",
+          "anggaran_raw": "31,26 M",
+          "realisasi_raw": "29,71 M",
+          "anggaran_rp": 31260000000.0,
+          "realisasi_rp": 29710000000.0,
+          "persen_realisasi": 95.03
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 2,
+          "account": "Dana Alokasi Khusus Nonfisik",
+          "anggaran_raw": "136,02 M",
+          "realisasi_raw": "135,79 M",
+          "anggaran_rp": 136020000000.0,
+          "realisasi_rp": 135790000000.0,
+          "persen_realisasi": 99.83
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Operasional Keluarga Berencana",
+          "anggaran_raw": "3,11 M",
+          "realisasi_raw": "3,11 M",
+          "anggaran_rp": 3110000000.0,
+          "realisasi_rp": 3110000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Operasional Kesehatan",
+          "anggaran_raw": "20,04 M",
+          "realisasi_raw": "20,04 M",
+          "anggaran_rp": 20040000000.0,
+          "realisasi_rp": 20040000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Operasional Penyelenggaraan (BOP) Pendidikan Kesetaraan",
+          "anggaran_raw": "2,74 M",
+          "realisasi_raw": "2,74 M",
+          "anggaran_rp": 2740000000.0,
+          "realisasi_rp": 2740000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Operasional Penyelenggaraan - Pendidikan Anak Usia Dini",
+          "anggaran_raw": "3,94 M",
+          "realisasi_raw": "3,87 M",
+          "anggaran_rp": 3940000000.0,
+          "realisasi_rp": 3870000000.0,
+          "persen_realisasi": 98.3
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Operasional Sekolah",
+          "anggaran_raw": "37,71 M",
+          "realisasi_raw": "37,69 M",
+          "anggaran_rp": 37710000000.0,
+          "realisasi_rp": 37690000000.0,
+          "persen_realisasi": 99.94
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Pengembangan Program (BPP) Perpustakaan Daerah",
+          "anggaran_raw": "0,75 M",
+          "realisasi_raw": "0,75 M",
+          "anggaran_rp": 750000000.0,
+          "realisasi_rp": 750000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Ketahanan Pangan dan Pertanian",
+          "anggaran_raw": "0,27 M",
+          "realisasi_raw": "0,14 M",
+          "anggaran_rp": 270000000.0,
+          "realisasi_rp": 140000000.0,
+          "persen_realisasi": 50.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Tambahan Penghasilan Guru ASN Daerah",
+          "anggaran_raw": "0,67 M",
+          "realisasi_raw": "0,67 M",
+          "anggaran_rp": 670000000.0,
+          "realisasi_rp": 670000000.0,
+          "persen_realisasi": 99.85
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Tunjangan Khusus Guru ASN Daerah",
+          "anggaran_raw": "1,80 M",
+          "realisasi_raw": "1,80 M",
+          "anggaran_rp": 1800000000.0,
+          "realisasi_rp": 1800000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Tunjangan Profesi Guru ASN Daerah",
+          "anggaran_raw": "64,98 M",
+          "realisasi_raw": "64,98 M",
+          "anggaran_rp": 64980000000.0,
+          "realisasi_rp": 64980000000.0,
+          "persen_realisasi": 99.99
+        },
+        {
+          "major_group": "DANA DESA",
+          "level": 1,
+          "account": "DANA DESA",
+          "anggaran_raw": "61,54 M",
+          "realisasi_raw": "49,47 M",
+          "anggaran_rp": 61540000000.0,
+          "realisasi_rp": 49470000000.0,
+          "persen_realisasi": 80.39
+        },
+        {
+          "major_group": "DANA DESA",
+          "level": 2,
+          "account": "Dana Desa",
+          "anggaran_raw": "61,54 M",
+          "realisasi_raw": "49,47 M",
+          "anggaran_rp": 61540000000.0,
+          "realisasi_rp": 49470000000.0,
+          "persen_realisasi": 80.39
+        },
+        {
+          "major_group": "DANA DESA",
+          "level": 3,
+          "account": "Dana Desa",
+          "anggaran_raw": "61,54 M",
+          "realisasi_raw": "49,47 M",
+          "anggaran_rp": 61540000000.0,
+          "realisasi_rp": 49470000000.0,
+          "persen_realisasi": 80.39
+        },
+        {
+          "major_group": "TOTAL TKDD",
+          "level": 1,
+          "account": "TOTAL TKDD",
+          "anggaran_raw": "856,77 M",
+          "realisasi_raw": "835,88 M",
+          "anggaran_rp": 856770000000.0,
+          "realisasi_rp": 835880000000.0,
+          "persen_realisasi": 97.56
+        }
+      ]
+    },
+    "2026": {
+      "year": 2026,
+      "source_url": "https://djpk.kemenkeu.go.id/portal/csv?type=tkdd&tahun=2026&provinsi=14&pemda=05",
+      "sha256": "518947ec233dfffb282c433f171aeb467bac05bf2713437c9831b5215a29a20f",
+      "byte_size": 8078,
+      "raw_format": "spreadsheetml_xml",
+      "row_count": 32,
+      "accounts": [
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 1,
+          "account": "TRANSFER KE DAERAH",
+          "anggaran_raw": "655,54 M",
+          "realisasi_raw": "646,24 M",
+          "anggaran_rp": 655540000000.0,
+          "realisasi_rp": 646240000000.0,
+          "persen_realisasi": 98.58
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 2,
+          "account": "Dana Bagi Hasil",
+          "anggaran_raw": "17,64 M",
+          "realisasi_raw": "17,09 M",
+          "anggaran_rp": 17640000000.0,
+          "realisasi_rp": 17090000000.0,
+          "persen_realisasi": 96.89
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bagi Hasil Perkebunan Sawit",
+          "anggaran_raw": "1,83 M",
+          "realisasi_raw": "1,28 M",
+          "anggaran_rp": 1830000000.0,
+          "realisasi_rp": 1280000000.0,
+          "persen_realisasi": 70.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH Cukai Hasil Tembakau",
+          "anggaran_raw": "0,11 M",
+          "realisasi_raw": "0,11 M",
+          "anggaran_rp": 110000000.0,
+          "realisasi_rp": 110000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH PBB Bagian Daerah untuk Kabupaten/Kota",
+          "anggaran_raw": "3,68 M",
+          "realisasi_raw": "3,68 M",
+          "anggaran_rp": 3680000000.0,
+          "realisasi_rp": 3680000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH PPh Pasal 21",
+          "anggaran_raw": "8,21 M",
+          "realisasi_raw": "8,21 M",
+          "anggaran_rp": 8210000000.0,
+          "realisasi_rp": 8210000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH PPh Pasal 25/29 OP",
+          "anggaran_raw": "0,57 M",
+          "realisasi_raw": "0,57 M",
+          "anggaran_rp": 570000000.0,
+          "realisasi_rp": 570000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Kehutanan - PSDH",
+          "anggaran_raw": "0,45 M",
+          "realisasi_raw": "0,45 M",
+          "anggaran_rp": 450000000.0,
+          "realisasi_rp": 450000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Minerba - Iuran Tetap",
+          "anggaran_raw": "0,17 M",
+          "realisasi_raw": "0,17 M",
+          "anggaran_rp": 170000000.0,
+          "realisasi_rp": 170000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Minerba - Royalti",
+          "anggaran_raw": "2,17 M",
+          "realisasi_raw": "2,17 M",
+          "anggaran_rp": 2170000000.0,
+          "realisasi_rp": 2170000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "DBH SDA Perikanan",
+          "anggaran_raw": "0,43 M",
+          "realisasi_raw": "0,43 M",
+          "anggaran_rp": 430000000.0,
+          "realisasi_rp": 430000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 2,
+          "account": "Dana Alokasi Umum",
+          "anggaran_raw": "497,47 M",
+          "realisasi_raw": "495,21 M",
+          "anggaran_rp": 497470000000.0,
+          "realisasi_rp": 495210000000.0,
+          "persen_realisasi": 99.55
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Alokasi Umum",
+          "anggaran_raw": "473,99 M",
+          "realisasi_raw": "473,99 M",
+          "anggaran_rp": 473990000000.0,
+          "realisasi_rp": 473990000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Alokasi Umum Bidang Kesehatan",
+          "anggaran_raw": "14,55 M",
+          "realisasi_raw": "14,55 M",
+          "anggaran_rp": 14550000000.0,
+          "realisasi_rp": 14550000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Alokasi Umum Bidang Pendidikan",
+          "anggaran_raw": "7,52 M",
+          "realisasi_raw": "5,26 M",
+          "anggaran_rp": 7520000000.0,
+          "realisasi_rp": 5260000000.0,
+          "persen_realisasi": 70.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Alokasi Umum Pendanaan Kelurahan",
+          "anggaran_raw": "1,40 M",
+          "realisasi_raw": "1,40 M",
+          "anggaran_rp": 1400000000.0,
+          "realisasi_rp": 1400000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 2,
+          "account": "Dana Alokasi Khusus Fisik",
+          "anggaran_raw": "3,56 M",
+          "realisasi_raw": "3,52 M",
+          "anggaran_rp": 3560000000.0,
+          "realisasi_rp": 3520000000.0,
+          "persen_realisasi": 98.87
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Alokasi Khusus Penugasan",
+          "anggaran_raw": "3,56 M",
+          "realisasi_raw": "3,52 M",
+          "anggaran_rp": 3560000000.0,
+          "realisasi_rp": 3520000000.0,
+          "persen_realisasi": 98.87
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 2,
+          "account": "Dana Alokasi Khusus Nonfisik",
+          "anggaran_raw": "136,87 M",
+          "realisasi_raw": "130,42 M",
+          "anggaran_rp": 136870000000.0,
+          "realisasi_rp": 130420000000.0,
+          "persen_realisasi": 95.28
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Operasional Keluarga Berencana",
+          "anggaran_raw": "1,79 M",
+          "realisasi_raw": "1,79 M",
+          "anggaran_rp": 1790000000.0,
+          "realisasi_rp": 1790000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Operasional Kesehatan",
+          "anggaran_raw": "16,08 M",
+          "realisasi_raw": "16,08 M",
+          "anggaran_rp": 16080000000.0,
+          "realisasi_rp": 16080000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Operasional Penyelenggaraan (BOP) Pendidikan Kesetaraan",
+          "anggaran_raw": "3,64 M",
+          "realisasi_raw": "3,64 M",
+          "anggaran_rp": 3640000000.0,
+          "realisasi_rp": 3640000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Operasional Penyelenggaraan - Pendidikan Anak Usia Dini",
+          "anggaran_raw": "3,99 M",
+          "realisasi_raw": "3,88 M",
+          "anggaran_rp": 3990000000.0,
+          "realisasi_rp": 3880000000.0,
+          "persen_realisasi": 97.35
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Operasional Sekolah",
+          "anggaran_raw": "37,36 M",
+          "realisasi_raw": "37,35 M",
+          "anggaran_rp": 37360000000.0,
+          "realisasi_rp": 37350000000.0,
+          "persen_realisasi": 99.96
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Bantuan Pengembangan Program (BPP) Perpustakaan Daerah",
+          "anggaran_raw": "0,40 M",
+          "realisasi_raw": "0,40 M",
+          "anggaran_rp": 400000000.0,
+          "realisasi_rp": 400000000.0,
+          "persen_realisasi": 100.0
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Tambahan Penghasilan Guru ASN Daerah",
+          "anggaran_raw": "0,11 M",
+          "realisasi_raw": "0,06 M",
+          "anggaran_rp": 110000000.0,
+          "realisasi_rp": 60000000.0,
+          "persen_realisasi": 57.21
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Tunjangan Khusus Guru ASN Daerah",
+          "anggaran_raw": "1,79 M",
+          "realisasi_raw": "1,67 M",
+          "anggaran_rp": 1790000000.0,
+          "realisasi_rp": 1670000000.0,
+          "persen_realisasi": 93.19
+        },
+        {
+          "major_group": "TRANSFER KE DAERAH",
+          "level": 3,
+          "account": "Dana Tunjangan Profesi Guru ASN Daerah",
+          "anggaran_raw": "71,71 M",
+          "realisasi_raw": "65,54 M",
+          "anggaran_rp": 71710000000.0,
+          "realisasi_rp": 65540000000.0,
+          "persen_realisasi": 91.4
+        },
+        {
+          "major_group": "DANA DESA",
+          "level": 1,
+          "account": "DANA DESA",
+          "anggaran_raw": "20,14 M",
+          "realisasi_raw": "20,00 M",
+          "anggaran_rp": 20140000000.0,
+          "realisasi_rp": 20000000000.0,
+          "persen_realisasi": 99.3
+        },
+        {
+          "major_group": "DANA DESA",
+          "level": 2,
+          "account": "Dana Desa",
+          "anggaran_raw": "20,14 M",
+          "realisasi_raw": "20,00 M",
+          "anggaran_rp": 20140000000.0,
+          "realisasi_rp": 20000000000.0,
+          "persen_realisasi": 99.3
+        },
+        {
+          "major_group": "DANA DESA",
+          "level": 3,
+          "account": "Dana Desa",
+          "anggaran_raw": "20,14 M",
+          "realisasi_raw": "20,00 M",
+          "anggaran_rp": 20140000000.0,
+          "realisasi_rp": 20000000000.0,
+          "persen_realisasi": 99.3
+        },
+        {
+          "major_group": "TOTAL TKDD",
+          "level": 1,
+          "account": "TOTAL TKDD",
+          "anggaran_raw": "675,68 M",
+          "realisasi_raw": "666,24 M",
+          "anggaran_rp": 675680000000.0,
+          "realisasi_rp": 666240000000.0,
+          "persen_realisasi": 98.6
+        }
+      ]
+    }
+  }
+}

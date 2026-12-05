@@ -110,8 +110,82 @@ mod tests {
         .await
         .unwrap();
         assert!(snap.dry_run);
-        assert!(snap.observations_parsed >= 900);
+        assert!(snap.observations_parsed >= 1000);
+        assert!(snap.validation_checks.len() >= 5);
         assert_eq!(snap.collector_entity_id, "kab-6102-bps");
+    }
+
+    #[tokio::test]
+    async fn handles_bank_oneda_csv_quirks_and_djpk_spreadsheetml_natively() {
+        assert_eq!(
+            ingest::parse_flexible_number("Rp154.472.790.336"),
+            Some(154_472_790_336.0)
+        );
+        assert_eq!(
+            ingest::parse_flexible_number("856,77 M"),
+            Some(856_770_000_000.0)
+        );
+        assert_eq!(ingest::parse_flexible_number("1.234,56"), Some(1234.56));
+        assert_eq!(
+            ingest::normalize_bank_oneda_header("nama__kecamatan"),
+            "nama_kecamatan"
+        );
+        assert_eq!(
+            ingest::normalize_bank_oneda_header("relisasi"),
+            "realisasi"
+        );
+
+        let bpkad_csv = "kode_provinsi;kode_bps_kabupaten;tahun;pendapatan_daerah;anggaran;relisasi;satuan\n\
+            61;6104;2022;PAD;Rp126.087.706.872;Rp154.472.790.336;rupiah\n\
+            ;;;;;;\n\
+            ;;;;;;\n";
+        let tmp = std::env::temp_dir().join(format!("sin_bpkad_{}.csv", uuid::Uuid::new_v4()));
+        std::fs::write(&tmp, bpkad_csv).unwrap();
+        let report = ingest::ingest_file(
+            None,
+            &FileIngestRequest {
+                path: tmp.to_string_lossy().to_string(),
+                format: None,
+                activity_id: "act-bpkad-test".into(),
+                activity_name: "Uji CSV BPKAD Bank Oneda".into(),
+                collector_entity_id: "kab-6102-opd-produsen-data".into(),
+                tier: GovernanceTier::Opd,
+                ref_area_code: "6104".into(),
+                indicator_prefix: "bpkad.apbd".into(),
+                default_unit: "rupiah".into(),
+                executor_mode: "agent_only".into(),
+                dry_run: true,
+            },
+        )
+        .await
+        .unwrap();
+        let _ = std::fs::remove_file(&tmp);
+        assert_eq!(report.observations_parsed, 1);
+        assert_eq!(report.observations_rejected, 0);
+        assert_eq!(
+            report.validation_checks[0].detail["ghost_empty_rows_filtered"],
+            json!(2)
+        );
+
+        let djpk_xml = br#"<?xml version="1.0" encoding="UTF-8"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet><Table>
+            <Row><Cell><Data>Akun</Data></Cell><Cell><Data>Anggaran</Data></Cell><Cell><Data>Realisasi</Data></Cell><Cell><Data>Persentase</Data></Cell></Row>
+            <Row><Cell><Data> Belanja Pegawai</Data></Cell><Cell><Data>483537827397</Data></Cell><Cell><Data>464156484306.5</Data></Cell><Cell><Data>95.99</Data></Cell></Row>
+            <Row><Cell><Data> Belanja Pegawai</Data></Cell><Cell><Data>483537827397</Data></Cell><Cell><Data>464156484306.5</Data></Cell><Cell><Data>95.99</Data></Cell></Row>
+            <Row><Cell><Data>DANA DESA</Data></Cell><Cell><Data>61,54 M</Data></Cell><Cell><Data>49,47 M</Data></Cell><Cell><Data>80.39</Data></Cell></Row>
+        </Table></Worksheet></Workbook>"#;
+        let obs = ingest::parse_djpk_spreadsheetml(
+            djpk_xml,
+            "https://djpk.kemenkeu.go.id/portal/csv_apbd?tahun=2025&provinsi=14&pemda=05",
+            "djpk.apbd",
+            "APBD Mempawah",
+            "6104",
+            GovernanceTier::Kabkot,
+            "rupiah",
+        );
+        assert_eq!(obs.len(), 2);
+        assert_eq!(obs[0].time_period, "2025");
+        assert_eq!(obs[0].obs_status.as_deref(), Some("final"));
+        assert_eq!(obs[1].obs_value, Some(49_470_000_000.0));
     }
 
     #[tokio::test]

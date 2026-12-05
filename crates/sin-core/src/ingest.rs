@@ -327,29 +327,75 @@ pub async fn ingest_api(
         .map_err(|e| SinError::Http(e.to_string()))?;
     let sha256 = sha256_bytes(&bytes);
     let byte_size = bytes.len() as i64;
-    let payload: Value = serde_json::from_slice(&bytes)?;
-
-    // Strip known SP2KP/API staff PII fields before validation (`EA-02` / `RISK-05`).
-    let cleaned = strip_known_staff_pii(&payload);
-    let mut observations = Vec::new();
     let now_date = Utc::now().format("%Y-%m-%d").to_string();
+    let trimmed_head = String::from_utf8_lossy(&bytes[..bytes.len().min(256)]);
 
-    match &cleaned {
-        Value::Array(arr) => {
-            for (idx, item) in arr.iter().take(500).enumerate() {
-                observations.push(ObservationInput {
+    let (observations, checks) = if trimmed_head.contains("<Workbook") {
+        let parsed_obs = parse_djpk_spreadsheetml(
+            &bytes,
+            &req.url,
+            &req.indicator_id,
+            &req.indicator_name,
+            &req.ref_area_code,
+            req.tier,
+            &req.unit,
+        );
+        let chks = vec![ValidationCheckInput {
+            gsbpm_phase: "5.3 Review and Validate".into(),
+            epss_indicator_code: Some("20201".into()),
+            rule_name: "api_spreadsheetml_xml_parse".into(),
+            passed: !parsed_obs.is_empty(),
+            rows_checked: parsed_obs.len() as i64,
+            rows_failed: 0,
+            detail: json!({ "http_status": status.as_u16(), "detected_format": "spreadsheetml_xml" }),
+        }];
+        (parsed_obs, chks)
+    } else {
+        let payload: Value = serde_json::from_slice(&bytes)?;
+        // Strip known SP2KP/API staff PII fields before validation (`EA-02` / `RISK-05`).
+        let cleaned = strip_known_staff_pii(&payload);
+        let mut obs = Vec::new();
+        match &cleaned {
+            Value::Array(arr) => {
+                for (idx, item) in arr.iter().take(500).enumerate() {
+                    obs.push(ObservationInput {
+                        indicator_id: req.indicator_id.clone(),
+                        indicator_name: req.indicator_name.clone(),
+                        ref_area_code: req.ref_area_code.clone(),
+                        ref_area_tier: req.tier,
+                        time_period: item
+                            .get("tahun")
+                            .or_else(|| item.get("year"))
+                            .or_else(|| item.get("tanggal"))
+                            .and_then(|v| {
+                                v.as_str()
+                                    .map(ToOwned::to_owned)
+                                    .or_else(|| Some(v.to_string()))
+                            })
+                            .unwrap_or_else(|| now_date.clone()),
+                        obs_value: extract_first_number(item),
+                        obs_value_text: None,
+                        unit: req.unit.clone(),
+                        obs_status: None,
+                        rse_pct: None,
+                        ci_lower: None,
+                        ci_upper: None,
+                        sample_n: None,
+                        reliability_grade: None,
+                        dimensions: json!({ "row_index": idx, "payload": item }),
+                        attributes: json!({ "source_type": "public_api" }),
+                    });
+                }
+            }
+            Value::Object(map) => {
+                obs.push(ObservationInput {
                     indicator_id: req.indicator_id.clone(),
                     indicator_name: req.indicator_name.clone(),
                     ref_area_code: req.ref_area_code.clone(),
                     ref_area_tier: req.tier,
-                    time_period: item
-                        .get("tahun")
-                        .or_else(|| item.get("year"))
-                        .or_else(|| item.get("tanggal"))
-                        .and_then(|v| v.as_str().map(ToOwned::to_owned).or_else(|| Some(v.to_string())))
-                        .unwrap_or_else(|| now_date.clone()),
-                    obs_value: extract_first_number(item),
-                    obs_value_text: None,
+                    time_period: now_date.clone(),
+                    obs_value: extract_first_number(&cleaned),
+                    obs_value_text: Some(format!("json_object_keys={}", map.len())),
                     unit: req.unit.clone(),
                     obs_status: None,
                     rse_pct: None,
@@ -357,43 +403,23 @@ pub async fn ingest_api(
                     ci_upper: None,
                     sample_n: None,
                     reliability_grade: None,
-                    dimensions: json!({ "row_index": idx, "payload": item }),
+                    dimensions: json!({ "top_level_keys": map.keys().collect::<Vec<_>>() }),
                     attributes: json!({ "source_type": "public_api" }),
                 });
             }
+            _ => {}
         }
-        Value::Object(map) => {
-            observations.push(ObservationInput {
-                indicator_id: req.indicator_id.clone(),
-                indicator_name: req.indicator_name.clone(),
-                ref_area_code: req.ref_area_code.clone(),
-                ref_area_tier: req.tier,
-                time_period: now_date.clone(),
-                obs_value: extract_first_number(&cleaned),
-                obs_value_text: Some(format!("json_object_keys={}", map.len())),
-                unit: req.unit.clone(),
-                obs_status: None,
-                rse_pct: None,
-                ci_lower: None,
-                ci_upper: None,
-                sample_n: None,
-                reliability_grade: None,
-                dimensions: json!({ "top_level_keys": map.keys().collect::<Vec<_>>() }),
-                attributes: json!({ "source_type": "public_api" }),
-            });
-        }
-        _ => {}
-    }
-
-    let checks = vec![ValidationCheckInput {
-        gsbpm_phase: "5.3 Review and Validate".into(),
-        epss_indicator_code: Some("20201".into()),
-        rule_name: "api_json_schema_and_pii_strip".into(),
-        passed: !observations.is_empty(),
-        rows_checked: observations.len() as i64,
-        rows_failed: 0,
-        detail: json!({ "http_status": status.as_u16(), "pii_fields_stripped": true }),
-    }];
+        let chks = vec![ValidationCheckInput {
+            gsbpm_phase: "5.3 Review and Validate".into(),
+            epss_indicator_code: Some("20201".into()),
+            rule_name: "api_json_schema_and_pii_strip".into(),
+            passed: !obs.is_empty(),
+            rows_checked: obs.len() as i64,
+            rows_failed: 0,
+            detail: json!({ "http_status": status.as_u16(), "pii_fields_stripped": true }),
+        }];
+        (obs, chks)
+    };
 
     if req.dry_run {
         return Ok(IngestReport {
@@ -661,7 +687,7 @@ pub async fn ingest_mempawah_snapshot(
         }
     }
 
-    let checks = vec![
+    let mut checks = vec![
         ValidationCheckInput {
             gsbpm_phase: "5.3 Review and Validate".into(),
             epss_indicator_code: Some("20201".into()),
@@ -695,6 +721,151 @@ pub async fn ingest_mempawah_snapshot(
             detail: json!({ "source": snapshot_rel }),
         },
     ];
+
+    // Enrich snapshot with official DJPK Kemenkeu SIKD APBD & TKDD (PH-0013D) if archived in repo
+    let djpk_rel = "docs/references/03-kabupaten-kota/61.02-mempawah/opd-dinas/konteks-fiskal-djpk-apbd-mempawah-2020-2026.json";
+    let djpk_path = repo_root.join(djpk_rel);
+    let mut djpk_loaded_rows = 0usize;
+    if djpk_path.is_file() {
+        if let Ok(djpk_bytes) = std::fs::read(&djpk_path) {
+            if let Ok(djpk_json) = serde_json::from_slice::<Value>(&djpk_bytes) {
+                if let Some(series) = djpk_json
+                    .get("summary_series_2020_2026")
+                    .and_then(Value::as_array)
+                {
+                    for row in series {
+                        let year = row.get("year").and_then(Value::as_i64).unwrap_or(0);
+                        if year == 0 {
+                            continue;
+                        }
+                        let period = year.to_string();
+                        let obs_status = if year >= 2026 {
+                            Some("provisional".to_string())
+                        } else {
+                            Some("final".to_string())
+                        };
+                        let ratios = row.get("ratios_pct");
+                        let metrics: [(&str, &str, Option<f64>, &str); 11] = [
+                            ("djpk.apbd.pendapatan_anggaran", "Pagu Pendapatan Daerah APBD (DJPK SIKD)", row.get("pendapatan_anggaran_rp").and_then(Value::as_f64), "rupiah"),
+                            ("djpk.apbd.pendapatan_realisasi", "Realisasi Pendapatan Daerah APBD (DJPK SIKD)", row.get("pendapatan_realisasi_rp").and_then(Value::as_f64), "rupiah"),
+                            ("djpk.apbd.pad_realisasi", "Realisasi PAD Kabupaten Mempawah (DJPK SIKD)", row.get("pad_realisasi_rp").and_then(Value::as_f64), "rupiah"),
+                            ("djpk.apbd.pad_kemandirian_pct", "Rasio Kemandirian PAD terhadap Pendapatan Realisasi", ratios.and_then(|r| r.get("kemandirian_pad_dari_pendapatan_realisasi")).and_then(Value::as_f64), "persen"),
+                            ("djpk.apbd.tkdd_realisasi", "Realisasi Pendapatan Transfer Pusat / TKDD APBD", row.get("tkdd_apbd_realisasi_rp").and_then(Value::as_f64), "rupiah"),
+                            ("djpk.apbd.belanja_anggaran", "Pagu Belanja Daerah APBD (DJPK SIKD)", row.get("belanja_anggaran_rp").and_then(Value::as_f64), "rupiah"),
+                            ("djpk.apbd.belanja_realisasi", "Realisasi Belanja Daerah APBD (DJPK SIKD)", row.get("belanja_realisasi_rp").and_then(Value::as_f64), "rupiah"),
+                            ("djpk.apbd.belanja_pegawai_share_pct", "Porsi Belanja Pegawai terhadap Realisasi Belanja", ratios.and_then(|r| r.get("porsi_belanja_pegawai_dari_belanja_realisasi")).and_then(Value::as_f64), "persen"),
+                            ("djpk.apbd.belanja_modal_realisasi", "Realisasi Belanja Modal Kabupaten Mempawah", row.get("belanja_modal_realisasi_rp").and_then(Value::as_f64), "rupiah"),
+                            ("djpk.apbd.belanja_modal_share_pct", "Porsi Belanja Modal terhadap Realisasi Belanja", ratios.and_then(|r| r.get("porsi_belanja_modal_dari_belanja_realisasi")).and_then(Value::as_f64), "persen"),
+                            ("djpk.tkdd.dana_desa_realisasi", "Realisasi Dana Desa Kabupaten Mempawah (DJPK TKDD)", row.get("dana_desa_realisasi_rp").and_then(Value::as_f64), "rupiah"),
+                        ];
+                        for (ind_id, ind_name, val, unit) in metrics {
+                            if let Some(v) = val {
+                                observations.push(ObservationInput {
+                                    indicator_id: ind_id.into(),
+                                    indicator_name: ind_name.into(),
+                                    ref_area_code: "6104".into(),
+                                    ref_area_tier: GovernanceTier::Kabkot,
+                                    time_period: period.clone(),
+                                    obs_value: Some(v),
+                                    obs_value_text: None,
+                                    unit: unit.into(),
+                                    obs_status: obs_status.clone(),
+                                    rse_pct: None,
+                                    ci_lower: None,
+                                    ci_upper: None,
+                                    sample_n: None,
+                                    reliability_grade: None,
+                                    dimensions: json!({
+                                        "source_system": "djpk_sikd",
+                                        "djpk_code": "14/05",
+                                        "djpk_historical_label": "Kab. Pontianak",
+                                    }),
+                                    attributes: json!({
+                                        "verification": "data-publik",
+                                        "source_ref": djpk_rel,
+                                    }),
+                                });
+                                djpk_loaded_rows += 1;
+                            }
+                        }
+                    }
+                }
+                checks.push(ValidationCheckInput {
+                    gsbpm_phase: "5.2 Classify and Code".into(),
+                    epss_indicator_code: Some("20501".into()),
+                    rule_name: "djpk_sikd_historical_alias_kab_pontianak".into(),
+                    passed: true,
+                    rows_checked: djpk_loaded_rows as i64,
+                    rows_failed: 0,
+                    detail: json!({
+                        "djpk_code": "14/05",
+                        "historical_label": "Kab. Pontianak",
+                        "canonical_geo_id": "geo-6104",
+                        "source": djpk_rel
+                    }),
+                });
+            }
+        }
+    }
+
+    // Enrich GSBPM/EPSS validation_checks with actual 6-OPD Bank Oneda schema profile (PH-0013C)
+    let profile_rel = "docs/references/03-kabupaten-kota/61.02-mempawah/opd-dinas/profil-skema-bank-oneda-6-opd-prioritas.json";
+    let profile_path = repo_root.join(profile_rel);
+    if profile_path.is_file() {
+        if let Ok(prof_bytes) = std::fs::read(&profile_path) {
+            if let Ok(prof_json) = serde_json::from_slice::<Value>(&prof_bytes) {
+                let sampled = prof_json
+                    .pointer("/totals/files_downloaded_ok")
+                    .and_then(Value::as_i64)
+                    .unwrap_or(0);
+                let pii_hits = prof_json
+                    .pointer("/totals/pii_header_hits")
+                    .and_then(Value::as_i64)
+                    .unwrap_or(0);
+                let defects = prof_json
+                    .pointer("/totals/global_defect_counts")
+                    .cloned()
+                    .unwrap_or_else(|| json!({}));
+                let schema_anomalies = defects
+                    .get("double_underscore_column_typo")
+                    .and_then(Value::as_i64)
+                    .unwrap_or(0)
+                    + defects
+                        .get("column_spelling_typo")
+                        .and_then(Value::as_i64)
+                        .unwrap_or(0)
+                    + defects
+                        .get("divergent_geo_column_naming_vs_sdi_template")
+                        .and_then(Value::as_i64)
+                        .unwrap_or(0);
+                checks.push(ValidationCheckInput {
+                    gsbpm_phase: "5.3 Review and Validate".into(),
+                    epss_indicator_code: Some("40103".into()),
+                    rule_name: "ckan_6opd_schema_profile_zero_pii_and_merged".into(),
+                    passed: pii_hits == 0 && sampled > 0,
+                    rows_checked: sampled.max(1),
+                    rows_failed: pii_hits,
+                    detail: json!({
+                        "files_sampled": sampled,
+                        "pii_header_hits": pii_hits,
+                        "source": profile_rel
+                    }),
+                });
+                checks.push(ValidationCheckInput {
+                    gsbpm_phase: "5.2 Classify and Code".into(),
+                    epss_indicator_code: Some("20501".into()),
+                    rule_name: "ckan_6opd_header_standardization_audit".into(),
+                    passed: schema_anomalies == 0,
+                    rows_checked: sampled.max(1),
+                    rows_failed: schema_anomalies,
+                    detail: json!({
+                        "global_defect_counts": defects,
+                        "source": profile_rel
+                    }),
+                });
+            }
+        }
+    }
 
     if dry_run {
         return Ok(IngestReport {
@@ -781,7 +952,7 @@ pub async fn ingest_mempawah_snapshot(
         )
         .await?;
 
-    // Seed baseline cross-entity links (indicator <-> geo <-> OPD <-> EPSS)
+    // Seed baseline cross-entity links (indicator <-> geo <-> OPD <-> EPSS <-> fiscal)
     let baseline_links = [
         ("indicator", "bps.tpt", "measured_for", "geo", "geo-6104", "data-publik"),
         ("indicator", "bps.miskin", "measured_for", "geo", "geo-6104", "data-publik"),
@@ -789,6 +960,9 @@ pub async fn ingest_mempawah_snapshot(
         ("epss", "20302", "evaluated_on_locus", "actor", "kab-6102-bpkad", "dokumen-lokal"),
         ("epss", "20201", "evaluated_on_locus", "actor", "kab-6102-bpkad", "dokumen-lokal"),
         ("epss", "20302", "evaluated_on_locus", "actor", "kab-6102-dpmptsp", "dokumen-lokal"),
+        ("actor", "nat-fiscal-authority", "publishes_fiscal_context", "geo", "geo-6104", "data-publik"),
+        ("indicator", "djpk.apbd.belanja_modal_share_pct", "constrains_budget", "actor", "kab-6102-opd-produsen-data", "data-publik"),
+        ("indicator", "djpk.tkdd.dana_desa_realisasi", "funds_village_programs", "actor", "desa-6102-pemdes", "data-publik"),
     ];
     for (st, sid, rel, tt, tid, ev) in baseline_links {
         let _ = store
@@ -832,6 +1006,20 @@ pub async fn ingest_mempawah_snapshot(
             source_ref: "docs/references/03-kabupaten-kota/61.02-mempawah/snapshot-data/deck-model.json".into(),
         })
         .await?;
+
+    if djpk_loaded_rows > 0 {
+        store
+            .add_expert_context(&ExpertContextInput {
+                indicator_id: Some("djpk.apbd.belanja_modal_share_pct".into()),
+                ref_area_code: Some("6104".into()),
+                time_period: Some("2026".into()),
+                evidence_label: "data-publik".into(),
+                author_role: "Arsitek Sistem BPS Mempawah".into(),
+                summary: "Di SIKD DJPK Kemenkeu, Kab. Mempawah masih berkode 14/05 berlabel historis 'Kab. Pontianak'. Porsi Belanja Modal menyusut tajam dari 23,05% (2024) ke 7,91% (2025) dan pagu 5,12% (2026, provisional per 4 Des 2026), menegaskan tekanan efisiensi fiskal (P7).".into(),
+                source_ref: djpk_rel.to_string(),
+            })
+            .await?;
+    }
 
     let sample_obs_ids: Vec<String> = stats.obs_ids.into_iter().take(5).collect();
     let mut next_actions = vec![
@@ -884,7 +1072,7 @@ fn parse_csv_bytes(
         .flexible(true)
         .from_reader(clean.as_bytes());
 
-    let headers: Vec<String> = rdr
+    let raw_headers: Vec<String> = rdr
         .headers()
         .map_err(|e| SinError::Parse {
             format: "csv".into(),
@@ -894,8 +1082,21 @@ fn parse_csv_bytes(
         .map(|h| h.trim().to_string())
         .collect();
 
+    let mut header_normalizations: Vec<String> = Vec::new();
+    let headers: Vec<String> = raw_headers
+        .iter()
+        .map(|h| {
+            let norm = normalize_bank_oneda_header(h);
+            if !h.is_empty() && norm != *h {
+                header_normalizations.push(format!("{h}->{norm}"));
+            }
+            norm
+        })
+        .collect();
+
     let mut observations = Vec::new();
     let mut rejected = 0usize;
+    let mut ghost_empty_rows = 0i64;
     let mut empty_cells = 0i64;
     let mut total_rows = 0i64;
 
@@ -905,6 +1106,10 @@ fn parse_csv_bytes(
             rejected += 1;
             continue;
         };
+        if rec.iter().all(|v| v.trim().is_empty()) {
+            ghost_empty_rows += 1;
+            continue;
+        }
         let mut dim_map = Map::new();
         let mut time_period = Utc::now().format("%Y").to_string();
         let mut area_code = req.ref_area_code.clone();
@@ -915,6 +1120,9 @@ fn parse_csv_bytes(
                 .get(i)
                 .cloned()
                 .unwrap_or_else(|| format!("col_{i}"));
+            if key.is_empty() {
+                continue;
+            }
             let trimmed = val.trim();
             if trimmed.is_empty() {
                 empty_cells += 1;
@@ -923,9 +1131,30 @@ fn parse_csv_bytes(
             let lower = key.to_ascii_lowercase();
             if lower == "tahun" || lower == "year" || lower == "periode" || lower == "time_period" {
                 time_period = trimmed.to_string();
-            } else if lower == "kode_wilayah" || lower == "iddesa" || lower == "ref_area" {
+            } else if matches!(
+                lower.as_str(),
+                "kode_wilayah"
+                    | "iddesa"
+                    | "ref_area"
+                    | "kode_bps_kabupaten"
+                    | "kode_bps_kecamatan"
+                    | "kode_wilayah_kerja_statistik"
+                    | "kode_wilayah_kerja_statistik_kecamatan"
+            ) {
                 area_code = trimmed.to_string();
-            } else if first_num.is_none() {
+            } else if first_num.is_none()
+                && !matches!(
+                    lower.as_str(),
+                    "kode_provinsi"
+                        | "kode_kemendagri_kabupaten"
+                        | "kode_kemendagri_kecamatan"
+                        | "kode_wilayah_administrasi"
+                        | "kode_wilayah_administrasi_kecamatan"
+                        | "kode_faskes"
+                        | "kode_puskesmas"
+                        | "kode_kbli"
+                )
+            {
                 if let Some(n) = parse_flexible_number(trimmed) {
                     first_num = Some(n);
                 }
@@ -934,7 +1163,7 @@ fn parse_csv_bytes(
         }
 
         if dim_map.is_empty() {
-            rejected += 1;
+            ghost_empty_rows += 1;
             continue;
         }
         observations.push(ObservationInput {
@@ -964,7 +1193,12 @@ fn parse_csv_bytes(
         passed: rejected == 0 && !observations.is_empty(),
         rows_checked: total_rows,
         rows_failed: rejected as i64,
-        detail: json!({ "headers": headers, "empty_cells": empty_cells }),
+        detail: json!({
+            "headers": headers.iter().filter(|h| !h.is_empty()).collect::<Vec<_>>(),
+            "header_normalizations": header_normalizations,
+            "ghost_empty_rows_filtered": ghost_empty_rows,
+            "empty_cells": empty_cells
+        }),
     }];
 
     Ok((
@@ -1375,23 +1609,214 @@ fn extract_first_number(v: &Value) -> Option<f64> {
     }
 }
 
-fn parse_flexible_number(raw: &str) -> Option<f64> {
-    let cleaned = raw
-        .trim()
+/// Normalize recurring Bank Oneda header typos discovered in `PH-0013C`.
+pub fn normalize_bank_oneda_header(raw: &str) -> String {
+    let trimmed = raw.trim();
+    if trimmed.is_empty() {
+        return String::new();
+    }
+    let mut collapsed = trimmed.to_string();
+    while collapsed.contains("__") {
+        collapsed = collapsed.replace("__", "_");
+    }
+    match collapsed.to_ascii_lowercase().as_str() {
+        "relisasi" | "realiasis" => "realisasi".to_string(),
+        _ => collapsed,
+    }
+}
+
+/// Parse Indonesian/international currency & scaled numbers:
+/// `Rp154.472.790.336` -> `154472790336.0`, `856,77 M` -> `856770000000.0`, `1.234,56` -> `1234.56`.
+pub fn parse_flexible_number(raw: &str) -> Option<f64> {
+    let trimmed = raw.trim();
+    if trimmed.is_empty() {
+        return None;
+    }
+    let had_currency = trimmed.starts_with("Rp")
+        || trimmed.starts_with("RP")
+        || trimmed.starts_with("rp")
+        || trimmed.starts_with("IDR");
+    let mut s = trimmed
+        .trim_start_matches("IDR")
+        .trim_start_matches("Rp.")
         .trim_start_matches("Rp")
+        .trim_start_matches("RP")
+        .trim_start_matches("rp")
         .trim_end_matches('%')
-        .replace(' ', "");
+        .trim()
+        .to_string();
+
+    let mut multiplier = 1.0_f64;
+    let upper = s.to_ascii_uppercase();
+    if upper.ends_with(" T") || upper.ends_with('T') {
+        if let Some(stripped) = s.strip_suffix(['T', 't']) {
+            if !stripped.trim().is_empty()
+                && stripped
+                    .trim()
+                    .chars()
+                    .all(|c| c.is_ascii_digit() || matches!(c, '.' | ',' | '-'))
+            {
+                multiplier = 1e12;
+                s = stripped.trim().to_string();
+            }
+        }
+    } else if upper.ends_with(" M") || upper.ends_with('M') {
+        if let Some(stripped) = s.strip_suffix(['M', 'm']) {
+            if !stripped.trim().is_empty()
+                && stripped
+                    .trim()
+                    .chars()
+                    .all(|c| c.is_ascii_digit() || matches!(c, '.' | ',' | '-'))
+            {
+                multiplier = 1e9;
+                s = stripped.trim().to_string();
+            }
+        }
+    } else if upper.ends_with(" JT") {
+        if let Some(stripped) = s.get(..s.len() - 3) {
+            multiplier = 1e6;
+            s = stripped.trim().to_string();
+        }
+    }
+
+    let cleaned = s.replace(' ', "");
     if cleaned.is_empty() {
         return None;
     }
-    if cleaned.contains('.') && cleaned.contains(',') {
-        // Indonesian 1.234,56 -> 1234.56
-        cleaned.replace('.', "").replace(',', ".").parse().ok()
+
+    let parsed: Option<f64> = if cleaned.contains('.') && cleaned.contains(',') {
+        let last_dot = cleaned.rfind('.').unwrap_or(0);
+        let last_comma = cleaned.rfind(',').unwrap_or(0);
+        if last_comma > last_dot {
+            // Indonesian: 1.234.567,89
+            cleaned.replace('.', "").replace(',', ".").parse().ok()
+        } else {
+            // English: 1,234,567.89
+            cleaned.replace(',', "").parse().ok()
+        }
     } else if cleaned.contains(',') && !cleaned.contains('.') {
-        cleaned.replace(',', ".").parse().ok()
+        let comma_count = cleaned.matches(',').count();
+        if comma_count > 1 {
+            cleaned.replace(',', "").parse().ok()
+        } else {
+            cleaned.replace(',', ".").parse().ok()
+        }
+    } else if cleaned.contains('.') {
+        let dot_count = cleaned.matches('.').count();
+        let is_id_thousand = dot_count > 1
+            || (had_currency
+                && cleaned
+                    .rsplit_once('.')
+                    .map(|(_, frac)| frac.len() == 3 && frac.chars().all(|c| c.is_ascii_digit()))
+                    .unwrap_or(false));
+        if is_id_thousand {
+            cleaned.replace('.', "").parse().ok()
+        } else {
+            cleaned.parse().ok()
+        }
     } else {
         cleaned.parse().ok()
+    };
+
+    parsed.map(|v| v * multiplier)
+}
+
+/// Zero-dependency parser for DJPK Kemenkeu SIKD Excel 2003 SpreadsheetML XML (`<Workbook>`).
+pub fn parse_djpk_spreadsheetml(
+    bytes: &[u8],
+    source_url: &str,
+    indicator_prefix: &str,
+    indicator_name: &str,
+    ref_area_code: &str,
+    tier: GovernanceTier,
+    unit: &str,
+) -> Vec<ObservationInput> {
+    let text = String::from_utf8_lossy(bytes);
+    let year = source_url
+        .split("tahun=")
+        .nth(1)
+        .and_then(|rest| rest.get(0..4))
+        .filter(|y| y.chars().all(|c| c.is_ascii_digit()))
+        .map(ToOwned::to_owned)
+        .unwrap_or_else(|| Utc::now().format("%Y").to_string());
+
+    let mut rows: Vec<Vec<String>> = Vec::new();
+    let mut rest = text.as_ref();
+    while let Some(r_start) = rest.find("<Row>") {
+        let after_row = &rest[r_start + 5..];
+        let Some(r_end) = after_row.find("</Row>") else {
+            break;
+        };
+        let row_body = &after_row[..r_end];
+        let mut cells = Vec::new();
+        let mut c_rest = row_body;
+        while let Some(d_start) = c_rest.find("<Data") {
+            let after_d = &c_rest[d_start..];
+            let Some(gt) = after_d.find('>') else {
+                break;
+            };
+            let content_start = &after_d[gt + 1..];
+            let Some(d_end) = content_start.find("</Data>") else {
+                break;
+            };
+            let cell_val = content_start[..d_end]
+                .replace("&amp;", "&")
+                .replace("&lt;", "<")
+                .replace("&gt;", ">");
+            cells.push(cell_val);
+            c_rest = &content_start[d_end + 7..];
+        }
+        if !cells.is_empty() {
+            rows.push(cells);
+        }
+        rest = &after_row[r_end + 6..];
     }
+
+    let mut observations = Vec::new();
+    let mut prev_sig: Option<(String, Option<f64>, Option<f64>)> = None;
+    for row in rows.into_iter().skip(1) {
+        let account = row.first().map(|s| s.trim()).unwrap_or("");
+        if account.is_empty() {
+            continue;
+        }
+        let anggaran = row.get(1).and_then(|s| parse_flexible_number(s));
+        let realisasi = row.get(2).and_then(|s| parse_flexible_number(s));
+        let persen = row.get(3).and_then(|s| parse_flexible_number(s));
+        let sig = (account.to_string(), anggaran, realisasi);
+        if prev_sig.as_ref() == Some(&sig) {
+            continue;
+        }
+        prev_sig = Some(sig);
+
+        observations.push(ObservationInput {
+            indicator_id: format!("{}.{}", indicator_prefix, slug_simple(account)),
+            indicator_name: format!("{indicator_name} — {account}"),
+            ref_area_code: ref_area_code.to_string(),
+            ref_area_tier: tier,
+            time_period: year.clone(),
+            obs_value: realisasi.or(anggaran),
+            obs_value_text: None,
+            unit: unit.to_string(),
+            obs_status: Some(if year.as_str() >= "2026" {
+                "provisional".into()
+            } else {
+                "final".into()
+            }),
+            rse_pct: None,
+            ci_lower: None,
+            ci_upper: None,
+            sample_n: None,
+            reliability_grade: None,
+            dimensions: json!({
+                "account": account,
+                "anggaran_rp": anggaran,
+                "realisasi_rp": realisasi,
+                "persen_realisasi": persen,
+            }),
+            attributes: json!({ "source_format": "djpk_spreadsheetml_xml" }),
+        });
+    }
+    observations
 }
 
 fn slug_simple(s: &str) -> String {
