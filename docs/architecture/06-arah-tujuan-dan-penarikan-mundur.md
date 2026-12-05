@@ -14,7 +14,7 @@ Dokumen ini menjawab dua pertanyaan arsitek (BPS Mempawah, koordinator pembinaan
 1. **Rantai sebab belum diuji.** Repo mengandaikan insight → kepercayaan OPD → perbaikan proses → IPS naik. Tidak ada bukti di repo bahwa satu OPD pun sudah membaca keluarannya.
 2. **Jalur pintas ke IPS ada dan tidak butuh mesin insight.** Dari 10 indikator EPSS bernilai 1, lima akar masalahnya adalah dokumen atau proses yang belum ada (bukan analitik). Itu pekerjaan pembinaan langsung.
 3. **Sepuluh indikator terlemah belum cukup sendirian untuk mencapai target 2028** bila IPS adalah rata-rata sederhana (hipotesis, perhitungan di 3.2c dengan skor terbaru 2,90). Rumus resmi belum ada di repo.
-4. **Rasio infrastruktur terhadap pengguna timpang.** Repo memuat `21` guard, `136` diagram, dan `4` slice kode, tetapi nol catatan pemakaian oleh OPD atau pimpinan.
+4. **Rasio infrastruktur terhadap pengguna timpang.** Repo memuat `21` guard, `136` diagram, dan `6` slice kode, tetapi nol catatan pemakaian oleh OPD atau pimpinan.
 5. **Dua tujuan bercampur dalam satu rumus.** Nilai bagi pengambil keputusan dan kenaikan IPS bisa berbenturan. Perlu aturan mana yang menang.
 
 Keputusan yang dikunci hari ini ada di bagian 2. Penarikan mundur di bagian 5, dan 30 hari pertama di bagian 7.
@@ -62,7 +62,7 @@ Implikasinya: lima indikator bisa dikejar tahun depan dengan templat tanpa menun
 
 Artinya, bila asumsi kasar ini mendekati kenyataan, memperbaiki 10 indikator terlemah menyumbang bagian terbesar (30 dari sekitar 40,7 poin bila semuanya naik ke 4) tetapi **belum cukup sendirian**, dan daftar 10 indikator itu sendiri perlu diperbarui dengan hasil final. Pada agregasi berjenjang angkanya bisa bergeser ke dua arah. Rumus sebenarnya diperoleh dulu dari petunjuk teknis EPSS sebelum strategi 2028 dikunci (`PH-0019R`).
 
-**d. Timpang antara infrastruktur dan pengguna.** Repo terdaftar `21` guard, `136` diagram, dan `4` slice kode. Itu berguna karena membuat klaim bisa diaudit, tetapi nilai bagi pimpinan dan OPD belum terbukti. Aturan koreksi: **setiap tambahan guard, diagram, atau slice setelah ini harus punya pemakai bernama (peran) dan tanggal pakai**.
+**d. Timpang antara infrastruktur dan pengguna.** Repo terdaftar `21` guard, `136` diagram, dan `6` slice kode. Itu berguna karena membuat klaim bisa diaudit, tetapi nilai bagi pimpinan dan OPD belum terbukti. Aturan koreksi: **setiap tambahan guard, diagram, atau slice setelah ini harus punya pemakai bernama (peran) dan tanggal pakai**.
 
 **e. Hirarki tujuan yang jelas (bukan mencampur tujuan akhir dan efek samping).** Selaras dengan kompas utama repositori ([`README.md`](../../README.md)):
 - **Tujuan puncak (akhir):** kesejahteraan masyarakat yang benar-benar terasa di tingkat mikro melalui program dan anggaran pemerintah daerah yang tepat sasaran. Angka makro RPJMD serta skor EPSS/TPSS hanyalah **cermin dan efek samping terukur**, bukan tujuan akhir itu sendiri.

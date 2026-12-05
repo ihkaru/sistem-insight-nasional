@@ -5,8 +5,8 @@
   "source_policy": "Single Source of Truth terstruktur untuk sin-core, sin-cli (Agent-Ready CLI), dan sin-server (laravel/rust-framework); diselaraskan dengan docs/roadmap/phases/*.md dan kalender-tenggat.json.",
   "summary": {
     "total_items": 103,
-    "done": 30,
-    "todo": 65,
+    "done": 32,
+    "todo": 63,
     "deferred": 8,
     "by_executor": {
       "human_only": 22,
@@ -1698,7 +1698,7 @@
       "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
       "executor": "agent_only",
       "executor_label": "AGENT - Cepat",
-      "status": "todo",
+      "status": "done",
       "on_demand": false,
       "priority_tier": "P1-segera",
       "human_roles": [],
@@ -1722,7 +1722,7 @@
       "title": "Bangun slice `target-trajectory-tracker`",
       "description": "Bangun slice `target-trajectory-tracker`: untuk tiap indikator RPJMD, hitung selisih nilai terakhir terhadap target tahun berjalan, kenaikan per tahun yang dibutuhkan hingga 2029/2030, dan sandingkan secara deskriptif dengan tren kapasitas fiskal (`PH-0013D`, `P7` efisiensi anggaran). Hanya deskriptif, tanpa klaim sebab (`RISK-07`, `RISK-15`, `RISK-19`). Tunggangan: LKPJ/EPPD dan rapat evaluasi RPJMD.",
       "next_actions": [
-        "Bangun pelacak lintasan target RPJMD berdampingan konteks fiskal deskriptif (tanpa klaim sebab)"
+        "Jalankan `bun run trajectory:report` setiap kali snapshot BPS/OPD diperbarui menjelang RKPD 2027 (<=14 Feb) & LPPD/LKPJ (<=31 Mar)"
       ]
     },
     {
@@ -1773,7 +1773,7 @@
       "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
       "executor": "agent_only",
       "executor_label": "AGENT - Cepat",
-      "status": "todo",
+      "status": "done",
       "on_demand": false,
       "priority_tier": "P1-segera",
       "human_roles": [],
@@ -1794,7 +1794,7 @@
       "title": "Bangun gerbang kesiapan rilis data OPD",
       "description": "Bangun gerbang kesiapan rilis data OPD: kartu data, label keandalan A/B/C (aturan ditetapkan bersama ahli sampling BPS), daftar pertanyaan sulit beserta jawabannya, dan kebijakan revisi. Menjawab kecemasan rilis (`RISK-17`) dan menyuplai bukti EPSS. Tunggangan: pembinaan PSS/EPSS dan Forum SDI.",
       "next_actions": [
-        "Rancang templat gerbang kesiapan rilis (kartu data, label A/B/C, FAQ sulit, kebijakan revisi) untuk pilot 2 OPD"
+        "Gunakan `bun run release:gate -- --file <berkas.csv> --opd <OPD>` bersama Walidata Diskominfo sebelum rilis dataset ke Bank Oneda (EPSS 40103)"
       ]
     },
     {

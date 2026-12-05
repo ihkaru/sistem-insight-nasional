@@ -70,7 +70,7 @@
       "unique-id": "sys-slice-bun-generator",
       "node-type": "service",
       "name": "Slice Generator Bun TypeScript",
-      "description": "Kumpulan slice deterministik (insight-deck, indicator-dossier, tpid-weekly-brief) untuk membangun berkas statis presentasi dan lembar bahan."
+      "description": "Kumpulan slice deterministik (insight-deck, indicator-dossier, tpid-weekly-brief, opd-release-gate, target-trajectory-tracker) untuk membangun berkas statis presentasi, kartu kesiapan rilis OPD, pelacak lintasan 26 RPJMD, dan lembar bahan."
     },
     {
       "unique-id": "sys-statistical-guardrails",

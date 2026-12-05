@@ -31,7 +31,10 @@
     "deck:model": "bun run src/features/insight-deck/cli.ts model",
     "deck:check": "bun run src/features/insight-deck/cli.ts check",
     "deck:build": "bun run src/features/insight-deck/render/cli.ts build",
-    "deck:html-check": "bun run src/features/insight-deck/render/cli.ts check"
+    "deck:html-check": "bun run src/features/insight-deck/render/cli.ts check",
+    "release:gate": "bun run src/features/opd-release-gate/cli.ts",
+    "trajectory:report": "bun run src/features/target-trajectory-tracker/cli.ts report",
+    "trajectory:check": "bun run src/features/target-trajectory-tracker/cli.ts check"
   },
   "devDependencies": {
     "@finos/calm-cli": "^1.74.4",
