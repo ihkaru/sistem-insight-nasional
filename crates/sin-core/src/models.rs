@@ -526,6 +526,98 @@ pub struct DeckReactionRecord {
     pub created_at: String,
 }
 
+/// Per-source last_update watermark input used by incremental change detection across BPS, CKAN, DSSD, DJPK, YouTube, and repo docs.
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+pub struct SourceWatermarkInput {
+    pub source_key: String,
+    pub source_family: String,
+    pub source_name: String,
+    pub source_uri: String,
+    pub collector_entity_id: String,
+    pub tier: GovernanceTier,
+    pub check_method: String,
+    pub upstream_last_modified: Option<String>,
+    pub upstream_etag: Option<String>,
+    pub content_sha256: Option<String>,
+    pub latest_data_period: Option<String>,
+    pub records_count: i64,
+    pub check_status: String,
+    pub changed: bool,
+    pub ingested: bool,
+    pub last_error: Option<String>,
+    pub metadata: Value,
+}
+
+/// Persisted per-source watermark & freshness state (`source_watermarks` table #16).
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+pub struct SourceWatermarkRecord {
+    pub source_key: String,
+    pub source_family: String,
+    pub source_name: String,
+    pub source_uri: String,
+    pub collector_entity_id: String,
+    pub tier: String,
+    pub check_method: String,
+    pub upstream_last_modified: Option<String>,
+    pub upstream_etag: Option<String>,
+    pub content_sha256: Option<String>,
+    pub latest_data_period: Option<String>,
+    pub records_count: i64,
+    pub check_status: String,
+    pub last_checked_at: String,
+    pub last_changed_at: Option<String>,
+    pub last_ingested_at: Option<String>,
+    pub last_error: Option<String>,
+    pub metadata: Value,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+pub struct SourceFamilySummary {
+    pub source_family: String,
+    pub total_sources: i64,
+    pub updated_count: i64,
+    pub unchanged_count: i64,
+    pub error_count: i64,
+    pub skipped_pii_count: i64,
+    pub total_records: i64,
+    pub max_upstream_last_modified: Option<String>,
+    pub latest_checked_at: Option<String>,
+    pub latest_ingested_at: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+pub struct SourcesFreshnessReport {
+    pub schema_version: String,
+    pub total_sources: i64,
+    pub families: Vec<SourceFamilySummary>,
+    pub sources: Vec<SourceWatermarkRecord>,
+    pub next_actions: Vec<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+pub struct SourceCheckItem {
+    pub source_family: String,
+    pub source_key: String,
+    pub check_method: String,
+    pub status: String,
+    pub upstream_last_modified: Option<String>,
+    pub stored_last_modified: Option<String>,
+    pub needs_ingest: bool,
+    pub items_checked: usize,
+    pub items_needing_update: usize,
+    pub detail: Value,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+pub struct SourcesCheckReport {
+    pub schema_version: String,
+    pub checked_at: String,
+    pub total_families_checked: usize,
+    pub families_needing_update: usize,
+    pub checks: Vec<SourceCheckItem>,
+    pub next_actions: Vec<String>,
+}
+
 /// Deterministically normalize a JSON value with recursively sorted object keys
 /// so identical dimension sets always produce the exact same `series_key` hash.
 fn canonicalize_json(val: &Value) -> Value {
@@ -570,11 +662,18 @@ pub fn canonical_series_key(
 
 const FORBIDDEN_PII_KEYS: &[&str] = &[
     "nik",
+    "no_ktp",
     "no_kk",
+    "nokk",
     "nama_kk",
     "nama_lengkap",
+    "nama_penduduk",
+    "nama_kepala_keluarga",
     "nama_usaha_bang",
     "alamat_rinci",
+    "alamat_lengkap",
+    "no_hp",
+    "no_telepon",
     "created_by_user",
     "verifikasi_by_user",
 ];

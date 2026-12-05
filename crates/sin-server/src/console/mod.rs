@@ -25,20 +25,27 @@ fn schedule(schedule: &mut Schedule) {
         .on_queue("ingest")
         .daily_at("01:15");
 
-    // 3. Daily live Bank Oneda CKAN 23-OPD freshness & EPSS 20302 check (02:15 UTC = 09:15 WIB)
+    // 3. Daily DSSD SIPD e-Walidata 6102 bulk catalog sync (01:30 UTC = 08:30 WIB, idempotent)
     schedule
-        .job(IngestSourceJob::ckan_sync())
+        .job(IngestSourceJob::dssd())
+        .on_queue("ingest")
+        .daily_at("01:30");
+
+    // 4. Daily incremental Bank Oneda CKAN 426-dataset / 23-OPD row sync (02:15 UTC = 09:15 WIB; skips unchanged via source_watermarks!)
+    schedule
+        .job(IngestSourceJob::ckan_sync_mode("latest"))
         .on_queue("ingest")
         .daily_at("02:15");
 
-    // 4. Weekly live DJPK Kemenkeu SIKD APBD & TKDD sync for current fiscal year (Mondays 03:30 UTC = 10:30 WIB)
+    // 5. Weekly live DJPK Kemenkeu SIKD APBD & TKDD sync for current fiscal year (Mondays 03:30 UTC = 10:30 WIB)
     let current_year = chrono::Utc::now().year();
     schedule
         .job(IngestSourceJob::djpk_sync(current_year))
         .on_queue("ingest")
         .cron("30 3 * * 1");
 
-    // 5. Weekly live BPS WebAPI 6100/6104 strategic sync (Tuesdays 04:45 UTC = 11:45 WIB, when BPS_WEBAPI_KEY is configured)
+    // 6. Weekly live BPS WebAPI 6100/6104 strategic sync (Tuesdays 04:45 UTC = 11:45 WIB)
+    // 7. Weekly incremental BPS 6104 full catalog sync (Sundays 05:30 UTC = 12:30 WIB; skips unchanged via bps last_update!)
     if std::env::var("BPS_WEBAPI_KEY")
         .map(|k| !k.trim().is_empty())
         .unwrap_or(false)
@@ -47,6 +54,10 @@ fn schedule(schedule: &mut Schedule) {
             .job(IngestSourceJob::bps_sync())
             .on_queue("ingest")
             .cron("45 4 * * 2");
+        schedule
+            .job(IngestSourceJob::bps_sync_scope("6104:2020:2026"))
+            .on_queue("ingest")
+            .cron("30 5 * * 0");
     }
 }
 
@@ -176,7 +187,98 @@ async fn sin_quality(console: &mut Console, runtime: Inject<SinRuntime>) -> lara
     Ok(())
 }
 
-/// Run persistent PostgreSQL 16 health & 14-point NO-DUMMY sanity audit from container CLI / Coolify shell.
+/// Run synchronous DSSD SIPD e-Walidata 6102 bulk ingestion from container CLI / Coolify shell.
+#[command("sin:ingest-dssd")]
+async fn sin_ingest_dssd(
+    console: &mut Console,
+    runtime: Inject<SinRuntime>,
+) -> laravel::Result<()> {
+    let report = IngestSourceJob::dssd().execute(&runtime).await?;
+    console.line(format!(
+        "DSSD 6102 ingested: {} observasi (inserted={}, revised={}, unchanged={}, sha256={})",
+        report.observations_parsed,
+        report.observations_inserted,
+        report.observations_revised,
+        report.observations_unchanged,
+        report.sha256
+    ));
+    Ok(())
+}
+
+/// Run live Bank Oneda CKAN incremental row sync (all 426 datasets latest tabular resource, watermark-checked).
+#[command("sin:sync-ckan-rows")]
+async fn sin_sync_ckan_rows(
+    console: &mut Console,
+    runtime: Inject<SinRuntime>,
+) -> laravel::Result<()> {
+    let report = IngestSourceJob::ckan_sync_mode("latest")
+        .execute(&runtime)
+        .await?;
+    console.line(format!(
+        "CKAN rows synced: {} observasi (inserted={}, revised={}, unchanged={})",
+        report.observations_parsed,
+        report.observations_inserted,
+        report.observations_revised,
+        report.observations_unchanged
+    ));
+    Ok(())
+}
+
+/// Run live incremental BPS WebAPI 6104 full catalog sync (watermark-checked via `last_update`).
+#[command("sin:sync-bps-bulk")]
+async fn sin_sync_bps_bulk(
+    console: &mut Console,
+    runtime: Inject<SinRuntime>,
+) -> laravel::Result<()> {
+    let report = IngestSourceJob::bps_sync_scope("6104:2020:2026")
+        .execute(&runtime)
+        .await?;
+    console.line(format!(
+        "BPS 6104 bulk synced: {} observasi (inserted={}, revised={}, unchanged={})",
+        report.observations_parsed,
+        report.observations_inserted,
+        report.observations_revised,
+        report.observations_unchanged
+    ));
+    Ok(())
+}
+
+/// Lightweight per-source last_update probe across DSSD, CKAN, DJPK, BPS, and snapshot.
+#[command("sin:sources-check")]
+async fn sin_sources_check(
+    console: &mut Console,
+    runtime: Inject<SinRuntime>,
+) -> laravel::Result<()> {
+    let store = runtime.store().await.ok();
+    let bps_key = std::env::var("BPS_WEBAPI_KEY").ok();
+    let rep = sin_core::check_sources_last_update(
+        store,
+        &runtime.repo_root,
+        "all",
+        bps_key.as_deref(),
+    )
+    .await
+    .map_err(map_sin_error)?;
+    console.line(format!(
+        "Sources checked: {} | Perlu update: {}",
+        rep.total_families_checked, rep.families_needing_update
+    ));
+    for c in rep.checks {
+        console.line(format!(
+            "  - [{}] {} ({}) upstream={:?} stored={:?} delta={}/{}",
+            c.status,
+            c.source_family,
+            c.check_method,
+            c.upstream_last_modified,
+            c.stored_last_modified,
+            c.items_needing_update,
+            c.items_checked
+        ));
+    }
+    Ok(())
+}
+
+/// Run persistent PostgreSQL 16 health & 15-point NO-DUMMY sanity audit from container CLI / Coolify shell.
 #[command("sin:db-sanity")]
 async fn sin_db_sanity(
     console: &mut Console,

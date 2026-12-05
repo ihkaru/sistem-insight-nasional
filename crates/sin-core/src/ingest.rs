@@ -1,6 +1,7 @@
+use std::io::Cursor;
 use std::path::Path;
 
-use calamine::{Data, Reader, open_workbook_auto};
+use calamine::{Data, Reader, open_workbook_auto, open_workbook_auto_from_rs};
 use chrono::Utc;
 use lopdf::Document as PdfDocument;
 use schemars::JsonSchema;
@@ -11,8 +12,8 @@ use sha2::{Digest, Sha256};
 use crate::error::{SinError, SinResult};
 use crate::models::{
     DataClassification, DocumentChunkInput, EntityLinkInput, ExpertContextInput, GovernanceTier,
-    KnowledgeDocumentInput, ObservationInput, SourceFormat, StatisticalActivityInput,
-    ValidationCheckInput, assert_no_bnba_or_secret,
+    KnowledgeDocumentInput, ObservationInput, SourceFormat, SourceWatermarkInput,
+    StatisticalActivityInput, ValidationCheckInput, assert_no_bnba_or_secret,
 };
 use crate::store::CentralStore;
 
@@ -1578,6 +1579,37 @@ pub async fn ingest_mempawah_snapshot(
         }
     }
 
+    let _ = store
+        .upsert_source_watermark(&SourceWatermarkInput {
+            source_key: "snapshot:mempawah-makro-sektoral".into(),
+            source_family: "repo_snapshot".into(),
+            source_name: "Snapshot Indikator Strategis, Fiskal DJPK, & Profil 67 Desa Mempawah"
+                .into(),
+            source_uri: snapshot_rel.to_string(),
+            collector_entity_id: "kab-6102-bps".into(),
+            tier: GovernanceTier::Kabkot,
+            check_method: "file_sha256".into(),
+            upstream_last_modified: Some(artifact.collected_at.clone()),
+            upstream_etag: None,
+            content_sha256: Some(sha256.clone()),
+            latest_data_period: Some("2026".into()),
+            records_count: observations.len() as i64,
+            check_status: if stats.inserted > 0 || stats.revised > 0 {
+                "updated".into()
+            } else {
+                "unchanged".into()
+            },
+            changed: stats.inserted > 0 || stats.revised > 0,
+            ingested: true,
+            last_error: None,
+            metadata: json!({
+                "inserted": stats.inserted,
+                "revised": stats.revised,
+                "unchanged": stats.unchanged
+            }),
+        })
+        .await;
+
     let sample_obs_ids: Vec<String> = stats.obs_ids.into_iter().take(5).collect();
     let mut next_actions = vec![
         "Query data berpasangan konteks: sin query --indicator bps.lpe --area 6104 --json".into(),
@@ -1913,6 +1945,39 @@ pub async fn ingest_core_documents(
             "chunks_stored": total_chunks,
         }),
     }];
+
+    if let Some(st) = store {
+        let _ = st
+            .upsert_source_watermark(&SourceWatermarkInput {
+                source_key: "docs:core-manifest".into(),
+                source_family: "repo_docs".into(),
+                source_name: "Manifest Dokumen Regulasi, EPSS, & Transkrip Video (FTS GIN)".into(),
+                source_uri: "manifest://core-documents".into(),
+                collector_entity_id: "kab-6102-bps".into(),
+                tier: GovernanceTier::Kabkot,
+                check_method: "manifest_sha256".into(),
+                upstream_last_modified: Some(Utc::now().format("%Y-%m-%d").to_string()),
+                upstream_etag: None,
+                content_sha256: Some(batch_sha.clone()),
+                latest_data_period: Some("2026".into()),
+                records_count: total_chunks as i64,
+                check_status: if total_inserted > 0 || total_revised > 0 {
+                    "updated".into()
+                } else {
+                    "unchanged".into()
+                },
+                changed: total_inserted > 0 || total_revised > 0,
+                ingested: true,
+                last_error: None,
+                metadata: json!({
+                    "files_processed": files_processed,
+                    "files_missing": files_missing,
+                    "documents_stored": total_docs,
+                    "chunks_stored": total_chunks
+                }),
+            })
+            .await;
+    }
 
     Ok(IngestReport {
         dry_run,
@@ -2718,4 +2783,759 @@ fn slug_simple(s: &str) -> String {
         })
         .collect();
     out.trim_matches('_').to_string()
+}
+
+pub const DEFAULT_DSSD_CATALOG_REL: &str =
+    "docs/references/03-kabupaten-kota/61.02-mempawah/walidata-kabkot/dssd-sipd-ewalidata-6102-catalog.json";
+
+/// Bulk ingestor for official Kemendagri SIPD-RI e-Walidata DSSD (`6102` Kabupaten Mempawah) catalog.
+/// Ingests all filled indicator-year cells (3,087 indicators / 14,309 cells across 50 urusan) into
+/// `observations`, seeds all 50 `sipd_urusan_dssd` codelists, and records `lastupdate` in `source_watermarks`.
+pub async fn ingest_dssd_catalog(
+    store: Option<&CentralStore>,
+    repo_root: &Path,
+    include_zeros: bool,
+    dry_run: bool,
+) -> SinResult<IngestReport> {
+    let full_path = repo_root.join(DEFAULT_DSSD_CATALOG_REL);
+    if !full_path.is_file() {
+        return Err(SinError::NotFound(format!(
+            "berkas katalog DSSD SIPD tidak ditemukan: `{DEFAULT_DSSD_CATALOG_REL}`"
+        )));
+    }
+    let bytes = std::fs::read(&full_path)?;
+    let sha256 = sha256_bytes(&bytes);
+    let byte_size = bytes.len() as i64;
+    let payload: Value = serde_json::from_slice(&bytes)?;
+
+    let verified_date = payload
+        .get("verified_date")
+        .and_then(Value::as_str)
+        .unwrap_or("2026-12-05")
+        .to_string();
+    let total_catalog_indicators = payload
+        .get("total_indicators")
+        .and_then(Value::as_u64)
+        .unwrap_or(0);
+
+    let mut urusan_entries: Vec<(String, String)> = Vec::new();
+    if let Some(u_map) = payload.get("urusan_lookup").and_then(Value::as_object) {
+        for (code, label_val) in u_map {
+            let label = label_val.as_str().unwrap_or(code).trim().to_string();
+            if !code.trim().is_empty() && !label.is_empty() {
+                urusan_entries.push((code.trim().to_string(), label));
+            }
+        }
+    }
+
+    let mut observations: Vec<ObservationInput> = Vec::new();
+    let mut indicators_with_values = 0usize;
+    let mut nonzero_cells = 0usize;
+    let mut zero_cells_skipped = 0usize;
+    let mut max_lastupdate: Option<String> = None;
+    let mut max_year: Option<String> = None;
+
+    if let Some(arr) = payload.get("indicators").and_then(Value::as_array) {
+        for item in arr {
+            let Some(kode) = item.get("kode").and_then(Value::as_str).map(str::trim) else {
+                continue;
+            };
+            if kode.is_empty() {
+                continue;
+            }
+            let dssd_id = item
+                .get("id")
+                .and_then(|v| v.as_str().map(ToOwned::to_owned).or_else(|| Some(v.to_string())))
+                .unwrap_or_default();
+            let urai = item
+                .get("urai")
+                .and_then(Value::as_str)
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
+                .unwrap_or(kode);
+            let satuan = item
+                .get("satuan")
+                .and_then(Value::as_str)
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
+                .unwrap_or("unit");
+            let defops = item
+                .get("defops")
+                .and_then(Value::as_str)
+                .unwrap_or("")
+                .trim();
+            let lastupdate = item
+                .get("lastupdate")
+                .and_then(Value::as_str)
+                .map(str::trim)
+                .filter(|s| !s.is_empty());
+            if let Some(lu) = lastupdate
+                && max_lastupdate.as_deref().map(|cur| lu > cur).unwrap_or(true)
+            {
+                max_lastupdate = Some(lu.to_string());
+            }
+
+            let urusan: Vec<String> = item
+                .get("urusan")
+                .and_then(Value::as_array)
+                .map(|a| {
+                    a.iter()
+                        .filter_map(Value::as_str)
+                        .map(|s| s.trim().to_string())
+                        .collect()
+                })
+                .unwrap_or_default();
+            let kelompok: Vec<String> = item
+                .get("kelompok")
+                .and_then(Value::as_array)
+                .map(|a| {
+                    a.iter()
+                        .filter_map(Value::as_str)
+                        .map(|s| s.trim().to_string())
+                        .collect()
+                })
+                .unwrap_or_default();
+            let tags: Vec<String> = item
+                .get("tag")
+                .and_then(Value::as_array)
+                .map(|a| {
+                    a.iter()
+                        .filter_map(Value::as_str)
+                        .map(|s| s.trim().to_string())
+                        .collect()
+                })
+                .unwrap_or_default();
+            let subkeg_count = item
+                .get("subkegiatan_codes")
+                .and_then(Value::as_array)
+                .map(|a| a.len())
+                .unwrap_or(0);
+
+            let Some(vals) = item.get("values").and_then(Value::as_object) else {
+                continue;
+            };
+            if vals.is_empty() {
+                continue;
+            }
+            indicators_with_values += 1;
+
+            let indicator_id = format!("dssd.{kode}");
+            for (yr, raw_val) in vals {
+                let yr_clean = yr.trim();
+                if yr_clean.is_empty() {
+                    continue;
+                }
+                let raw_str = raw_val
+                    .as_str()
+                    .map(|s| s.trim().to_string())
+                    .unwrap_or_else(|| raw_val.to_string());
+                if raw_str.is_empty() || raw_str.eq_ignore_ascii_case("null") {
+                    continue;
+                }
+                let parsed_num = parse_flexible_number(&raw_str);
+                let is_zero = parsed_num.map(|n| n.abs() < 1e-12).unwrap_or(false);
+                if is_zero && !include_zeros {
+                    zero_cells_skipped += 1;
+                    continue;
+                }
+                if !is_zero && parsed_num.is_some() {
+                    nonzero_cells += 1;
+                }
+                if max_year.as_deref().map(|cur| yr_clean > cur).unwrap_or(true) {
+                    max_year = Some(yr_clean.to_string());
+                }
+
+                observations.push(ObservationInput {
+                    indicator_id: indicator_id.clone(),
+                    indicator_name: urai.to_string(),
+                    ref_area_code: "6104".into(),
+                    ref_area_tier: GovernanceTier::Kabkot,
+                    time_period: yr_clean.to_string(),
+                    obs_value: parsed_num,
+                    obs_value_text: if parsed_num.is_none() {
+                        Some(raw_str)
+                    } else {
+                        None
+                    },
+                    unit: satuan.to_string(),
+                    obs_status: Some(if yr_clean >= "2026" {
+                        "provisional".into()
+                    } else {
+                        "final".into()
+                    }),
+                    rse_pct: None,
+                    ci_lower: None,
+                    ci_upper: None,
+                    sample_n: None,
+                    reliability_grade: None,
+                    dimensions: json!({
+                        "dssd_id": dssd_id,
+                        "dssd_kode": kode,
+                        "urusan_primary": urusan.first().cloned().unwrap_or_default(),
+                        "is_zero": is_zero
+                    }),
+                    attributes: json!({
+                        "source_system": "dssd_sipd_ewalidata_6102",
+                        "verification": "data-publik",
+                        "urusan": urusan,
+                        "kelompok": kelompok,
+                        "tags": tags,
+                        "subkegiatan_count": subkeg_count,
+                        "defops": defops.chars().take(280).collect::<String>(),
+                        "lastupdate": lastupdate.unwrap_or(&verified_date),
+                    }),
+                });
+            }
+        }
+    }
+
+    let checks = vec![ValidationCheckInput {
+        gsbpm_phase: "5.2 Classify and Code".into(),
+        epss_indicator_code: Some("20501".into()),
+        rule_name: "dssd_sipd_6102_bulk_catalog_ingest".into(),
+        passed: !observations.is_empty() && nonzero_cells > 0,
+        rows_checked: observations.len() as i64,
+        rows_failed: 0,
+        detail: json!({
+            "total_catalog_indicators": total_catalog_indicators,
+            "indicators_with_values": indicators_with_values,
+            "nonzero_cells": nonzero_cells,
+            "zero_cells_skipped": zero_cells_skipped,
+            "urusan_codelists": urusan_entries.len(),
+            "max_lastupdate": max_lastupdate,
+            "max_year": max_year,
+        }),
+    }];
+
+    if dry_run {
+        return Ok(IngestReport {
+            dry_run: true,
+            source_format: "dssd_sipd_json".into(),
+            source_uri: DEFAULT_DSSD_CATALOG_REL.into(),
+            sha256,
+            byte_size,
+            collector_entity_id: "kab-6102-walidata".into(),
+            tier: GovernanceTier::Kabkot.as_str().to_string(),
+            artifact_id: None,
+            run_id: None,
+            observations_parsed: observations.len(),
+            observations_inserted: 0,
+            observations_revised: 0,
+            observations_unchanged: 0,
+            observations_rejected: zero_cells_skipped,
+            documents_stored: 0,
+            chunks_stored: 0,
+            sample_obs_ids: Vec::new(),
+            validation_checks: checks,
+            next_actions: vec![
+                "Jalankan tanpa `--dry-run` untuk memasukkan seluruh observasi DSSD SIPD 6102 ke PostgreSQL 16".into(),
+            ],
+        });
+    }
+
+    let store = store.ok_or_else(|| {
+        SinError::Validation(
+            "koneksi PostgreSQL wajib tersedia saat menulis tanpa `--dry-run` (setel DATABASE_URL=postgres://...)".into(),
+        )
+    })?;
+    store.seed_actors_from_registry(repo_root).await?;
+
+    // Seed all 50 SIPD urusan lookup entries into codelists
+    for (code, label) in &urusan_entries {
+        let _ = store
+            .upsert_codelist_entry(
+                "sipd_urusan_dssd",
+                code,
+                label,
+                None,
+                Some("2020-01-01"),
+                None,
+            )
+            .await;
+    }
+
+    store
+        .upsert_activity(&StatisticalActivityInput {
+            activity_id: "act-dssd-sipd-6102-bulk".into(),
+            name: "Bulk Ingest Katalog DSSD SIPD e-Walidata Kab. Mempawah (6102)".into(),
+            collector_entity_id: "kab-6102-walidata".into(),
+            tier: GovernanceTier::Kabkot,
+            romantik_code: None,
+            arc_schedule: Some("tahunan-rkpd-lppd".into()),
+            gsbpm_scope: "4.Collect -> 5.Process -> 6.Analyse".into(),
+        })
+        .await?;
+
+    let artifact = store
+        .register_raw_artifact(
+            "act-dssd-sipd-6102-bulk",
+            "kab-6102-walidata",
+            GovernanceTier::Kabkot,
+            SourceFormat::ApiJson,
+            DEFAULT_DSSD_CATALOG_REL,
+            &sha256,
+            byte_size,
+            &verified_date,
+            DataClassification::Terbuka,
+            &json!({
+                "total_catalog_indicators": total_catalog_indicators,
+                "indicators_with_values": indicators_with_values,
+                "max_lastupdate": max_lastupdate
+            }),
+        )
+        .await?;
+
+    let run = store
+        .start_ingestion_run(
+            &artifact.artifact_id,
+            "agent_only",
+            "sin-core::ingest::dssd_sipd_6102",
+            Some("data-ingestor@2.0.0"),
+            option_env!("SIN_GIT_COMMIT"),
+        )
+        .await?;
+
+    let stats = store
+        .upsert_observations_bitemporal(&run.run_id, &observations)
+        .await?;
+    for c in &checks {
+        store.record_validation_check(&run.run_id, c).await?;
+    }
+    store
+        .finish_ingestion_run(
+            &run.run_id,
+            "completed",
+            (stats.inserted + stats.revised) as i64,
+            zero_cells_skipped as i64,
+        )
+        .await?;
+
+    let _ = store
+        .upsert_source_watermark(&SourceWatermarkInput {
+            source_key: "dssd:6102:catalog".into(),
+            source_family: "dssd_sipd".into(),
+            source_name: "SIPD-RI e-Walidata DSSD Kabupaten Mempawah (6102)".into(),
+            source_uri: DEFAULT_DSSD_CATALOG_REL.into(),
+            collector_entity_id: "kab-6102-walidata".into(),
+            tier: GovernanceTier::Kabkot,
+            check_method: "dssd_max_lastupdate_sha256".into(),
+            upstream_last_modified: max_lastupdate.or(Some(verified_date)),
+            upstream_etag: None,
+            content_sha256: Some(sha256.clone()),
+            latest_data_period: max_year,
+            records_count: observations.len() as i64,
+            check_status: if stats.inserted > 0 || stats.revised > 0 {
+                "updated".into()
+            } else {
+                "unchanged".into()
+            },
+            changed: stats.inserted > 0 || stats.revised > 0,
+            ingested: true,
+            last_error: None,
+            metadata: json!({
+                "indicators_with_values": indicators_with_values,
+                "nonzero_cells": nonzero_cells,
+                "urusan_codelists": urusan_entries.len(),
+                "inserted": stats.inserted,
+                "revised": stats.revised,
+                "unchanged": stats.unchanged
+            }),
+        })
+        .await;
+
+    Ok(IngestReport {
+        dry_run: false,
+        source_format: "dssd_sipd_json".into(),
+        source_uri: DEFAULT_DSSD_CATALOG_REL.into(),
+        sha256,
+        byte_size,
+        collector_entity_id: "kab-6102-walidata".into(),
+        tier: GovernanceTier::Kabkot.as_str().to_string(),
+        artifact_id: Some(artifact.artifact_id),
+        run_id: Some(run.run_id),
+        observations_parsed: observations.len(),
+        observations_inserted: stats.inserted,
+        observations_revised: stats.revised,
+        observations_unchanged: stats.unchanged,
+        observations_rejected: zero_cells_skipped,
+        documents_stored: 0,
+        chunks_stored: 0,
+        sample_obs_ids: stats.obs_ids.into_iter().take(5).collect(),
+        validation_checks: checks,
+        next_actions: vec![
+            "Cek status watermark lintas sumber: sin sources status --json".into(),
+            "Query indikator DSSD di PostgreSQL: sin query --indicator dssd.1.01.000001 --json".into(),
+        ],
+    })
+}
+
+/// Resolve Mempawah kecamatan name (including historical alias `Siantan` -> `Jongkat`) to canonical 7-digit BPS code.
+pub fn resolve_mempawah_kecamatan_code(raw: &str) -> Option<&'static str> {
+    let up = raw
+        .trim()
+        .to_ascii_uppercase()
+        .replace("KECAMATAN ", "")
+        .replace("KEC. ", "")
+        .replace("KEC ", "")
+        .replace("SEI.", "SUNGAI")
+        .replace("SEI ", "SUNGAI ");
+    let clean = up.trim();
+    match clean {
+        "JONGKAT" | "SIANTAN" => Some("6104010"),
+        "SEGEDONG" => Some("6104020"),
+        "SUNGAI PINYUH" => Some("6104030"),
+        "ANJONGAN" => Some("6104031"),
+        "MEMPAWAH HILIR" => Some("6104040"),
+        "MEMPAWAH TIMUR" => Some("6104041"),
+        "SUNGAI KUNYIT" => Some("6104050"),
+        "TOHO" => Some("6104060"),
+        "SADANIANG" => Some("6104061"),
+        _ => None,
+    }
+}
+
+fn header_looks_like_pii(norm_header: &str) -> bool {
+    let h = norm_header.to_ascii_lowercase();
+    matches!(
+        h.as_str(),
+        "nik"
+            | "no_ktp"
+            | "ktp"
+            | "no_kk"
+            | "nokk"
+            | "nama_kk"
+            | "nama_lengkap"
+            | "nama_penduduk"
+            | "nama_kepala_keluarga"
+            | "alamat_rinci"
+            | "alamat_lengkap"
+            | "no_hp"
+            | "no_telepon"
+            | "nomor_telepon"
+            | "email"
+            | "tanggal_lahir"
+    ) || h.ends_with("_by_user")
+        || h.contains("nomor_induk_kependudukan")
+}
+
+fn is_year_column(h: &str) -> Option<String> {
+    let trimmed = h.trim();
+    if trimmed.len() == 4
+        && trimmed.chars().all(|c| c.is_ascii_digit())
+        && let Ok(yr) = trimmed.parse::<i32>()
+        && (2000..=2035).contains(&yr)
+    {
+        return Some(trimmed.to_string());
+    }
+    None
+}
+
+/// Content-sniffing Bank Oneda tabular parser (in-memory XLSX/XLS/CSV):
+/// - Detects magic bytes (`PK\x03\x04` XLSX / `D0 CF 11 E0` XLS) even when CKAN metadata mislabels CSV as XLSX.
+/// - Normalizes Bank Oneda headers, strips empty/spacer rows & phantom trailing columns.
+/// - Automatically unpivots wide multi-year tables (`2020`, `2021`, ..., `2026`).
+/// - Maps canonical kecamatan names (`Siantan` -> `6104010`) and blocks PII/BNBA headers (`EA-02`).
+pub fn parse_tabular_bytes_smart(
+    bytes: &[u8],
+    indicator_id: &str,
+    indicator_name: &str,
+    default_area_code: &str,
+    tier: GovernanceTier,
+    default_unit: &str,
+    default_year: &str,
+    extra_dims: &Map<String, Value>,
+    extra_attrs: &Map<String, Value>,
+) -> SinResult<(Vec<ObservationInput>, usize, Value)> {
+    let is_zip_xlsx = bytes.len() >= 4 && &bytes[0..4] == b"PK\x03\x04";
+    let is_ole_xls = bytes.len() >= 4 && bytes[0..4] == [0xD0, 0xCF, 0x11, 0xE0];
+
+    let (detected_format, raw_tables): (&str, Vec<(String, Vec<Vec<String>>)>) =
+        if is_zip_xlsx || is_ole_xls {
+            let fmt = if is_zip_xlsx { "xlsx" } else { "xls" };
+            let cursor = Cursor::new(bytes);
+            let mut wb = open_workbook_auto_from_rs(cursor).map_err(|e| SinError::Parse {
+                format: fmt.into(),
+                message: e.to_string(),
+            })?;
+            let mut tables = Vec::new();
+            for sheet in wb.sheet_names().to_vec() {
+                let Ok(range) = wb.worksheet_range(&sheet) else {
+                    continue;
+                };
+                let mut rows: Vec<Vec<String>> = Vec::new();
+                for r in range.rows() {
+                    let cells: Vec<String> = r
+                        .iter()
+                        .map(|c| match c {
+                            Data::Empty => String::new(),
+                            other => other.to_string().trim().to_string(),
+                        })
+                        .collect();
+                    if cells.iter().all(|s| s.is_empty()) {
+                        continue;
+                    }
+                    rows.push(cells);
+                }
+                if rows.len() >= 2 {
+                    tables.push((sheet, rows));
+                }
+            }
+            (fmt, tables)
+        } else {
+            let text = String::from_utf8_lossy(bytes);
+            let clean = text.strip_prefix('\u{feff}').unwrap_or(&text);
+            let first_non_empty = clean
+                .lines()
+                .find(|l| !l.trim().is_empty())
+                .unwrap_or("");
+            let delimiter = if first_non_empty.matches(';').count()
+                > first_non_empty.matches(',').count()
+            {
+                b';'
+            } else {
+                b','
+            };
+            let mut rdr = csv::ReaderBuilder::new()
+                .delimiter(delimiter)
+                .has_headers(false)
+                .flexible(true)
+                .from_reader(clean.as_bytes());
+            let mut rows: Vec<Vec<String>> = Vec::new();
+            for rec in rdr.records().flatten() {
+                let cells: Vec<String> = rec.iter().map(|c| c.trim().to_string()).collect();
+                if cells.iter().all(|s| s.is_empty()) {
+                    continue;
+                }
+                rows.push(cells);
+            }
+            (
+                if delimiter == b';' {
+                    "csv_semicolon"
+                } else {
+                    "csv_comma"
+                },
+                vec![("csv".to_string(), rows)],
+            )
+        };
+
+    let mut observations: Vec<ObservationInput> = Vec::new();
+    let mut rejected = 0usize;
+    let mut unpivoted_year_cols = 0usize;
+    let mut headers_sample: Vec<String> = Vec::new();
+
+    for (sheet_name, rows) in raw_tables {
+        // Find the real header row (first row with >= 2 non-empty cells)
+        let Some(hdr_pos) = rows
+            .iter()
+            .position(|r| r.iter().filter(|c| !c.is_empty()).count() >= 2)
+        else {
+            continue;
+        };
+        let raw_hdr = &rows[hdr_pos];
+        let headers: Vec<String> = raw_hdr
+            .iter()
+            .enumerate()
+            .map(|(i, h)| {
+                let norm = normalize_bank_oneda_header(h);
+                if norm.is_empty() {
+                    format!("col_{i}")
+                } else {
+                    norm
+                }
+            })
+            .collect();
+
+        // Strict EA-02 PII header check BEFORE parsing any rows
+        for h in &headers {
+            if header_looks_like_pii(h) {
+                return Err(SinError::PolicyBlocked(format!(
+                    "kolom berindikasi PII/BNBA (`{h}`) diblokir masuk Zona 2 (EA-02)"
+                )));
+            }
+        }
+        if headers_sample.is_empty() {
+            headers_sample = headers
+                .iter()
+                .filter(|h| !h.starts_with("col_"))
+                .take(15)
+                .cloned()
+                .collect();
+        }
+
+        // Detect wide multi-year tables (e.g. columns `2020`, `2021`, `2022`, ...)
+        let year_cols: Vec<(usize, String)> = headers
+            .iter()
+            .enumerate()
+            .filter_map(|(i, h)| is_year_column(h).map(|yr| (i, yr)))
+            .collect();
+        let is_wide_years = year_cols.len() >= 2;
+        if is_wide_years {
+            unpivoted_year_cols += year_cols.len();
+        }
+
+        for (row_idx, row) in rows.iter().skip(hdr_pos + 1).enumerate() {
+            // Skip repeated header rows or total-empty spacer rows
+            let non_empty_count = row.iter().filter(|c| !c.is_empty()).count();
+            if non_empty_count == 0 {
+                continue;
+            }
+            if row == raw_hdr {
+                continue;
+            }
+
+            let mut base_dims = extra_dims.clone();
+            if sheet_name != "csv" {
+                base_dims.insert("sheet".into(), Value::String(sheet_name.clone()));
+            }
+            base_dims.insert("row_no".into(), json!(row_idx + 1));
+
+            let mut row_time = default_year.to_string();
+            let mut row_area = default_area_code.to_string();
+            let mut row_unit = default_unit.to_string();
+            let mut row_tier = tier;
+            let mut first_num: Option<f64> = None;
+
+            for (i, cell) in row.iter().enumerate() {
+                if cell.is_empty() {
+                    continue;
+                }
+                let Some(key) = headers.get(i) else {
+                    continue;
+                };
+                if key.starts_with("col_") {
+                    continue;
+                }
+                if is_wide_years && year_cols.iter().any(|(yi, _)| *yi == i) {
+                    continue;
+                }
+                let lower = key.to_ascii_lowercase();
+                if matches!(lower.as_str(), "tahun" | "year" | "periode" | "time_period") {
+                    if cell.len() >= 4 {
+                        row_time = cell.clone();
+                    }
+                } else if matches!(lower.as_str(), "satuan" | "unit") {
+                    if !cell.is_empty() {
+                        row_unit = cell.clone();
+                    }
+                } else if matches!(
+                    lower.as_str(),
+                    "kode_bps_kecamatan" | "kode_kecamatan" | "kdkec"
+                ) && cell.chars().all(|c| c.is_ascii_digit())
+                {
+                    if cell.len() == 7 {
+                        row_area = cell.clone();
+                        row_tier = GovernanceTier::Kecamatan;
+                    } else if cell.len() == 3 {
+                        row_area = format!("6104{cell}");
+                        row_tier = GovernanceTier::Kecamatan;
+                    }
+                } else if matches!(lower.as_str(), "nama_kecamatan" | "kecamatan" | "nmkec") {
+                    if let Some(code) = resolve_mempawah_kecamatan_code(cell) {
+                        row_area = code.to_string();
+                        row_tier = GovernanceTier::Kecamatan;
+                    }
+                } else if !is_wide_years
+                    && first_num.is_none()
+                    && !matches!(
+                        lower.as_str(),
+                        "no" | "nomor"
+                            | "kode_provinsi"
+                            | "kode_kabupaten"
+                            | "kode_bps_kabupaten"
+                            | "kode_kemendagri_kabupaten"
+                            | "kode_kemendagri_kecamatan"
+                            | "kode_wilayah_administrasi"
+                            | "kode_wilayah_administrasi_kecamatan"
+                            | "kode_wilayah_kerja_statistik"
+                            | "kode_faskes"
+                            | "kode_puskesmas"
+                            | "kode_kbli"
+                    )
+                {
+                    if let Some(n) = parse_flexible_number(cell) {
+                        first_num = Some(n);
+                    }
+                }
+                // Keep descriptor values concise (< 240 chars) in JSONB dimensions
+                let val_clean: String = cell.chars().take(240).collect();
+                base_dims.insert(key.clone(), Value::String(val_clean));
+            }
+
+            let mut attrs = extra_attrs.clone();
+            attrs.insert(
+                "detected_format".into(),
+                Value::String(detected_format.to_string()),
+            );
+
+            if is_wide_years {
+                for (yi, yr) in &year_cols {
+                    let Some(cell) = row.get(*yi) else {
+                        continue;
+                    };
+                    if cell.is_empty() || cell == "-" {
+                        continue;
+                    }
+                    let num = parse_flexible_number(cell);
+                    if num.is_none() {
+                        continue;
+                    }
+                    let obs = ObservationInput {
+                        indicator_id: indicator_id.to_string(),
+                        indicator_name: indicator_name.to_string(),
+                        ref_area_code: row_area.clone(),
+                        ref_area_tier: row_tier,
+                        time_period: yr.clone(),
+                        obs_value: num,
+                        obs_value_text: None,
+                        unit: row_unit.clone(),
+                        obs_status: Some("final".into()),
+                        rse_pct: None,
+                        ci_lower: None,
+                        ci_upper: None,
+                        sample_n: None,
+                        reliability_grade: None,
+                        dimensions: Value::Object(base_dims.clone()),
+                        attributes: Value::Object(attrs.clone()),
+                    };
+                    assert_no_bnba_or_secret(&obs.dimensions, "ckan_row.dimensions")?;
+                    observations.push(obs);
+                }
+            } else {
+                if base_dims.len() <= extra_dims.len() + 1 {
+                    rejected += 1;
+                    continue;
+                }
+                let obs = ObservationInput {
+                    indicator_id: indicator_id.to_string(),
+                    indicator_name: indicator_name.to_string(),
+                    ref_area_code: row_area,
+                    ref_area_tier: row_tier,
+                    time_period: row_time,
+                    obs_value: first_num,
+                    obs_value_text: None,
+                    unit: row_unit,
+                    obs_status: Some("final".into()),
+                    rse_pct: None,
+                    ci_lower: None,
+                    ci_upper: None,
+                    sample_n: None,
+                    reliability_grade: None,
+                    dimensions: Value::Object(base_dims),
+                    attributes: Value::Object(attrs),
+                };
+                assert_no_bnba_or_secret(&obs.dimensions, "ckan_row.dimensions")?;
+                observations.push(obs);
+            }
+        }
+    }
+
+    Ok((
+        observations,
+        rejected,
+        json!({
+            "detected_format": detected_format,
+            "unpivoted_year_cols": unpivoted_year_cols,
+            "headers_sample": headers_sample
+        }),
+    ))
 }

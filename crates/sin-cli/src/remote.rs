@@ -5,7 +5,7 @@ use sin_core::{
     DbHealthReport, DbSanityReport, DbTablesPreviewReport, DiversityFocus, DiversityReport,
     EntityLinkInput, EntityLinkRecord, GeoUnitRecord, GovernanceTier, GraphQueryResult,
     ProvenanceTrace, QualityReport, QueryFilter, QueryResult, SearchResult, SinError, SinResult,
-    TodoQuery, TodoReport,
+    SourcesCheckReport, SourcesFreshnessReport, TodoQuery, TodoReport,
 };
 
 /// Lightweight HTTP+JSON client allowing `sin` CLI to operate seamlessly against a remote `sin-server`
@@ -253,6 +253,29 @@ impl RemoteClient {
         let url = format!("{}/api/v1/db/tables", self.base_url);
         let params = vec![("limit", limit.to_string())];
         self.send_json(self.http.get(&url).query(&params)).await
+    }
+
+    pub async fn sources_freshness(
+        &self,
+        family: Option<&str>,
+        status: Option<&str>,
+        limit: i64,
+    ) -> SinResult<SourcesFreshnessReport> {
+        let url = format!("{}/api/v1/sources/freshness", self.base_url);
+        let mut params = vec![("limit", limit.to_string())];
+        if let Some(f) = family {
+            params.push(("family", f.to_string()));
+        }
+        if let Some(s) = status {
+            params.push(("status", s.to_string()));
+        }
+        self.send_json(self.http.get(&url).query(&params)).await
+    }
+
+    pub async fn sources_check(&self, family: &str) -> SinResult<SourcesCheckReport> {
+        let url = format!("{}/api/v1/sources/check", self.base_url);
+        let params = vec![("family", family.to_string())];
+        self.send_json(self.http.post(&url).query(&params)).await
     }
 
     pub async fn ping(&self) -> SinResult<Value> {

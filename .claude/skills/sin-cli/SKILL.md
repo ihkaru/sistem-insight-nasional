@@ -62,12 +62,18 @@ sin ingest file <path> --activity <id> --collector <entity_id> --tier opd --dry-
 # Tulis ke PostgreSQL 16 (membutuhkan DATABASE_URL=postgres://...)
 sin ingest snapshot --json
 sin ingest docs --json
+sin ingest dssd --json
 sin ingest youtube "https://www.youtube.com/live/qtN657kyp-s" --json
 
-# Sinkronisasi hulu live bitemporal (WebAPI BPS 6100/6104, DJPK SIKD 14/05, CKAN Bank Oneda 23 OPD)
-sin sync bps --from-year 2024 --dry-run --json
-sin sync djpk --year 2026 --dry-run --json
-sin sync ckan --dry-run --json
+# Cek `last_update` & status watermark seluruh sumber data (tanpa unduh berat!)
+sin sources status --json
+sin sources check --family all --json
+
+# Sinkronisasi hulu live inkremental (hanya menarik sumber yg `last_update`/`ETag`-nya berubah!)
+sin sync bps --scope strategic --from-year 2024 --json
+sin sync bps --scope 6104 --json
+sin sync djpk --year 2026 --json
+sin sync ckan --mode latest --json
 ```
 Untuk panduan lengkap membangun/menjalankan ingestor lintas format (PDF, Excel, CSV, API, GeoJSON, SDMX) dari level desa hingga nasional, aktifkan juga skill **`data-ingestor`**.
 
@@ -111,7 +117,7 @@ sin diversity --with-db --json
 sin quality --json
 sin quality --collector kab-6102-bps --epss 20302 --json
 
-# Kesehatan database persisten PostgreSQL 16 & 14-point sanity check (NO DUMMY, EA-02, bitemporal, portabilitas)
+# Kesehatan database persisten PostgreSQL 16 & 15-point sanity check (NO DUMMY, EA-02, bitemporal, portabilitas, watermarks)
 sin db health
 sin db sanity --strict --json
 sin db tables --limit 3
@@ -122,6 +128,7 @@ sin db tables --limit 3
 sin schema todo
 sin schema diversity
 sin schema db
+sin schema sources
 sin schema query
 sin schema search
 sin schema graph
@@ -129,4 +136,4 @@ sin schema graph
 
 ## Referensi Tambahan (*Load on Demand*)
 - Rincian seluruh flag CLI, endpoint REST API `sin-server` (`laravel-rust`), worker/scheduler, dan tabel *exit codes*: baca [`references/cli-reference.md`](references/cli-reference.md).
-- Skema 15 tabel PostgreSQL 16 v2 (`JSONB` + GIN index, bitemporal, FTS, graf) dan relasi W3C PROV-O: baca [`references/postgres-schema.md`](references/postgres-schema.md).
+- Skema 16 tabel PostgreSQL 16 v2.1 (`JSONB` + GIN index, `source_watermarks`, bitemporal, FTS, graf) dan relasi W3C PROV-O: baca [`references/postgres-schema.md`](references/postgres-schema.md).

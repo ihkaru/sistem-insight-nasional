@@ -18,6 +18,8 @@ pub fn routes(route: &mut Router) {
         route.get("/db/health", api::db_health);
         route.get("/db/sanity", api::db_sanity);
         route.get("/db/tables", api::db_tables);
+        route.get("/sources/freshness", api::sources_freshness);
+        route.post("/sources/check", api::sources_check);
         route.get("/search", api::search);
         route.get("/graph", api::graph_query);
         route.post("/graph/links", api::graph_link_store);

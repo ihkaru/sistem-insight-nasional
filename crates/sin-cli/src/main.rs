@@ -9,17 +9,20 @@ use chrono::Datelike;
 use clap::{Parser, Subcommand};
 use schemars::schema_for;
 use serde_json::{Value, json};
-use sin_core::ingest::{ingest_api, ingest_core_documents, ingest_file, ingest_mempawah_snapshot};
+use sin_core::ingest::{
+    ingest_api, ingest_core_documents, ingest_dssd_catalog, ingest_file, ingest_mempawah_snapshot,
+};
 use sin_core::sync::{
-    DEFAULT_YT_GATEWAY_URL, YoutubeIngestRequest, ingest_youtube_transcript, sync_bps_live,
-    sync_ckan_live, sync_djpk_live,
+    BpsSyncScope, CkanSyncMode, DEFAULT_YT_GATEWAY_URL, YoutubeIngestRequest,
+    check_sources_last_update, ingest_youtube_transcript, sync_bps_with_options,
+    sync_ckan_with_options, sync_djpk_live,
 };
 use sin_core::{
     ApiIngestRequest, CentralStore, DbHealthReport, DbSanityReport, DbTablesPreviewReport,
     DiversityFocus, DiversityReport, EXIT_OK, EntityLinkInput, ExecutorFilter, FileIngestRequest,
     GeoUnitRecord, GovernanceTier, GraphQueryResult, IngestReport, ProvenanceTrace, QualityReport,
-    QueryFilter, QueryResult, SearchResult, SinError, SinResult, SourceFormat, TodoQuery,
-    TodoReport, analyze_data_diversity, mask_items, query_todos,
+    QueryFilter, QueryResult, SearchResult, SinError, SinResult, SourceFormat, SourcesCheckReport,
+    SourcesFreshnessReport, TodoQuery, TodoReport, analyze_data_diversity, mask_items, query_todos,
 };
 
 use crate::config::{
@@ -113,6 +116,12 @@ enum Commands {
         target: SyncCommands,
     },
 
+    /// Pantau & cek `last_update` seluruh sumber data (watermark inkremental BPS, CKAN, DSSD, DJPK, YouTube, & dokumen).
+    Sources {
+        #[command(subcommand)]
+        action: SourcesCommands,
+    },
+
     /// Query observasi SDMX+ wajib berpasangan konteks pakar & status validasi.
     Query {
         #[arg(long)]
@@ -189,15 +198,34 @@ enum Commands {
         action: GeoCommands,
     },
 
-    /// Kesehatan database persisten PostgreSQL 16, 14-point sanity check (NO DUMMY, privasi EA-02, bitemporal), & pratinjau tabel nyata.
+    /// Kesehatan database persisten PostgreSQL 16, 15-point sanity check (NO DUMMY, privasi EA-02, bitemporal, watermarks), & pratinjau tabel nyata.
     Db {
         #[command(subcommand)]
         action: DbCommands,
     },
 
-    /// Introspeksi JSON Schema offline untuk agen AI (todo | ingest | query | trace | quality | diversity | db | search | graph | geo).
+    /// Introspeksi JSON Schema offline untuk agen AI (todo | ingest | query | trace | quality | diversity | db | sources | search | graph | geo).
     Schema {
         target: String,
+    },
+}
+
+#[derive(Subcommand)]
+enum SourcesCommands {
+    /// Tampilkan status watermark `last_update`, jumlah baris, & status cek setiap keluarga sumber data dari PostgreSQL.
+    Status {
+        #[arg(long)]
+        family: Option<String>,
+        #[arg(long)]
+        status: Option<String>,
+        #[arg(long, default_value_t = 100)]
+        limit: i64,
+    },
+    /// Probe ringan `last_update` langsung ke hulu (CKAN metadata_modified, BPS last_update, DJPK HEAD, DSSD, snapshot) tanpa unduh berat.
+    Check {
+        /// Keluarga sumber: all | bps | ckan | djpk | dssd | snapshot
+        #[arg(long, default_value = "all")]
+        family: String,
     },
 }
 
@@ -377,6 +405,17 @@ enum IngestCommands {
         async_job: bool,
     },
 
+    /// Bulk ingest seluruh indikator terisi katalog DSSD SIPD e-Walidata Kab. Mempawah (`6102`, 3.087 indikator / 14.309 sel tahunan lintas 50 urusan).
+    Dssd {
+        /// Hanya simpan sel bernilai non-nol (9.604 sel); default menyimpan seluruh sel terverifikasi termasuk 0 resmi.
+        #[arg(long)]
+        non_zero_only: bool,
+        #[arg(long)]
+        dry_run: bool,
+        #[arg(long)]
+        async_job: bool,
+    },
+
     /// Tarik & indeks transkrip video YouTube resmi (rapat DPR/bimtek BPS) lewat microservice `yt-api-gateway` (tanpa scraping/bypass).
     Youtube {
         /// URL atau video_id YouTube (contoh: `https://www.youtube.com/live/qtN657kyp-s` atau `qtN657kyp-s`).
@@ -402,12 +441,21 @@ enum IngestCommands {
 
 #[derive(Subcommand)]
 enum SyncCommands {
-    /// Tarik indikator strategis terbaru langsung dari WebAPI BPS (`6100`/`6104`, butuh env `BPS_WEBAPI_KEY`).
+    /// Tarik indikator WebAPI BPS (`strategic` | `6104` | `6100` | `all`) dengan cek `last_update` inkremental (butuh env `BPS_WEBAPI_KEY`).
     Bps {
+        /// Cakupan sinkronisasi: strategic | 6104 | 6100 | all
+        #[arg(long, default_value = "strategic")]
+        scope: String,
         #[arg(long, default_value_t = 2024)]
         from_year: i32,
         #[arg(long)]
         to_year: Option<i32>,
+        /// Abaikan cache watermark `last_update` dan tarik ulang seluruh variabel pada scope terpilih.
+        #[arg(long)]
+        force: bool,
+        /// Batasi jumlah variabel katalog (berguna untuk uji cepat).
+        #[arg(long)]
+        max_vars: Option<usize>,
         #[arg(long)]
         dry_run: bool,
         #[arg(long)]
@@ -422,8 +470,17 @@ enum SyncCommands {
         #[arg(long)]
         async_job: bool,
     },
-    /// Pindai status & kesegaran seluruh 23 OPD langsung dari CKAN Bank Oneda Mempawah.
+    /// Sinkronisasi CKAN Bank Oneda Mempawah (23 OPD / 426 dataset) dengan cek `last_modified`/`ETag` & blokir PII EA-02.
     Ckan {
+        /// Mode: metadata | priority | latest | all
+        #[arg(long, default_value = "latest")]
+        mode: String,
+        /// Abaikan cache watermark `last_modified` dan unduh ulang resource.
+        #[arg(long)]
+        force: bool,
+        /// Batasi jumlah dataset (berguna untuk uji bertahap).
+        #[arg(long)]
+        max_datasets: Option<usize>,
         #[arg(long)]
         dry_run: bool,
         #[arg(long)]
@@ -540,6 +597,7 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                 | IngestCommands::Api { dry_run, .. }
                 | IngestCommands::Snapshot { dry_run, .. }
                 | IngestCommands::Docs { dry_run, .. }
+                | IngestCommands::Dssd { dry_run, .. }
                 | IngestCommands::Youtube { dry_run, .. } => *dry_run,
             };
 
@@ -560,6 +618,16 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                     IngestCommands::Docs { dry_run, async_job } => json!({
                         "kind": "docs",
                         "source": "manifest://core-documents",
+                        "dry_run": dry_run,
+                        "async_mode": async_job,
+                    }),
+                    IngestCommands::Dssd {
+                        non_zero_only,
+                        dry_run,
+                        async_job,
+                    } => json!({
+                        "kind": "dssd",
+                        "source": if non_zero_only { "non_zero_only" } else { "all" },
                         "dry_run": dry_run,
                         "async_mode": async_job,
                     }),
@@ -732,6 +800,14 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                 IngestCommands::Docs { dry_run, .. } => {
                     ingest_core_documents(store.as_ref(), &repo_root, dry_run).await?
                 }
+                IngestCommands::Dssd {
+                    non_zero_only,
+                    dry_run,
+                    ..
+                } => {
+                    ingest_dssd_catalog(store.as_ref(), &repo_root, !non_zero_only, dry_run)
+                        .await?
+                }
                 IngestCommands::Youtube {
                     video,
                     gateway_url,
@@ -773,13 +849,15 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
             {
                 let payload = match target {
                     SyncCommands::Bps {
+                        scope,
                         from_year,
                         to_year,
                         dry_run,
                         async_job,
+                        ..
                     } => json!({
                         "kind": "bps_sync",
-                        "source": format!("{from_year}:{}", to_year.unwrap_or(current_year)),
+                        "source": format!("{scope}:{from_year}:{}", to_year.unwrap_or(current_year)),
                         "dry_run": dry_run,
                         "async_mode": async_job,
                     }),
@@ -793,9 +871,14 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                         "dry_run": dry_run,
                         "async_mode": async_job,
                     }),
-                    SyncCommands::Ckan { dry_run, async_job } => json!({
+                    SyncCommands::Ckan {
+                        mode,
+                        dry_run,
+                        async_job,
+                        ..
+                    } => json!({
                         "kind": "ckan_sync",
-                        "source": "ckan://satudata.mempawahkab.go.id",
+                        "source": mode,
                         "dry_run": dry_run,
                         "async_mode": async_job,
                     }),
@@ -824,18 +907,25 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
             };
             let report = match target {
                 SyncCommands::Bps {
+                    scope,
                     from_year,
                     to_year,
+                    force,
+                    max_vars,
                     dry_run,
                     ..
                 } => {
                     let api_key = std::env::var("BPS_WEBAPI_KEY").unwrap_or_default();
-                    sync_bps_live(
+                    let parsed_scope = BpsSyncScope::parse(&scope)?;
+                    sync_bps_with_options(
                         store.as_ref(),
                         &repo_root,
                         &api_key,
+                        parsed_scope,
                         from_year,
                         to_year.unwrap_or(current_year),
+                        force,
+                        max_vars,
                         dry_run,
                     )
                     .await?
@@ -849,12 +939,63 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                     )
                     .await?
                 }
-                SyncCommands::Ckan { dry_run, .. } => {
-                    sync_ckan_live(store.as_ref(), &repo_root, dry_run).await?
+                SyncCommands::Ckan {
+                    mode,
+                    force,
+                    max_datasets,
+                    dry_run,
+                    ..
+                } => {
+                    let parsed_mode = CkanSyncMode::parse(&mode)?;
+                    sync_ckan_with_options(
+                        store.as_ref(),
+                        &repo_root,
+                        parsed_mode,
+                        force,
+                        max_datasets,
+                        dry_run,
+                    )
+                    .await?
                 }
             };
             emit_output(&report, json_mode, print_ingest_human)?;
         }
+
+        Commands::Sources { action } => match action {
+            SourcesCommands::Status {
+                family,
+                status,
+                limit,
+            } => {
+                let report = if let Some(client) = &remote {
+                    client
+                        .sources_freshness(family.as_deref(), status.as_deref(), limit)
+                        .await?
+                } else {
+                    let store = CentralStore::connect(&eff.raw_database_url).await?;
+                    store
+                        .sources_freshness_report(family.as_deref(), status.as_deref(), limit)
+                        .await?
+                };
+                emit_output(&report, json_mode, print_sources_freshness_human)?;
+            }
+            SourcesCommands::Check { family } => {
+                let report = if let Some(client) = &remote {
+                    client.sources_check(&family).await?
+                } else {
+                    let store = CentralStore::connect(&eff.raw_database_url).await.ok();
+                    let bps_key = std::env::var("BPS_WEBAPI_KEY").ok();
+                    check_sources_last_update(
+                        store.as_ref(),
+                        &repo_root,
+                        &family,
+                        bps_key.as_deref(),
+                    )
+                    .await?
+                };
+                emit_output(&report, json_mode, print_sources_check_human)?;
+            }
+        },
 
         Commands::Query {
             indicator,
@@ -1129,6 +1270,10 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                 "db" | "db-sanity" => serde_json::to_value(schema_for!(DbSanityReport))?,
                 "db-health" => serde_json::to_value(schema_for!(DbHealthReport))?,
                 "db-tables" => serde_json::to_value(schema_for!(DbTablesPreviewReport))?,
+                "sources" | "sources-freshness" => {
+                    serde_json::to_value(schema_for!(SourcesFreshnessReport))?
+                }
+                "sources-check" => serde_json::to_value(schema_for!(SourcesCheckReport))?,
                 "search" => serde_json::to_value(schema_for!(SearchResult))?,
                 "graph" => serde_json::to_value(schema_for!(GraphQueryResult))?,
                 "geo" => serde_json::to_value(schema_for!(GeoUnitRecord))?,
@@ -1616,7 +1761,7 @@ fn print_db_health_human(h: &DbHealthReport) {
         );
     }
     println!();
-    println!("  Ringkasan 15 Tabel:");
+    println!("  Ringkasan {} Tabel:", h.tables.len());
     for t in &h.tables {
         let mark = if t.present { "OK" } else { "MISSING" };
         println!(
@@ -1682,6 +1827,67 @@ fn print_db_tables_human(rep: &DbTablesPreviewReport) {
                 let clipped: String = compact.chars().take(180).collect();
                 println!("   [{}] {}{}", i + 1, clipped, if compact.len() > 180 { "..." } else { "" });
             }
+        }
+    }
+}
+
+fn print_sources_freshness_human(rep: &SourcesFreshnessReport) {
+    println!(
+        "=== STATUS WATERMARK LAST_UPDATE LINTAS SUMBER ({} sumber terekam) ===",
+        rep.total_sources
+    );
+    for f in &rep.families {
+        println!(
+            "  - {:<18} | sumber={:>4} | updated={:>3} | unchanged={:>3} | pii_blocked={:>2} | err={:>2} | baris={:>6} | upstream_max={}",
+            f.source_family,
+            f.total_sources,
+            f.updated_count,
+            f.unchanged_count,
+            f.skipped_pii_count,
+            f.error_count,
+            f.total_records,
+            f.max_upstream_last_modified.as_deref().unwrap_or("-")
+        );
+    }
+    if !rep.sources.is_empty() {
+        println!();
+        println!("  Contoh Watermark Terakhir (maks 15):");
+        for s in rep.sources.iter().take(15) {
+            println!(
+                "    [{}] {:<34} | method={:<24} | upstream={} | baris={}",
+                s.check_status,
+                s.source_key,
+                s.check_method,
+                s.upstream_last_modified.as_deref().unwrap_or("-"),
+                s.records_count
+            );
+        }
+    }
+}
+
+fn print_sources_check_human(rep: &SourcesCheckReport) {
+    println!(
+        "=== PROBE LAST_UPDATE HULU ({}/{} keluarga perlu sinkronisasi) ===",
+        rep.families_needing_update, rep.total_families_checked
+    );
+    for c in &rep.checks {
+        let mark = if c.needs_ingest { "UPDATE" } else { "OK" };
+        println!(
+            "  [{:<6}] {:<18} | {:<26} | upstream={} | stored={} | delta={}/{}",
+            mark,
+            c.source_family,
+            c.check_method,
+            c.upstream_last_modified.as_deref().unwrap_or("-"),
+            c.stored_last_modified.as_deref().unwrap_or("-"),
+            c.items_needing_update,
+            c.items_checked
+        );
+    }
+    if !rep.next_actions.is_empty() {
+        println!();
+        println!("  Langkah Berikutnya:");
+        for a in &rep.next_actions {
+            println!("    - {a}");
         }
     }
 }

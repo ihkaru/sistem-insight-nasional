@@ -21,10 +21,14 @@ pub use error::{
     EXIT_DRIFT_OR_NOT_FOUND, EXIT_EXTERNAL_OR_IO, EXIT_OK, EXIT_POLICY_OR_GATE_BLOCKED,
     EXIT_USAGE_OR_VALIDATION, SinError, SinResult,
 };
-pub use ingest::{ApiIngestRequest, FileIngestRequest, IngestReport};
+pub use ingest::{
+    ApiIngestRequest, DEFAULT_DSSD_CATALOG_REL, FileIngestRequest, IngestReport,
+    ingest_dssd_catalog, parse_tabular_bytes_smart, resolve_mempawah_kecamatan_code,
+};
 pub use sync::{
-    DEFAULT_YT_GATEWAY_URL, YoutubeIngestRequest, extract_youtube_video_id,
-    ingest_youtube_transcript, sync_bps_live, sync_ckan_live, sync_djpk_live,
+    BpsSyncScope, CkanSyncMode, DEFAULT_YT_GATEWAY_URL, YoutubeIngestRequest,
+    check_sources_last_update, extract_youtube_video_id, ingest_youtube_transcript, sync_bps_live,
+    sync_bps_with_options, sync_ckan_live, sync_ckan_with_options, sync_djpk_live,
 };
 pub use models::{
     ActorRecord, BatchUpsertStats, DataClassification, DeckReactionInput, DeckReactionRecord,
@@ -32,8 +36,10 @@ pub use models::{
     ExpertContextRecord, GeoUnitInput, GeoUnitRecord, GovernanceTier, GraphQueryResult,
     IngestionRunRecord, KnowledgeDocumentInput, KnowledgeDocumentRecord, ObservationInput,
     ObservationRecord, ProvenanceTrace, QualityReport, QueryFilter, QueryResult, RawArtifactRecord,
-    SearchHit, SearchResult, SourceFormat, StatisticalActivityInput, ValidationCheckInput,
-    ValidationCheckRecord, assert_no_bnba_or_secret, canonical_series_key,
+    SearchHit, SearchResult, SourceCheckItem, SourceFamilySummary, SourceFormat,
+    SourceWatermarkInput, SourceWatermarkRecord, SourcesCheckReport, SourcesFreshnessReport,
+    StatisticalActivityInput, ValidationCheckInput, ValidationCheckRecord, assert_no_bnba_or_secret,
+    canonical_series_key,
 };
 pub use roadmap::{
     EnrichedTodoItem, ExecutorFilter, ExecutorKind, RoadmapDocument, RoadmapItem, TodoQuery,
@@ -234,6 +240,57 @@ mod tests {
         let channels = rep.source_channels.unwrap();
         let active_ch = channels.iter().filter(|c| c.items_available > 0).count();
         assert_eq!(active_ch, 8);
+    }
+
+    #[tokio::test]
+    async fn dry_run_dssd_and_smart_bank_oneda_parser_unpivots_and_blocks_pii() {
+        let repo_root = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .parent()
+            .unwrap()
+            .parent()
+            .unwrap();
+        let dssd = ingest::ingest_dssd_catalog(None, repo_root, true, true)
+            .await
+            .unwrap();
+        assert!(dssd.dry_run);
+        assert!(dssd.observations_parsed >= 9000);
+
+        // Wide multi-year CSV with semicolon & historical Siantan alias -> unpivoted + canonical geo 6104010
+        let wide_csv = b"nama_kecamatan;indikator;2024;2025\nKec. Siantan;Usaha Aktif;120;145\n";
+        let (obs, _rej, meta) = parse_tabular_bytes_smart(
+            wide_csv,
+            "ckan.test.wide",
+            "Uji Wide Bank Oneda",
+            "6104",
+            GovernanceTier::Opd,
+            "unit",
+            "2025",
+            &serde_json::Map::new(),
+            &serde_json::Map::new(),
+        )
+        .unwrap();
+        assert_eq!(obs.len(), 2);
+        assert_eq!(obs[0].ref_area_code, "6104010");
+        assert_eq!(obs[0].ref_area_tier, GovernanceTier::Kecamatan);
+        assert_eq!(obs[0].time_period, "2024");
+        assert_eq!(obs[1].time_period, "2025");
+        assert_eq!(meta["unpivoted_year_cols"], json!(2));
+
+        // Strict EA-02 PII header blocker
+        let pii_csv = b"nik;nama_lengkap;desa;bantuan\n6102010101010001;Budi;Sejegi;500000\n";
+        let blocked = parse_tabular_bytes_smart(
+            pii_csv,
+            "ckan.test.pii",
+            "Uji PII",
+            "6104",
+            GovernanceTier::Opd,
+            "rupiah",
+            "2025",
+            &serde_json::Map::new(),
+            &serde_json::Map::new(),
+        )
+        .unwrap_err();
+        assert_eq!(blocked.exit_code(), EXIT_POLICY_OR_GATE_BLOCKED);
     }
 
     #[tokio::test]
@@ -505,7 +562,32 @@ mod tests {
         assert_eq!(trace.collector_entity_id, "desa-6102-pemdes");
         assert_eq!(trace.observation.revision_no, 2);
 
-        // 6. Official codelists seed + DB health + 14-point sanity check (incl. NO DUMMY, EA-02, portability)
+        // 6. Source watermark + Official codelists seed + DB health + 15-point sanity check (incl. NO DUMMY, EA-02, portability, watermarks)
+        let _wm = store
+            .upsert_source_watermark(&SourceWatermarkInput {
+                source_key: format!("test:source:{unique_ind}"),
+                source_family: "unit_test".into(),
+                source_name: "Uji Watermark".into(),
+                source_uri: "test://watermark.csv".into(),
+                collector_entity_id: "desa-6102-pemdes".into(),
+                tier: GovernanceTier::Desa,
+                check_method: "file_sha256".into(),
+                upstream_last_modified: Some("2026-12-05T00:00:00Z".into()),
+                upstream_etag: Some("\"etag-v1\"".into()),
+                content_sha256: Some(real_sha.clone()),
+                latest_data_period: Some("2026".into()),
+                records_count: 1,
+                check_status: "updated".into(),
+                changed: true,
+                ingested: true,
+                last_error: None,
+                metadata: json!({}),
+            })
+            .await
+            .unwrap();
+        let fresh = store.sources_freshness_report(None, None, 50).await.unwrap();
+        assert!(fresh.total_sources >= 1);
+
         let cl_count = store.seed_official_codelists(repo_root).await.unwrap();
         assert!(cl_count >= 50);
         let health = store.db_health_report().await.unwrap();
@@ -514,7 +596,7 @@ mod tests {
         assert_eq!(health.status, "healthy");
 
         let sanity = store.db_sanity_check().await.unwrap();
-        assert_eq!(sanity.checks_total, 14);
+        assert_eq!(sanity.checks_total, 15);
         assert!(sanity.no_dummy_verified);
         assert!(sanity.privacy_clean);
         assert!(sanity.portable_clean);

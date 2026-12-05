@@ -39,7 +39,7 @@
       "unique-id": "db-central-sdmx-gsbpm",
       "node-type": "database",
       "name": "Database Sentral SDMX+ Konteks GSBPM dan Provenance",
-      "description": "Persisten sentral Unified Multi-Model PostgreSQL 16 v2 (15 tabel FK ketat) menyimpan observasi SDMX+ bitemporal JSONB+GIN + RSE/CI, hierarki wilayah temporal geo_units, dokumen PDF full-text tsvector, graf relasi entity_links, validasi GSBPM/EPSS, dan provenance W3C PROV-O."
+      "description": "Persisten sentral Unified Multi-Model PostgreSQL 16 v2.1 (16 tabel FK ketat) menyimpan observasi SDMX+ bitemporal JSONB+GIN + RSE/CI, registri watermark last_update tiap sumber (source_watermarks), hierarki wilayah temporal geo_units, dokumen PDF full-text tsvector, graf relasi entity_links, validasi GSBPM/EPSS, dan provenance W3C PROV-O."
     },
     {
       "unique-id": "sys-sin-core",
@@ -51,13 +51,13 @@
       "unique-id": "sys-sin-cli",
       "node-type": "service",
       "name": "Rust Binary sin-cli Agent-Ready CLI",
-      "description": "CLI mandiri berbasis clap di atas sin-core (sin todo, sin ingest, sin sync, sin query, sin trace, sin quality, sin diversity, sin db, sin search, sin graph, sin geo, sin config, sin schema) dengan --json, --fields, --dry-run, mode Remote API, dan exit codes semantik."
+      "description": "CLI mandiri berbasis clap di atas sin-core (sin todo, sin ingest, sin sync, sin sources, sin query, sin trace, sin quality, sin diversity, sin db, sin search, sin graph, sin geo, sin config, sin schema) dengan --json, --fields, --dry-run, mode Remote API, dan exit codes semantik."
     },
     {
       "unique-id": "sys-sin-server",
       "node-type": "service",
       "name": "Rust Backend sin-server laravel/rust-framework",
-      "description": "Server API REST, Queue Worker (laravel::queue), dan Scheduler (laravel::schedule) berbasis laravel/rust-framework (Tokio dan Axum) siap deploy Docker Coolify di ThinkStation.",
+      "description": "Server API REST (/api/v1/* termasuk /sources/freshness & /sources/check), Queue Worker (laravel::queue), dan Scheduler inkremental berbasis source_watermarks (laravel::schedule) berbasis laravel/rust-framework (Tokio dan Axum) terdeploy otomatis via GitHub App di Coolify ThinkStation.",
       "interfaces": [{ "unique-id": "if-sin-server-http", "protocol": "HTTPS" }]
     },
     {

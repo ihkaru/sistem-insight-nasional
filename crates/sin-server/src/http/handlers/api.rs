@@ -563,7 +563,7 @@ pub async fn db_sanity(runtime: Inject<SinRuntime>) -> ApiResponse {
     }
 }
 
-/// GET /api/v1/db/tables?limit=3
+    /// GET /api/v1/db/tables?limit=3
 pub async fn db_tables(
     runtime: Inject<SinRuntime>,
     Query(params): Query<DbTablesQueryParams>,
@@ -573,6 +573,72 @@ pub async fn db_tables(
         Err(err) => return sin_error_response(err),
     };
     match store.db_tables_preview(params.limit).await {
+        Ok(report) => (StatusCode::OK, Json(json!(report))),
+        Err(err) => sin_error_response(err),
+    }
+}
+
+#[laravel::query]
+#[derive(Debug)]
+pub struct SourcesFreshnessQueryParams {
+    pub family: Option<String>,
+    pub status: Option<String>,
+    #[serde(default = "default_sources_limit")]
+    pub limit: i64,
+}
+
+fn default_sources_limit() -> i64 {
+    200
+}
+
+#[laravel::query]
+#[derive(Debug)]
+pub struct SourcesCheckQueryParams {
+    #[serde(default = "default_check_family")]
+    pub family: String,
+}
+
+fn default_check_family() -> String {
+    "all".to_string()
+}
+
+/// GET /api/v1/sources/freshness?family=...&status=...&limit=200
+pub async fn sources_freshness(
+    runtime: Inject<SinRuntime>,
+    Query(params): Query<SourcesFreshnessQueryParams>,
+) -> ApiResponse {
+    let store = match runtime.store().await {
+        Ok(s) => s,
+        Err(err) => return sin_error_response(err),
+    };
+    match store
+        .sources_freshness_report(
+            params.family.as_deref(),
+            params.status.as_deref(),
+            params.limit,
+        )
+        .await
+    {
+        Ok(report) => (StatusCode::OK, Json(json!(report))),
+        Err(err) => sin_error_response(err),
+    }
+}
+
+/// POST /api/v1/sources/check?family=all|bps|ckan|djpk|dssd|snapshot
+pub async fn sources_check(
+    runtime: Inject<SinRuntime>,
+    Query(params): Query<SourcesCheckQueryParams>,
+) -> ApiResponse {
+    let store = runtime.store().await.ok();
+    let bps_key = std::env::var("BPS_WEBAPI_KEY").ok();
+    match sin_core::check_sources_last_update(
+        store,
+        &runtime.repo_root,
+        &params.family,
+        bps_key.as_deref(),
+    )
+    .await
+    {
         Ok(report) => (StatusCode::OK, Json(json!(report))),
         Err(err) => sin_error_response(err),
     }

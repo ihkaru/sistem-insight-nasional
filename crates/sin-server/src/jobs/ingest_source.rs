@@ -2,10 +2,12 @@ use chrono::Datelike;
 use laravel::container::Inject;
 use laravel::queue::{Queueable, job};
 use serde::{Deserialize, Serialize};
-use sin_core::ingest::{ingest_api, ingest_core_documents, ingest_file, ingest_mempawah_snapshot};
+use sin_core::ingest::{
+    ingest_api, ingest_core_documents, ingest_dssd_catalog, ingest_file, ingest_mempawah_snapshot,
+};
 use sin_core::sync::{
-    DEFAULT_YT_GATEWAY_URL, YoutubeIngestRequest, ingest_youtube_transcript, sync_bps_live,
-    sync_ckan_live, sync_djpk_live,
+    BpsSyncScope, CkanSyncMode, DEFAULT_YT_GATEWAY_URL, YoutubeIngestRequest,
+    ingest_youtube_transcript, sync_bps_with_options, sync_ckan_with_options, sync_djpk_live,
 };
 use sin_core::{ApiIngestRequest, FileIngestRequest, GovernanceTier, IngestReport, SourceFormat};
 
@@ -20,6 +22,7 @@ pub const DEFAULT_MEMPAWAH_SNAPSHOT_REL: &str =
 pub enum IngestKind {
     Snapshot,
     Docs,
+    Dssd,
     BpsSync,
     DjpkSync,
     CkanSync,
@@ -125,13 +128,30 @@ impl IngestSourceJob {
         }
     }
 
+    pub fn dssd() -> Self {
+        Self {
+            kind: IngestKind::Dssd,
+            source: "all".to_string(),
+            format: Some(SourceFormat::ApiJson),
+            activity_id: "act-dssd-sipd-6102-bulk".to_string(),
+            activity_name: "Bulk Ingest DSSD SIPD e-Walidata Mempawah (6102)".to_string(),
+            collector_entity_id: "kab-6102-walidata".to_string(),
+            tier: GovernanceTier::Kabkot,
+            ..Self::snapshot()
+        }
+    }
+
     pub fn ckan_sync() -> Self {
+        Self::ckan_sync_mode("metadata")
+    }
+
+    pub fn ckan_sync_mode(mode: &str) -> Self {
         Self {
             kind: IngestKind::CkanSync,
-            source: "ckan://satudata.mempawahkab.go.id".to_string(),
+            source: mode.to_string(),
             format: Some(SourceFormat::ApiJson),
             activity_id: "act-sync-ckan-live".to_string(),
-            activity_name: "Sinkronisasi Terjadwal Bank Oneda CKAN 23 OPD".to_string(),
+            activity_name: format!("Sinkronisasi Terjadwal Bank Oneda CKAN 23 OPD ({mode})"),
             collector_entity_id: "kab-6102-walidata".to_string(),
             tier: GovernanceTier::Opd,
             ..Self::snapshot()
@@ -152,12 +172,16 @@ impl IngestSourceJob {
     }
 
     pub fn bps_sync() -> Self {
+        Self::bps_sync_scope("strategic:2024:2026")
+    }
+
+    pub fn bps_sync_scope(spec: &str) -> Self {
         Self {
             kind: IngestKind::BpsSync,
-            source: "2024:2026".to_string(),
+            source: spec.to_string(),
             format: Some(SourceFormat::ApiJson),
             activity_id: "act-sync-bps-live".to_string(),
-            activity_name: "Sinkronisasi Terjadwal WebAPI BPS (6100/6104)".to_string(),
+            activity_name: format!("Sinkronisasi Terjadwal WebAPI BPS ({spec})"),
             collector_entity_id: "kab-6102-bps".to_string(),
             tier: GovernanceTier::Kabkot,
             ..Self::snapshot()
@@ -184,20 +208,51 @@ impl IngestSourceJob {
             IngestKind::Docs => ingest_core_documents(store, &runtime.repo_root, self.dry_run)
                 .await
                 .map_err(map_sin_error),
+            IngestKind::Dssd => {
+                let include_zeros = !self.source.eq_ignore_ascii_case("non_zero_only");
+                ingest_dssd_catalog(store, &runtime.repo_root, include_zeros, self.dry_run)
+                    .await
+                    .map_err(map_sin_error)
+            }
             IngestKind::BpsSync => {
                 let api_key = std::env::var("BPS_WEBAPI_KEY").unwrap_or_default();
                 let current_yr = chrono::Utc::now().year();
-                let (first_yr, last_yr) = self
-                    .source
-                    .split_once(':')
-                    .and_then(|(a, b)| Some((a.parse::<i32>().ok()?, b.parse::<i32>().ok()?)))
-                    .unwrap_or((current_yr - 2, current_yr));
-                sync_bps_live(
+                // Supports `2024:2026` OR `scope:from:to` (e.g., `6104:2020:2026`, `strategic:2024:2026`, `all:2020:2026`)
+                let parts: Vec<&str> = self.source.split(':').collect();
+                let (scope, first_yr, last_yr) = if parts.len() >= 3 {
+                    (
+                        BpsSyncScope::parse(parts[0]).unwrap_or(BpsSyncScope::Strategic),
+                        parts[1].parse::<i32>().unwrap_or(current_yr - 2),
+                        parts[2].parse::<i32>().unwrap_or(current_yr),
+                    )
+                } else if parts.len() == 2 {
+                    if let (Ok(a), Ok(b)) = (parts[0].parse::<i32>(), parts[1].parse::<i32>()) {
+                        (BpsSyncScope::Strategic, a, b)
+                    } else {
+                        (
+                            BpsSyncScope::parse(parts[0]).unwrap_or(BpsSyncScope::Strategic),
+                            current_yr - 2,
+                            current_yr,
+                        )
+                    }
+                } else if !self.source.trim().is_empty() {
+                    (
+                        BpsSyncScope::parse(&self.source).unwrap_or(BpsSyncScope::Strategic),
+                        current_yr - 2,
+                        current_yr,
+                    )
+                } else {
+                    (BpsSyncScope::Strategic, current_yr - 2, current_yr)
+                };
+                sync_bps_with_options(
                     store,
                     &runtime.repo_root,
                     &api_key,
+                    scope,
                     first_yr,
                     last_yr,
+                    false,
+                    None,
                     self.dry_run,
                 )
                 .await
@@ -213,9 +268,16 @@ impl IngestSourceJob {
                     .await
                     .map_err(map_sin_error)
             }
-            IngestKind::CkanSync => sync_ckan_live(store, &runtime.repo_root, self.dry_run)
-                .await
-                .map_err(map_sin_error),
+            IngestKind::CkanSync => {
+                let mode = if self.source.starts_with("ckan://") || self.source.trim().is_empty() {
+                    CkanSyncMode::Metadata
+                } else {
+                    CkanSyncMode::parse(&self.source).unwrap_or(CkanSyncMode::Latest)
+                };
+                sync_ckan_with_options(store, &runtime.repo_root, mode, false, None, self.dry_run)
+                    .await
+                    .map_err(map_sin_error)
+            }
             IngestKind::YoutubeTranscript => {
                 let gw_url = std::env::var("YT_GATEWAY_URL")
                     .ok()

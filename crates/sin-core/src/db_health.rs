@@ -23,6 +23,7 @@ pub const EXPECTED_V2_TABLES: &[&str] = &[
     "knowledge_documents",
     "observations",
     "raw_artifacts",
+    "source_watermarks",
     "statistical_activities",
     "validation_checks",
 ];
@@ -33,6 +34,7 @@ pub const REQUIRED_V2_INDEXES: &[&str] = &[
     "idx_obs_attributes_gin",
     "idx_geo_aliases_gin",
     "idx_doc_chunks_tsv_gin",
+    "idx_source_watermarks_family_status",
 ];
 
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
@@ -113,6 +115,7 @@ fn table_role(name: &str) -> &'static str {
         "geo_units" => "Hierarki wilayah temporal 10-digit + aliases JSONB",
         "statistical_activities" => "Registri kegiatan statistik (GSBPM/ROMANTIK/ARC)",
         "raw_artifacts" => "Lapisan Bronze immutable ber-SHA256",
+        "source_watermarks" => "Registri cek last_update, ETag, & watermark inkremental tiap sumber data",
         "indicators" => "Katalog indikator kanonis (SDMX/SDSN)",
         "codelists" => "Kamus klasifikasi berdimensi waktu (SIPD/GSBPM/EPSS/PDRB)",
         "ingestion_runs" => "Log eksekusi pipeline ingest (W3C PROV-O Activity)",
@@ -616,6 +619,37 @@ impl CentralStore {
             detail: json!({ "inconsistent_rse_ci_rows": bad_rse }),
         });
 
+        // SAN-15: Per-source last_update watermark tracking integrity
+        let wm_total: i64 = sqlx::query("SELECT COUNT(*) AS c FROM source_watermarks")
+            .fetch_one(self.pool())
+            .await?
+            .get("c");
+        let wm_bad: i64 = sqlx::query(
+            "SELECT COUNT(*) AS c FROM source_watermarks
+             WHERE trim(source_key) = '' OR trim(check_method) = '' OR trim(last_checked_at) = ''
+                OR source_uri LIKE '/home/%' OR source_uri LIKE '/Users/%'",
+        )
+        .fetch_one(self.pool())
+        .await?
+        .get("c");
+        let wm_families: i64 = sqlx::query("SELECT COUNT(DISTINCT source_family) AS c FROM source_watermarks")
+            .fetch_one(self.pool())
+            .await?
+            .get("c");
+        checks.push(SanityCheckItem {
+            check_id: "SAN-15".into(),
+            category: "freshness".into(),
+            severity: if wm_bad > 0 { "kritis".into() } else { "peringatan".into() },
+            passed: wm_bad == 0 && wm_total > 0,
+            violations: if wm_bad > 0 { wm_bad } else if wm_total == 0 { 1 } else { 0 },
+            summary: "Pelacakan `last_update` & watermark inkremental lintas sumber (`source_watermarks`)".into(),
+            detail: json!({
+                "watermarks_total": wm_total,
+                "source_families_tracked": wm_families,
+                "invalid_watermark_rows": wm_bad
+            }),
+        });
+
         // Honest reporting for human-input tables (NEVER seeded with dummy rows)
         let reactions_count: i64 = sqlx::query("SELECT COUNT(*) AS c FROM deck_reactions")
             .fetch_one(self.pool())
@@ -661,7 +695,7 @@ impl CentralStore {
         let mut next_actions = Vec::new();
         if checks_failed_critical == 0 && checks_failed_warning == 0 {
             next_actions.push(
-                "Seluruh 14 sanity check database lulus sempurna (termasuk NO DUMMY, EA-02 privasi, & portabilitas URI).".into(),
+                "Seluruh 15 sanity check database lulus sempurna (termasuk NO DUMMY, EA-02 privasi, portabilitas URI, & watermark last_update).".into(),
             );
         } else {
             for c in checks.iter().filter(|c| !c.passed) {

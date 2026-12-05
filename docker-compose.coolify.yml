@@ -26,6 +26,7 @@ services:
       retries: 5
 
   sin-api:
+    image: sin-app:latest
     build:
       context: .
       dockerfile: Dockerfile
@@ -66,6 +67,7 @@ services:
       start_period: 20s
 
   sin-worker:
+    image: sin-app:latest
     build:
       context: .
       dockerfile: Dockerfile
@@ -77,8 +79,15 @@ services:
     volumes:
       - sin_bronze_data:/data/bronze
     command: ["sin-server", "queue:work", "--queue=ingest,default", "--sleep=3", "--tries=3"]
+    healthcheck:
+      test: ["CMD-SHELL", "tr '\\0' ' ' < /proc/1/cmdline | grep -q 'queue:work'"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
 
   sin-scheduler:
+    image: sin-app:latest
     build:
       context: .
       dockerfile: Dockerfile
@@ -90,6 +99,12 @@ services:
     volumes:
       - sin_bronze_data:/data/bronze
     command: ["sin-server", "schedule:work"]
+    healthcheck:
+      test: ["CMD-SHELL", "tr '\\0' ' ' < /proc/1/cmdline | grep -q 'schedule:work'"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
 
 volumes:
   sin_pg_data:

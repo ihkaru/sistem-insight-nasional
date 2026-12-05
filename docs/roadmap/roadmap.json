@@ -4,13 +4,13 @@
   "updated": "2026-12-05",
   "source_policy": "Single Source of Truth terstruktur untuk sin-core, sin-cli (Agent-Ready CLI), dan sin-server (laravel/rust-framework); diselaraskan dengan docs/roadmap/phases/*.md dan kalender-tenggat.json.",
   "summary": {
-    "total_items": 103,
+    "total_items": 104,
     "done": 34,
-    "todo": 61,
+    "todo": 62,
     "deferred": 8,
     "by_executor": {
       "human_only": 22,
-      "agent_only": 57,
+      "agent_only": 58,
       "hybrid": 24
     }
   },
@@ -1601,11 +1601,51 @@
         "P7"
       ],
       "gate": null,
-      "title": "Deploy & Verifikasi Produksi PostgreSQL 16 + sin-server di Coolify (ThinkStation)",
-      "description": "Deploy & Verifikasi Produksi PostgreSQL 16 + `sin-server` di Coolify (ThinkStation): Pasang [`docker-compose.coolify.yml`](../../../docker-compose.coolify.yml) pada Coolify ThinkStation, setel rahasia `APP_KEY` & `POSTGRES_PASSWORD`, jalankan migrasi + `sin:ingest-snapshot`, verifikasi worker `queue:work`, scheduler `schedule:work`, serta koneksi CLI `sin` jarak jauh dan penyimpanan reaksi Slide 14 (`/api/v1/deck/reactions`). Tunggangan: uji prototipe deck (`PH-0019V`/`PH-0019X`) & operasional Hub-and-Spoke (`PH-0019Y`).",
+      "title": "Deploy & Verifikasi Produksi PostgreSQL 16 + sin-server di Coolify (ThinkStation) dengan GitHub App Autodeploy",
+      "description": "Deploy & Verifikasi Produksi PostgreSQL 16 + `sin-server` di Coolify (ThinkStation) dengan GitHub App Autodeploy: Pasang [`docker-compose.coolify.yml`](../../../docker-compose.coolify.yml) pada Coolify ThinkStation terhubung ke GitHub App (`KatalisBPS`, `is_auto_deploy_enabled=true`, cabang `main`, domain `https://sin.dvlpid.my.id`), setel rahasia aman (`APP_KEY`, `POSTGRES_PASSWORD`, `SIN_API_KEY`, `BPS_WEBAPI_KEY`) melalui Infisical/Coolify, verifikasi 4 container (`postgres`, `sin-api`, `sin-worker`, `sin-scheduler`), `/api/v1/health`, `sin db health`, `sin db sanity --strict`, serta koneksi CLI `sin` jarak jauh dan penyimpanan reaksi Slide 14 (`/api/v1/deck/reactions`). Tunggangan: uji prototipe deck (`PH-0019V`/`PH-0019X`) & operasional Hub-and-Spoke (`PH-0019Y`).",
       "next_actions": [
-        "Deploy docker-compose.coolify.yml di Coolify ThinkStation dengan APP_KEY & POSTGRES_PASSWORD aman",
-        "Jalankan `sin-server sin:ingest-snapshot`, verifikasi `/up`, `queue:work`, `schedule:work`, dan `/api/v1/deck/reactions`"
+        "Deploy docker-compose.coolify.yml di Coolify ThinkStation dengan GitHub App KatalisBPS autodeploy & rahasia aman",
+        "Verifikasi https://sin.dvlpid.my.id/api/v1/health, 4 container sehat, `sin db health`, dan `sin db sanity --strict`"
+      ]
+    },
+    {
+      "id": "PH-0031C",
+      "wave": "Wave 2B: Lapisan Interoperabilitas Data (*Vertical Slice Architecture* — *On-Demand* Pasca-Validasi `PH-0019V`/`PH-0019G`)",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT - Cepat",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [
+        "PH-0031",
+        "PH-0031B"
+      ],
+      "deadline_refs": [
+        "CAL-RENCANA-AKSI-SDI-MEMPAWAH",
+        "CAL-TPSS-TARGET-2026"
+      ],
+      "goals": [
+        "T-Utama",
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "pain_points": [
+        "P1",
+        "P3",
+        "P4",
+        "P6",
+        "P7"
+      ],
+      "gate": null,
+      "title": "Mekanisme Cek last_update Lintas Sumber (source_watermarks) & Bulk Ingestion Penuh Hulu (DSSD 6102, Bank Oneda 426 Dataset, & WebAPI BPS)",
+      "description": "Mekanisme Cek `last_update` Lintas Sumber (`source_watermarks`) & Bulk Ingestion Penuh Hulu (DSSD `6102`, Bank Oneda `426` Dataset/23 OPD, & WebAPI BPS `6104`/`6100`): Tambahkan tabel #16 `source_watermarks`, CLI `sin sources status|check`, API `GET /api/v1/sources/freshness` & `POST /api/v1/sources/check`, bulk ingest `sin ingest dssd` (`3.087` indikator terisi / `14.309` sel tahunan lintas `50` urusan), sinkronisasi baris inkremental `sin sync ckan --mode latest|all` (deteksi magic-byte CSV/XLSX/XLS, auto-unpivot tahun, blokir otomatis PII/BNBA `EA-02` -> `skipped_pii`, cek `last_modified`/`ETag`), sinkronisasi inkremental `sin sync bps --scope strategic|6104|6100|all` (cek `last_update` per variabel), scheduler inkremental otomatis, serta verifikasi `15/15` sanity check `NO DUMMY` di PostgreSQL 16 persisten Coolify.",
+      "next_actions": [
+        "Jalankan `sin ingest snapshot`, `sin ingest docs`, `sin ingest dssd`, `sin sync ckan --mode latest`, dan `sin sync bps --scope 6104` ke PostgreSQL Coolify ThinkStation",
+        "Verifikasi `sin sources status`, `sin sources check`, dan `sin db sanity --strict` (15/15 lulus sempurna, NO DUMMY)"
       ]
     },
     {

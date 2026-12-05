@@ -1,26 +1,101 @@
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::path::Path;
 use std::time::Duration;
 
 use chrono::{Datelike, Utc};
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
-use serde_json::{Value, json};
+use serde_json::{Map, Value, json};
 
 use crate::error::{SinError, SinResult};
-use crate::ingest::{IngestReport, parse_djpk_spreadsheetml, sha256_bytes};
+use crate::ingest::{
+    DEFAULT_DSSD_CATALOG_REL, IngestReport, parse_djpk_spreadsheetml, parse_tabular_bytes_smart,
+    resolve_mempawah_kecamatan_code, sha256_bytes,
+};
 use crate::models::{
     DataClassification, DocumentChunkInput, GovernanceTier, KnowledgeDocumentInput,
-    ObservationInput, SourceFormat, StatisticalActivityInput, ValidationCheckInput,
-    assert_no_bnba_or_secret,
+    ObservationInput, SourceCheckItem, SourceFormat, SourceWatermarkInput, SourcesCheckReport,
+    StatisticalActivityInput, ValidationCheckInput, assert_no_bnba_or_secret,
 };
 use crate::store::CentralStore;
 
 const USER_AGENT: &str = "sistem-insight-nasional/1.0 (official-upstream-sync)";
 const BPS_API_BASE: &str = "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind";
+const BPS_VAR_LIST_BASE: &str = "https://webapi.bps.go.id/v1/api/list/model/var/lang/ind";
 const CKAN_BASE: &str = "https://satudata.mempawahkab.go.id/api/3/action";
 const DJPK_BASE: &str = "https://djpk.kemenkeu.go.id/portal";
 pub const DEFAULT_YT_GATEWAY_URL: &str = "https://yt.dvlpid.my.id";
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum CkanSyncMode {
+    Metadata,
+    Priority,
+    Latest,
+    All,
+}
+
+impl CkanSyncMode {
+    pub fn parse(raw: &str) -> SinResult<Self> {
+        match raw.trim().to_ascii_lowercase().as_str() {
+            "metadata" | "meta" => Ok(Self::Metadata),
+            "priority" | "strategis" => Ok(Self::Priority),
+            "latest" | "terbaru" => Ok(Self::Latest),
+            "all" | "semua" => Ok(Self::All),
+            other => Err(SinError::Validation(format!(
+                "mode sync CKAN tidak dikenal: `{other}` (gunakan: metadata | priority | latest | all)"
+            ))),
+        }
+    }
+
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            Self::Metadata => "metadata",
+            Self::Priority => "priority",
+            Self::Latest => "latest",
+            Self::All => "all",
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum BpsSyncScope {
+    Strategic,
+    Catalog6104,
+    Catalog6100,
+    All,
+}
+
+impl BpsSyncScope {
+    pub fn parse(raw: &str) -> SinResult<Self> {
+        match raw.trim().to_ascii_lowercase().as_str() {
+            "strategic" | "strategis" => Ok(Self::Strategic),
+            "6104" | "catalog6104" | "mempawah" => Ok(Self::Catalog6104),
+            "6100" | "catalog6100" | "kalbar" => Ok(Self::Catalog6100),
+            "all" | "semua" => Ok(Self::All),
+            other => Err(SinError::Validation(format!(
+                "scope sync BPS tidak dikenal: `{other}` (gunakan: strategic | 6104 | 6100 | all)"
+            ))),
+        }
+    }
+
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            Self::Strategic => "strategic",
+            Self::Catalog6104 => "6104",
+            Self::Catalog6100 => "6100",
+            Self::All => "all",
+        }
+    }
+}
+
+struct HttpConditionalResponse {
+    not_modified: bool,
+    bytes: Vec<u8>,
+    etag: Option<String>,
+    last_modified: Option<String>,
+}
 
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
 pub struct YoutubeIngestRequest {
@@ -127,6 +202,80 @@ async fn get_bytes_with_backoff(
                         .map(|sec| sec.saturating_mul(1000).min(15_000))
                         .unwrap_or(delay_ms);
                     tokio::time::sleep(Duration::from_millis(wait)).await;
+                    delay_ms = (delay_ms * 2).min(12_000);
+                    continue;
+                }
+                return Err(SinError::Http(redact_secret(
+                    &format!("HTTP {code} saat mengakses {url}"),
+                    secret_to_redact,
+                )));
+            }
+            Err(e) => {
+                if attempt < 3 {
+                    tokio::time::sleep(Duration::from_millis(delay_ms)).await;
+                    delay_ms = (delay_ms * 2).min(12_000);
+                    continue;
+                }
+                return Err(SinError::Http(redact_secret(&e.to_string(), secret_to_redact)));
+            }
+        }
+    }
+    Err(SinError::Http(redact_secret(
+        &format!("batas percobaan ulang habis untuk {url}"),
+        secret_to_redact,
+    )))
+}
+
+async fn get_with_conditional_headers(
+    client: &reqwest::Client,
+    url: &str,
+    if_none_match: Option<&str>,
+    if_modified_since: Option<&str>,
+    secret_to_redact: Option<&str>,
+) -> SinResult<HttpConditionalResponse> {
+    let mut delay_ms = 700u64;
+    for attempt in 0..4u8 {
+        let mut req = client.get(url);
+        if let Some(etag) = if_none_match.filter(|s| !s.trim().is_empty()) {
+            req = req.header("If-None-Match", etag.trim());
+        }
+        if let Some(lms) = if_modified_since.filter(|s| !s.trim().is_empty()) {
+            req = req.header("If-Modified-Since", lms.trim());
+        }
+        match req.send().await {
+            Ok(resp) => {
+                let code = resp.status().as_u16();
+                let etag = resp
+                    .headers()
+                    .get("etag")
+                    .and_then(|v| v.to_str().ok())
+                    .map(|s| s.trim().to_string());
+                let last_modified = resp
+                    .headers()
+                    .get("last-modified")
+                    .and_then(|v| v.to_str().ok())
+                    .map(|s| s.trim().to_string());
+                if code == 304 {
+                    return Ok(HttpConditionalResponse {
+                        not_modified: true,
+                        bytes: Vec::new(),
+                        etag,
+                        last_modified,
+                    });
+                }
+                if resp.status().is_success() {
+                    let bytes = resp.bytes().await.map_err(|e| {
+                        SinError::Http(redact_secret(&e.to_string(), secret_to_redact))
+                    })?;
+                    return Ok(HttpConditionalResponse {
+                        not_modified: false,
+                        bytes: bytes.to_vec(),
+                        etag,
+                        last_modified,
+                    });
+                }
+                if matches!(code, 429 | 500 | 502 | 503 | 504) && attempt < 3 {
+                    tokio::time::sleep(Duration::from_millis(delay_ms)).await;
                     delay_ms = (delay_ms * 2).min(12_000);
                     continue;
                 }
@@ -344,7 +493,7 @@ pub async fn sync_bps_live(
         }),
     }];
 
-    persist_sync_batch(
+    let report = persist_sync_batch(
         store,
         repo_root,
         dry_run,
@@ -360,7 +509,52 @@ pub async fn sync_bps_live(
         checks,
         "sin-core::sync::bps_live",
     )
-    .await
+    .await?;
+
+    if let Some(st) = store
+        && !dry_run
+    {
+        let max_lu = observations
+            .iter()
+            .filter_map(|o| o.attributes.get("bps_last_update").and_then(Value::as_str))
+            .filter(|s| !s.is_empty())
+            .max()
+            .map(ToOwned::to_owned);
+        let _ = st
+            .upsert_source_watermark(&SourceWatermarkInput {
+                source_key: format!("bps:strategic:{first_year}-{last_year}"),
+                source_family: "bps_webapi".into(),
+                source_name: "WebAPI BPS Indikator Strategis Mempawah (6100/6104)".into(),
+                source_uri: format!("webapi://bps.go.id/6100+6104/{first_year}-{last_year}"),
+                collector_entity_id: "kab-6102-bps".into(),
+                tier: GovernanceTier::Kabkot,
+                check_method: "bps_last_update_and_sha256".into(),
+                upstream_last_modified: max_lu,
+                upstream_etag: None,
+                content_sha256: Some(sha256),
+                latest_data_period: Some(last_year.to_string()),
+                records_count: observations.len() as i64,
+                check_status: if report.observations_inserted > 0 || report.observations_revised > 0
+                {
+                    "updated".into()
+                } else {
+                    "unchanged".into()
+                },
+                changed: report.observations_inserted > 0 || report.observations_revised > 0,
+                ingested: true,
+                last_error: None,
+                metadata: json!({
+                    "scope": "strategic",
+                    "variables_polled": specs.len(),
+                    "inserted": report.observations_inserted,
+                    "revised": report.observations_revised,
+                    "unchanged": report.observations_unchanged
+                }),
+            })
+            .await;
+    }
+
+    Ok(report)
 }
 
 /// Live upstream sync for official DJPK Kemenkeu SIKD APBD & TKDD (`provinsi=14&pemda=05`, Kab. Pontianak / Mempawah).
@@ -413,7 +607,7 @@ pub async fn sync_djpk_live(
         }),
     }];
 
-    persist_sync_batch(
+    let report = persist_sync_batch(
         store,
         repo_root,
         dry_run,
@@ -429,7 +623,40 @@ pub async fn sync_djpk_live(
         checks,
         "sin-core::sync::djpk_live",
     )
-    .await
+    .await?;
+
+    if let Some(st) = store
+        && !dry_run
+    {
+        let _ = st
+            .upsert_source_watermark(&SourceWatermarkInput {
+                source_key: format!("djpk:14-05:{year}"),
+                source_family: "djpk_apbd".into(),
+                source_name: format!("SIKD DJPK Kemenkeu APBD & TKDD Mempawah TA {year}"),
+                source_uri: format!("djpk://14-05/apbd+tkdd/{year}"),
+                collector_entity_id: "nat-fiscal-authority".into(),
+                tier: GovernanceTier::Kabkot,
+                check_method: "http_headers_and_sha256".into(),
+                upstream_last_modified: Some(Utc::now().to_rfc3339()),
+                upstream_etag: None,
+                content_sha256: Some(sha256),
+                latest_data_period: Some(year.to_string()),
+                records_count: observations.len() as i64,
+                check_status: if report.observations_inserted > 0 || report.observations_revised > 0
+                {
+                    "updated".into()
+                } else {
+                    "unchanged".into()
+                },
+                changed: report.observations_inserted > 0 || report.observations_revised > 0,
+                ingested: true,
+                last_error: None,
+                metadata: json!({ "year": year, "djpk_code": "14/05" }),
+            })
+            .await;
+    }
+
+    Ok(report)
 }
 
 /// Live upstream sync for Bank Oneda CKAN (`satudata.mempawahkab.go.id`) across all 23 OPDs.
@@ -582,7 +809,7 @@ pub async fn sync_ckan_live(
         }),
     }];
 
-    persist_sync_batch(
+    let report = persist_sync_batch(
         store,
         repo_root,
         dry_run,
@@ -598,7 +825,49 @@ pub async fn sync_ckan_live(
         checks,
         "sin-core::sync::ckan_live",
     )
-    .await
+    .await?;
+
+    if let Some(st) = store
+        && !dry_run
+    {
+        let max_mod = all_pkgs
+            .iter()
+            .filter_map(|p| p.get("metadata_modified").and_then(Value::as_str))
+            .max()
+            .map(ToOwned::to_owned);
+        let _ = st
+            .upsert_source_watermark(&SourceWatermarkInput {
+                source_key: "ckan:mempawah:catalog".into(),
+                source_family: "ckan_bank_oneda".into(),
+                source_name: "Katalog Portal Satu Data Bank Oneda (23 OPD)".into(),
+                source_uri: "https://satudata.mempawahkab.go.id/api/3/action/package_search".into(),
+                collector_entity_id: "kab-6102-walidata".into(),
+                tier: GovernanceTier::Opd,
+                check_method: "ckan_metadata_modified".into(),
+                upstream_last_modified: max_mod,
+                upstream_etag: None,
+                content_sha256: Some(sha256),
+                latest_data_period: Some(current_year.to_string()),
+                records_count: all_pkgs.len() as i64,
+                check_status: if report.observations_inserted > 0 || report.observations_revised > 0
+                {
+                    "updated".into()
+                } else {
+                    "unchanged".into()
+                },
+                changed: report.observations_inserted > 0 || report.observations_revised > 0,
+                ingested: true,
+                last_error: None,
+                metadata: json!({
+                    "datasets_total": all_pkgs.len(),
+                    "organizations_total": by_org.len(),
+                    "stale_opds_ge_3yr_lag": stale_opds
+                }),
+            })
+            .await;
+    }
+
+    Ok(report)
 }
 
 /// Sanctioned YouTube transcript ingestor calling audited microservice `yt-api-gateway`
@@ -821,6 +1090,36 @@ pub async fn ingest_youtube_transcript(
         )
         .await?;
 
+    let _ = store
+        .upsert_source_watermark(&SourceWatermarkInput {
+            source_key: format!("yt:{video_id}"),
+            source_family: "youtube_gateway".into(),
+            source_name: format!("[{channel}] {title}"),
+            source_uri: source_uri.clone(),
+            collector_entity_id: req.collector_entity_id.clone(),
+            tier: req.tier,
+            check_method: "yt_gateway_sha256".into(),
+            upstream_last_modified: info
+                .get("upload_date")
+                .or_else(|| info.get("publish_date"))
+                .and_then(Value::as_str)
+                .map(ToOwned::to_owned),
+            upstream_etag: None,
+            content_sha256: Some(sha256.clone()),
+            latest_data_period: Some(Utc::now().format("%Y-%m-%d").to_string()),
+            records_count: doc_rec.chunks_stored as i64,
+            check_status: if stats.inserted > 0 || stats.revised > 0 {
+                "updated".into()
+            } else {
+                "unchanged".into()
+            },
+            changed: stats.inserted > 0 || stats.revised > 0,
+            ingested: true,
+            last_error: None,
+            metadata: json!({ "video_id": video_id, "channel": channel, "gateway": base }),
+        })
+        .await;
+
     Ok(IngestReport {
         dry_run: false,
         source_format: "youtube_transcript".into(),
@@ -980,6 +1279,1628 @@ async fn persist_sync_batch(
             "Verifikasi mutu validasi & kebaruan: sin quality --json".into(),
             "Cek keragaman live: sin diversity --with-db --json".into(),
         ],
+    })
+}
+
+fn is_priority_opd_slug(slug: &str) -> bool {
+    let s = slug.to_ascii_lowercase();
+    [
+        "inspektorat",
+        "diskominfo",
+        "dpmptsp",
+        "bpkad",
+        "dinkes",
+        "kesehatan",
+        "pupr",
+        "perkimtan",
+        "dishub",
+        "perhubungan",
+        "lingkungan",
+        "dispusip",
+        "perpustakaan",
+        "distan",
+        "pertanian",
+        "perindag",
+        "naker",
+        "bapperida",
+        "bappeda",
+        "dinsos",
+        "sosial",
+    ]
+    .iter()
+    .any(|kw| s.contains(kw))
+}
+
+fn extract_year_hint(text: &str) -> i32 {
+    let mut best = 0i32;
+    for yr in 2015..=2030 {
+        if text.contains(&yr.to_string()) && yr > best {
+            best = yr;
+        }
+    }
+    best
+}
+
+fn clean_html_label(raw: &str) -> String {
+    let mut out = String::with_capacity(raw.len());
+    let mut in_tag = false;
+    for ch in raw.chars() {
+        match ch {
+            '<' => in_tag = true,
+            '>' => in_tag = false,
+            _ if !in_tag => out.push(ch),
+            _ => {}
+        }
+    }
+    out.replace("&amp;", "&")
+        .replace("&nbsp;", " ")
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
+/// Incremental bulk row ingestor for Bank Oneda CKAN (`satudata.mempawahkab.go.id`, 426 datasets / 23 OPDs).
+/// - Always refreshes per-OPD freshness summary (`ckan.opd_dataset_count`, `ckan.opd_latest_year`) and catalog watermark.
+/// - For `mode != Metadata`, selects clean tabular resources (`Priority`, `Latest` per dataset, or `All` distinct years),
+///   checks `source_watermarks` (`last_modified`/`metadata_modified` + `If-None-Match`/`If-Modified-Since`) BEFORE download,
+///   auto-detects CSV/XLSX/XLS magic bytes, unpivots wide years, blocks PII/BNBA (`EA-02` -> `skipped_pii`), and checkpoints per resource.
+pub async fn sync_ckan_with_options(
+    store: Option<&CentralStore>,
+    repo_root: &Path,
+    mode: CkanSyncMode,
+    force: bool,
+    max_datasets: Option<usize>,
+    dry_run: bool,
+) -> SinResult<IngestReport> {
+    if mode == CkanSyncMode::Metadata {
+        return sync_ckan_live(store, repo_root, dry_run).await;
+    }
+
+    // Step 1: Always refresh catalog & 23-OPD freshness metrics first.
+    let meta_report = sync_ckan_live(store, repo_root, dry_run).await?;
+    let client = build_http_client()?;
+    let current_year = Utc::now().year();
+
+    // Fetch all packages via paginated package_search
+    let mut start = 0usize;
+    let rows = 100usize;
+    let mut all_pkgs: Vec<Value> = Vec::new();
+    loop {
+        let url = format!("{CKAN_BASE}/package_search?rows={rows}&start={start}");
+        let bytes = get_bytes_with_backoff(&client, &url, None, None).await?;
+        let body: Value = serde_json::from_slice(&bytes)?;
+        let count = body
+            .pointer("/result/count")
+            .and_then(Value::as_u64)
+            .unwrap_or(0) as usize;
+        let batch = body
+            .pointer("/result/results")
+            .and_then(Value::as_array)
+            .cloned()
+            .unwrap_or_default();
+        let batch_len = batch.len();
+        all_pkgs.extend(batch);
+        if all_pkgs.len() >= count || batch_len == 0 || start >= 2000 {
+            break;
+        }
+        start += rows;
+    }
+
+    // Sort priority OPDs first so strategic RPJMD/Lokus Emas datasets always ingest first!
+    all_pkgs.sort_by_key(|pkg| {
+        let slug = pkg
+            .pointer("/organization/name")
+            .and_then(Value::as_str)
+            .unwrap_or("");
+        let prio = if is_priority_opd_slug(slug) { 0u8 } else { 1u8 };
+        let mod_ts = pkg
+            .get("metadata_modified")
+            .and_then(Value::as_str)
+            .unwrap_or("")
+            .to_string();
+        (prio, std::cmp::Reverse(mod_ts))
+    });
+
+    if mode == CkanSyncMode::Priority {
+        all_pkgs.retain(|pkg| {
+            let slug = pkg
+                .pointer("/organization/name")
+                .and_then(Value::as_str)
+                .unwrap_or("");
+            is_priority_opd_slug(slug)
+        });
+    }
+    if let Some(limit) = max_datasets {
+        all_pkgs.truncate(limit);
+    }
+
+    if let Some(st) = store
+        && !dry_run
+    {
+        st.seed_actors_from_registry(repo_root).await?;
+    }
+
+    let mut total_bytes = meta_report.byte_size;
+    let mut total_parsed = meta_report.observations_parsed;
+    let mut total_inserted = meta_report.observations_inserted;
+    let mut total_revised = meta_report.observations_revised;
+    let mut total_unchanged = meta_report.observations_unchanged;
+    let mut total_rejected = meta_report.observations_rejected;
+    let mut resources_downloaded = 0usize;
+    let mut resources_skipped_unchanged = 0usize;
+    let mut resources_skipped_pii = 0usize;
+    let mut resources_errored = 0usize;
+    let mut combined_hasher = sha2::Sha256::new();
+    use sha2::Digest;
+    combined_hasher.update(meta_report.sha256.as_bytes());
+    let mut sample_obs_ids = meta_report.sample_obs_ids;
+
+    for pkg in &all_pkgs {
+        let pkg_slug = pkg
+            .get("name")
+            .and_then(Value::as_str)
+            .unwrap_or("dataset")
+            .to_string();
+        let pkg_title = pkg
+            .get("title")
+            .and_then(Value::as_str)
+            .unwrap_or(&pkg_slug)
+            .to_string();
+        let org_slug = pkg
+            .pointer("/organization/name")
+            .and_then(Value::as_str)
+            .unwrap_or("opd")
+            .to_string();
+        let org_title = pkg
+            .pointer("/organization/title")
+            .and_then(Value::as_str)
+            .unwrap_or(&org_slug)
+            .to_string();
+        let pkg_modified = pkg
+            .get("metadata_modified")
+            .and_then(Value::as_str)
+            .map(ToOwned::to_owned);
+
+        let Some(resources) = pkg.get("resources").and_then(Value::as_array) else {
+            continue;
+        };
+
+        // Filter tabular resources and group by year so paired CSV + XLSX of identical year prefer CSV (avoiding duplicate rows).
+        #[derive(Clone)]
+        struct ResCandidate {
+            id: String,
+            name: String,
+            url: String,
+            format: String,
+            year_hint: i32,
+            last_modified: Option<String>,
+            is_csv: bool,
+        }
+        let mut by_year: BTreeMap<i32, ResCandidate> = BTreeMap::new();
+        for res in resources {
+            let url = res
+                .get("url")
+                .and_then(Value::as_str)
+                .unwrap_or("")
+                .trim()
+                .to_string();
+            if !(url.starts_with("http://") || url.starts_with("https://")) {
+                continue;
+            }
+            let fmt = res
+                .get("format")
+                .and_then(Value::as_str)
+                .unwrap_or("")
+                .trim()
+                .to_ascii_uppercase();
+            if !matches!(fmt.as_str(), "CSV" | "XLSX" | "XLS" | "") {
+                continue;
+            }
+            let name = res
+                .get("name")
+                .and_then(Value::as_str)
+                .unwrap_or(&pkg_title)
+                .to_string();
+            let id = res
+                .get("id")
+                .and_then(Value::as_str)
+                .unwrap_or("")
+                .to_string();
+            if id.is_empty() {
+                continue;
+            }
+            let yr = extract_year_hint(&format!("{name} {url}"));
+            let is_csv = fmt == "CSV" || url.to_ascii_lowercase().ends_with(".csv");
+            let lm = res
+                .get("last_modified")
+                .or_else(|| res.get("created"))
+                .and_then(Value::as_str)
+                .map(ToOwned::to_owned)
+                .or_else(|| pkg_modified.clone());
+            let cand = ResCandidate {
+                id,
+                name,
+                url,
+                format: if fmt.is_empty() { "CSV".into() } else { fmt },
+                year_hint: yr,
+                last_modified: lm,
+                is_csv,
+            };
+            match by_year.get(&yr) {
+                None => {
+                    by_year.insert(yr, cand);
+                }
+                Some(prev) => {
+                    // Prefer CSV over XLSX/XLS for same year; otherwise prefer newer last_modified
+                    if (cand.is_csv && !prev.is_csv)
+                        || (cand.is_csv == prev.is_csv && cand.last_modified > prev.last_modified)
+                    {
+                        by_year.insert(yr, cand);
+                    }
+                }
+            }
+        }
+
+        let selected: Vec<ResCandidate> = match mode {
+            CkanSyncMode::All => by_year.into_values().rev().collect(),
+            CkanSyncMode::Latest | CkanSyncMode::Priority => {
+                by_year.into_values().next_back().into_iter().collect()
+            }
+            CkanSyncMode::Metadata => Vec::new(),
+        };
+
+        for cand in selected {
+            let wm_key = format!("ckan:mempawah:res:{}", cand.id);
+            let existing_wm = if let Some(st) = store {
+                st.get_source_watermark(&wm_key).await.ok().flatten()
+            } else {
+                None
+            };
+
+            // Incremental last_update skip BEFORE downloading bytes!
+            if !force
+                && let Some(wm) = &existing_wm
+                && matches!(wm.check_status.as_str(), "updated" | "unchanged")
+                && wm.upstream_last_modified.is_some()
+                && wm.upstream_last_modified == cand.last_modified
+            {
+                resources_skipped_unchanged += 1;
+                if let Some(st) = store
+                    && !dry_run
+                {
+                    let _ = st
+                        .upsert_source_watermark(&SourceWatermarkInput {
+                            source_key: wm_key,
+                            source_family: "ckan_bank_oneda".into(),
+                            source_name: format!("[{org_title}] {}", cand.name),
+                            source_uri: cand.url,
+                            collector_entity_id: "kab-6102-opd-produsen-data".into(),
+                            tier: GovernanceTier::Opd,
+                            check_method: "ckan_last_modified_and_etag".into(),
+                            upstream_last_modified: cand.last_modified,
+                            upstream_etag: wm.upstream_etag.clone(),
+                            content_sha256: wm.content_sha256.clone(),
+                            latest_data_period: wm.latest_data_period.clone(),
+                            records_count: wm.records_count,
+                            check_status: "unchanged".into(),
+                            changed: false,
+                            ingested: false,
+                            last_error: None,
+                            metadata: json!({ "dataset_slug": pkg_slug, "org_slug": org_slug, "skipped_download": true }),
+                        })
+                        .await;
+                }
+                continue;
+            }
+
+            let if_none_match = if force {
+                None
+            } else {
+                existing_wm.as_ref().and_then(|w| w.upstream_etag.as_deref())
+            };
+            let if_mod_since = if force {
+                None
+            } else {
+                existing_wm
+                    .as_ref()
+                    .and_then(|w| w.upstream_last_modified.as_deref())
+            };
+
+            let fetch = match get_with_conditional_headers(
+                &client,
+                &cand.url,
+                if_none_match,
+                if_mod_since,
+                None,
+            )
+            .await
+            {
+                Ok(f) => f,
+                Err(e) => {
+                    resources_errored += 1;
+                    if let Some(st) = store
+                        && !dry_run
+                    {
+                        let _ = st
+                            .upsert_source_watermark(&SourceWatermarkInput {
+                                source_key: wm_key,
+                                source_family: "ckan_bank_oneda".into(),
+                                source_name: format!("[{org_title}] {}", cand.name),
+                                source_uri: cand.url,
+                                collector_entity_id: "kab-6102-opd-produsen-data".into(),
+                                tier: GovernanceTier::Opd,
+                                check_method: "ckan_last_modified_and_etag".into(),
+                                upstream_last_modified: cand.last_modified,
+                                upstream_etag: None,
+                                content_sha256: None,
+                                latest_data_period: None,
+                                records_count: 0,
+                                check_status: "error".into(),
+                                changed: false,
+                                ingested: false,
+                                last_error: Some(e.to_string().chars().take(240).collect()),
+                                metadata: json!({ "dataset_slug": pkg_slug, "org_slug": org_slug }),
+                            })
+                            .await;
+                    }
+                    continue;
+                }
+            };
+
+            if fetch.not_modified {
+                resources_skipped_unchanged += 1;
+                continue;
+            }
+
+            resources_downloaded += 1;
+            let res_sha = sha256_bytes(&fetch.bytes);
+            total_bytes += fetch.bytes.len() as i64;
+            combined_hasher.update(res_sha.as_bytes());
+
+            // Skip re-parsing if SHA-256 identical to already-ingested watermark
+            if !force
+                && let Some(wm) = &existing_wm
+                && wm.content_sha256.as_deref() == Some(res_sha.as_str())
+                && matches!(wm.check_status.as_str(), "updated" | "unchanged")
+            {
+                resources_skipped_unchanged += 1;
+                continue;
+            }
+
+            let short_org: String = org_slug
+                .chars()
+                .filter(|c| c.is_ascii_alphanumeric() || *c == '-' || *c == '_')
+                .take(28)
+                .collect();
+            let short_pkg: String = pkg_slug
+                .chars()
+                .filter(|c| c.is_ascii_alphanumeric() || *c == '-' || *c == '_')
+                .take(48)
+                .collect();
+            let ind_id = format!("ckan.{short_org}.{short_pkg}");
+            let default_yr = if cand.year_hint > 0 {
+                cand.year_hint.to_string()
+            } else {
+                current_year.to_string()
+            };
+
+            let mut extra_dims = Map::new();
+            extra_dims.insert("organization_slug".into(), Value::String(org_slug.clone()));
+            extra_dims.insert("dataset_slug".into(), Value::String(pkg_slug.clone()));
+            extra_dims.insert("resource_id".into(), Value::String(cand.id.clone()));
+
+            let mut extra_attrs = Map::new();
+            extra_attrs.insert("source_system".into(), Value::String("bank_oneda_ckan_rows".into()));
+            extra_attrs.insert("organization_title".into(), Value::String(org_title.clone()));
+            extra_attrs.insert("resource_name".into(), Value::String(cand.name.clone()));
+            extra_attrs.insert("declared_format".into(), Value::String(cand.format.clone()));
+
+            let parsed = parse_tabular_bytes_smart(
+                &fetch.bytes,
+                &ind_id,
+                &pkg_title,
+                "6104",
+                GovernanceTier::Opd,
+                "unit",
+                &default_yr,
+                &extra_dims,
+                &extra_attrs,
+            );
+
+            match parsed {
+                Err(SinError::PolicyBlocked(reason)) => {
+                    resources_skipped_pii += 1;
+                    if let Some(st) = store
+                        && !dry_run
+                    {
+                        let _ = st
+                            .upsert_source_watermark(&SourceWatermarkInput {
+                                source_key: wm_key,
+                                source_family: "ckan_bank_oneda".into(),
+                                source_name: format!("[{org_title}] {}", cand.name),
+                                source_uri: cand.url,
+                                collector_entity_id: "kab-6102-opd-produsen-data".into(),
+                                tier: GovernanceTier::Opd,
+                                check_method: "ckan_last_modified_and_etag".into(),
+                                upstream_last_modified: cand.last_modified.or(fetch.last_modified),
+                                upstream_etag: fetch.etag,
+                                content_sha256: Some(res_sha),
+                                latest_data_period: Some(default_yr),
+                                records_count: 0,
+                                check_status: "skipped_pii".into(),
+                                changed: false,
+                                ingested: false,
+                                last_error: Some(reason.chars().take(240).collect()),
+                                metadata: json!({ "dataset_slug": pkg_slug, "org_slug": org_slug, "ea02_blocked": true }),
+                            })
+                            .await;
+                    }
+                    continue;
+                }
+                Err(e) => {
+                    resources_errored += 1;
+                    if let Some(st) = store
+                        && !dry_run
+                    {
+                        let _ = st
+                            .upsert_source_watermark(&SourceWatermarkInput {
+                                source_key: wm_key,
+                                source_family: "ckan_bank_oneda".into(),
+                                source_name: format!("[{org_title}] {}", cand.name),
+                                source_uri: cand.url,
+                                collector_entity_id: "kab-6102-opd-produsen-data".into(),
+                                tier: GovernanceTier::Opd,
+                                check_method: "ckan_last_modified_and_etag".into(),
+                                upstream_last_modified: cand.last_modified.or(fetch.last_modified),
+                                upstream_etag: fetch.etag,
+                                content_sha256: Some(res_sha),
+                                latest_data_period: Some(default_yr),
+                                records_count: 0,
+                                check_status: "error".into(),
+                                changed: false,
+                                ingested: false,
+                                last_error: Some(e.to_string().chars().take(240).collect()),
+                                metadata: json!({ "dataset_slug": pkg_slug, "org_slug": org_slug }),
+                            })
+                            .await;
+                    }
+                    continue;
+                }
+                Ok((obs, rej, parse_meta)) => {
+                    total_parsed += obs.len();
+                    total_rejected += rej;
+                    if let Some(st) = store
+                        && !dry_run
+                    {
+                        let act_id = format!("act-ckan-res-{}", &cand.id[..cand.id.len().min(16)]);
+                        let fmt_enum = if parse_meta
+                            .get("detected_format")
+                            .and_then(Value::as_str)
+                            .unwrap_or("")
+                            .starts_with("xls")
+                        {
+                            SourceFormat::Excel
+                        } else {
+                            SourceFormat::Csv
+                        };
+                        let now_date = Utc::now().format("%Y-%m-%d").to_string();
+                        let _ = st
+                            .upsert_activity(&StatisticalActivityInput {
+                                activity_id: act_id.clone(),
+                                name: format!("Bank Oneda [{org_title}]: {}", cand.name),
+                                collector_entity_id: "kab-6102-opd-produsen-data".into(),
+                                tier: GovernanceTier::Opd,
+                                romantik_code: None,
+                                arc_schedule: Some("sinkronisasi-inkremental-ckan".into()),
+                                gsbpm_scope: "4.Collect -> 5.Process".into(),
+                            })
+                            .await;
+                        if let Ok(art) = st
+                            .register_raw_artifact(
+                                &act_id,
+                                "kab-6102-opd-produsen-data",
+                                GovernanceTier::Opd,
+                                fmt_enum,
+                                &cand.url,
+                                &res_sha,
+                                fetch.bytes.len() as i64,
+                                &now_date,
+                                DataClassification::Terbuka,
+                                &json!({
+                                    "dataset_slug": pkg_slug,
+                                    "org_slug": org_slug,
+                                    "resource_id": cand.id,
+                                    "parse_meta": parse_meta,
+                                }),
+                            )
+                            .await
+                            && let Ok(run) = st
+                                .start_ingestion_run(
+                                    &art.artifact_id,
+                                    "agent_worker",
+                                    "sin-core::sync::ckan_rows",
+                                    Some("data-ingestor@2.0.0"),
+                                    option_env!("SIN_GIT_COMMIT"),
+                                )
+                                .await
+                        {
+                            match st.upsert_observations_bitemporal(&run.run_id, &obs).await {
+                                Ok(stats) => {
+                                    total_inserted += stats.inserted;
+                                    total_revised += stats.revised;
+                                    total_unchanged += stats.unchanged;
+                                    for oid in stats.obs_ids {
+                                        if sample_obs_ids.len() < 5 {
+                                            sample_obs_ids.push(oid);
+                                        }
+                                    }
+                                    let _ = st
+                                        .record_validation_check(
+                                            &run.run_id,
+                                            &ValidationCheckInput {
+                                                gsbpm_phase: "5.3 Review and Validate".into(),
+                                                epss_indicator_code: Some("20201".into()),
+                                                rule_name: "ckan_resource_tabular_parse".into(),
+                                                passed: !obs.is_empty(),
+                                                rows_checked: (obs.len() + rej) as i64,
+                                                rows_failed: rej as i64,
+                                                detail: json!({
+                                                    "dataset_slug": pkg_slug,
+                                                    "org_slug": org_slug,
+                                                    "resource_id": cand.id,
+                                                    "parse_meta": parse_meta,
+                                                }),
+                                            },
+                                        )
+                                        .await;
+                                    let _ = st
+                                        .finish_ingestion_run(
+                                            &run.run_id,
+                                            "completed",
+                                            (stats.inserted + stats.revised) as i64,
+                                            rej as i64,
+                                        )
+                                        .await;
+                                    let max_yr = obs
+                                        .iter()
+                                        .map(|o| o.time_period.as_str())
+                                        .max()
+                                        .unwrap_or(&default_yr)
+                                        .to_string();
+                                    let changed = stats.inserted > 0 || stats.revised > 0;
+                                    let _ = st
+                                        .upsert_source_watermark(&SourceWatermarkInput {
+                                            source_key: wm_key,
+                                            source_family: "ckan_bank_oneda".into(),
+                                            source_name: format!("[{org_title}] {}", cand.name),
+                                            source_uri: cand.url,
+                                            collector_entity_id: "kab-6102-opd-produsen-data".into(),
+                                            tier: GovernanceTier::Opd,
+                                            check_method: "ckan_last_modified_and_etag".into(),
+                                            upstream_last_modified: cand
+                                                .last_modified
+                                                .or(fetch.last_modified),
+                                            upstream_etag: fetch.etag,
+                                            content_sha256: Some(res_sha),
+                                            latest_data_period: Some(max_yr),
+                                            records_count: obs.len() as i64,
+                                            check_status: if changed {
+                                                "updated".into()
+                                            } else {
+                                                "unchanged".into()
+                                            },
+                                            changed,
+                                            ingested: true,
+                                            last_error: None,
+                                            metadata: json!({
+                                                "dataset_slug": pkg_slug,
+                                                "org_slug": org_slug,
+                                                "inserted": stats.inserted,
+                                                "revised": stats.revised,
+                                                "unchanged": stats.unchanged,
+                                                "parse_meta": parse_meta
+                                            }),
+                                        })
+                                        .await;
+                                }
+                                Err(e) => {
+                                    resources_errored += 1;
+                                    let _ = st
+                                        .finish_ingestion_run(&run.run_id, "failed", 0, obs.len() as i64)
+                                        .await;
+                                    let _ = st
+                                        .upsert_source_watermark(&SourceWatermarkInput {
+                                            source_key: wm_key,
+                                            source_family: "ckan_bank_oneda".into(),
+                                            source_name: format!("[{org_title}] {}", cand.name),
+                                            source_uri: cand.url,
+                                            collector_entity_id: "kab-6102-opd-produsen-data".into(),
+                                            tier: GovernanceTier::Opd,
+                                            check_method: "ckan_last_modified_and_etag".into(),
+                                            upstream_last_modified: cand.last_modified,
+                                            upstream_etag: fetch.etag,
+                                            content_sha256: Some(res_sha),
+                                            latest_data_period: Some(default_yr),
+                                            records_count: 0,
+                                            check_status: if matches!(e, SinError::PolicyBlocked(_)) {
+                                                resources_skipped_pii += 1;
+                                                "skipped_pii".into()
+                                            } else {
+                                                "error".into()
+                                            },
+                                            changed: false,
+                                            ingested: false,
+                                            last_error: Some(e.to_string().chars().take(240).collect()),
+                                            metadata: json!({ "dataset_slug": pkg_slug, "org_slug": org_slug }),
+                                        })
+                                        .await;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            tokio::time::sleep(Duration::from_millis(80)).await;
+        }
+    }
+
+    let checks = vec![ValidationCheckInput {
+        gsbpm_phase: "5.1 Integrate Data".into(),
+        epss_indicator_code: Some("20201".into()),
+        rule_name: format!("ckan_bulk_rows_{}", mode.as_str()),
+        passed: resources_downloaded > 0 || resources_skipped_unchanged > 0,
+        rows_checked: (resources_downloaded + resources_skipped_unchanged + resources_errored + resources_skipped_pii) as i64,
+        rows_failed: (resources_errored + resources_skipped_pii) as i64,
+        detail: json!({
+            "mode": mode.as_str(),
+            "datasets_scanned": all_pkgs.len(),
+            "resources_downloaded": resources_downloaded,
+            "resources_skipped_unchanged": resources_skipped_unchanged,
+            "resources_skipped_pii_ea02": resources_skipped_pii,
+            "resources_errored": resources_errored,
+            "observations_inserted": total_inserted,
+            "observations_revised": total_revised,
+            "observations_unchanged": total_unchanged,
+        }),
+    }];
+
+    Ok(IngestReport {
+        dry_run,
+        source_format: format!("ckan_rows_{}", mode.as_str()),
+        source_uri: format!("ckan://satudata.mempawahkab.go.id/bulk/{}", mode.as_str()),
+        sha256: hex::encode(combined_hasher.finalize()),
+        byte_size: total_bytes,
+        collector_entity_id: "kab-6102-walidata".into(),
+        tier: "opd,kecamatan".into(),
+        artifact_id: meta_report.artifact_id,
+        run_id: meta_report.run_id,
+        observations_parsed: total_parsed,
+        observations_inserted: total_inserted,
+        observations_revised: total_revised,
+        observations_unchanged: total_unchanged,
+        observations_rejected: total_rejected,
+        documents_stored: 0,
+        chunks_stored: 0,
+        sample_obs_ids,
+        validation_checks: checks,
+        next_actions: vec![
+            "Cek status watermark seluruh resource Bank Oneda: sin sources status --family ckan_bank_oneda --json".into(),
+            "Verifikasi sanity check NO DUMMY & EA-02: sin db sanity --strict --json".into(),
+        ],
+    })
+}
+
+/// Fetch live variable metadata list (`var_id`, `title`, `unit`, `last_update`) from BPS WebAPI `list/model/var`.
+async fn fetch_bps_var_catalog(
+    client: &reqwest::Client,
+    domain: &str,
+    api_key: &str,
+) -> SinResult<Vec<(i64, String, String, Option<String>)>> {
+    let mut out = Vec::new();
+    let mut page = 1u64;
+    let mut total_pages = 1u64;
+    while page <= total_pages && page <= 60 {
+        let url = format!(
+            "{BPS_VAR_LIST_BASE}/domain/{domain}/page/{page}/key/{}/",
+            api_key.trim()
+        );
+        let bytes = get_bytes_with_backoff(client, &url, None, Some(api_key)).await?;
+        let doc: Value = serde_json::from_slice(&bytes)?;
+        if doc.get("data-availability").and_then(Value::as_str) != Some("available") {
+            break;
+        }
+        if let Some(arr) = doc.get("data").and_then(Value::as_array) {
+            if let Some(meta) = arr.first() {
+                total_pages = meta.get("pages").and_then(Value::as_u64).unwrap_or(1);
+            }
+            if let Some(items) = arr.get(1).and_then(Value::as_array) {
+                for it in items {
+                    let var_id = it
+                        .get("var_id")
+                        .and_then(|v| {
+                            v.as_i64()
+                                .or_else(|| v.as_str().and_then(|s| s.parse::<i64>().ok()))
+                        })
+                        .unwrap_or(0);
+                    if var_id <= 0 {
+                        continue;
+                    }
+                    let title = clean_html_label(
+                        it.get("title").and_then(Value::as_str).unwrap_or("Indikator BPS"),
+                    );
+                    let unit = clean_html_label(
+                        it.get("unit").and_then(Value::as_str).unwrap_or("unit"),
+                    );
+                    let lu = it
+                        .get("last_update")
+                        .or_else(|| it.get("updt_date"))
+                        .and_then(Value::as_str)
+                        .map(|s| s.trim().to_string())
+                        .filter(|s| !s.is_empty());
+                    out.push((
+                        var_id,
+                        title,
+                        if unit.is_empty() { "unit".into() } else { unit },
+                        lu,
+                    ));
+                }
+            }
+        }
+        page += 1;
+        tokio::time::sleep(Duration::from_millis(120)).await;
+    }
+    Ok(out)
+}
+
+/// Incremental bulk sync for official BPS WebAPI v1 (`strategic`, `6104` Mempawah catalog, `6100` Kalbar catalog, or `all`).
+/// Uses `list/model/var` `last_update` against `source_watermarks` (`bps:{domain}:var:{var_id}`) so unchanged variables are skipped!
+#[allow(clippy::too_many_arguments)]
+pub async fn sync_bps_with_options(
+    store: Option<&CentralStore>,
+    repo_root: &Path,
+    api_key: &str,
+    scope: BpsSyncScope,
+    first_year: i32,
+    last_year: i32,
+    force: bool,
+    max_vars: Option<usize>,
+    dry_run: bool,
+) -> SinResult<IngestReport> {
+    if scope == BpsSyncScope::Strategic {
+        return sync_bps_live(store, repo_root, api_key, first_year, last_year, dry_run).await;
+    }
+    if api_key.trim().is_empty() {
+        return Err(SinError::Validation(
+            "BPS_WEBAPI_KEY wajib disetel lewat environment/Infisical untuk sync BPS katalog penuh".into(),
+        ));
+    }
+
+    let client = build_http_client()?;
+    if let Some(st) = store
+        && !dry_run
+    {
+        st.seed_actors_from_registry(repo_root).await?;
+    }
+
+    let domains: Vec<&str> = match scope {
+        BpsSyncScope::Catalog6104 => vec!["6104"],
+        BpsSyncScope::Catalog6100 => vec!["6100"],
+        BpsSyncScope::All => vec!["6104", "6100"],
+        BpsSyncScope::Strategic => vec![],
+    };
+
+    let mut total_bytes = 0i64;
+    let mut total_parsed = 0usize;
+    let mut total_inserted = 0usize;
+    let mut total_revised = 0usize;
+    let mut total_unchanged = 0usize;
+    let mut vars_fetched = 0usize;
+    let mut vars_skipped_unchanged = 0usize;
+    let mut vars_unavailable = 0usize;
+    let mut vars_errored = 0usize;
+    let mut sample_obs_ids: Vec<String> = Vec::new();
+    use sha2::Digest;
+    let mut combined_hasher = sha2::Sha256::new();
+
+    // First run strategic sync too when scope == All so core RPJMD indicators get their canonical `bps.*` IDs
+    if scope == BpsSyncScope::All {
+        let strat = sync_bps_live(store, repo_root, api_key, first_year, last_year, dry_run).await?;
+        total_bytes += strat.byte_size;
+        total_parsed += strat.observations_parsed;
+        total_inserted += strat.observations_inserted;
+        total_revised += strat.observations_revised;
+        total_unchanged += strat.observations_unchanged;
+        combined_hasher.update(strat.sha256.as_bytes());
+    }
+
+    for domain in domains {
+        let mut catalog = fetch_bps_var_catalog(&client, domain, api_key).await?;
+        if let Some(limit) = max_vars {
+            catalog.truncate(limit);
+        }
+
+        for (var_id, title, unit, cat_last_update) in catalog {
+            let wm_key = format!("bps:{domain}:var:{var_id}");
+            let existing_wm = if let Some(st) = store {
+                st.get_source_watermark(&wm_key).await.ok().flatten()
+            } else {
+                None
+            };
+
+            // Skip unchanged variable BEFORE hitting data endpoint when catalog `last_update` matches watermark!
+            if !force
+                && let Some(wm) = &existing_wm
+                && matches!(wm.check_status.as_str(), "updated" | "unchanged")
+                && cat_last_update.is_some()
+                && wm.upstream_last_modified == cat_last_update
+            {
+                vars_skipped_unchanged += 1;
+                continue;
+            }
+
+            let url = format!(
+                "{BPS_API_BASE}/domain/{domain}/var/{var_id}/key/{}/",
+                api_key.trim()
+            );
+            let bytes = match get_bytes_with_backoff(&client, &url, None, Some(api_key)).await {
+                Ok(b) => b,
+                Err(e) => {
+                    vars_errored += 1;
+                    if let Some(st) = store
+                        && !dry_run
+                    {
+                        let _ = st
+                            .upsert_source_watermark(&SourceWatermarkInput {
+                                source_key: wm_key,
+                                source_family: "bps_webapi".into(),
+                                source_name: format!("[BPS {domain}] {title}"),
+                                source_uri: format!("webapi://bps.go.id/{domain}/var/{var_id}"),
+                                collector_entity_id: "kab-6102-bps".into(),
+                                tier: if domain == "6104" {
+                                    GovernanceTier::Kabkot
+                                } else {
+                                    GovernanceTier::Provinsi
+                                },
+                                check_method: "bps_var_last_update".into(),
+                                upstream_last_modified: cat_last_update,
+                                upstream_etag: None,
+                                content_sha256: None,
+                                latest_data_period: None,
+                                records_count: 0,
+                                check_status: "error".into(),
+                                changed: false,
+                                ingested: false,
+                                last_error: Some(e.to_string().chars().take(240).collect()),
+                                metadata: json!({ "domain": domain, "var_id": var_id }),
+                            })
+                            .await;
+                    }
+                    continue;
+                }
+            };
+
+            vars_fetched += 1;
+            total_bytes += bytes.len() as i64;
+            let var_sha = sha256_bytes(&bytes);
+            combined_hasher.update(var_sha.as_bytes());
+
+            let Ok(doc) = serde_json::from_slice::<Value>(&bytes) else {
+                vars_errored += 1;
+                continue;
+            };
+            if doc.get("data-availability").and_then(Value::as_str) != Some("available") {
+                vars_unavailable += 1;
+                continue;
+            }
+            let Some(dc) = doc.get("datacontent").and_then(Value::as_object) else {
+                vars_unavailable += 1;
+                continue;
+            };
+            let doc_lu = doc
+                .get("last_update")
+                .and_then(Value::as_str)
+                .map(|s| s.trim().to_string())
+                .filter(|s| !s.is_empty())
+                .or(cat_last_update);
+
+            let vervars: Vec<(String, String)> = doc
+                .get("vervar")
+                .and_then(Value::as_array)
+                .map(|arr| {
+                    arr.iter()
+                        .map(|x| {
+                            let code = x
+                                .get("val")
+                                .map(|v| {
+                                    v.as_str()
+                                        .map(ToOwned::to_owned)
+                                        .unwrap_or_else(|| v.to_string())
+                                })
+                                .unwrap_or_default();
+                            let lbl = clean_html_label(
+                                x.get("label").and_then(Value::as_str).unwrap_or(&code),
+                            );
+                            (code, lbl)
+                        })
+                        .collect()
+                })
+                .unwrap_or_default();
+            let turvars: Vec<(String, String)> = doc
+                .get("turvar")
+                .and_then(Value::as_array)
+                .map(|arr| {
+                    arr.iter()
+                        .map(|x| {
+                            let code = x
+                                .get("val")
+                                .map(|v| {
+                                    v.as_str()
+                                        .map(ToOwned::to_owned)
+                                        .unwrap_or_else(|| v.to_string())
+                                })
+                                .unwrap_or_else(|| "0".into());
+                            let lbl = clean_html_label(
+                                x.get("label").and_then(Value::as_str).unwrap_or("Total"),
+                            );
+                            (code, lbl)
+                        })
+                        .collect()
+                })
+                .unwrap_or_else(|| vec![("0".into(), "Total".into())]);
+            let tahuns: Vec<(String, String)> = doc
+                .get("tahun")
+                .and_then(Value::as_array)
+                .map(|arr| {
+                    arr.iter()
+                        .map(|x| {
+                            let code = x
+                                .get("val")
+                                .map(|v| {
+                                    v.as_str()
+                                        .map(ToOwned::to_owned)
+                                        .unwrap_or_else(|| v.to_string())
+                                })
+                                .unwrap_or_default();
+                            let lbl = clean_html_label(
+                                x.get("label").and_then(Value::as_str).unwrap_or(&code),
+                            );
+                            (code, lbl)
+                        })
+                        .collect()
+                })
+                .unwrap_or_default();
+            let turtahuns: Vec<(String, String)> = doc
+                .get("turtahun")
+                .and_then(Value::as_array)
+                .map(|arr| {
+                    arr.iter()
+                        .map(|x| {
+                            let code = x
+                                .get("val")
+                                .map(|v| {
+                                    v.as_str()
+                                        .map(ToOwned::to_owned)
+                                        .unwrap_or_else(|| v.to_string())
+                                })
+                                .unwrap_or_else(|| "0".into());
+                            let lbl = clean_html_label(
+                                x.get("label").and_then(Value::as_str).unwrap_or("Tahunan"),
+                            );
+                            (code, lbl)
+                        })
+                        .collect()
+                })
+                .unwrap_or_else(|| vec![("0".into(), "Tahunan".into())]);
+
+            let vervar_label_title = doc
+                .get("labelvervar")
+                .and_then(Value::as_str)
+                .map(clean_html_label)
+                .unwrap_or_else(|| "Kategori".into());
+
+            let ind_id = format!("bps.{domain}.v{var_id}");
+            let mut var_obs: Vec<ObservationInput> = Vec::new();
+            let mut max_period: Option<String> = None;
+
+            for (vv_code, vv_lbl) in &vervars {
+                // For domain 6100 (province), keep Mempawah (6104) & Kalbar (6100/Kalimantan Barat) + non-geo sectoral rows
+                let (ref_area, tier) = if domain == "6104" {
+                    if let Some(kec_code) = resolve_mempawah_kecamatan_code(vv_lbl) {
+                        (kec_code.to_string(), GovernanceTier::Kecamatan)
+                    } else {
+                        ("6104".to_string(), GovernanceTier::Kabkot)
+                    }
+                } else if vv_code == "6104" || vv_lbl.to_ascii_lowercase().contains("mempawah") {
+                    ("6104".to_string(), GovernanceTier::Kabkot)
+                } else if vv_code == "6100"
+                    || vv_lbl.to_ascii_lowercase().contains("kalimantan barat")
+                {
+                    ("6100".to_string(), GovernanceTier::Provinsi)
+                } else {
+                    ("6100".to_string(), GovernanceTier::Provinsi)
+                };
+
+                for (tv_code, tv_lbl) in &turvars {
+                    for (th_code, th_lbl) in &tahuns {
+                        for (tt_code, tt_lbl) in &turtahuns {
+                            let cell_key = format!("{vv_code}{var_id}{tv_code}{th_code}{tt_code}");
+                            let Some(val) = dc.get(&cell_key).and_then(Value::as_f64) else {
+                                continue;
+                            };
+                            let period = if tt_code == "0"
+                                || tt_lbl.eq_ignore_ascii_case("tahun")
+                                || tt_lbl.eq_ignore_ascii_case("tahunan")
+                                || tt_lbl.eq_ignore_ascii_case("tidak ada")
+                            {
+                                th_lbl.clone()
+                            } else {
+                                format!("{th_lbl} {tt_lbl}")
+                            };
+                            if max_period.as_deref().map(|cur| period.as_str() > cur).unwrap_or(true)
+                            {
+                                max_period = Some(period.clone());
+                            }
+                            var_obs.push(ObservationInput {
+                                indicator_id: ind_id.clone(),
+                                indicator_name: title.clone(),
+                                ref_area_code: ref_area.clone(),
+                                ref_area_tier: tier,
+                                time_period: period,
+                                obs_value: Some(val),
+                                obs_value_text: None,
+                                unit: unit.clone(),
+                                obs_status: Some("final".into()),
+                                rse_pct: None,
+                                ci_lower: None,
+                                ci_upper: None,
+                                sample_n: None,
+                                reliability_grade: None,
+                                dimensions: json!({
+                                    "bps_domain": domain,
+                                    "bps_var_id": var_id,
+                                    "vervar_code": vv_code,
+                                    "vervar_label": vv_lbl,
+                                    "turvar_code": tv_code,
+                                    "turvar_label": tv_lbl,
+                                    "turtahun_code": tt_code,
+                                }),
+                                attributes: json!({
+                                    "source_system": "webapi_bps_catalog_bulk",
+                                    "labelvervar": vervar_label_title,
+                                    "bps_last_update": doc_lu,
+                                    "verification": "data-publik"
+                                }),
+                            });
+                        }
+                    }
+                }
+            }
+
+            total_parsed += var_obs.len();
+            if let Some(st) = store
+                && !dry_run
+            {
+                let act_id = format!("act-bps-{domain}-v{var_id}");
+                let tier_act = if domain == "6104" {
+                    GovernanceTier::Kabkot
+                } else {
+                    GovernanceTier::Provinsi
+                };
+                let now_date = Utc::now().format("%Y-%m-%d").to_string();
+                let _ = st
+                    .upsert_activity(&StatisticalActivityInput {
+                        activity_id: act_id.clone(),
+                        name: format!("WebAPI BPS {domain} var {var_id}: {title}"),
+                        collector_entity_id: "kab-6102-bps".into(),
+                        tier: tier_act,
+                        romantik_code: None,
+                        arc_schedule: Some("sinkronisasi-inkremental-bps".into()),
+                        gsbpm_scope: "4.Collect -> 5.Process".into(),
+                    })
+                    .await;
+                if let Ok(art) = st
+                    .register_raw_artifact(
+                        &act_id,
+                        "kab-6102-bps",
+                        tier_act,
+                        SourceFormat::ApiJson,
+                        &format!("webapi://bps.go.id/{domain}/var/{var_id}"),
+                        &var_sha,
+                        bytes.len() as i64,
+                        &now_date,
+                        DataClassification::Terbuka,
+                        &json!({ "domain": domain, "var_id": var_id, "last_update": doc_lu }),
+                    )
+                    .await
+                    && let Ok(run) = st
+                        .start_ingestion_run(
+                            &art.artifact_id,
+                            "agent_worker",
+                            "sin-core::sync::bps_catalog_bulk",
+                            Some("data-ingestor@2.0.0"),
+                            option_env!("SIN_GIT_COMMIT"),
+                        )
+                        .await
+                    && let Ok(stats) = st.upsert_observations_bitemporal(&run.run_id, &var_obs).await
+                {
+                    total_inserted += stats.inserted;
+                    total_revised += stats.revised;
+                    total_unchanged += stats.unchanged;
+                    for oid in stats.obs_ids {
+                        if sample_obs_ids.len() < 5 {
+                            sample_obs_ids.push(oid);
+                        }
+                    }
+                    let _ = st
+                        .finish_ingestion_run(
+                            &run.run_id,
+                            "completed",
+                            (stats.inserted + stats.revised) as i64,
+                            0,
+                        )
+                        .await;
+                    let changed = stats.inserted > 0 || stats.revised > 0;
+                    let _ = st
+                        .upsert_source_watermark(&SourceWatermarkInput {
+                            source_key: wm_key,
+                            source_family: "bps_webapi".into(),
+                            source_name: format!("[BPS {domain}] {title}"),
+                            source_uri: format!("webapi://bps.go.id/{domain}/var/{var_id}"),
+                            collector_entity_id: "kab-6102-bps".into(),
+                            tier: tier_act,
+                            check_method: "bps_var_last_update".into(),
+                            upstream_last_modified: doc_lu,
+                            upstream_etag: None,
+                            content_sha256: Some(var_sha),
+                            latest_data_period: max_period,
+                            records_count: var_obs.len() as i64,
+                            check_status: if changed {
+                                "updated".into()
+                            } else {
+                                "unchanged".into()
+                            },
+                            changed,
+                            ingested: true,
+                            last_error: None,
+                            metadata: json!({
+                                "domain": domain,
+                                "var_id": var_id,
+                                "inserted": stats.inserted,
+                                "revised": stats.revised,
+                                "unchanged": stats.unchanged
+                            }),
+                        })
+                        .await;
+                }
+            }
+
+            tokio::time::sleep(Duration::from_millis(250)).await;
+        }
+    }
+
+    let checks = vec![ValidationCheckInput {
+        gsbpm_phase: "6.2 Validate Outputs".into(),
+        epss_indicator_code: Some("20301".into()),
+        rule_name: format!("bps_catalog_bulk_sync_{}", scope.as_str()),
+        passed: vars_fetched > 0 || vars_skipped_unchanged > 0,
+        rows_checked: (vars_fetched + vars_skipped_unchanged + vars_unavailable + vars_errored) as i64,
+        rows_failed: vars_errored as i64,
+        detail: json!({
+            "scope": scope.as_str(),
+            "vars_fetched": vars_fetched,
+            "vars_skipped_unchanged": vars_skipped_unchanged,
+            "vars_unavailable": vars_unavailable,
+            "vars_errored": vars_errored,
+            "observations_inserted": total_inserted,
+            "observations_revised": total_revised,
+            "observations_unchanged": total_unchanged,
+        }),
+    }];
+
+    Ok(IngestReport {
+        dry_run,
+        source_format: format!("bps_catalog_{}", scope.as_str()),
+        source_uri: format!("webapi://bps.go.id/catalog/{}", scope.as_str()),
+        sha256: hex::encode(combined_hasher.finalize()),
+        byte_size: total_bytes,
+        collector_entity_id: "kab-6102-bps".into(),
+        tier: "kabkot,kecamatan,provinsi".into(),
+        artifact_id: None,
+        run_id: None,
+        observations_parsed: total_parsed,
+        observations_inserted: total_inserted,
+        observations_revised: total_revised,
+        observations_unchanged: total_unchanged,
+        observations_rejected: 0,
+        documents_stored: 0,
+        chunks_stored: 0,
+        sample_obs_ids,
+        validation_checks: checks,
+        next_actions: vec![
+            "Cek status watermark BPS: sin sources status --family bps_webapi --json".into(),
+            "Cek pembaruan ringan tanpa unduh ulang: sin sources check --family bps --json".into(),
+        ],
+    })
+}
+
+/// Lightweight per-source `last_update` probe across upstream APIs and local canonical catalogs.
+/// Compares upstream timestamps (`metadata_modified`, BPS `last_update`, DJPK HTTP headers, DSSD `max(lastupdate)`, SHA-256)
+/// against PostgreSQL `source_watermarks` WITHOUT performing heavy tabular downloads.
+pub async fn check_sources_last_update(
+    store: Option<&CentralStore>,
+    repo_root: &Path,
+    family: &str,
+    bps_api_key: Option<&str>,
+) -> SinResult<SourcesCheckReport> {
+    let client = build_http_client()?;
+    let fam = family.trim().to_ascii_lowercase();
+    let check_all = fam.is_empty() || fam == "all";
+    let checked_at = Utc::now().to_rfc3339();
+    let mut checks: Vec<SourceCheckItem> = Vec::new();
+
+    // 1. Snapshot & Core Docs (SHA-256 file check)
+    if check_all || fam == "snapshot" || fam == "repo_snapshot" {
+        let snap_rel = "docs/references/03-kabupaten-kota/61.02-mempawah/snapshot-data/snapshot-makro-sektoral.json";
+        let full = repo_root.join(snap_rel);
+        let sha = std::fs::read(&full).ok().map(|b| sha256_bytes(&b));
+        let stored = if let Some(st) = store {
+            st.get_source_watermark("snapshot:mempawah-makro-sektoral")
+                .await
+                .ok()
+                .flatten()
+        } else {
+            None
+        };
+        let needs = stored
+            .as_ref()
+            .and_then(|w| w.content_sha256.as_deref())
+            != sha.as_deref();
+        checks.push(SourceCheckItem {
+            source_family: "repo_snapshot".into(),
+            source_key: "snapshot:mempawah-makro-sektoral".into(),
+            check_method: "file_sha256".into(),
+            status: if needs { "update_available".into() } else { "up_to_date".into() },
+            upstream_last_modified: sha.clone(),
+            stored_last_modified: stored.as_ref().and_then(|w| w.content_sha256.clone()),
+            needs_ingest: needs,
+            items_checked: 1,
+            items_needing_update: usize::from(needs),
+            detail: json!({ "source_uri": snap_rel }),
+        });
+    }
+
+    // 2. DSSD SIPD e-Walidata 6102 catalog (`max(lastupdate)` + SHA-256)
+    if check_all || fam == "dssd" || fam == "dssd_sipd" {
+        let full = repo_root.join(DEFAULT_DSSD_CATALOG_REL);
+        let stored = if let Some(st) = store {
+            st.get_source_watermark("dssd:6102:catalog").await.ok().flatten()
+        } else {
+            None
+        };
+        if let Ok(bytes) = std::fs::read(&full) {
+            let sha = sha256_bytes(&bytes);
+            let max_lu: Option<String> = serde_json::from_slice::<Value>(&bytes)
+                .ok()
+                .and_then(|v| {
+                    v.get("indicators").and_then(Value::as_array).and_then(|arr| {
+                        arr.iter()
+                            .filter_map(|i| i.get("lastupdate").and_then(Value::as_str))
+                            .max()
+                            .map(ToOwned::to_owned)
+                    })
+                });
+            let needs = stored.as_ref().and_then(|w| w.content_sha256.as_deref())
+                != Some(sha.as_str());
+            checks.push(SourceCheckItem {
+                source_family: "dssd_sipd".into(),
+                source_key: "dssd:6102:catalog".into(),
+                check_method: "dssd_max_lastupdate_sha256".into(),
+                status: if needs { "update_available".into() } else { "up_to_date".into() },
+                upstream_last_modified: max_lu,
+                stored_last_modified: stored
+                    .as_ref()
+                    .and_then(|w| w.upstream_last_modified.clone()),
+                needs_ingest: needs,
+                items_checked: 1,
+                items_needing_update: usize::from(needs),
+                detail: json!({ "source_uri": DEFAULT_DSSD_CATALOG_REL, "sha256": sha }),
+            });
+        }
+    }
+
+    // 3. Bank Oneda CKAN (`package_search` `metadata_modified` & resource `last_modified` probe)
+    if check_all || fam == "ckan" || fam == "ckan_bank_oneda" {
+        let mut start = 0usize;
+        let rows = 100usize;
+        let mut pkgs: Vec<Value> = Vec::new();
+        let mut ckan_err: Option<String> = None;
+        loop {
+            let url = format!("{CKAN_BASE}/package_search?rows={rows}&start={start}");
+            match get_bytes_with_backoff(&client, &url, None, None).await {
+                Ok(bytes) => {
+                    let body: Value = serde_json::from_slice(&bytes).unwrap_or(Value::Null);
+                    let count = body
+                        .pointer("/result/count")
+                        .and_then(Value::as_u64)
+                        .unwrap_or(0) as usize;
+                    let batch = body
+                        .pointer("/result/results")
+                        .and_then(Value::as_array)
+                        .cloned()
+                        .unwrap_or_default();
+                    let blen = batch.len();
+                    pkgs.extend(batch);
+                    if pkgs.len() >= count || blen == 0 || start >= 2000 {
+                        break;
+                    }
+                    start += rows;
+                }
+                Err(e) => {
+                    ckan_err = Some(e.to_string());
+                    break;
+                }
+            }
+        }
+
+        if let Some(err) = ckan_err {
+            checks.push(SourceCheckItem {
+                source_family: "ckan_bank_oneda".into(),
+                source_key: "ckan:mempawah:catalog".into(),
+                check_method: "ckan_metadata_modified".into(),
+                status: "error".into(),
+                upstream_last_modified: None,
+                stored_last_modified: None,
+                needs_ingest: false,
+                items_checked: 0,
+                items_needing_update: 0,
+                detail: json!({ "error": err }),
+            });
+        } else {
+            let stored_wms: HashMap<String, Option<String>> = if let Some(st) = store {
+                st.list_source_watermarks(Some("ckan_bank_oneda"), None, 2000)
+                    .await
+                    .unwrap_or_default()
+                    .into_iter()
+                    .map(|w| (w.source_key, w.upstream_last_modified))
+                    .collect()
+            } else {
+                HashMap::new()
+            };
+            let max_mod = pkgs
+                .iter()
+                .filter_map(|p| p.get("metadata_modified").and_then(Value::as_str))
+                .max()
+                .map(ToOwned::to_owned);
+            let mut needing_update = 0usize;
+            for pkg in &pkgs {
+                let pkg_mod = pkg
+                    .get("metadata_modified")
+                    .and_then(Value::as_str)
+                    .map(ToOwned::to_owned);
+                let latest_res = pkg
+                    .get("resources")
+                    .and_then(Value::as_array)
+                    .and_then(|arr| {
+                        arr.iter()
+                            .filter(|r| {
+                                let fmt = r.get("format").and_then(Value::as_str).unwrap_or("");
+                                matches!(fmt.to_ascii_uppercase().as_str(), "CSV" | "XLSX" | "XLS")
+                            })
+                            .max_by_key(|r| {
+                                let n = r.get("name").and_then(Value::as_str).unwrap_or("");
+                                (extract_year_hint(n), r.get("last_modified").and_then(Value::as_str).unwrap_or("").to_string())
+                            })
+                    });
+                if let Some(res) = latest_res
+                    && let Some(rid) = res.get("id").and_then(Value::as_str)
+                {
+                    let res_lm = res
+                        .get("last_modified")
+                        .or_else(|| res.get("created"))
+                        .and_then(Value::as_str)
+                        .map(ToOwned::to_owned)
+                        .or(pkg_mod);
+                    let wm_key = format!("ckan:mempawah:res:{rid}");
+                    match stored_wms.get(&wm_key) {
+                        None => needing_update += 1,
+                        Some(stored_lm) if stored_lm != &res_lm => needing_update += 1,
+                        _ => {}
+                    }
+                }
+            }
+            let stored_cat = stored_wms
+                .get("ckan:mempawah:catalog")
+                .cloned()
+                .flatten();
+            checks.push(SourceCheckItem {
+                source_family: "ckan_bank_oneda".into(),
+                source_key: "ckan:mempawah:catalog".into(),
+                check_method: "ckan_metadata_modified".into(),
+                status: if needing_update > 0 {
+                    "update_available".into()
+                } else {
+                    "up_to_date".into()
+                },
+                upstream_last_modified: max_mod,
+                stored_last_modified: stored_cat,
+                needs_ingest: needing_update > 0,
+                items_checked: pkgs.len(),
+                items_needing_update: needing_update,
+                detail: json!({
+                    "datasets_total": pkgs.len(),
+                    "datasets_with_newer_or_missing_resource": needing_update
+                }),
+            });
+        }
+    }
+
+    // 4. DJPK Kemenkeu SIKD (`HEAD` / header check for current fiscal year)
+    if check_all || fam == "djpk" || fam == "djpk_apbd" {
+        let yr = Utc::now().year();
+        let url = format!("{DJPK_BASE}/csv_apbd?type=apbd&periode=12&tahun={yr}&provinsi=14&pemda=05");
+        let wm_key = format!("djpk:14-05:{yr}");
+        let stored = if let Some(st) = store {
+            st.get_source_watermark(&wm_key).await.ok().flatten()
+        } else {
+            None
+        };
+        match client.head(&url).send().await {
+            Ok(resp) => {
+                let lm = resp
+                    .headers()
+                    .get("last-modified")
+                    .and_then(|v| v.to_str().ok())
+                    .map(|s| s.to_string());
+                let etag = resp
+                    .headers()
+                    .get("etag")
+                    .and_then(|v| v.to_str().ok())
+                    .map(|s| s.to_string());
+                let needs = stored.is_none()
+                    || (lm.is_some() && stored.as_ref().and_then(|w| w.upstream_last_modified.as_deref()) != lm.as_deref())
+                    || (etag.is_some() && stored.as_ref().and_then(|w| w.upstream_etag.as_deref()) != etag.as_deref());
+                checks.push(SourceCheckItem {
+                    source_family: "djpk_apbd".into(),
+                    source_key: wm_key,
+                    check_method: "http_head_etag_last_modified".into(),
+                    status: if needs { "update_available".into() } else { "up_to_date".into() },
+                    upstream_last_modified: lm.or(etag),
+                    stored_last_modified: stored
+                        .as_ref()
+                        .and_then(|w| w.upstream_last_modified.clone()),
+                    needs_ingest: needs,
+                    items_checked: 1,
+                    items_needing_update: usize::from(needs),
+                    detail: json!({ "http_status": resp.status().as_u16(), "year": yr }),
+                });
+            }
+            Err(e) => {
+                checks.push(SourceCheckItem {
+                    source_family: "djpk_apbd".into(),
+                    source_key: wm_key,
+                    check_method: "http_head_etag_last_modified".into(),
+                    status: "error".into(),
+                    upstream_last_modified: None,
+                    stored_last_modified: stored
+                        .as_ref()
+                        .and_then(|w| w.upstream_last_modified.clone()),
+                    needs_ingest: false,
+                    items_checked: 1,
+                    items_needing_update: 0,
+                    detail: json!({ "error": e.to_string() }),
+                });
+            }
+        }
+    }
+
+    // 5. BPS WebAPI (`list/model/var` `last_update` delta check for domain 6104 when BPS_WEBAPI_KEY is available)
+    if check_all || fam == "bps" || fam == "bps_webapi" {
+        if let Some(key) = bps_api_key.filter(|k| !k.trim().is_empty()) {
+            match fetch_bps_var_catalog(&client, "6104", key).await {
+                Ok(vars) => {
+                    let stored_wms: HashMap<String, Option<String>> = if let Some(st) = store {
+                        st.list_source_watermarks(Some("bps_webapi"), None, 2000)
+                            .await
+                            .unwrap_or_default()
+                            .into_iter()
+                            .map(|w| (w.source_key, w.upstream_last_modified))
+                            .collect()
+                    } else {
+                        HashMap::new()
+                    };
+                    let max_lu = vars
+                        .iter()
+                        .filter_map(|(_, _, _, lu)| lu.as_deref())
+                        .max()
+                        .map(ToOwned::to_owned);
+                    let mut needing_update = 0usize;
+                    for (vid, _, _, lu) in &vars {
+                        let key_id = format!("bps:6104:var:{vid}");
+                        match stored_wms.get(&key_id) {
+                            None => needing_update += 1,
+                            Some(stored_lu) if stored_lu != lu => needing_update += 1,
+                            _ => {}
+                        }
+                    }
+                    checks.push(SourceCheckItem {
+                        source_family: "bps_webapi".into(),
+                        source_key: "bps:6104:catalog".into(),
+                        check_method: "bps_var_last_update".into(),
+                        status: if needing_update > 0 {
+                            "update_available".into()
+                        } else {
+                            "up_to_date".into()
+                        },
+                        upstream_last_modified: max_lu,
+                        stored_last_modified: stored_wms
+                            .values()
+                            .filter_map(|v| v.as_deref())
+                            .max()
+                            .map(ToOwned::to_owned),
+                        needs_ingest: needing_update > 0,
+                        items_checked: vars.len(),
+                        items_needing_update: needing_update,
+                        detail: json!({
+                            "domain": "6104",
+                            "variables_in_catalog": vars.len(),
+                            "variables_needing_update": needing_update
+                        }),
+                    });
+                }
+                Err(e) => {
+                    checks.push(SourceCheckItem {
+                        source_family: "bps_webapi".into(),
+                        source_key: "bps:6104:catalog".into(),
+                        check_method: "bps_var_last_update".into(),
+                        status: "error".into(),
+                        upstream_last_modified: None,
+                        stored_last_modified: None,
+                        needs_ingest: false,
+                        items_checked: 0,
+                        items_needing_update: 0,
+                        detail: json!({ "error": e.to_string() }),
+                    });
+                }
+            }
+        } else {
+            checks.push(SourceCheckItem {
+                source_family: "bps_webapi".into(),
+                source_key: "bps:6104:catalog".into(),
+                check_method: "bps_var_last_update".into(),
+                status: "skipped_no_api_key".into(),
+                upstream_last_modified: None,
+                stored_last_modified: None,
+                needs_ingest: false,
+                items_checked: 0,
+                items_needing_update: 0,
+                detail: json!({ "note": "Setel BPS_WEBAPI_KEY via environment/Infisical untuk cek last_update live BPS" }),
+            });
+        }
+    }
+
+    let families_needing_update = checks.iter().filter(|c| c.needs_ingest).count();
+    let mut next_actions = Vec::new();
+    for c in checks.iter().filter(|c| c.needs_ingest) {
+        match c.source_family.as_str() {
+            "dssd_sipd" => next_actions.push("Jalankan: sin ingest dssd".into()),
+            "ckan_bank_oneda" => next_actions.push("Jalankan sinkronisasi inkremental CKAN: sin sync ckan --mode latest".into()),
+            "bps_webapi" => next_actions.push("Jalankan sinkronisasi inkremental BPS: sin sync bps --scope 6104".into()),
+            "djpk_apbd" => next_actions.push("Jalankan: sin sync djpk".into()),
+            "repo_snapshot" => next_actions.push("Jalankan: sin ingest snapshot".into()),
+            _ => {}
+        }
+    }
+    if next_actions.is_empty() {
+        next_actions.push("Seluruh sumber yang diperiksa sudah mutakhir (up-to-date).".into());
+    }
+
+    Ok(SourcesCheckReport {
+        schema_version: "1.0.0".into(),
+        checked_at,
+        total_families_checked: checks.len(),
+        families_needing_update,
+        checks,
+        next_actions,
     })
 }
 
