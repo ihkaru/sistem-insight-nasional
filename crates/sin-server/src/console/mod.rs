@@ -37,6 +37,9 @@ fn schedule(schedule: &mut Schedule) {
         .on_queue("ingest")
         .daily_at("02:15");
 
+    // 4b. Daily deterministic 14-point Agent-Readiness Doctor audit after daily sync wave (03:00 UTC = 10:00 WIB)
+    schedule.command("sin:doctor").daily_at("03:00");
+
     // 5. Weekly live DJPK Kemenkeu SIKD ALL-years APBD & TKDD sync (Mondays 03:30 UTC = 10:30 WIB; skips unchanged audited years!)
     schedule
         .job(IngestSourceJob::djpk_sync_all())
@@ -364,5 +367,45 @@ async fn sin_db_sanity(
         sanity.privacy_clean,
         sanity.portable_clean
     ));
+    Ok(())
+}
+
+/// Run deterministic 14-point Agent-Readiness Doctor (`DOC-01..DOC-14`) on live PostgreSQL 16.
+#[command("sin:doctor")]
+async fn sin_doctor(
+    console: &mut Console,
+    runtime: Inject<SinRuntime>,
+) -> laravel::Result<()> {
+    let store = runtime.store().await.map_err(map_sin_error)?;
+    let report = store
+        .agent_readiness_doctor(&runtime.repo_root)
+        .await
+        .map_err(map_sin_error)?;
+    console.line(format!(
+        "Agent-Readiness Doctor: {} ({:.1}%, {}/{} lulus, kritis={}, peringatan={}, agent_ready={})",
+        report.overall_status,
+        report.agent_readiness_score_pct,
+        report.checks_passed,
+        report.checks_total,
+        report.critical_failures,
+        report.warning_failures,
+        report.is_agent_ready
+    ));
+    for c in report.checks.iter().filter(|c| !c.passed) {
+        console.line(format!(
+            "  - [{}] {} ({}): {} | fix={}",
+            c.severity,
+            c.check_id,
+            c.dimension,
+            c.summary,
+            c.remediation_cmd.as_deref().unwrap_or("-")
+        ));
+    }
+    if !report.is_agent_ready {
+        return Err(laravel::Error::msg(format!(
+            "Agent-Readiness Doctor gagal: {} kritis, {} peringatan (status={})",
+            report.critical_failures, report.warning_failures, report.overall_status
+        )));
+    }
     Ok(())
 }

@@ -151,7 +151,8 @@ pub async fn health(
             "geo-temporal",
             "fulltext-tsvector",
             "entity-graph",
-            "w3c-prov-o"
+            "w3c-prov-o",
+            "agent-ready-doctor"
         ],
         "auth_required": auth.is_enabled(),
         "privacy_zone": "zona-2-agregat-tanpa-bnba",

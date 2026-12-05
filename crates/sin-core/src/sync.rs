@@ -2253,6 +2253,68 @@ fn is_valid_bps_geo_code(code: &str, label: &str) -> bool {
     valid_prov && valid_sub
 }
 
+/// Match exact, unambiguous canonical Indonesian/Kalbar geo labels when BPS uses sequential
+/// `vervar_code` (e.g. `1`/`2`/`3` in `bps.6100.v1` Inflasi or `bps.6100.v2` IHK).
+/// Uses strict normalized equality (never substring matching) so station/airport labels like
+/// `"Supadio-Kubu Raya"` or kecamatan names like `"Mempawah Hilir"` never falsely match.
+fn resolve_exact_unambiguous_geo_label(vv_lbl: &str) -> Option<(&'static str, GovernanceTier)> {
+    let normalized = vv_lbl
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ")
+        .to_ascii_lowercase();
+    match normalized.as_str() {
+        "indonesia" | "nasional" => Some(("0000", GovernanceTier::Nasional)),
+        "kalimantan barat" | "provinsi kalimantan barat" | "prov. kalimantan barat" => {
+            Some(("6100", GovernanceTier::Provinsi))
+        }
+        "sambas" | "kabupaten sambas" | "kab. sambas" | "kab sambas" => {
+            Some(("6101", GovernanceTier::Kabkot))
+        }
+        "bengkayang" | "kabupaten bengkayang" | "kab. bengkayang" | "kab bengkayang" => {
+            Some(("6102", GovernanceTier::Kabkot))
+        }
+        "landak" | "kabupaten landak" | "kab. landak" | "kab landak" => {
+            Some(("6103", GovernanceTier::Kabkot))
+        }
+        "mempawah"
+        | "kabupaten mempawah"
+        | "kab. mempawah"
+        | "kab mempawah"
+        | "kabupaten pontianak"
+        | "kab. pontianak"
+        | "kab pontianak" => Some(("6104", GovernanceTier::Kabkot)),
+        "sanggau" | "kabupaten sanggau" | "kab. sanggau" | "kab sanggau" => {
+            Some(("6105", GovernanceTier::Kabkot))
+        }
+        "ketapang" | "kabupaten ketapang" | "kab. ketapang" | "kab ketapang" => {
+            Some(("6106", GovernanceTier::Kabkot))
+        }
+        "sintang" | "kabupaten sintang" | "kab. sintang" | "kab sintang" => {
+            Some(("6107", GovernanceTier::Kabkot))
+        }
+        "kapuas hulu" | "kabupaten kapuas hulu" | "kab. kapuas hulu" | "kab kapuas hulu" => {
+            Some(("6108", GovernanceTier::Kabkot))
+        }
+        "sekadau" | "kabupaten sekadau" | "kab. sekadau" | "kab sekadau" => {
+            Some(("6109", GovernanceTier::Kabkot))
+        }
+        "melawi" | "kabupaten melawi" | "kab. melawi" | "kab melawi" => {
+            Some(("6110", GovernanceTier::Kabkot))
+        }
+        "kayong utara"
+        | "kabupaten kayong utara"
+        | "kab. kayong utara"
+        | "kab kayong utara" => Some(("6111", GovernanceTier::Kabkot)),
+        "kubu raya" | "kabupaten kubu raya" | "kab. kubu raya" | "kab kubu raya" => {
+            Some(("6112", GovernanceTier::Kabkot))
+        }
+        "pontianak" | "kota pontianak" => Some(("6171", GovernanceTier::Kabkot)),
+        "singkawang" | "kota singkawang" => Some(("6172", GovernanceTier::Kabkot)),
+        _ => None,
+    }
+}
+
 /// Decouple SDMX `DATA_PROVIDER` (`bps_domain` / publishing satker) from `REF_AREA` (actual territory).
 /// Handles multi-kab/kota peer tables AND multi-wilayah BPS satker due to pemekaran/DOB (e.g. a parent
 /// satker publishing rows for multiple 4-digit BPS kab/kota codes like 6104 Mempawah & 6112 Kubu Raya).
@@ -2268,6 +2330,9 @@ fn resolve_bps_vervar_area(domain: &str, vv_code: &str, vv_lbl: &str) -> (String
             GovernanceTier::Kabkot
         };
         return (trimmed.to_string(), tier);
+    }
+    if let Some((geo_code, tier)) = resolve_exact_unambiguous_geo_label(vv_lbl) {
+        return (geo_code.to_string(), tier);
     }
     if domain == "6104"
         && let Some(kec_code) = resolve_mempawah_kecamatan_code(vv_lbl)
@@ -3487,6 +3552,18 @@ mod tests {
         assert_eq!(resolve_bps_vervar_area("6100", "9999", "Jumlah"), ("6100".into(), GovernanceTier::Provinsi));
         assert_eq!(resolve_bps_vervar_area("6100", "6199", "Total Kalbar"), ("6100".into(), GovernanceTier::Provinsi));
         assert_eq!(resolve_bps_vervar_area("6100", "2024", "2024"), ("6100".into(), GovernanceTier::Provinsi));
+
+        // Exact unambiguous geo labels when BPS uses sequential vervar codes (e.g. 6100 v1 Inflasi / v2 IHK)
+        assert_eq!(resolve_bps_vervar_area("6100", "1", "Indonesia"), ("0000".into(), GovernanceTier::Nasional));
+        assert_eq!(resolve_bps_vervar_area("6100", "2", "Kalimantan Barat"), ("6100".into(), GovernanceTier::Provinsi));
+        assert_eq!(resolve_bps_vervar_area("6100", "1", "Kota Pontianak"), ("6171".into(), GovernanceTier::Kabkot));
+        assert_eq!(resolve_bps_vervar_area("6100", "2", "Pontianak"), ("6171".into(), GovernanceTier::Kabkot));
+        assert_eq!(resolve_bps_vervar_area("6100", "3", "Singkawang"), ("6172".into(), GovernanceTier::Kabkot));
+        assert_eq!(resolve_bps_vervar_area("6100", "4", "Kab. Pontianak"), ("6104".into(), GovernanceTier::Kabkot));
+        // Must NOT falsely match partial station/airport or kecamatan names
+        assert_eq!(resolve_bps_vervar_area("6100", "1", "Supadio-Kubu Raya"), ("6100".into(), GovernanceTier::Provinsi));
+        assert_eq!(resolve_bps_vervar_area("6104", "1", "Mempawah Hilir"), ("6104100".into(), GovernanceTier::Kecamatan));
+        assert_eq!(resolve_bps_vervar_area("6104", "2", "Mempawah Timur"), ("6104101".into(), GovernanceTier::Kecamatan));
     }
 
     #[test]

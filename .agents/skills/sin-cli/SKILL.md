@@ -122,6 +122,10 @@ sin quality --collector kab-6102-bps --epss 20302 --json
 sin db health
 sin db sanity --strict --json
 sin db tables --limit 3
+
+# Audit deterministik 14-poin Agent-Readiness (`DOC-01..DOC-14`) & auto-fix idempoten (`FIX-GEO-01..FIX-QUEUE-01`)
+sin doctor --strict --json
+sin doctor --fix --strict --json
 ```
 
 ### 7. Introspeksi Skema JSON (*Offline*)
@@ -129,6 +133,8 @@ sin db tables --limit 3
 sin schema todo
 sin schema diversity
 sin schema db
+sin schema doctor
+sin schema doctor-fix
 sin schema sources
 sin schema query
 sin schema search
@@ -137,4 +143,4 @@ sin schema graph
 
 ## Referensi Tambahan (*Load on Demand*)
 - Rincian seluruh flag CLI, endpoint REST API `sin-server` (`laravel-rust`), worker/scheduler, dan tabel *exit codes*: baca [`references/cli-reference.md`](references/cli-reference.md).
-- Skema 16 tabel PostgreSQL 16 v2.1 (`JSONB` + GIN index, `source_watermarks`, bitemporal, FTS, graf) dan relasi W3C PROV-O: baca [`references/postgres-schema.md`](references/postgres-schema.md).
+- Skema 17 tabel PostgreSQL 16 v2.2 (`JSONB` + GIN index, `authority_jurisdictions`, `source_watermarks`, bitemporal, FTS, graf) dan relasi W3C PROV-O: baca [`references/postgres-schema.md`](references/postgres-schema.md).

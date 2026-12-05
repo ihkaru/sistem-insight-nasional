@@ -160,8 +160,10 @@ bun run calm:docify
 # Jalankan uji seluruh workspace Rust (DB sentral SDMX+/GSBPM, CLI `sin`, & backend `laravel-rust`)
 cargo test --workspace
 
-# Contoh CLI Agent-Ready: pisahkan to-do khusus manusia vs AI, ingest snapshot, & lacak sumber data
+# Contoh CLI Agent-Ready: pisahkan to-do khusus manusia vs AI, ingest snapshot, lacak mutu, & audit Agent-Readiness
 cargo run -p sin-cli -- todo --executor human --ready --json
 cargo run -p sin-cli -- ingest snapshot --json
 cargo run -p sin-cli -- quality --json
+sin doctor --strict --json          # Audit deterministik 14-poin Agent-Readiness (exit 0 jika 100% siap)
+sin doctor --fix --strict --json    # Perbaikan idempoten (normalisasi geo, both_null, verification, failed_jobs)
 ```
