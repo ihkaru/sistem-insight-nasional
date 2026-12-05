@@ -176,7 +176,7 @@
       "unique-id": "actor-walidata-mempawah",
       "node-type": "actor",
       "name": "Diskominfo Kabupaten Mempawah (kab-6102-walidata)",
-      "description": "Walidata Kabupaten Mempawah pengelola Bank Oneda dan administrator Walidata SIPD e-Walidata (Perbup 70 & 71/2020, SK TPI EPSS 2026)."
+      "description": "Walidata Kabupaten Mempawah pengelola Bank Oneda dan administrator Walidata SIPD e-Walidata (Perbup 70 & 71/2020, SK TPI EPSS 2026) yang memiliki fungsional Pranata Komputer (Prakom) dan Statistisi sebagai kandidat mitra Hub-and-Spoke Coding Agent."
     },
     {
       "unique-id": "actor-bapperida-mempawah",
@@ -1605,6 +1605,43 @@
           "relationship-unique-id": "rel-kepala-daerah-reports-via-gubernur",
           "sequence-number": 5,
           "description": "Bupati melaporkan melalui gubernur"
+        }
+      ]
+    },
+    {
+      "unique-id": "flow-as-is-prototipe-deck-insight",
+      "name": "Alur As-Is Prototipe Deck Presentasi Indikator Strategis",
+      "description": "Alur pembuktian nilai dari hilir ke hulu melalui prototipe deck satu berkas: mengambil data publik BPS WebAPI dan Bank Oneda, membandingkan terhadap 26 target RPJMD, membangun model dan presentasi deterministik, lalu diuji pada Kepala BPS atau wakil narasumber sebelum menarik perbaikan data hulu.",
+      "transitions": [
+        {
+          "relationship-unique-id": "rel-webapi-feeds-deck-slice",
+          "sequence-number": 1,
+          "description": "Slice mengambil seri indikator makro domain 6104 dan 6100 dari WebAPI BPS"
+        },
+        {
+          "relationship-unique-id": "rel-oneda-feeds-deck-slice",
+          "sequence-number": 2,
+          "description": "Slice membaca metadata dan sampel CSV dataset BPKAD dan DPMPTSP-UKM di Bank Oneda"
+        },
+        {
+          "relationship-unique-id": "rel-rpjmd-feeds-deck-slice",
+          "sequence-number": 3,
+          "description": "Slice membandingkan capaian terbaru terhadap target Tabel 3.3 RPJMD"
+        },
+        {
+          "relationship-unique-id": "rel-deck-slice-produces-snapshot",
+          "sequence-number": 4,
+          "description": "Slice menyimpan snapshot data publik terurut secara deterministik"
+        },
+        {
+          "relationship-unique-id": "rel-deck-slice-produces-deck",
+          "sequence-number": 5,
+          "description": "Slice menghitung model deck dan membangun berkas presentasi HTML satu klik"
+        },
+        {
+          "relationship-unique-id": "rel-bps-presents-deck",
+          "sequence-number": 6,
+          "description": "BPS Mempawah menguji deck saat menjadi narasumber dan mencatat reaksi di log sponsor"
         }
       ]
     }

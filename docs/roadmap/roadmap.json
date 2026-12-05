@@ -1,0 +1,2494 @@
+{
+  "$schema": "./roadmap.schema.json",
+  "schema_version": "1.0.0",
+  "updated": "2026-12-05",
+  "source_policy": "Single Source of Truth terstruktur untuk sin-core, sin-cli (Agent-Ready CLI), dan sin-server (laravel/rust-framework); diselaraskan dengan docs/roadmap/phases/*.md dan kalender-tenggat.json.",
+  "summary": {
+    "total_items": 102,
+    "done": 22,
+    "todo": 71,
+    "deferred": 9,
+    "by_executor": {
+      "human_only": 22,
+      "agent_only": 57,
+      "hybrid": 23
+    }
+  },
+  "items": [
+    {
+      "id": "PH-0001",
+      "wave": "Wave 0: Inisiasi & Arsitektur As-Is (`[AGENT]` — Selesai)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Inisialisasi repositori, `@finos/calm-cli`, dan skill AI (`claude` & `codex`)",
+      "description": "Inisialisasi repositori, `@finos/calm-cli`, dan skill AI (`claude` & `codex`).",
+      "next_actions": []
+    },
+    {
+      "id": "PH-0002",
+      "wave": "Wave 0: Inisiasi & Arsitektur As-Is (`[AGENT]` — Selesai)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Riset awal kerangka hukum SSN/SDI/SPBE/UU PDP serta Perbup Mempawah 70 & 71/2020",
+      "description": "Riset awal kerangka hukum SSN/SDI/SPBE/UU PDP serta Perbup Mempawah 70 & 71/2020.",
+      "next_actions": []
+    },
+    {
+      "id": "PH-0003",
+      "wave": "Wave 0: Inisiasi & Arsitektur As-Is (`[AGENT]` — Selesai)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Probe teknis API `satudata.mempawahkab.go.id`, `data.kalbarprov.go.id`, `jdih.mempawahkab",
+      "description": "Probe teknis API `satudata.mempawahkab.go.id`, `data.kalbarprov.go.id`, `jdih.mempawahkab.go.id`, dan portal BPS.",
+      "next_actions": []
+    },
+    {
+      "id": "PH-0004",
+      "wave": "Wave 0: Inisiasi & Arsitektur As-Is (`[AGENT]` — Selesai)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Bangun struktur folder 6 tingkatan (`docs/references/`) dan `actor-registry.json` berbasis",
+      "description": "Bangun struktur folder 6 tingkatan (`docs/references/`) dan `actor-registry.json` berbasis `entity_id` kanonis.",
+      "next_actions": []
+    },
+    {
+      "id": "PH-0005",
+      "wave": "Wave 0: Inisiasi & Arsitektur As-Is (`[AGENT]` — Selesai)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Tetapkan 8 Prinsip EA, 12 Risiko, model FINOS CALM As-Is (`25` pemeran, `36` sistem/aset t",
+      "description": "Tetapkan 8 Prinsip EA, 12 Risiko, model FINOS CALM As-Is (`25` pemeran, `36` sistem/aset termasuk `SP2KP`, `SISP`, `INATRADE-OSS`, `harga-api`, `SE2026 FASIH/IPAS`, & `Wilkerstat 2026_1`, `8` flow, `6` kontrol) lulus `calm validate --strict`, plus diagram Mermaid kurasi & SVG `calm docify --export-diagrams svg`.",
+      "next_actions": []
+    },
+    {
+      "id": "PH-0006",
+      "wave": "Wave 1: Ingesti Dual-Track (`[AGENT - Cepat]` vs `[HUMAN - Panjang]`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Unduh & ekstrak `35+` PDF regulasi resmi nasional, provinsi Kalbar, dan Kab. Mempawah (`UU",
+      "description": "Unduh & ekstrak `35+` PDF regulasi resmi nasional, provinsi Kalbar, dan Kab. Mempawah (`UU 16/1997`, `PP 51/1999`, `Perpres 39/2019`, `UU 27/2022 PDP`, `Inpres 4/2025 DTSEN`, `Permendagri 70/2019 & 5/2024`, `Kepmendagri 050-5889`, `Perban BPS 4/2019, 4/2020, 5/2020, 3/2022, 10/2023`, `Kepka 846/2024 & 996/2025 Batang Tubuh`, `RUU Statistik Draft I Baleg 2025`, payung SP2KP/Bapokting/TPID: `UU 7/2014`, `UU 18/2012`, `PP 5/2020`, `PP 29/2021`, `Perpres 71/2015`, `Perpres 59/2020`, `Perpres 66/2021`, `Keppres 23/2017`, `Permendag 3/2023, 18/2024, 41/2025`, `Perbadan 12/2024`, `Pergub Kalbar 119/2019`, `SK Bupati 391/2019`, `Perbup 53/2020`, `Perda 3/2024 RPJPD`, `Perda 3/2025 RPJMD`, `Draft Rencana Aksi SDI 2024–2026`).",
+      "next_actions": []
+    },
+    {
+      "id": "PH-0007",
+      "wave": "Wave 1: Ingesti Dual-Track (`[AGENT - Cepat]` vs `[HUMAN - Panjang]`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Ekstrak PDF pelatihan ROMANTIK v3 (7 PDF), paparan SDSN Prof. Setia Pramana, kamus JSON SD",
+      "description": "Ekstrak PDF pelatihan ROMANTIK v3 (7 PDF), paparan SDSN Prof. Setia Pramana, kamus JSON SDSN (`1.182` SDS, `648` konsep, `164` klasifikasi), materi interviu & LK EPSS/TPSS 2026, serta prosedur pemeriksaan estimasi & `RSE`.",
+      "next_actions": []
+    },
+    {
+      "id": "PH-0008",
+      "wave": "Wave 1: Ingesti Dual-Track (`[AGENT - Cepat]` vs `[HUMAN - Panjang]`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "human_only",
+      "executor_label": "HUMAN - Panjang",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [
+        "Arsitek BPS Mempawah",
+        "Walidata Diskominfo Mempawah"
+      ],
+      "depends_on": [],
+      "deadline_refs": [
+        "CAL-EPSS-2028"
+      ],
+      "goals": [
+        "T3",
+        "T4"
+      ],
+      "pain_points": [
+        "P3"
+      ],
+      "gate": null,
+      "title": "Lengkapi sisa PDF yang tidak dapat ditarik CLI",
+      "description": "Lengkapi sisa PDF yang tidak dapat ditarik CLI: PDF resmi Juknis PSS/TPSS dari SPA `https://jdih.bps.go.id/`, berkas SK TPI EPSS `500.14.1/133/DISKOMINFO/2026`, RKPD tahunan, dan Daftar Data Prioritas dari `https://jdih.mempawahkab.go.id/` (WAF `aaPanel`), serta dokumentasi internal INDAH / SDMX BPS dari `https://indah.bps.go.id/`.",
+      "next_actions": [
+        "Unduh manual SK TPI EPSS & RKPD dari JDIH Mempawah lewat browser, simpan ke docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/raw/"
+      ]
+    },
+    {
+      "id": "PH-0009",
+      "wave": "Wave 1: Ingesti Dual-Track (`[AGENT - Cepat]` vs `[HUMAN - Panjang]`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Kurasi materi inti ke `01-nasional/materi-pelatihan/` (`2026-bps-ri-pss-kurasi-11-modul.md",
+      "description": "Kurasi materi inti ke `01-nasional/materi-pelatihan/` (`2026-bps-ri-pss-kurasi-11-modul.md` & `2026-bps-romantik-v3-kurasi.md`; akan diperkaya kembali begitu dokumen teknis INDAH/SDMX dari `PH-0008` tersedia).",
+      "next_actions": []
+    },
+    {
+      "id": "PH-0010",
+      "wave": "Wave 1: Ingesti Dual-Track (`[AGENT - Cepat]` vs `[HUMAN - Panjang]`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "human_only",
+      "executor_label": "HUMAN - Panjang",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P3-on-demand",
+      "human_roles": [
+        "Arsitek BPS Mempawah"
+      ],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [
+        "T3"
+      ],
+      "pain_points": [],
+      "gate": null,
+      "title": "Kumpulkan tautan video YouTube bimtek resmi BPS RI/SDI/SDMX/EPSS pilihan ke `01-nasional/t",
+      "description": "Kumpulkan tautan video YouTube bimtek resmi BPS RI/SDI/SDMX/EPSS pilihan ke `01-nasional/transkrip-video/`.",
+      "next_actions": [
+        "Catat tautan video bimtek BPS RI/SDMX/EPSS pilihan ke docs/references/01-nasional/transkrip-video/README.md"
+      ]
+    },
+    {
+      "id": "PH-0011",
+      "wave": "Wave 1: Ingesti Dual-Track (`[AGENT - Cepat]` vs `[HUMAN - Panjang]`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P3-on-demand",
+      "human_roles": [],
+      "depends_on": [
+        "PH-0010"
+      ],
+      "deadline_refs": [],
+      "goals": [
+        "T3"
+      ],
+      "pain_points": [],
+      "gate": null,
+      "title": "Tarik transkrip/subtitle video dari `PH-0010`, ringkas poin operasional & kutipan pakar",
+      "description": "Tarik transkrip/subtitle video dari `PH-0010`, ringkas poin operasional & kutipan pakar.",
+      "next_actions": [
+        "Ekstrak subtitle video yang dicatat pada PH-0010"
+      ]
+    },
+    {
+      "id": "PH-0012",
+      "wave": "Wave 1: Ingesti Dual-Track (`[AGENT - Cepat]` vs `[HUMAN - Panjang]`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "human_only",
+      "executor_label": "HUMAN",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [
+        "Arsitek BPS Mempawah"
+      ],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Daftarkan & simpan `BPS_WEBAPI_KEY` ke Infisical environment `dev` (`https",
+      "description": "Daftarkan & simpan `BPS_WEBAPI_KEY` ke Infisical environment `dev` (`https://secrets.dvlpid.my.id/api`) serta verifikasi injeksi `infisical run` terhadap domain `6104` & `6100` (selesai `2026-12-04`: akses aktif ke 434 var Mempawah & 314 var Kalbar).",
+      "next_actions": []
+    },
+    {
+      "id": "PH-0013",
+      "wave": "Wave 1: Ingesti Dual-Track (`[AGENT - Cepat]` vs `[HUMAN - Panjang]`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Audit penuh CKAN `satudata.mempawahkab.go.id` (426 dataset, 3.915 resource, 23 organisasi)",
+      "description": "Audit penuh CKAN `satudata.mempawahkab.go.id` (426 dataset, 3.915 resource, 23 organisasi), `data.kalbarprov.go.id` (15.204 dataset, 332 kecocokan Mempawah), serta audit API SP2KP Kemendag (`api-sp2kp.kemendag.go.id`, `pasar_id 517`) dan repositori TPID `ihkaru/harga` & `harga-front` (`sp2kp-kemendag-dan-harga-api.md`).",
+      "next_actions": []
+    },
+    {
+      "id": "PH-0013B",
+      "wave": "Wave 1: Ingesti Dual-Track (`[AGENT - Cepat]` vs `[HUMAN - Panjang]`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Arsipkan & petakan 26 Target Indikator Tujuan & Sasaran RPJMD Mempawah 2025–2029 (Tabel 3",
+      "description": "Arsipkan & petakan 26 Target Indikator Tujuan & Sasaran RPJMD Mempawah 2025–2029 (Tabel 3.3 KEM-PPKF) langsung ke 23 organisasi CKAN dan kode SDSN (`rpjmd-2025-2029-target-indikator-kem-ppkf.md`).",
+      "next_actions": []
+    },
+    {
+      "id": "PH-0013C",
+      "wave": "Wave 1: Ingesti Dual-Track (`[AGENT - Cepat]` vs `[HUMAN - Panjang]`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT - Cepat",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [
+        "T2",
+        "T3"
+      ],
+      "pain_points": [
+        "P3",
+        "P7"
+      ],
+      "gate": null,
+      "title": "**Schema Profiling 3.915 Berkas Aktual Bank Oneda",
+      "description": "**Schema Profiling 3.915 Berkas Aktual Bank Oneda:* Unduh sampel representatif berkas XLSX/CSV (prioritas 5 OPD: `Dinkes-PPKB`, `Distan KPKP`, `RSUD dr. Rubini`, `DPMPTSPKUKM`, `BPKAD`) untuk memetakan variasi header bertingkat, sel tergabung (merged cells*), pemisah ribuan, dan kolom wilayah.",
+      "next_actions": [
+        "Profilkan sampel CSV/XLSX 5 OPD prioritas Bank Oneda (BPKAD, DPMPTSP-UKM, Dinkes-PPKB, Distan KPKP, RSUD)"
+      ]
+    },
+    {
+      "id": "PH-0013D",
+      "wave": "Wave 1: Ingesti Dual-Track (`[AGENT - Cepat]` vs `[HUMAN - Panjang]`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT - Cepat",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P0-kritis",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [
+        "CAL-RENJA-SURAT-EDARAN",
+        "CAL-LKPJ"
+      ],
+      "goals": [
+        "T0",
+        "T3"
+      ],
+      "pain_points": [
+        "P5",
+        "P7"
+      ],
+      "gate": null,
+      "title": "Ingesti Konteks Fiskal Daerah (`DJPK Kemenkeu / APBD` — Prioritas Tinggi untuk `P7` & `BPK",
+      "description": "Ingesti Konteks Fiskal Daerah (`DJPK Kemenkeu / APBD` — Prioritas Tinggi untuk `P7` & `BPKAD`): Tarik data realisasi/postur APBD, PAD, dan TKDD/Dana Desa terbaru Kabupaten Mempawah (`djpk.kemenkeu.go.id`) sebagai pasangan analitik bagi `BPKAD` (Lokus Emas 2028) sekaligus konteks deskriptif tekanan efisiensi fiskal vs lintasan target RPJMD (`RISK-19`), tanpa menunggu BPKAD mengunggah data 2023–2025 ke Bank Oneda.",
+      "next_actions": [
+        "Tarik data publik postur/realisasi APBD & TKDD Mempawah dari DJPK Kemenkeu sebagai konteks efisiensi fiskal (P7) & BPKAD"
+      ]
+    },
+    {
+      "id": "PH-0013E",
+      "wave": "Wave 1: Ingesti Dual-Track (`[AGENT - Cepat]` vs `[HUMAN - Panjang]`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT - Cepat",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [
+        "T3",
+        "T4"
+      ],
+      "pain_points": [
+        "P3"
+      ],
+      "gate": null,
+      "title": "Kurasi Awal 23 OPD & 4 Desa Cantik dari Arsip Lokal",
+      "description": "Kurasi Awal 23 OPD & 4 Desa Cantik dari Arsip Lokal: Ekspor pemetaan awal variabel unggulan 23 OPD (`Kamus SDS Hari 2`) ke profil awal `opd-dinas/` serta kurasi profil/SOP 4 Desa Cantik (`Sejegi`, `Pasir Palembang`, `Pasir Wan Salim`, `Sungai Bakau Kecil`) ke `04-desa-kelurahan/61.02-mempawah/`.",
+      "next_actions": [
+        "Ekspor profil awal 23 OPD dan 4 Desa Cantik dari arsip lokal ke docs/references/"
+      ]
+    },
+    {
+      "id": "PH-0014",
+      "wave": "Wave 1: Ingesti Dual-Track (`[AGENT - Cepat]` vs `[HUMAN - Panjang]`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT - Cepat",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "(Unblocked oleh `PH-0012`) Tarik & indeks katalog `webapi.bps.go.id` via `infisical run` (",
+      "description": "(Unblocked oleh `PH-0012`) Tarik & indeks katalog `webapi.bps.go.id` via `infisical run` (selesai `2026-12-04`: domain `6104` memuat `434` variabel, `13` tabel statis, `33` subjek, dan domain `6100` memuat `314` variabel, `114` tabel statis, `37` subjek, di `webapi-bps-katalog-6104.json` dan `webapi-bps-katalog-6100.json`. Dibangun sebagai slice `bps-webapi-catalog` dengan backoff saat HTTP 429 dan penjaga yang menolak menulis keluaran bila memuat kunci. URL unduhan bertoken sengaja dibuang).",
+      "next_actions": []
+    },
+    {
+      "id": "PH-0015",
+      "wave": "Wave 1: Ingesti Dual-Track (`[AGENT - Cepat]` vs `[HUMAN - Panjang]`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT - Cepat",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Lengkapi 3 kode BPS desa hilang (`Bum-bun` `6104121003`, `Pentek` `6104121001`, `Semudun`",
+      "description": "Lengkapi 3 kode BPS desa hilang (`Bum-bun` `6104121003`, `Pentek` `6104121001`, `Semudun` `6104110001` -> `67/67 matched`) di `master-kode-wilayah-10digit.md` dan integrasikan poligon GeoJSON resmi 9 Kecamatan, 67 Desa, & 1.333 SLS/Sub-SLS + `6104_muatan.csv` + rekap landmark teranonimisasi ke `wilkerstat-2026/` (selesai `2026-12-04` dari arsip Wilkerstat ter-approve provinsi; ditambah skema non-PII `SE2026`/`DTSEN` di `skema-mikro-se2026-dan-dtsen.md`).",
+      "next_actions": []
+    },
+    {
+      "id": "PH-0016",
+      "wave": "Wave 1: Ingesti Dual-Track (`[AGENT - Cepat]` vs `[HUMAN - Panjang]`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "human_only",
+      "executor_label": "HUMAN - Panjang",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [
+        "Arsitek BPS Mempawah",
+        "Kepala Diskominfo Mempawah",
+        "Kepala Bapperida Mempawah"
+      ],
+      "depends_on": [],
+      "deadline_refs": [
+        "CAL-RENCANA-AKSI-SDI-MEMPAWAH",
+        "CAL-RENJA-SURAT-EDARAN"
+      ],
+      "goals": [
+        "T2",
+        "T3"
+      ],
+      "pain_points": [
+        "P3",
+        "P4"
+      ],
+      "gate": null,
+      "title": "(Progres parsial `2026-12-04`",
+      "description": "(Progres parsial `2026-12-04`: `5.338` indikator DSSD Kab. Mempawah + `7.532` tautan `subkegiatan` APBD (`2017–2026`) berhasil diekstrak & diaudit dari portal publik `public_dssd_tabel` ke `audit-dssd-sipd-ewalidata-6102.md`) — Tersisa pertemuan koordinasi resmi dengan Diskominfo (Walidata) dan Bapperida (Koordinator Forum SDI) Mempawah untuk: (1) memperoleh lampiran kesepakatan data e-Walidata (`https://drive.google.com/drive/folders/1yN8e22Uk8whD8cbUHbCiEJc1DBjklVl`), (2) menyinkronkan data privat/draft SIPD-RI yang belum terpublikasi, dan (3) menyepakati daftar data prioritas analitik daerah.",
+      "next_actions": [
+        "Minta lampiran kesepakatan data e-Walidata Forum SDI di pertemuan koordinasi resmi Diskominfo & Bapperida"
+      ]
+    },
+    {
+      "id": "PH-0017",
+      "wave": "Wave 1: Ingesti Dual-Track (`[AGENT - Cepat]` vs `[HUMAN - Panjang]`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "hybrid",
+      "executor_label": "HYBRID",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [
+        "Arsitek BPS Mempawah",
+        "Kepala BPKAD Mempawah",
+        "Kepala DPMPTSPKUKM Mempawah"
+      ],
+      "depends_on": [],
+      "deadline_refs": [
+        "CAL-EPSS-2028"
+      ],
+      "goals": [
+        "T3",
+        "T4"
+      ],
+      "pain_points": [
+        "P3",
+        "P7"
+      ],
+      "gate": null,
+      "title": "Lengkapi profil operasional 23 OPD secara bertahap (prioritas Gelombang Awal",
+      "description": "Lengkapi profil operasional 23 OPD secara bertahap (prioritas Gelombang Awal: 2 Lokus Emas 2028 `BPKAD` & `DPMPTSPKUKM`, ditambah `Dinkes-PPKB`, `Disperindagnaker`, `Distan KPKP`, `DINSOSPPPAPMPEMDES`) serta pendampingan 4 OPD yang belum mengisi LK-01 (`dinsospppapmpemdes`, `dinas-perpustakaan-dan-kearsipan`, `badan-perencanaan-pembangunan-daerah`, `sekretariat-daerah`).",
+      "next_actions": [
+        "Mulai profil operasional dari 2 Lokus Emas 2028 (BPKAD & DPMPTSP-UKM) dan 4 OPD belum isi LK-01"
+      ]
+    },
+    {
+      "id": "PH-0018",
+      "wave": "Wave 1: Ingesti Dual-Track (`[AGENT - Cepat]` vs `[HUMAN - Panjang]`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "human_only",
+      "executor_label": "HUMAN - Panjang",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [
+        "Arsitek BPS Mempawah",
+        "Pakar Statistik BPS Mempawah",
+        "Operator Data OPD"
+      ],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [
+        "T0",
+        "T1"
+      ],
+      "pain_points": [
+        "P1",
+        "P6"
+      ],
+      "gate": null,
+      "title": "Wawancarai pakar statistik BPS Mempawah dan penanggung jawab data/operator OPD prioritas m",
+      "description": "Wawancarai pakar statistik BPS Mempawah dan penanggung jawab data/operator OPD prioritas mengenai definisi lapangan, break-in-series, keterlambatan input, dan pertanyaan kebijakan Bupati/Kepala Dinas.",
+      "next_actions": [
+        "Jadwalkan wawancara singkat definisi lapangan & break-in-series saat mengisi 6 dosier gelombang pertama"
+      ]
+    },
+    {
+      "id": "PH-0019",
+      "wave": "Wave 1: Ingesti Dual-Track (`[AGENT - Cepat]` vs `[HUMAN - Panjang]`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [],
+      "depends_on": [
+        "PH-0018"
+      ],
+      "deadline_refs": [],
+      "goals": [
+        "T1"
+      ],
+      "pain_points": [
+        "P1"
+      ],
+      "gate": null,
+      "title": "Dokumentasikan hasil wawancara `PH-0018` ke `docs/references/03-kabupaten-kota/61.02-mempa",
+      "description": "Dokumentasikan hasil wawancara `PH-0018` ke `docs/references/03-kabupaten-kota/61.02-mempawah/pakar-lapangan/` sesuai `expert-context.schema.json`.",
+      "next_actions": [
+        "Dokumentasikan catatan wawancara PH-0018 ke pakar-lapangan/"
+      ]
+    },
+    {
+      "id": "PH-0019B",
+      "wave": "Wave 1B: Peta Kegiatan Rutin & *Minimum Viable Insight* (Prinsip *Sekali Dayung*, `EA-09`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Unduh, verifikasi judul, dan ekstrak 5 regulasi siklus rutin (`Permendagri 86/2017`, `PP 1",
+      "description": "Unduh, verifikasi judul, dan ekstrak 5 regulasi siklus rutin (`Permendagri 86/2017`, `PP 12/2019`, `PP 13/2019`, `Permendagri 14/2026`, `Perpres 12/2025`) serta kutip tenggat langsung dari teks pasal ke `siklus-perencanaan-penganggaran-dan-pelaporan-daerah.md` (selesai `2026-12-04`; `Permendagri 17/2026` tidak ditemukan di BPK sehingga dicatat sebagai celah).",
+      "next_actions": []
+    },
+    {
+      "id": "PH-0019C",
+      "wave": "Wave 1B: Peta Kegiatan Rutin & *Minimum Viable Insight* (Prinsip *Sekali Dayung*, `EA-09`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Tetapkan prinsip Sekali Dayung (`EA-09`, `RISK-13`, `RISK-14`, `GEMINI.md` §7), Ride Score",
+      "description": "Tetapkan prinsip Sekali Dayung (`EA-09`, `RISK-13`, `RISK-14`, `GEMINI.md` §7), Ride Score, dan peta `7` kegiatan rutin Mempawah; modelkan di CALM As-Is (`3` aktor baru, kontrol, `2` flow) (selesai `2026-12-04`).",
+      "next_actions": []
+    },
+    {
+      "id": "PH-0019D",
+      "wave": "Wave 1B: Peta Kegiatan Rutin & *Minimum Viable Insight* (Prinsip *Sekali Dayung*, `EA-09`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "human_only",
+      "executor_label": "HUMAN - Kerja Sama",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P0-kritis",
+      "human_roles": [
+        "Arsitek BPS Mempawah",
+        "Bapperida Mempawah",
+        "Disperindagnaker Mempawah",
+        "Diskominfo Mempawah"
+      ],
+      "depends_on": [],
+      "deadline_refs": [
+        "CAL-RENCANA-AKSI-SDI-MEMPAWAH",
+        "CAL-RENJA-SURAT-EDARAN"
+      ],
+      "goals": [
+        "T0",
+        "T3"
+      ],
+      "pain_points": [
+        "P4",
+        "P5"
+      ],
+      "gate": null,
+      "title": "Validasi peta dan skor dengan Bapperida, Disperindagnaker, dan Diskominfo lewat kanal yang",
+      "description": "Validasi peta dan skor dengan Bapperida, Disperindagnaker, dan Diskominfo lewat kanal yang sudah ada (bukan rapat baru): jadwal Forum PD/Musrenbang 2027, jadwal rapat TPID, jadwal Forum SDI, dan penerus Rencana Aksi SDI 2024–2026 yang berakhir tahun ini.",
+      "next_actions": [
+        "Konfirmasi jadwal lokal Musrenbang 2027, rapat TPID, dan Forum SDI lewat kanal yang sudah ada (bukan rapat baru)"
+      ]
+    },
+    {
+      "id": "PH-0019E",
+      "wave": "Wave 1B: Peta Kegiatan Rutin & *Minimum Viable Insight* (Prinsip *Sekali Dayung*, `EA-09`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "human_only",
+      "executor_label": "HUMAN",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [
+        "Arsitek BPS Mempawah",
+        "Bapperida Mempawah",
+        "Disperindagnaker Mempawah"
+      ],
+      "depends_on": [],
+      "deadline_refs": [
+        "CAL-RENJA-SURAT-EDARAN"
+      ],
+      "goals": [
+        "T0",
+        "T3"
+      ],
+      "pain_points": [
+        "P5"
+      ],
+      "gate": null,
+      "title": "Peroleh dokumen yang belum dapat diverifikasi",
+      "description": "Peroleh dokumen yang belum dapat diverifikasi: `Permendagri 17/2026` (APBD TA 2027), SK dan jadwal rapat TPID Mempawah, serta kalender survei rutin BPS Mempawah.",
+      "next_actions": [
+        "Minta salinan Permendagri 17/2026, SK/jadwal rapat TPID Mempawah, dan kalender survei rutin BPS Mempawah"
+      ]
+    },
+    {
+      "id": "PH-0019F",
+      "wave": "Wave 1B: Peta Kegiatan Rutin & *Minimum Viable Insight* (Prinsip *Sekali Dayung*, `EA-09`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT - Cepat",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [
+        "CAL-RENJA-SURAT-EDARAN",
+        "CAL-LPPD"
+      ],
+      "goals": [
+        "T0",
+        "T1"
+      ],
+      "pain_points": [
+        "P1"
+      ],
+      "gate": null,
+      "title": "(progres parsial `2026-12-04`",
+      "description": "(progres parsial `2026-12-04`: `Perpres 29/2014` dan `Permendesa PDTT 21/2020` sudah diarsipkan serta masuk kalender. `Permendagri 114/2014` tidak ditemukan di BPK dan dipantau oleh pengawas regulasi.) Tersisa: petakan 26 target RPJMD ke kolom tabel RKPD/Renja dan format indikator LPPD agar lembar bahan memakai format yang dipakai OPD.",
+      "next_actions": [
+        "Petakan 26 target RPJMD ke kolom tabel RKPD/Renja dan format indikator LPPD"
+      ]
+    },
+    {
+      "id": "PH-0019G",
+      "wave": "Wave 1B: Peta Kegiatan Rutin & *Minimum Viable Insight* (Prinsip *Sekali Dayung*, `EA-09`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "hybrid",
+      "executor_label": "HYBRID",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P0-kritis",
+      "human_roles": [
+        "Arsitek BPS Mempawah",
+        "Kepala BPS Mempawah"
+      ],
+      "depends_on": [
+        "PH-0019J",
+        "PH-0019P",
+        "PH-0019Z"
+      ],
+      "deadline_refs": [
+        "CAL-RENCANA-AKSI-SDI-MEMPAWAH",
+        "CAL-RENJA-SURAT-EDARAN",
+        "CAL-LPPD",
+        "CAL-LKPJ"
+      ],
+      "goals": [
+        "T0",
+        "T3"
+      ],
+      "pain_points": [
+        "P1",
+        "P5",
+        "P7"
+      ],
+      "gate": "A1",
+      "title": "Susun dan sajikan MVI #1–#3 manual-assisted tanpa konektor baru",
+      "description": "Susun dan sajikan MVI #1–#3 manual-assisted tanpa konektor baru: (1) Lembar Bahan TPID Mingguan (SP2KP `pasar_id=517` vs HET/HAP); (2) Lembar Bahan Renja per OPD untuk Jan–Feb 2027 (DSSD vs target RPJMD + catatan RSE); (3) Draf Rencana Aksi SDI 2027–2029 dan lampiran capaian indikator LPPD 2026. `[AGENT]` menyiapkan paling lambat minggu pertama Januari 2027; `[HUMAN]` membawanya ke acara yang sudah terjadwal dan mencatat reaksi pemakai.",
+      "next_actions": [
+        "Bawa Lembar TPID, Lembar Renja, dan Draf Rencana Aksi SDI 2027-2029 ke rapat terjadwal dan catat reaksi di peta-sponsor-menurut-peran.md"
+      ]
+    },
+    {
+      "id": "PH-0019H",
+      "wave": "Wave 1B: Peta Kegiatan Rutin & *Minimum Viable Insight* (Prinsip *Sekali Dayung*, `EA-09`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [
+        "PH-0019G",
+        "PH-0019P"
+      ],
+      "deadline_refs": [],
+      "goals": [
+        "T0",
+        "T3"
+      ],
+      "pain_points": [
+        "P7"
+      ],
+      "gate": "A2",
+      "title": "Ukur biaya riil MVI",
+      "description": "Ukur biaya riil MVI: jam-orang tambahan per OPD per siklus (target `<= 1` jam review) dan jumlah rapat/form/aplikasi baru (target `0`); catat di peta kegiatan rutin sebagai dasar menaikkan atau menghentikan tiap keluaran.",
+      "next_actions": [
+        "Catat jam pengisian dosier & jam review OPD (target <= 1 jam review, 0 rapat baru)"
+      ]
+    },
+    {
+      "id": "PH-0019I",
+      "wave": "Wave 1B: Peta Kegiatan Rutin & *Minimum Viable Insight* (Prinsip *Sekali Dayung*, `EA-09`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT - Cepat",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [],
+      "depends_on": [
+        "PH-0008",
+        "PH-0019T"
+      ],
+      "deadline_refs": [],
+      "goals": [
+        "T3"
+      ],
+      "pain_points": [
+        "P3"
+      ],
+      "gate": null,
+      "title": "Rekonsiliasi penamaan indikator EPSS `20201`, `20501`, `20502`, `30302`, `20302` yang saat",
+      "description": "Rekonsiliasi penamaan indikator EPSS `20201`, `20501`, `20502`, `30302`, `20302` yang saat ini berbeda antar dokumen repo, dari sumber primer (daftar resmi 38 indikator Simbatik/Juknis EPSS dan paparan interviu), lalu seragamkan seluruh dokumen (progres parsial `2026-12-05`: 4 nama terverifikasi dari `2026-07-03-Paparan-Persiapan-Interviu-EPSS.txt` — `20201` Penilaian Akurasi Data, `20301` Penjaminan Aktualitas Data, `20302` Pemantauan Ketepatan Waktu Diseminasi, `20502` Konsistensi Statistik; sisanya termasuk `20501` & `30302` menunggu daftar resmi 38 indikator dari `PH-0008`/`PH-0019T`).",
+      "next_actions": [
+        "Seragamkan penamaan 5 indikator EPSS setelah daftar resmi 38 indikator Simbatik/EPSS 2026 diarsipkan"
+      ]
+    },
+    {
+      "id": "PH-0019J",
+      "wave": "Wave 1B: Peta Kegiatan Rutin & *Minimum Viable Insight* (Prinsip *Sekali Dayung*, `EA-09`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "MVI #1 jadi",
+      "description": "MVI #1 jadi: slice `tpid-weekly-brief` (`bun run brief:tpid`) menghasilkan Lembar Bahan TPID dari data publik SP2KP `pasar_id=517` terhadap acuan HAP/HET, dengan proyeksi whitelist yang membuang identitas petugas dan 13 uji `bun test`. Contoh keluaran: `contoh-lembar-bahan-tpid-2026-12-04.md` (selesai `2026-12-04`; pemindaian 7 hari menangkap lonjakan cabai rawit `-18,8%`, bawang putih `+12,5%`, tomat `+10%`, dan kedelai `+7,7%` yang lolos bila hanya hari terakhir dinilai).",
+      "next_actions": []
+    },
+    {
+      "id": "PH-0019K",
+      "wave": "Wave 1B: Peta Kegiatan Rutin & *Minimum Viable Insight* (Prinsip *Sekali Dayung*, `EA-09`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Kalender tenggat terverifikasi",
+      "description": "Kalender tenggat terverifikasi: `kalender-tenggat.md` dibangkitkan dari `kalender-tenggat.json` (siklus daerah, RKP Desa, SAKIP, target RPJMD per tahun, SP2KP/TPID, pola rilis BPS, horizon hukum). Setiap tenggat berpasal punya kutipan verbatim yang dicek otomatis (selesai `2026-12-04`).",
+      "next_actions": []
+    },
+    {
+      "id": "PH-0019L",
+      "wave": "Wave 1B: Peta Kegiatan Rutin & *Minimum Viable Insight* (Prinsip *Sekali Dayung*, `EA-09`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Penjagaan deterministik berlapis",
+      "description": "Penjagaan deterministik berlapis: 8 guard pre-commit baru, pengawas eksternal terjadwal, pemeriksa diagram untuk CI, serta registri dan kebijakan guard yang mengaudit dirinya sendiri (selesai `2026-12-04`, 34 uji hermetik).",
+      "next_actions": []
+    },
+    {
+      "id": "PH-0019M",
+      "wave": "Wave 1B: Peta Kegiatan Rutin & *Minimum Viable Insight* (Prinsip *Sekali Dayung*, `EA-09`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "human_only",
+      "executor_label": "HUMAN - Kerja Sama",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [
+        "Arsitek BPS Mempawah",
+        "Disperindagnaker Mempawah"
+      ],
+      "depends_on": [],
+      "deadline_refs": [
+        "CAL-RAKOR-INFLASI-SENIN",
+        "CAL-SP2KP-HARIAN"
+      ],
+      "goals": [
+        "T0",
+        "T3"
+      ],
+      "pain_points": [
+        "P5"
+      ],
+      "gate": "A1",
+      "title": "Konfirmasi ke BPS Mempawah",
+      "description": "Konfirmasi ke BPS Mempawah: jadwal ARC 2027 dan ketersediaan angka tingkat kabupaten (TPT, kemiskinan, IPM) untuk mengganti baris `hipotesis` pada kalender; serta minta Disperindagnaker/TPID menilai Lembar Bahan #1 dan menambah titik pantau selain `pasar_id=517`.",
+      "next_actions": [
+        "Konfirmasi jadwal ARC BPS 2027 dan minta penilaian Disperindagnaker/TPID atas contoh Lembar Bahan TPID #1"
+      ]
+    },
+    {
+      "id": "PH-0019N",
+      "wave": "Wave 1B: Peta Kegiatan Rutin & *Minimum Viable Insight* (Prinsip *Sekali Dayung*, `EA-09`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Peta titik nyeri dan arah nilai",
+      "description": "Peta titik nyeri dan arah nilai: konteks lapangan arsitek dicatat di `pakar-lapangan`, dianalisis di `05-peta-titik-nyeri-dan-arah-nilai.md` (enam titik nyeri, kerangka tiga jalur), disertai protokol respons 12 jam, pelajaran akademisi dan komunitas, dan jangkar hukum PP 13/2019 yang dicek otomatis. Menambah `EA-10` serta `RISK-15` s.d. `RISK-18`. Tunggangan: LKPJ/EPPD (`PP 13/2019`) dan rapat TPID.",
+      "next_actions": []
+    },
+    {
+      "id": "PH-0019O",
+      "wave": "Wave 1B: Peta Kegiatan Rutin & *Minimum Viable Insight* (Prinsip *Sekali Dayung*, `EA-09`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Generator dosier indikator",
+      "description": "Generator dosier indikator: slice `indicator-dossier` (`bun run dossier:generate`, `bun run dossier:check`) membangkitkan 26 dosier dari Tabel 3.3 RPJMD beserta kandidat variabel WebAPI BPS. Bagian otomatis dijaga guard `dossier-freshness`, bagian pakar tidak pernah ditimpa. Semua dosier masih berstatus `kerangka`. Tunggangan: LKPJ dan jawaban atas pertanyaan DPRD.",
+      "next_actions": []
+    },
+    {
+      "id": "PH-0019P",
+      "wave": "Wave 1B: Peta Kegiatan Rutin & *Minimum Viable Insight* (Prinsip *Sekali Dayung*, `EA-09`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "human_only",
+      "executor_label": "HUMAN - Kerja Sama",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P0-kritis",
+      "human_roles": [
+        "Arsitek BPS Mempawah",
+        "Pakar Indikator BPS Mempawah"
+      ],
+      "depends_on": [
+        "PH-0019O"
+      ],
+      "deadline_refs": [
+        "CAL-SAKIP-LAKIP-SKPD",
+        "CAL-LKPJ"
+      ],
+      "goals": [
+        "T0",
+        "T1"
+      ],
+      "pain_points": [
+        "P1",
+        "P6"
+      ],
+      "gate": "A2",
+      "title": "BPS Mempawah mengisi bagian pakar untuk 6 dosier prioritas",
+      "description": "BPS Mempawah mengisi bagian pakar untuk 6 dosier prioritas: Tingkat Kemiskinan, Tingkat Pengangguran Terbuka, Pertumbuhan Ekonomi, IPM, Rasio Gini, Prevalensi Stunting. Ukur waktu pengisian per dosier sebagai garis dasar beban kerja (`PH-0019H`). Daftar enam dosier disetujui arsitek `2026-12-05`.",
+      "next_actions": [
+        "Isi bagian pakar 2 dosier pertama (Stunting & TPT) lalu 4 dosier berikutnya (Kemiskinan, Pertumbuhan Ekonomi, IPM, Gini) dan catat jam pengisiannya"
+      ]
+    },
+    {
+      "id": "PH-0019Q",
+      "wave": "Wave 1B: Peta Kegiatan Rutin & *Minimum Viable Insight* (Prinsip *Sekali Dayung*, `EA-09`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "human_only",
+      "executor_label": "HUMAN",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P0-kritis",
+      "human_roles": [
+        "Arsitek BPS Mempawah",
+        "Kepala BPS Mempawah"
+      ],
+      "depends_on": [
+        "PH-0019J",
+        "PH-0019U"
+      ],
+      "deadline_refs": [
+        "CAL-RENCANA-AKSI-SDI-MEMPAWAH"
+      ],
+      "goals": [
+        "T0",
+        "T3"
+      ],
+      "pain_points": [
+        "P4"
+      ],
+      "gate": "A1",
+      "title": "Sponsor-first",
+      "description": "Sponsor-first: bawa Lembar Bahan TPID (dan kelak lembar dosier) ke obrolan pimpinan BPS dan OPD pengampu, catat peran sponsor dan reaksi (tertarik, minta tambahan, menolak, alasannya) tanpa mencatat nama di repo. Hasilnya menjadi dasar peta sponsor dan menguji klaim praktisi bahwa jalur informal paling berhasil (`RISK-18`).",
+      "next_actions": [
+        "Bawa prototipe deck / lembar TPID ke obrolan informal pimpinan BPS & OPD, catat peran & reaksi di peta-sponsor-menurut-peran.md"
+      ]
+    },
+    {
+      "id": "PH-0019R",
+      "wave": "Wave 1B: Peta Kegiatan Rutin & *Minimum Viable Insight* (Prinsip *Sekali Dayung*, `EA-09`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "human_only",
+      "executor_label": "HUMAN",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P0-kritis",
+      "human_roles": [
+        "Arsitek BPS Mempawah"
+      ],
+      "depends_on": [],
+      "deadline_refs": [
+        "CAL-EPSS-2028"
+      ],
+      "goals": [
+        "T3"
+      ],
+      "pain_points": [
+        "P3"
+      ],
+      "gate": null,
+      "title": "Peroleh petunjuk teknis perhitungan IPS EPSS (bobot dan agregasi indikator, aspek, domain)",
+      "description": "Peroleh petunjuk teknis perhitungan IPS EPSS (bobot dan agregasi indikator, aspek, domain), lalu ganti sensitivitas kasar pada `06-arah-tujuan-dan-penarikan-mundur.md` bagian 3.2c dengan hitungan sebenarnya. Strategi EPSS 2028 tidak dikunci sebelum ini selesai.",
+      "next_actions": [
+        "Peroleh petunjuk teknis perhitungan & bobot resmi IPS EPSS dari BPS, lalu ganti sensitivitas kasar di dokumen 06"
+      ]
+    },
+    {
+      "id": "PH-0019S",
+      "wave": "Wave 1B: Peta Kegiatan Rutin & *Minimum Viable Insight* (Prinsip *Sekali Dayung*, `EA-09`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Tetapkan penarikan mundur dari tujuan ke kondisi As-Is",
+      "description": "Tetapkan penarikan mundur dari tujuan ke kondisi As-Is: koreksi arah, pohon tujuan beserta ukuran, enam langkah mundur berjangkar kalender, lima asumsi kritis dengan ambang gagal usulan, dan rencana 30 hari. Menandai enam dosier gelombang pertama dan membuat peta sponsor menurut peran. (selesai `2026-12-05`)",
+      "next_actions": []
+    },
+    {
+      "id": "PH-0019T",
+      "wave": "Wave 1B: Peta Kegiatan Rutin & *Minimum Viable Insight* (Prinsip *Sekali Dayung*, `EA-09`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "human_only",
+      "executor_label": "HUMAN",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P0-kritis",
+      "human_roles": [
+        "Arsitek BPS Mempawah"
+      ],
+      "depends_on": [],
+      "deadline_refs": [
+        "CAL-EPSS-2028"
+      ],
+      "goals": [
+        "T3"
+      ],
+      "pain_points": [
+        "P3"
+      ],
+      "gate": null,
+      "title": "Peroleh dokumen resmi hasil final EPSS 2024 dan EPSS 2026 (yang nilainya sudah keluar)",
+      "description": "Peroleh dokumen resmi hasil final EPSS 2024 dan EPSS 2026 (yang nilainya sudah keluar): skor per 38 indikator Mempawah, serta skor dan peringkat seluruh 14 kabupaten/kota Kalbar. Tujuannya mengganti klaim praktisi (EPSS 2024 IPS `2,79` peringkat 1 menjadi EPSS 2026 final IPS `2,90` peringkat 8), merekonsiliasi skor pleno arsip `2,558`, dan menemukan indikator mana yang paling menurunkan peringkat menuju persiapan bukti dukung 2026–2027 untuk EPSS 2028.",
+      "next_actions": [
+        "Arsipkan dokumen resmi skor 38 indikator Mempawah & peringkat 14 kab/kota Kalbar untuk EPSS 2024 dan EPSS 2026 final"
+      ]
+    },
+    {
+      "id": "PH-0019U",
+      "wave": "Wave 1B: Peta Kegiatan Rutin & *Minimum Viable Insight* (Prinsip *Sekali Dayung*, `EA-09`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Prototipe deck insight",
+      "description": "Prototipe deck insight: slice `insight-deck` mengambil data publik BPS dan Satu Data Mempawah (`bun run deck:snapshot`), menghitung model deck (`bun run deck:model`), dan membangun presentasi satu berkas (`bun run deck:build`). Spesifikasi di `07-prototipe-deck-insight.md`. Tunggangan: forum yang mengundang BPS sebagai narasumber.",
+      "next_actions": []
+    },
+    {
+      "id": "PH-0019V",
+      "wave": "Wave 1B: Peta Kegiatan Rutin & *Minimum Viable Insight* (Prinsip *Sekali Dayung*, `EA-09`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "human_only",
+      "executor_label": "HUMAN - Kerja Sama",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P0-kritis",
+      "human_roles": [
+        "Kepala BPS Mempawah",
+        "Arsitek BPS Mempawah"
+      ],
+      "depends_on": [
+        "PH-0019U"
+      ],
+      "deadline_refs": [
+        "CAL-PERPRES39-DATA-PRIORITAS"
+      ],
+      "goals": [
+        "T0",
+        "T3"
+      ],
+      "pain_points": [
+        "P1",
+        "P4",
+        "P6"
+      ],
+      "gate": "A1",
+      "title": "Uji deck dengan pemakai awal (kepala BPS atau wakil narasumber)",
+      "description": "Uji deck dengan pemakai awal (kepala BPS atau wakil narasumber): tampilkan deck, catat reaksi dan bagian yang diminta tambahan di log peta sponsor (asumsi `A1`). Kriteria berhasil dan gagal ada di spesifikasi bagian 8.",
+      "next_actions": [
+        "Presentasikan prototype/deck-indikator-strategis/index.html ke Kepala BPS Mempawah atau wakil narasumber dan catat reaksi di log sponsor"
+      ]
+    },
+    {
+      "id": "PH-0019W",
+      "wave": "Wave 1B: Peta Kegiatan Rutin & *Minimum Viable Insight* (Prinsip *Sekali Dayung*, `EA-09`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "human_only",
+      "executor_label": "HUMAN",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [
+        "Arsitek BPS Mempawah",
+        "BPKAD Mempawah",
+        "DPMPTSPKUKM Mempawah"
+      ],
+      "depends_on": [
+        "PH-0019V"
+      ],
+      "deadline_refs": [
+        "CAL-LKPJ"
+      ],
+      "goals": [
+        "T0",
+        "T1",
+        "T3"
+      ],
+      "pain_points": [
+        "P1",
+        "P7"
+      ],
+      "gate": null,
+      "title": "Isi lubang data yang ditemukan deck dari sumber internal atau OPD",
+      "description": "Isi lubang data yang ditemukan deck dari sumber internal atau OPD: Gini 2025 dan pertumbuhan ekonomi 2024 sampai 2025 tingkat kabupaten, seri pekerja formal 2019 sampai 2025 (Sakernas), realisasi keuangan BPKAD 2023 sampai 2025, serta NIB dan investasi DPMPTSP-UKM 2024 sampai 2025. Tanpa ini slide menampilkan \"belum ada data\".",
+      "next_actions": [
+        "Lengkapi lubang data deck: Gini 2025, Pertumbuhan Ekonomi 2024-2025, seri pekerja formal 2019-2025, realisasi BPKAD 2023-2025, NIB/investasi 2024-2025"
+      ]
+    },
+    {
+      "id": "PH-0019X",
+      "wave": "Wave 1B: Peta Kegiatan Rutin & *Minimum Viable Insight* (Prinsip *Sekali Dayung*, `EA-09`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "human_only",
+      "executor_label": "HUMAN",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [
+        "Arsitek BPS Mempawah"
+      ],
+      "depends_on": [
+        "PH-0019V"
+      ],
+      "deadline_refs": [],
+      "goals": [
+        "T0"
+      ],
+      "pain_points": [
+        "P4"
+      ],
+      "gate": null,
+      "title": "Putuskan publikasi dan lisensi deck",
+      "description": "Putuskan publikasi dan lisensi deck: menayangkan ke GitHub Pages (alur manual `deck-pages.yml` sudah disiapkan, tidak aktif) atau Coolify bila butuh backend, dan menerima bahwa templat Swiss berlisensi GNU AGPL-3.0 menjadi bagian hasil build (lihat `NOTICE.md` pada folder vendor).",
+      "next_actions": [
+        "Putuskan publikasi deck (GitHub Pages atau Coolify + sin-server) dan kebijakan lisensi AGPL-3.0 templat Swiss"
+      ]
+    },
+    {
+      "id": "PH-0019Y",
+      "wave": "Wave 1B: Peta Kegiatan Rutin & *Minimum Viable Insight* (Prinsip *Sekali Dayung*, `EA-09`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "hybrid",
+      "executor_label": "HYBRID",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P0-kritis",
+      "human_roles": [
+        "Arsitek BPS Mempawah",
+        "Prakom & Statistisi Diskominfo Mempawah"
+      ],
+      "depends_on": [
+        "PH-0019U"
+      ],
+      "deadline_refs": [
+        "CAL-RENCANA-AKSI-SDI-MEMPAWAH"
+      ],
+      "goals": [
+        "T2",
+        "T3"
+      ],
+      "pain_points": [
+        "P4",
+        "P7"
+      ],
+      "gate": null,
+      "title": "*Ko-Adopsi Coding Agent Hub-and-Spoke (BPS ↔ Prakom & Statistisi Diskominfo)",
+      "description": "*Ko-Adopsi Coding Agent Hub-and-Spoke (BPS ↔ Prakom & Statistisi Diskominfo): Susun playbook singkat pemakaian aman Coding Agent (`EA-02`, nol BNBA/PII ke LLM eksternal, cara menjalankan `deck:build`, `brief:tpid`, dan generator draf dokumen) lalu uji langsung bersama fungsional Pranata Komputer & Statistisi Diskominfo (Walidata). Tujuannya menjadikan Coding Agent bahan bakar low-cost, high-impact* lintas instansi tanpa membebani 23 OPD non-teknis dan memutus ketergantungan tunggal (`RISK-18`, `RISK-19`). Tunggangan: koordinasi rutin Walidata & Forum SDI.",
+      "next_actions": [
+        "Ajak Prakom/Statistisi Diskominfo demo live deck + Coding Agent aman (nol BNBA/PII) dan uji alur Hub-and-Spoke"
+      ]
+    },
+    {
+      "id": "PH-0019Z",
+      "wave": "Wave 1B: Peta Kegiatan Rutin & *Minimum Viable Insight* (Prinsip *Sekali Dayung*, `EA-09`)",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT - Cepat",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P0-kritis",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [
+        "CAL-RENCANA-AKSI-SDI-MEMPAWAH",
+        "CAL-EPSS-2028"
+      ],
+      "goals": [
+        "T3"
+      ],
+      "pain_points": [
+        "P3",
+        "P7"
+      ],
+      "gate": null,
+      "title": "*Paket Quick-Win Bukti Dukung 2026 untuk EPSS 2028 (5 Indikator Non-Analitik)",
+      "description": "*Paket Quick-Win Bukti Dukung 2026 untuk EPSS 2028 (5 Indikator Non-Analitik): Sebelum batas 31 Desember 2026, bangkitkan draf siap koreksi (`<= 1` jam review) untuk 5 indikator EPSS berbasis dokumen/SOP: draf Rencana Aksi SDI 2027–2029 (`50301`), templat klausul aktualitas KAK (`20301`), templat Advance Release Calendar (`20302`), pakta netralitas metodologi (`40102`), dan SOP Quality Gate Walidata (`40103`), diprioritaskan bagi BPKAD, DPMPTSP-UKM, dan Diskominfo — sebagai bukti nyata low-cost, high-impact* Coding Agent. Tunggangan: Forum SDI & persiapan pembinaan 2027.",
+      "next_actions": [
+        "Bangkitkan draf Rencana Aksi SDI 2027-2029 (50301) dan 4 templat dokumen EPSS (20301, 20302, 40102, 40103) sebelum 31 Des 2026"
+      ]
+    },
+    {
+      "id": "PH-0020",
+      "wave": "Synchronization Gate 1 (`SG-01`): Pengesahan Baseline As-Is",
+      "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
+      "executor": "hybrid",
+      "executor_label": "HYBRID",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [
+        "Arsitek BPS Mempawah"
+      ],
+      "depends_on": [
+        "PH-0019D",
+        "PH-0019V",
+        "PH-0019G"
+      ],
+      "deadline_refs": [],
+      "goals": [
+        "T0",
+        "T3"
+      ],
+      "pain_points": [
+        "P1",
+        "P7"
+      ],
+      "gate": "SG-01",
+      "title": "Review Arsitek Sistem (`SG-01`)",
+      "description": "Review Arsitek Sistem (`SG-01`): Verifikasi ulang model CALM As-Is terhadap temuan `PH-0013C`–`PH-0019`, catat deviasi aktual (mis. ketimpangan skema Bank Oneda vs DSSD SIPD & celah data fiskal), dan sahkan kesiapan merancang arsitektur To-Be (`PH-0021`), termasuk memeriksa reaksi pemakai terhadap MVI (`PH-0019G`) dan hasil validasi peta (`PH-0019D`).",
+      "next_actions": [
+        "Sahkan SG-01 setelah reaksi pemakai deck (PH-0019V) dan MVI awal tercatat"
+      ]
+    },
+    {
+      "id": "PH-0021",
+      "wave": "Wave 2: Spesifikasi Arsitektur To-Be, Kontrak Ukur, & CI Gate",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT - Cepat",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "CALM Patterns & Guardrail Controls (`architecture/patterns/`)",
+      "description": "CALM Patterns & Guardrail Controls (`architecture/patterns/`): Definisikan pola arsitektur baku perusahaan (Context-Paired Ingestion Pattern, Privacy & UU PDP Disclosure Control, Cross-Level Registry Adapter berdasar `entity_id`, serta Human-in-the-Loop Sign-off).",
+      "next_actions": [
+        "Eksekusi PH-0021 sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
+      ]
+    },
+    {
+      "id": "PH-0022",
+      "wave": "Wave 2: Spesifikasi Arsitektur To-Be, Kontrak Ukur, & CI Gate",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT - Cepat",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [
+        "T0",
+        "T3",
+        "T5"
+      ],
+      "pain_points": [
+        "P7"
+      ],
+      "gate": null,
+      "title": "Model Arsitektur Target To-Be (`architecture/to-be/`)",
+      "description": "Model Arsitektur Target To-Be (`architecture/to-be/`): Susun `architecture/to-be/ssn-sdi-mempawah-to-be.architecture.json` beserta `calm timeline` migrasi As-Is → To-Be; lulus `calm validate --strict` dan generate diagram SVG/Mermaid To-Be.",
+      "next_actions": [
+        "Validasi model CALM To-Be L1 + 4 subsistem L2 dan timeline evolusi dengan bun run calm:validate:all"
+      ]
+    },
+    {
+      "id": "PH-0022B",
+      "wave": "Wave 2: Spesifikasi Arsitektur To-Be, Kontrak Ukur, & CI Gate",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT - Cepat",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "*Kontrak Pengukuran Dampak (Outcome Attribution Matrix)",
+      "description": "*Kontrak Pengukuran Dampak (Outcome Attribution Matrix): Susun dokumen kontrak yang mengaitkan setiap keluaran Insight Engine* dengan alat ukur resmi: target IPS EPSS (fokus pemulihan `30302`, `20501`, `20502`, `20302`), target TPSS SPESIAL (`99,09`), keterisian DSSD SIPD, dan 26 Target RPJMD 2025–2029.",
+      "next_actions": [
+        "Eksekusi PH-0022B sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
+      ]
+    },
+    {
+      "id": "PH-0022C",
+      "wave": "Wave 2: Spesifikasi Arsitektur To-Be, Kontrak Ukur, & CI Gate",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT - Cepat",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Skema Kontrak Konteks Pakar (`expert-context.schema.json`) & GitHub Actions CI Gate (`.git",
+      "description": "Skema Kontrak Konteks Pakar (`expert-context.schema.json`) & GitHub Actions CI Gate (`.github/workflows/`): Buat JSON Schema wajib untuk seluruh berkas konteks pakar lapangan, plus workflow CI otomatis yang menjalankan `calm validate`, validasi JSON kamus/crosswalk, dan uji anti-leak portabilitas pada setiap PR.",
+      "next_actions": [
+        "Eksekusi PH-0022C sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
+      ]
+    },
+    {
+      "id": "PH-0023",
+      "wave": "Wave 2: Spesifikasi Arsitektur To-Be, Kontrak Ukur, & CI Gate",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "hybrid",
+      "executor_label": "HYBRID",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [
+        "Arsitek BPS Mempawah"
+      ],
+      "depends_on": [
+        "PH-0022"
+      ],
+      "deadline_refs": [],
+      "goals": [
+        "T3",
+        "T5"
+      ],
+      "pain_points": [
+        "P2",
+        "P3"
+      ],
+      "gate": null,
+      "title": "Review Hukum & Tata Kelola To-Be",
+      "description": "Review Hukum & Tata Kelola To-Be: Arsitek Sistem (BPS Mempawah) memvalidasi desain CALM To-Be terhadap UU 16/1997, Perpres 39/2019, UU PDP 27/2022, kesiapan transisi UU SDI & RUU Statistik, serta batas kewenangan BPS vs Walidata.",
+      "next_actions": [
+        "Tinjau model CALM To-Be L1/L2 terhadap UU 16/1997, UU PDP 27/2022, dan batas kewenangan BPS vs Walidata"
+      ]
+    },
+    {
+      "id": "PH-0024",
+      "wave": "Wave 2B: Lapisan Interoperabilitas Data (*Vertical Slice Architecture* — *On-Demand* Pasca-Validasi `PH-0019V`/`PH-0019G`)",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT - Cepat",
+      "status": "deferred",
+      "on_demand": true,
+      "priority_tier": "P3-on-demand",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Siapkan kerangka kode VSA di `src/features/`, boundary linter deterministik (melarang impo",
+      "description": "Siapkan kerangka kode VSA di `src/features/`, boundary linter deterministik (melarang impor lintas-slice), dan test harness paralel (`bun test`).",
+      "next_actions": [
+        "Tunda sampai dibutuhkan berulang (>=2 keluaran) pasca validasi PH-0019V dan PH-0019G"
+      ]
+    },
+    {
+      "id": "PH-0025",
+      "wave": "Wave 2B: Lapisan Interoperabilitas Data (*Vertical Slice Architecture* — *On-Demand* Pasca-Validasi `PH-0019V`/`PH-0019G`)",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT - Cepat",
+      "status": "deferred",
+      "on_demand": true,
+      "priority_tier": "P3-on-demand",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Bangun slice `ckan-mempawah-connector`",
+      "description": "Bangun slice `ckan-mempawah-connector`: klien CKAN Action API (`satudata.mempawahkab.go.id`) dengan caching metadata, deteksi perubahan per resource, dan normalisasi bug `package_count=0`.",
+      "next_actions": [
+        "Tunda sampai dibutuhkan berulang (>=2 keluaran) pasca validasi PH-0019V dan PH-0019G"
+      ]
+    },
+    {
+      "id": "PH-0026",
+      "wave": "Wave 2B: Lapisan Interoperabilitas Data (*Vertical Slice Architecture* — *On-Demand* Pasca-Validasi `PH-0019V`/`PH-0019G`)",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT - Cepat",
+      "status": "deferred",
+      "on_demand": true,
+      "priority_tier": "P3-on-demand",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Bangun slice `ckan-kalbar-connector`",
+      "description": "Bangun slice `ckan-kalbar-connector`: klien `data.kalbarprov.go.id` (eksploitasi CKAN DataStore SQL API untuk komparasi antar-14 kab/kota di Kalbar).",
+      "next_actions": [
+        "Tunda sampai dibutuhkan berulang (>=2 keluaran) pasca validasi PH-0019V dan PH-0019G"
+      ]
+    },
+    {
+      "id": "PH-0027",
+      "wave": "Wave 2B: Lapisan Interoperabilitas Data (*Vertical Slice Architecture* — *On-Demand* Pasca-Validasi `PH-0019V`/`PH-0019G`)",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "deferred",
+      "on_demand": true,
+      "priority_tier": "P3-on-demand",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Lengkapi slice `bps-webapi-connector` (klien katalog sudah ada di `src/features/bps-webapi",
+      "description": "Lengkapi slice `bps-webapi-connector` (klien katalog sudah ada di `src/features/bps-webapi-catalog`, `PH-0014`) & `djpk-fiscal-connector`: klien `webapi.bps.go.id` (domain `6104`, `6100`, `0000`, injeksi `BPS_WEBAPI_KEY` via env/Infisical) serta pengambil data realisasi APBD/TKDD `djpk.kemenkeu.go.id`. Tambahkan slice `sp2kp-connector` (klien endpoint publik `api-sp2kp.kemendag.go.id`, `pasar_id=517`) dengan projection whitelist yang membuang atribut akun petugas (`creator`, `*_by_user`) sebelum disimpan.",
+      "next_actions": [
+        "Tunda sampai dibutuhkan berulang (>=2 keluaran) pasca validasi PH-0019V dan PH-0019G"
+      ]
+    },
+    {
+      "id": "PH-0028",
+      "wave": "Wave 2B: Lapisan Interoperabilitas Data (*Vertical Slice Architecture* — *On-Demand* Pasca-Validasi `PH-0019V`/`PH-0019G`)",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT - Cepat",
+      "status": "deferred",
+      "on_demand": true,
+      "priority_tier": "P3-on-demand",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Bangun slice `sdmx-and-sdsn-adapter`",
+      "description": "Bangun slice `sdmx-and-sdsn-adapter`: pemeta DSD/Codelist SDMX + kamus lokal *`sds/.json` (`1.182` SDS, `648` konsep, `164` klasifikasi) dan peta kolom DSSD SIPD e-Walidata** ke skema observasi kanonis (`REF_AREA`, `TIME_PERIOD`, `INDICATOR_ID`, `UNIT`, `OBS_VALUE`).",
+      "next_actions": [
+        "Tunda sampai dibutuhkan berulang (>=2 keluaran) pasca validasi PH-0019V dan PH-0019G"
+      ]
+    },
+    {
+      "id": "PH-0029",
+      "wave": "Wave 2B: Lapisan Interoperabilitas Data (*Vertical Slice Architecture* — *On-Demand* Pasca-Validasi `PH-0019V`/`PH-0019G`)",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT - Cepat",
+      "status": "deferred",
+      "on_demand": true,
+      "priority_tier": "P3-on-demand",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Bangun slice `tabular-normalizer`",
+      "description": "Bangun slice `tabular-normalizer`: parser deterministik XLSX/CSV/XLS berdasar temuan `PH-0013C` (multi-row header, merged cells, angka Indonesia, `XLS` lawas) terhubung langsung ke crosswalk 10-digit (`Jongkat ↔ SIANTAN`, `Sungai ↔ SEI`, `Wajok ↔ Wajo`).",
+      "next_actions": [
+        "Tunda sampai dibutuhkan berulang (>=2 keluaran) pasca validasi PH-0019V dan PH-0019G"
+      ]
+    },
+    {
+      "id": "PH-0030",
+      "wave": "Wave 2B: Lapisan Interoperabilitas Data (*Vertical Slice Architecture* — *On-Demand* Pasca-Validasi `PH-0019V`/`PH-0019G`)",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT - Cepat",
+      "status": "deferred",
+      "on_demand": true,
+      "priority_tier": "P3-on-demand",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Bangun slice `data-quality-profiler`",
+      "description": "Bangun slice `data-quality-profiler`: audit otomatis per dataset (kelengkapan, konsistensi format, ketepatan waktu terhadap jadwal ROMANTIK -> indikator EPSS `20302`, serta kelayakan metadata SDSN).",
+      "next_actions": [
+        "Tunda sampai dibutuhkan berulang (>=2 keluaran) pasca validasi PH-0019V dan PH-0019G"
+      ]
+    },
+    {
+      "id": "PH-0031",
+      "wave": "Wave 2B: Lapisan Interoperabilitas Data (*Vertical Slice Architecture* — *On-Demand* Pasca-Validasi `PH-0019V`/`PH-0019G`)",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT - Cepat",
+      "status": "deferred",
+      "on_demand": true,
+      "priority_tier": "P3-on-demand",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Bangun slice `local-analytical-store`",
+      "description": "Bangun slice `local-analytical-store`: DuckDB / `bun:sqlite` untuk cross-join cepat data BPS + Kalbar + DJPK + 23 OPD Mempawah + 67 Desa.",
+      "next_actions": [
+        "Tunda sampai dibutuhkan berulang (>=2 keluaran) pasca validasi PH-0019V dan PH-0019G"
+      ]
+    },
+    {
+      "id": "PH-0032",
+      "wave": "Wave 2B: Lapisan Interoperabilitas Data (*Vertical Slice Architecture* — *On-Demand* Pasca-Validasi `PH-0019V`/`PH-0019G`)",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "deferred",
+      "on_demand": true,
+      "priority_tier": "P3-on-demand",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Uji integrasi end-to-end Wave 2B lintas sumber nyata (nol mock pada jalur inti; uji teriso",
+      "description": "Uji integrasi end-to-end Wave 2B lintas sumber nyata (nol mock pada jalur inti; uji terisolasi di CI dengan kontrak terverifikasi).",
+      "next_actions": [
+        "Tunda sampai dibutuhkan berulang (>=2 keluaran) pasca validasi PH-0019V dan PH-0019G"
+      ]
+    },
+    {
+      "id": "PH-0033",
+      "wave": "Wave 3: Lapisan Konteks Pakar, Guardrails, & Pilot Insight OPD Mempawah",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT - Cepat",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Bangun slice `expert-context-resolver`",
+      "description": "Bangun slice `expert-context-resolver`: pengindeks otomatis `docs/references/` + `pakar-lapangan/` (`expert-context.schema.json`) yang mengikat konteks pakar & regulasi sebelum kueri analitik dijalankan.",
+      "next_actions": [
+        "Eksekusi PH-0033 sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
+      ]
+    },
+    {
+      "id": "PH-0034",
+      "wave": "Wave 3: Lapisan Konteks Pakar, Guardrails, & Pilot Insight OPD Mempawah",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT - Cepat",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Bangun slice `statistical-guardrails` + Golden Eval Suite",
+      "description": "Bangun slice `statistical-guardrails` + Golden Eval Suite: penegak deterministik aturan `RSE <= 25%` / `25–50%` / `>50% NA`, batas `CI`, larangan agregasi lintas definisi, peringatan break-in-series, serta blokir klaim kausal tanpa desain kausal.",
+      "next_actions": [
+        "Eksekusi PH-0034 sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
+      ]
+    },
+    {
+      "id": "PH-0035",
+      "wave": "Wave 3: Lapisan Konteks Pakar, Guardrails, & Pilot Insight OPD Mempawah",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT - Cepat",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Bangun slice `insight-synthesizer`",
+      "description": "Bangun slice `insight-synthesizer`: generator Paket Insight Actionable terstruktur (temuan + selisih vs target RPJMD 2025–2029, bukti tabel/angka ber-citation, catatan RSE/keterbatasan, dan rekomendasi aksi OPD/Bupati).",
+      "next_actions": [
+        "Eksekusi PH-0035 sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
+      ]
+    },
+    {
+      "id": "PH-0035B",
+      "wave": "Wave 3: Lapisan Konteks Pakar, Guardrails, & Pilot Insight OPD Mempawah",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT - Cepat",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [
+        "PH-0013D",
+        "PH-0019P"
+      ],
+      "deadline_refs": [
+        "CAL-LKPJ",
+        "CAL-LPPD"
+      ],
+      "goals": [
+        "T0",
+        "T1"
+      ],
+      "pain_points": [
+        "P1",
+        "P7"
+      ],
+      "gate": null,
+      "title": "Bangun slice `target-trajectory-tracker`",
+      "description": "Bangun slice `target-trajectory-tracker`: untuk tiap indikator RPJMD, hitung selisih nilai terakhir terhadap target tahun berjalan, kenaikan per tahun yang dibutuhkan hingga 2029/2030, dan sandingkan secara deskriptif dengan tren kapasitas fiskal (`PH-0013D`, `P7` efisiensi anggaran). Hanya deskriptif, tanpa klaim sebab (`RISK-07`, `RISK-15`, `RISK-19`). Tunggangan: LKPJ/EPPD dan rapat evaluasi RPJMD.",
+      "next_actions": [
+        "Bangun pelacak lintasan target RPJMD berdampingan konteks fiskal deskriptif (tanpa klaim sebab)"
+      ]
+    },
+    {
+      "id": "PH-0036",
+      "wave": "Wave 3: Lapisan Konteks Pakar, Guardrails, & Pilot Insight OPD Mempawah",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT - Cepat",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Bangun slice `gsbpm-epss-feedback-generator`",
+      "description": "Bangun slice `gsbpm-epss-feedback-generator`: setiap analisis otomatis menghasilkan lampiran draf bukti EPSS yang sebelumnya lemah (`20501` kepatuhan konsep/klasifikasi, `20502` uji konsistensi logis antarvariabel, `30302` narasi analisis deskriptif) beserta temuan celah GSBPM OPD.",
+      "next_actions": [
+        "Eksekusi PH-0036 sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
+      ]
+    },
+    {
+      "id": "PH-0036B",
+      "wave": "Wave 3: Lapisan Konteks Pakar, Guardrails, & Pilot Insight OPD Mempawah",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT - Cepat",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Bangun slice `routine-cycle-calendar`",
+      "description": "Bangun slice `routine-cycle-calendar`: membaca peta kegiatan rutin, menghitung T-minus tenggat siklus (RKPD, KUA-PPAS, LPPD/LKPJ, rapat TPID), dan menerbitkan kerangka Paket Insight per kegiatan sebagai pengingat bagi `[AGENT]` dan `[HUMAN]` (`EA-09`, `RISK-14`).",
+      "next_actions": [
+        "Eksekusi PH-0036B sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
+      ]
+    },
+    {
+      "id": "PH-0036C",
+      "wave": "Wave 3: Lapisan Konteks Pakar, Guardrails, & Pilot Insight OPD Mempawah",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT - Cepat",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [
+        "PH-0019V"
+      ],
+      "deadline_refs": [
+        "CAL-EPSS-2028"
+      ],
+      "goals": [
+        "T2",
+        "T3"
+      ],
+      "pain_points": [
+        "P3"
+      ],
+      "gate": "A3",
+      "title": "Bangun gerbang kesiapan rilis data OPD",
+      "description": "Bangun gerbang kesiapan rilis data OPD: kartu data, label keandalan A/B/C (aturan ditetapkan bersama ahli sampling BPS), daftar pertanyaan sulit beserta jawabannya, dan kebijakan revisi. Menjawab kecemasan rilis (`RISK-17`) dan menyuplai bukti EPSS. Tunggangan: pembinaan PSS/EPSS dan Forum SDI.",
+      "next_actions": [
+        "Rancang templat gerbang kesiapan rilis (kartu data, label A/B/C, FAQ sulit, kebijakan revisi) untuk pilot 2 OPD"
+      ]
+    },
+    {
+      "id": "PH-0037",
+      "wave": "Wave 3: Lapisan Konteks Pakar, Guardrails, & Pilot Insight OPD Mempawah",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "hybrid",
+      "executor_label": "HYBRID",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [
+        "Arsitek BPS Mempawah"
+      ],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Pilot Insight #1 (`BPKAD` — Lokus Emas 2028)",
+      "description": "Pilot Insight #1 (`BPKAD` — Lokus Emas 2028): Gabungkan dataset BPKAD + APBD/DJPK (`PH-0013D`) + target RPJMD `IPKD` -> tunjukkan celah publikasi, konteks efisiensi anggaran (`P7`), & arah ketepatan belanja daerah agar terasa di warga (Makro → Mikro); validasi bersama pakar BPKAD & BPS.",
+      "next_actions": [
+        "Eksekusi PH-0037 sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
+      ]
+    },
+    {
+      "id": "PH-0038",
+      "wave": "Wave 3: Lapisan Konteks Pakar, Guardrails, & Pilot Insight OPD Mempawah",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "hybrid",
+      "executor_label": "HYBRID",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [
+        "Arsitek BPS Mempawah"
+      ],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Pilot Insight #2 (`DPMPTSPKUKM` — Lokus Emas 2028)",
+      "description": "Pilot Insight #2 (`DPMPTSPKUKM` — Lokus Emas 2028): Gabungkan 25 dataset perizinan/NIB + target RPJMD `Realisasi Investasi PMA/PMDN` (`4,88–5,02 T`) + PDRB BPS -> validasi bersama DPMPTSPKUKM & BPS.",
+      "next_actions": [
+        "Eksekusi PH-0038 sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
+      ]
+    },
+    {
+      "id": "PH-0039",
+      "wave": "Wave 3: Lapisan Konteks Pakar, Guardrails, & Pilot Insight OPD Mempawah",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "hybrid",
+      "executor_label": "HYBRID",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [
+        "Arsitek BPS Mempawah"
+      ],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Pilot Insight #3 (`Dinkes-PPKB` & `RSUD dr. Rubini`)",
+      "description": "Pilot Insight #3 (`Dinkes-PPKB` & `RSUD dr. Rubini`): Konsolidasi 160 dataset kesehatan + target RPJMD `Stunting` (`18,8% → 14,0%`) & `UHH` + uji konsistensi `K1/K4` & `BOR/BTO`.",
+      "next_actions": [
+        "Eksekusi PH-0039 sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
+      ]
+    },
+    {
+      "id": "PH-0040",
+      "wave": "Wave 3: Lapisan Konteks Pakar, Guardrails, & Pilot Insight OPD Mempawah",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "hybrid",
+      "executor_label": "HYBRID",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [
+        "Arsitek BPS Mempawah"
+      ],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Pilot Insight #4 (`Disperindagnaker` & `DINSOSPPPAPMPEMDES`)",
+      "description": "Pilot Insight #4 (`Disperindagnaker` & `DINSOSPPPAPMPEMDES`): Sandingkan data pencari kerja AK-1 + `Sakernas` untuk indikator RPJMD yang disorot (Tingkat Pengangguran Terbuka `6,57% → 6,16%`) serta profil kemiskinan/DTSEN.",
+      "next_actions": [
+        "Eksekusi PH-0040 sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
+      ]
+    },
+    {
+      "id": "PH-0041",
+      "wave": "Wave 3: Lapisan Konteks Pakar, Guardrails, & Pilot Insight OPD Mempawah",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "hybrid",
+      "executor_label": "HYBRID",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [
+        "Arsitek BPS Mempawah"
+      ],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Pilot Insight #5 (`Distan KPKP`, `DPUPR`, `Disperkimtan`)",
+      "description": "Pilot Insight #5 (`Distan KPKP`, `DPUPR`, `Disperkimtan`): Pangan/padi vs inflasi/PDRB, jalan mantap (`41,9% → 48,32%`), dan RTLH.",
+      "next_actions": [
+        "Eksekusi PH-0041 sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
+      ]
+    },
+    {
+      "id": "PH-0041B",
+      "wave": "Wave 3: Lapisan Konteks Pakar, Guardrails, & Pilot Insight OPD Mempawah",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "hybrid",
+      "executor_label": "HYBRID",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [
+        "Arsitek BPS Mempawah"
+      ],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Pilot Insight #6 (TPID Mempawah — Disperindagnaker, Distan KPKP, Bapperida, BI, BPS)",
+      "description": "Pilot Insight #6 (TPID Mempawah — Disperindagnaker, Distan KPKP, Bapperida, BI, BPS): jalankan Lembar Bahan TPID Mingguan (SP2KP + HET/HAP + volatilitas + cuaca) di rapat TPID yang sudah berjalan, dengan memakai ulang `ihkaru/harga` atau slice `sp2kp-connector`; ukur jam-orang dan jumlah rapat baru (`PH-0019H`).",
+      "next_actions": [
+        "Eksekusi PH-0041B sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
+      ]
+    },
+    {
+      "id": "PH-0041C",
+      "wave": "Wave 3: Lapisan Konteks Pakar, Guardrails, & Pilot Insight OPD Mempawah",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "hybrid",
+      "executor_label": "HYBRID",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P3-on-demand",
+      "human_roles": [
+        "Arsitek BPS Mempawah",
+        "Kepala Dinsospppapmpemdes Mempawah"
+      ],
+      "depends_on": [
+        "PH-0019V",
+        "PH-0036C"
+      ],
+      "deadline_refs": [],
+      "goals": [
+        "T5"
+      ],
+      "pain_points": [
+        "P2"
+      ],
+      "gate": "A3",
+      "title": "Pilot pra-cek desil (agregat)",
+      "description": "Pilot pra-cek desil (agregat): bersama Dinas Sosial, hitung di enklave BPS perkiraan sasaran per desa untuk satu program, dengan batas sel minimum dan status sementara sampai cek lapangan. Prasyarat: konfirmasi dasar hukum dan hak akses pemrosesan DTSEN. Data individual tidak masuk repo (`RISK-16`, `EA-02`).",
+      "next_actions": [
+        "Konfirmasi dasar hukum & hak akses pemrosesan DTSEN internal BPS sebelum menjalankan agregat berbatas sel minimum"
+      ]
+    },
+    {
+      "id": "PH-0041D",
+      "wave": "Wave 3: Lapisan Konteks Pakar, Guardrails, & Pilot Insight OPD Mempawah",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "hybrid",
+      "executor_label": "HYBRID",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P0-kritis",
+      "human_roles": [
+        "Arsitek BPS Mempawah",
+        "Kepala BPS Mempawah"
+      ],
+      "depends_on": [
+        "PH-0019P"
+      ],
+      "deadline_refs": [
+        "CAL-LKPJ"
+      ],
+      "goals": [
+        "T0"
+      ],
+      "pain_points": [
+        "P1",
+        "P6"
+      ],
+      "gate": "A4",
+      "title": "Latihan respons 12 jam",
+      "description": "Latihan respons 12 jam: simulasikan satu pertanyaan pimpinan memakai protokol 12 jam, catat waktu sebenarnya per langkah sebagai garis dasar, lalu revisi protokol (`RISK-15`, `EA-10`).",
+      "next_actions": [
+        "Jalankan 1 latihan simulasi pertanyaan pimpinan memakai protokol 12 jam dan catat waktu aktual per langkah"
+      ]
+    },
+    {
+      "id": "PH-0042",
+      "wave": "Synchronization Gate 2 (`SG-02`): Validasi Eksekutif & Pembuktian Nilai OPD",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "human_only",
+      "executor_label": "HUMAN - Kerja Sama",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [
+        "Arsitek BPS Mempawah"
+      ],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Sajikan Pilot Insight #1–#6 pada kegiatan rutin yang sudah terjadwal (Forum PD/Musrenbang,",
+      "description": "Sajikan Pilot Insight #1–#6 pada kegiatan rutin yang sudah terjadwal (Forum PD/Musrenbang, rapat TPID, Forum Satu Data, sesi pembinaan PSS), bukan rapat khusus baru, untuk membuktikan nilai guna nyata dari data OPD dan mengikat komitmen perbaikan bisnis proses.",
+      "next_actions": [
+        "Eksekusi PH-0042 sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
+      ]
+    },
+    {
+      "id": "PH-0043..PH-0050",
+      "wave": "Synchronization Gate 2 (`SG-02`): Validasi Eksekutif & Pembuktian Nilai OPD",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "hybrid",
+      "executor_label": "HYBRID",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [
+        "Arsitek BPS Mempawah"
+      ],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Kalibrasi ulang prioritas pertanyaan kebijakan, perbaiki kualitas visualisasi/narasi, inte",
+      "description": "Kalibrasi ulang prioritas pertanyaan kebijakan, perbaiki kualitas visualisasi/narasi, integrasikan ekspor DSSD `SIPD e-Walidata` yang diperoleh dari `PH-0016`, dan perluas cakupan ke seluruh 23 OPD Mempawah.",
+      "next_actions": [
+        "Eksekusi PH-0043..PH-0050 sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
+      ]
+    },
+    {
+      "id": "PH-0051",
+      "wave": "Wave 4: Operasionalisasi Koordinator Pembinaan Statistik Sektoral 2027 & Siklus EPSS 2028",
+      "phase_file": "docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT - Cepat",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Bangun modul EPSS Readiness & Evidence Mapper (38 Indikator) yang menelusuri kelengkapan b",
+      "description": "Bangun modul EPSS Readiness & Evidence Mapper (38 Indikator) yang menelusuri kelengkapan bukti dukung 2026–2027 tiap OPD pada 5 Domain (`Perban BPS No. 3/2022`), dengan fokus memulihkan 10 indikator skor 1 tahap pleno EPSS 2026 (`20201`, `20301`, `20302`, `20501`, `20502`, `30302`, `40102`, `40103`, `50103`, `50301`) serta penguatan Forum SDI (`40302`) — daftar prioritasnya diselaraskan ulang setelah rincian skor final EPSS 2026 (`2,90`, peringkat 8) diarsipkan lewat `PH-0019T`.",
+      "next_actions": [
+        "Eksekusi PH-0051 sesuai spesifikasi pada docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md"
+      ]
+    },
+    {
+      "id": "PH-0052",
+      "wave": "Wave 4: Operasionalisasi Koordinator Pembinaan Statistik Sektoral 2027 & Siklus EPSS 2028",
+      "phase_file": "docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT - Cepat",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Bangun generator OPD Data Quality, Metadata & IPS/TPSS Scorecard otomatis (menggabungkan k",
+      "description": "Bangun generator OPD Data Quality, Metadata & IPS/TPSS Scorecard otomatis (menggabungkan kesehatan file CKAN Bank Oneda + ketepatan rilis ROMANTIK + keterisian INDAH + skor LK-01 SDSN).",
+      "next_actions": [
+        "Eksekusi PH-0052 sesuai spesifikasi pada docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md"
+      ]
+    },
+    {
+      "id": "PH-0053",
+      "wave": "Wave 4: Operasionalisasi Koordinator Pembinaan Statistik Sektoral 2027 & Siklus EPSS 2028",
+      "phase_file": "docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md",
+      "executor": "human_only",
+      "executor_label": "HUMAN - Kerja Sama",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [
+        "Arsitek BPS Mempawah"
+      ],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Susun & sahkan Kalender Pembinaan Statistik Sektoral Kabupaten Mempawah 2027 bersama Bappe",
+      "description": "Susun & sahkan Kalender Pembinaan Statistik Sektoral Kabupaten Mempawah 2027 bersama Bapperida, Diskominfo, dan 23 OPD, dengan prioritas awal pada 4 OPD yang belum mengisi LK-01 (`dinsospppapmpemdes`, `dinas-perpustakaan-dan-kearsipan`, `badan-perencanaan-pembangunan-daerah`, `sekretariat-daerah`) dan 2 Lokus Emas 2028 (`BPKAD`, `DPMPTSPKUKM`). Kalender disusun dengan menempelkan sesi pembinaan pada acara rutin yang sudah ada (peta kegiatan rutin, `EA-09`), bukan menambah agenda baru.",
+      "next_actions": [
+        "Eksekusi PH-0053 sesuai spesifikasi pada docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md"
+      ]
+    },
+    {
+      "id": "PH-0054",
+      "wave": "Wave 4: Operasionalisasi Koordinator Pembinaan Statistik Sektoral 2027 & Siklus EPSS 2028",
+      "phase_file": "docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md",
+      "executor": "hybrid",
+      "executor_label": "HYBRID",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [
+        "Arsitek BPS Mempawah"
+      ],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Gelar pembinaan tematik per klaster OPD (Pemerintahan, Sosial, Infrastruktur/Lingkungan, E",
+      "description": "Gelar pembinaan tematik per klaster OPD (Pemerintahan, Sosial, Infrastruktur/Lingkungan, Ekonomi) dengan framing Dampak Mikro Dulu, EPSS sebagai Bonus menggunakan Prototipe Deck / Scorecard + Contoh Insight Nyata masing-masing OPD (didukung dapur produksi Hub-and-Spoke Coding Agent BPS + Prakom/Statistisi Diskominfo agar beban kerja OPD rendah dan manfaat anggaran terbatas lebih terasa di warga).",
+      "next_actions": [
+        "Eksekusi PH-0054 sesuai spesifikasi pada docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md"
+      ]
+    },
+    {
+      "id": "PH-0055",
+      "wave": "Wave 4: Operasionalisasi Koordinator Pembinaan Statistik Sektoral 2027 & Siklus EPSS 2028",
+      "phase_file": "docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md",
+      "executor": "human_only",
+      "executor_label": "HUMAN - Pendampingan",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [
+        "Arsitek BPS Mempawah"
+      ],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Dampingi operator OPD mengeksekusi perbaikan hulu GSBPM",
+      "description": "Dampingi operator OPD mengeksekusi perbaikan hulu GSBPM: pendaftaran kegiatan di ROMANTIK v3, pelaporan MS-Keg/Var/Ind di INDAH, sinkronisasi DSSD SIPD e-Walidata ↔ Bank Oneda, dan pemantauan aliran data 21 kelompok di SPESIAL (target TPSS `99,09`).",
+      "next_actions": [
+        "Eksekusi PH-0055 sesuai spesifikasi pada docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md"
+      ]
+    },
+    {
+      "id": "PH-0056",
+      "wave": "Wave 4: Operasionalisasi Koordinator Pembinaan Statistik Sektoral 2027 & Siklus EPSS 2028",
+      "phase_file": "docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT - Cepat",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Pengukuran Dampak Objektif Pra vs Pasca Pembinaan",
+      "description": "Pengukuran Dampak Objektif Pra vs Pasca Pembinaan: hitung persentase penurunan inkonsistensi format (`csv`/`xlsx`/`XLS`), kenaikan ketepatan waktu rilis terhadap target ROMANTIK (`20302`), serta peningkatan jumlah dataset terstruktur di Bank Oneda (terutama lonjakan publikasi `BPKAD` dari baseline 3 dataset).",
+      "next_actions": [
+        "Eksekusi PH-0056 sesuai spesifikasi pada docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md"
+      ]
+    },
+    {
+      "id": "PH-0056B",
+      "wave": "Wave 4: Operasionalisasi Koordinator Pembinaan Statistik Sektoral 2027 & Siklus EPSS 2028",
+      "phase_file": "docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md",
+      "executor": "hybrid",
+      "executor_label": "HYBRID",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [
+        "Arsitek BPS Mempawah"
+      ],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Susun Paket Eviden Dampak untuk siklus KUA-PPAS 2028 (Jul–Agu 2027) dan RKPD 2029 (Jan–Jun",
+      "description": "Susun Paket Eviden Dampak untuk siklus KUA-PPAS 2028 (Jul–Agu 2027) dan RKPD 2029 (Jan–Jun 2028): skor IPS/EPSS, ketepatan rilis, dan jam-orang yang dihemat (`PH-0019H`), sebagai dasar menjustifikasi program Penyelenggaraan Statistik Sektoral di RKPD/APBD (IPS adalah indikator RKPD pada `Permendagri 14/2026`).",
+      "next_actions": [
+        "Eksekusi PH-0056B sesuai spesifikasi pada docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md"
+      ]
+    },
+    {
+      "id": "PH-0057..PH-0070",
+      "wave": "Wave 4: Operasionalisasi Koordinator Pembinaan Statistik Sektoral 2027 & Siklus EPSS 2028",
+      "phase_file": "docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md",
+      "executor": "hybrid",
+      "executor_label": "HYBRID / HUMAN - Siklus Tahunan",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [
+        "Arsitek BPS Mempawah"
+      ],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Eksekusi pendampingan triwulanan 2027 hingga persiapan Pleno & Interviu EPSS 2028 (simulas",
+      "description": "Eksekusi pendampingan triwulanan 2027 hingga persiapan Pleno & Interviu EPSS 2028 (simulasi IPS menuju predikat optimal, kurasi paket bukti Lokus Emas `BPKAD` & `DPMPTSPKUKM`, verifikasi lembar checklist Walidata `40103`, serta dokumentasi hasil di Forum SDI).",
+      "next_actions": [
+        "Eksekusi PH-0057..PH-0070 sesuai spesifikasi pada docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md"
+      ]
+    },
+    {
+      "id": "PH-0071",
+      "wave": "Wave 5: Tingkatan Kecamatan, 67 Desa/Kelurahan (*Desa Cantik*), & Replikasi Regional Kalbar",
+      "phase_file": "docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md",
+      "executor": "human_only",
+      "executor_label": "HUMAN - Kerja Sama",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [
+        "Arsitek BPS Mempawah"
+      ],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Koordinasikan pelibatan 9 Kecamatan (sebagai Walidata Pendukung per Perbup 70/2020 Pasal 7",
+      "description": "Koordinasikan pelibatan 9 Kecamatan (sebagai Walidata Pendukung per Perbup 70/2020 Pasal 7 ayat 2) dan 67 Pemerintah Desa/Kelurahan dalam ekosistem Desa Cantik serta pemutakhiran Kecamatan Dalam Angka.",
+      "next_actions": [
+        "Eksekusi PH-0071 sesuai spesifikasi pada docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md"
+      ]
+    },
+    {
+      "id": "PH-0072",
+      "wave": "Wave 5: Tingkatan Kecamatan, 67 Desa/Kelurahan (*Desa Cantik*), & Replikasi Regional Kalbar",
+      "phase_file": "docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT - Cepat",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Rancang skema paket data akar rumput terstandar pada `04-desa-kelurahan/61.02-mempawah/<ko",
+      "description": "Rancang skema paket data akar rumput terstandar pada `04-desa-kelurahan/61.02-mempawah/<kode-kec>/<kode-desa>/` bertumpu pada `master-kode-wilayah-10digit.json` dan integrasi profil Prodeskel / SDGs Desa / DTSEN (dengan kontrol ketat anonimitas `UU PDP 27/2022`).",
+      "next_actions": [
+        "Eksekusi PH-0072 sesuai spesifikasi pada docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md"
+      ]
+    },
+    {
+      "id": "PH-0073..PH-0078",
+      "wave": "Wave 5: Tingkatan Kecamatan, 67 Desa/Kelurahan (*Desa Cantik*), & Replikasi Regional Kalbar",
+      "phase_file": "docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md",
+      "executor": "hybrid",
+      "executor_label": "HYBRID",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [
+        "Arsitek BPS Mempawah"
+      ],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Uji coba sintesis insight tingkat desa pada desa binaan Desa Cantik (`Sejegi`, `Pasir Pale",
+      "description": "Uji coba sintesis insight tingkat desa pada desa binaan Desa Cantik (`Sejegi`, `Pasir Palembang`, `Pasir Wan Salim`, `Sungai Bakau Kecil`, dan perluasan 2027): analisis layanan dasar, ketepatan sasaran bansos/kemiskinan ekstrem, serta komoditas/potensi desa.",
+      "next_actions": [
+        "Eksekusi PH-0073..PH-0078 sesuai spesifikasi pada docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md"
+      ]
+    },
+    {
+      "id": "PH-0079..PH-0090",
+      "wave": "Wave 5: Tingkatan Kecamatan, 67 Desa/Kelurahan (*Desa Cantik*), & Replikasi Regional Kalbar",
+      "phase_file": "docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md",
+      "executor": "hybrid",
+      "executor_label": "AGENT / HYBRID",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [
+        "Arsitek BPS Mempawah"
+      ],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Replikasi Lintas Wilayah Kalimantan Barat",
+      "description": "Replikasi Lintas Wilayah Kalimantan Barat: Tambahkan konfigurasi wilayah provinsi & kab/kota lain (`61.01` Sambas, `61.71` Pontianak, dst.) di `docs/references/02-provinsi/` & `03-kabupaten-kota/` dan `actor-registry.json` tanpa mengubah kode mesin inti, memanfaatkan benchmark 15.204 dataset `data.kalbarprov.go.id`.",
+      "next_actions": [
+        "Eksekusi PH-0079..PH-0090 sesuai spesifikasi pada docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md"
+      ]
+    },
+    {
+      "id": "PH-0091..PH-0100",
+      "wave": "Wave 5: Tingkatan Kecamatan, 67 Desa/Kelurahan (*Desa Cantik*), & Replikasi Regional Kalbar",
+      "phase_file": "docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md",
+      "executor": "hybrid",
+      "executor_label": "AGENT / HUMAN",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [
+        "Arsitek BPS Mempawah"
+      ],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Konektor SDMX Nasional Penuh & Sinkronisasi Gate 3 (`SG-03`)",
+      "description": "Konektor SDMX Nasional Penuh & Sinkronisasi Gate 3 (`SG-03`): Saat layanan SDMX BPS RI dibuka/distabilkan lintas domain, aktifkan penarikan Data Structure Definition (DSD) dan Dataflow otomatis; lakukan audit dampak bersama BPS Prov. Kalbar dan Bapperida/Diskominfo Mempawah sebagai pembuktian portabilitas sebelum skala nasional (`Wave 6`).",
+      "next_actions": [
+        "Eksekusi PH-0091..PH-0100 sesuai spesifikasi pada docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md"
+      ]
+    },
+    {
+      "id": "PH-0101",
+      "wave": "Wave 6: Horizon Regulasi Baru & Transformasi Tata Kelola Data Nasional",
+      "phase_file": "docs/roadmap/phases/0101-0120-evolusi-hukum-sdi-ruu-statistik-dan-institusionalisasi.md",
+      "executor": "human_only",
+      "executor_label": "HUMAN - Pemantauan Hukum",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P4-horizon",
+      "human_roles": [
+        "Arsitek BPS Mempawah"
+      ],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Arsipkan naskah resmi Undang-Undang Satu Data Indonesia (yang telah disahkan Paripurna DPR",
+      "description": "Arsipkan naskah resmi Undang-Undang Satu Data Indonesia (yang telah disahkan Paripurna DPR 6 Oktober 2026) begitu Lembaran Negara tersedia di JDIH Setneg/BPK -> memicu `PH-0102` `[AGENT]` pembaruan tabel pasal di `kerangka-hukum-ssn-sdi.md`.",
+      "next_actions": [
+        "Eksekusi PH-0101 sesuai spesifikasi pada docs/roadmap/phases/0101-0120-evolusi-hukum-sdi-ruu-statistik-dan-institusionalisasi.md"
+      ]
+    },
+    {
+      "id": "PH-0103",
+      "wave": "Wave 6: Horizon Regulasi Baru & Transformasi Tata Kelola Data Nasional",
+      "phase_file": "docs/roadmap/phases/0101-0120-evolusi-hukum-sdi-ruu-statistik-dan-institusionalisasi.md",
+      "executor": "human_only",
+      "executor_label": "HUMAN - Menunggu Regulasi",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P4-horizon",
+      "human_roles": [
+        "Arsitek BPS Mempawah"
+      ],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Kumpulkan Peraturan Pemerintah / Peraturan Pelaksana UU SDI (khususnya ketentuan operasion",
+      "description": "Kumpulkan Peraturan Pemerintah / Peraturan Pelaksana UU SDI (khususnya ketentuan operasional Data Dasar Nasional [DDN], struktur lembaga penyelenggara SDI yang baru, serta mekanisme akses data Terbuka / Terbatas / Tertutup).",
+      "next_actions": [
+        "Eksekusi PH-0103 sesuai spesifikasi pada docs/roadmap/phases/0101-0120-evolusi-hukum-sdi-ruu-statistik-dan-institusionalisasi.md"
+      ]
+    },
+    {
+      "id": "PH-0104",
+      "wave": "Wave 6: Horizon Regulasi Baru & Transformasi Tata Kelola Data Nasional",
+      "phase_file": "docs/roadmap/phases/0101-0120-evolusi-hukum-sdi-ruu-statistik-dan-institusionalisasi.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT - Cepat",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P4-horizon",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Perbarui FINOS CALM Controls & Security Classification Engine pada `architecture/to-be/` a",
+      "description": "Perbarui FINOS CALM Controls & Security Classification Engine pada `architecture/to-be/` agar setiap dataset dan insight output diberi label akses deterministik (`TERBUKA`, `TERBATAS`, `TERTUTUP`) sesuai UU SDI & UU PDP 27/2022.",
+      "next_actions": [
+        "Eksekusi PH-0104 sesuai spesifikasi pada docs/roadmap/phases/0101-0120-evolusi-hukum-sdi-ruu-statistik-dan-institusionalisasi.md"
+      ]
+    },
+    {
+      "id": "PH-0105",
+      "wave": "Wave 6: Horizon Regulasi Baru & Transformasi Tata Kelola Data Nasional",
+      "phase_file": "docs/roadmap/phases/0101-0120-evolusi-hukum-sdi-ruu-statistik-dan-institusionalisasi.md",
+      "executor": "human_only",
+      "executor_label": "HUMAN - Menunggu Legislasi",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P4-horizon",
+      "human_roles": [
+        "Arsitek BPS Mempawah"
+      ],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Pantau pembahasan & pengesahan RUU Perubahan atas UU No. 16 Tahun 1997 tentang Statistik d",
+      "description": "Pantau pembahasan & pengesahan RUU Perubahan atas UU No. 16 Tahun 1997 tentang Statistik di DPR RI (revisi dari Draft I Baleg 2025 terkait perubahan BPS -> BDSN, pembentukan DDSN, SISNAS, dan status Statistik Resmi Negara [SRN]).",
+      "next_actions": [
+        "Eksekusi PH-0105 sesuai spesifikasi pada docs/roadmap/phases/0101-0120-evolusi-hukum-sdi-ruu-statistik-dan-institusionalisasi.md"
+      ]
+    },
+    {
+      "id": "PH-0106",
+      "wave": "Wave 6: Horizon Regulasi Baru & Transformasi Tata Kelola Data Nasional",
+      "phase_file": "docs/roadmap/phases/0101-0120-evolusi-hukum-sdi-ruu-statistik-dan-institusionalisasi.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT - Cepat",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P4-horizon",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Adaptasi Anti-Rapuh Pasca-Pengesahan RUU Statistik",
+      "description": "Adaptasi Anti-Rapuh Pasca-Pengesahan RUU Statistik: Perbarui display label & dasar hukum di `actor-registry.json` (`nat-stat-authority` dari BPS ke BDSN jika disahkan tanpa memutus `entity_id`), susun `architecture/to-be/v2/` + `calm timeline` dari v1 ke v2, dan lulus `calm validate --strict`.",
+      "next_actions": [
+        "Eksekusi PH-0106 sesuai spesifikasi pada docs/roadmap/phases/0101-0120-evolusi-hukum-sdi-ruu-statistik-dan-institusionalisasi.md"
+      ]
+    },
+    {
+      "id": "PH-0107",
+      "wave": "Wave 6: Horizon Regulasi Baru & Transformasi Tata Kelola Data Nasional",
+      "phase_file": "docs/roadmap/phases/0101-0120-evolusi-hukum-sdi-ruu-statistik-dan-institusionalisasi.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P4-horizon",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Bangun modul SRN Compliance & 2-Month Release Watcher selaras amanat RUU Statistik (memant",
+      "description": "Bangun modul SRN Compliance & 2-Month Release Watcher selaras amanat RUU Statistik (memantau kesiapan metadata/sinopsis kegiatan untuk status SRN dan tenggat diseminasi).",
+      "next_actions": [
+        "Eksekusi PH-0107 sesuai spesifikasi pada docs/roadmap/phases/0101-0120-evolusi-hukum-sdi-ruu-statistik-dan-institusionalisasi.md"
+      ]
+    },
+    {
+      "id": "PH-0108",
+      "wave": "Wave 6: Horizon Regulasi Baru & Transformasi Tata Kelola Data Nasional",
+      "phase_file": "docs/roadmap/phases/0101-0120-evolusi-hukum-sdi-ruu-statistik-dan-institusionalisasi.md",
+      "executor": "hybrid",
+      "executor_label": "HYBRID",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P4-horizon",
+      "human_roles": [
+        "Arsitek BPS Mempawah"
+      ],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Integrasi Penuh Ekosistem DTSEN & GovTech (Perpres 82/2023)",
+      "description": "Integrasi Penuh Ekosistem DTSEN & GovTech (Perpres 82/2023): Sinkronkan jalur data agregat/de-identifikasi DTSEN (Inpres 4/2025) & portal layanan digital pemerintah nasional untuk analitik lintas kemiskinan dan perlindungan sosial tanpa pernah mengekspos data mikro mentah ke LLM publik.",
+      "next_actions": [
+        "Eksekusi PH-0108 sesuai spesifikasi pada docs/roadmap/phases/0101-0120-evolusi-hukum-sdi-ruu-statistik-dan-institusionalisasi.md"
+      ]
+    },
+    {
+      "id": "PH-0109..PH-0115",
+      "wave": "Wave 6: Horizon Regulasi Baru & Transformasi Tata Kelola Data Nasional",
+      "phase_file": "docs/roadmap/phases/0101-0120-evolusi-hukum-sdi-ruu-statistik-dan-institusionalisasi.md",
+      "executor": "hybrid",
+      "executor_label": "HUMAN / HYBRID",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P4-horizon",
+      "human_roles": [
+        "Arsitek BPS Mempawah"
+      ],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Pelembagaan & Replikasi Skala Nasional",
+      "description": "Pelembagaan & Replikasi Skala Nasional: Terbitkan paket pedoman adopsi lintas BPS Provinsi / Kab/Kota dan Walidata Pemda se-Indonesia (template cepat `setup-region` di repo: tambahkan folder `02-provinsi/<kode>` + `03-kabupaten-kota/<kode>` + `actor-registry` -> siap berjalan di atas mesin analitik yang sama).",
+      "next_actions": [
+        "Eksekusi PH-0109..PH-0115 sesuai spesifikasi pada docs/roadmap/phases/0101-0120-evolusi-hukum-sdi-ruu-statistik-dan-institusionalisasi.md"
+      ]
+    },
+    {
+      "id": "PH-0116..PH-0120",
+      "wave": "Wave 6: Horizon Regulasi Baru & Transformasi Tata Kelola Data Nasional",
+      "phase_file": "docs/roadmap/phases/0101-0120-evolusi-hukum-sdi-ruu-statistik-dan-institusionalisasi.md",
+      "executor": "hybrid",
+      "executor_label": "HYBRID - Synchronization Gate 4",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P4-horizon",
+      "human_roles": [
+        "Arsitek BPS Mempawah"
+      ],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [],
+      "pain_points": [],
+      "gate": null,
+      "title": "Audit Maturitas Akhir & Evaluasi Dampak Multi-Tahun (`2028+`)",
+      "description": "Audit Maturitas Akhir & Evaluasi Dampak Multi-Tahun (`2028+`): Evaluasi menyeluruh efektivitas Sistem Insight Nasional berdasarkan tren kenaikan skor IPS EPSS, capaian TPSS, keterukuran dampak kebijakan daerah pada RPJMD 2025–2029, serta adopsi di kabupaten/kota mitra.",
+      "next_actions": [
+        "Eksekusi PH-0116..PH-0120 sesuai spesifikasi pada docs/roadmap/phases/0101-0120-evolusi-hukum-sdi-ruu-statistik-dan-institusionalisasi.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "$schema": "https://calm.finos.org/release/1.3/meta/calm.json",
+  "unique-id": "l2-02-enklave-mikro-bps",
+  "name": "Subsistem L2-02 Enklave Mikrodata Internal BPS",
+  "description": "Zoom-in Level 2 untuk Zona 1 ber-NDA di internal BPS Kabupaten Mempawah. Seluruh mikrodata SE2026 dan DTSEN diproses terisolasi dan hanya agregat bebas BNBA yang boleh keluar.",
+  "metadata": [
+    {
+      "version": "1.0.0",
+      "layer": "L2-Subsystem",
+      "parent-architecture": "ssn-sdi-mempawah-to-be-l1",
+      "privacy-zone": "Zona-1-Restricted-BPS",
+      "cognitive-budget-max-nodes": 12
+    }
+  ],
+  "nodes": [
+    {
+      "unique-id": "actor-bps-mempawah",
+      "node-type": "actor",
+      "name": "Statistisi Terotorisasi BPS Mempawah (kab-6102-bps)",
+      "description": "Pemegang akses sah ber-NDA FASIH-DATA dan peninjau hasil supresi sel sebelum agregat dirilis ke Zona 2."
+    },
+    {
+      "unique-id": "sys-se2026-fasih-ipas",
+      "node-type": "database",
+      "name": "Mikrodata SE2026 Level Kabupaten",
+      "description": "Basis data Sensus Ekonomi 2026 internal BPS Mempawah mencakup KBLI, NIB, halal/BPOM, omzet, digitalisasi, dan tenaga kerja."
+    },
+    {
+      "unique-id": "sys-dtsen-bps",
+      "node-type": "database",
+      "name": "Mikrodata DTSEN Internal Terotorisasi",
+      "description": "Data Tunggal Sosial dan Ekonomi Nasional (Inpres 4/2025) yang hanya diolah setelah dasar hukum dan hak akses dikonfirmasi."
+    },
+    {
+      "unique-id": "data-wilkerstat-mempawah-2026",
+      "node-type": "data-asset",
+      "name": "Kerangka Spasial Wilkerstat 2026_1",
+      "description": "Jembatan spasial resmi 9 Kecamatan, 67 Desa, dan 1.333 SLS/Sub-SLS (kunci idsubsls 16 digit dan iddesa 10 digit)."
+    },
+    {
+      "unique-id": "sys-sdc-enclave-aggregator",
+      "node-type": "service",
+      "name": "Mesin Agregasi dan Statistical Disclosure Control",
+      "description": "Komputasi lokal di enklave yang menggabungkan mikrodata dengan Wilkerstat, membuang seluruh kolom PII/BNBA, dan menekan sel di bawah ambang minimum."
+    },
+    {
+      "unique-id": "data-agregat-spasial-aman",
+      "node-type": "data-asset",
+      "name": "Paket Agregat Spasial Bebas BNBA",
+      "description": "Tabel agregat per desa/SLS dan klaster KBLI atau perkiraan sasaran program yang berstatus sementara hingga cek lapangan OPD."
+    },
+    {
+      "unique-id": "data-audit-privasi-enklave",
+      "node-type": "data-asset",
+      "name": "Log Audit Pelepasan Agregat Enklave",
+      "description": "Catatan persetujuan statistisi, ambang sel yang diterapkan, dan dasar hukum setiap pelepasan agregat ke Zona 2."
+    }
+  ],
+  "relationships": [
+    {
+      "unique-id": "rel-l2-02-bps-runs-enclave",
+      "description": "Statistisi BPS menjalankan kueri terotorisasi dan menyetujui pelepasan agregat",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-bps-mempawah",
+          "nodes": ["sys-sdc-enclave-aggregator", "data-audit-privasi-enklave"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l2-02-se2026-to-sdc",
+      "description": "Mikrodata SE2026 dibaca secara lokal di dalam zona enklave tanpa keluar jaringan",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "sys-se2026-fasih-ipas" },
+          "destination": { "node": "sys-sdc-enclave-aggregator" }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l2-02-dtsen-to-sdc",
+      "description": "Mikrodata DTSEN dibaca secara lokal di dalam zona enklave setelah hak akses dikonfirmasi",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "sys-dtsen-bps" },
+          "destination": { "node": "sys-sdc-enclave-aggregator" }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l2-02-wilkerstat-to-sdc",
+      "description": "Kerangka spasial Wilkerstat 2026_1 memetakan observasi ke desa dan SLS",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "data-wilkerstat-mempawah-2026" },
+          "destination": { "node": "sys-sdc-enclave-aggregator" }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l2-02-sdc-to-agregat",
+      "description": "Mesin SDC menghasilkan tabel agregat bebas BNBA yang lolos uji ambang sel",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "sys-sdc-enclave-aggregator" },
+          "destination": { "node": "data-agregat-spasial-aman" }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l2-02-sdc-to-audit",
+      "description": "Setiap ekspor agregat mencatat parameter supresi sel dan penanggung jawabnya",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "sys-sdc-enclave-aggregator" },
+          "destination": { "node": "data-audit-privasi-enklave" }
+        }
+      }
+    }
+  ]
+}

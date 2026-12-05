@@ -4,7 +4,31 @@
 
 Repositori arsitektur dan rekayasa bagi **Sistem Insight Nasional** — platform berbasis AI Coding Agent yang memanfaatkan **Sistem Statistik Nasional (SSN)** dan ekosistem **Satu Data Indonesia (SDI)** lintas tingkatan (**Nasional -> Provinsi -> Kabupaten/Kota -> Kecamatan -> OPD/Dinas -> Desa/Kelurahan**) untuk menghasilkan insight pembangunan yang *actionable*, patuh hukum, bebas halusinasi statistik, dan terukur.
 
-**Studi Kasus Awal:** **Kabupaten Mempawah** (`Kemendagri: 61.02` | `BPS: 6104`), Provinsi Kalimantan Barat (`61` / `6100`), dipimpin oleh Arsitek Sistem dari BPS Kabupaten Mempawah (menyongsong peran Koordinator Pembinaan Statistik Sektoral 2027 dan target EPSS 2028 IPS $\ge 3,970$).
+**Studi Kasus Awal:** **Kabupaten Mempawah** (`Kemendagri: 61.02` | `BPS: 6104`), Provinsi Kalimantan Barat (`61` / `6100`), dipimpin oleh Arsitek Sistem dari BPS Kabupaten Mempawah (Koordinator Pembinaan Statistik Sektoral 23 OPD; pasca **EPSS 2024 `2,79` peringkat 1 → EPSS 2026 final `2,90` peringkat 8** `[praktisi]`, menuju target **EPSS 2028 IPS $\ge 3,970$** dengan bukti dukung **2026–2027**).
+
+> **Penggerak Bersama:** Keinginan lintas OPD, Kepala Dinas, Bupati, dan Kepala BPS membawa Mempawah lebih sejahtera—**tidak hanya tergambar di angka makro, tetapi benar-benar dirasakan secara mikro**, dengan cara kerja ***low-cost, high-impact*** di tengah efisiensi anggaran.
+
+---
+
+## Mulai dari Sini: Urutan Baca Cepat (Anti-*Cognitive Debt*)
+
+Terinspirasi dari struktur dokumentasi resmi FINOS CALM (*Introduction → Getting Started per Peran → Core Concepts bertingkat → Reference*), **jangan membaca semua dokumen sekaligus**. Ikuti urutan 4 langkah berikut agar gambaran utuh repo ini bisa dikuasai dalam **$\le 20$ menit** tanpa tenggelam di detail teknis:
+
+### Urutan Baca Utama (Dari Gambaran Besar ke Detail)
+
+| Tahap | Waktu | Baca Berkas Ini | Pertanyaan yang Terjawab |
+|---|---:|---|---|
+| **1. Mengapa & Masalah Nyata** | 5 mnt | [`05-peta-titik-nyeri-dan-arah-nilai.md`](docs/architecture/05-peta-titik-nyeri-dan-arah-nilai.md) → [`06-arah-tujuan-dan-penarikan-mundur.md`](docs/architecture/06-arah-tujuan-dan-penarikan-mundur.md) | 7 titik nyeri lapangan (termasuk efisiensi & Coding Agent *Hub-and-Spoke*), pohon tujuan (`T0`–`T5`), penarikan mundur `M6 → M1`, dan asumsi uji `A1`–`A5`. |
+| **2. Bukti Nyata & Rencana Kerja** | 5 mnt | [`07-prototipe-deck-insight.md`](docs/architecture/07-prototipe-deck-insight.md) (dan buka [`prototype/deck-indikator-strategis/index.html`](prototype/deck-indikator-strategis/index.html)) → [`docs/roadmap/README.md`](docs/roadmap/README.md) & [`roadmap.json`](docs/roadmap/roadmap.json) | Bagaimana rantai nilai *Hilir → Hulu* diuji lewat deck 1-klik, siapa mengerjakan apa (`human_only` / `agent_only` / `hybrid`), dan tenggat di [`kalender-tenggat.md`](docs/references/00-index/kalender-tenggat.md). |
+| **3. Arsitektur Bertingkat (L1 → L2)** | 5 mnt | [`08-pengelolaan-beban-kognitif-dan-kedalaman-arsitektur.md`](docs/architecture/08-pengelolaan-beban-kognitif-dan-kedalaman-arsitektur.md) → [`09-to-be-layered-visual-diagrams.md`](docs/architecture/09-to-be-layered-visual-diagrams.md) → [`adr/README.md`](docs/architecture/adr/README.md) | Peta besar To-Be **L1 Context (`10` node, paham 2 menit)**, *zoom-in* ke 4 subsistem L2 (`detailed-architecture`), dan alasan keputusan besar (`ADR-0001`–`ADR-0003`). |
+| **4. Guardrails & Referensi Dalam** | 5 mnt | [`01-enterprise-architecture-principles.md`](docs/architecture/01-enterprise-architecture-principles.md) → [`02-high-level-risks-and-mitigations.md`](docs/architecture/02-high-level-risks-and-mitigations.md) → [`04-penjagaan-deterministik.md`](docs/architecture/04-penjagaan-deterministik.md) | Aturan main `EA-01`–`EA-10`, mitigasi `RISK-01`–`RISK-19`, dan 21 guard otomatis. *(Buka [`03-as-is-visual-diagrams.md`](docs/architecture/03-as-is-visual-diagrams.md) & [`context-source-catalog.md`](docs/references/00-index/context-source-catalog.md) hanya saat butuh audit mendalam).* |
+
+### Jalur Pintas Menurut Peran (*Persona Paths*)
+
+- **Pimpinan BPS / Narasumber / Pemda:** Langsung buka [`prototype/deck-indikator-strategis/index.html`](prototype/deck-indikator-strategis/index.html) → baca [`07-prototipe-deck-insight.md`](docs/architecture/07-prototipe-deck-insight.md) → catat reaksi di [`peta-sponsor-menurut-peran.md`](docs/references/03-kabupaten-kota/61.02-mempawah/pakar-lapangan/peta-sponsor-menurut-peran.md). *(Cukup ini, tidak perlu membaca JSON/kode).*
+- **Arsitek Sistem / Koordinator Pembinaan:** Baca [`06-arah-tujuan-dan-penarikan-mundur.md`](docs/architecture/06-arah-tujuan-dan-penarikan-mundur.md) → [`09-to-be-layered-visual-diagrams.md`](docs/architecture/09-to-be-layered-visual-diagrams.md) (L1) → [`adr/README.md`](docs/architecture/adr/README.md) → cek tugas `human_only` siap jalan di [`roadmap.json`](docs/roadmap/roadmap.json).
+- **Prakom / Statistisi Diskominfo (*Co-Driver Hub*):** Baca [`05-peta-titik-nyeri-dan-arah-nilai.md`](docs/architecture/05-peta-titik-nyeri-dan-arah-nilai.md) (`P7`) → [`09-to-be-layered-visual-diagrams.md`](docs/architecture/09-to-be-layered-visual-diagrams.md) (`L2-03`) → [`GEMINI.md`](GEMINI.md) → coba `bun run deck:build` & `bun run check:all`.
+- **AI Coding Agent (AGY CLI / Codex / Claude):** Baca [`AGENTS.md`](AGENTS.md) → [`GEMINI.md`](GEMINI.md) → `.agents/skills/` → ambil tugas `agent_only` siap jalan dari [`roadmap.json`](docs/roadmap/roadmap.json).
 
 ---
 
@@ -51,10 +75,8 @@ Rincian aset & skema mikro: [`aset-mikro-se2026-dan-dtsen-mempawah.md`](docs/ref
 Sebelum menulis kode konektor maupun agen analitik, repositori ini memetakan **tiga fondasi arsitektur utama** terlebih dahulu:
 1. **Prinsip Arsitektur Enterprise (`EA-01` s.d. `EA-10`):** [`docs/architecture/01-enterprise-architecture-principles.md`](docs/architecture/01-enterprise-architecture-principles.md) — selaras dengan TOGAF ADM, UN Fundamental Principles of Official Statistics, SPBE, UU SDI, UU PDP, dan Perbup Mempawah.
 2. **Register Risiko Tingkat Tinggi & Mitigasi (`RISK-01` s.d. `RISK-19`):** [`docs/architecture/02-high-level-risks-and-mitigations.md`](docs/architecture/02-high-level-risks-and-mitigations.md) — mitigasi kelelahan multi-portal OPD (Bank Oneda vs SIPD e-Walidata vs INDAH/ROMANTIK/SPESIAL), perubahan UU SDI & RUU Statistik, pelindungan data pribadi (UU PDP / DTSEN), halusinasi AI (RSE/DEFF), tekanan efisiensi anggaran & literasi Coding Agent (*Hub-and-Spoke*), hingga adopsi kebijakan.
-3. **Model Arsitektur As-Is Lengkap (FINOS CALM v1.3):** [`architecture/as-is/ssn-sdi-mempawah-as-is.architecture.json`](architecture/as-is/ssn-sdi-mempawah-as-is.architecture.json) — memodelkan 25 pemeran (termasuk BIG, Kemenkeu, Kemendagri, Kemendes, Kemendag, Bapanas, BI/TPID, Kecamatan Walidata Pendukung, Bupati, DPRD, Inspektorat, 23 OPD, 67 Desa/Kelurahan), 36 sistem/aset data (WebAPI BPS, INDAH, ROMANTIK v3, SPESIAL, SIMBATIK EPSS, DTSEN, SIPD-RI e-Walidata, Prodeskel/SDGs Desa, JIGN, SIKD, `data.go.id`, `data.kalbarprov.go.id`, Bank Oneda CKAN, JDIH, SP2KP, SISP, INATRADE-OSS, SIPD perencanaan, layanan TPID `harga-api`, SE2026 FASIH/IPAS, Wilkerstat `2026_1`), 7 alur proses bisnis, dan 6 kontrol kepatuhan.
-4. **Visualisasi Arsitektur As-Is (GitHub Mermaid & CALM Docify):** [`docs/architecture/03-as-is-visual-diagrams.md`](docs/architecture/03-as-is-visual-diagrams.md) (dapat langsung dirender di GitHub) serta keluaran Docusaurus otomatis [`docs/architecture/as-is-generated/docs/index.md`](docs/architecture/as-is-generated/docs/index.md).
-
-*(Model **To-Be** dalam FINOS CALM baru akan dirancang setelah seluruh pemetaan konteks As-Is dan horizon regulasi masa depan diverifikasi tuntas).*
+3. **Model Arsitektur As-Is Lengkap (FINOS CALM v1.3):** [`architecture/as-is/ssn-sdi-mempawah-as-is.architecture.json`](architecture/as-is/ssn-sdi-mempawah-as-is.architecture.json) — memodelkan 25 pemeran (termasuk BIG, Kemenkeu, Kemendagri, Kemendes, Kemendag, Bapanas, BI/TPID, Kecamatan Walidata Pendukung, Bupati, DPRD, Inspektorat, 23 OPD, 67 Desa/Kelurahan), 36 sistem/aset data (WebAPI BPS, INDAH, ROMANTIK v3, SPESIAL, SIMBATIK EPSS, DTSEN, SIPD-RI e-Walidata, Prodeskel/SDGs Desa, JIGN, SIKD, `data.go.id`, `data.kalbarprov.go.id`, Bank Oneda CKAN, JDIH, SP2KP, SISP, INATRADE-OSS, SIPD perencanaan, layanan TPID `harga-api`, SE2026 FASIH/IPAS, Wilkerstat `2026_1`), 8 alur proses bisnis, dan 6 kontrol kepatuhan.
+4. **Visualisasi Arsitektur As-Is & To-Be Bertingkat (GitHub Mermaid & CALM Docify):** As-Is di [`docs/architecture/03-as-is-visual-diagrams.md`](docs/architecture/03-as-is-visual-diagrams.md) & [`docs/architecture/as-is-generated/docs/index.md`](docs/architecture/as-is-generated/docs/index.md); To-Be bertingkat **L1 Context (`10` node) + 4 subsistem L2 (`detailed-architecture`) + `timeline.json`** di [`docs/architecture/09-to-be-layered-visual-diagrams.md`](docs/architecture/09-to-be-layered-visual-diagrams.md) (menunggu pengesahan `SG-01`/`PH-0023`).
 
 ---
 
@@ -79,6 +101,8 @@ sistem-insight-nasional/
 ├── prototype/                         # Prototipe presentasi satu berkas (deck insight), dibangkitkan dari model
 ├── architecture/
 │   ├── as-is/                         # Model FINOS CALM kondisi berjalan (As-Is lengkap)
+│   ├── to-be/                         # Model FINOS CALM target bertingkat: L1 Context + subsystems/l2-01..04
+│   ├── timelines/                     # Linimasa evolusi As-Is -> To-Be v1 tertaut ADR
 │   ├── standards/                     # Skema standar & kontrol kepatuhan CALM
 │   └── url-mapping.json               # Pemetaan URL lokal untuk validasi offline deterministik
 └── docs/
@@ -90,7 +114,10 @@ sistem-insight-nasional/
     │   ├── 05-peta-titik-nyeri-dan-arah-nilai.md # Tujuh titik nyeri (termasuk efisiensi & Coding Agent Hub-and-Spoke)
     │   ├── 06-arah-tujuan-dan-penarikan-mundur.md # Penilaian arah, langkah mundur dari tujuan ke As-Is
     │   ├── 07-prototipe-deck-insight.md # Spesifikasi prototipe deck untuk menguji rantai sebab
-    │   └── as-is-generated/           # Dokumentasi & 135 diagram SVG hasil `calm docify`
+    │   ├── 08-pengelolaan-beban-kognitif-dan-kedalaman-arsitektur.md # Strategi anti-cognitive debt & CALM L1->L2
+    │   ├── 09-to-be-layered-visual-diagrams.md # Visualisasi bertingkat To-Be L1 Context & 4 Subsistem L2
+    │   ├── adr/                       # Architecture Decision Records (ADR-0001..0003)
+    │   └── as-is-generated/           # Dokumentasi & 136 diagram SVG hasil `calm docify`
     ├── references/                    # Single Source of Truth (SSOT) konteks lintas level
     │   ├── 00-index/                  # actor-registry.json & context-source-catalog.md
     │   ├── 01-nasional/               # Regulasi PDF + ekstrak, lembaga pusat, materi PSS & Romantik v3
@@ -107,7 +134,7 @@ sistem-insight-nasional/
 
 - **Instruksi Agen & Exit Gates:** [`GEMINI.md`](GEMINI.md)
 - **Prinsip EA & Risiko:** [`01-enterprise-architecture-principles.md`](docs/architecture/01-enterprise-architecture-principles.md) | [`02-high-level-risks-and-mitigations.md`](docs/architecture/02-high-level-risks-and-mitigations.md)
-- **Visualisasi Arsitektur As-Is:** [`03-as-is-visual-diagrams.md`](docs/architecture/03-as-is-visual-diagrams.md) | [`as-is-generated/docs/index.md`](docs/architecture/as-is-generated/docs/index.md)
+- **Visualisasi Arsitektur As-Is & To-Be Bertingkat:** [`03-as-is-visual-diagrams.md`](docs/architecture/03-as-is-visual-diagrams.md) | [`08-pengelolaan-beban-kognitif-dan-kedalaman-arsitektur.md`](docs/architecture/08-pengelolaan-beban-kognitif-dan-kedalaman-arsitektur.md) | [`09-to-be-layered-visual-diagrams.md`](docs/architecture/09-to-be-layered-visual-diagrams.md) | [`adr/README.md`](docs/architecture/adr/README.md) | [`as-is-generated/docs/index.md`](docs/architecture/as-is-generated/docs/index.md)
 - **Katalog Referensi & Registri Pemeran:** [`context-source-catalog.md`](docs/references/00-index/context-source-catalog.md) | [`actor-registry.json`](docs/references/00-index/actor-registry.json)
 - **Strategi Intervensi Mikro (`SE2026`/`DTSEN` & `Wilkerstat 2026_1`):** [`aset-mikro-se2026-dan-dtsen-mempawah.md`](docs/references/03-kabupaten-kota/61.02-mempawah/bps-kabkot/aset-mikro-se2026-dan-dtsen-mempawah.md) | [`skema-mikro-se2026-dan-dtsen.md`](docs/references/05-standar-teknis-interoperabilitas/skema-mikro-se2026-dan-dtsen.md) | [`wilkerstat-2026`](docs/references/04-desa-kelurahan/61.02-mempawah/wilkerstat-2026/catatan-anomali-wilkerstat-6104.md)
 - **Peta Ekosistem Platform & Hukum:** [`ekosistem-platform-sdi-nasional.md`](docs/references/05-standar-teknis-interoperabilitas/ekosistem-platform-sdi-nasional.md) | [`kerangka-hukum-ssn-sdi.md`](docs/references/01-nasional/regulasi/kerangka-hukum-ssn-sdi.md)
@@ -115,7 +142,7 @@ sistem-insight-nasional/
 - **Titik Nyeri Pengguna & Arah Nilai:** [`05-peta-titik-nyeri-dan-arah-nilai.md`](docs/architecture/05-peta-titik-nyeri-dan-arah-nilai.md) | [`06-arah-tujuan-dan-penarikan-mundur.md`](docs/architecture/06-arah-tujuan-dan-penarikan-mundur.md) | [`07-prototipe-deck-insight.md`](docs/architecture/07-prototipe-deck-insight.md) | [`peta-sponsor-menurut-peran.md`](docs/references/03-kabupaten-kota/61.02-mempawah/pakar-lapangan/peta-sponsor-menurut-peran.md) | [`dosier-indikator`](docs/references/03-kabupaten-kota/61.02-mempawah/dosier-indikator/README.md) | [`protokol-12-jam.md`](docs/references/03-kabupaten-kota/61.02-mempawah/respons-cepat/protokol-12-jam.md) | [`pelajaran-akademisi-dan-komunitas.md`](docs/references/01-nasional/praktik-baik/pelajaran-akademisi-dan-komunitas.md)
 - **Kalender Tenggat & Penjagaan Deterministik:** [`kalender-tenggat.md`](docs/references/00-index/kalender-tenggat.md) | [`04-penjagaan-deterministik.md`](docs/architecture/04-penjagaan-deterministik.md) | [`contoh-lembar-bahan-tpid-2026-12-04.md`](docs/references/03-kabupaten-kota/61.02-mempawah/kegiatan-rutin/contoh-lembar-bahan-tpid-2026-12-04.md)
 - **Peta Kegiatan Rutin & Tunggangan (*Sekali Dayung*):** [`peta-kegiatan-rutin-tunggangan.md`](docs/references/03-kabupaten-kota/61.02-mempawah/kegiatan-rutin/peta-kegiatan-rutin-tunggangan.md) | [`siklus-perencanaan-penganggaran-dan-pelaporan-daerah.md`](docs/references/01-nasional/regulasi/siklus-perencanaan-penganggaran-dan-pelaporan-daerah.md)
-- **Peta Jalan Implementasi Bernomor:** [`docs/roadmap/README.md`](docs/roadmap/README.md)
+- **Peta Jalan Implementasi Bernomor:** [`docs/roadmap/README.md`](docs/roadmap/README.md) | [`docs/roadmap/roadmap.json`](docs/roadmap/roadmap.json)
 
 ---
 
@@ -125,8 +152,9 @@ sistem-insight-nasional/
 # Install dependencies (menggunakan Bun)
 bun install
 
-# Exit gate wajib: validasi ketat model arsitektur FINOS CALM (harus 0 error & 0 warning)
+# Exit gate wajib: validasi ketat model arsitektur FINOS CALM (As-Is & seluruh L1/L2 To-Be + timeline)
 bun run calm:validate
+bun run calm:validate:all
 
 # Audit anti-drift deterministik (link Markdown, roadmap PH-*, JSON referensi, portabilitas)
 bun run check:governance

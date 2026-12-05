@@ -1,0 +1,173 @@
+{
+  "$schema": "https://calm.finos.org/release/1.3/meta/calm.json",
+  "unique-id": "l2-03-hub-agent-dan-backend",
+  "name": "Subsistem L2-03 Hub Coding Agent dan Backend Rust",
+  "description": "Zoom-in Level 2 untuk Zona 2 dapur produksi Hub-and-Spoke yang dioperasikan BPS Mempawah bersama Prakom dan Statistisi Diskominfo. Memisahkan sin-core (pure Rust), sin-cli (Agent-Ready CLI), dan sin-server (laravel/rust-framework) serta slice Bun dan guardrails.",
+  "metadata": [
+    {
+      "version": "1.0.0",
+      "layer": "L2-Subsystem",
+      "parent-architecture": "ssn-sdi-mempawah-to-be-l1",
+      "adrs": [
+        "docs/architecture/adr/ADR-0002-roadmap-terstruktur-json-dan-agent-ready-cli.md",
+        "docs/architecture/adr/ADR-0003-rust-workspace-core-cli-dan-laravel-rust-server.md"
+      ],
+      "cognitive-budget-max-nodes": 12
+    }
+  ],
+  "nodes": [
+    {
+      "unique-id": "actor-bps-mempawah",
+      "node-type": "actor",
+      "name": "Arsitek Sistem BPS Mempawah (kab-6102-bps)",
+      "description": "Pengarah arsitektur CALM, pengelola guardrails, dan operator utama Hub Coding Agent."
+    },
+    {
+      "unique-id": "actor-walidata-mempawah",
+      "node-type": "actor",
+      "name": "Prakom dan Statistisi Diskominfo (kab-6102-walidata)",
+      "description": "Co-operator Hub Coding Agent untuk produksi cepat low-cost high-impact dan quality gate Walidata bagi 23 OPD."
+    },
+    {
+      "unique-id": "data-roadmap-dan-kalender",
+      "node-type": "data-asset",
+      "name": "SSOT Roadmap JSON dan Kalender Tenggat",
+      "description": "Berkas docs/roadmap/roadmap.json (human_only, agent_only, hybrid), kalender-tenggat.json, dan actor-registry.json."
+    },
+    {
+      "unique-id": "data-konteks-pakar-regulasi",
+      "node-type": "data-asset",
+      "name": "Repositori Konteks Pakar dan Regulasi",
+      "description": "Seluruh arsip regulasi terverifikasi, catatan pakar lapangan, kamus SDSN, dan ADR untuk mencegah halusinasi."
+    },
+    {
+      "unique-id": "sys-sin-core",
+      "node-type": "service",
+      "name": "Rust Crate sin-core Domain Library",
+      "description": "Pustaka inti Rust murni (nol dependensi web framework) untuk parsing roadmap, pemilah tugas human/agent/hybrid, kalkulator T-minus, dan JSON Schema."
+    },
+    {
+      "unique-id": "sys-sin-cli",
+      "node-type": "service",
+      "name": "Rust Binary sin-cli Agent-Ready CLI",
+      "description": "CLI mandiri berbasis clap di atas sin-core dengan --json, --fields, --schema, --dry-run, semantic exit codes, dan next_actions berkecepatan milidetik."
+    },
+    {
+      "unique-id": "sys-sin-server",
+      "node-type": "service",
+      "name": "Rust Backend sin-server laravel/rust-framework",
+      "description": "Server web/API dan console scheduler berbasis laravel/rust-framework (Tokio dan Axum) yang meng-inject sin-core untuk REST API roadmap, kalender, dan simpanan reaksi deck.",
+      "interfaces": [{ "unique-id": "if-sin-server-http", "protocol": "HTTPS" }]
+    },
+    {
+      "unique-id": "sys-coding-agent-harness",
+      "node-type": "system",
+      "name": "Harness Coding Agent dan Skill CALM",
+      "description": "AGY CLI, Codex, atau Claude Code yang dilengkapi skill CALM, repo-governance, dan sin-cli SKILL.md."
+    },
+    {
+      "unique-id": "sys-slice-bun-generator",
+      "node-type": "service",
+      "name": "Slice Generator Bun TypeScript",
+      "description": "Kumpulan slice deterministik (insight-deck, indicator-dossier, tpid-weekly-brief, bps-webapi-catalog) untuk membangun berkas statis."
+    },
+    {
+      "unique-id": "sys-statistical-guardrails",
+      "node-type": "service",
+      "name": "Guardrails Deterministik dan Pemeriksa RSE",
+      "description": "Penjaga otomatis kepatuhan CALM, anti-drift angka, kutipan verbatim, anti-leak kunci/PII, batas RSE/CI, dan larangan klaim sebab."
+    }
+  ],
+  "relationships": [
+    {
+      "unique-id": "rel-l2-03-bps-uses-hub",
+      "description": "Arsitek BPS mengoperasikan sin-cli, harness Coding Agent, dan memverifikasi hasil guardrails",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-bps-mempawah",
+          "nodes": ["sys-sin-cli", "sys-coding-agent-harness", "sys-statistical-guardrails"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l2-03-walidata-uses-hub",
+      "description": "Prakom dan Statistisi Diskominfo menjalankan sin-cli, harness aman, dan slice generator untuk layanan 23 OPD",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-walidata-mempawah",
+          "nodes": ["sys-sin-cli", "sys-coding-agent-harness", "sys-slice-bun-generator"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l2-03-roadmap-feeds-core",
+      "description": "sin-core membaca roadmap.json, kalender tenggat, dan actor-registry sebagai sumber tunggal",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "data-roadmap-dan-kalender" },
+          "destination": { "node": "sys-sin-core" }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l2-03-core-powers-cli",
+      "description": "sin-cli membungkus sin-core secara langsung tanpa boot HTTP atau basis data",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "sys-sin-core" },
+          "destination": { "node": "sys-sin-cli" }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l2-03-core-powers-server",
+      "description": "sin-server meng-inject layanan sin-core via DI container laravel/rust-framework untuk API dan scheduler",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "sys-sin-core" },
+          "destination": { "node": "sys-sin-server" }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l2-03-agent-invokes-cli",
+      "description": "Coding Agent memanggil sin-cli --json untuk mengetahui to-do agent_only dan hybrid yang siap dieksekusi",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "sys-coding-agent-harness" },
+          "destination": { "node": "sys-sin-cli" }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l2-03-context-feeds-agent",
+      "description": "Konteks pakar dan regulasi mengikat penalaran Coding Agent dan slice generator",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "data-konteks-pakar-regulasi" },
+          "destination": { "node": "sys-coding-agent-harness" }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l2-03-agent-runs-generators",
+      "description": "Coding Agent menjalankan slice Bun untuk membangun deck, dosier, dan lembar TPID",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "sys-coding-agent-harness" },
+          "destination": { "node": "sys-slice-bun-generator" }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l2-03-generators-checked-by-guards",
+      "description": "Seluruh keluaran slice dan perubahan dokumen wajib lulus pemeriksaan guardrails deterministik",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "sys-slice-bun-generator" },
+          "destination": { "node": "sys-statistical-guardrails" }
+        }
+      }
+    }
+  ]
+}

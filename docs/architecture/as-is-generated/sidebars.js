@@ -154,7 +154,8 @@ module.exports = {
                 'flows/flow-as-is-sp2kp-dan-tpid-inflasi',
                 'flows/flow-as-is-siklus-perencanaan-penganggaran-lppd',
                 'flows/flow-as-is-lembar-bahan-tpid',
-                'flows/flow-as-is-pertanggungjawaban-indikator'
+                'flows/flow-as-is-pertanggungjawaban-indikator',
+                'flows/flow-as-is-prototipe-deck-insight'
             ],
         },
     ],

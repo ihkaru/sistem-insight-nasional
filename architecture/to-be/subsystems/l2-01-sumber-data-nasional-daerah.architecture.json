@@ -1,0 +1,165 @@
+{
+  "$schema": "https://calm.finos.org/release/1.3/meta/calm.json",
+  "unique-id": "l2-01-sumber-data-nasional-daerah",
+  "name": "Subsistem L2-01 Sumber Data Nasional dan Daerah",
+  "description": "Zoom-in Level 2 untuk seluruh sumber data makro, sektoral, harga pangan, dan fiskal resmi yang masuk ke Hub melalui jalur API sah atau ekspor operator berwenang.",
+  "metadata": [
+    {
+      "version": "1.0.0",
+      "layer": "L2-Subsystem",
+      "parent-architecture": "ssn-sdi-mempawah-to-be-l1",
+      "cognitive-budget-max-nodes": 12
+    }
+  ],
+  "nodes": [
+    {
+      "unique-id": "sys-webapi-bps",
+      "node-type": "system",
+      "name": "WebAPI dan SDMX BPS",
+      "description": "Sumber resmi indikator makro domain 6104, 6100, dan 0000 dengan autentikasi BPS_WEBAPI_KEY via secret manager.",
+      "interfaces": [{ "unique-id": "if-webapi-json", "protocol": "HTTPS" }]
+    },
+    {
+      "unique-id": "sys-bank-oneda-mempawah",
+      "node-type": "system",
+      "name": "Portal Satu Data Bank Oneda CKAN",
+      "description": "Portal CKAN Pemerintah Kabupaten Mempawah (426 dataset dari 23 OPD) diakses lewat endpoint Action API resmi.",
+      "interfaces": [{ "unique-id": "if-oneda-ckan", "protocol": "HTTPS" }]
+    },
+    {
+      "unique-id": "sys-sipd-ewalidata",
+      "node-type": "system",
+      "name": "SIPD-RI e-Walidata DSSD",
+      "description": "Sumber 5.338 indikator DSSD dan tautan subkegiatan APBD melalui modul publik JSON dan ekspor resmi Walidata.",
+      "interfaces": [{ "unique-id": "if-sipd-dssd", "protocol": "HTTPS" }]
+    },
+    {
+      "unique-id": "sys-sikd-kemenkeu",
+      "node-type": "system",
+      "name": "SIKD dan Portal DJPK Kemenkeu",
+      "description": "Sumber data publik realisasi APBD, PAD, dan TKDD Kabupaten Mempawah untuk konteks efisiensi fiskal (P7) dan BPKAD.",
+      "interfaces": [{ "unique-id": "if-djpk-fiscal", "protocol": "HTTPS" }]
+    },
+    {
+      "unique-id": "sys-sp2kp-kemendag",
+      "node-type": "system",
+      "name": "SP2KP Kemendag Endpoint Publik",
+      "description": "Data harian dan mingguan harga bahan pokok Pasar Sebukit Rama (517) dengan proyeksi whitelist bebas atribut akun petugas.",
+      "interfaces": [{ "unique-id": "if-sp2kp-public", "protocol": "HTTPS" }]
+    },
+    {
+      "unique-id": "sys-portal-sdi-kalbar",
+      "node-type": "system",
+      "name": "Portal Satu Data Provinsi Kalbar",
+      "description": "Sumber pembanding 14 kabupaten/kota se-Kalimantan Barat melalui CKAN DataStore SQL API.",
+      "interfaces": [{ "unique-id": "if-kalbar-ckan", "protocol": "HTTPS" }]
+    },
+    {
+      "unique-id": "data-rpjmd-2025-2029-target",
+      "node-type": "data-asset",
+      "name": "Tabel 3.3 Target RPJMD 2025-2029",
+      "description": "Aset arsip 26 indikator tujuan dan sasaran RPJMD Mempawah sebagai acuan pembanding capaian."
+    },
+    {
+      "unique-id": "sys-on-demand-ingestion-adapters",
+      "node-type": "service",
+      "name": "Adaptor Ingesti On-Demand dan Normalizer",
+      "description": "Kumpulan adaptor tipis (dibangun hanya bila dibutuhkan >= 2 keluaran) dengan backoff 429, whitelist kolom, dan crosswalk wilayah 10-digit.",
+      "interfaces": [{ "unique-id": "if-adapters-in", "protocol": "HTTPS" }]
+    },
+    {
+      "unique-id": "data-snapshot-terkurasi",
+      "node-type": "data-asset",
+      "name": "Snapshot Data Publik Terkurasi dan Deterministik",
+      "description": "Berkas JSON terurut berstempel sumber dan tanggal ambil tanpa kunci API untuk dikonsumsi Hub secara offline."
+    }
+  ],
+  "relationships": [
+    {
+      "unique-id": "rel-l2-01-webapi-to-adapters",
+      "description": "Adaptor menarik seri makro WebAPI BPS dengan jeda dan backoff",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "sys-webapi-bps", "interface": "if-webapi-json" },
+          "destination": { "node": "sys-on-demand-ingestion-adapters", "interface": "if-adapters-in" }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l2-01-oneda-to-adapters",
+      "description": "Adaptor membaca metadata dan CSV/XLSX terpilih dari CKAN Action API",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "sys-bank-oneda-mempawah", "interface": "if-oneda-ckan" },
+          "destination": { "node": "sys-on-demand-ingestion-adapters", "interface": "if-adapters-in" }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l2-01-sipd-to-adapters",
+      "description": "Adaptor menyelaraskan ekspor resmi DSSD SIPD ke skema observasi kanonis",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "sys-sipd-ewalidata", "interface": "if-sipd-dssd" },
+          "destination": { "node": "sys-on-demand-ingestion-adapters", "interface": "if-adapters-in" }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l2-01-djpk-to-adapters",
+      "description": "Adaptor mengambil data publik APBD dan TKDD Mempawah dari DJPK",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "sys-sikd-kemenkeu", "interface": "if-djpk-fiscal" },
+          "destination": { "node": "sys-on-demand-ingestion-adapters", "interface": "if-adapters-in" }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l2-01-sp2kp-to-adapters",
+      "description": "Adaptor mengambil harga publik SP2KP dan membuang identitas petugas",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "sys-sp2kp-kemendag", "interface": "if-sp2kp-public" },
+          "destination": { "node": "sys-on-demand-ingestion-adapters", "interface": "if-adapters-in" }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l2-01-kalbar-to-adapters",
+      "description": "Adaptor menarik pembanding antar-14 kabupaten/kota dari Portal Kalbar",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "sys-portal-sdi-kalbar", "interface": "if-kalbar-ckan" },
+          "destination": { "node": "sys-on-demand-ingestion-adapters", "interface": "if-adapters-in" }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l2-01-rpjmd-to-adapters",
+      "description": "Adaptor memuat target RPJMD 2025-2029 untuk perbandingan capaian",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "data-rpjmd-2025-2029-target" },
+          "destination": { "node": "sys-on-demand-ingestion-adapters" }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l2-01-adapters-to-snapshot",
+      "description": "Adaptor menulis snapshot deterministik yang lolos uji anti-leak kunci API",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "sys-on-demand-ingestion-adapters" },
+          "destination": { "node": "data-snapshot-terkurasi" }
+        }
+      }
+    }
+  ]
+}

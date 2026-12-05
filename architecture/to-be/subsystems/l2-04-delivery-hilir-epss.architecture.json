@@ -1,0 +1,128 @@
+{
+  "$schema": "https://calm.finos.org/release/1.3/meta/calm.json",
+  "unique-id": "l2-04-delivery-hilir-epss",
+  "name": "Subsistem L2-04 Delivery Hilir dan Bukti EPSS 2028",
+  "description": "Zoom-in Level 2 untuk Zona 3 keluaran siap pakai yang menempel pada kegiatan rutin terjadwal (prinsip Sekali Dayung) bagi pimpinan, TPID, Bapperida, dan 23 OPD.",
+  "metadata": [
+    {
+      "version": "1.0.0",
+      "layer": "L2-Subsystem",
+      "parent-architecture": "ssn-sdi-mempawah-to-be-l1",
+      "cognitive-budget-max-nodes": 12
+    }
+  ],
+  "nodes": [
+    {
+      "unique-id": "actor-kepala-daerah-mempawah",
+      "node-type": "actor",
+      "name": "Bupati dan Pimpinan Daerah (kab-6102-kepala-daerah)",
+      "description": "Pengambil keputusan kebijakan daerah yang menggunakan deck narasumber dan jawaban cepat 12 jam."
+    },
+    {
+      "unique-id": "actor-dprd-mempawah",
+      "node-type": "actor",
+      "name": "DPRD Kabupaten Mempawah (kab-6102-dprd)",
+      "description": "Lembaga pengawas capaian LKPJ dan target RPJMD."
+    },
+    {
+      "unique-id": "actor-bapperida-mempawah",
+      "node-type": "actor",
+      "name": "Bapperida Mempawah (kab-6102-koordinator-daerah)",
+      "description": "Pengampu Renja, RKPD, dan Forum Satu Data Indonesia."
+    },
+    {
+      "unique-id": "actor-tpid-mempawah",
+      "node-type": "actor",
+      "name": "TPID Kabupaten Mempawah (kab-6102-tpid)",
+      "description": "Tim Pengendalian Inflasi Daerah yang membahas Lembar Bahan TPID pada rapat mingguan."
+    },
+    {
+      "unique-id": "actor-opd-mempawah",
+      "node-type": "actor",
+      "name": "23 OPD Lokus BPKAD dan DPMPTSP-UKM (kab-6102-opd-produsen-data)",
+      "description": "Penerima manfaat Spoke yang mendapatkan paket bukti EPSS 2026-2027 dan gerbang kesiapan rilis tanpa beban aplikasi baru."
+    },
+    {
+      "unique-id": "data-deck-presentasi-1klik",
+      "node-type": "webclient",
+      "name": "Prototipe Deck Presentasi 1-Klik",
+      "description": "Berkas presentasi statis (GitHub Pages atau Coolify) berbasis deck-model.json untuk Kepala BPS narasumber dan forum pimpinan."
+    },
+    {
+      "unique-id": "data-dosier-indikator-12jam",
+      "node-type": "data-asset",
+      "name": "Dosier 26 Indikator RPJMD dan Protokol 12 Jam",
+      "description": "Paket jawaban terstandar dengan konteks ketidakpastian statistik, kapasitas fiskal (P7), dan batas klaim sebab."
+    },
+    {
+      "unique-id": "data-lembar-bahan-tpid",
+      "node-type": "data-asset",
+      "name": "Lembar Bahan TPID Mingguan",
+      "description": "Ringkasan satu halaman perbandingan harga SP2KP Pasar Sebukit Rama terhadap HAP/HET untuk rapat TPID berjalan."
+    },
+    {
+      "unique-id": "sys-gerbang-kesiapan-rilis",
+      "node-type": "service",
+      "name": "Gerbang Kesiapan Rilis Data OPD",
+      "description": "Kartu data, label keandalan A/B/C, daftar pertanyaan sulit beserta jawabannya, dan kebijakan revisi untuk mengatasi kecemasan rilis (P3)."
+    },
+    {
+      "unique-id": "data-paket-bukti-epss-2026-2027",
+      "node-type": "data-asset",
+      "name": "Paket Bukti Dukung EPSS 2026-2027",
+      "description": "Draf siap koreksi Rencana Aksi SDI 2027-2029, KAK, ARC, Pakta Netralitas, SOP Quality Gate Walidata, dan eviden Lokus Emas BPKAD serta DPMPTSP-UKM."
+    }
+  ],
+  "relationships": [
+    {
+      "unique-id": "rel-l2-04-pimpinan-uses-deck-dosier",
+      "description": "Pimpinan daerah memakai deck presentasi dan dosier 12 jam saat rapat strategis dan LKPJ",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-kepala-daerah-mempawah",
+          "nodes": ["data-deck-presentasi-1klik", "data-dosier-indikator-12jam"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l2-04-dprd-reviews-dosier",
+      "description": "DPRD menerima penjelasan capaian indikator RPJMD yang bersumber dari dosier terstandar",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-dprd-mempawah",
+          "nodes": ["data-dosier-indikator-12jam"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l2-04-bapperida-uses-dosier-epss",
+      "description": "Bapperida memakai dosier dan draf Rencana Aksi SDI pada siklus Renja, RKPD, dan Forum SDI",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-bapperida-mempawah",
+          "nodes": ["data-dosier-indikator-12jam", "data-paket-bukti-epss-2026-2027"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l2-04-tpid-uses-lembar",
+      "description": "TPID membahas Lembar Bahan mingguan pada rapat pengendalian inflasi yang sudah berjalan",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-tpid-mempawah",
+          "nodes": ["data-lembar-bahan-tpid"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l2-04-opd-uses-gate-epss",
+      "description": "23 OPD memakai Gerbang Kesiapan Rilis dan Paket Bukti EPSS 2026-2027 dalam pembinaan statistik sektoral",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-opd-mempawah",
+          "nodes": ["sys-gerbang-kesiapan-rilis", "data-paket-bukti-epss-2026-2027"]
+        }
+      }
+    }
+  ]
+}

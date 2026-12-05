@@ -155,6 +155,7 @@ This documentation is generated from the **CALM Architecture-as-Code** model.
 - [Alur As-Is Siklus Perencanaan Penganggaran dan Pelaporan Daerah Kab. Mempawah](flows/flow-as-is-siklus-perencanaan-penganggaran-lppd.md)
 - [Alur As-Is Lembar Bahan TPID Mingguan (MVI Pertama)](flows/flow-as-is-lembar-bahan-tpid.md)
 - [Alur As-Is Pertanggungjawaban Indikator RPJMD](flows/flow-as-is-pertanggungjawaban-indikator.md)
+- [Alur As-Is Prototipe Deck Presentasi Indikator Strategis](flows/flow-as-is-prototipe-deck-insight.md)
 
 ## Metadata
 <div class="table-container">

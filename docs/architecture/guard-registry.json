@@ -7,6 +7,9 @@
   },
   "non_guard_scripts": {
     "calm:validate:json": "Varian keluaran JSON dari calm:validate.",
+    "calm:validate:to-be": "Validasi ketat model CALM To-Be bertingkat (L1, 4 subsistem L2, dan timeline) secara offline.",
+    "calm:validate:all": "Menjalankan calm:validate (As-Is) ditambah calm:validate:to-be.",
+    "calm:diff": "Membandingkan perbedaan arsitektur As-Is terhadap To-Be L1 lewat calm diff.",
     "calm:docify": "Pembangkit dokumentasi tanpa diagram.",
     "calm:docify:svg": "Pembangkit dokumentasi dan diagram, hasilnya diperiksa check:diagrams.",
     "calendar:build": "Pembangkit kalender.md dari kalender-tenggat.json, hasilnya diperiksa guard calendar-integrity.",

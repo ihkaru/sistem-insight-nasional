@@ -34,3 +34,17 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 .DS_Store
 __pycache__/
 *.pyc
+
+# Rust / Cargo workspace
+/target/
+**/*.rs.bk
+
+# Docusaurus local dev/build output
+.docusaurus/
+docs/architecture/*-generated/build/
+
+# Local runtime SQLite WAL/SHM
+*.sqlite-shm
+*.sqlite-wal
+*.db-shm
+*.db-wal

@@ -22,7 +22,7 @@ title: "Diskominfo Kabupaten Mempawah (kab-6102-walidata)"
         </tr>
         <tr>
             <th>Description</th>
-            <td>Walidata Kabupaten Mempawah pengelola Bank Oneda dan administrator Walidata SIPD e-Walidata (Perbup 70 &amp; 71/2020, SK TPI EPSS 2026).</td>
+            <td>Walidata Kabupaten Mempawah pengelola Bank Oneda dan administrator Walidata SIPD e-Walidata (Perbup 70 &amp; 71/2020, SK TPI EPSS 2026) yang memiliki fungsional Pranata Komputer (Prakom) dan Statistisi sebagai kandidat mitra Hub-and-Spoke Coding Agent.</td>
         </tr>
         <tr>
             <th>Node Type</th>

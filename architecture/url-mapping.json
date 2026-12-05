@@ -1,3 +1,9 @@
 {
-  "https://sistem-insight-nasional.local/standards/sdi-compliance-requirement.json": "standards/sdi-compliance-requirement.json"
+  "https://sistem-insight-nasional.local/standards/sdi-compliance-requirement.json": "standards/sdi-compliance-requirement.json",
+  "https://sistem-insight-nasional.local/as-is/ssn-sdi-mempawah-as-is.architecture.json": "as-is/ssn-sdi-mempawah-as-is.architecture.json",
+  "https://sistem-insight-nasional.local/to-be/ssn-sdi-mempawah-to-be.architecture.json": "to-be/ssn-sdi-mempawah-to-be.architecture.json",
+  "https://sistem-insight-nasional.local/to-be/subsystems/l2-01-sumber-data-nasional-daerah.architecture.json": "to-be/subsystems/l2-01-sumber-data-nasional-daerah.architecture.json",
+  "https://sistem-insight-nasional.local/to-be/subsystems/l2-02-enklave-mikro-bps.architecture.json": "to-be/subsystems/l2-02-enklave-mikro-bps.architecture.json",
+  "https://sistem-insight-nasional.local/to-be/subsystems/l2-03-hub-agent-dan-backend.architecture.json": "to-be/subsystems/l2-03-hub-agent-dan-backend.architecture.json",
+  "https://sistem-insight-nasional.local/to-be/subsystems/l2-04-delivery-hilir-epss.architecture.json": "to-be/subsystems/l2-04-delivery-hilir-epss.architecture.json"
 }

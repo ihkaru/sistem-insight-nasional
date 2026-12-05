@@ -1,0 +1,368 @@
+{
+  "$schema": "https://calm.finos.org/release/1.3/meta/calm.json",
+  "unique-id": "ssn-sdi-mempawah-to-be-l1",
+  "name": "Sistem Insight Nasional Kabupaten Mempawah To-Be Level 1 Context",
+  "description": "Peta konteks Level 1 (anggaran kognitif <= 12 node) untuk arsitektur target Sistem Insight Nasional studi kasus Kabupaten Mempawah. Menghubungkan aktor inti dengan empat blok subsistem besar yang dapat diperdalam ke Level 2 melalui detailed-architecture.",
+  "metadata": [
+    {
+      "version": "1.0.0",
+      "layer": "L1-Context",
+      "region-code-kemendagri": "61.02",
+      "region-code-bps": "6104",
+      "cognitive-budget-max-nodes": 12,
+      "adrs": [
+        "docs/architecture/adr/ADR-0001-arsitektur-bertingkat-calm-l1-l2.md",
+        "docs/architecture/adr/ADR-0002-roadmap-terstruktur-json-dan-agent-ready-cli.md",
+        "docs/architecture/adr/ADR-0003-rust-workspace-core-cli-dan-laravel-rust-server.md"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "unique-id": "eco-mempawah-to-be",
+      "node-type": "ecosystem",
+      "name": "Ekosistem Sistem Insight Nasional Mempawah To-Be",
+      "description": "Batas ekosistem target lintas zona (Sumber Data Terbuka, Enklave Mikro BPS, Hub Coding Agent dan Backend Rust, serta Delivery Hilir untuk 23 OPD dan Pimpinan)."
+    },
+    {
+      "unique-id": "actor-bps-mempawah",
+      "node-type": "actor",
+      "name": "BPS Kabupaten Mempawah (kab-6102-bps)",
+      "description": "Pembina Data Statistik, Arsitek Sistem, pemegang Enklave Mikrodata internal, dan pemakai awal Deck Presentasi Narasumber."
+    },
+    {
+      "unique-id": "actor-walidata-mempawah",
+      "node-type": "actor",
+      "name": "Diskominfo Mempawah Prakom dan Statistisi (kab-6102-walidata)",
+      "description": "Walidata daerah dan mitra Hub-and-Spoke Coding Agent bersama BPS untuk melayani 23 OPD secara low-cost high-impact."
+    },
+    {
+      "unique-id": "actor-bapperida-mempawah",
+      "node-type": "actor",
+      "name": "Bapperida Kabupaten Mempawah (kab-6102-koordinator-daerah)",
+      "description": "Koordinator Forum SDI dan pengampu RPJMD/RKPD yang memakai insight dan konteks efisiensi fiskal untuk penajaman program."
+    },
+    {
+      "unique-id": "actor-opd-mempawah",
+      "node-type": "actor",
+      "name": "23 OPD Produsen Data Lokus BPKAD dan DPMPTSP-UKM (kab-6102-opd-produsen-data)",
+      "description": "Penerima hasil siap pakai (Spoke) tanpa perlu mengoperasikan Coding Agent dan penyedia data sektoral hulu untuk bukti EPSS 2026-2027."
+    },
+    {
+      "unique-id": "actor-kepala-daerah-mempawah",
+      "node-type": "actor",
+      "name": "Bupati dan Pimpinan Daerah Mempawah (kab-6102-kepala-daerah)",
+      "description": "Pengambil kebijakan daerah yang membutuhkan penjelasan cepat indikator RPJMD dan arah intervensi agar kesejahteraan terasa secara mikro."
+    },
+    {
+      "unique-id": "sys-l1-sumber-data-terbuka",
+      "node-type": "system",
+      "name": "Subsistem L2-01 Sumber Data Nasional dan Daerah",
+      "description": "Lapis sumber data makro, sektoral, harga pangan, dan fiskal resmi (WebAPI BPS, Bank Oneda CKAN, SIPD DSSD, DJPK, SP2KP, RPJMD) melalui jalur sah bebas bypass WAF.",
+      "details": {
+        "detailed-architecture": "https://sistem-insight-nasional.local/to-be/subsystems/l2-01-sumber-data-nasional-daerah.architecture.json"
+      },
+      "interfaces": [
+        {
+          "unique-id": "if-l1-sumber-snapshot",
+          "protocol": "HTTPS"
+        }
+      ]
+    },
+    {
+      "unique-id": "sys-l1-enklave-mikro-bps",
+      "node-type": "system",
+      "name": "Subsistem L2-02 Enklave Mikrodata Internal BPS",
+      "description": "Zona 1 terisolasi ber-NDA (UU 16/1997 dan UU PDP 27/2022) untuk SE2026, DTSEN, dan Wilkerstat 2026_1 yang hanya mengeluarkan agregat spasial bebas BNBA berbatas sel minimum.",
+      "details": {
+        "detailed-architecture": "https://sistem-insight-nasional.local/to-be/subsystems/l2-02-enklave-mikro-bps.architecture.json"
+      },
+      "interfaces": [
+        {
+          "unique-id": "if-l1-enklave-agregat",
+          "protocol": "HTTPS"
+        }
+      ]
+    },
+    {
+      "unique-id": "sys-l1-hub-agent-dan-backend",
+      "node-type": "system",
+      "name": "Subsistem L2-03 Hub Coding Agent dan Backend Rust",
+      "description": "Zona 2 dapur produksi Hub-and-Spoke berisi Cargo workspace 3-crate (sin-core, sin-cli Agent-Ready, sin-server laravel/rust-framework), slice generator Bun, dan guardrails statistik.",
+      "details": {
+        "detailed-architecture": "https://sistem-insight-nasional.local/to-be/subsystems/l2-03-hub-agent-dan-backend.architecture.json"
+      },
+      "interfaces": [
+        {
+          "unique-id": "if-l1-hub-api",
+          "protocol": "HTTPS"
+        }
+      ]
+    },
+    {
+      "unique-id": "sys-l1-delivery-hilir-epss",
+      "node-type": "system",
+      "name": "Subsistem L2-04 Delivery Hilir dan Bukti EPSS 2028",
+      "description": "Zona 3 keluaran siap pakai yang menunggangi kegiatan rutin (Deck 1-Klik, Dosier 12-Jam, Lembar TPID, Gerbang Kesiapan Rilis, dan Paket Bukti EPSS 2026-2027).",
+      "details": {
+        "detailed-architecture": "https://sistem-insight-nasional.local/to-be/subsystems/l2-04-delivery-hilir-epss.architecture.json"
+      },
+      "interfaces": [
+        {
+          "unique-id": "if-l1-delivery-web",
+          "protocol": "HTTPS"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "unique-id": "rel-to-be-eco-composition",
+      "description": "Ekosistem target terdiri dari empat blok subsistem bertingkat",
+      "relationship-type": {
+        "composed-of": {
+          "container": "eco-mempawah-to-be",
+          "nodes": [
+            "sys-l1-sumber-data-terbuka",
+            "sys-l1-enklave-mikro-bps",
+            "sys-l1-hub-agent-dan-backend",
+            "sys-l1-delivery-hilir-epss"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l1-opd-publishes-data",
+      "description": "23 OPD mempublikasikan data sektoral pada portal resmi daerah sebagai bahan hulu",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-opd-mempawah",
+          "nodes": ["sys-l1-sumber-data-terbuka"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l1-bps-operates-enclave-and-hub",
+      "description": "BPS Mempawah mengoperasikan enklave mikrodata internal, Hub Coding Agent, dan memakai deck narasumber",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-bps-mempawah",
+          "nodes": [
+            "sys-l1-enklave-mikro-bps",
+            "sys-l1-hub-agent-dan-backend",
+            "sys-l1-delivery-hilir-epss"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l1-walidata-cooperates-hub",
+      "description": "Prakom dan Statistisi Diskominfo bermitra mengoperasikan Hub Coding Agent dan quality gate Walidata",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-walidata-mempawah",
+          "nodes": [
+            "sys-l1-sumber-data-terbuka",
+            "sys-l1-hub-agent-dan-backend",
+            "sys-l1-delivery-hilir-epss"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l1-sumber-to-hub",
+      "description": "Data makro, sektoral, harga, dan fiskal masuk ke Hub melalui jalur resmi dan konektor on-demand",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "sys-l1-sumber-data-terbuka",
+            "interface": "if-l1-sumber-snapshot"
+          },
+          "destination": {
+            "node": "sys-l1-hub-agent-dan-backend",
+            "interface": "if-l1-hub-api"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l1-enklave-to-hub",
+      "description": "Hanya agregat spasial bebas BNBA yang lolos batas sel minimum mengalir keluar dari Enklave BPS ke Hub",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "sys-l1-enklave-mikro-bps",
+            "interface": "if-l1-enklave-agregat"
+          },
+          "destination": {
+            "node": "sys-l1-hub-agent-dan-backend",
+            "interface": "if-l1-hub-api"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l1-hub-to-delivery",
+      "description": "Hub menghasilkan keluaran siap pakai yang lolos guardrail statistik dan bukti EPSS ke zona Delivery Hilir",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "sys-l1-hub-agent-dan-backend",
+            "interface": "if-l1-hub-api"
+          },
+          "destination": {
+            "node": "sys-l1-delivery-hilir-epss",
+            "interface": "if-l1-delivery-web"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l1-pimpinan-consumes-delivery",
+      "description": "Bupati dan Pimpinan Daerah menggunakan deck dan jawaban 12 jam untuk keputusan berbasis bukti",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-kepala-daerah-mempawah",
+          "nodes": ["sys-l1-delivery-hilir-epss"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l1-bapperida-consumes-delivery",
+      "description": "Bapperida memakai bahan Renja, RKPD, dan konteks efisiensi fiskal untuk penajaman sasaran RPJMD",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-bapperida-mempawah",
+          "nodes": ["sys-l1-delivery-hilir-epss"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l1-opd-consumes-delivery",
+      "description": "23 OPD menerima hasil siap pakai dan draf bukti EPSS yang mendorong perbaikan tata kelola data di hulu",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-opd-mempawah",
+          "nodes": ["sys-l1-delivery-hilir-epss"]
+        }
+      }
+    }
+  ],
+  "flows": [
+    {
+      "unique-id": "flow-to-be-hilir-ke-hulu",
+      "name": "Alur To-Be Pembuktian Nilai Hilir ke Perbaikan Hulu",
+      "description": "Data terbuka diolah Hub menjadi deck dan dosier untuk pimpinan dan narasumber BPS. Setelah dinilai bermanfaat, OPD terdorong membenahi data hulu untuk bukti EPSS 2026-2027.",
+      "transitions": [
+        {
+          "relationship-unique-id": "rel-l1-sumber-to-hub",
+          "sequence-number": 1,
+          "description": "Hub menarik snapshot makro, sektoral, dan fiskal publik secara deterministik"
+        },
+        {
+          "relationship-unique-id": "rel-l1-hub-to-delivery",
+          "sequence-number": 2,
+          "description": "Hub menyusun deck 1-klik, dosier, dan lembar bahan yang lolos guardrail"
+        },
+        {
+          "relationship-unique-id": "rel-l1-pimpinan-consumes-delivery",
+          "sequence-number": 3,
+          "description": "Pimpinan daerah dan narasumber BPS memakai keluaran di forum rutin dan mencatat reaksi"
+        },
+        {
+          "relationship-unique-id": "rel-l1-opd-consumes-delivery",
+          "sequence-number": 4,
+          "description": "OPD menerima umpan balik mutu dan templat bukti dukung EPSS siap pakai"
+        },
+        {
+          "relationship-unique-id": "rel-l1-opd-publishes-data",
+          "sequence-number": 5,
+          "description": "OPD memperbaiki pemutakhiran dan kualitas data sektoral di hulu"
+        }
+      ]
+    },
+    {
+      "unique-id": "flow-to-be-makro-ke-mikro-enklave",
+      "name": "Alur To-Be Resolusi Ganda Makro ke Intervensi Mikro Aman Privasi",
+      "description": "Setelah fondasi tervalidasi, celah makro dipadukan dengan agregat spasial SE2026 dan DTSEN bebas BNBA dari Enklave BPS agar intervensi terasa secara mikro.",
+      "transitions": [
+        {
+          "relationship-unique-id": "rel-l1-bps-operates-enclave-and-hub",
+          "sequence-number": 1,
+          "description": "BPS menjalankan agregasi SE2026, DTSEN, dan Wilkerstat 2026_1 di dalam Enklave ber-NDA"
+        },
+        {
+          "relationship-unique-id": "rel-l1-enklave-to-hub",
+          "sequence-number": 2,
+          "description": "Hanya agregat per desa atau SLS yang lolos batas sel minimum dikirim ke Hub"
+        },
+        {
+          "relationship-unique-id": "rel-l1-hub-to-delivery",
+          "sequence-number": 3,
+          "description": "Hub menggabungkan agregat mikro dengan indikator makro dan fiskal ke paket aksi OPD"
+        },
+        {
+          "relationship-unique-id": "rel-l1-bapperida-consumes-delivery",
+          "sequence-number": 4,
+          "description": "Bapperida dan OPD memakai peta prioritas desa untuk verifikasi lapangan dan penajaman anggaran"
+        }
+      ]
+    }
+  ],
+  "controls": {
+    "cognitive-budget-layered-calm": {
+      "description": "Pengendalian beban kognitif melalui pemecahan kedalaman CALM L1 (<= 12 node) dan 4 subsistem L2 via detailed-architecture serta ADR 1 halaman.",
+      "requirements": [
+        {
+          "requirement-url": "https://sistem-insight-nasional.local/standards/sdi-compliance-requirement.json",
+          "config": {
+            "legalBasis": "ADR-0001 dan Kebijakan Arsitektur Enterprise EA-08",
+            "principles": [
+              "L1 Context maksimal 12 node",
+              "Setiap subsistem L2 maksimal 12 node",
+              "Setiap perubahan struktur besar tercatat di ADR dan calm timeline"
+            ],
+            "enforcementStatus": "enforced"
+          }
+        }
+      ]
+    },
+    "privacy-enclave-no-bnba": {
+      "description": "Batas keras privasi antara Zona 1 Enklave BPS dan Zona 2 Hub sehingga data BNBA/PII tidak pernah keluar dari enklave maupun masuk ke LLM eksternal.",
+      "requirements": [
+        {
+          "requirement-url": "https://sistem-insight-nasional.local/standards/sdi-compliance-requirement.json",
+          "config": {
+            "legalBasis": "UU No. 16/1997 (Statistik), UU No. 27/2022 (PDP), dan Inpres No. 4/2025 (DTSEN)",
+            "principles": [
+              "Zero BNBA di luar Zona 1",
+              "Supresi sel kecil (Statistical Disclosure Control)",
+              "Verifikasi lapangan tetap dilakukan OPD dan musyawarah desa"
+            ],
+            "enforcementStatus": "planned-to-be"
+          }
+        }
+      ]
+    },
+    "hub-and-spoke-low-cost-delivery": {
+      "description": "Model Hub-and-Spoke Coding Agent agar efisiensi anggaran dijawab dengan produksi berbiaya marginal mendekati nol tanpa membebani 23 OPD non-teknis.",
+      "requirements": [
+        {
+          "requirement-url": "https://sistem-insight-nasional.local/standards/sdi-compliance-requirement.json",
+          "config": {
+            "legalBasis": "Prinsip EA-09 (Sekali Dayung), EA-10, dan Mitigasi RISK-18/RISK-19",
+            "principles": [
+              "Coding Agent dioperasikan BPS dan Prakom/Statistisi Diskominfo",
+              "23 OPD menerima hasil siap pakai pada kegiatan rutin terjadwal",
+              "Konektor generik dibangun on-demand pasca validasi pemakai"
+            ],
+            "enforcementStatus": "planned-to-be"
+          }
+        }
+      ]
+    }
+  }
+}

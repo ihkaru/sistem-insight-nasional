@@ -11,7 +11,7 @@
 - [x] **`PH-0002` `[AGENT]`** Riset awal kerangka hukum SSN/SDI/SPBE/UU PDP serta Perbup Mempawah 70 & 71/2020.
 - [x] **`PH-0003` `[AGENT]`** Probe teknis API `satudata.mempawahkab.go.id`, `data.kalbarprov.go.id`, `jdih.mempawahkab.go.id`, dan portal BPS.
 - [x] **`PH-0004` `[AGENT]`** Bangun struktur folder 6 tingkatan (`docs/references/`) dan `actor-registry.json` berbasis `entity_id` kanonis.
-- [x] **`PH-0005` `[AGENT]`** Tetapkan 8 Prinsip EA, 12 Risiko, model **FINOS CALM As-Is** (`25` pemeran, `36` sistem/aset termasuk `SP2KP`, `SISP`, `INATRADE-OSS`, `harga-api`, `SE2026 FASIH/IPAS`, & `Wilkerstat 2026_1`, `7` flow, `6` kontrol) lulus `calm validate --strict`, plus diagram Mermaid kurasi & SVG `calm docify --export-diagrams svg`.
+- [x] **`PH-0005` `[AGENT]`** Tetapkan 8 Prinsip EA, 12 Risiko, model **FINOS CALM As-Is** (`25` pemeran, `36` sistem/aset termasuk `SP2KP`, `SISP`, `INATRADE-OSS`, `harga-api`, `SE2026 FASIH/IPAS`, & `Wilkerstat 2026_1`, `8` flow, `6` kontrol) lulus `calm validate --strict`, plus diagram Mermaid kurasi & SVG `calm docify --export-diagrams svg`.
 
 ---
 
