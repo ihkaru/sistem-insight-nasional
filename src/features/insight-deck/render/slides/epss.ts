@@ -23,7 +23,7 @@ function column(c: Column): string {
 
 function render(ctx: SlideContext): string {
   const { epss } = ctx.model;
-  const sorted = [...epss.assessments].sort((a, b) => a.evidenceYear - b.evidenceYear);
+  const sorted = [...epss.assessments].sort((a, b) => a.cycleYear - b.cycleYear);
   const first = sorted[0];
   const latest = sorted[sorted.length - 1];
   const cycle = epssLabel(ctx.calendar);
@@ -38,18 +38,18 @@ function render(ctx: SlideContext): string {
   const scoreText = scoreDelta > 0 ? `Skor naik ${formatNumber(scoreDelta, 2)}` : scoreDelta < 0 ? `Skor turun ${formatNumber(Math.abs(scoreDelta), 2)}` : "Skor tetap";
   const columns: Column[] = [
     {
-      label: "Hasil terbaru", tag: "praktisi", title: `${scoreText}, ${rankText}`,
-      text: `Bukti dukung ${first.evidenceYear}: IPS ${formatNumber(first.ips, 2)}, peringkat ${first.rankKalbar} se-Kalbar. Bukti dukung ${latest.evidenceYear}: IPS ${formatNumber(latest.ips, 2)}, peringkat ${latest.rankKalbar}. Sebabnya belum diketahui dan perlu skor kab/kota lain untuk dibaca.`,
+      label: `Hasil final EPSS ${latest.cycleYear}`, tag: "praktisi", title: `${scoreText}, ${rankText}`,
+      text: `EPSS ${first.cycleYear}: IPS ${formatNumber(first.ips, 2)}, peringkat ${first.rankKalbar} se-Kalbar. EPSS ${latest.cycleYear}: IPS ${formatNumber(latest.ips, 2)}, peringkat ${latest.rankKalbar}. Sebab penurunan peringkat belum diketahui dan perlu skor kab/kota lain untuk dibaca.`,
       number: formatNumber(latest.ips, 2),
     },
     {
       label: "Skor arsip tahap pleno", tag: "dokumen-lokal", title: "Terpisah, belum direkonsiliasi",
-      text: `Skor ${formatNumber(epss.archiveStageIps, 3)} berasal dari arsip tahap pleno. Belum direkonsiliasi dengan ${formatNumber(latest.ips, 2)}, jadi keduanya tidak boleh dibandingkan langsung.`,
+      text: `Skor ${formatNumber(epss.archiveStageIps, 3)} berasal dari arsip tahap pleno provinsi EPSS ${latest.cycleYear} sebelum hasil final ${formatNumber(latest.ips, 2)} keluar. Perubahan per indikator belum direkonsiliasi, jadi keduanya tidak boleh dicampur langsung.`,
       number: formatNumber(epss.archiveStageIps, 3),
     },
     {
-      label: `Target ${cycle}`, tag: "dokumen-lokal", title: `Selisih ${formatNumber(toTarget, 2)} dari hasil terbaru`,
-      text: `Target IPS ${formatNumber(epss.targetIps2028, 2)}. Selisihnya ${formatNumber(toTargetArchive, 2)} bila dihitung dari skor arsip. Bukti dukung tahun ${ctx.model.meta.referenceYear} dan ${ctx.model.meta.referenceYear + 1} adalah bagian hulu yang masih bisa dikerjakan.`,
+      label: `Target ${cycle}`, tag: "dokumen-lokal", title: `Selisih ${formatNumber(toTarget, 2)} dari hasil final`,
+      text: `Target IPS ${formatNumber(epss.targetIps2028, 2)}. Selisihnya ${formatNumber(toTargetArchive, 2)} bila dihitung dari skor pleno. Bukti dukung yang dibuat tahun ${ctx.model.meta.referenceYear} dan ${ctx.model.meta.referenceYear + 1} adalah bahan hulu menuju ${cycle}.`,
       number: formatNumber(epss.targetIps2028, 2), accent: true,
     },
   ];

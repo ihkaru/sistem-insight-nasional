@@ -1,6 +1,6 @@
 # Prototipe Deck Insight: Uji Rantai Sebab Lewat Satu Berkas Presentasi
 
-Dokumen ini adalah spesifikasi prototipe web yang langsung terbuka sebagai presentasi. Tujuannya menguji **rantai sebab** yang belum terbukti di [`06-arah-tujuan-dan-penarikan-mundur.md`](06-arah-tujuan-dan-penarikan-mundur.md): bila pimpinan menilai insight masuk akal dan bermanfaat, barulah perbaikan dari hulu (bukti dukung EPSS 2026 dan 2027) dikerjakan lebih agresif.
+Dokumen ini adalah spesifikasi prototipe web yang langsung terbuka sebagai presentasi. Tujuannya menguji **rantai sebab** yang belum terbukti di [`06-arah-tujuan-dan-penarikan-mundur.md`](06-arah-tujuan-dan-penarikan-mundur.md): bila pimpinan menilai insight berbasis data makro, sektoral, dan kerangka mikro masuk akal dan bermanfaat (*sejahtera tidak hanya di angka makro, tapi terasa secara mikro*), barulah perbaikan dari hulu (bukti dukung tahun 2026 dan 2027 untuk **EPSS 2028**) dikerjakan lebih agresif secara *low-cost, high-impact*.
 
 **Label bukti:** `[data publik]` dari BPS WebAPI atau portal Satu Data Mempawah, diambil dan disimpan di repo. `[praktisi]` pernyataan arsitek. `[hipotesis]` dugaan yang belum diuji. Setiap angka di deck dibangkitkan dari [`deck-model.json`](../references/03-kabupaten-kota/61.02-mempawah/snapshot-data/deck-model.json) oleh kode. Tidak ada angka yang diketik tangan.
 
@@ -37,7 +37,7 @@ Fakta yang menonjol saat pengambilan data: **tabel BPS untuk kabupaten tertingga
 1. Satu angka, satu sumber, satu tanggal ambil, tampil di slide yang memuatnya.
 2. **Tidak ada klaim sebab.** Penyebab penurunan atau kenaikan ditampilkan sebagai dua atau lebih bacaan `[hipotesis]` beserta bukti yang diperlukan untuk memilih.
 3. Perubahan terbesar dalam seri diberi penanda "terbesar ke-k dari n perubahan" dan peringatan agar RSE diperiksa lebih dulu. Heuristik ini **bukan** uji signifikansi.
-4. Klaim praktisi (hasil EPSS 2,79 menjadi 2,90, peringkat 1 menjadi 8) diberi label `[praktisi]`. Skor arsip 2,558 ditampilkan terpisah sebagai belum direkonsiliasi.
+4. Klaim praktisi (**EPSS 2024**: IPS `2,79` peringkat 1 se-Kalbar menjadi **EPSS 2026 final**: IPS `2,90` peringkat 8) diberi label `[praktisi]`. Skor arsip tahap pleno provinsi EPSS 2026 (`2,558`) ditampilkan terpisah karena perubahan per indikator belum direkonsiliasi (`PH-0019T`).
 5. Mikrodata tidak pernah masuk deck. Slot mikro berstatus terkunci.
 6. Status target memakai bahasa netral: "memenuhi target 2025", "belum memenuhi", "belum ada data 2025". Warna tidak menjadi satu-satunya pembawa makna.
 

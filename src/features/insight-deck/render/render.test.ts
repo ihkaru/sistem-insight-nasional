@@ -112,6 +112,8 @@ describe("slides", () => {
 
   test("the EPSS slide separates practitioner results, archive score, and target", () => {
     const s = slideById("epss");
+    expect(s).toContain(`EPSS ${model.epss.assessments[0]!.cycleYear}`);
+    expect(s).toContain(`EPSS ${model.epss.assessments[1]!.cycleYear}`);
     expect(s).toContain(formatNumber(model.epss.assessments[0]!.ips, 2));
     expect(s).toContain(formatNumber(model.epss.assessments[1]!.ips, 2));
     expect(s).toContain(formatNumber(model.epss.archiveStageIps, 3));

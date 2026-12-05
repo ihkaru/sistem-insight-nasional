@@ -1,6 +1,8 @@
 # Peta Titik Nyeri Pengguna dan Arah Nilai Repo
 
-Dokumen ini memetakan enam titik nyeri yang disampaikan arsitek repo (BPS Kab. Mempawah), menelusuri akar masalahnya, lalu menetapkan respons repo, urutan prioritas, dan hal yang belum diketahui. Catatan mentah dari lapangan ada di [`pakar-lapangan/2026-12-04-...md`](../references/03-kabupaten-kota/61.02-mempawah/pakar-lapangan/2026-12-04-bps-mempawah-titik-nyeri-pimpinan-dan-pertanggungjawaban-indikator.md).
+Dokumen ini memetakan tujuh titik nyeri yang disampaikan arsitek repo (BPS Kab. Mempawah), menelusuri akar masalahnya, lalu menetapkan respons repo, urutan prioritas, dan hal yang belum diketahui. Catatan mentah dari lapangan ada di [`pakar-lapangan/2026-12-04-...md`](../references/03-kabupaten-kota/61.02-mempawah/pakar-lapangan/2026-12-04-bps-mempawah-titik-nyeri-pimpinan-dan-pertanggungjawaban-indikator.md).
+
+**Penggerak bersama (*shared unifier*, `[praktisi]`):** di balik seluruh titik nyeri ini, hal yang menyatukan alam bawah sadar OPD, Kepala Dinas, Bupati, dan Kepala BPS adalah keinginan membawa Mempawah lebih sejahtera—**tidak hanya tergambar di angka makro, tetapi benar-benar dirasakan secara mikro**. Framing pembinaan sebab itu bergerak dari *"menagih bukti EPSS"* menjadi *"membantu memastikan program dan anggaran terbatas terasa dampaknya di warga"*, dengan EPSS sebagai hasil ikutannya.
 
 **Label bukti** yang dipakai: `[teks]` = dikutip dari teks arsip dan dicek otomatis; `[praktisi]` = klaim lapangan; `[sekunder]` = sumber web yang ringkasannya dibaca tetapi halaman penuhnya tidak diverifikasi mesin; `[hipotesis]` = penilaian penyusun yang belum diuji.
 
@@ -14,6 +16,7 @@ Dokumen ini memetakan enam titik nyeri yang disampaikan arsitek repo (BPS Kab. M
 | P4 | Karya besar bermula dari kemauan pimpinan, paling berhasil secara informal | Keputusan kolaborasi diambil oleh orang, bukan oleh sistem | Lembar bahan satu halaman sebagai bahan obrolan, langkah HUMAN eksplisit | `PH-0019Q` |
 | P5 | Arah: penjelasan atau aliran uang | Dua tujuan memakai fondasi data yang sama, tetapi tuas keputusannya berbeda | Kerangka tiga jalur (bagian 7) | Keputusan arsitek dan pimpinan |
 | P6 | Jawaban harus siap kurang dari 12 jam | Tidak ada paket jawaban yang disiapkan sebelum ditanya | Protokol 12 jam, kartu angka hafalan | `PH-0041D` |
+| P7 | Efisiensi memotong anggaran kegiatan hingga tunjangan; OPD butuh *low-cost high-impact* & penilaian target yang adil; mayoritas OPD belum tahu Coding Agent | Target RPJMD kaku meski ruang fiskal menyempit; kesenjangan literasi alat bantu berbiaya nol | Sandingkan konteks fiskal (DJPK/BPKAD) secara deskriptif vs target RPJMD; jalankan pola ***Hub-and-Spoke* Coding Agent** (BPS + Prakom/Statistisi Diskominfo sebagai mesin, 23 OPD terima hasil jadi) | `PH-0013D`, `PH-0019Y`, `PH-0019Z` |
 
 ## 2. P1: Apakah ini hanya efek dari monitoring yang terlambat?
 
@@ -75,6 +78,18 @@ Dua kelas pertanyaan yang berbeda:
 2. **Pertanyaan tak terduga**: dijawab dengan protokol bertingkat. Rinciannya di [`protokol-12-jam.md`](../references/03-kabupaten-kota/61.02-mempawah/respons-cepat/protokol-12-jam.md). Latihan simulasi dijadwalkan sebagai `PH-0041D`.
 
 Pertanyaan pengaruh investasi masuk kelas kedua. Jawaban 12 jam hanya boleh berupa gambaran deskriptif dan klaim sebab tetap dilarang tanpa rancangan kausal (`RISK-07`).
+
+## 6B. P7: Tekanan Efisiensi Anggaran dan Coding Agent sebagai *Enabler*
+
+Akar masalah `[praktisi + dokumen-lokal]`:
+- Pemotongan anggaran kegiatan hingga tunjangan pegawai menekan moril dan kapasitas eksekusi OPD (arsip `2026-profil-lokus-dan-perbaikan-epss-mempawah.md` bahkan mencatat efisiensi `Inpres 1/2025` pernah membuat bukti rapat Forum SDI digantikan surat alasan efisiensi).
+- OPD membutuhkan dua hal secara bersamaan: (1) konteks objektif saat target RPJMD sulit dicapai tanpa dana, dan (2) cara kerja **benar-benar *low-cost, high-impact*** agar sisa anggaran tidak salah sasaran.
+- **Coding Agent** mampu menjadi bahan bakar utama *low-cost, high-impact* (audit ribuan berkas, membangkitkan deck 1-klik, dan menyusun draf dokumen EPSS/SDI dalam hitungan menit dengan biaya marginal nyaris nol), tetapi mayoritas OPD belum mengenalnya—kecuali **Diskominfo** yang memiliki fungsional **Pranata Komputer (Prakom)** dan **Statistisi**.
+
+Respons repo (`RISK-19`):
+1. **Konteks fiskal berdampingan dengan target RPJMD (`PH-0013D`, `PH-0035B`):** tarik data publik APBD/TKDD DJPK Kemenkeu agar tren kapasitas fiskal terbaca berdampingan dengan lintasan target RPJMD secara deskriptif (tanpa klaim sebab palsu, `RISK-07`) dan menjadi bahan argumen adil di forum Renja/RKPD serta BPKAD (Lokus Emas 2028).
+2. **Model *Hub-and-Spoke* Coding Agent (`PH-0019Y`):** jangan paksa 23 OPD non-teknis belajar terminal atau Coding Agent. Jadikan **BPS Mempawah bersama Prakom & Statistisi Diskominfo** sebagai *Hub* yang mengoperasikan Coding Agent secara aman (`EA-02`, nol BNBA/PII masuk ke LLM eksternal), sementara 23 OPD (*Spoke*) cukup menerima hasil jadi yang langsung meringankan pekerjaan mereka.
+3. **Pembuktian cepat *low-cost high-impact* (`PH-0019Z`):** bangkitkan draf siap koreksi (`<= 1` jam review) bagi 5 indikator EPSS non-analitik (termasuk Rencana Aksi SDI 2027–2029 yang tenggatnya 31 Des 2026) sebagai bukti nyata manfaat Coding Agent sebelum menuntut perubahan proses yang lebih berat.
 
 ## 7. P5: Penjelasan atau aliran uang? Kerangka tiga jalur
 

@@ -26,6 +26,7 @@ Dokumen ini mengidentifikasi risiko-risiko strategis, hukum, metodologis, teknis
 | `RISK-16` | Etika / Privasi | Pra-cek desil menimbulkan kesalahan inklusi atau eksklusi, atau membocorkan data rumah tangga | Tinggi | Sedang | `[HYBRID]` Hanya agregat di enklave, batas sel minimum, status sementara sampai cek lapangan |
 | `RISK-17` | Adopsi / Tata Kelola | OPD takut merilis data yang sulit dijelaskan sehingga umpan balik publik tidak pernah terbentuk | Sedang | Tinggi | `[HYBRID]` Gerbang kesiapan rilis: kartu data, label keandalan, jawaban pertanyaan sulit |
 | `RISK-18` | Sponsor / Politik | Inisiatif bergantung pada satu sponsor pimpinan atau tidak punya sponsor sama sekali | Tinggi | Sedang | `[HUMAN]` Peta sponsor menurut peran, lembar bahan untuk obrolan informal, catatan reaksi |
+| `RISK-19` | Fiskal / Adopsi Teknis | Tekanan efisiensi (pemotongan kegiatan hingga tunjangan) vs target RPJMD kaku memicu demoralisasi OPD; memaksa 23 OPD non-teknis memakai Coding Agent berisiko ditolak | Tinggi | Tinggi | `[HYBRID]` Konteks fiskal deskriptif (DJPK/BPKAD) + pola *Hub-and-Spoke* Coding Agent (BPS & Prakom/Statistisi Diskominfo) |
 
 ---
 
@@ -83,7 +84,7 @@ Dokumen ini mengidentifikasi risiko-risiko strategis, hukum, metodologis, teknis
   - *Mitigasi:* Sebelum menyusun kode analitik, lakukan *co-design* pertanyaan keputusan nyata bersama Kepala OPD/Bapperida/Bupati (terkait target RPJMD/RKPD/DPA) dan sajikan bukti angka + sumber + opsi intervensi terukur.
 
 - **`RISK-12` — Dampak Terhadap EPSS & Pembinaan 2027 Tidak Terukur:**
-  - *Mitigasi:* Kunci metrik baseline (skor arsip `IPS 2026 = 2,558`, hasil terbaru menurut praktisi `2,90` dan peringkat 8, rekonsiliasi di `PH-0019T`, `10 indikator Nilai 1`, `TPSS TW III = 67,71%`, `426 dataset CKAN`) sejak hari pertama sehingga setiap kemajuan pada 2027–2028 (menuju `IPS >= 3,970` & `TPSS >= 99,09`) dapat diaudit secara kuantitatif.
+  - *Mitigasi:* Kunci metrik baseline (EPSS 2024 `2,79` peringkat 1, hasil final EPSS 2026 menurut praktisi `2,90` peringkat 8, skor tahap pleno arsip `2,558` dengan `10 indikator Nilai 1` direkonsiliasi di `PH-0019T`, `TPSS TW III = 67,71%`, `426 dataset CKAN`) sejak hari pertama sehingga setiap kemajuan pada bukti dukung 2026–2027 menuju EPSS 2028 (`IPS >= 3,970` & perbaikan peringkat, `TPSS >= 99,09`) dapat diaudit secara kuantitatif.
 
 ### 6. Risiko Siklus Kerja & Beban Tambahan
 
@@ -112,3 +113,6 @@ Dokumen ini mengidentifikasi risiko-risiko strategis, hukum, metodologis, teknis
 - **`RISK-18` — Tanpa Sponsor atau Satu Sponsor (*Sponsor Dependency*):**
   - *Skenario:* Kolaborasi lintas kantor hanya terjadi bila pimpinan menginginkannya. Bila sponsor pindah atau tidak ada, inisiatif berhenti.
   - *Mitigasi:* Peta sponsor menurut peran, lembar bahan satu halaman untuk obrolan informal, dan catatan reaksi yang dikumpulkan manusia (`PH-0019Q`). Tidak diotomasi: percakapan informal tidak digantikan sistem.
+- **`RISK-19` — Tekanan Efisiensi Fiskal & Kesenjangan Literasi Coding Agent:**
+  - *Skenario:* Efisiensi anggaran yang memotong kegiatan hingga tunjangan membuat OPD tertekan bila target RPJMD dinilai tanpa melihat kapasitas dana (dan bahkan sempat membuat bukti rapat Forum SDI digantikan surat alasan efisiensi Inpres 1/2025). Sementara itu, memaksa 23 OPD non-teknis belajar Coding Agent akan menimbulkan penolakan, namun membiarkan Coding Agent hanya dijalankan satu orang di BPS memperparah ketergantungan tunggal (`RISK-18`).
+  - *Mitigasi:* (a) Sandingkan data kapasitas fiskal (DJPK Kemenkeu & BPKAD, `PH-0013D`) secara deskriptif berdampingan dengan lintasan target RPJMD tanpa klaim sebab palsu (`RISK-07`), agar fokus diarahkan ke program *low-cost, high-impact*; (b) Terapkan model ***Hub-and-Spoke* Coding Agent** (`PH-0019Y`): BPS bersama fungsional **Prakom & Statistisi Diskominfo** mengoperasikan Coding Agent sebagai dapur produksi aman (`EA-02`, nol BNBA/PII), sedangkan 23 OPD cukup menerima hasil siap pakai yang menghemat jam kerja.

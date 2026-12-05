@@ -958,17 +958,17 @@
   ],
   "freshnessBatchWarning": true,
   "epss": {
-    "description": "Hasil EPSS Pemda Mempawah menurut pernyataan arsitek (klaim praktisi, belum ada dokumen resmi yang diarsipkan). evidenceYear adalah tahun bukti dukung yang dinilai. Dipakai oleh deck prototipe. Ganti dengan dokumen resmi bila sudah ada (PH-0019T).",
+    "description": "Hasil EPSS Pemda Mempawah menurut pernyataan arsitek (klaim praktisi, belum ada dokumen resmi yang diarsipkan). cycleYear adalah tahun siklus penilaian EPSS (EPSS 2024 dan EPSS 2026 final yang nilainya sudah keluar); persiapan EPSS 2028 memakai bukti dukung tahun 2026 dan 2027. Dipakai oleh deck prototipe. Ganti dengan dokumen resmi bila sudah ada (PH-0019T).",
     "verification": "praktisi",
     "source": "Pernyataan arsitek sistem BPS Mempawah, 2026-12-05",
     "assessments": [
       {
-        "evidenceYear": 2023,
+        "cycleYear": 2024,
         "ips": 2.79,
         "rankKalbar": 1
       },
       {
-        "evidenceYear": 2024,
+        "cycleYear": 2026,
         "ips": 2.9,
         "rankKalbar": 8
       }

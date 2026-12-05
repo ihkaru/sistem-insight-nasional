@@ -50,7 +50,7 @@ Rincian aset & skema mikro: [`aset-mikro-se2026-dan-dtsen-mempawah.md`](docs/ref
 
 Sebelum menulis kode konektor maupun agen analitik, repositori ini memetakan **tiga fondasi arsitektur utama** terlebih dahulu:
 1. **Prinsip Arsitektur Enterprise (`EA-01` s.d. `EA-10`):** [`docs/architecture/01-enterprise-architecture-principles.md`](docs/architecture/01-enterprise-architecture-principles.md) — selaras dengan TOGAF ADM, UN Fundamental Principles of Official Statistics, SPBE, UU SDI, UU PDP, dan Perbup Mempawah.
-2. **Register Risiko Tingkat Tinggi & Mitigasi (`RISK-01` s.d. `RISK-18`):** [`docs/architecture/02-high-level-risks-and-mitigations.md`](docs/architecture/02-high-level-risks-and-mitigations.md) — mitigasi kelelahan multi-portal OPD (Bank Oneda vs SIPD e-Walidata vs INDAH/ROMANTIK/SPESIAL), perubahan UU SDI & RUU Statistik, pelindungan data pribadi (UU PDP / DTSEN), halusinasi AI (RSE/DEFF), hingga adopsi kebijakan.
+2. **Register Risiko Tingkat Tinggi & Mitigasi (`RISK-01` s.d. `RISK-19`):** [`docs/architecture/02-high-level-risks-and-mitigations.md`](docs/architecture/02-high-level-risks-and-mitigations.md) — mitigasi kelelahan multi-portal OPD (Bank Oneda vs SIPD e-Walidata vs INDAH/ROMANTIK/SPESIAL), perubahan UU SDI & RUU Statistik, pelindungan data pribadi (UU PDP / DTSEN), halusinasi AI (RSE/DEFF), tekanan efisiensi anggaran & literasi Coding Agent (*Hub-and-Spoke*), hingga adopsi kebijakan.
 3. **Model Arsitektur As-Is Lengkap (FINOS CALM v1.3):** [`architecture/as-is/ssn-sdi-mempawah-as-is.architecture.json`](architecture/as-is/ssn-sdi-mempawah-as-is.architecture.json) — memodelkan 25 pemeran (termasuk BIG, Kemenkeu, Kemendagri, Kemendes, Kemendag, Bapanas, BI/TPID, Kecamatan Walidata Pendukung, Bupati, DPRD, Inspektorat, 23 OPD, 67 Desa/Kelurahan), 36 sistem/aset data (WebAPI BPS, INDAH, ROMANTIK v3, SPESIAL, SIMBATIK EPSS, DTSEN, SIPD-RI e-Walidata, Prodeskel/SDGs Desa, JIGN, SIKD, `data.go.id`, `data.kalbarprov.go.id`, Bank Oneda CKAN, JDIH, SP2KP, SISP, INATRADE-OSS, SIPD perencanaan, layanan TPID `harga-api`, SE2026 FASIH/IPAS, Wilkerstat `2026_1`), 7 alur proses bisnis, dan 6 kontrol kepatuhan.
 4. **Visualisasi Arsitektur As-Is (GitHub Mermaid & CALM Docify):** [`docs/architecture/03-as-is-visual-diagrams.md`](docs/architecture/03-as-is-visual-diagrams.md) (dapat langsung dirender di GitHub) serta keluaran Docusaurus otomatis [`docs/architecture/as-is-generated/docs/index.md`](docs/architecture/as-is-generated/docs/index.md).
 
@@ -87,7 +87,7 @@ sistem-insight-nasional/
     │   ├── 02-high-level-risks-and-mitigations.md
     │   ├── 03-as-is-visual-diagrams.md # Visualisasi Mermaid As-Is render langsung di GitHub
     │   ├── 04-penjagaan-deterministik.md # Guard mana yang menahan commit, mana yang terjadwal
-    │   ├── 05-peta-titik-nyeri-dan-arah-nilai.md # Enam titik nyeri pengguna, kerangka tiga jalur
+    │   ├── 05-peta-titik-nyeri-dan-arah-nilai.md # Tujuh titik nyeri (termasuk efisiensi & Coding Agent Hub-and-Spoke)
     │   ├── 06-arah-tujuan-dan-penarikan-mundur.md # Penilaian arah, langkah mundur dari tujuan ke As-Is
     │   ├── 07-prototipe-deck-insight.md # Spesifikasi prototipe deck untuk menguji rantai sebab
     │   └── as-is-generated/           # Dokumentasi & 135 diagram SVG hasil `calm docify`

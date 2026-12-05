@@ -1,7 +1,7 @@
 # Arah Tujuan dan Penarikan Mundur (*Backcasting*) ke Kondisi As-Is
 
 > [!IMPORTANT]
-> **Pembaruan 2026-12-05.** Penyusun menyatakan hasil EPSS terbaru: IPS 2,79 menjadi **2,90**, peringkat 1 menjadi **8** `[praktisi]`. Angka 2,558 dan 10 indikator bernilai 1 di dokumen ini berasal dari arsip tahap pleno dan belum direkonsiliasi. Bagian 3.2c dihitung ulang dengan 2,90. Kesimpulan berubah: celah ke 3,970 menjadi sekitar 1,07, bukan 1,41. Rencana menguji rantai sebab lewat prototipe ada di [`07-prototipe-deck-insight.md`](07-prototipe-deck-insight.md).
+> **Pembaruan 2026-12-05.** Penyusun mengonfirmasi nilai final **EPSS 2026 sudah keluar**: pada **EPSS 2024** Mempawah meraih IPS **2,79** (peringkat **1** se-Kalbar), lalu pada **EPSS 2026** IPS naik menjadi **2,90** tetapi peringkat turun ke **8** `[praktisi]`. Angka `2,558` dan daftar 10 indikator bernilai 1 di dokumen ini berasal dari arsip tahap pleno provinsi EPSS 2026 sebelum hasil final keluar dan belum direkonsiliasi per indikator (`PH-0019T`). Bagian 3.2c dihitung ulang dengan `2,90` (celah ke `3,970` sekitar `1,07`, bukan `1,41`). Persiapan **EPSS 2028** bertumpu pada **bukti dukung tahun 2026 dan 2027** (lokus prioritas: **BPKAD** & **DPMPTSP-UKM**). Rencana menguji rantai sebab lewat prototipe deck 1-klik (*hilir dulu, lalu tarik perbaikan hulu*) ada di [`07-prototipe-deck-insight.md`](07-prototipe-deck-insight.md).
 
 Dokumen ini menjawab dua pertanyaan arsitek (BPS Mempawah, koordinator pembinaan statistik sektoral bagi 23 OPD): **apakah tujuan dan metode repo ini arah yang benar**, dan **langkah apa yang harus benar, mundur dari tujuan sampai kondisi hari ini**.
 
@@ -32,7 +32,7 @@ Stunting dan TPT dipilih sebagai jembatan ke pembinaan: Dinkes-PPKB dan Disperin
 ## 3. Apakah Tujuan Ini Arah yang Benar?
 
 ### 3.1 Yang sudah tepat
-- **Berpijak pada mandat dan ukuran resmi.** Pembinaan 23 OPD adalah tugas Anda, hasil terbaru IPS 2,90 (peringkat 8, sebelumnya 2,79 dan peringkat 1) `[praktisi]`, skor arsip 2,558, dan target 2028 = 3,970 (Sangat Baik) `[dokumen-lokal]`.
+- **Berpijak pada mandat, ukuran resmi, dan dorongan bersama.** Pembinaan 23 OPD adalah tugas Anda; EPSS 2024 = `2,79` (peringkat 1), hasil final EPSS 2026 = `2,90` (peringkat 8) `[praktisi]`, skor pleno arsip `2,558`, dan target EPSS 2028 = `3,970` (Sangat Baik, bukti dukung 2026–2027) `[dokumen-lokal]`. Di luar kepatuhan EPSS, penggerak batin bersama OPD, Kepala Dinas, Bupati, dan Kepala BPS adalah membawa Mempawah lebih sejahtera—tidak hanya di angka makro, tetapi terasa secara mikro `[praktisi]`.
 - **Titik nyeri nyata.** Tuntutan penjelasan indikator punya dasar hukum rutin (PP 13/2019 Pasal 16, 31, 32 `[teks]`), dan pengalaman Anda sejalan dengan itu `[praktisi]`.
 - **Biaya rendah by design.** Menunggangi kegiatan wajib berjadwal (`EA-09`) adalah cara terkuat agar tidak menambah beban OPD.
 - **Kejujuran epistemik terjaga.** Klaim berlabel, guard memeriksa kutipan dan angka, hipotesis dipisahkan dari fakta.
@@ -71,7 +71,7 @@ Artinya, bila asumsi kasar ini mendekati kenyataan, memperbaiki 10 indikator ter
 
 **f. Skala mikro (`SE2026`/`DTSEN`) harus menunggu bukti.** Itu tahap sesudah fondasi terbukti dipakai. Gerbang naiknya: bagian 6, asumsi A1 sampai A3 lolos.
 
-**g. Ketergantungan pada satu orang.** Arsitek, koordinator pembinaan, dan pemilik repo adalah orang yang sama. Itu risiko kontinuitas (`RISK-18`). Mitigasi termurah: dosier, protokol, dan peta sponsor ditulis sehingga orang kedua bisa memakainya.
+**g. Ketergantungan pada satu orang & kesenjangan literasi Coding Agent.** Arsitek, koordinator pembinaan, dan pemilik repo adalah orang yang sama (`RISK-18`), sementara mayoritas OPD belum mengenal Coding Agent (`RISK-19`). Mitigasi termurah sekaligus *enabler* utama di era efisiensi: (1) dosier, protokol, dan peta sponsor ditulis agar orang kedua dapat memakainya; dan (2) jalankan pola ***Hub-and-Spoke* Coding Agent** bersama fungsional **Prakom & Statistisi Diskominfo** (`PH-0019Y`) sebagai co-operator dapur produksi aman, sementara 23 OPD non-teknis cukup menerima hasil jadi *low-cost, high-impact*.
 
 ### 3.3 Apakah metode tepat?
 
@@ -100,14 +100,14 @@ Setiap baris menyatakan **apa yang harus sudah benar** sebelum langkah berikutny
 
 | Langkah | Kondisi yang harus benar | Prasyarat dari langkah sebelumnya | Jangkar waktu | Status hari ini | Item roadmap |
 |---|---|---|---|---|---|
-| **M6** Penilaian EPSS 2028 | IPS ≥ 3,970. Bukti dukung 38 indikator siap, dua Lokus Emas (BPKAD, DPMPTSPKUKM) lengkap | Seluruh 10 indikator kritis ≥ 3 dan indikator lain naik rata-rata sesuai 3.2c | Siklus EPSS 2028 `[dokumen-lokal]`. Pleno Sept 2028 `[hipotesis]` (pola pleno Sept 2026) | IPS 2,558 | `PH-0052` dan seterusnya |
-| **M5** Pembinaan 2027 berjalan | Empat sesi pembinaan memakai scorecard OPD dan templat dokumen. Lokus Emas didampingi | Gerbang rilis dan scorecard ada, templat lima dokumen siap | Semester 1 dan 2 2027 | Surat Sekda pembinaan ada `[dokumen-lokal]`, scorecard belum | `PH-0036C`, `PH-0052` |
-| **M4** Jendela Jan sampai Mar 2027 terpakai | Dosier gelombang pertama terisi dan dipakai di Renja, LAKIP SKPD, dan LKPJ. Lembar TPID dibahas di rapat berjalan | Dosier terisi, jadwal lokal terverifikasi, sponsor mau membawa | Surat edaran Renja dan Musrenbang kecamatan 14 Feb, LAKIP SKPD 28 Feb, Musrenbang kab 28 Mar, LKPJ dan LPPD 31 Mar 2027 `[teks]` | 0 dosier terisi | `PH-0019G`, `PH-0019P`, `PH-0035B` |
-| **M3** Persiapan akhir 2026 sampai Jan 2027 | Draf Rencana Aksi SDI 2027–2029 diajukan. Rumus IPS diketahui. Sponsor dipetakan dan dicoba. Satu latihan 12 jam selesai | Konfigurasi dan konten dosier siap, asumsi diuji | Rencana Aksi SDI 2024–2026 berakhir 31 Des 2026 `[dokumen-lokal]`. Penetapan Data Prioritas pusat 31 Jan 2027 `[teks]` | Dosier berstatus kerangka. Penerus Rencana Aksi belum ada | `PH-0019G`, `PH-0019Q`, `PH-0019R`, `PH-0041D` |
+| **M6** Penilaian EPSS 2028 | IPS ≥ 3,970 dan peringkat Kalbar naik. Bukti dukung 2026–2027 untuk 38 indikator siap, dua Lokus Emas (BPKAD, DPMPTSPKUKM) lengkap | Seluruh indikator kritis (sesuai rekonsiliasi hasil final EPSS 2026) ≥ 3 dan indikator lain naik rata-rata sesuai 3.2c | Siklus EPSS 2028 `[dokumen-lokal]` (bukti dukung 2026–2027 `[praktisi]`). Pleno Sept 2028 `[hipotesis]` | EPSS 2026 final `2,90`, peringkat 8 `[praktisi]` (pleno arsip `2,558`) | `PH-0052` dan seterusnya |
+| **M5** Pembinaan 2027 berjalan | Empat sesi pembinaan memakai scorecard OPD, narasi *Makro → Mikro*, dan templat dokumen. Lokus Emas didampingi; bukti dukung 2027 terkunci | Deck terbukti bermanfaat (`PH-0019V`), gerbang rilis dan scorecard ada, *Hub-and-Spoke* Diskominfo jalan | Semester 1 dan 2 2027 | Surat Sekda pembinaan ada `[dokumen-lokal]`, scorecard belum | `PH-0036C`, `PH-0052`, `PH-0019Y` |
+| **M4** Jendela Jan sampai Mar 2027 terpakai | Dosier gelombang pertama terisi dan dipakai di Renja, LAKIP SKPD, dan LKPJ. Lembar TPID dibahas di rapat berjalan. Konteks fiskal DJPK terbaca | Dosier terisi, jadwal lokal terverifikasi, sponsor mau membawa | Surat edaran Renja dan Musrenbang kecamatan 14 Feb, LAKIP SKPD 28 Feb, Musrenbang kab 28 Mar, LKPJ dan LPPD 31 Mar 2027 `[teks]` | 0 dosier terisi | `PH-0013D`, `PH-0019G`, `PH-0019P`, `PH-0035B` |
+| **M3** Akhir 2026 sampai Jan 2027 (kunci bukti 2026 & uji hilir) | Prototipe deck diuji ke Kepala BPS/narasumber (`PH-0019V`). Draf Rencana Aksi SDI 2027–2029 & paket 5 dokumen EPSS siap (`PH-0019Z`). Obrolan Prakom/Statistisi Diskominfo berjalan (`PH-0019Y`). Arsip hasil final EPSS 2026 & rumus IPS diperoleh | Deck sudah dibetulkan (EPSS 2024 vs 2026), peta sponsor siap | **Batas tahun bukti dukung 2026 & berakhirnya Rencana Aksi SDI 2024–2026: 31 Des 2026** `[dokumen-lokal]`. Penetapan Data Prioritas pusat 31 Jan 2027 `[teks]` | Prototipe deck jadi; belum diuji pemakai. Penerus Rencana Aksi belum ada | `PH-0019G`, `PH-0019Q`, `PH-0019R`, `PH-0019T`, `PH-0019V`, `PH-0019Y`, `PH-0019Z`, `PH-0041D` |
 | **M2** Minggu ini | Keputusan jalur dikunci, dosier prioritas ditandai, peta sponsor draf, asumsi dan ambang gagal ditulis | Kondisi hari ini | Hari ini 2026-12-05 | **Selesai oleh dokumen ini** | `PH-0019S` |
 | **M1** As-Is | CALM As-Is, 26 dosier kerangka, kalender 41 peristiwa, 4 slice, 21 guard, prototipe deck, 0 pemakai tercatat | | | Diverifikasi guard | |
 
-**Jalur kritis:** M2 → M3 → M4. Rencana Aksi SDI 2027–2029 adalah tenggat terdekat yang keras (26 hari dari hari ini) dan sekaligus bukti indikator EPSS `50301`.
+**Jalur kritis:** M2 → M3 → M4. Batas **31 Desember 2026** (26 hari dari hari ini) adalah tenggat ganda yang keras: berakhirnya Rencana Aksi SDI 2024–2026 (`50301`) sekaligus batas penguncian bukti dukung tahun pertama (**2026**) untuk EPSS 2028. Uji deck pada pemakai awal (`PH-0019V`) adalah syarat pembuka agar dorongan perbaikan hulu di 2027 punya legitimasi.
 
 ## 6. Asumsi Kritis, Cara Uji, dan Batas Berhenti
 

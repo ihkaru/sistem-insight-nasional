@@ -21,7 +21,8 @@
 | Ketenagakerjaan (TPT) | Kepala Disperindagnaker | Pengampu bersama TPT dan lokus EPSS 2026 | Dosier TPT dan bukti kompilasi data pencari kerja | Pembinaan statistik sektoral | Belum diuji |
 | Kemiskinan dan sasaran desil | Kepala Dinsospppapmpemdes. Kepala Bapperida | Pengampu bersama indikator kemiskinan, pengguna syarat desil | Dosier kemiskinan (tanpa data rumah tangga) | Forum perencanaan bantuan, Renja | Belum diuji |
 | Keterbukaan data dan kesiapan rilis | Kepala Diskominfo (Walidata). Sekretaris Daerah (penandatangan surat pembinaan SDI) | Tata kelola Satu Data, surat bimbingan 2024 | Gerbang kesiapan rilis (bila sudah ada), Rencana Aksi SDI | Forum Satu Data | Belum diuji |
-| Lokus Emas 2028 | Kepala BPKAD. Kepala DPMPTSPKUKM | Dua lokus EPSS 2028 | Kerangka bukti dan metadata dataset lokus | Pembinaan statistik sektoral 2027 | Belum diuji |
+| Ko-adopsi Coding Agent (*Hub-and-Spoke*) | Pranata Komputer (Prakom) & Statistisi Diskominfo (Walidata) | Sudah memiliki jabatan fungsional teknis, butuh produksi cepat berbiaya nyaris nol untuk 23 OPD dan *quality gate* `40103` | Demo *live* prototipe deck, *playbook* aman Coding Agent (nol PII/BNBA), draf Rencana Aksi SDI 2027–2029 | Koordinasi Walidata, Forum Satu Data (`PH-0019Y`) | Belum diuji |
+| Lokus Emas 2028 & konteks efisiensi fiskal | Kepala BPKAD. Kepala DPMPTSPKUKM. Kepala Bapperida | Dua lokus EPSS 2028 sekaligus urat nadi aliran uang & usaha mikro; butuh bukti objektif kapasitas fiskal vs target RPJMD dan cara *low-cost high-impact* | Prototipe deck 1-klik (slide BPKAD & DPMPTSP-UKM), perbandingan data fiskal DJPK vs target, draf bukti dukung 2026–2027 | Pembinaan statistik sektoral, Forum PD/Renja | Belum diuji |
 
 Kolom pengampu bersumber dari Tabel 3.3 RPJMD [`rpjmd-2025-2029-target-indikator-kem-ppkf.md`](../regulasi/rpjmd-2025-2029-target-indikator-kem-ppkf.md). Selebihnya dugaan.
 

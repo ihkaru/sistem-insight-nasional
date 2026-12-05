@@ -3,7 +3,7 @@
 **Rentang Waktu Estimasi:** Bulan 2–5 (`2027 Q1 – Q2`)  
 Prasyarat desain final: `SG-01` (`PH-0020`). Namun seluruh blok bertanda **`[AGENT - Cepat]`** pada kode/kontrak independen dapat mulai dibangun paralel tanpa harus menunggu berkas manual yang masih tertunda.
 
-> **Aturan prioritas (`EA-09`):** urutan slice mengikuti kebutuhan MVI yang sudah divalidasi pada `PH-0019G` dan tenggat siklus rutin (peta kegiatan rutin). Slice yang belum punya konsumen bertenggat ditunda, bukan dibangun demi kelengkapan arsitektur.
+> **Aturan prioritas (`EA-09`, *Hilir → Hulu* & *On-Demand*):** urutan slice mengikuti bukti penerimaan dari uji deck (`PH-0019V`) dan MVI (`PH-0019G`) serta tenggat siklus rutin. Slice konektor generik pada **Wave 2B (`PH-0024`–`PH-0032`) ditunda (*on-demand*)** dan hanya dipatenkan menjadi modul permanen jika dibutuhkan berulang oleh minimal dua keluaran nyata (seperti dibuktikan `insight-deck` `PH-0019U` yang langsung memberi nilai tanpa menunggu 9 konektor generik). Slice tanpa pemakai bernama (peran) dan tanggal pakai ditunda, bukan dibangun demi kelengkapan arsitektur.
 
 ---
 
@@ -17,7 +17,7 @@ Prasyarat desain final: `SG-01` (`PH-0020`). Namun seluruh blok bertanda **`[AGE
 
 ---
 
-## Wave 2B: Lapisan Interoperabilitas Data (*Vertical Slice Architecture*)
+## Wave 2B: Lapisan Interoperabilitas Data (*Vertical Slice Architecture* — *On-Demand* Pasca-Validasi `PH-0019V`/`PH-0019G`)
 
 - [ ] **`PH-0024` `[AGENT - Cepat]`** Siapkan kerangka kode VSA di `src/features/`, boundary linter deterministik (melarang impor lintas-slice), dan test harness paralel (`bun test`).
 - [ ] **`PH-0025` `[AGENT - Cepat]`** Bangun slice `ckan-mempawah-connector`: klien CKAN Action API (`satudata.mempawahkab.go.id`) dengan caching metadata, deteksi perubahan per resource, dan normalisasi bug `package_count=0`.
@@ -36,11 +36,11 @@ Prasyarat desain final: `SG-01` (`PH-0020`). Namun seluruh blok bertanda **`[AGE
 - [ ] **`PH-0033` `[AGENT - Cepat]`** Bangun slice `expert-context-resolver`: pengindeks otomatis `docs/references/` + `pakar-lapangan/` (`expert-context.schema.json`) yang mengikat konteks pakar & regulasi sebelum kueri analitik dijalankan.
 - [ ] **`PH-0034` `[AGENT - Cepat]`** Bangun slice `statistical-guardrails` + ***Golden Eval Suite***: penegak deterministik aturan **`RSE <= 25%` / `25–50%` / `>50% NA`**, batas **`CI`**, larangan agregasi lintas definisi, peringatan *break-in-series*, serta blokir klaim kausal tanpa desain kausal.
 - [ ] **`PH-0035` `[AGENT - Cepat]`** Bangun slice `insight-synthesizer`: generator **Paket Insight Actionable** terstruktur (temuan + selisih vs target RPJMD 2025–2029, bukti tabel/angka ber-citation, catatan RSE/keterbatasan, dan rekomendasi aksi OPD/Bupati).
-- [ ] **`PH-0035B` `[AGENT - Cepat]`** Bangun slice `target-trajectory-tracker`: untuk tiap indikator RPJMD, hitung selisih nilai terakhir terhadap target tahun berjalan dan kenaikan per tahun yang dibutuhkan hingga 2029/2030. Hanya deskriptif, tanpa klaim sebab (`RISK-07`, `RISK-15`). **Tunggangan:** LKPJ/EPPD dan rapat evaluasi RPJMD.
+- [ ] **`PH-0035B` `[AGENT - Cepat]`** Bangun slice `target-trajectory-tracker`: untuk tiap indikator RPJMD, hitung selisih nilai terakhir terhadap target tahun berjalan, kenaikan per tahun yang dibutuhkan hingga 2029/2030, dan sandingkan secara deskriptif dengan tren kapasitas fiskal (`PH-0013D`, `P7` efisiensi anggaran). Hanya deskriptif, tanpa klaim sebab (`RISK-07`, `RISK-15`, `RISK-19`). **Tunggangan:** LKPJ/EPPD dan rapat evaluasi RPJMD.
 - [ ] **`PH-0036` `[AGENT - Cepat]`** Bangun slice `gsbpm-epss-feedback-generator`: setiap analisis otomatis menghasilkan lampiran draf bukti EPSS yang sebelumnya lemah (`20501` kepatuhan konsep/klasifikasi, `20502` uji konsistensi logis antarvariabel, `30302` narasi analisis deskriptif) beserta temuan celah GSBPM OPD.
 - [ ] **`PH-0036B` `[AGENT - Cepat]`** Bangun slice `routine-cycle-calendar`: membaca peta kegiatan rutin, menghitung T-minus tenggat siklus (RKPD, KUA-PPAS, LPPD/LKPJ, rapat TPID), dan menerbitkan kerangka Paket Insight per kegiatan sebagai pengingat bagi `[AGENT]` dan `[HUMAN]` (`EA-09`, `RISK-14`).
 - [ ] **`PH-0036C` `[AGENT - Cepat]`** Bangun **gerbang kesiapan rilis data OPD**: kartu data, label keandalan A/B/C (aturan ditetapkan bersama ahli sampling BPS), daftar pertanyaan sulit beserta jawabannya, dan kebijakan revisi. Menjawab kecemasan rilis (`RISK-17`) dan menyuplai bukti EPSS. **Tunggangan:** pembinaan PSS/EPSS dan Forum SDI.
-- [ ] **`PH-0037` `[HYBRID]`** **Pilot Insight #1 (`BPKAD` — Lokus Emas 2028):** Gabungkan 3 dataset awal BPKAD + APBD/DJPK + target RPJMD `IPKD` -> tunjukkan celah publikasi & dampak efisiensi belanja daerah; validasi bersama pakar BPKAD & BPS.
+- [ ] **`PH-0037` `[HYBRID]`** **Pilot Insight #1 (`BPKAD` — Lokus Emas 2028):** Gabungkan dataset BPKAD + APBD/DJPK (`PH-0013D`) + target RPJMD `IPKD` -> tunjukkan celah publikasi, konteks efisiensi anggaran (`P7`), & arah ketepatan belanja daerah agar terasa di warga (*Makro → Mikro*); validasi bersama pakar BPKAD & BPS.
 - [ ] **`PH-0038` `[HYBRID]`** **Pilot Insight #2 (`DPMPTSPKUKM` — Lokus Emas 2028):** Gabungkan 25 dataset perizinan/NIB + target RPJMD `Realisasi Investasi PMA/PMDN` (`4,88–5,02 T`) + PDRB BPS -> validasi bersama DPMPTSPKUKM & BPS.
 - [ ] **`PH-0039` `[HYBRID]`** **Pilot Insight #3 (`Dinkes-PPKB` & `RSUD dr. Rubini`):** Konsolidasi 160 dataset kesehatan + target RPJMD `Stunting` (`18,8% → 14,0%`) & `UHH` + uji konsistensi `K1/K4` & `BOR/BTO`.
 - [ ] **`PH-0040` `[HYBRID]`** **Pilot Insight #4 (`Disperindagnaker` & `DINSOSPPPAPMPEMDES`):** Sandingkan data pencari kerja AK-1 + `Sakernas` untuk indikator RPJMD yang disorot (**Tingkat Pengangguran Terbuka `6,57% → 6,16%`**) serta profil kemiskinan/DTSEN.

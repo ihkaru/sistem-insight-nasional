@@ -63,8 +63,16 @@ Dua pertanyaan baru dari penyusun: apakah tujuan dan metode repo ini arah yang b
 - **Cara menguji rantai sebab:** membuat prototipe web satu klik langsung presentasi yang memuat insight dari data makro, mikro, dan sektoral (OPD). Bila pemakai menilai insight masuk akal dan bermanfaat, arah berikutnya adalah memperbaiki dari hulu.
 - **Pemakai awal:** kepala BPS Mempawah atau wakil yang diundang sebagai narasumber untuk menjelaskan indikator strategis daerah (misalnya mengapa suatu arah turun) atau menyarankan target dialihkan ke pekerja formal yang meningkat. **Pemakai berikutnya:** pengambil kebijakan di pemda dan publik (belum terfokus siapanya).
 - **Lokus prioritas:** BPKAD dan dinas UMKM-PTSP (DPMPTSP-UKM).
-- **Hasil EPSS:** bukti dukung 2023 memberi IPS 2,79 dan peringkat 1 se-Kalbar. Bukti dukung 2024 memberi IPS 2,90 dan peringkat 8. Persiapan EPSS 2028 memakai bukti dukung yang dibuat pada 2026 dan 2027.
+- **Hasil EPSS (nilai final EPSS 2026 sudah keluar):** pada **EPSS 2024** Pemda Mempawah meraih IPS **2,79** (peringkat 1 se-Kalbar), lalu pada **EPSS 2026** IPS menjadi **2,90** tetapi peringkat turun ke **8** se-Kalbar. Persiapan **EPSS 2028** memakai bukti dukung yang dibuat pada **2026 dan 2027**.
 - **Hosting:** URL publik, GitHub Pages atau Coolify bila butuh backend.
 
 Spesifikasi prototipe: [`07-prototipe-deck-insight.md`](../../../../architecture/07-prototipe-deck-insight.md).
+
+## 5. Pembaruan 2026-12-05 (3): Penggerak Bersama, Tekanan Efisiensi, dan Coding Agent sebagai *Enabler*
+
+> Klaim praktisi, belum diverifikasi.
+
+- **Penggerak bersama lintas instansi:** keinginan bersama di alam bawah sadar OPD, Kepala Dinas, Bupati, dan Kepala BPS adalah membawa Mempawah lebih sejahtera—tidak hanya tergambar pada angka makro, tetapi benar-benar dirasakan secara mikro oleh masyarakat.
+- **P7. Tekanan efisiensi anggaran hingga tunjangan & kebutuhan *low-cost high-impact*:** setiap dinas sedang merasakan efisiensi yang tidak hanya memotong anggaran kegiatan, tetapi sampai memotong tunjangan pegawai. Di satu sisi, muncul kebutuhan batin agar pemotongan anggaran tercermin secara adil saat menilai indikator yang sulit tercapai tanpa dana; di sisi lain, setiap OPD mencari solusi yang benar-benar *low-cost, high-impact*.
+- **Literasi Coding Agent & sekutu teknis:** mayoritas OPD belum mengenal coding agent, **kecuali Diskominfo** yang memiliki fungsional **Pranata Komputer (Prakom)** dan **Statistisi**. Arsitek memandang coding agent sebagai bahan bakar utama dan *enabler* yang perlu segera dimanfaatkan sebaik mungkin.
 

@@ -227,7 +227,7 @@ describe("freshness", () => {
 });
 
 describe("model and snapshot", () => {
-  const epss: EpssFacts = { verification: "praktisi", source: "tes", assessments: [{ evidenceYear: 2024, ips: 2.9, rankKalbar: 8 }], archiveStageIps: 2.558, targetIps2028: 3.97 };
+  const epss: EpssFacts = { verification: "praktisi", source: "tes", assessments: [{ cycleYear: 2026, ips: 2.9, rankKalbar: 8 }], archiveStageIps: 2.558, targetIps2028: 3.97 };
   const snapshot: Snapshot = { schema_version: "1.0.0", retrieved: "2026-12-05", reference_year: 2026, sources: { bps: "b", ckan: "c" }, bps: [], ckan: [] };
   test("buildDeckModel is deterministic and tolerates empty inputs", () => {
     const a = JSON.stringify(buildDeckModel(snapshot, [], epss));

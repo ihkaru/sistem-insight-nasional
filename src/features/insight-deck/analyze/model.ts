@@ -12,7 +12,7 @@ import { formalWorkforce } from "./workforce.ts";
 export interface EpssFacts {
   verification: "praktisi";
   source: string;
-  assessments: { evidenceYear: number; ips: number; rankKalbar: number }[];
+  assessments: { cycleYear: number; ips: number; rankKalbar: number }[];
   archiveStageIps: number;
   targetIps2028: number;
 }

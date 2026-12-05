@@ -90,7 +90,7 @@ const NOTES: Record<string, NoteSpec> = {
   epss: {
     title: "EPSS: hasil terbaru dan target", section: "EPSS", minutes: 1.5,
     purpose: "Memisahkan klaim praktisi, skor arsip, dan target dokumen lokal.",
-    talk: (c) => { const e = c.model.epss; const a = lastOf([...e.assessments].sort((x, y) => x.evidenceYear - y.evidenceYear)); return [a ? `Hasil terbaru menurut praktisi: IPS ${formatNumber(a.ips, 2)}, peringkat ${a.rankKalbar}. Belum ada dokumen resmi yang diarsipkan.` : `Hasil terbaru: ${NONE}.`, `Skor arsip ${formatNumber(e.archiveStageIps, 3)} berdiri sendiri dan belum direkonsiliasi.`, "Skor naik tetapi peringkat turun. Itu perlu skor kab/kota lain untuk dibaca.", `Target IPS ${formatNumber(e.targetIps2028, 2)} dari dokumen lokal.`]; },
+    talk: (c) => { const e = c.model.epss; const a = lastOf([...e.assessments].sort((x, y) => x.cycleYear - y.cycleYear)); return [a ? `Hasil final EPSS ${a.cycleYear} menurut praktisi: IPS ${formatNumber(a.ips, 2)}, peringkat ${a.rankKalbar}. Belum ada dokumen resmi yang diarsipkan.` : `Hasil terbaru: ${NONE}.`, `Skor pleno ${formatNumber(e.archiveStageIps, 3)} berdiri sendiri dan belum direkonsiliasi per indikator.`, "Skor naik dari EPSS 2024 tetapi peringkat turun. Itu perlu skor kab/kota lain untuk dibaca.", `Target IPS ${formatNumber(e.targetIps2028, 2)} dari dokumen lokal, dengan bukti dukung 2026 dan 2027.`]; },
     transition: "Target butuh langkah bertenggat. Berikut tenggat yang sudah terverifikasi.",
   },
   roadmap: {
