@@ -52,6 +52,8 @@ services:
       BPS_WEBAPI_KEY: ${BPS_WEBAPI_KEY:-}
       YT_GATEWAY_URL: ${YT_GATEWAY_URL:-https://yt.dvlpid.my.id}
       YT_GATEWAY_API_KEY: ${YT_GATEWAY_API_KEY:-}
+      AI_GATEWAY_URL: ${AI_GATEWAY_URL:-https://ai.dvlpid.my.id}
+      AI_GATEWAY_API_KEY: ${AI_GATEWAY_API_KEY:-}
       RUST_LOG: ${RUST_LOG:-info}
     volumes:
       - sin_bronze_data:/data/bronze

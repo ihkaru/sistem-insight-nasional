@@ -80,6 +80,7 @@ COPY --chown=sin:sin docs/references/03-kabupaten-kota/61.02-mempawah/opd-dinas/
 COPY --chown=sin:sin docs/references/04-desa-kelurahan/61.02-mempawah/profil-67-desa-dan-9-kecamatan-mempawah.md /app/docs/references/04-desa-kelurahan/61.02-mempawah/profil-67-desa-dan-9-kecamatan-mempawah.md
 COPY --chown=sin:sin docs/references/03-kabupaten-kota/61.02-mempawah/kegiatan-rutin/peta-kegiatan-rutin-tunggangan.md /app/docs/references/03-kabupaten-kota/61.02-mempawah/kegiatan-rutin/peta-kegiatan-rutin-tunggangan.md
 COPY --chown=sin:sin docs/references/03-kabupaten-kota/61.02-mempawah/paket-quick-win-2026/ /app/docs/references/03-kabupaten-kota/61.02-mempawah/paket-quick-win-2026/
+COPY --chown=sin:sin docs/references/03-kabupaten-kota/61.02-mempawah/dosier-indikator/ /app/docs/references/03-kabupaten-kota/61.02-mempawah/dosier-indikator/
 
 USER sin
 

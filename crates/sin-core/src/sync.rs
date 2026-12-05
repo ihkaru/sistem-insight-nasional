@@ -2230,6 +2230,239 @@ async fn fetch_bps_var_years(
     Ok(out)
 }
 
+/// Validate Indonesian BPS 4-digit province/kabkot geography code (excluding sentinel totals like
+/// `9999`/`6199` and 4-digit year rows like `2024`).
+fn is_valid_bps_geo_code(code: &str, label: &str) -> bool {
+    if code.len() != 4 || !code.chars().all(|c| c.is_ascii_digit()) {
+        return false;
+    }
+    if label.trim() == code {
+        return false;
+    }
+    let Ok(prov) = code[..2].parse::<u32>() else {
+        return false;
+    };
+    let Ok(sub) = code[2..].parse::<u32>() else {
+        return false;
+    };
+    let valid_prov = matches!(
+        prov,
+        11..=19 | 21 | 31..=36 | 51..=53 | 61..=65 | 71..=76 | 81..=82 | 91..=97
+    );
+    let valid_sub = sub == 0 || (1..=39).contains(&sub) || (71..=79).contains(&sub);
+    valid_prov && valid_sub
+}
+
+/// Decouple SDMX `DATA_PROVIDER` (`bps_domain` / publishing satker) from `REF_AREA` (actual territory).
+/// Handles multi-kab/kota peer tables AND multi-wilayah BPS satker due to pemekaran/DOB (e.g. a parent
+/// satker publishing rows for multiple 4-digit BPS kab/kota codes like 6104 Mempawah & 6112 Kubu Raya).
+fn resolve_bps_vervar_area(domain: &str, vv_code: &str, vv_lbl: &str) -> (String, GovernanceTier) {
+    let trimmed = vv_code.trim();
+    if trimmed == "0000" {
+        return ("0000".to_string(), GovernanceTier::Nasional);
+    }
+    if is_valid_bps_geo_code(trimmed, vv_lbl) {
+        let tier = if trimmed.ends_with("00") {
+            GovernanceTier::Provinsi
+        } else {
+            GovernanceTier::Kabkot
+        };
+        return (trimmed.to_string(), tier);
+    }
+    if domain == "6104"
+        && let Some(kec_code) = resolve_mempawah_kecamatan_code(vv_lbl)
+    {
+        return (kec_code.to_string(), GovernanceTier::Kecamatan);
+    }
+    let fallback_tier = if domain.ends_with("00") {
+        GovernanceTier::Provinsi
+    } else {
+        GovernanceTier::Kabkot
+    };
+    (domain.to_string(), fallback_tier)
+}
+
+fn json_number_f64(v: &Value) -> Option<f64> {
+    v.as_f64()
+        .or_else(|| v.as_str().and_then(|s| s.trim().replace(',', ".").parse::<f64>().ok()))
+}
+
+/// Extract observations from one BPS WebAPI v1 `/list/model/data` payload.
+/// Handles BPS legacy key quirks where `doc["turtahun"]` reports `95` ("Tahun") while `datacontent`
+/// uses suffix `0` or `85` (e.g. 6104 var 63, 239, 226, 228), or where older years omit `turvar`
+/// disaggregation and store `turvar=0` + `turtahun=0` (e.g. 6104 var 50 2010–2015).
+/// Never duplicates cells when the declared `(turvar, turtahun)` key already matches.
+fn extract_bps_window_observations(
+    doc: &Value,
+    domain: &str,
+    var_id: i64,
+    ind_id: &str,
+    title: &str,
+    unit: &str,
+    doc_lu: &Option<String>,
+) -> Vec<ObservationInput> {
+    let Some(dc) = doc.get("datacontent").and_then(Value::as_object) else {
+        return Vec::new();
+    };
+
+    let parse_labeled = |field: &str, default_code: &str, default_lbl: &str| -> Vec<(String, String)> {
+        doc.get(field)
+            .and_then(Value::as_array)
+            .map(|arr| {
+                arr.iter()
+                    .map(|x| {
+                        let code = x
+                            .get("val")
+                            .map(|v| v.as_str().map(ToOwned::to_owned).unwrap_or_else(|| v.to_string()))
+                            .unwrap_or_else(|| default_code.into());
+                        let lbl = clean_html_label(
+                            x.get("label").and_then(Value::as_str).unwrap_or(default_lbl),
+                        );
+                        (code, lbl)
+                    })
+                    .collect()
+            })
+            .filter(|v: &Vec<(String, String)>| !v.is_empty())
+            .unwrap_or_else(|| vec![(default_code.into(), default_lbl.into())])
+    };
+
+    let vervars = doc
+        .get("vervar")
+        .and_then(Value::as_array)
+        .map(|arr| {
+            arr.iter()
+                .map(|x| {
+                    let code = x
+                        .get("val")
+                        .map(|v| v.as_str().map(ToOwned::to_owned).unwrap_or_else(|| v.to_string()))
+                        .unwrap_or_default();
+                    let lbl = clean_html_label(x.get("label").and_then(Value::as_str).unwrap_or(&code));
+                    (code, lbl)
+                })
+                .collect::<Vec<_>>()
+        })
+        .unwrap_or_default();
+    let turvars = parse_labeled("turvar", "0", "Total");
+    let tahuns = doc
+        .get("tahun")
+        .and_then(Value::as_array)
+        .map(|arr| {
+            arr.iter()
+                .map(|x| {
+                    let code = x
+                        .get("val")
+                        .map(|v| v.as_str().map(ToOwned::to_owned).unwrap_or_else(|| v.to_string()))
+                        .unwrap_or_default();
+                    let lbl = clean_html_label(x.get("label").and_then(Value::as_str).unwrap_or(&code));
+                    (code, lbl)
+                })
+                .collect::<Vec<_>>()
+        })
+        .unwrap_or_default();
+    let turtahuns = parse_labeled("turtahun", "0", "Tahunan");
+
+    let vervar_label_title = doc
+        .get("labelvervar")
+        .and_then(Value::as_str)
+        .map(clean_html_label)
+        .unwrap_or_else(|| "Kategori".into());
+
+    let declared_tt_codes: Vec<&str> = turtahuns.iter().map(|(c, _)| c.as_str()).collect();
+    let legacy_tt_fallbacks: Vec<&str> = ["0", "85"]
+        .into_iter()
+        .filter(|fb| !declared_tt_codes.contains(fb))
+        .collect();
+    let has_zero_turvar = turvars.iter().any(|(c, _)| c == "0");
+
+    let mut out = Vec::new();
+    for (vv_code, vv_lbl) in &vervars {
+        let (ref_area, tier) = resolve_bps_vervar_area(domain, vv_code, vv_lbl);
+
+        let make_obs = |tv_code: &str, tv_lbl: &str, tt_code: &str, period: String, val: f64| {
+            ObservationInput {
+                indicator_id: ind_id.to_string(),
+                indicator_name: title.to_string(),
+                ref_area_code: ref_area.clone(),
+                ref_area_tier: tier,
+                time_period: period,
+                obs_value: Some(val),
+                obs_value_text: None,
+                unit: unit.to_string(),
+                obs_status: Some("final".into()),
+                rse_pct: None,
+                ci_lower: None,
+                ci_upper: None,
+                sample_n: None,
+                reliability_grade: None,
+                dimensions: json!({
+                    "bps_domain": domain,
+                    "bps_var_id": var_id,
+                    "vervar_code": vv_code,
+                    "vervar_label": vv_lbl,
+                    "turvar_code": tv_code,
+                    "turvar_label": tv_lbl,
+                    "turtahun_code": tt_code,
+                }),
+                attributes: json!({
+                    "source_system": "webapi_bps_catalog_bulk",
+                    "labelvervar": vervar_label_title,
+                    "bps_last_update": doc_lu,
+                    "verification": "data-publik"
+                }),
+            }
+        };
+
+        for (th_code, th_lbl) in &tahuns {
+            let mut matched_any_for_year = false;
+            for (tv_code, tv_lbl) in &turvars {
+                let mut matched_declared_tt = false;
+                for (tt_code, tt_lbl) in &turtahuns {
+                    let cell_key = format!("{vv_code}{var_id}{tv_code}{th_code}{tt_code}");
+                    let Some(val) = dc.get(&cell_key).and_then(json_number_f64) else {
+                        continue;
+                    };
+                    matched_declared_tt = true;
+                    matched_any_for_year = true;
+                    let period = if tt_code == "0"
+                        || tt_lbl.eq_ignore_ascii_case("tahun")
+                        || tt_lbl.eq_ignore_ascii_case("tahunan")
+                        || tt_lbl.eq_ignore_ascii_case("tidak ada")
+                    {
+                        th_lbl.clone()
+                    } else {
+                        format!("{th_lbl} {tt_lbl}")
+                    };
+                    out.push(make_obs(tv_code, tv_lbl, tt_code, period, val));
+                }
+                if !matched_declared_tt {
+                    for fb_tt in &legacy_tt_fallbacks {
+                        let cell_key = format!("{vv_code}{var_id}{tv_code}{th_code}{fb_tt}");
+                        if let Some(val) = dc.get(&cell_key).and_then(json_number_f64) {
+                            matched_any_for_year = true;
+                            out.push(make_obs(tv_code, tv_lbl, fb_tt, th_lbl.clone(), val));
+                            break;
+                        }
+                    }
+                }
+            }
+            if !matched_any_for_year && !has_zero_turvar {
+                for tt_code in declared_tt_codes
+                    .iter()
+                    .copied()
+                    .chain(legacy_tt_fallbacks.iter().copied())
+                {
+                    let cell_key = format!("{vv_code}{var_id}0{th_code}{tt_code}");
+                    if let Some(val) = dc.get(&cell_key).and_then(json_number_f64) {
+                        out.push(make_obs("0", "Total", tt_code, th_lbl.clone(), val));
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    out
+}
+
 /// Incremental bulk sync for official BPS WebAPI v1 (`strategic`, `6104` Mempawah catalog, `6100` Kalbar catalog, or `all`).
 /// When `all_years == true`, discovers ALL exact available years per variable via `list/model/th`, chunks them into `<=3`-year
 /// `/th/` windows newest-first, and checks `source_watermarks` (`upstream_last_modified` + `bps_available_years`) to skip unchanged variables!
@@ -2306,10 +2539,10 @@ pub async fn sync_bps_with_options(
 
         for (var_id, title, unit, cat_last_update) in catalog {
             let wm_key = format!("bps:{domain}:var:{var_id}");
-            let tier_act = if domain == "6104" {
-                GovernanceTier::Kabkot
+            let (tier_act, collector_id) = if domain == "6104" {
+                (GovernanceTier::Kabkot, "kab-6102-bps")
             } else {
-                GovernanceTier::Provinsi
+                (GovernanceTier::Provinsi, "prov-61-bps")
             };
             let existing_wm = if let Some(st) = store {
                 st.get_source_watermark(&wm_key).await.ok().flatten()
@@ -2346,7 +2579,7 @@ pub async fn sync_bps_with_options(
                             source_family: "bps_webapi".into(),
                             source_name: format!("[BPS {domain}] {title}"),
                             source_uri: format!("webapi://bps.go.id/{domain}/var/{var_id}"),
-                            collector_entity_id: "kab-6102-bps".into(),
+                            collector_entity_id: collector_id.into(),
                             tier: tier_act,
                             check_method: "bps_th_list_and_last_update".into(),
                             upstream_last_modified: cat_last_update,
@@ -2442,173 +2675,18 @@ pub async fn sync_bps_with_options(
                         break;
                     }
                 }
-                let Some(dc) = doc.get("datacontent").and_then(Value::as_object) else {
-                    tokio::time::sleep(Duration::from_millis(180)).await;
-                    continue;
-                };
-
-                let vervars: Vec<(String, String)> = doc
-                    .get("vervar")
-                    .and_then(Value::as_array)
-                    .map(|arr| {
-                        arr.iter()
-                            .map(|x| {
-                                let code = x
-                                    .get("val")
-                                    .map(|v| {
-                                        v.as_str()
-                                            .map(ToOwned::to_owned)
-                                            .unwrap_or_else(|| v.to_string())
-                                    })
-                                    .unwrap_or_default();
-                                let lbl = clean_html_label(
-                                    x.get("label").and_then(Value::as_str).unwrap_or(&code),
-                                );
-                                (code, lbl)
-                            })
-                            .collect()
-                    })
-                    .unwrap_or_default();
-                let turvars: Vec<(String, String)> = doc
-                    .get("turvar")
-                    .and_then(Value::as_array)
-                    .map(|arr| {
-                        arr.iter()
-                            .map(|x| {
-                                let code = x
-                                    .get("val")
-                                    .map(|v| {
-                                        v.as_str()
-                                            .map(ToOwned::to_owned)
-                                            .unwrap_or_else(|| v.to_string())
-                                    })
-                                    .unwrap_or_else(|| "0".into());
-                                let lbl = clean_html_label(
-                                    x.get("label").and_then(Value::as_str).unwrap_or("Total"),
-                                );
-                                (code, lbl)
-                            })
-                            .collect()
-                    })
-                    .unwrap_or_else(|| vec![("0".into(), "Total".into())]);
-                let tahuns: Vec<(String, String)> = doc
-                    .get("tahun")
-                    .and_then(Value::as_array)
-                    .map(|arr| {
-                        arr.iter()
-                            .map(|x| {
-                                let code = x
-                                    .get("val")
-                                    .map(|v| {
-                                        v.as_str()
-                                            .map(ToOwned::to_owned)
-                                            .unwrap_or_else(|| v.to_string())
-                                    })
-                                    .unwrap_or_default();
-                                let lbl = clean_html_label(
-                                    x.get("label").and_then(Value::as_str).unwrap_or(&code),
-                                );
-                                (code, lbl)
-                            })
-                            .collect()
-                    })
-                    .unwrap_or_default();
-                let turtahuns: Vec<(String, String)> = doc
-                    .get("turtahun")
-                    .and_then(Value::as_array)
-                    .map(|arr| {
-                        arr.iter()
-                            .map(|x| {
-                                let code = x
-                                    .get("val")
-                                    .map(|v| {
-                                        v.as_str()
-                                            .map(ToOwned::to_owned)
-                                            .unwrap_or_else(|| v.to_string())
-                                    })
-                                    .unwrap_or_else(|| "0".into());
-                                let lbl = clean_html_label(
-                                    x.get("label").and_then(Value::as_str).unwrap_or("Tahunan"),
-                                );
-                                (code, lbl)
-                            })
-                            .collect()
-                    })
-                    .unwrap_or_else(|| vec![("0".into(), "Tahunan".into())]);
-
-                let vervar_label_title = doc
-                    .get("labelvervar")
-                    .and_then(Value::as_str)
-                    .map(clean_html_label)
-                    .unwrap_or_else(|| "Kategori".into());
-
-                for (vv_code, vv_lbl) in &vervars {
-                    let (ref_area, tier) = if domain == "6104" {
-                        if let Some(kec_code) = resolve_mempawah_kecamatan_code(vv_lbl) {
-                            (kec_code.to_string(), GovernanceTier::Kecamatan)
-                        } else {
-                            ("6104".to_string(), GovernanceTier::Kabkot)
-                        }
-                    } else if vv_code == "6104" || vv_lbl.to_ascii_lowercase().contains("mempawah") {
-                        ("6104".to_string(), GovernanceTier::Kabkot)
-                    } else {
-                        ("6100".to_string(), GovernanceTier::Provinsi)
-                    };
-
-                    for (tv_code, tv_lbl) in &turvars {
-                        for (th_code, th_lbl) in &tahuns {
-                            for (tt_code, tt_lbl) in &turtahuns {
-                                let cell_key = format!("{vv_code}{var_id}{tv_code}{th_code}{tt_code}");
-                                let Some(val) = dc.get(&cell_key).and_then(Value::as_f64) else {
-                                    continue;
-                                };
-                                let period = if tt_code == "0"
-                                    || tt_lbl.eq_ignore_ascii_case("tahun")
-                                    || tt_lbl.eq_ignore_ascii_case("tahunan")
-                                    || tt_lbl.eq_ignore_ascii_case("tidak ada")
-                                {
-                                    th_lbl.clone()
-                                } else {
-                                    format!("{th_lbl} {tt_lbl}")
-                                };
-                                if max_period.as_deref().map(|cur| period.as_str() > cur).unwrap_or(true)
-                                {
-                                    max_period = Some(period.clone());
-                                }
-                                var_obs.push(ObservationInput {
-                                    indicator_id: ind_id.clone(),
-                                    indicator_name: title.clone(),
-                                    ref_area_code: ref_area.clone(),
-                                    ref_area_tier: tier,
-                                    time_period: period,
-                                    obs_value: Some(val),
-                                    obs_value_text: None,
-                                    unit: unit.clone(),
-                                    obs_status: Some("final".into()),
-                                    rse_pct: None,
-                                    ci_lower: None,
-                                    ci_upper: None,
-                                    sample_n: None,
-                                    reliability_grade: None,
-                                    dimensions: json!({
-                                        "bps_domain": domain,
-                                        "bps_var_id": var_id,
-                                        "vervar_code": vv_code,
-                                        "vervar_label": vv_lbl,
-                                        "turvar_code": tv_code,
-                                        "turvar_label": tv_lbl,
-                                        "turtahun_code": tt_code,
-                                    }),
-                                    attributes: json!({
-                                        "source_system": "webapi_bps_catalog_bulk",
-                                        "labelvervar": vervar_label_title,
-                                        "bps_last_update": doc_lu,
-                                        "verification": "data-publik"
-                                    }),
-                                });
-                            }
-                        }
+                let extracted = extract_bps_window_observations(
+                    &doc, domain, var_id, &ind_id, &title, &unit, &doc_lu,
+                );
+                for obs in extracted {
+                    if max_period
+                        .as_deref()
+                        .map(|cur| obs.time_period.as_str() > cur)
+                        .unwrap_or(true)
+                    {
+                        max_period = Some(obs.time_period.clone());
                     }
+                    var_obs.push(obs);
                 }
                 tokio::time::sleep(Duration::from_millis(180)).await;
             }
@@ -2625,9 +2703,9 @@ pub async fn sync_bps_with_options(
                             source_family: "bps_webapi".into(),
                             source_name: format!("[BPS {domain}] {title}"),
                             source_uri: format!("webapi://bps.go.id/{domain}/var/{var_id}"),
-                            collector_entity_id: "kab-6102-bps".into(),
+                            collector_entity_id: collector_id.into(),
                             tier: tier_act,
-                            check_method: "bps_var_last_update".into(),
+                            check_method: "bps_th_list_and_last_update".into(),
                             upstream_last_modified: doc_lu,
                             upstream_etag: None,
                             content_sha256: wm.content_sha256.clone(),
@@ -2637,7 +2715,13 @@ pub async fn sync_bps_with_options(
                             changed: false,
                             ingested: false,
                             last_error: None,
-                            metadata: json!({ "domain": domain, "var_id": var_id, "skipped_older_windows": true }),
+                            metadata: json!({
+                                "domain": domain,
+                                "var_id": var_id,
+                                "all_years": all_years,
+                                "bps_available_years": available_year_labels,
+                                "skipped_older_windows": true
+                            }),
                         })
                         .await;
                 }
@@ -2655,9 +2739,9 @@ pub async fn sync_bps_with_options(
                             source_family: "bps_webapi".into(),
                             source_name: format!("[BPS {domain}] {title}"),
                             source_uri: format!("webapi://bps.go.id/{domain}/var/{var_id}"),
-                            collector_entity_id: "kab-6102-bps".into(),
+                            collector_entity_id: collector_id.into(),
                             tier: tier_act,
-                            check_method: "bps_var_last_update".into(),
+                            check_method: "bps_th_list_and_last_update".into(),
                             upstream_last_modified: doc_lu,
                             upstream_etag: None,
                             content_sha256: None,
@@ -2667,7 +2751,11 @@ pub async fn sync_bps_with_options(
                             changed: false,
                             ingested: false,
                             last_error: Some(err_msg.chars().take(240).collect()),
-                            metadata: json!({ "domain": domain, "var_id": var_id }),
+                            metadata: json!({
+                                "domain": domain,
+                                "var_id": var_id,
+                                "bps_available_years": available_year_labels
+                            }),
                         })
                         .await;
                 }
@@ -2687,9 +2775,9 @@ pub async fn sync_bps_with_options(
                             source_family: "bps_webapi".into(),
                             source_name: format!("[BPS {domain}] {title}"),
                             source_uri: format!("webapi://bps.go.id/{domain}/var/{var_id}"),
-                            collector_entity_id: "kab-6102-bps".into(),
+                            collector_entity_id: collector_id.into(),
                             tier: tier_act,
-                            check_method: "bps_var_last_update".into(),
+                            check_method: "bps_th_list_and_last_update".into(),
                             upstream_last_modified: doc_lu,
                             upstream_etag: None,
                             content_sha256: Some(var_sha),
@@ -2702,6 +2790,8 @@ pub async fn sync_bps_with_options(
                             metadata: json!({
                                 "domain": domain,
                                 "var_id": var_id,
+                                "all_years": all_years,
+                                "bps_available_years": available_year_labels,
                                 "window": format!("{first_year}..={last_year}"),
                                 "no_data_in_window": true
                             }),
@@ -2722,7 +2812,7 @@ pub async fn sync_bps_with_options(
                     .upsert_activity(&StatisticalActivityInput {
                         activity_id: act_id.clone(),
                         name: format!("WebAPI BPS {domain} var {var_id}: {title}"),
-                        collector_entity_id: "kab-6102-bps".into(),
+                        collector_entity_id: collector_id.into(),
                         tier: tier_act,
                         romantik_code: None,
                         arc_schedule: Some("sinkronisasi-inkremental-bps".into()),
@@ -2732,7 +2822,7 @@ pub async fn sync_bps_with_options(
                 if let Ok(art) = st
                     .register_raw_artifact(
                         &act_id,
-                        "kab-6102-bps",
+                        collector_id,
                         tier_act,
                         SourceFormat::ApiJson,
                         &format!("webapi://bps.go.id/{domain}/var/{var_id}"),
@@ -2777,7 +2867,7 @@ pub async fn sync_bps_with_options(
                             source_family: "bps_webapi".into(),
                             source_name: format!("[BPS {domain}] {title}"),
                             source_uri: format!("webapi://bps.go.id/{domain}/var/{var_id}"),
-                            collector_entity_id: "kab-6102-bps".into(),
+                            collector_entity_id: collector_id.into(),
                             tier: tier_act,
                             check_method: "bps_th_list_and_last_update".into(),
                             upstream_last_modified: doc_lu,
@@ -3142,109 +3232,123 @@ pub async fn check_sources_last_update(
         }
     }
 
-    // 5. BPS WebAPI (`list/model/var` `last_update` delta check for domain 6104 when BPS_WEBAPI_KEY is available)
-    if check_all || fam == "bps" || fam == "bps_webapi" {
+    // 5. BPS WebAPI (`list/model/var` `last_update` delta check for domain 6104 & 6100 when BPS_WEBAPI_KEY is available)
+    if check_all || fam == "bps" || fam == "bps_webapi" || fam == "bps_webapi_6100" {
         if let Some(key) = bps_api_key.filter(|k| !k.trim().is_empty()) {
-            match fetch_bps_var_catalog(&client, "6104", key).await {
-                Ok(vars) => {
-                    let stored_list = if let Some(st) = store {
-                        st.list_source_watermarks(Some("bps_webapi"), None, 2000)
-                            .await
-                            .unwrap_or_default()
-                    } else {
-                        Vec::new()
-                    };
-                    let stored_status: HashMap<String, (String, Option<String>)> = stored_list
-                        .iter()
-                        .map(|w| {
-                            (
-                                w.source_key.clone(),
-                                (w.check_status.clone(), w.upstream_last_modified.clone()),
-                            )
-                        })
-                        .collect();
-                    // Probe live `last_update` on 4 anchor strategic indicators (IPM 407, LPE 459, Kemiskinan 40, TPT 51)
-                    let cur_yr = Utc::now().year();
-                    let latest_th = format!("{}:{}", cur_yr - 1902, cur_yr - 1900);
-                    let mut live_anchor_max: Option<String> = None;
-                    for anchor_var in [407i64, 459, 40, 51] {
-                        let probe_url = format!(
-                            "{BPS_API_BASE}/domain/6100/var/{anchor_var}/th/{latest_th}/key/{}/",
-                            key.trim()
-                        );
-                        if let Ok(b) = get_bytes_with_backoff(&client, &probe_url, None, Some(key)).await
-                            && let Ok(doc) = serde_json::from_slice::<Value>(&b)
-                            && let Some(lu) = doc
-                                .get("last_update")
-                                .and_then(Value::as_str)
-                                .map(|s| s.trim().to_string())
-                                .filter(|s| !s.is_empty())
-                            && live_anchor_max
-                                .as_deref()
-                                .map(|cur| lu.as_str() > cur)
-                                .unwrap_or(true)
-                        {
-                            live_anchor_max = Some(lu);
-                        }
-                    }
+            let stored_list = if let Some(st) = store {
+                st.list_source_watermarks(Some("bps_webapi"), None, 2000)
+                    .await
+                    .unwrap_or_default()
+            } else {
+                Vec::new()
+            };
+            let stored_status: HashMap<String, (String, Option<String>)> = stored_list
+                .iter()
+                .map(|w| {
+                    (
+                        w.source_key.clone(),
+                        (w.check_status.clone(), w.upstream_last_modified.clone()),
+                    )
+                })
+                .collect();
 
-                    let mut needing_update = 0usize;
-                    for (vid, _, _, _) in &vars {
-                        let key_id = format!("bps:6104:var:{vid}");
-                        match stored_status.get(&key_id) {
-                            None => needing_update += 1,
-                            Some((st, _)) if st == "error" => needing_update += 1,
-                            _ => {}
-                        }
-                    }
-                    let stored_max = stored_list
-                        .iter()
-                        .filter_map(|w| w.upstream_last_modified.as_deref())
-                        .max()
-                        .map(ToOwned::to_owned);
-                    let anchor_newer = live_anchor_max
+            // Probe live `last_update` on 4 anchor strategic indicators (IPM 407, LPE 459, Kemiskinan 40, TPT 51)
+            let cur_yr = Utc::now().year();
+            let latest_th = format!("{}:{}", cur_yr - 1902, cur_yr - 1900);
+            let mut live_anchor_max: Option<String> = None;
+            for anchor_var in [407i64, 459, 40, 51] {
+                let probe_url = format!(
+                    "{BPS_API_BASE}/domain/6100/var/{anchor_var}/th/{latest_th}/key/{}/",
+                    key.trim()
+                );
+                if let Ok(b) = get_bytes_with_backoff(&client, &probe_url, None, Some(key)).await
+                    && let Ok(doc) = serde_json::from_slice::<Value>(&b)
+                    && let Some(lu) = doc
+                        .get("last_update")
+                        .and_then(Value::as_str)
+                        .map(|s| s.trim().to_string())
+                        .filter(|s| !s.is_empty())
+                    && live_anchor_max
                         .as_deref()
-                        .zip(stored_max.as_deref())
-                        .map(|(up, st)| up > st)
-                        .unwrap_or(live_anchor_max.is_some() && stored_max.is_none());
-                    if anchor_newer && needing_update == 0 {
-                        needing_update = 1;
-                    }
-                    checks.push(SourceCheckItem {
-                        source_family: "bps_webapi".into(),
-                        source_key: "bps:6104:catalog".into(),
-                        check_method: "bps_var_catalog_and_anchor_last_update".into(),
-                        status: if needing_update > 0 {
-                            "update_available".into()
-                        } else {
-                            "up_to_date".into()
-                        },
-                        upstream_last_modified: live_anchor_max,
-                        stored_last_modified: stored_max,
-                        needs_ingest: needing_update > 0,
-                        items_checked: vars.len(),
-                        items_needing_update: needing_update,
-                        detail: json!({
-                            "domain": "6104",
-                            "variables_in_catalog": vars.len(),
-                            "variables_missing_or_error": needing_update,
-                            "anchor_strategic_newer": anchor_newer
-                        }),
-                    });
+                        .map(|cur| lu.as_str() > cur)
+                        .unwrap_or(true)
+                {
+                    live_anchor_max = Some(lu);
                 }
-                Err(e) => {
-                    checks.push(SourceCheckItem {
-                        source_family: "bps_webapi".into(),
-                        source_key: "bps:6104:catalog".into(),
-                        check_method: "bps_var_last_update".into(),
-                        status: "error".into(),
-                        upstream_last_modified: None,
-                        stored_last_modified: None,
-                        needs_ingest: false,
-                        items_checked: 0,
-                        items_needing_update: 0,
-                        detail: json!({ "error": e.to_string() }),
-                    });
+            }
+
+            let domains_to_check: Vec<(&str, &str)> = if fam == "bps_webapi_6100" {
+                vec![("6100", "bps_webapi_6100")]
+            } else {
+                vec![("6104", "bps_webapi"), ("6100", "bps_webapi_6100")]
+            };
+
+            for (dom, fam_label) in domains_to_check {
+                match fetch_bps_var_catalog(&client, dom, key).await {
+                    Ok(vars) => {
+                        let prefix = format!("bps:{dom}:var:");
+                        let mut needing_update = 0usize;
+                        for (vid, _, _, _) in &vars {
+                            let key_id = format!("{prefix}{vid}");
+                            match stored_status.get(&key_id) {
+                                None => needing_update += 1,
+                                Some((st, _)) if st == "error" => needing_update += 1,
+                                _ => {}
+                            }
+                        }
+                        let stored_max = stored_list
+                            .iter()
+                            .filter(|w| {
+                                w.source_key.starts_with(&prefix)
+                                    || (dom == "6104" && w.source_key.starts_with("bps:strategic"))
+                            })
+                            .filter_map(|w| w.upstream_last_modified.as_deref())
+                            .max()
+                            .map(ToOwned::to_owned);
+                        let anchor_newer = live_anchor_max
+                            .as_deref()
+                            .zip(stored_max.as_deref())
+                            .map(|(up, st)| up > st)
+                            .unwrap_or(live_anchor_max.is_some() && stored_max.is_none());
+                        if anchor_newer && needing_update == 0 {
+                            needing_update = 1;
+                        }
+                        checks.push(SourceCheckItem {
+                            source_family: fam_label.into(),
+                            source_key: format!("bps:{dom}:catalog"),
+                            check_method: "bps_var_catalog_and_anchor_last_update".into(),
+                            status: if needing_update > 0 {
+                                "update_available".into()
+                            } else {
+                                "up_to_date".into()
+                            },
+                            upstream_last_modified: live_anchor_max.clone(),
+                            stored_last_modified: stored_max,
+                            needs_ingest: needing_update > 0,
+                            items_checked: vars.len(),
+                            items_needing_update: needing_update,
+                            detail: json!({
+                                "domain": dom,
+                                "variables_in_catalog": vars.len(),
+                                "variables_missing_or_error": needing_update,
+                                "anchor_strategic_newer": anchor_newer
+                            }),
+                        });
+                    }
+                    Err(e) => {
+                        checks.push(SourceCheckItem {
+                            source_family: fam_label.into(),
+                            source_key: format!("bps:{dom}:catalog"),
+                            check_method: "bps_var_last_update".into(),
+                            status: "error".into(),
+                            upstream_last_modified: None,
+                            stored_last_modified: None,
+                            needs_ingest: false,
+                            items_checked: 0,
+                            items_needing_update: 0,
+                            detail: json!({ "error": e.to_string() }),
+                        });
+                    }
                 }
             }
         } else {
@@ -3268,9 +3372,10 @@ pub async fn check_sources_last_update(
     for c in checks.iter().filter(|c| c.needs_ingest) {
         match c.source_family.as_str() {
             "dssd_sipd" => next_actions.push("Jalankan: sin ingest dssd".into()),
-            "ckan_bank_oneda" => next_actions.push("Jalankan sinkronisasi inkremental CKAN: sin sync ckan --mode latest".into()),
-            "bps_webapi" => next_actions.push("Jalankan sinkronisasi inkremental BPS: sin sync bps --scope 6104".into()),
-            "djpk_apbd" => next_actions.push("Jalankan: sin sync djpk".into()),
+            "ckan_bank_oneda" => next_actions.push("Jalankan sinkronisasi inkremental CKAN: sin sync ckan --mode all".into()),
+            "bps_webapi" => next_actions.push("Jalankan sinkronisasi inkremental BPS 6104: sin sync bps --scope 6104 --all-years".into()),
+            "bps_webapi_6100" => next_actions.push("Jalankan sinkronisasi inkremental BPS Prov. Kalbar 6100: sin sync bps --scope 6100 --all-years".into()),
+            "djpk_apbd" => next_actions.push("Jalankan: sin sync djpk --all-years".into()),
             "repo_snapshot" => next_actions.push("Jalankan: sin ingest snapshot".into()),
             _ => {}
         }
@@ -3322,6 +3427,66 @@ mod tests {
             chunk_bps_th_ids_max3(&[112, 118, 120, 121, 122, 124, 125]),
             vec!["124:125", "120:122", "118:118", "112:112"]
         );
+    }
+
+    #[test]
+    fn extracts_bps_legacy_turtahun_and_turvar_without_duplicating_modern_cells() {
+        // Legacy var 63 / 239: turtahun metadata declares 95, datacontent uses 85 or 0
+        let doc_legacy_tt = json!({
+            "vervar": [{"val": 6104, "label": "<b><u>Mempawah</u></b>"}],
+            "turvar": [{"val": "0", "label": "Tidak ada"}],
+            "tahun": [{"val": 115, "label": "2015"}],
+            "turtahun": [{"val": 95, "label": "Tahun"}],
+            "datacontent": {"610463011585": 8.19}
+        });
+        let obs1 = extract_bps_window_observations(
+            &doc_legacy_tt, "6104", 63, "bps.6104.v63", "Angka Buta Huruf", "Persen", &None,
+        );
+        assert_eq!(obs1.len(), 1);
+        assert_eq!(obs1[0].time_period, "2015");
+        assert_eq!(obs1[0].obs_value, Some(8.19));
+
+        // Legacy var 50 (TPAK): turvar declares [168, 169], 2015 stores turvar=0 & turtahun=0
+        let doc_legacy_tv = json!({
+            "vervar": [{"val": 6104, "label": "Mempawah"}],
+            "turvar": [{"val": 168, "label": "Laki-laki"}, {"val": 169, "label": "Perempuan"}],
+            "tahun": [{"val": 115, "label": "2015"}, {"val": 125, "label": "2025"}],
+            "turtahun": [{"val": 95, "label": "Tahun"}],
+            "datacontent": {
+                "61045001150": 69.68,
+                "61045016812595": 85.32,
+                "61045016912595": 55.7
+            }
+        });
+        let obs2 = extract_bps_window_observations(
+            &doc_legacy_tv, "6104", 50, "bps.6104.v50", "TPAK", "Persen", &None,
+        );
+        assert_eq!(obs2.len(), 3);
+        assert!(obs2.iter().any(|o| o.time_period == "2015" && o.obs_value == Some(69.68)));
+
+        // Modern var 78 with BOTH 85 and 95 in datacontent: must NOT duplicate
+        let doc_both = json!({
+            "vervar": [{"val": 6104, "label": "Mempawah"}],
+            "turvar": [{"val": "0", "label": "Tidak ada"}],
+            "tahun": [{"val": 120, "label": "2020"}],
+            "turtahun": [{"val": 95, "label": "Tahun"}],
+            "datacontent": {"610478012085": 68.83, "610478012095": 68.83}
+        });
+        let obs3 = extract_bps_window_observations(
+            &doc_both, "6104", 78, "bps.6104.v78", "TPAK Kab/Kota", "Persen", &None,
+        );
+        assert_eq!(obs3.len(), 1);
+        assert_eq!(obs3[0].obs_value, Some(68.83));
+
+        // Decouple DATA_PROVIDER (domain) from REF_AREA (territory) across peer & DOB/pemekaran rows
+        assert_eq!(resolve_bps_vervar_area("6104", "6100", "Kalimantan Barat"), ("6100".into(), GovernanceTier::Provinsi));
+        assert_eq!(resolve_bps_vervar_area("6104", "6112", "Kubu Raya"), ("6112".into(), GovernanceTier::Kabkot));
+        assert_eq!(resolve_bps_vervar_area("6100", "6104", "Mempawah"), ("6104".into(), GovernanceTier::Kabkot));
+        assert_eq!(resolve_bps_vervar_area("6100", "6171", "Pontianak"), ("6171".into(), GovernanceTier::Kabkot));
+        assert_eq!(resolve_bps_vervar_area("6104", "1", "1. Berusaha Sendiri"), ("6104".into(), GovernanceTier::Kabkot));
+        assert_eq!(resolve_bps_vervar_area("6100", "9999", "Jumlah"), ("6100".into(), GovernanceTier::Provinsi));
+        assert_eq!(resolve_bps_vervar_area("6100", "6199", "Total Kalbar"), ("6100".into(), GovernanceTier::Provinsi));
+        assert_eq!(resolve_bps_vervar_area("6100", "2024", "2024"), ("6100".into(), GovernanceTier::Provinsi));
     }
 
     #[test]

@@ -257,6 +257,21 @@ const POSTGRES_DDL: &[&str] = &[
         last_error TEXT,
         metadata JSONB NOT NULL DEFAULT '{}'::jsonb
     )"#,
+    // 17. Bitemporal many-to-many authority-to-territory mapping (SDMX DATA_PROVIDER <-> REF_AREA; supports pemekaran / DOB multi-wilayah satker)
+    r#"CREATE TABLE IF NOT EXISTS authority_jurisdictions (
+        assignment_id TEXT PRIMARY KEY,
+        satker_entity_id TEXT NOT NULL REFERENCES actors(entity_id),
+        bps_domain_code TEXT NOT NULL,
+        ref_area_code TEXT NOT NULL,
+        ref_area_name TEXT NOT NULL,
+        jurisdiction_role TEXT NOT NULL,
+        valid_from TEXT NOT NULL,
+        valid_to TEXT,
+        legal_basis TEXT,
+        verification TEXT NOT NULL DEFAULT 'dokumen-lokal',
+        notes TEXT,
+        updated_at TEXT NOT NULL
+    )"#,
     // Safe idempotent upgrades if an existing v1 database connects to v2
     r#"ALTER TABLE observations ADD COLUMN IF NOT EXISTS series_key TEXT NOT NULL DEFAULT ''"#,
     r#"ALTER TABLE observations ADD COLUMN IF NOT EXISTS obs_status TEXT NOT NULL DEFAULT 'final'"#,
@@ -289,6 +304,7 @@ const POSTGRES_DDL: &[&str] = &[
     r#"CREATE INDEX IF NOT EXISTS idx_entity_links_tgt ON entity_links (target_type, target_id)"#,
     r#"CREATE INDEX IF NOT EXISTS idx_entity_links_rel ON entity_links (relation_type)"#,
     r#"CREATE INDEX IF NOT EXISTS idx_source_watermarks_family_status ON source_watermarks (source_family, check_status, last_checked_at DESC)"#,
+    r#"CREATE INDEX IF NOT EXISTS idx_auth_jurisdictions_area ON authority_jurisdictions (ref_area_code, satker_entity_id, valid_from)"#,
 ];
 
 impl CentralStore {
@@ -389,7 +405,99 @@ impl CentralStore {
             .await?;
             count += 1;
         }
+        self.seed_authority_jurisdictions().await?;
         Ok(count)
+    }
+
+    /// Seed canonical bitemporal authority-to-territory assignments (`DATA_PROVIDER` <-> `REF_AREA`)
+    /// so multi-wilayah BPS satker & pemekaran/DOB transitions are first-class and queryable.
+    pub async fn seed_authority_jurisdictions(&self) -> SinResult<usize> {
+        let now = Utc::now().to_rfc3339();
+        let rows: &[(&str, &str, &str, &str, &str, &str, &str, Option<&str>, &str, &str, &str)] = &[
+            (
+                "jur-bps-6104-mempawah-primary",
+                "kab-6102-bps",
+                "6104",
+                "6104",
+                "Kabupaten Mempawah (eks Kab. Pontianak)",
+                "primary",
+                "1997-05-19",
+                None,
+                "UU 16/1997; PP 58/2014 perubahan nama Kab. Pontianak menjadi Kab. Mempawah",
+                "dokumen-lokal",
+                "Satker primer BPS Kab. Mempawah (domain WebAPI 6104, Kemendagri 61.02).",
+            ),
+            (
+                "jur-bps-6104-kuburaya-dob-history",
+                "kab-6102-bps",
+                "6104",
+                "6112",
+                "Kabupaten Kubu Raya (pemekaran dari Kab. Pontianak)",
+                "historical_caretaker_dob",
+                "2007-08-10",
+                Some("2012-12-31"),
+                "UU 35/2007 tentang Pembentukan Kab. Kubu Raya",
+                "hipotesis",
+                "Contoh pola 1 satker menaungi >1 wilayah pasca-pemekaran; tanggal akhir pengampuan (valid_to) berstatus hipotesis menunggu verifikasi SK pembentukan satker BPS Kubu Raya.",
+            ),
+            (
+                "jur-bps-6100-kalbar-provincial",
+                "prov-61-bps",
+                "6100",
+                "6100",
+                "Provinsi Kalimantan Barat",
+                "provincial_rollup",
+                "1997-05-19",
+                None,
+                "UU 16/1997",
+                "dokumen-lokal",
+                "Satker BPS Provinsi Kalimantan Barat (domain WebAPI 6100).",
+            ),
+            (
+                "jur-bps-6100-mempawah-peer",
+                "prov-61-bps",
+                "6100",
+                "6104",
+                "Kabupaten Mempawah",
+                "provincial_peer_provider",
+                "1997-05-19",
+                None,
+                "UU 16/1997",
+                "dokumen-lokal",
+                "Domain 6100 menerbitkan seri pembanding 14 kab/kota Kalbar termasuk Mempawah (6104).",
+            ),
+        ];
+        for (aid, satker, dom, area, name, role, vfrom, vto, legal, verif, notes) in rows {
+            sqlx::query(
+                "INSERT INTO authority_jurisdictions
+                 (assignment_id, satker_entity_id, bps_domain_code, ref_area_code, ref_area_name,
+                  jurisdiction_role, valid_from, valid_to, legal_basis, verification, notes, updated_at)
+                 VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
+                 ON CONFLICT (assignment_id) DO UPDATE SET
+                   ref_area_name = EXCLUDED.ref_area_name,
+                   jurisdiction_role = EXCLUDED.jurisdiction_role,
+                   valid_to = EXCLUDED.valid_to,
+                   legal_basis = EXCLUDED.legal_basis,
+                   verification = EXCLUDED.verification,
+                   notes = EXCLUDED.notes,
+                   updated_at = EXCLUDED.updated_at",
+            )
+            .bind(*aid)
+            .bind(*satker)
+            .bind(*dom)
+            .bind(*area)
+            .bind(*name)
+            .bind(*role)
+            .bind(*vfrom)
+            .bind(*vto)
+            .bind(*legal)
+            .bind(*verif)
+            .bind(*notes)
+            .bind(&now)
+            .execute(&self.pool)
+            .await?;
+        }
+        Ok(rows.len())
     }
 
     pub async fn upsert_geo_unit(&self, geo: &GeoUnitInput) -> SinResult<()> {
@@ -2552,6 +2660,13 @@ impl CentralStore {
         .and_then(|s| serde_json::from_str::<Value>(&s).ok())
         .and_then(|v| v.pointer("/counts/var").and_then(Value::as_i64))
         .unwrap_or(434);
+        let bps_6100_expected: i64 = std::fs::read_to_string(
+            repo_root.join("docs/references/05-standar-teknis-interoperabilitas/webapi-bps-katalog-6100.json"),
+        )
+        .ok()
+        .and_then(|s| serde_json::from_str::<Value>(&s).ok())
+        .and_then(|v| v.pointer("/counts/var").and_then(Value::as_i64))
+        .unwrap_or(314);
         let ckan_datasets_expected: i64 = std::fs::read_to_string(
             repo_root.join("docs/references/03-kabupaten-kota/61.02-mempawah/opd-dinas/profil-skema-bank-oneda-23-opd-mempawah.json"),
         )
@@ -2571,9 +2686,9 @@ impl CentralStore {
             .await?;
 
         let distinct_periods_global: Vec<String> = sqlx::query_scalar(
-            "SELECT DISTINCT substring(time_period FROM '^(19|20)[0-9]{2}') AS yr
+            "SELECT DISTINCT substring(time_period FROM '^(?:19|20)[0-9]{2}') AS yr
              FROM observations
-             WHERE is_current = TRUE AND time_period ~ '^(19|20)[0-9]{2}'
+             WHERE is_current = TRUE AND time_period ~ '^(?:19|20)[0-9]{2}'
              ORDER BY yr ASC",
         )
         .fetch_all(&self.pool)
@@ -2581,6 +2696,8 @@ impl CentralStore {
 
         struct FamilySpec<'a> {
             family: &'a str,
+            wm_family: &'a str,
+            wm_key_sql: &'a str,
             display: &'a str,
             expected: i64,
             all_years_policy: &'a str,
@@ -2590,14 +2707,28 @@ impl CentralStore {
         let specs: &[FamilySpec<'_>] = &[
             FamilySpec {
                 family: "bps_webapi",
-                display: "BPS WebAPI v1 (Strategis + Katalog Penuh 6104)",
+                wm_family: "bps_webapi",
+                wm_key_sql: "(source_key LIKE 'bps:6104:%' OR source_key LIKE 'bps:strategic%')",
+                display: "BPS WebAPI v1 Kab. Mempawah (6104 + Strategis)",
                 expected: bps_6104_expected + 1,
-                all_years_policy: "Semua tahun tersedia per variabel via BPS list/model/th (chunk <=3 thn)",
+                all_years_policy: "Semua tahun tersedia per variabel via BPS list/model/th (chunk <=3 thn, fallback legacy turtahun/turvar)",
                 mechanism: "bps_th_list_and_last_update",
-                obs_prefix_sql: "indicator_id LIKE 'bps.%'",
+                obs_prefix_sql: "indicator_id LIKE 'bps.6104.%' OR (indicator_id LIKE 'bps.%' AND indicator_id NOT LIKE 'bps.6100.%')",
+            },
+            FamilySpec {
+                family: "bps_webapi_6100",
+                wm_family: "bps_webapi",
+                wm_key_sql: "source_key LIKE 'bps:6100:%'",
+                display: "BPS WebAPI v1 Prov. Kalbar (6100 — Pembanding 14 Kab/Kota)",
+                expected: bps_6100_expected,
+                all_years_policy: "Semua tahun tersedia per variabel 6100 via BPS list/model/th (chunk <=3 thn)",
+                mechanism: "bps_th_list_and_last_update",
+                obs_prefix_sql: "indicator_id LIKE 'bps.6100.%'",
             },
             FamilySpec {
                 family: "ckan_bank_oneda",
+                wm_family: "ckan_bank_oneda",
+                wm_key_sql: "TRUE",
                 display: "Bank Oneda CKAN Mempawah (426 Dataset / 23 OPD)",
                 expected: ckan_datasets_expected,
                 all_years_policy: "Semua tahun unik per dataset (mode=all, dedup CSV/XLSX, blokir PII EA-02)",
@@ -2606,6 +2737,8 @@ impl CentralStore {
             },
             FamilySpec {
                 family: "dssd_sipd",
+                wm_family: "dssd_sipd",
+                wm_key_sql: "TRUE",
                 display: "SIPD-RI e-Walidata DSSD Mempawah (6102)",
                 expected: 1,
                 all_years_policy: "Semua tahun terisi pada 3.087 indikator lintas 50 urusan (2017–2026)",
@@ -2614,6 +2747,8 @@ impl CentralStore {
             },
             FamilySpec {
                 family: "djpk_apbd",
+                wm_family: "djpk_apbd",
+                wm_key_sql: "TRUE",
                 display: "SIKD DJPK Kemenkeu APBD & TKDD Mempawah (14/05)",
                 expected: djpk_years_expected,
                 all_years_policy: "Semua tahun anggaran tersedia (2020–tahun berjalan)",
@@ -2622,6 +2757,8 @@ impl CentralStore {
             },
             FamilySpec {
                 family: "repo_snapshot",
+                wm_family: "repo_snapshot",
+                wm_key_sql: "TRUE",
                 display: "Snapshot Strategis & Wilkerstat 67 Desa / 9 Kecamatan",
                 expected: 1,
                 all_years_policy: "Seluruh seri terverifikasi (2020–2026) + 67 desa & 9 kec",
@@ -2630,6 +2767,8 @@ impl CentralStore {
             },
             FamilySpec {
                 family: "repo_docs",
+                wm_family: "repo_docs",
+                wm_key_sql: "TRUE",
                 display: "Dokumen Regulasi, EPSS, & Transkrip Video (FTS GIN)",
                 expected: 1,
                 all_years_policy: "Seluruh 22 dokumen inti & transkrip berindeks tsvector",
@@ -2643,7 +2782,7 @@ impl CentralStore {
         let mut all_have_mechanism = true;
 
         for sp in specs {
-            let wm_row = sqlx::query(
+            let wm_sql = format!(
                 "SELECT COUNT(*) AS tracked,
                         COUNT(*) FILTER (WHERE check_status IN ('updated', 'unchanged')) AS complete,
                         COUNT(*) FILTER (WHERE check_status = 'error') AS err_cnt,
@@ -2653,11 +2792,13 @@ impl CentralStore {
                         MAX(last_checked_at) AS max_chk,
                         MAX(last_ingested_at) AS max_ing
                  FROM source_watermarks
-                 WHERE source_family = $1",
-            )
-            .bind(sp.family)
-            .fetch_one(&self.pool)
-            .await?;
+                 WHERE source_family = $1 AND ({})",
+                sp.wm_key_sql
+            );
+            let wm_row = sqlx::query(&wm_sql)
+                .bind(sp.wm_family)
+                .fetch_one(&self.pool)
+                .await?;
 
             let tracked: i64 = wm_row.try_get("tracked")?;
             let complete: i64 = wm_row.try_get("complete")?;
@@ -2697,9 +2838,9 @@ impl CentralStore {
             let obs_count: i64 = sqlx::query_scalar(&obs_sql).fetch_one(&self.pool).await?;
 
             let per_sql = format!(
-                "SELECT DISTINCT substring(time_period FROM '^(19|20)[0-9]{{2}}') AS yr
+                "SELECT DISTINCT substring(time_period FROM '^(?:19|20)[0-9]{{2}}') AS yr
                  FROM observations
-                 WHERE is_current = TRUE AND ({}) AND time_period ~ '^(19|20)[0-9]{{2}}'
+                 WHERE is_current = TRUE AND ({}) AND time_period ~ '^(?:19|20)[0-9]{{2}}'
                  ORDER BY yr ASC",
                 sp.obs_prefix_sql
             );
@@ -2707,14 +2848,16 @@ impl CentralStore {
             let min_period = periods.first().cloned();
             let max_period = periods.last().cloned();
 
-            let err_sample: Vec<String> = sqlx::query_scalar(
+            let err_sql = format!(
                 "SELECT source_key FROM source_watermarks
-                 WHERE source_family = $1 AND check_status = 'error'
+                 WHERE source_family = $1 AND ({}) AND check_status = 'error'
                  ORDER BY source_key ASC LIMIT 10",
-            )
-            .bind(sp.family)
-            .fetch_all(&self.pool)
-            .await?;
+                sp.wm_key_sql
+            );
+            let err_sample: Vec<String> = sqlx::query_scalar(&err_sql)
+                .bind(sp.wm_family)
+                .fetch_all(&self.pool)
+                .await?;
 
             let has_mech = tracked > 0 && max_chk.is_some();
             if !has_mech {
@@ -2796,6 +2939,10 @@ impl CentralStore {
                 match f.source_family.as_str() {
                     "bps_webapi" => next_actions.push(format!(
                         "Tuntaskan BPS 6104 semua tahun ({:.1}%, err={}): sin sync bps --scope 6104 --all-years",
+                        f.coverage_pct, f.error_sources
+                    )),
+                    "bps_webapi_6100" => next_actions.push(format!(
+                        "Tuntaskan BPS Prov. Kalbar 6100 semua tahun ({:.1}%, err={}): sin sync bps --scope 6100 --all-years",
                         f.coverage_pct, f.error_sources
                     )),
                     "ckan_bank_oneda" => next_actions.push(format!(

@@ -45,6 +45,7 @@ fn schedule(schedule: &mut Schedule) {
 
     // 6. Weekly live BPS WebAPI 6100/6104 strategic ALL-years sync (Tuesdays 04:45 UTC = 11:45 WIB)
     // 7. Weekly incremental BPS 6104 full catalog ALL-years sync via list/model/th (Sundays 05:30 UTC = 12:30 WIB; skips unchanged via last_update!)
+    // 8. Weekly incremental BPS 6100 Prov. Kalbar full catalog ALL-years sync (Sundays 06:15 UTC = 13:15 WIB)
     if std::env::var("BPS_WEBAPI_KEY")
         .map(|k| !k.trim().is_empty())
         .unwrap_or(false)
@@ -57,6 +58,10 @@ fn schedule(schedule: &mut Schedule) {
             .job(IngestSourceJob::bps_sync_scope("6104:all"))
             .on_queue("ingest")
             .cron("30 5 * * 0");
+        schedule
+            .job(IngestSourceJob::bps_sync_scope("6100:all"))
+            .on_queue("ingest")
+            .cron("15 6 * * 0");
     }
 }
 
