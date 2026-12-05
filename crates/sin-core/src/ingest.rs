@@ -3257,11 +3257,176 @@ fn is_year_column(h: &str) -> Option<String> {
     None
 }
 
+/// Returns `true` when a tabular column header represents a metadata, geographic code,
+/// identifier, year, or row-index column that MUST NEVER be selected as `obs_value`.
+/// Handles OPD typos such as `kode_provinsibitly/1datasetda`, `kode_kabupaten_kota`,
+/// `kode_desa_kelurahan`, `kode_bps_*`, `kode_kemendagri_*`, `no`, `tahun`, etc.
+pub fn is_metadata_code_column(col_name: &str) -> bool {
+    let low = col_name.trim().to_ascii_lowercase();
+    if low.is_empty() {
+        return true;
+    }
+    if matches!(
+        low.as_str(),
+        "no" | "nomor"
+            | "id"
+            | "row_no"
+            | "tahun"
+            | "year"
+            | "periode"
+            | "time_period"
+            | "satuan"
+            | "unit"
+            | "sheet"
+            | "resource_id"
+            | "dataset_slug"
+            | "organization_slug"
+            | "nik"
+            | "nip"
+            | "npsn"
+            | "nsm"
+            | "kbli"
+            | "kdkec"
+            | "kddesa"
+            | "kdkab"
+            | "kdprov"
+            | "nmkec"
+            | "nmdesa"
+    ) {
+        return true;
+    }
+    low.starts_with("kode")
+        || low.starts_with("kd_")
+        || low.starts_with("id_")
+        || low.starts_with("no_")
+        || low.starts_with("nomor_")
+        || low.starts_with("nama_")
+        || low.ends_with("_id")
+        || low.ends_with("_code")
+        || low.ends_with("_kode")
+        || low.ends_with("_bps")
+        || low.ends_with("_kemendagri")
+}
+
+/// Select the semantically best measure `(obs_value, obs_value_text)` from a tabular row's
+/// `(column_name, raw_cell_value)` pairs.
+/// - Excludes all metadata/code/identifier columns via `is_metadata_code_column`.
+/// - When `unit` or `indicator_name` indicates a percentage/coverage metric, prioritizes columns
+///   named `persentase`/`persen`/`cakupan`/`rasio`/`proporsi` (value in `0..=100`) over `jumlah_*`.
+/// - Otherwise prefers explicit measure columns (`jumlah`, `nilai`, `total`, `realisasi`, etc.)
+///   and falls back to categorical text (`klasifikasi`, `status`, `kategori`, `predikat`, `kondisi`)
+///   when a dataset has no numeric measure (preventing geo-code fallback bugs).
+pub fn pick_best_measure_from_cells(
+    cells: &[(String, String)],
+    unit: &str,
+    indicator_name: &str,
+) -> (Option<f64>, Option<String>) {
+    let unit_low = unit.trim().to_ascii_lowercase();
+    let ind_low = indicator_name.trim().to_ascii_lowercase();
+    let wants_pct = unit_low.contains("persen")
+        || unit_low == "%"
+        || ind_low.starts_with("persentase")
+        || ind_low.starts_with("cakupan")
+        || ind_low.starts_with("proporsi");
+
+    let mut numeric_candidates: Vec<(String, f64)> = Vec::new();
+    let mut categorical_candidates: Vec<(String, String)> = Vec::new();
+
+    for (key, raw_val) in cells {
+        let trimmed = raw_val.trim();
+        if trimmed.is_empty() || trimmed == "-" {
+            continue;
+        }
+        if is_metadata_code_column(key) {
+            continue;
+        }
+        let low = key.trim().to_ascii_lowercase();
+        if let Some(n) = parse_flexible_number(trimmed) {
+            if n.is_finite() {
+                numeric_candidates.push((low, n));
+            }
+        } else if matches!(
+            low.as_str(),
+            "klasifikasi"
+                | "status"
+                | "kategori"
+                | "predikat"
+                | "kondisi"
+                | "peringkat"
+                | "keterangan"
+                | "hasil"
+                | "nilai_akreditasi"
+                | "nilai_evaluasi"
+        ) || low.starts_with("klasifikasi_")
+            || low.starts_with("status_")
+            || low.starts_with("kondisi_")
+        {
+            categorical_candidates.push((low, trimmed.chars().take(240).collect()));
+        }
+    }
+
+    if wants_pct {
+        if let Some((_, val)) = numeric_candidates.iter().rev().find(|(k, v)| {
+            (k.contains("persen")
+                || k.contains("cakupan")
+                || k.contains("rasio")
+                || k.contains("proporsi")
+                || k.contains('%'))
+                && *v >= 0.0
+                && *v <= 100.0
+        }) {
+            return (Some(*val), None);
+        }
+        if let Some((_, val)) = numeric_candidates.iter().rev().find(|(k, _)| {
+            k.contains("persen")
+                || k.contains("cakupan")
+                || k.contains("rasio")
+                || k.contains("proporsi")
+                || k.contains('%')
+        }) {
+            return (Some(*val), None);
+        }
+    }
+
+    if let Some((_, val)) = numeric_candidates.iter().rev().find(|(k, _)| {
+        k.contains("jumlah")
+            || k.contains("total")
+            || k.contains("nilai")
+            || k.contains("realisasi")
+            || k.contains("anggaran")
+            || k.contains("pagu")
+            || k.contains("produksi")
+            || k.contains("luas")
+            || k.contains("volume")
+            || k.contains("skor")
+            || k.contains("indeks")
+            || k.contains("panjang")
+            || k.contains("berat")
+            || k.contains("capaian")
+            || k.contains("target")
+            || k.contains("persen")
+            || k.contains("rasio")
+    }) {
+        return (Some(*val), None);
+    }
+
+    if let Some((_, val)) = numeric_candidates.last() {
+        return (Some(*val), None);
+    }
+
+    if let Some((_, txt)) = categorical_candidates.first() {
+        return (None, Some(txt.clone()));
+    }
+
+    (None, None)
+}
+
 /// Content-sniffing Bank Oneda tabular parser (in-memory XLSX/XLS/CSV):
 /// - Detects magic bytes (`PK\x03\x04` XLSX / `D0 CF 11 E0` XLS) even when CKAN metadata mislabels CSV as XLSX.
 /// - Normalizes Bank Oneda headers, strips empty/spacer rows & phantom trailing columns.
 /// - Automatically unpivots wide multi-year tables (`2020`, `2021`, ..., `2026`).
-/// - Maps canonical kecamatan names (`Siantan` -> `6104010`) and blocks PII/BNBA headers (`EA-02`).
+/// - Maps canonical kecamatan names (`Siantan` -> `6104080`), excludes all metadata/code columns from `obs_value`,
+///   prioritizes percentage columns for percentage metrics, and blocks PII/BNBA headers (`EA-02`).
 pub fn parse_tabular_bytes_smart(
     bytes: &[u8],
     indicator_id: &str,
@@ -3420,7 +3585,7 @@ pub fn parse_tabular_bytes_smart(
             let mut row_area = default_area_code.to_string();
             let mut row_unit = default_unit.to_string();
             let mut row_tier = tier;
-            let mut first_num: Option<f64> = None;
+            let mut row_cells: Vec<(String, String)> = Vec::new();
 
             for (i, cell) in row.iter().enumerate() {
                 if cell.is_empty() {
@@ -3461,27 +3626,9 @@ pub fn parse_tabular_bytes_smart(
                         row_area = code.to_string();
                         row_tier = GovernanceTier::Kecamatan;
                     }
-                } else if !is_wide_years
-                    && first_num.is_none()
-                    && !matches!(
-                        lower.as_str(),
-                        "no" | "nomor"
-                            | "kode_provinsi"
-                            | "kode_kabupaten"
-                            | "kode_bps_kabupaten"
-                            | "kode_kemendagri_kabupaten"
-                            | "kode_kemendagri_kecamatan"
-                            | "kode_wilayah_administrasi"
-                            | "kode_wilayah_administrasi_kecamatan"
-                            | "kode_wilayah_kerja_statistik"
-                            | "kode_faskes"
-                            | "kode_puskesmas"
-                            | "kode_kbli"
-                    )
-                {
-                    if let Some(n) = parse_flexible_number(cell) {
-                        first_num = Some(n);
-                    }
+                }
+                if !is_wide_years {
+                    row_cells.push((key.clone(), cell.clone()));
                 }
                 // Keep descriptor values concise (< 240 chars) in JSONB dimensions
                 let val_clean: String = cell.chars().take(240).collect();
@@ -3532,14 +3679,20 @@ pub fn parse_tabular_bytes_smart(
                     rejected += 1;
                     continue;
                 }
+                let (picked_num, picked_text) =
+                    pick_best_measure_from_cells(&row_cells, &row_unit, indicator_name);
+                if picked_num.is_none() && picked_text.is_none() {
+                    rejected += 1;
+                    continue;
+                }
                 let obs = ObservationInput {
                     indicator_id: indicator_id.to_string(),
                     indicator_name: indicator_name.to_string(),
                     ref_area_code: row_area,
                     ref_area_tier: row_tier,
                     time_period: row_time,
-                    obs_value: first_num,
-                    obs_value_text: None,
+                    obs_value: picked_num,
+                    obs_value_text: picked_text,
                     unit: row_unit,
                     obs_status: Some("final".into()),
                     rse_pct: None,

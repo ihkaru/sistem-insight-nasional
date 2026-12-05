@@ -164,6 +164,6 @@ cargo test --workspace
 cargo run -p sin-cli -- todo --executor human --ready --json
 cargo run -p sin-cli -- ingest snapshot --json
 cargo run -p sin-cli -- quality --json
-sin doctor --strict --json          # Audit deterministik 14-poin Agent-Readiness (exit 0 jika 100% siap)
-sin doctor --fix --strict --json    # Perbaikan idempoten (normalisasi geo, both_null, verification, failed_jobs)
+sin doctor --strict --json          # Audit deterministik 20-poin Agent-Readiness + Forensik Statistik (exit 0 jika 100% siap)
+sin doctor --fix --strict --json    # Perbaikan idempoten (geo, parser CKAN, dedup BPS, satuan, flag anomali hulu)
 ```

@@ -548,7 +548,7 @@ impl CentralStore {
             .map_err(crate::error::SinError::from)
         };
 
-        let (health, sanity, completeness, obs_row, orphan_rows_vec, aux_row, bps_vervar_groups) = tokio::try_join!(
+        let (health, sanity, completeness, obs_row, orphan_rows_vec, aux_row, bps_vervar_groups, forensics) = tokio::try_join!(
             self.db_health_report(),
             self.db_sanity_check(),
             self.sources_completeness_report(repo_root),
@@ -556,9 +556,10 @@ impl CentralStore {
             orphan_areas_fut,
             aux_counts_fut,
             bps_geo_axis_fut,
+            self.scan_statistical_forensics(),
         )?;
 
-        let mut checks = Vec::with_capacity(14);
+        let mut checks = Vec::with_capacity(20);
         let mut remediation = Vec::new();
 
         // DOC-01: Schema health (17 tables + 7 indexes)
@@ -938,6 +939,145 @@ impl CentralStore {
             auto_fixable: false,
         });
 
+        // DOC-15: Zero parser geo-code leakage into obs_value (e.g. 61, 6102, 6104, 6104080..6104121 in CKAN)
+        let doc15_ok = forensics.geo_code_leaked_rows == 0;
+        checks.push(DoctorCheckItem {
+            check_id: "DOC-15".into(),
+            pillar: "parser_value_integrity".into(),
+            severity: "critical".into(),
+            passed: doc15_ok,
+            title: "Nol kebocoran kode wilayah/metadata (61/6102/6104/6104xxx) ke obs_value".into(),
+            detail: format!(
+                "Baris CKAN bocor kode wilayah={} ({} indikator)",
+                forensics.geo_code_leaked_rows, forensics.geo_code_leaked_indicators
+            ),
+            evidence: json!({
+                "geo_code_leaked_rows": forensics.geo_code_leaked_rows,
+                "geo_code_leaked_indicators": forensics.geo_code_leaked_indicators,
+            }),
+            auto_fixable: !doc15_ok,
+        });
+
+        // DOC-16: Zero percentage-vs-count column inversion in CKAN
+        let doc16_ok = forensics.pct_count_inverted_rows == 0;
+        checks.push(DoctorCheckItem {
+            check_id: "DOC-16".into(),
+            pillar: "percentage_column_integrity".into(),
+            severity: "critical".into(),
+            passed: doc16_ok,
+            title: "Nol inversi kolom persentase vs jumlah absolut (satuan persen dengan nilai >100)".into(),
+            detail: format!(
+                "Baris satuan persen >100 yang punya kolom persentase valid di dimensions={} ({} indikator)",
+                forensics.pct_count_inverted_rows, forensics.pct_count_inverted_indicators
+            ),
+            evidence: json!({
+                "pct_count_inverted_rows": forensics.pct_count_inverted_rows,
+                "pct_count_inverted_indicators": forensics.pct_count_inverted_indicators,
+            }),
+            auto_fixable: !doc16_ok,
+        });
+
+        // DOC-17: Zero logical cell duplication or conflicting values on canonical strategic BPS series
+        let doc17_ok = forensics.strategic_dup_cells == 0;
+        checks.push(DoctorCheckItem {
+            check_id: "DOC-17".into(),
+            pillar: "logical_deduplication".into(),
+            severity: "critical".into(),
+            passed: doc17_ok,
+            title: "Nol duplikasi sel logis & konflik nilai antar-kanal pada indikator strategis BPS".into(),
+            detail: format!(
+                "Sel ganda aktif={} (konflik nilai berbeda={}, mis. SP2010 vs LF SP2020)",
+                forensics.strategic_dup_cells, forensics.strategic_conflict_cells
+            ),
+            evidence: json!({
+                "strategic_duplicate_cells": forensics.strategic_dup_cells,
+                "strategic_conflicting_cells": forensics.strategic_conflict_cells,
+            }),
+            auto_fixable: !doc17_ok,
+        });
+
+        // DOC-18: 100% unit synchronization between observations.unit and indicators.unit
+        let doc18_ok = forensics.unit_desync_rows == 0;
+        checks.push(DoctorCheckItem {
+            check_id: "DOC-18".into(),
+            pillar: "unit_synchronization".into(),
+            severity: "warning".into(),
+            passed: doc18_ok,
+            title: "100% sinkronisasi satuan observations.unit selaras dengan katalog indicators.unit".into(),
+            detail: format!(
+                "Baris satuan tidak sinkron={} ({} indikator)",
+                forensics.unit_desync_rows, forensics.unit_desync_indicators
+            ),
+            evidence: json!({
+                "unit_desync_rows": forensics.unit_desync_rows,
+                "unit_desync_indicators": forensics.unit_desync_indicators,
+            }),
+            auto_fixable: !doc18_ok,
+        });
+
+        // DOC-19: Domain bounds, mathematical identities (HLS >= RLS, P0 >= P1 >= P2), & upstream caveat flagging
+        let doc19_ok = forensics.gini_out_of_bounds_rows == 0
+            && forensics.hls_lt_rls_violations == 0
+            && forensics.fgt_poverty_order_violations == 0
+            && forensics.unflagged_negative_physical_rows == 0
+            && forensics.unflagged_multi_measure_indicators == 0;
+        checks.push(DoctorCheckItem {
+            check_id: "DOC-19".into(),
+            pillar: "domain_math_identities".into(),
+            severity: "warning".into(),
+            passed: doc19_ok,
+            title: "Batas domain statistik, identitas matematis (HLS>=RLS, P0>=P1>=P2), & flag hulu negatif/multi-satuan".into(),
+            detail: format!(
+                "gini_oob={}, hls<rls={}, fgt_err={}, negatif_fisik_belum_bertanda={}/{}, tabel_multi_satuan_belum_bertanda={}/{}",
+                forensics.gini_out_of_bounds_rows,
+                forensics.hls_lt_rls_violations,
+                forensics.fgt_poverty_order_violations,
+                forensics.unflagged_negative_physical_rows,
+                forensics.total_negative_physical_rows,
+                forensics.unflagged_multi_measure_indicators,
+                forensics.total_multi_measure_indicators
+            ),
+            evidence: json!({
+                "gini_out_of_bounds_rows": forensics.gini_out_of_bounds_rows,
+                "hls_lt_rls_violations": forensics.hls_lt_rls_violations,
+                "fgt_poverty_order_violations": forensics.fgt_poverty_order_violations,
+                "total_negative_physical_rows": forensics.total_negative_physical_rows,
+                "unflagged_negative_physical_rows": forensics.unflagged_negative_physical_rows,
+                "total_multi_measure_indicators": forensics.total_multi_measure_indicators,
+                "unflagged_multi_measure_indicators": forensics.unflagged_multi_measure_indicators,
+            }),
+            auto_fixable: forensics.unflagged_negative_physical_rows > 0
+                || forensics.unflagged_multi_measure_indicators > 0,
+        });
+
+        // DOC-20: Temporal & spatial forensics (decimal flatlines, full-vector copy-paste, cross-region broadcasts, 100x scale breaks)
+        let doc20_ok = forensics.unflagged_forensic_rows == 0;
+        checks.push(DoctorCheckItem {
+            check_id: "DOC-20".into(),
+            pillar: "temporal_spatial_forensics".into(),
+            severity: "warning".into(),
+            passed: doc20_ok,
+            title: "Forensik lintas-tahun & lintas-wilayah (flatline desimal, copy-paste vektor, lompatan skala >=100x)".into(),
+            detail: format!(
+                "flatline_desimal={} seri, copy_paste_vektor={} pasang_tahun, siar_identik_wilayah={} irisan, lompatan_100x={} seri, belum_bertanda_flag={}, total_baris_berflag_agen={}",
+                forensics.decimal_flatline_series,
+                forensics.full_vector_copy_pairs,
+                forensics.cross_region_broadcast_slices,
+                forensics.scale_break_100x_series,
+                forensics.unflagged_forensic_rows,
+                forensics.total_flagged_advisory_rows
+            ),
+            evidence: json!({
+                "decimal_flatline_series": forensics.decimal_flatline_series,
+                "full_vector_copy_pairs": forensics.full_vector_copy_pairs,
+                "cross_region_broadcast_slices": forensics.cross_region_broadcast_slices,
+                "scale_break_100x_series": forensics.scale_break_100x_series,
+                "unflagged_forensic_rows": forensics.unflagged_forensic_rows,
+                "total_flagged_advisory_rows": forensics.total_flagged_advisory_rows,
+            }),
+            auto_fixable: !doc20_ok,
+        });
+
         let has_auto_fixable = checks.iter().any(|c| !c.passed && c.auto_fixable);
         if has_auto_fixable {
             remediation.push(
@@ -1006,6 +1146,33 @@ impl CentralStore {
             action_id: "FIX-GEO-03".into(),
             description: "Selaraskan REF_AREA & tier pada tabel BPS bersumbu wilayah (kode vervar sekuensial Inflasi/IHK & koreksi salah-kode hulu 6100=Sambas -> 6101) tanpa menyentuh tabel pelabuhan/negara mitra".into(),
             rows_affected: geo_axis_aligned,
+            status: "applied".into(),
+        });
+
+        // FIX-VAL-02: Recover CKAN rows where geo/metadata codes (61, 6102, 6104, 6104xxx) leaked into obs_value
+        let geo_leaks_fixed = self.fix_ckan_geo_code_leaks().await?;
+        actions.push(DoctorFixAction {
+            action_id: "FIX-VAL-02".into(),
+            description: "Pulihkan baris CKAN yang tercemar kode wilayah (61/6102/6104/6104xxx) dari kolom ukuran/kategorik asli di dimensions".into(),
+            rows_affected: geo_leaks_fixed,
+            status: "applied".into(),
+        });
+
+        // FIX-VAL-03: Recover CKAN percentage columns when unit='persen' but obs_value > 100
+        let pct_fixed = self.fix_ckan_percentage_inversions().await?;
+        actions.push(DoctorFixAction {
+            action_id: "FIX-VAL-03".into(),
+            description: "Pulihkan nilai persentase valid (0-100) dari kolom persentase/cakupan di dimensions pada baris CKAN bersatuan persen >100".into(),
+            rows_affected: pct_fixed,
+            status: "applied".into(),
+        });
+
+        // FIX-DUP-01: Deduplicate overlapping active strategic BPS series by channel precedence
+        let dups_retired = self.fix_strategic_bps_duplicates().await?;
+        actions.push(DoctorFixAction {
+            action_id: "FIX-DUP-01".into(),
+            description: "Deduplikasi bitemporal sel logis ganda pada indikator strategis BPS (prioritas webapi_bps_live_sync > webapi_bps_2026 > legacy)".into(),
+            rows_affected: dups_retired,
             status: "applied".into(),
         });
 
@@ -1101,6 +1268,24 @@ impl CentralStore {
             action_id: "FIX-SEM-01".into(),
             description: "Perkaya metadata semantik indicators (nama kanonis, higher_is_better, kode SDSN Kepka BPS 996/2025, & satuan pasti non-generik)".into(),
             rows_affected: sem_updated,
+            status: "applied".into(),
+        });
+
+        // FIX-UNIT-01: Sync observations.unit with canonical indicators.unit (must run after FIX-SEM-01)
+        let units_synced = self.fix_observation_unit_desync().await?;
+        actions.push(DoctorFixAction {
+            action_id: "FIX-UNIT-01".into(),
+            description: "Sinkronkan kolom observations.unit agar 100% identik dengan katalog kanonis indicators.unit".into(),
+            rows_affected: units_synced,
+            status: "applied".into(),
+        });
+
+        // FIX-FLAG-01: Attach explicit epistemic attributes.data_quality_flags onto upstream statistical caveats
+        let flags_attached = self.fix_upstream_anomaly_flags().await?;
+        actions.push(DoctorFixAction {
+            action_id: "FIX-FLAG-01".into(),
+            description: "Sematkan tag peringatan epistemik attributes.data_quality_flags pada anomali hulu (negatif fisik, multi-satuan, flatline carry-forward, lompatan skala >=100x)".into(),
+            rows_affected: flags_attached,
             status: "applied".into(),
         });
 

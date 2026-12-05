@@ -1,3 +1,4 @@
+pub mod anomalies;
 pub mod db_health;
 pub mod diversity;
 pub mod doctor;
@@ -8,6 +9,10 @@ pub mod roadmap;
 pub mod store;
 pub mod sync;
 
+pub use anomalies::{
+    StatisticalForensicsSnapshot, is_structural_constant_indicator, recover_percentage_from_dims,
+    strategic_channel_precedence, value_matches_own_code_dimension,
+};
 pub use db_health::{
     DbHealthReport, DbSanityReport, DbTablesPreviewReport, EXPECTED_V2_TABLES,
     REQUIRED_V2_INDEXES, SanityCheckItem, TablePreview, TableStatusRow,
@@ -29,7 +34,8 @@ pub use error::{
 };
 pub use ingest::{
     ApiIngestRequest, DEFAULT_DSSD_CATALOG_REL, FileIngestRequest, IngestReport,
-    ingest_dssd_catalog, parse_tabular_bytes_smart, resolve_mempawah_kecamatan_code,
+    ingest_dssd_catalog, is_metadata_code_column, parse_flexible_number, parse_tabular_bytes_smart,
+    pick_best_measure_from_cells, resolve_mempawah_kecamatan_code,
 };
 pub use sync::{
     BpsSyncScope, CkanSyncMode, DEFAULT_YT_GATEWAY_URL, YoutubeIngestRequest,

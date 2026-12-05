@@ -123,7 +123,7 @@ sin db health
 sin db sanity --strict --json
 sin db tables --limit 3
 
-# Audit deterministik 14-poin Agent-Readiness (`DOC-01..DOC-14`) & auto-fix idempoten (`FIX-GEO-01..FIX-QUEUE-01`)
+# Audit deterministik 20-poin Agent-Readiness + Forensik Statistik (`DOC-01..DOC-20`) & auto-fix idempoten
 sin doctor --strict --json
 sin doctor --fix --strict --json
 ```
