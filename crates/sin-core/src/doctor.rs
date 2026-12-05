@@ -1,4 +1,4 @@
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::path::Path;
 
 use chrono::Utc;
@@ -8,7 +8,7 @@ use serde_json::{Value, json};
 use sqlx::Row;
 
 use crate::error::SinResult;
-use crate::models::canonical_series_key;
+use crate::models::{GovernanceTier, canonical_series_key};
 use crate::store::CentralStore;
 
 /// Obsolete Mempawah kecamatan codes -> canonical Wilkerstat 2026 7-digit BPS codes.
@@ -124,6 +124,270 @@ pub fn normalize_canonical_area_code(raw: &str) -> String {
     trimmed.to_string()
 }
 
+/// Match exact, unambiguous canonical Indonesian/Kalbar geo labels when BPS uses sequential
+/// `vervar_code` (e.g. `1`/`2`/`3` in `bps.6100.v1` Inflasi / `v2` IHK) or mis-keyed 4-digit codes
+/// (e.g. `bps.6100.v443`/`v445` where Sambas was coded `6100` instead of `6101`).
+/// Uses strict normalized equality (never substring matching) so station/airport labels like
+/// `"Supadio-Kubu Raya"` or kecamatan names like `"Mempawah Hilir"` never falsely match.
+pub fn resolve_exact_unambiguous_geo_label(vv_lbl: &str) -> Option<(&'static str, GovernanceTier)> {
+    let normalized = vv_lbl
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ")
+        .to_ascii_lowercase();
+    match normalized.as_str() {
+        "indonesia" | "nasional" => Some(("0000", GovernanceTier::Nasional)),
+        "kalimantan barat" | "provinsi kalimantan barat" | "prov. kalimantan barat" => {
+            Some(("6100", GovernanceTier::Provinsi))
+        }
+        "sambas" | "kabupaten sambas" | "kab. sambas" | "kab sambas" => {
+            Some(("6101", GovernanceTier::Kabkot))
+        }
+        "bengkayang" | "kabupaten bengkayang" | "kab. bengkayang" | "kab bengkayang" => {
+            Some(("6102", GovernanceTier::Kabkot))
+        }
+        "landak" | "kabupaten landak" | "kab. landak" | "kab landak" => {
+            Some(("6103", GovernanceTier::Kabkot))
+        }
+        "mempawah"
+        | "kabupaten mempawah"
+        | "kab. mempawah"
+        | "kab mempawah"
+        | "kabupaten pontianak"
+        | "kab. pontianak"
+        | "kab pontianak" => Some(("6104", GovernanceTier::Kabkot)),
+        "sanggau" | "kabupaten sanggau" | "kab. sanggau" | "kab sanggau" => {
+            Some(("6105", GovernanceTier::Kabkot))
+        }
+        "ketapang" | "kabupaten ketapang" | "kab. ketapang" | "kab ketapang" => {
+            Some(("6106", GovernanceTier::Kabkot))
+        }
+        "sintang" | "kabupaten sintang" | "kab. sintang" | "kab sintang" => {
+            Some(("6107", GovernanceTier::Kabkot))
+        }
+        "kapuas hulu" | "kabupaten kapuas hulu" | "kab. kapuas hulu" | "kab kapuas hulu" => {
+            Some(("6108", GovernanceTier::Kabkot))
+        }
+        "sekadau" | "kabupaten sekadau" | "kab. sekadau" | "kab sekadau" => {
+            Some(("6109", GovernanceTier::Kabkot))
+        }
+        "melawi" | "kabupaten melawi" | "kab. melawi" | "kab melawi" => {
+            Some(("6110", GovernanceTier::Kabkot))
+        }
+        "kayong utara"
+        | "kabupaten kayong utara"
+        | "kab. kayong utara"
+        | "kab kayong utara" => Some(("6111", GovernanceTier::Kabkot)),
+        "kubu raya" | "kabupaten kubu raya" | "kab. kubu raya" | "kab kubu raya" => {
+            Some(("6112", GovernanceTier::Kabkot))
+        }
+        "pontianak" | "kota pontianak" => Some(("6171", GovernanceTier::Kabkot)),
+        "singkawang" | "kota singkawang" => Some(("6172", GovernanceTier::Kabkot)),
+        _ => None,
+    }
+}
+
+/// Table-level structural detector: returns `true` only when a BPS table's `vervar` axis genuinely
+/// represents territorial `REF_AREA` (>= 60% of distinct non-total labels are canonical geo names).
+/// Prevents false geo-tagging on seaport tables (e.g. `v353`/`v356` with Sintete, Pemangkat, Kijing)
+/// or foreign trade partner-country tables (e.g. `v257` Negara Asal Impor).
+pub fn is_geo_vervar_axis<'a>(labels: impl IntoIterator<Item = &'a str>) -> bool {
+    let mut distinct: HashSet<String> = HashSet::new();
+    for raw in labels {
+        let norm = raw
+            .split_whitespace()
+            .collect::<Vec<_>>()
+            .join(" ")
+            .to_ascii_lowercase();
+        if norm.is_empty()
+            || matches!(
+                norm.as_str(),
+                "total" | "jumlah" | "semua" | "keseluruhan" | "rata-rata" | "total kalbar"
+            )
+            || norm.starts_with("gabungan ")
+        {
+            continue;
+        }
+        distinct.insert(norm);
+    }
+    if distinct.is_empty() {
+        return false;
+    }
+    let matched = distinct
+        .iter()
+        .filter(|lbl| resolve_exact_unambiguous_geo_label(lbl).is_some())
+        .count();
+    matched * 5 >= distinct.len() * 3
+}
+
+/// Conservative semantic enrichment for indicators: clean canonical name, official Kepka BPS 996/2025
+/// `sdsn_code`, polarity (`higher_is_better`), and unambiguous measurement unit when currently generic.
+pub fn infer_indicator_semantics(
+    indicator_id: &str,
+    name: &str,
+    current_unit: &str,
+) -> (Option<&'static str>, Option<&'static str>, Option<bool>, Option<&'static str>) {
+    let clean_name = if indicator_id == "bps.miskin" && name.trim().eq_ignore_ascii_case("miskin") {
+        Some("Persentase Penduduk Miskin (P0)")
+    } else {
+        None
+    };
+
+    let mut sdsn: Option<&'static str> = None;
+    let mut hib: Option<bool> = None;
+    for (id, rule_sdsn, rule_hib) in INDICATOR_SEMANTIC_RULES {
+        if indicator_id == *id {
+            sdsn = *rule_sdsn;
+            hib = *rule_hib;
+            break;
+        }
+    }
+
+    let low = name
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ")
+        .to_ascii_lowercase();
+
+    // Official Kepka BPS 996/2025 SDSN & polarity by unambiguous indicator title across 6100/6104 catalogs
+    if sdsn.is_none() || hib.is_none() {
+        let inferred: (Option<&'static str>, Option<bool>) = if low.contains("persentase penduduk miskin")
+            || low == "tingkat kemiskinan"
+        {
+            (Some("33110020"), Some(false))
+        } else if low.contains("gini rasio") || low.contains("rasio gini") {
+            (Some("33110012"), Some(false))
+        } else if low.contains("indeks pembangunan manusia") {
+            (Some("33110001"), Some(true))
+        } else if low.contains("indeks pembangunan gender") {
+            (Some("33210001"), Some(true))
+        } else if low.contains("indeks ketimpangan gender") {
+            (Some("33210018"), Some(false))
+        } else if low.contains("tingkat pengangguran terbuka") {
+            (Some("10210083"), Some(false))
+        } else if low.contains("tingkat partisipasi angkatan kerja") || low.starts_with("tpak") {
+            (Some("10210100"), Some(true))
+        } else if low.contains("harapan lama sekolah") {
+            (Some("10310003"), Some(true))
+        } else if low.contains("rata-rata lama sekolah") || low.contains("rata - rata lama sekolah") {
+            (Some("10310050"), Some(true))
+        } else if low.contains("usia harapan hidup") || low.contains("angka harapan hidup") {
+            (Some("10410187"), Some(true))
+        } else if low.contains("pengeluaran per kapita") || low.contains("pengeluaran riil per kapita") {
+            (Some("10510012"), Some(true))
+        } else if low.contains("laju pertumbuhan ekonomi")
+            || low.contains("laju pertumbuhan produk domestik regional bruto")
+            || low.contains("laju pertumbuhan pdrb")
+        {
+            (Some("22010011"), Some(true))
+        } else if low.contains("pdrb per kapita") || low.contains("produk domestik regional bruto per kapita") {
+            (Some("32010046"), Some(true))
+        } else if low.contains("inflasi") {
+            (None, Some(false))
+        } else if low.contains("angka buta huruf")
+            || low.contains("indeks kedalaman kemiskinan")
+            || low.contains("indeks keparahan kemiskinan")
+            || low.contains("indeks kemahalan konstruksi")
+            || low.contains("angka kematian bayi")
+            || low.contains("angka kematian ibu")
+            || low.contains("prevalensi stunting")
+        {
+            (None, Some(false))
+        } else if low.contains("angka melek huruf")
+            || low.contains("angka partisipasi sekolah")
+            || low.contains("angka partisipasi murni")
+            || low.contains("angka partisipasi kasar")
+            || low.contains("indeks pemberdayaan gender")
+            || low == "ntp"
+            || low.contains("nilai tukar petani")
+            || low.contains("air minum layak")
+            || low.contains("sanitasi layak")
+        {
+            (None, Some(true))
+        } else if indicator_id == "djpk.apbd.belanja_pegawai_share_pct" {
+            (None, Some(false))
+        } else {
+            (None, None)
+        };
+        if sdsn.is_none() {
+            sdsn = inferred.0;
+        }
+        if hib.is_none() {
+            hib = inferred.1;
+        }
+    }
+
+    // Conservative unit inference ONLY when current unit is a generic placeholder
+    let u_low = current_unit.trim().to_ascii_lowercase();
+    let is_generic_unit = matches!(
+        u_low.as_str(),
+        "" | "unit" | "nilai" | "-" | "n/a" | "unknown" | "tidak ada"
+    );
+    let inferred_unit = if is_generic_unit && (indicator_id.starts_with("bps.") || indicator_id.starts_with("ckan.")) {
+        if low.contains("(miliar rupiah)") || low.contains("(milyar rupiah)") {
+            Some("Miliar Rupiah")
+        } else if low.contains("(juta rupiah)") {
+            Some("Juta Rupiah")
+        } else if low.contains("(ribu rupiah)") {
+            Some("Ribu Rupiah")
+        } else if low.contains("(rupiah)") || low.contains("(rp)") {
+            Some("Rupiah")
+        } else if low.contains("(persen)") || low.contains("(%)") {
+            Some("Persen")
+        } else if low.contains("(ton)") {
+            Some("Ton")
+        } else if low.contains("(hektar)") || low.contains("(ha)") {
+            Some("Hektar")
+        } else if low.contains("(km)") {
+            Some("Km")
+        } else if low.contains("gini rasio")
+            || low.contains("rasio gini")
+            || low.contains("indeks ")
+            || low == "ntp"
+            || low.contains("nilai tukar petani")
+        {
+            Some("Indeks")
+        } else if low.starts_with("persentase ")
+            || low.starts_with("tingkat ")
+            || low.starts_with("laju ")
+            || low.starts_with("inflasi")
+            || low.starts_with("tpak")
+            || low.starts_with("tpt")
+            || low.contains("angka partisipasi")
+            || low.contains("angka melek huruf")
+            || low.contains("angka buta huruf")
+            || low.contains("angka ketergantungan")
+            || low.contains("rasio jenis kelamin")
+        {
+            Some("Persen")
+        } else if low.contains("harapan lama sekolah")
+            || low.contains("rata-rata lama sekolah")
+            || low.contains("usia harapan hidup")
+            || low.contains("angka harapan hidup")
+        {
+            Some("Tahun")
+        } else if low.starts_with("jumlah penduduk")
+            || low.starts_with("jumlah guru")
+            || low.starts_with("jumlah murid")
+            || low.starts_with("jumlah siswa")
+            || low.starts_with("jumlah dokter")
+            || low.starts_with("jumlah tenaga kesehatan")
+            || low.starts_with("jumlah bidan")
+            || low.starts_with("jumlah perawat")
+            || low.starts_with("jumlah angkatan kerja")
+            || low.starts_with("jumlah pengangguran")
+        {
+            Some("Orang")
+        } else {
+            None
+        }
+    } else {
+        None
+    };
+
+    (clean_name, sdsn, hib, inferred_unit)
+}
+
 /// Deterministic epistemic verification label fallback by canonical indicator prefix.
 pub fn default_verification_for_indicator(indicator_id: &str) -> &'static str {
     let prefix = indicator_id.split('.').next().unwrap_or("");
@@ -214,7 +478,8 @@ impl CentralStore {
                    COUNT(*) FILTER (WHERE indicator_id LIKE 'bps.%'
                      AND dimensions->>'vervar_code' ~ '^(?:1[1-9]|21|3[1-6]|5[1-3]|6[1-5]|7[1-6]|8[1-2]|9[1-7])(?:00|0[1-9]|[1-3][0-9]|7[1-9])$'
                      AND COALESCE(dimensions->>'vervar_label', '') <> dimensions->>'vervar_code'
-                     AND ref_area_code <> dimensions->>'vervar_code') AS bps_area_mismatch,
+                     AND ref_area_code <> dimensions->>'vervar_code'
+                     AND NOT (lower(btrim(COALESCE(dimensions->>'vervar_label', ''))) = 'sambas' AND ref_area_code = '6101')) AS bps_area_mismatch,
                    COUNT(*) FILTER (WHERE attributes->>'verification' IS NULL OR btrim(attributes->>'verification') = '') AS missing_verif,
                    COUNT(*) FILTER (WHERE time_period !~ '^(?:19|20)[0-9]{2}') AS unparseable_periods,
                    COUNT(*) FILTER (WHERE rse_pct IS NOT NULL) AS rse_rows
@@ -266,13 +531,31 @@ impl CentralStore {
             .map_err(crate::error::SinError::from)
         };
 
-        let (health, sanity, completeness, obs_row, orphan_rows_vec, aux_row) = tokio::try_join!(
+        let bps_geo_axis_fut = async {
+            sqlx::query(
+                "SELECT indicator_id,
+                        COALESCE(dimensions->>'vervar_label', '') AS vv_lbl,
+                        ref_area_code,
+                        COUNT(*) AS cnt
+                 FROM observations
+                 WHERE is_current = TRUE
+                   AND indicator_id LIKE 'bps.%'
+                   AND dimensions ? 'vervar_label'
+                 GROUP BY 1, 2, 3",
+            )
+            .fetch_all(self.pool())
+            .await
+            .map_err(crate::error::SinError::from)
+        };
+
+        let (health, sanity, completeness, obs_row, orphan_rows_vec, aux_row, bps_vervar_groups) = tokio::try_join!(
             self.db_health_report(),
             self.db_sanity_check(),
             self.sources_completeness_report(repo_root),
             obs_single_pass_fut,
             orphan_areas_fut,
             aux_counts_fut,
+            bps_geo_axis_fut,
         )?;
 
         let mut checks = Vec::with_capacity(14);
@@ -493,8 +776,38 @@ impl CentralStore {
             auto_fixable: !doc07_ok,
         });
 
+        // Compute table-level BPS geo-axis label mismatches (detects sequential CPI codes AND upstream typos like 6100='Sambas',
+        // while excluding non-geo axes like seaports v353/v356 or trade partner countries v257).
+        let mut by_ind_labels: HashMap<String, Vec<(String, String, i64)>> = HashMap::new();
+        for r in bps_vervar_groups {
+            let ind: String = r.try_get("indicator_id")?;
+            let lbl: String = r.try_get("vv_lbl")?;
+            let area: String = r.try_get("ref_area_code")?;
+            let cnt: i64 = r.try_get("cnt")?;
+            by_ind_labels.entry(ind).or_default().push((lbl, area, cnt));
+        }
+        let mut bps_geo_label_mismatches: i64 = 0;
+        let mut bps_geo_label_mismatch_indicators: usize = 0;
+        for entries in by_ind_labels.values() {
+            if !is_geo_vervar_axis(entries.iter().map(|(l, _, _)| l.as_str())) {
+                continue;
+            }
+            let mut ind_mismatches = 0i64;
+            for (lbl, area, cnt) in entries {
+                if let Some((expected_code, _)) = resolve_exact_unambiguous_geo_label(lbl)
+                    && area != expected_code
+                {
+                    ind_mismatches += *cnt;
+                }
+            }
+            if ind_mismatches > 0 {
+                bps_geo_label_mismatches += ind_mismatches;
+                bps_geo_label_mismatch_indicators += 1;
+            }
+        }
+
         // DOC-08: Jurisdiction decoupling (DATA_PROVIDER vs REF_AREA & authority_jurisdictions)
-        let doc08_ok = jur_count >= 4 && bps_area_mismatch == 0;
+        let doc08_ok = jur_count >= 4 && bps_area_mismatch == 0 && bps_geo_label_mismatches == 0;
         checks.push(DoctorCheckItem {
             check_id: "DOC-08".into(),
             pillar: "jurisdiction_decoupling".into(),
@@ -502,13 +815,15 @@ impl CentralStore {
             passed: doc08_ok,
             title: "Pemisahan DATA_PROVIDER vs REF_AREA & registri yurisdiksi satker aktif".into(),
             detail: format!(
-                "authority_jurisdictions={jur_count} baris, salah-tag 4-digit geo vervar_code={bps_area_mismatch}"
+                "authority_jurisdictions={jur_count} baris, salah-tag 4-digit={bps_area_mismatch}, salah-tag label wilayah pada tabel geo={bps_geo_label_mismatches} ({bps_geo_label_mismatch_indicators} indikator)"
             ),
             evidence: json!({
                 "authority_jurisdictions_count": jur_count,
                 "bps_4digit_geo_mismatch_rows": bps_area_mismatch,
+                "bps_geo_axis_label_mismatch_rows": bps_geo_label_mismatches,
+                "bps_geo_axis_label_mismatch_indicators": bps_geo_label_mismatch_indicators,
             }),
-            auto_fixable: false,
+            auto_fixable: bps_geo_label_mismatches > 0,
         });
 
         // DOC-09: Epistemic verification label 100% present (EA-04)
@@ -685,6 +1000,15 @@ impl CentralStore {
             status: "applied".into(),
         });
 
+        // FIX-GEO-03: Align REF_AREA on geo-axis BPS tables (sequential CPI/IHK codes & upstream typos like 6100='Sambas' -> 6101)
+        let geo_axis_aligned = self.fix_bps_geo_axis_label_mismatches().await?;
+        actions.push(DoctorFixAction {
+            action_id: "FIX-GEO-03".into(),
+            description: "Selaraskan REF_AREA & tier pada tabel BPS bersumbu wilayah (kode vervar sekuensial Inflasi/IHK & koreksi salah-kode hulu 6100=Sambas -> 6101) tanpa menyentuh tabel pelabuhan/negara mitra".into(),
+            rows_affected: geo_axis_aligned,
+            status: "applied".into(),
+        });
+
         // FIX-VAL-01: Retire active observations where both obs_value and obs_value_text are empty/NULL
         let retired_empty = sqlx::query(
             "UPDATE observations
@@ -730,27 +1054,52 @@ impl CentralStore {
             status: "applied".into(),
         });
 
-        // FIX-SEM-01: Enrich indicators.higher_is_better & official Kepka BPS 996/2025 sdsn_code
+        // FIX-SEM-01: Enrich indicators (canonical name, higher_is_better, official Kepka BPS 996/2025 sdsn_code, & conservative unit)
+        let ind_rows = sqlx::query(
+            "SELECT indicator_id, name, COALESCE(unit, '') AS unit, sdsn_code, higher_is_better
+             FROM indicators",
+        )
+        .fetch_all(self.pool())
+        .await?;
         let mut sem_updated = 0u64;
-        for (ind_id, sdsn, hib) in INDICATOR_SEMANTIC_RULES {
-            let res = sqlx::query(
-                "UPDATE indicators
-                 SET sdsn_code = COALESCE($2, sdsn_code),
-                     higher_is_better = COALESCE($3, higher_is_better)
-                 WHERE indicator_id = $1
-                   AND (sdsn_code IS DISTINCT FROM COALESCE($2, sdsn_code)
-                        OR higher_is_better IS DISTINCT FROM COALESCE($3, higher_is_better))",
-            )
-            .bind(*ind_id)
-            .bind(*sdsn)
-            .bind(*hib)
-            .execute(self.pool())
-            .await?;
-            sem_updated += res.rows_affected();
+        for r in ind_rows {
+            let ind_id: String = r.try_get("indicator_id")?;
+            let cur_name: String = r.try_get("name")?;
+            let cur_unit: String = r.try_get("unit")?;
+            let cur_sdsn: Option<String> = r.try_get("sdsn_code")?;
+            let cur_hib: Option<bool> = r.try_get("higher_is_better")?;
+
+            let (new_name, new_sdsn, new_hib, new_unit) =
+                infer_indicator_semantics(&ind_id, &cur_name, &cur_unit);
+
+            let target_name = new_name.unwrap_or(cur_name.as_str());
+            let target_unit = new_unit.unwrap_or(cur_unit.as_str());
+            let target_sdsn = cur_sdsn.as_deref().or(new_sdsn);
+            let target_hib = cur_hib.or(new_hib);
+
+            if target_name != cur_name
+                || target_unit != cur_unit
+                || target_sdsn != cur_sdsn.as_deref()
+                || target_hib != cur_hib
+            {
+                let res = sqlx::query(
+                    "UPDATE indicators
+                     SET name = $2, unit = $3, sdsn_code = $4, higher_is_better = $5
+                     WHERE indicator_id = $1",
+                )
+                .bind(&ind_id)
+                .bind(target_name)
+                .bind(target_unit)
+                .bind(target_sdsn)
+                .bind(target_hib)
+                .execute(self.pool())
+                .await?;
+                sem_updated += res.rows_affected();
+            }
         }
         actions.push(DoctorFixAction {
             action_id: "FIX-SEM-01".into(),
-            description: "Perkaya metadata semantik indicators (higher_is_better & kode SDSN Kepka BPS 996/2025)".into(),
+            description: "Perkaya metadata semantik indicators (nama kanonis, higher_is_better, kode SDSN Kepka BPS 996/2025, & satuan pasti non-generik)".into(),
             rows_affected: sem_updated,
             status: "applied".into(),
         });
@@ -873,6 +1222,146 @@ impl CentralStore {
         tx.commit().await?;
         Ok(affected)
     }
+
+    /// Safely realign `ref_area_code` & `ref_area_tier` on BPS geo-axis tables where `vervar_label`
+    /// is an exact canonical Indonesian/Kalbar geo name (e.g. sequential CPI/IHK codes or BPS typo
+    /// `6100="Sambas"` -> `6101`). Never modifies port or trade-partner tables (`is_geo_vervar_axis` guard).
+    async fn fix_bps_geo_axis_label_mismatches(&self) -> SinResult<u64> {
+        let grouped = sqlx::query(
+            "SELECT indicator_id, COALESCE(dimensions->>'vervar_label', '') AS vv_lbl, ref_area_code
+             FROM observations
+             WHERE is_current = TRUE
+               AND indicator_id LIKE 'bps.%'
+               AND dimensions ? 'vervar_label'
+             GROUP BY 1, 2, 3",
+        )
+        .fetch_all(self.pool())
+        .await?;
+
+        let mut by_ind: HashMap<String, Vec<(String, String)>> = HashMap::new();
+        for r in grouped {
+            let ind: String = r.try_get("indicator_id")?;
+            let lbl: String = r.try_get("vv_lbl")?;
+            let area: String = r.try_get("ref_area_code")?;
+            by_ind.entry(ind).or_default().push((lbl, area));
+        }
+
+        let mut target_indicators: Vec<String> = Vec::new();
+        for (ind, entries) in &by_ind {
+            if !is_geo_vervar_axis(entries.iter().map(|(l, _)| l.as_str())) {
+                continue;
+            }
+            let has_mismatch = entries.iter().any(|(lbl, area)| {
+                resolve_exact_unambiguous_geo_label(lbl)
+                    .map(|(code, _)| code != area.as_str())
+                    .unwrap_or(false)
+            });
+            if has_mismatch {
+                target_indicators.push(ind.clone());
+            }
+        }
+
+        if target_indicators.is_empty() {
+            return Ok(0);
+        }
+
+        let candidate_rows = sqlx::query(
+            "SELECT obs_id, indicator_id, ref_area_code, ref_area_tier, time_period, dimensions
+             FROM observations
+             WHERE is_current = TRUE
+               AND indicator_id = ANY($1::text[])",
+        )
+        .bind(&target_indicators)
+        .fetch_all(self.pool())
+        .await?;
+
+        let mut seen_keys: HashSet<String> = sqlx::query_scalar(
+            "SELECT series_key FROM observations
+             WHERE is_current = TRUE AND indicator_id = ANY($1::text[])",
+        )
+        .bind(&target_indicators)
+        .fetch_all(self.pool())
+        .await?
+        .into_iter()
+        .collect();
+
+        let mut update_ids: Vec<String> = Vec::new();
+        let mut update_areas: Vec<String> = Vec::new();
+        let mut update_tiers: Vec<String> = Vec::new();
+        let mut update_keys: Vec<String> = Vec::new();
+        let mut retire_ids: Vec<String> = Vec::new();
+
+        for r in candidate_rows {
+            let obs_id: String = r.try_get("obs_id")?;
+            let ind_id: String = r.try_get("indicator_id")?;
+            let old_area: String = r.try_get("ref_area_code")?;
+            let old_tier: String = r.try_get("ref_area_tier")?;
+            let period: String = r.try_get("time_period")?;
+            let dims: Value = r.try_get("dimensions")?;
+            let vv_lbl = dims
+                .get("vervar_label")
+                .and_then(Value::as_str)
+                .unwrap_or("");
+
+            let Some((new_area, new_tier_enum)) = resolve_exact_unambiguous_geo_label(vv_lbl) else {
+                continue;
+            };
+            let new_tier = new_tier_enum.as_str();
+            if new_area == old_area && new_tier == old_tier {
+                continue;
+            }
+            let new_key = canonical_series_key(&ind_id, new_area, &period, &dims);
+            if seen_keys.insert(new_key.clone()) {
+                update_ids.push(obs_id);
+                update_areas.push(new_area.to_string());
+                update_tiers.push(new_tier.to_string());
+                update_keys.push(new_key);
+            } else {
+                retire_ids.push(obs_id);
+            }
+        }
+
+        if update_ids.is_empty() && retire_ids.is_empty() {
+            return Ok(0);
+        }
+
+        let mut tx = self.pool().begin().await?;
+        let mut affected = 0u64;
+
+        for chunk in retire_ids.chunks(2000) {
+            let res = sqlx::query(
+                "UPDATE observations SET is_current = FALSE, valid_to = now()
+                 WHERE obs_id = ANY($1::text[])",
+            )
+            .bind(chunk)
+            .execute(&mut *tx)
+            .await?;
+            affected += res.rows_affected();
+        }
+
+        for start in (0..update_ids.len()).step_by(2000) {
+            let end = (start + 2000).min(update_ids.len());
+            let res = sqlx::query(
+                "UPDATE observations AS o
+                 SET ref_area_code = v.new_area,
+                     ref_area_tier = v.new_tier,
+                     series_key = v.new_key
+                 FROM UNNEST($1::text[], $2::text[], $3::text[], $4::text[])
+                   AS v(obs_id, new_area, new_tier, new_key)
+                 WHERE o.obs_id = v.obs_id",
+            )
+            .bind(&update_ids[start..end])
+            .bind(&update_areas[start..end])
+            .bind(&update_tiers[start..end])
+            .bind(&update_keys[start..end])
+            .execute(&mut *tx)
+            .await?;
+            affected += res.rows_affected();
+        }
+
+        tx.commit().await?;
+        Ok(affected)
+    }
 }
 
 #[cfg(test)]
@@ -940,5 +1429,79 @@ mod tests {
         assert_eq!(default_verification_for_indicator("ckan.bpkad.apbd"), "data-publik");
         assert_eq!(default_verification_for_indicator("djpk.apbd.pad"), "data-publik");
         assert_eq!(default_verification_for_indicator("reg.perbup_70"), "dokumen-lokal");
+    }
+
+    #[test]
+    fn distinguishes_geo_axis_tables_from_port_and_trade_partner_tables() {
+        // CPI/Inflasi & PDRB tables: geo axis = true
+        assert!(is_geo_vervar_axis(["Pontianak", "Singkawang", "Indonesia"]));
+        assert!(is_geo_vervar_axis([
+            "Kota Pontianak",
+            "Kota Singkawang",
+            "Sintang",
+            "Gabungan 3 Kota",
+            "Indonesia"
+        ]));
+        assert!(is_geo_vervar_axis(["Sambas", "Bengkayang", "Mempawah", "Kota Pontianak"]));
+
+        // Seaport tables (v353/v356) & import origin country table (v257): geo axis = false!
+        assert!(!is_geo_vervar_axis([
+            "Sintete",
+            "Ketapang (Suka Bangun)",
+            "Teluk Melano",
+            "Pontianak",
+            "Total"
+        ]));
+        assert!(!is_geo_vervar_axis([
+            "Sintete",
+            "Pemangkat",
+            "Ketapang",
+            "Kendawangan",
+            "Teluk Melano",
+            "Singkawang",
+            "Kijing",
+            "Pontianak",
+            "Total"
+        ]));
+        assert!(!is_geo_vervar_axis([
+            "Tiongkok",
+            "Singapura",
+            "Malaysia",
+            "Jepang",
+            "Indonesia"
+        ]));
+    }
+
+    #[test]
+    fn infers_canonical_indicator_semantics_and_conservative_units() {
+        assert_eq!(
+            infer_indicator_semantics("bps.miskin", "miskin", "Persen"),
+            (Some("Persentase Penduduk Miskin (P0)"), Some("33110020"), Some(false), None)
+        );
+        assert_eq!(
+            infer_indicator_semantics("bps.6100.v121", "Gini Rasio Provinsi Kalimantan Barat", "unit"),
+            (None, Some("33110012"), Some(false), Some("Indeks"))
+        );
+        assert_eq!(
+            infer_indicator_semantics("bps.6100.v163", "Indeks Pembangunan Gender Menurut Kabupaten/Kota", "unit"),
+            (None, Some("33210001"), Some(true), Some("Indeks"))
+        );
+        assert_eq!(
+            infer_indicator_semantics("bps.6100.v258", "TPAK Menurut Tipe Daerah", "unit"),
+            (None, Some("10210100"), Some(true), Some("Persen"))
+        );
+        assert_eq!(
+            infer_indicator_semantics("bps.6100.v178", "Jumlah Guru Sekolah Dasar Menurut Kabupaten/Kota", "unit"),
+            (None, None, None, Some("Orang"))
+        );
+        // Must NOT invent unit for ambiguous or already-specific indicators
+        assert_eq!(
+            infer_indicator_semantics("bps.6100.v175", "Ekspor Menurut Komoditas", "unit"),
+            (None, None, None, None)
+        );
+        assert_eq!(
+            infer_indicator_semantics("bps.6100.v443", "PDRB Triwulanan", "Miliar Rupiah"),
+            (None, None, None, None)
+        );
     }
 }

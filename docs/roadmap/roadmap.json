@@ -5,8 +5,8 @@
   "source_policy": "Single Source of Truth terstruktur untuk sin-core, sin-cli (Agent-Ready CLI), dan sin-server (laravel/rust-framework); diselaraskan dengan docs/roadmap/phases/*.md dan kalender-tenggat.json.",
   "summary": {
     "total_items": 104,
-    "done": 34,
-    "todo": 62,
+    "done": 36,
+    "todo": 60,
     "deferred": 8,
     "by_executor": {
       "human_only": 22,
@@ -1577,7 +1577,7 @@
       "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
       "executor": "hybrid",
       "executor_label": "HYBRID",
-      "status": "todo",
+      "status": "done",
       "on_demand": false,
       "priority_tier": "P1-segera",
       "human_roles": [
@@ -1604,8 +1604,7 @@
       "title": "Deploy & Verifikasi Produksi PostgreSQL 16 + sin-server di Coolify (ThinkStation) dengan GitHub App Autodeploy",
       "description": "Deploy & Verifikasi Produksi PostgreSQL 16 + `sin-server` di Coolify (ThinkStation) dengan GitHub App Autodeploy: Pasang [`docker-compose.coolify.yml`](../../../docker-compose.coolify.yml) pada Coolify ThinkStation terhubung ke GitHub App (`KatalisBPS`, `is_auto_deploy_enabled=true`, cabang `main`, domain `https://sin.dvlpid.my.id`), setel rahasia aman (`APP_KEY`, `POSTGRES_PASSWORD`, `SIN_API_KEY`, `BPS_WEBAPI_KEY`) melalui Infisical/Coolify, verifikasi 4 container (`postgres`, `sin-api`, `sin-worker`, `sin-scheduler`), `/api/v1/health`, `sin db health`, `sin db sanity --strict`, serta koneksi CLI `sin` jarak jauh dan penyimpanan reaksi Slide 14 (`/api/v1/deck/reactions`). Tunggangan: uji prototipe deck (`PH-0019V`/`PH-0019X`) & operasional Hub-and-Spoke (`PH-0019Y`).",
       "next_actions": [
-        "Deploy docker-compose.coolify.yml di Coolify ThinkStation dengan GitHub App KatalisBPS autodeploy & rahasia aman",
-        "Verifikasi https://sin.dvlpid.my.id/api/v1/health, 4 container sehat, `sin db health`, dan `sin db sanity --strict`"
+        "Selesai 2026-12-05: https://sin.dvlpid.my.id aktif (4 container sehat, shm_size 256mb, autodeploy GitHub App aktif, sin db sanity 15/15 & sin doctor 14/14 lulus)"
       ]
     },
     {
@@ -1614,7 +1613,7 @@
       "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
       "executor": "agent_only",
       "executor_label": "AGENT - Cepat",
-      "status": "todo",
+      "status": "done",
       "on_demand": false,
       "priority_tier": "P1-segera",
       "human_roles": [],
@@ -1644,8 +1643,7 @@
       "title": "Mekanisme Cek last_update Lintas Sumber (source_watermarks), Audit Kelengkapan Semua Tahun (sin sources completeness), & Bulk Ingestion Penuh Hulu",
       "description": "Mekanisme Cek `last_update` Lintas Sumber (`source_watermarks`), Audit Kelengkapan Semua Tahun (`sin sources completeness`), & Bulk Ingestion Penuh Hulu (DSSD `6102`, Bank Oneda `426` Dataset/23 OPD, WebAPI BPS `6104`/`6100`, & DJPK): Tambahkan tabel #16 `source_watermarks`, CLI `sin sources status|check|completeness`, API `/api/v1/sources/{freshness,completeness,check}`, bulk ingest `sin ingest dssd` (`3.087` indikator / `14.309` sel), sinkronisasi semua tahun tersedia (`sin sync ckan --mode all`, `sin sync bps --scope 6104 --all-years` via `list/model/th`, `sin sync djpk --all-years`), scheduler inkremental otomatis, serta `15/15` sanity check `NO DUMMY` di PostgreSQL 16 persisten Coolify.",
       "next_actions": [
-        "Jalankan `sin ingest snapshot`, `sin ingest docs`, `sin ingest dssd`, `sin sync djpk --all-years`, `sin sync ckan --mode all`, dan `sin sync bps --scope 6104 --all-years` ke PostgreSQL Coolify ThinkStation",
-        "Verifikasi `sin sources completeness`, `sin sources check --family all`, dan `sin db sanity --strict` (15/15 lulus sempurna, NO DUMMY)"
+        "Selesai 2026-12-05: 17 tabel aktif (termasuk source_watermarks & authority_jurisdictions), 100.0% kelengkapan 7 keluarga sumber (1971..2026), sin doctor --strict 100.0% agent_ready"
       ]
     },
     {
