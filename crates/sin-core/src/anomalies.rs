@@ -321,17 +321,24 @@ impl CentralStore {
                           LAG(time_period) OVER (PARTITION BY indicator_id, tv ORDER BY time_period) AS prev_yr
                    FROM vec
                  ),
-                 ann AS (
+                 ann_uniq AS (
                    SELECT indicator_id, ref_area_code,
                           COALESCE(dimensions->>'vervar_label','') AS vv,
                           COALESCE(dimensions->>'turvar_label','') AS tv,
-                          time_period, obs_value,
-                          COALESCE(attributes->'data_quality_flags', '[]'::jsonb) ? 'unit_scale_break_100x' AS has_flag,
-                          LAG(obs_value) OVER (PARTITION BY indicator_id, ref_area_code, COALESCE(dimensions->>'vervar_label',''), COALESCE(dimensions->>'turvar_label','') ORDER BY time_period) AS prev_val,
-                          LAG(time_period) OVER (PARTITION BY indicator_id, ref_area_code, COALESCE(dimensions->>'vervar_label',''), COALESCE(dimensions->>'turvar_label','') ORDER BY time_period) AS prev_p
+                          time_period,
+                          MIN(obs_value) AS obs_value,
+                          BOOL_AND(COALESCE(attributes->'data_quality_flags', '[]'::jsonb) ? 'unit_scale_break_100x') AS has_flag
                    FROM observations
                    WHERE is_current = TRUE AND obs_value IS NOT NULL AND obs_value >= 1
                      AND time_period ~ '^(19|20)[0-9]{2}$'
+                   GROUP BY 1, 2, 3, 4, 5
+                   HAVING COUNT(*) = 1
+                 ),
+                 ann AS (
+                   SELECT indicator_id, ref_area_code, vv, tv, time_period, obs_value, has_flag,
+                          LAG(obs_value) OVER (PARTITION BY indicator_id, ref_area_code, vv, tv ORDER BY time_period) AS prev_val,
+                          LAG(time_period) OVER (PARTITION BY indicator_id, ref_area_code, vv, tv ORDER BY time_period) AS prev_p
+                   FROM ann_uniq
                  ),
                  scale_brk AS (
                    SELECT indicator_id, ref_area_code, vv, tv,
@@ -753,18 +760,26 @@ impl CentralStore {
         .await?;
         total += r3.rows_affected();
 
-        // 4. Unit-scale breaks >= 100x YoY (e.g. Ribuan Rupiah -> Rupiah on Zakat / Perikanan)
+        // 4. Unit-scale breaks >= 100x YoY on unambiguous 1-row-per-year series (deterministic across heap updates)
         let r4 = sqlx::query(
-            "WITH ann AS (
-               SELECT obs_id, indicator_id, ref_area_code,
+            "WITH ann_uniq AS (
+               SELECT indicator_id, ref_area_code,
                       COALESCE(dimensions->>'vervar_label','') AS vv,
                       COALESCE(dimensions->>'turvar_label','') AS tv,
-                      time_period, obs_value,
-                      LAG(obs_value) OVER (PARTITION BY indicator_id, ref_area_code, COALESCE(dimensions->>'vervar_label',''), COALESCE(dimensions->>'turvar_label','') ORDER BY time_period) AS prev_val,
-                      LAG(time_period) OVER (PARTITION BY indicator_id, ref_area_code, COALESCE(dimensions->>'vervar_label',''), COALESCE(dimensions->>'turvar_label','') ORDER BY time_period) AS prev_p
+                      time_period,
+                      MIN(obs_id) AS obs_id,
+                      MIN(obs_value) AS obs_value
                FROM observations
                WHERE is_current = TRUE AND obs_value IS NOT NULL AND obs_value >= 1
                  AND time_period ~ '^(19|20)[0-9]{2}$'
+               GROUP BY 1, 2, 3, 4, 5
+               HAVING COUNT(*) = 1
+             ),
+             ann AS (
+               SELECT obs_id, indicator_id, ref_area_code, vv, tv, time_period, obs_value,
+                      LAG(obs_value) OVER (PARTITION BY indicator_id, ref_area_code, vv, tv ORDER BY time_period) AS prev_val,
+                      LAG(time_period) OVER (PARTITION BY indicator_id, ref_area_code, vv, tv ORDER BY time_period) AS prev_p
+               FROM ann_uniq
              ),
              jump_ids AS (
                SELECT obs_id FROM ann
