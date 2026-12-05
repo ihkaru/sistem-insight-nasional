@@ -390,6 +390,74 @@ pub fn is_bounded_share_percentage_metric(name: &str, unit: &str) -> bool {
     !excluded
 }
 
+/// Pure helper implementing SDMX Authoritative Reference + Majority Consensus logic:
+/// Given `(indicator_id, normalized_value)` pairs for a discrepant `(concept, area, period)` cell,
+/// returns the indices of rows that are genuinely stale, dissenting, or unresolved-ambiguous.
+/// - Tier 1: Canonical strategic BPS (`bps.<slug>` without domain digits) sets the authoritative reference.
+/// - Tier 2: Strict majority consensus (`> N/2` sources within `<= 1%` of median) sets the reference.
+/// - Tier 3: Unresolved tie / 2-way conflict flags ALL members for human Walidata adjudication.
+pub fn select_dissenting_source_indices(entries: &[(&str, f64)]) -> Vec<usize> {
+    if entries.len() < 2 {
+        return Vec::new();
+    }
+    let min_v = entries.iter().map(|(_, v)| *v).fold(f64::INFINITY, f64::min);
+    let max_v = entries.iter().map(|(_, v)| *v).fold(f64::NEG_INFINITY, f64::max);
+    let denom = max_v.abs().max(min_v.abs()).max(1e-9);
+    if (max_v - min_v).abs() / denom <= 0.025 {
+        return Vec::new();
+    }
+
+    let is_canonical_bps = |id: &str| {
+        if let Some(rest) = id.strip_prefix("bps.") {
+            !rest.is_empty()
+                && !rest.contains('.')
+                && rest.chars().next().is_some_and(|c| c.is_ascii_lowercase())
+        } else {
+            false
+        }
+    };
+
+    let canon_vals: Vec<f64> = entries
+        .iter()
+        .filter(|(id, _)| is_canonical_bps(id))
+        .map(|(_, v)| *v)
+        .collect();
+
+    let ref_val: Option<f64> = if !canon_vals.is_empty() {
+        Some(canon_vals.iter().sum::<f64>() / canon_vals.len() as f64)
+    } else if entries.len() >= 3 {
+        let mut sorted: Vec<f64> = entries.iter().map(|(_, v)| *v).collect();
+        sorted.sort_by(|a, b| a.total_cmp(b));
+        let mid = sorted.len() / 2;
+        let med = if sorted.len().is_multiple_of(2) {
+            (sorted[mid - 1] + sorted[mid]) / 2.0
+        } else {
+            sorted[mid]
+        };
+        let near_med = entries
+            .iter()
+            .filter(|(_, v)| (v - med).abs() / med.abs().max(1e-9) <= 0.01)
+            .count();
+        if near_med * 2 > entries.len() {
+            Some(med)
+        } else {
+            None
+        }
+    } else {
+        None
+    };
+
+    match ref_val {
+        None => (0..entries.len()).collect(),
+        Some(rv) => entries
+            .iter()
+            .enumerate()
+            .filter(|(_, (_, v))| (v - rv).abs() / rv.abs().max(1e-9) > 0.025)
+            .map(|(i, _)| i)
+            .collect(),
+    }
+}
+
 impl CentralStore {
     /// Load all indicators and build dynamic `(indicator_id, concept_key)` pairs ONLY for concept
     /// families that have `>= 2` distinct indicators (zero hardcoded IDs, auto-adapts to new vars).
@@ -487,6 +555,7 @@ impl CentralStore {
                  per_ind AS (
                    SELECT concept_key, ref_area_code, time_period, indicator_id,
                           AVG(norm_val) AS v,
+                          (indicator_id ~ '^bps\\.[a-z][a-z0-9_]+$') AS is_canon_bps,
                           BOOL_AND(flags ? 'cross_source_concept_discrepancy') AS all_flagged
                    FROM scalar_rows
                    GROUP BY 1, 2, 3, 4
@@ -496,10 +565,37 @@ impl CentralStore {
                    SELECT concept_key, ref_area_code, time_period,
                           COUNT(*) AS n_sources,
                           MIN(v) AS min_v, MAX(v) AS max_v,
-                          BOOL_AND(all_flagged) AS all_flagged
+                          AVG(v) FILTER (WHERE is_canon_bps) AS canon_ref,
+                          percentile_cont(0.5) WITHIN GROUP (ORDER BY v) AS med_v
                    FROM per_ind
                    GROUP BY 1, 2, 3
                    HAVING COUNT(*) >= 2
+                 ),
+                 grouped_ref AS (
+                   SELECT g.concept_key, g.ref_area_code, g.time_period,
+                          g.n_sources, g.min_v, g.max_v,
+                          CASE
+                            WHEN g.canon_ref IS NOT NULL THEN g.canon_ref
+                            WHEN g.n_sources >= 3
+                              AND (SELECT COUNT(*) FROM per_ind p2
+                                   WHERE p2.concept_key = g.concept_key
+                                     AND p2.ref_area_code = g.ref_area_code
+                                     AND p2.time_period = g.time_period
+                                     AND ABS(p2.v - g.med_v) / NULLIF(GREATEST(ABS(g.med_v), 1e-9), 0) <= 0.01) * 2 > g.n_sources
+                              THEN g.med_v
+                            ELSE NULL
+                          END AS ref_val
+                   FROM grouped g
+                 ),
+                 dissenting AS (
+                   SELECT p.concept_key, p.ref_area_code, p.time_period, p.indicator_id, p.all_flagged
+                   FROM per_ind p
+                   JOIN grouped_ref gr USING (concept_key, ref_area_code, time_period)
+                   WHERE ABS(gr.max_v - gr.min_v) / NULLIF(GREATEST(ABS(gr.max_v), ABS(gr.min_v), 1e-9), 0) > 0.025
+                     AND (
+                       gr.ref_val IS NULL
+                       OR ABS(p.v - gr.ref_val) / NULLIF(GREATEST(ABS(gr.ref_val), 1e-9), 0) > 0.025
+                     )
                  ),
                  pdrb_pairs AS (
                    SELECT a.ref_area_code, a.time_period,
@@ -518,9 +614,7 @@ impl CentralStore {
                     WHERE ABS(max_v - min_v) / NULLIF(GREATEST(ABS(max_v), ABS(min_v), 1e-9), 0) > 0.025) AS discrepant_cells,
                    (SELECT COUNT(*) FROM grouped
                     WHERE ABS(min_v) > 0 AND GREATEST(ABS(max_v / min_v), ABS(min_v / max_v)) >= 5.0) AS scale_mismatch_cells,
-                   (SELECT COUNT(*) FROM grouped
-                    WHERE ABS(max_v - min_v) / NULLIF(GREATEST(ABS(max_v), ABS(min_v), 1e-9), 0) > 0.025
-                      AND NOT all_flagged) AS unflagged_discrepant,
+                   (SELECT COUNT(*) FROM dissenting WHERE NOT all_flagged) AS unflagged_discrepant,
                    (SELECT COUNT(*) FROM pdrb_pairs) AS deflator_checked,
                    (SELECT COUNT(*) FROM pdrb_pairs
                     WHERE (adhb / adhk) < 0.8 OR (adhb / adhk) > 4.0) AS deflator_viol",
@@ -1073,10 +1167,12 @@ impl CentralStore {
         let pool = self.pool();
         let mut total_flagged = 0u64;
 
-        // 1. Stamp cross_source_concept_discrepancy across dynamically paired concepts
+        // 1. Stamp cross_source_concept_discrepancy ONLY on genuinely stale/dissenting/ambiguous
+        // rows (keeping authoritative canonical BPS & majority-consensus rows 100% clean!), and
+        // strip stale discrepancy flags from rows that now match authoritative consensus or unit scale.
         let (cluster_inds, cluster_keys, _) = self.build_paired_concept_clusters().await?;
         if !cluster_inds.is_empty() {
-            let r1 = sqlx::query(
+            let dissenting_ids: Vec<String> = sqlx::query_scalar(
                 "WITH cmap AS (
                    SELECT ind_id, concept_key
                    FROM UNNEST($1::text[], $2::text[]) AS t(ind_id, concept_key)
@@ -1120,36 +1216,87 @@ impl CentralStore {
                  ),
                  per_ind AS (
                    SELECT concept_key, ref_area_code, time_period, indicator_id,
-                          MIN(obs_id) AS obs_id, AVG(norm_val) AS v
+                          MIN(obs_id) AS obs_id, AVG(norm_val) AS v,
+                          (indicator_id ~ '^bps\\.[a-z][a-z0-9_]+$') AS is_canon_bps
                    FROM scalar_rows GROUP BY 1, 2, 3, 4 HAVING COUNT(*) = 1
                  ),
-                 bad_cells AS (
-                   SELECT concept_key, ref_area_code, time_period
+                 grouped AS (
+                   SELECT concept_key, ref_area_code, time_period,
+                          COUNT(*) AS n_sources,
+                          MIN(v) AS min_v, MAX(v) AS max_v,
+                          AVG(v) FILTER (WHERE is_canon_bps) AS canon_ref,
+                          percentile_cont(0.5) WITHIN GROUP (ORDER BY v) AS med_v
                    FROM per_ind
                    GROUP BY 1, 2, 3
                    HAVING COUNT(*) >= 2
                       AND ABS(MAX(v) - MIN(v)) / NULLIF(GREATEST(ABS(MAX(v)), ABS(MIN(v)), 1e-9), 0) > 0.025
                  ),
-                 target_ids AS (
-                   SELECT p.obs_id
-                   FROM per_ind p JOIN bad_cells b USING (concept_key, ref_area_code, time_period)
+                 grouped_ref AS (
+                   SELECT g.concept_key, g.ref_area_code, g.time_period,
+                          CASE
+                            WHEN g.canon_ref IS NOT NULL THEN g.canon_ref
+                            WHEN g.n_sources >= 3
+                              AND (SELECT COUNT(*) FROM per_ind p2
+                                   WHERE p2.concept_key = g.concept_key
+                                     AND p2.ref_area_code = g.ref_area_code
+                                     AND p2.time_period = g.time_period
+                                     AND ABS(p2.v - g.med_v) / NULLIF(GREATEST(ABS(g.med_v), 1e-9), 0) <= 0.01) * 2 > g.n_sources
+                              THEN g.med_v
+                            ELSE NULL
+                          END AS ref_val
+                   FROM grouped g
                  )
-                 UPDATE observations o
-                 SET attributes = jsonb_set(
-                   COALESCE(o.attributes, '{}'::jsonb),
-                   '{data_quality_flags}',
-                   COALESCE(o.attributes->'data_quality_flags', '[]'::jsonb) || '[\"cross_source_concept_discrepancy\"]'::jsonb,
-                   true
-                 )
-                 FROM target_ids t
-                 WHERE o.obs_id = t.obs_id
-                   AND NOT (COALESCE(o.attributes->'data_quality_flags', '[]'::jsonb) ? 'cross_source_concept_discrepancy')",
+                 SELECT DISTINCT p.obs_id
+                 FROM per_ind p
+                 JOIN grouped_ref gr USING (concept_key, ref_area_code, time_period)
+                 WHERE gr.ref_val IS NULL
+                    OR ABS(p.v - gr.ref_val) / NULLIF(GREATEST(ABS(gr.ref_val), 1e-9), 0) > 0.025",
             )
             .bind(&cluster_inds)
             .bind(&cluster_keys)
+            .fetch_all(pool)
+            .await?;
+
+            if !dissenting_ids.is_empty() {
+                let r1a = sqlx::query(
+                    "UPDATE observations o
+                     SET attributes = jsonb_set(
+                       COALESCE(o.attributes, '{}'::jsonb),
+                       '{data_quality_flags}',
+                       COALESCE(o.attributes->'data_quality_flags', '[]'::jsonb) || '[\"cross_source_concept_discrepancy\"]'::jsonb,
+                       true
+                     )
+                     WHERE o.obs_id = ANY($1::text[])
+                       AND NOT (COALESCE(o.attributes->'data_quality_flags', '[]'::jsonb) ? 'cross_source_concept_discrepancy')",
+                )
+                .bind(&dissenting_ids)
+                .execute(pool)
+                .await?;
+                total_flagged += r1a.rows_affected();
+            }
+
+            // Strip stale cross_source_concept_discrepancy flags from authoritative/consensus-matching rows
+            let r1b = sqlx::query(
+                "UPDATE observations o
+                 SET attributes = jsonb_set(
+                   COALESCE(o.attributes, '{}'::jsonb),
+                   '{data_quality_flags}',
+                   COALESCE(
+                     (SELECT jsonb_agg(elem)
+                      FROM jsonb_array_elements_text(COALESCE(o.attributes->'data_quality_flags', '[]'::jsonb)) AS elem
+                      WHERE elem <> 'cross_source_concept_discrepancy'),
+                     '[]'::jsonb
+                   ),
+                   true
+                 )
+                 WHERE o.is_current = TRUE
+                   AND COALESCE(o.attributes->'data_quality_flags', '[]'::jsonb) ? 'cross_source_concept_discrepancy'
+                   AND NOT (o.obs_id = ANY($1::text[]))",
+            )
+            .bind(&dissenting_ids)
             .execute(pool)
             .await?;
-            total_flagged += r1.rows_affected();
+            total_flagged += r1b.rows_affected();
         }
 
         // 2. Stamp upstream_temporal_outlier_mad
@@ -1722,5 +1869,30 @@ mod tests {
             "Distribusi PDRB seri 2000 Menurut Lapangan Usaha",
             "Persen"
         ));
+    }
+
+    #[test]
+    fn consensus_flags_only_stale_dissenters_while_keeping_canonical_series_clean() {
+        // PDRB 2023 Mempawah: canonical bps.pdrb_adhb & consensus agree on 11075.21; ONLY stale v43 (10714.01) flagged!
+        let pdrb = [
+            ("bps.pdrb_adhb", 11075.21),
+            ("bps.6100.v187", 11075.21),
+            ("bps.6100.v460", 11075.21),
+            ("bps.6100.v43", 10714.01),
+        ];
+        assert_eq!(select_dissenting_source_indices(&pdrb), vec![3]);
+
+        // Majority consensus without canonical bps.<slug>: 3 sources agree, 1 outlier flagged
+        let majority = [
+            ("bps.6100.v187", 11075.21),
+            ("bps.6100.v460", 11075.21),
+            ("bps.6104.v639", 11075.21),
+            ("bps.6100.v43", 10714.01),
+        ];
+        assert_eq!(select_dissenting_source_indices(&majority), vec![3]);
+
+        // Unresolved 2-way DSSD OPD tie: BOTH flagged for Walidata adjudication
+        let tie = [("dssd.3.30.000094", 0.0), ("dssd.5.05.000080", 11.0)];
+        assert_eq!(select_dissenting_source_indices(&tie), vec![0, 1]);
     }
 }
