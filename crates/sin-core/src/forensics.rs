@@ -409,9 +409,16 @@ impl CentralStore {
                  ),
                  scalar_rows AS (
                    SELECT c.concept_key, o.indicator_id, o.ref_area_code, o.time_period,
-                          o.obs_value,
+                          o.obs_value * CASE
+                            WHEN lower(COALESCE(o.unit, i.unit, '')) ~ '(triliun|trilyun)' THEN 1e12::double precision
+                            WHEN lower(COALESCE(o.unit, i.unit, '')) ~ '(miliar|milyar)' THEN 1e9::double precision
+                            WHEN lower(COALESCE(o.unit, i.unit, '')) ~ 'juta' THEN 1e6::double precision
+                            WHEN lower(COALESCE(o.unit, i.unit, '')) ~ 'ribu' THEN 1e3::double precision
+                            ELSE 1.0::double precision
+                          END AS norm_val,
                           COALESCE(o.attributes->'data_quality_flags', '[]'::jsonb) AS flags
                    FROM observations o
+                   JOIN indicators i ON i.indicator_id = o.indicator_id
                    JOIN cmap c ON c.ind_id = o.indicator_id
                    WHERE o.is_current = TRUE
                      AND o.obs_value IS NOT NULL
@@ -441,7 +448,7 @@ impl CentralStore {
                  ),
                  per_ind AS (
                    SELECT concept_key, ref_area_code, time_period, indicator_id,
-                          AVG(obs_value) AS v,
+                          AVG(norm_val) AS v,
                           BOOL_AND(flags ? 'cross_source_concept_discrepancy') AS all_flagged
                    FROM scalar_rows
                    GROUP BY 1, 2, 3, 4
@@ -492,8 +499,18 @@ impl CentralStore {
                    FROM UNNEST($1::text[], $2::text[]) AS t(ind_id, concept_key)
                  ),
                  scalar_rows AS (
-                   SELECT c.concept_key, o.indicator_id, o.ref_area_code, o.time_period, o.obs_value
+                   SELECT c.concept_key, o.indicator_id, o.ref_area_code, o.time_period,
+                          o.obs_value AS raw_val,
+                          COALESCE(o.unit, i.unit, '') AS unit_lbl,
+                          o.obs_value * CASE
+                            WHEN lower(COALESCE(o.unit, i.unit, '')) ~ '(triliun|trilyun)' THEN 1e12::double precision
+                            WHEN lower(COALESCE(o.unit, i.unit, '')) ~ '(miliar|milyar)' THEN 1e9::double precision
+                            WHEN lower(COALESCE(o.unit, i.unit, '')) ~ 'juta' THEN 1e6::double precision
+                            WHEN lower(COALESCE(o.unit, i.unit, '')) ~ 'ribu' THEN 1e3::double precision
+                            ELSE 1.0::double precision
+                          END AS norm_val
                    FROM observations o
+                   JOIN indicators i ON i.indicator_id = o.indicator_id
                    JOIN cmap c ON c.ind_id = o.indicator_id
                    WHERE o.is_current = TRUE AND o.obs_value IS NOT NULL
                      AND o.time_period ~ '^(19|20)[0-9]{2}$'
@@ -521,11 +538,14 @@ impl CentralStore {
                      )
                  ),
                  per_ind AS (
-                   SELECT concept_key, ref_area_code, time_period, indicator_id, AVG(obs_value) AS v
+                   SELECT concept_key, ref_area_code, time_period, indicator_id,
+                          AVG(norm_val) AS v,
+                          AVG(raw_val) AS rv,
+                          MIN(unit_lbl) AS u
                    FROM scalar_rows GROUP BY 1, 2, 3, 4 HAVING COUNT(*) = 1
                  )
                  SELECT concept_key, ref_area_code, time_period,
-                        string_agg(indicator_id || '=' || ROUND(v::numeric, 2)::text, ' vs ' ORDER BY indicator_id) AS pair_detail,
+                        string_agg(indicator_id || '=' || ROUND(rv::numeric, 2)::text || ' ' || u, ' vs ' ORDER BY indicator_id) AS pair_detail,
                         ROUND((100.0 * ABS(MAX(v) - MIN(v)) / NULLIF(GREATEST(ABS(MAX(v)), ABS(MIN(v)), 1e-9), 0))::numeric, 1)::double precision AS diff_pct
                  FROM per_ind
                  GROUP BY 1, 2, 3
@@ -1024,8 +1044,16 @@ impl CentralStore {
                    FROM UNNEST($1::text[], $2::text[]) AS t(ind_id, concept_key)
                  ),
                  scalar_rows AS (
-                   SELECT o.obs_id, c.concept_key, o.indicator_id, o.ref_area_code, o.time_period, o.obs_value
+                   SELECT o.obs_id, c.concept_key, o.indicator_id, o.ref_area_code, o.time_period,
+                          o.obs_value * CASE
+                            WHEN lower(COALESCE(o.unit, i.unit, '')) ~ '(triliun|trilyun)' THEN 1e12::double precision
+                            WHEN lower(COALESCE(o.unit, i.unit, '')) ~ '(miliar|milyar)' THEN 1e9::double precision
+                            WHEN lower(COALESCE(o.unit, i.unit, '')) ~ 'juta' THEN 1e6::double precision
+                            WHEN lower(COALESCE(o.unit, i.unit, '')) ~ 'ribu' THEN 1e3::double precision
+                            ELSE 1.0::double precision
+                          END AS norm_val
                    FROM observations o
+                   JOIN indicators i ON i.indicator_id = o.indicator_id
                    JOIN cmap c ON c.ind_id = o.indicator_id
                    WHERE o.is_current = TRUE AND o.obs_value IS NOT NULL
                      AND o.time_period ~ '^(19|20)[0-9]{2}$'
@@ -1054,7 +1082,7 @@ impl CentralStore {
                  ),
                  per_ind AS (
                    SELECT concept_key, ref_area_code, time_period, indicator_id,
-                          MIN(obs_id) AS obs_id, AVG(obs_value) AS v
+                          MIN(obs_id) AS obs_id, AVG(norm_val) AS v
                    FROM scalar_rows GROUP BY 1, 2, 3, 4 HAVING COUNT(*) = 1
                  ),
                  bad_cells AS (
