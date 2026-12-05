@@ -78,7 +78,7 @@ services:
     environment: *sin_env
     volumes:
       - sin_bronze_data:/data/bronze
-    command: ["sin-server", "queue:work", "--queue=ingest,default", "--sleep=3", "--tries=3"]
+    command: ["sin-server", "queue:work", "--queue=ingest,default", "--sleep=3", "--concurrency=2"]
     healthcheck:
       test: ["CMD-SHELL", "tr '\\0' ' ' < /proc/1/cmdline | grep -q 'queue:work'"]
       interval: 30s
