@@ -6,9 +6,9 @@
 
 ## 1. Misi & Formula Inti Sistem
 
-Repositori ini adalah pusat arsitektur dan rekayasa bagi **Sistem Insight Nasional** — sistem berbasis AI Coding Agent yang memanfaatkan **Sistem Statistik Nasional (SSN)** Indonesia dan ekosistem **Satu Data Indonesia (SDI)** lintas tingkatan (**Nasional -> Provinsi -> Kabupaten/Kota -> OPD/Dinas -> Desa/Kelurahan**) untuk menghasilkan **insight yang actionable dan dapat diukur** dengan instrumen evaluasi berjalan (seperti **EPSS / Indeks Pembangunan Statistik** dan **GSBPM**).
+Repositori ini adalah pusat arsitektur dan rekayasa bagi **Sistem Insight Nasional** — sistem berbasis AI Coding Agent yang memanfaatkan **Sistem Statistik Nasional (SSN)** dan **Satu Data Indonesia (SDI)** lintas tingkatan (**Nasional -> Provinsi -> Kabupaten/Kota -> OPD/Dinas -> Desa/Kelurahan**) dengan **tujuan besar menghadirkan kesejahteraan yang benar-benar terasa warga di tingkat mikro**. Angka makro (kemiskinan, pengangguran, PDRB, IPM, stunting) serta skor evaluasi tata kelola (**EPSS/IPS**, **TPSS**) bukanlah tujuan akhir, melainkan **cermin dan efek samping terukur** dari tepat sasarannya program/anggaran pemerintah.
 
-**Studi Kasus Awal:** **Kabupaten Mempawah** (`Kemendagri: 61.02` | `BPS: 6104`), Provinsi Kalimantan Barat (`61` / `6100`), dipimpin oleh Arsitek Sistem dari **BPS Kabupaten Mempawah** (Koordinator Pembinaan Statistik Sektoral 2027), guna membuktikan nilai nyata data sektoral OPD sehingga setiap OPD terdorong memperbaiki kualitas, ketepatan waktu, dan proses bisnis statistiknya.
+**Studi Kasus Awal:** **Kabupaten Mempawah** (`Kemendagri: 61.02` | `BPS: 6104`), Provinsi Kalimantan Barat (`61` / `6100`), dipimpin Arsitek Sistem dari **BPS Kabupaten Mempawah** (Koordinator Pembinaan Statistik Sektoral 2027), agar program/anggaran terbatas OPD tepat sasaran dan manfaat datanya memicu perbaikan kualitas data hulu secara alami.
 
 **Formula Inti:**
 ```text
@@ -48,7 +48,7 @@ Sebelum menulis atau mengubah kode implementasi layanan/konektor apa pun, coding
 - **Gaya Arsitektur:** **Vertical Slice Architecture (VSA)** + **SOLID** + **Enterprise Integration Patterns (EIP)** di bawah `src/features/<slice_name>/` (untuk konektor CKAN, adaptor WebAPI BPS/SDMX, normalizer tabular, injeksi konteks pakar, dan generator insight).
 - **Batas Antar-Slice:** Impor silang langsung antar-slice dilarang; komunikasi antar-slice hanya melalui Domain Events / Message Bus / Shared Core Contracts.
 - **Runtime & Keamanan:**
-  - Gunakan **Bun** (`bun install`, `bun run ...`, `bun test`) untuk slice & governance, serta **Rust** (`cargo test --workspace`) untuk `crates/` (`sin-core`, `sin-cli`, `sin-server` berbasis `laravel/rust-framework`).
+  - Gunakan **Bun** (`bun install`, `bun run ...`, `bun test`) untuk slice & governance, serta **Rust** (`cargo test --workspace`) + **PostgreSQL 16 (`JSONB` + GIN)** untuk `crates/` (`sin-core`, `sin-cli`, `sin-server` berbasis `laravel/rust-framework`).
   - Dilarang menyematkan `BPS_WEBAPI_KEY` atau kredensial lain ke dalam repositori; gunakan *environment variable* / secret manager saat runtime.
   - Dilarang mem-bypass WAF/anti-bot pada portal HTML (seperti JDIH atau halaman web CKAN); selalu gunakan endpoint JSON resmi atau dokumen terkurasi dari operator manusia.
 

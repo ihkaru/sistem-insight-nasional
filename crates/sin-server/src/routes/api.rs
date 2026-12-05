@@ -2,16 +2,22 @@ use laravel::prelude::*;
 use serde_json::json;
 
 use crate::http::handlers::api;
+use crate::http::middleware::require_api_key;
 
 pub fn routes(route: &mut Router) {
+    // Public liveness/metadata endpoint for Coolify & `sin config ping`
     route.get("/health", api::health);
-    route.get("/todos", api::todos);
-    route.get("/observations", api::observations);
-    route.get("/trace/{obs_id}", api::trace);
-    route.get("/quality", api::quality);
-    route.post("/ingest/dispatch", api::dispatch_ingest);
-    route.get("/deck/reactions", api::list_deck_reactions);
-    route.post("/deck/reactions", api::store_deck_reaction);
+
+    // Authenticated data, provenance, quality, roadmap, and ingestion endpoints
+    route.middleware(require_api_key).group(|route| {
+        route.get("/todos", api::todos);
+        route.get("/observations", api::observations);
+        route.get("/trace/{obs_id}", api::trace);
+        route.get("/quality", api::quality);
+        route.post("/ingest/dispatch", api::dispatch_ingest);
+        route.get("/deck/reactions", api::list_deck_reactions);
+        route.post("/deck/reactions", api::store_deck_reaction);
+    });
 
     route.fallback(async || {
         (

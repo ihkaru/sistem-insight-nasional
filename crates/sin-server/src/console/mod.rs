@@ -57,8 +57,8 @@ async fn sin_ingest_snapshot(
 /// Display GSBPM/EPSS validation quality report from container CLI / Coolify shell.
 #[command("sin:quality")]
 async fn sin_quality(console: &mut Console, runtime: Inject<SinRuntime>) -> laravel::Result<()> {
-    let qr = runtime
-        .store
+    let store = runtime.store().await.map_err(map_sin_error)?;
+    let qr = store
         .quality_report(None, None)
         .await
         .map_err(map_sin_error)?;

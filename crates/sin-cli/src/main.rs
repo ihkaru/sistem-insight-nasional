@@ -1,3 +1,6 @@
+mod config;
+mod remote;
+
 use std::io::IsTerminal;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -12,20 +15,43 @@ use sin_core::{
     SourceFormat, TodoQuery, TodoReport, mask_items, query_todos,
 };
 
+use crate::config::{
+    EffectiveConfig, StoredConfig, load_stored_config, normalize_base_url,
+    normalize_database_url_opt, read_secret_from_stdin, resolve_config_path,
+    resolve_effective_config, save_stored_config,
+};
+use crate::remote::RemoteClient;
+
 #[derive(Parser)]
 #[command(
     name = "sin",
     version,
-    about = "Agent-Ready CLI Sistem Insight Nasional — pemilah tugas human/agent/hybrid, ingest multi-format, query SDMX+ berpasangan konteks, trace provenance, & monitor kualitas GSBPM/EPSS."
+    about = "Agent-Ready CLI Sistem Insight Nasional — set base_url & api_key, pilah tugas human/agent/hybrid, ingest multi-format, query PostgreSQL JSONB berpasangan konteks, trace provenance, & monitor kualitas GSBPM/EPSS."
 )]
 struct Cli {
     /// Direktori akar repositori (otomatis dicari ke atas bila dikosongkan).
     #[arg(long, global = true, env = "SIN_REPO_ROOT")]
     repo_root: Option<PathBuf>,
 
-    /// URL database sentral (`sqlite://...` atau `postgres://...`). Default lokal: `.sin/central.sqlite`.
-    #[arg(long, global = true, env = "DATABASE_URL")]
+    /// URL dasar server `sin-server` (mis. `https://sin-api.mempawah.go.id`). Aktifkan mode Remote API.
+    #[arg(long, global = true)]
+    base_url: Option<String>,
+
+    /// API key (`Authorization: Bearer <SIN_API_KEY>`) untuk server `sin-server`.
+    #[arg(long, global = true)]
+    api_key: Option<String>,
+
+    /// URL PostgreSQL database sentral (`postgres://...`) untuk mode koneksi langsung.
+    #[arg(long, global = true)]
     database_url: Option<String>,
+
+    /// Path berkas konfigurasi lokal kustom (default: `~/.config/sin/config.json`).
+    #[arg(long, global = true, env = "SIN_CONFIG_PATH")]
+    config: Option<PathBuf>,
+
+    /// Paksa mode lokal/direct PostgreSQL walaupun `base_url` tersimpan di berkas config.
+    #[arg(long, global = true)]
+    local: bool,
 
     /// Keluaran JSON murni pada stdout (otomatis aktif saat output di-pipe).
     #[arg(long, global = true)]
@@ -37,6 +63,12 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Commands {
+    /// Kelola konfigurasi koneksi CLI (`base_url`, `api_key`, `database_url`) secara aman di luar repo Git.
+    Config {
+        #[command(subcommand)]
+        action: ConfigCommands,
+    },
+
     /// Tampilkan daftar to-do roadmap terpisah: human_only, agent_only, atau hybrid.
     Todo {
         /// Filter eksekutor: all | human | agent | hybrid
@@ -80,6 +112,12 @@ enum Commands {
         period: Option<String>,
         #[arg(long)]
         collector: Option<String>,
+        /// Filter dimensi fleksibel PostgreSQL JSONB (`key=value`, bisa diulang, mis. `--dim komoditas=Padi`).
+        #[arg(long = "dim")]
+        dims: Vec<String>,
+        /// Filter dimensi fleksibel berbentuk JSON mentah (`--dim-json '{"komoditas":"Padi"}'`).
+        #[arg(long)]
+        dim_json: Option<String>,
         #[arg(long, default_value_t = 50)]
         limit: i64,
         #[arg(long)]
@@ -108,6 +146,43 @@ enum Commands {
 }
 
 #[derive(Subcommand)]
+enum ConfigCommands {
+    /// Simpan `base_url`, `api_key`, dan/atau `database_url` ke `~/.config/sin/config.json` (izin 0600).
+    Set {
+        /// URL dasar server `sin-server` (contoh: `https://sin-api.mempawah.go.id`).
+        #[arg(long = "set-base-url", alias = "url")]
+        set_base_url: Option<String>,
+        /// API key untuk autentikasi Bearer (atau gunakan `--api-key-stdin` agar tidak masuk history shell).
+        #[arg(long = "set-api-key", alias = "key")]
+        set_api_key: Option<String>,
+        /// Baca API key secara aman dari stdin (`echo "$KEY" | sin config set --api-key-stdin`).
+        #[arg(long)]
+        api_key_stdin: bool,
+        /// URL PostgreSQL default (`postgres://...`).
+        #[arg(long = "set-database-url", alias = "db")]
+        set_database_url: Option<String>,
+    },
+
+    /// Tampilkan konfigurasi aktif saat ini (API key & password selalu disamarkan).
+    Show,
+
+    /// Hapus nilai dari berkas konfigurasi lokal.
+    Unset {
+        #[arg(long)]
+        clear_base_url: bool,
+        #[arg(long)]
+        clear_api_key: bool,
+        #[arg(long)]
+        clear_database_url: bool,
+        #[arg(long)]
+        all: bool,
+    },
+
+    /// Uji koneksi ke `base_url` dan verifikasi validitas `api_key` pada `sin-server`.
+    Ping,
+}
+
+#[derive(Subcommand)]
 enum IngestCommands {
     /// Ingest berkas lokal (CSV, Excel .xlsx/.xls/.ods, PDF, JSON/GeoJSON).
     File {
@@ -132,6 +207,9 @@ enum IngestCommands {
         executor_mode: String,
         #[arg(long)]
         dry_run: bool,
+        /// Pada mode Remote API, dorong job ke antrean worker (`queue:work`) alih-alih sinkron.
+        #[arg(long)]
+        async_job: bool,
     },
 
     /// Ingest endpoint REST/JSON publik dengan sanitasi PII petugas otomatis.
@@ -155,6 +233,9 @@ enum IngestCommands {
         executor_mode: String,
         #[arg(long)]
         dry_run: bool,
+        /// Pada mode Remote API, dorong job ke antrean worker (`queue:work`) alih-alih sinkron.
+        #[arg(long)]
+        async_job: bool,
     },
 
     /// Muat snapshot publik Mempawah (BPS WebAPI + Bank Oneda) ke database sentral.
@@ -166,6 +247,9 @@ enum IngestCommands {
         path: String,
         #[arg(long)]
         dry_run: bool,
+        /// Pada mode Remote API, dorong job ke antrean worker (`queue:work`) alih-alih sinkron.
+        #[arg(long)]
+        async_job: bool,
     },
 }
 
@@ -185,7 +269,10 @@ async fn main() -> ExitCode {
                     "exit_code": code,
                     "message": err.to_string(),
                 });
-                println!("{}", serde_json::to_string_pretty(&payload).unwrap_or_default());
+                println!(
+                    "{}",
+                    serde_json::to_string_pretty(&payload).unwrap_or_default()
+                );
             } else {
                 eprintln!("ERROR [{}]: {}", err.code_name(), err);
             }
@@ -196,14 +283,39 @@ async fn main() -> ExitCode {
 
 async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
     let repo_root = resolve_repo_root(cli.repo_root.as_deref())?;
-    let db_url = cli.database_url.unwrap_or_else(|| {
-        format!(
-            "sqlite://{}",
-            repo_root.join(".sin/central.sqlite").display()
+    let cfg_path = resolve_config_path(cli.config.as_deref());
+
+    // Handle `sin config ...` before resolving remote/db transport so global `--base-url`/`--api-key`
+    // can also be passed ergonomically to `sin config set --base-url ... --api-key ...`!
+    if let Commands::Config { action } = cli.command {
+        return handle_config(
+            &cfg_path,
+            action,
+            cli.base_url.as_deref(),
+            cli.api_key.as_deref(),
+            cli.database_url.as_deref(),
+            cli.local,
+            json_mode,
         )
-    });
+        .await;
+    }
+
+    let eff = resolve_effective_config(
+        &cfg_path,
+        cli.base_url.as_deref(),
+        cli.api_key.as_deref(),
+        cli.database_url.as_deref(),
+        cli.local,
+    )?;
+
+    let remote = match eff.base_url.as_deref() {
+        Some(url) => Some(RemoteClient::new(url, eff.raw_api_key.as_deref())?),
+        None => None,
+    };
 
     match cli.command {
+        Commands::Config { .. } => unreachable!(),
+
         Commands::Todo {
             executor,
             ready,
@@ -221,7 +333,10 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                 include_done,
                 include_deferred,
             };
-            let report = query_todos(&repo_root, &filter)?;
+            let report = match &remote {
+                Some(client) => client.todos(&filter).await?,
+                None => query_todos(&repo_root, &filter)?,
+            };
             if json_mode {
                 let val = serde_json::to_value(&report)?;
                 let masked = match fields {
@@ -242,7 +357,110 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
         }
 
         Commands::Ingest { source } => {
-            let store = CentralStore::connect(&db_url).await?;
+            let is_dry = match &source {
+                IngestCommands::File { dry_run, .. }
+                | IngestCommands::Api { dry_run, .. }
+                | IngestCommands::Snapshot { dry_run, .. } => *dry_run,
+            };
+
+            if !is_dry
+                && let Some(client) = &remote
+            {
+                let payload = match source {
+                    IngestCommands::Snapshot {
+                        path,
+                        dry_run,
+                        async_job,
+                    } => json!({
+                        "kind": "snapshot",
+                        "source": path,
+                        "dry_run": dry_run,
+                        "async_mode": async_job,
+                    }),
+                    IngestCommands::Api {
+                        url,
+                        activity,
+                        name,
+                        collector,
+                        tier,
+                        area,
+                        indicator,
+                        unit,
+                        executor_mode,
+                        dry_run,
+                        async_job,
+                    } => json!({
+                        "kind": "api",
+                        "source": url,
+                        "activity_id": activity,
+                        "activity_name": name.unwrap_or_else(|| activity.clone()),
+                        "collector_entity_id": collector,
+                        "tier": tier,
+                        "ref_area_code": area,
+                        "indicator_id": indicator,
+                        "indicator_name": indicator,
+                        "unit": unit,
+                        "executor_mode": executor_mode,
+                        "dry_run": dry_run,
+                        "async_mode": async_job,
+                    }),
+                    IngestCommands::File {
+                        path,
+                        format,
+                        activity,
+                        name,
+                        collector,
+                        tier,
+                        area,
+                        prefix,
+                        unit,
+                        executor_mode,
+                        dry_run,
+                        async_job,
+                    } => {
+                        let fmt = match format {
+                            Some(f) => Some(parse_format(&f)?),
+                            None => None,
+                        };
+                        json!({
+                            "kind": "file",
+                            "source": path,
+                            "format": fmt,
+                            "activity_id": activity,
+                            "activity_name": name.unwrap_or_else(|| activity.clone()),
+                            "collector_entity_id": collector,
+                            "tier": tier,
+                            "ref_area_code": area,
+                            "indicator_id": prefix,
+                            "unit": unit,
+                            "executor_mode": executor_mode,
+                            "dry_run": dry_run,
+                            "async_mode": async_job,
+                        })
+                    }
+                };
+                let resp = client.dispatch_ingest(&payload).await?;
+                if json_mode {
+                    println!("{}", serde_json::to_string_pretty(&resp)?);
+                } else if resp.get("queued").and_then(Value::as_bool) == Some(true) {
+                    println!(
+                        "Ingest didorong ke antrean worker `{}` (job_id={})",
+                        resp["queue"].as_str().unwrap_or("ingest"),
+                        resp["job_id"].as_str().unwrap_or("-")
+                    );
+                } else if let Ok(report) = serde_json::from_value::<IngestReport>(resp.clone()) {
+                    print_ingest_human(&report);
+                } else {
+                    println!("{}", serde_json::to_string_pretty(&resp)?);
+                }
+                return Ok(());
+            }
+
+            let store = if is_dry {
+                None
+            } else {
+                Some(CentralStore::connect(&eff.raw_database_url).await?)
+            };
             let report = match source {
                 IngestCommands::File {
                     path,
@@ -256,6 +474,7 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                     unit,
                     executor_mode,
                     dry_run,
+                    ..
                 } => {
                     let parsed_fmt = match format {
                         Some(f) => Some(parse_format(&f)?),
@@ -274,7 +493,7 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                         executor_mode,
                         dry_run,
                     };
-                    ingest_file(&store, &req).await?
+                    ingest_file(store.as_ref(), &req).await?
                 }
                 IngestCommands::Api {
                     url,
@@ -287,6 +506,7 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                     unit,
                     executor_mode,
                     dry_run,
+                    ..
                 } => {
                     let req = ApiIngestRequest {
                         url,
@@ -301,10 +521,10 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                         executor_mode,
                         dry_run,
                     };
-                    ingest_api(&store, &req).await?
+                    ingest_api(store.as_ref(), &req).await?
                 }
-                IngestCommands::Snapshot { path, dry_run } => {
-                    ingest_mempawah_snapshot(&store, &repo_root, &path, dry_run).await?
+                IngestCommands::Snapshot { path, dry_run, .. } => {
+                    ingest_mempawah_snapshot(store.as_ref(), &repo_root, &path, dry_run).await?
                 }
             };
             emit_output(&report, json_mode, print_ingest_human)?;
@@ -316,41 +536,63 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
             tier,
             period,
             collector,
+            dims,
+            dim_json,
             limit,
             no_context,
             no_quality,
         } => {
-            let store = CentralStore::connect(&db_url).await?;
             let parsed_tier = match tier {
                 Some(t) => Some(GovernanceTier::parse(&t)?),
                 None => None,
             };
-            let res = store
-                .query_observations(&QueryFilter {
-                    indicator_id: indicator,
-                    ref_area_code: area,
-                    ref_area_tier: parsed_tier,
-                    time_period: period,
-                    collector_entity_id: collector,
-                    limit,
-                    with_context: !no_context,
-                    with_quality: !no_quality,
-                })
-                .await?;
+            let dimension_filter = build_dimension_filter(&dims, dim_json.as_deref())?;
+            let filter = QueryFilter {
+                indicator_id: indicator,
+                ref_area_code: area,
+                ref_area_tier: parsed_tier,
+                time_period: period,
+                collector_entity_id: collector,
+                dimension_filter,
+                limit,
+                with_context: !no_context,
+                with_quality: !no_quality,
+            };
+            let res = match &remote {
+                Some(client) => client.query_observations(&filter).await?,
+                None => {
+                    let store = CentralStore::connect(&eff.raw_database_url).await?;
+                    store.query_observations(&filter).await?
+                }
+            };
             emit_output(&res, json_mode, print_query_human)?;
         }
 
         Commands::Trace { obs_id } => {
-            let store = CentralStore::connect(&db_url).await?;
-            let trace = store.trace_observation(&obs_id).await?;
+            let trace = match &remote {
+                Some(client) => client.trace_observation(&obs_id).await?,
+                None => {
+                    let store = CentralStore::connect(&eff.raw_database_url).await?;
+                    store.trace_observation(&obs_id).await?
+                }
+            };
             emit_output(&trace, json_mode, print_trace_human)?;
         }
 
         Commands::Quality { collector, epss } => {
-            let store = CentralStore::connect(&db_url).await?;
-            let report = store
-                .quality_report(collector.as_deref(), epss.as_deref())
-                .await?;
+            let report = match &remote {
+                Some(client) => {
+                    client
+                        .quality_report(collector.as_deref(), epss.as_deref())
+                        .await?
+                }
+                None => {
+                    let store = CentralStore::connect(&eff.raw_database_url).await?;
+                    store
+                        .quality_report(collector.as_deref(), epss.as_deref())
+                        .await?
+                }
+            };
             emit_output(&report, json_mode, print_quality_human)?;
         }
 
@@ -371,6 +613,160 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
         }
     }
 
+    Ok(())
+}
+
+async fn handle_config(
+    cfg_path: &Path,
+    action: ConfigCommands,
+    global_base_url: Option<&str>,
+    global_api_key: Option<&str>,
+    global_database_url: Option<&str>,
+    force_local: bool,
+    json_mode: bool,
+) -> SinResult<()> {
+    match action {
+        ConfigCommands::Set {
+            set_base_url,
+            set_api_key,
+            api_key_stdin,
+            set_database_url,
+        } => {
+            let mut stored = load_stored_config(cfg_path)?;
+            let mut updated = Vec::new();
+
+            if let Some(url) = set_base_url.as_deref().or(global_base_url) {
+                stored.base_url = Some(normalize_base_url(url)?);
+                updated.push("base_url");
+            }
+            if api_key_stdin {
+                stored.api_key = Some(read_secret_from_stdin()?);
+                updated.push("api_key");
+            } else if let Some(key) = set_api_key.as_deref().or(global_api_key) {
+                let trimmed = key.trim();
+                if trimmed.is_empty() {
+                    return Err(SinError::Validation("`api_key` tidak boleh kosong".into()));
+                }
+                stored.api_key = Some(trimmed.to_string());
+                updated.push("api_key");
+            }
+            if let Some(db) = set_database_url.as_deref().or(global_database_url) {
+                stored.database_url = Some(normalize_database_url_opt(db)?);
+                updated.push("database_url");
+            }
+
+            if updated.is_empty() {
+                return Err(SinError::Validation(
+                    "tentukan minimal satu nilai: `--base-url <URL>`, `--api-key <KEY>` (atau `--api-key-stdin`), atau `--database-url <URL>`".into(),
+                ));
+            }
+
+            save_stored_config(cfg_path, &stored)?;
+            let eff = resolve_effective_config(cfg_path, None, None, None, false)?;
+            if json_mode {
+                println!(
+                    "{}",
+                    serde_json::to_string_pretty(&json!({
+                        "ok": true,
+                        "updated_fields": updated,
+                        "config": eff,
+                    }))?
+                );
+            } else {
+                println!(
+                    "Konfigurasi tersimpan di {} (izin 0600). Diperbarui: {}",
+                    cfg_path.display(),
+                    updated.join(", ")
+                );
+                print_config_human(&eff);
+            }
+        }
+
+        ConfigCommands::Show => {
+            let eff = resolve_effective_config(
+                cfg_path,
+                global_base_url,
+                global_api_key,
+                global_database_url,
+                force_local,
+            )?;
+            emit_output(&eff, json_mode, print_config_human)?;
+        }
+
+        ConfigCommands::Unset {
+            clear_base_url,
+            clear_api_key,
+            clear_database_url,
+            all,
+        } => {
+            let mut stored = load_stored_config(cfg_path)?;
+            let mut cleared = Vec::new();
+            if all {
+                stored = StoredConfig::default();
+                cleared.extend(["base_url", "api_key", "database_url"]);
+            } else {
+                if clear_base_url {
+                    stored.base_url = None;
+                    cleared.push("base_url");
+                }
+                if clear_api_key {
+                    stored.api_key = None;
+                    cleared.push("api_key");
+                }
+                if clear_database_url {
+                    stored.database_url = None;
+                    cleared.push("database_url");
+                }
+            }
+            if cleared.is_empty() {
+                return Err(SinError::Validation(
+                    "pilih minimal satu: `--clear-base-url`, `--clear-api-key`, `--clear-database-url`, atau `--all`".into(),
+                ));
+            }
+            save_stored_config(cfg_path, &stored)?;
+            let eff = resolve_effective_config(cfg_path, None, None, None, false)?;
+            if json_mode {
+                println!(
+                    "{}",
+                    serde_json::to_string_pretty(&json!({
+                        "ok": true,
+                        "cleared_fields": cleared,
+                        "config": eff,
+                    }))?
+                );
+            } else {
+                println!("Konfigurasi dihapus: {}", cleared.join(", "));
+                print_config_human(&eff);
+            }
+        }
+
+        ConfigCommands::Ping => {
+            let eff = resolve_effective_config(
+                cfg_path,
+                global_base_url,
+                global_api_key,
+                global_database_url,
+                false,
+            )?;
+            let Some(url) = eff.base_url.as_deref() else {
+                return Err(SinError::Validation(
+                    "`base_url` belum disetel; jalankan `sin config set --base-url https://... --api-key ...` terlebih dahulu".into(),
+                ));
+            };
+            let client = RemoteClient::new(url, eff.raw_api_key.as_deref())?;
+            let result = client.ping().await?;
+            if json_mode {
+                println!("{}", serde_json::to_string_pretty(&result)?);
+            } else {
+                println!(
+                    "OK: terhubung ke {} (auth_required={}, auth_status={})",
+                    result["base_url"].as_str().unwrap_or(url),
+                    result["auth_required"].as_bool().unwrap_or(false),
+                    result["auth_status"].as_str().unwrap_or("-")
+                );
+            }
+        }
+    }
     Ok(())
 }
 
@@ -414,6 +810,25 @@ fn resolve_repo_root(explicit: Option<&Path>) -> SinResult<PathBuf> {
     Ok(cwd)
 }
 
+fn print_config_human(c: &EffectiveConfig) {
+    println!("Konfigurasi CLI `sin` ({})", c.config_path);
+    println!("  Mode aktif   : {}", c.mode);
+    println!(
+        "  Base URL     : {} (sumber: {})",
+        c.base_url.as_deref().unwrap_or("<belum diset>"),
+        c.base_url_source
+    );
+    println!(
+        "  API Key      : {} (sumber: {})",
+        c.api_key_masked.as_deref().unwrap_or("<belum diset>"),
+        c.api_key_source
+    );
+    println!(
+        "  Database URL : {} (sumber: {})",
+        c.database_url_masked, c.database_url_source
+    );
+}
+
 fn print_todo_human(r: &TodoReport) {
     println!(
         "Roadmap To-Do ({} cocok | siap: human_only={}, agent_only={}, hybrid={})",
@@ -434,7 +849,7 @@ fn print_todo_human(r: &TodoReport) {
 fn print_ingest_human(r: &IngestReport) {
     println!(
         "Ingest [{}] format={} collector={} tier={} obs={} ditolak={} sha256={}",
-        if r.dry_run { "DRY-RUN" } else { "TERSIPAN" },
+        if r.dry_run { "DRY-RUN" } else { "TERSIMPAN" },
         r.source_format,
         r.collector_entity_id,
         r.tier,
@@ -514,5 +929,44 @@ fn print_quality_human(q: &QualityReport) {
             ep.rows_failed,
             ep.rows_checked
         );
+    }
+}
+
+fn build_dimension_filter(dims: &[String], dim_json: Option<&str>) -> SinResult<Option<Value>> {
+    let mut map = serde_json::Map::new();
+    if let Some(raw) = dim_json
+        && !raw.trim().is_empty()
+    {
+        let parsed: Value = serde_json::from_str(raw).map_err(|e| {
+            SinError::Validation(format!("`--dim-json` harus berupa JSON valid: {e}"))
+        })?;
+        let obj = parsed.as_object().ok_or_else(|| {
+            SinError::Validation(
+                "`--dim-json` harus berupa objek JSON (contoh: '{\"komoditas\":\"Padi\"}')".into(),
+            )
+        })?;
+        for (k, v) in obj {
+            map.insert(k.clone(), v.clone());
+        }
+    }
+    for pair in dims {
+        let Some((k, v)) = pair.split_once('=') else {
+            return Err(SinError::Validation(format!(
+                "`--dim` harus berformat `key=value`, diterima: `{pair}`"
+            )));
+        };
+        let key = k.trim();
+        let val = v.trim();
+        if key.is_empty() {
+            return Err(SinError::Validation(
+                "nama dimensi pada `--dim` tidak boleh kosong".into(),
+            ));
+        }
+        map.insert(key.to_string(), Value::String(val.to_string()));
+    }
+    if map.is_empty() {
+        Ok(None)
+    } else {
+        Ok(Some(Value::Object(map)))
     }
 }

@@ -105,6 +105,11 @@ impl IngestSourceJob {
     }
 
     pub async fn execute(&self, runtime: &SinRuntime) -> laravel::Result<IngestReport> {
+        let store = if self.dry_run {
+            None
+        } else {
+            Some(runtime.store().await.map_err(map_sin_error)?)
+        };
         match self.kind {
             IngestKind::Snapshot => {
                 let rel = if self.source.trim().is_empty() {
@@ -112,7 +117,7 @@ impl IngestSourceJob {
                 } else {
                     self.source.as_str()
                 };
-                ingest_mempawah_snapshot(&runtime.store, &runtime.repo_root, rel, self.dry_run)
+                ingest_mempawah_snapshot(store, &runtime.repo_root, rel, self.dry_run)
                     .await
                     .map_err(map_sin_error)
             }
@@ -130,9 +135,7 @@ impl IngestSourceJob {
                     executor_mode: self.executor_mode.clone(),
                     dry_run: self.dry_run,
                 };
-                ingest_file(&runtime.store, &req)
-                    .await
-                    .map_err(map_sin_error)
+                ingest_file(store, &req).await.map_err(map_sin_error)
             }
             IngestKind::Api => {
                 let req = ApiIngestRequest {
@@ -148,9 +151,7 @@ impl IngestSourceJob {
                     executor_mode: self.executor_mode.clone(),
                     dry_run: self.dry_run,
                 };
-                ingest_api(&runtime.store, &req)
-                    .await
-                    .map_err(map_sin_error)
+                ingest_api(store, &req).await.map_err(map_sin_error)
             }
         }
     }

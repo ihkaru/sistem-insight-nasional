@@ -1,6 +1,6 @@
 # Peta Jalan Induk Implementasi (*Master Roadmap* `PH-0001` s.d. `PH-0120+`)
 
-Peta jalan ini dirancang untuk perjalanan nyata **berbulan-bulan hingga lintas tahun (`2026 Q4 – 2028+`)** sampai tujuan akhir tercapai: *Coding Agent mampu mengubah data statistik nasional & sektoral + konteks pakar menjadi insight kebijakan yang terukur oleh alat ukur resmi pemerintah, sekaligus mendorong perbaikan proses bisnis statistik OPD*.
+Peta jalan ini dirancang untuk perjalanan nyata **berbulan-bulan hingga lintas tahun (`2026 Q4 – 2028+`)** sampai tujuan puncak tercapai: **kesejahteraan masyarakat benar-benar terasa di tingkat mikro melalui program dan anggaran pemerintah daerah yang tepat sasaran**. Angka makro (kemiskinan, pengangguran, pertumbuhan ekonomi, IPM, stunting) dan skor evaluasi tata kelola data (**EPSS/IPS**, **TPSS**) bukan tujuan akhir, melainkan **cermin dan efek samping terukur** dari tepat sasarannya eksekusi program serta membaiknya kualitas data OPD dari hulu.
 
 ---
 
@@ -46,9 +46,9 @@ flowchart LR
         R1["MVI di acara rutin Jan-Mar 2027 (Wave 1B)"] --> SG1
     end
 
-    subgraph W23["Wave 2-3: CALM To-Be & Pilot Insight (2027 Q1 - Q2)"]
-        A2["AGENT Cepat: CALM Patterns & To-Be, CI Gate, Guardrail Schema, Konektor, 6 Pilot Engine"]
-        H2["HUMAN Panjang: Review Hukum Arsitektur, Konteks Pakar Lokus, Presentasi Forum SDI"]
+    subgraph W23["Wave 2-3: CALM To-Be, DB Sentral PostgreSQL, & Pilot Insight (2027 Q1 - Q2)"]
+        A2["AGENT Cepat: CALM To-Be & PostgreSQL/sin/laravel-rust [SELESAI], Kontrak Ukur, Guardrail, & 6 Pilot Engine"]
+        H2["HUMAN Panjang: Deploy Coolify ThinkStation, Review Hukum To-Be, Konteks Pakar Lokus, Forum SDI"]
         SG2["SYNC-GATE 2: Sign-off Pilot Insight oleh Kepala OPD & Bapperida"]
         A2 --> SG2
         H2 --> SG2
@@ -81,7 +81,7 @@ flowchart LR
 | Gelombang | Rentang Fase | Fokus & Tujuan Terukur | Berkas Fase |
 |---|---|---|---|
 | **Wave 0 & 1** | `PH-0001` – `PH-0020` | **Kondisi As-Is Penuh, Ingesti, & Wave 1B (Kegiatan Rutin, Prototipe Deck, *Hub-and-Spoke* Coding Agent, & Quick-Win Bukti 2026, `PH-0019B`–`PH-0019Z`):** Regulasi, audit CKAN, data fiskal DJPK (`P7`), crosswalk 10-digit, prototipe deck 1-klik & ujinya (`PH-0019U`–`PH-0019V`), kemitraan Prakom/Statistisi Diskominfo (`PH-0019Y`), paket 5 dokumen EPSS (`PH-0019Z`), & MVI acara rutin (`SYNC-GATE 1`). | [`phases/0001-0020-fondasi-dan-ingesti-mempawah.md`](phases/0001-0020-fondasi-dan-ingesti-mempawah.md) |
-| **Wave 2 & 3** | `PH-0021` – `PH-0050` | **Arsitektur CALM To-Be, Konektor *On-Demand*, & Pilot Insight:** `architecture/patterns/` & `to-be/`, CI/CD gate, `expert-context.schema.json`, *Golden Evals*, konektor *on-demand* (hanya dibangun jika ditarik kebutuhan nyata $\ge 2$ output), & 6 Pilot Insight (5 klaster OPD + TPID) (`SYNC-GATE 2`). | [`phases/0021-0050-sdmx-ckan-expert-insight-engine.md`](phases/0021-0050-sdmx-ckan-expert-insight-engine.md) |
+| **Wave 2 & 3** | `PH-0021` – `PH-0050` | **Arsitektur CALM To-Be, Database Sentral PostgreSQL + CLI/Backend `sin`, Konektor *On-Demand*, & Pilot Insight:** `architecture/to-be/` & `timeline` (`PH-0022` selesai), DB sentral PostgreSQL 16 JSONB + multi-format ingestor + CLI `sin` + backend/worker/scheduler `laravel-rust` + Coolify (`PH-0031` selesai, deploy ThinkStation `PH-0031B`), `expert-context.schema.json`, *Golden Evals*, konektor *on-demand*, & 6 Pilot Insight (`SYNC-GATE 2`). | [`phases/0021-0050-sdmx-ckan-expert-insight-engine.md`](phases/0021-0050-sdmx-ckan-expert-insight-engine.md) |
 | **Wave 4 & 5** | `PH-0051` – `PH-0100` | **Koordinator Pembinaan 2027, Lokus Emas 2028, & Skala Regional:** Otomasi eviden 38 indikator EPSS (`20501`/`20502`/`30302`/`20302`), pengawalan TPSS `99,09`, perluasan ke 9 Kecamatan & 67 Desa/Kelurahan (*Desa Cantik*), serta replikasi se-Kalimantan Barat (`SYNC-GATE 3`). | [`phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md`](phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md) |
 | **Wave 6** | `PH-0101` – `PH-0120+` | **Adaptasi Produk Hukum Baru & Skala Nasional:** Integrasi aturan pelaksana **UU SDI (pasca-6 Okt 2026)** & **RUU Statistik (BDSN/DDSN/SISNAS/SRN)** ke dalam **CALM To-Be v2**, SDMX penuh, dan tata kelola permanen (`SYNC-GATE 4`). | [`phases/0101-0120-evolusi-hukum-sdi-ruu-statistik-dan-institusionalisasi.md`](phases/0101-0120-evolusi-hukum-sdi-ruu-statistik-dan-institusionalisasi.md) |
 | **Ekspansi** | `PH-0121+` | Template penambahan gelombang lanjutan. | [`phases/_template-phase-batch.md`](phases/_template-phase-batch.md) |

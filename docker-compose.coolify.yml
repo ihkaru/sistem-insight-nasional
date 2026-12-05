@@ -44,6 +44,8 @@ services:
       DATABASE_URL: postgres://${POSTGRES_USER:-sin_app}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-sin_central}
       SIN_DATABASE_URL: postgres://${POSTGRES_USER:-sin_app}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-sin_central}
       QUEUE_CONNECTION: database
+      SIN_API_KEY: ${SIN_API_KEY:?Set SIN_API_KEY in Coolify environment to protect /api/v1/*}
+      SIN_API_KEYS: ${SIN_API_KEYS:-}
       SIN_REPO_ROOT: /app
       SIN_BRONZE_DIR: /data/bronze
       BPS_WEBAPI_KEY: ${BPS_WEBAPI_KEY:-}

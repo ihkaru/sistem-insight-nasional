@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
-description = "Core pure-Rust domain engine for Sistem Insight Nasional: SDMX+ central store (SQLite/PostgreSQL), GSBPM validation monitoring, W3C PROV-O provenance, multi-format ingestors (PDF/Excel/CSV/API), and structured roadmap planner."
+description = "Core pure-Rust domain engine for Sistem Insight Nasional: PostgreSQL JSONB SDMX+ central store, GSBPM validation monitoring, W3C PROV-O provenance, multi-format ingestors (PDF/Excel/CSV/API), and structured roadmap planner."
 
 [dependencies]
 calamine.workspace = true

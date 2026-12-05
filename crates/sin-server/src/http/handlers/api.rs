@@ -1,3 +1,4 @@
+use laravel::config::Section;
 use laravel::container::Inject;
 use laravel::prelude::*;
 use serde::Deserialize;
@@ -7,6 +8,7 @@ use sin_core::{
     TodoQuery, query_todos,
 };
 
+use crate::http::middleware::SinAuthConfig;
 use crate::jobs::{IngestKind, IngestSourceJob};
 use crate::services::SinRuntime;
 
@@ -49,6 +51,7 @@ pub struct ObservationQueryParams {
     pub tier: Option<String>,
     pub period: Option<String>,
     pub collector: Option<String>,
+    pub dim_json: Option<String>,
     #[default = 100]
     pub limit: i64,
     #[default = true]
@@ -96,13 +99,18 @@ pub struct DispatchIngestPayload {
 }
 
 /// GET /api/v1/health
-pub async fn health(runtime: Inject<SinRuntime>) -> Json<Value> {
+pub async fn health(
+    runtime: Inject<SinRuntime>,
+    auth: Section<SinAuthConfig>,
+) -> Json<Value> {
     Json(json!({
         "status": "ok",
         "service": "sin-server",
         "framework": "laravel-rust",
         "framework_version": laravel::VERSION,
         "database_driver": runtime.database_driver,
+        "storage_engine": "postgresql-jsonb-gin",
+        "auth_required": auth.is_enabled(),
         "privacy_zone": "zona-2-agregat-tanpa-bnba",
     }))
 }
@@ -148,18 +156,40 @@ pub async fn observations(
         _ => None,
     };
 
+    let dimension_filter = match params.dim_json.as_deref() {
+        Some(raw) if !raw.trim().is_empty() => match serde_json::from_str::<Value>(raw) {
+            Ok(v) if v.is_object() => Some(v),
+            Ok(_) => {
+                return sin_error_response(SinError::Validation(
+                    "parameter `dim_json` harus berupa objek JSON (mis. {\"komoditas\":\"Padi\"})".into(),
+                ));
+            }
+            Err(e) => {
+                return sin_error_response(SinError::Validation(format!(
+                    "parameter `dim_json` bukan JSON valid: {e}"
+                )));
+            }
+        },
+        _ => None,
+    };
+
     let filter = QueryFilter {
         indicator_id: params.indicator,
         ref_area_code: params.area,
         ref_area_tier: tier,
         time_period: params.period,
         collector_entity_id: params.collector,
+        dimension_filter,
         limit: params.limit.clamp(1, 500),
         with_context: params.with_context,
         with_quality: params.with_quality,
     };
 
-    match runtime.store.query_observations(&filter).await {
+    let store = match runtime.store().await {
+        Ok(s) => s,
+        Err(err) => return sin_error_response(err),
+    };
+    match store.query_observations(&filter).await {
         Ok(result) => (StatusCode::OK, Json(json!(result))),
         Err(err) => sin_error_response(err),
     }
@@ -167,7 +197,11 @@ pub async fn observations(
 
 /// GET /api/v1/trace/{obs_id}
 pub async fn trace(runtime: Inject<SinRuntime>, Params(obs_id): Params<String>) -> ApiResponse {
-    match runtime.store.trace_observation(&obs_id).await {
+    let store = match runtime.store().await {
+        Ok(s) => s,
+        Err(err) => return sin_error_response(err),
+    };
+    match store.trace_observation(&obs_id).await {
         Ok(trace) => (StatusCode::OK, Json(json!(trace))),
         Err(err) => sin_error_response(err),
     }
@@ -178,8 +212,11 @@ pub async fn quality(
     runtime: Inject<SinRuntime>,
     Query(params): Query<QualityQueryParams>,
 ) -> ApiResponse {
-    match runtime
-        .store
+    let store = match runtime.store().await {
+        Ok(s) => s,
+        Err(err) => return sin_error_response(err),
+    };
+    match store
         .quality_report(params.collector.as_deref(), params.epss.as_deref())
         .await
     {
@@ -268,7 +305,11 @@ pub async fn dispatch_ingest(runtime: Inject<SinRuntime>, request: Request) -> A
 
 /// GET /api/v1/deck/reactions
 pub async fn list_deck_reactions(runtime: Inject<SinRuntime>) -> ApiResponse {
-    match runtime.store.list_deck_reactions().await {
+    let store = match runtime.store().await {
+        Ok(s) => s,
+        Err(err) => return sin_error_response(err),
+    };
+    match store.list_deck_reactions().await {
         Ok(items) => (
             StatusCode::OK,
             Json(json!({
@@ -299,7 +340,11 @@ pub async fn store_deck_reaction(runtime: Inject<SinRuntime>, request: Request) 
         }
     };
 
-    match runtime.store.record_deck_reaction(&input).await {
+    let store = match runtime.store().await {
+        Ok(s) => s,
+        Err(err) => return sin_error_response(err),
+    };
+    match store.record_deck_reaction(&input).await {
         Ok(saved) => (StatusCode::CREATED, Json(json!(saved))),
         Err(err) => sin_error_response(err),
     }

@@ -2,7 +2,7 @@
 
 - **Tanggal:** `2026-12-05`
 - **Status:** Diterima
-- **Terkait:** [`ADR-0002`](ADR-0002-roadmap-terstruktur-json-dan-agent-ready-cli.md), [`07-prototipe-deck-insight.md`](../07-prototipe-deck-insight.md), `EA-08`, `EA-09`, `RISK-10`
+- **Terkait:** [`ADR-0002`](ADR-0002-roadmap-terstruktur-json-dan-agent-ready-cli.md), [`ADR-0004`](ADR-0004-database-sentral-sdmx-gsbpm-provenance-dan-worker.md), [`07-prototipe-deck-insight.md`](../07-prototipe-deck-insight.md), `EA-08`, `EA-09`, `RISK-10`
 
 ## Konteks
 Arsitek menginginkan arsitektur di belakang CLI repo dibangun dengan Rust (memanfaatkan `laravel/rust-framework` / *Laravel for Rust*) dan terpecah bersih agar dapat dipakai sekaligus sebagai **CLI *agent-ready*** maupun **backend web/API** (misalnya untuk API roadmap/kalender, scheduler `watch:external`, serta penyimpan kartu reaksi deck di Coolify pada `07-prototipe-deck-insight.md`).
@@ -13,9 +13,9 @@ Namun terdapat dua kendala nyata:
 
 ## Keputusan
 Menggunakan arsitektur **Hexagonal (*Ports & Adapters*)** dalam satu **Cargo Workspace 3-crate** di bawah `crates/`:
-1. **`crates/sin-core` (Pure Rust library, nol dependensi framework web/DB):** memuat model domain, parser & validator `roadmap.json` / `kalender-tenggat.json` / `actor-registry.json`, pemilah `human_only` / `agent_only` / `hybrid`, kalkulator prioritas T-minus & blocker, serta generator JSON Schema.
-2. **`crates/sin-cli` (Standalone Agent-Ready CLI binary `sin`):** adapter tipis `clap` langsung di atas `sin-core` dengan startup milidetik dan mode offline penuh untuk AGY CLI dan Prakom/Statistisi Diskominfo.
-3. **`crates/sin-server` (Backend Web/API + Console Scheduler berbasis `laravel/rust-framework`):** meng-inject layanan `sin-core` via DI container Laravel (`Inject<T>`) untuk mengekspos REST API (`/api/v1/todos`, `/api/v1/calendar/upcoming`, `/api/v1/deck/reactions`) dan job terjadwal (`#[command]` + `schedule`).
+1. **`crates/sin-core` (Shared Rust domain & persistence library, nol dependensi web framework):** memuat model domain, pemilah roadmap `human_only`/`agent_only`/`hybrid`, parser multi-format (`CSV`/`Excel`/`PDF`/`API`/`Snapshot`), pagar privasi BNBA/rahasia, serta repositori **PostgreSQL 16 (`JSONB` + GIN)** untuk observasi SDMX+, validasi GSBPM/EPSS, konteks pakar, dan silsilah W3C PROV-O ([`ADR-0004`](ADR-0004-database-sentral-sdmx-gsbpm-provenance-dan-worker.md)).
+2. **`crates/sin-cli` (Standalone Agent-Ready CLI binary `sin`):** adapter tipis `clap` langsung di atas `sin-core` — operasi ringan (`todo`, `schema`, `ingest --dry-run`) berjalan 100% offline dalam milidetik, sedangkan `ingest`/`query`/`trace`/`quality` terhubung langsung ke PostgreSQL 16.
+3. **`crates/sin-server` (Backend Web/API + Queue Worker + Scheduler berbasis `laravel/rust-framework`):** meng-inject `SinRuntime` via DI container Laravel (`Inject<SinRuntime>`) untuk mengekspos REST API (`/api/v1/todos`, `/observations`, `/trace/{obs_id}`, `/quality`, `/ingest/dispatch`, `/deck/reactions`, `/up`), antrean background worker (`queue:work`), dan penjadwal sinkronisasi berkala (`schedule:work`) di atas PostgreSQL 16.
 
 Batas polyglot repositori ditegaskan: **Bun/TypeScript** tetap dipakai untuk `@finos/calm-cli`, slice ringan (`insight-deck`, `indicator-dossier`, `tpid-weekly-brief`), dan build HTML statis; **Rust workspace** dipakai untuk `sin-core`, `sin-cli`, dan `sin-server`.
 

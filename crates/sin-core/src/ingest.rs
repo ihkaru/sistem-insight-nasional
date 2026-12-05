@@ -70,7 +70,10 @@ pub fn sha256_bytes(bytes: &[u8]) -> String {
 }
 
 /// Flexible multi-format file ingestor supporting CSV/TSV, Excel (.xlsx/.xls/.ods), PDF, and JSON/GeoJSON.
-pub async fn ingest_file(store: &CentralStore, req: &FileIngestRequest) -> SinResult<IngestReport> {
+pub async fn ingest_file(
+    store: Option<&CentralStore>,
+    req: &FileIngestRequest,
+) -> SinResult<IngestReport> {
     let path = Path::new(&req.path);
     if !path.is_file() {
         return Err(SinError::NotFound(format!(
@@ -127,6 +130,11 @@ pub async fn ingest_file(store: &CentralStore, req: &FileIngestRequest) -> SinRe
         });
     }
 
+    let store = store.ok_or_else(|| {
+        SinError::Validation(
+            "koneksi PostgreSQL wajib tersedia saat menulis tanpa `--dry-run` (setel DATABASE_URL=postgres://...)".into(),
+        )
+    })?;
     let now = Utc::now().to_rfc3339();
     store
         .upsert_activity(&StatisticalActivityInput {
@@ -203,7 +211,10 @@ pub async fn ingest_file(store: &CentralStore, req: &FileIngestRequest) -> SinRe
 }
 
 /// Public REST/JSON/CKAN/SP2KP API ingestor with whitelist projection and zero secret leakage.
-pub async fn ingest_api(store: &CentralStore, req: &ApiIngestRequest) -> SinResult<IngestReport> {
+pub async fn ingest_api(
+    store: Option<&CentralStore>,
+    req: &ApiIngestRequest,
+) -> SinResult<IngestReport> {
     if !(req.url.starts_with("https://") || req.url.starts_with("http://")) {
         return Err(SinError::Validation(
             "URL sumber API harus diawali https:// atau http://".into(),
@@ -305,6 +316,11 @@ pub async fn ingest_api(store: &CentralStore, req: &ApiIngestRequest) -> SinResu
         });
     }
 
+    let store = store.ok_or_else(|| {
+        SinError::Validation(
+            "koneksi PostgreSQL wajib tersedia saat menulis tanpa `--dry-run` (setel DATABASE_URL=postgres://...)".into(),
+        )
+    })?;
     store
         .upsert_activity(&StatisticalActivityInput {
             activity_id: req.activity_id.clone(),
@@ -373,7 +389,7 @@ pub async fn ingest_api(store: &CentralStore, req: &ApiIngestRequest) -> SinResu
 /// Bootstrap ingestor reading real Mempawah `snapshot-makro-sektoral.json` (BPS WebAPI + Bank Oneda)
 /// into the Central SDMX+/GSBPM database with full SHA-256 provenance and quality validation checks.
 pub async fn ingest_mempawah_snapshot(
-    store: &CentralStore,
+    store: Option<&CentralStore>,
     repo_root: &Path,
     snapshot_rel: &str,
     dry_run: bool,
@@ -574,6 +590,11 @@ pub async fn ingest_mempawah_snapshot(
         });
     }
 
+    let store = store.ok_or_else(|| {
+        SinError::Validation(
+            "koneksi PostgreSQL wajib tersedia saat menulis tanpa `--dry-run` (setel DATABASE_URL=postgres://...)".into(),
+        )
+    })?;
     store.seed_actors_from_registry(repo_root).await?;
     store
         .upsert_activity(&StatisticalActivityInput {

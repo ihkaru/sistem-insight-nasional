@@ -64,10 +64,11 @@ Artinya, bila asumsi kasar ini mendekati kenyataan, memperbaiki 10 indikator ter
 
 **d. Timpang antara infrastruktur dan pengguna.** Repo terdaftar `21` guard, `136` diagram, dan `4` slice kode. Itu berguna karena membuat klaim bisa diaudit, tetapi nilai bagi pimpinan dan OPD belum terbukti. Aturan koreksi: **setiap tambahan guard, diagram, atau slice setelah ini harus punya pemakai bernama (peran) dan tanggal pakai**.
 
-**e. Dua tujuan dalam satu rumus.** Usulan pemisahan, untuk Anda putuskan:
-- **Tujuan utama:** pertanyaan data pimpinan dijawab cepat, benar, dan jujur tentang ketidakpastiannya.
-- **Tujuan turunan:** pembinaan OPD naik, diukur IPS dan TPSS.
-- **Aturan benturan:** bila keduanya berbenturan (misalnya mengejar bukti IPS yang tidak membantu keputusan), tujuan utama menang, karena ia yang membuat pimpinan mau menjadi sponsor.
+**e. Hirarki tujuan yang jelas (bukan mencampur tujuan akhir dan efek samping).** Selaras dengan kompas utama repositori ([`README.md`](../../README.md)):
+- **Tujuan puncak (akhir):** kesejahteraan masyarakat yang benar-benar terasa di tingkat mikro melalui program dan anggaran pemerintah daerah yang tepat sasaran. Angka makro RPJMD serta skor EPSS/TPSS hanyalah **cermin dan efek samping terukur**, bukan tujuan akhir itu sendiri.
+- **Tujuan operasional utama (jalur pembuka):** pertanyaan data pimpinan dijawab cepat, benar, dan jujur tentang ketidakpastiannya agar pimpinan dan OPD merasakan manfaat nyata data untuk mengarahkan program.
+- **Tujuan turunan (efek samping yang ikut terangkat):** mutu tata kelola data 23 OPD naik dari hulu, tercermin pada IPS EPSS dan TPSS.
+- **Aturan benturan:** bila mengejar dokumen administratif EPSS berbenturan dengan kebutuhan menghasilkan jawaban/rekomendasi nyata bagi warga & pimpinan, **dampak nyata dan kegunaan bagi pengambil keputusan menang**, karena itulah yang menjaga sponsor dan keberlanjutan pembinaan.
 
 **f. Skala mikro (`SE2026`/`DTSEN`) harus menunggu bukti.** Itu tahap sesudah fondasi terbukti dipakai. Gerbang naiknya: bagian 6, asumsi A1 sampai A3 lolos.
 
@@ -87,6 +88,7 @@ Artinya, bila asumsi kasar ini mendekati kenyataan, memperbaiki 10 indikator ter
 
 | Tujuan | Ukuran | Kondisi sekarang | Target |
 |---|---|---|---|
+| **T-Utama** Kesejahteraan masyarakat terasa di tingkat mikro *(tujuan akhir)* | Ketepatan sasaran program/anggaran OPD ke desa, klaster usaha, dan keluarga rentan; angka makro & skor EPSS/TPSS membaik sebagai cermin & efek samping | Belum terukur pada program binaan | Terlihat pada pilot BPKAD, DPMPTSP-UKM, TPID, & program sosial pasca-gerbang A1–A3 |
 | T0 Pertanyaan data pimpinan dijawab cepat, benar, jujur | Waktu jawab T1 dan tingkat koreksi sesudahnya | **Belum diukur** | ≤ 12 jam, garis dasar lewat `PH-0041D` |
 | T1 Dosier siap sebelum ditanya | Dosier berstatus `terisi` | 0 dari 26 | 6 (gelombang pertama) lalu 26 |
 | T2 OPD berani merilis data | OPD yang lolos gerbang kesiapan rilis | 0 | Ditetapkan setelah uji A3 |

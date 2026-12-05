@@ -250,6 +250,8 @@ pub struct QueryFilter {
     pub ref_area_tier: Option<GovernanceTier>,
     pub time_period: Option<String>,
     pub collector_entity_id: Option<String>,
+    /// Flexible PostgreSQL JSONB containment filter (`dimensions @> $filter::jsonb`).
+    pub dimension_filter: Option<Value>,
     pub limit: i64,
     pub with_context: bool,
     pub with_quality: bool,
@@ -263,6 +265,7 @@ impl Default for QueryFilter {
             ref_area_tier: None,
             time_period: None,
             collector_entity_id: None,
+            dimension_filter: None,
             limit: 100,
             with_context: true,
             with_quality: true,

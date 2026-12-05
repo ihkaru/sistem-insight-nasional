@@ -1,0 +1,193 @@
+use reqwest::{Client, RequestBuilder, StatusCode};
+use serde::de::DeserializeOwned;
+use serde_json::{Value, json};
+use sin_core::{
+    ProvenanceTrace, QualityReport, QueryFilter, QueryResult, SinError, SinResult, TodoQuery,
+    TodoReport,
+};
+
+/// Lightweight HTTP+JSON client allowing `sin` CLI to operate seamlessly against a remote `sin-server`
+/// (e.g. Coolify on ThinkStation) using `base_url` + `Authorization: Bearer <api_key>`, without exposing PostgreSQL.
+pub struct RemoteClient {
+    base_url: String,
+    api_key: Option<String>,
+    http: Client,
+}
+
+impl RemoteClient {
+    pub fn new(base_url: &str, api_key: Option<&str>) -> SinResult<Self> {
+        let http = Client::builder()
+            .timeout(std::time::Duration::from_secs(45))
+            .build()
+            .map_err(|e| SinError::Http(format!("gagal inisialisasi HTTP client: {e}")))?;
+        Ok(Self {
+            base_url: base_url.trim_end_matches('/').to_string(),
+            api_key: api_key
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
+                .map(ToOwned::to_owned),
+            http,
+        })
+    }
+
+    fn with_auth(&self, req: RequestBuilder) -> RequestBuilder {
+        let req = req.header("accept", "application/json");
+        match &self.api_key {
+            Some(key) => req.bearer_auth(key),
+            None => req,
+        }
+    }
+
+    async fn send_json<T: DeserializeOwned>(&self, req: RequestBuilder) -> SinResult<T> {
+        let resp = self
+            .with_auth(req)
+            .send()
+            .await
+            .map_err(|e| SinError::Http(format!("gagal menghubungi `{}`: {e}", self.base_url)))?;
+
+        let status = resp.status();
+        let text = resp
+            .text()
+            .await
+            .map_err(|e| SinError::Http(format!("gagal membaca respons server: {e}")))?;
+
+        if status.is_success() {
+            return serde_json::from_str(&text).map_err(|e| {
+                SinError::Http(format!("respons JSON dari server tidak sesuai skema: {e}"))
+            });
+        }
+
+        let server_msg = serde_json::from_str::<Value>(&text)
+            .ok()
+            .and_then(|v| v.get("message").and_then(Value::as_str).map(ToOwned::to_owned))
+            .unwrap_or_else(|| text.chars().take(240).collect());
+
+        match status {
+            StatusCode::UNAUTHORIZED | StatusCode::FORBIDDEN => Err(SinError::PolicyBlocked(
+                format!("HTTP {}: {server_msg}", status.as_u16()),
+            )),
+            StatusCode::NOT_FOUND => Err(SinError::NotFound(server_msg)),
+            StatusCode::BAD_REQUEST | StatusCode::UNPROCESSABLE_ENTITY => {
+                Err(SinError::Validation(server_msg))
+            }
+            _ => Err(SinError::Http(format!(
+                "HTTP {} dari `{}`: {server_msg}",
+                status.as_u16(),
+                self.base_url
+            ))),
+        }
+    }
+
+    pub async fn health(&self) -> SinResult<Value> {
+        let url = format!("{}/api/v1/health", self.base_url);
+        self.send_json(self.http.get(&url)).await
+    }
+
+    pub async fn todos(&self, query: &TodoQuery) -> SinResult<TodoReport> {
+        let url = format!("{}/api/v1/todos", self.base_url);
+        let executor = match query.executor {
+            sin_core::ExecutorFilter::All => "all",
+            sin_core::ExecutorFilter::HumanOnly => "human",
+            sin_core::ExecutorFilter::AgentOnly => "agent",
+            sin_core::ExecutorFilter::Hybrid => "hybrid",
+        };
+        let mut params: Vec<(&str, String)> = vec![
+            ("executor", executor.to_string()),
+            ("ready", query.ready_only.to_string()),
+            ("include_done", query.include_done.to_string()),
+            ("include_deferred", query.include_deferred.to_string()),
+        ];
+        if let Some(w) = &query.wave {
+            params.push(("wave", w.clone()));
+        }
+        if let Some(t) = &query.priority_tier {
+            params.push(("priority_tier", t.clone()));
+        }
+        self.send_json(self.http.get(&url).query(&params)).await
+    }
+
+    pub async fn query_observations(&self, filter: &QueryFilter) -> SinResult<QueryResult> {
+        let url = format!("{}/api/v1/observations", self.base_url);
+        let mut params: Vec<(&str, String)> = vec![
+            ("limit", filter.limit.to_string()),
+            ("with_context", filter.with_context.to_string()),
+            ("with_quality", filter.with_quality.to_string()),
+        ];
+        if let Some(v) = &filter.indicator_id {
+            params.push(("indicator", v.clone()));
+        }
+        if let Some(v) = &filter.ref_area_code {
+            params.push(("area", v.clone()));
+        }
+        if let Some(v) = filter.ref_area_tier {
+            params.push(("tier", v.as_str().to_string()));
+        }
+        if let Some(v) = &filter.time_period {
+            params.push(("period", v.clone()));
+        }
+        if let Some(v) = &filter.collector_entity_id {
+            params.push(("collector", v.clone()));
+        }
+        if let Some(v) = &filter.dimension_filter {
+            params.push(("dim_json", serde_json::to_string(v)?));
+        }
+        self.send_json(self.http.get(&url).query(&params)).await
+    }
+
+    pub async fn trace_observation(&self, obs_id: &str) -> SinResult<ProvenanceTrace> {
+        let url = format!("{}/api/v1/trace/{obs_id}", self.base_url);
+        self.send_json(self.http.get(&url)).await
+    }
+
+    pub async fn quality_report(
+        &self,
+        collector: Option<&str>,
+        epss: Option<&str>,
+    ) -> SinResult<QualityReport> {
+        let url = format!("{}/api/v1/quality", self.base_url);
+        let mut params: Vec<(&str, String)> = Vec::new();
+        if let Some(c) = collector {
+            params.push(("collector", c.to_string()));
+        }
+        if let Some(e) = epss {
+            params.push(("epss", e.to_string()));
+        }
+        self.send_json(self.http.get(&url).query(&params)).await
+    }
+
+    pub async fn dispatch_ingest(&self, payload: &Value) -> SinResult<Value> {
+        let url = format!("{}/api/v1/ingest/dispatch", self.base_url);
+        self.send_json(self.http.post(&url).json(payload)).await
+    }
+
+    pub async fn ping(&self) -> SinResult<Value> {
+        let health = self.health().await?;
+        let auth_required = health
+            .get("auth_required")
+            .and_then(Value::as_bool)
+            .unwrap_or(false);
+
+        let auth_verified = if auth_required || self.api_key.is_some() {
+            let probe = self
+                .todos(&TodoQuery {
+                    ready_only: true,
+                    ..Default::default()
+                })
+                .await;
+            match probe {
+                Ok(_) => "verified",
+                Err(e) => return Err(e),
+            }
+        } else {
+            "not_required"
+        };
+
+        Ok(json!({
+            "ok": true,
+            "base_url": self.base_url,
+            "auth_required": auth_required,
+            "auth_status": auth_verified,
+            "health": health,
+        }))
+    }
+}

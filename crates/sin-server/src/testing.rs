@@ -1,7 +1,7 @@
 use laravel::Application;
 use laravel::foundation::ApplicationBuilder;
 
-/// Build an isolated test application with sync queue and in-memory SQLite central store.
+/// Build an isolated test application using PostgreSQL (via `TEST_DATABASE_URL` or `DATABASE_URL`).
 pub fn create() -> Application {
     configure().create()
 }

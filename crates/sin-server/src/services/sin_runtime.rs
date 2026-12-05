@@ -1,12 +1,15 @@
 use std::path::{Path, PathBuf};
 
-use sin_core::{CentralStore, SinError};
+use sin_core::{CentralStore, SinError, SinResult};
+use tokio::sync::OnceCell;
 
-/// Shared runtime service registered as a singleton in Laravel's DI container.
-/// Accessible from HTTP handlers, queued jobs, scheduled tasks, and console commands via `Inject<SinRuntime>`.
+/// Shared PostgreSQL-only runtime registered as a singleton in Laravel's DI container.
+/// Uses lazy connection pooling (`OnceCell`) so lightweight metadata endpoints (`/up`, `/health`, `/todos`)
+/// stay fast while all observation, provenance, quality, and ingestion endpoints talk directly to PostgreSQL JSONB.
 #[derive(Debug)]
 pub struct SinRuntime {
-    pub store: CentralStore,
+    database_url: String,
+    store_cell: OnceCell<CentralStore>,
     pub repo_root: PathBuf,
     pub bronze_dir: PathBuf,
     pub database_driver: &'static str,
@@ -21,69 +24,50 @@ impl SinRuntime {
             .map(PathBuf::from)
             .unwrap_or_else(|| repo_root.join(".sin").join("bronze"));
 
-        let is_testing = std::env::var("APP_ENV")
-            .map(|v| v.eq_ignore_ascii_case("testing"))
-            .unwrap_or(false);
-
         let database_url = std::env::var("SIN_DATABASE_URL")
             .ok()
             .filter(|s| !s.trim().is_empty())
             .or_else(|| {
-                if is_testing {
-                    Some("sqlite::memory:".to_string())
-                } else {
-                    std::env::var("DATABASE_URL")
-                        .ok()
-                        .filter(|s| !s.trim().is_empty())
-                }
+                std::env::var("TEST_DATABASE_URL")
+                    .ok()
+                    .filter(|s| !s.trim().is_empty())
+            })
+            .or_else(|| {
+                std::env::var("DATABASE_URL")
+                    .ok()
+                    .filter(|s| !s.trim().is_empty())
             })
             .unwrap_or_else(|| {
-                let default_db = repo_root.join(".sin").join("central.sqlite");
-                format!("sqlite://{}", default_db.display())
+                "postgres://sin_app:sin_dev@127.0.0.1:5432/sin_central".to_string()
             });
 
-        ensure_sqlite_parent_dir(&database_url);
-
-        let store = CentralStore::connect(&database_url)
-            .await
-            .map_err(map_sin_error)?;
-
-        let registry_path = repo_root.join("docs/references/00-index/actor-registry.json");
-        if registry_path.is_file() {
-            let _ = store.seed_actors_from_registry(&repo_root).await;
-        }
-
-        let database_driver = if store.is_postgres() {
-            "postgres"
-        } else {
-            "sqlite"
-        };
-
         Ok(Self {
-            store,
+            database_url,
+            store_cell: OnceCell::new(),
             repo_root,
             bronze_dir,
-            database_driver,
+            database_driver: "postgres",
         })
+    }
+
+    pub async fn store(&self) -> SinResult<&CentralStore> {
+        self.store_cell
+            .get_or_try_init(|| async {
+                let store = CentralStore::connect(&self.database_url).await?;
+                let registry_path = self
+                    .repo_root
+                    .join("docs/references/00-index/actor-registry.json");
+                if registry_path.is_file() {
+                    let _ = store.seed_actors_from_registry(&self.repo_root).await;
+                }
+                Ok(store)
+            })
+            .await
     }
 }
 
 pub fn map_sin_error(err: SinError) -> laravel::Error {
     laravel::Error::msg(err.to_string())
-}
-
-fn ensure_sqlite_parent_dir(database_url: &str) {
-    if let Some(raw_path) = database_url.strip_prefix("sqlite://") {
-        if raw_path == ":memory:" || raw_path.starts_with(":memory:") {
-            return;
-        }
-        let clean = raw_path.split('?').next().unwrap_or(raw_path);
-        if let Some(parent) = Path::new(clean).parent()
-            && !parent.as_os_str().is_empty()
-        {
-            let _ = std::fs::create_dir_all(parent);
-        }
-    }
 }
 
 fn resolve_repo_root() -> PathBuf {

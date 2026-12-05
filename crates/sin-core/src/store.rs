@@ -1,10 +1,10 @@
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::path::Path;
 
 use chrono::Utc;
 use serde_json::Value;
-use sqlx::any::AnyPoolOptions;
-use sqlx::{AnyPool, Row};
+use sqlx::postgres::PgPoolOptions;
+use sqlx::{PgPool, Row};
 use uuid::Uuid;
 
 use crate::error::{SinError, SinResult};
@@ -16,15 +16,15 @@ use crate::models::{
     assert_no_bnba_or_secret,
 };
 
-/// Central persistence layer backing both CLI (SQLite local) and Backend (PostgreSQL Coolify)
-/// with one identical SDMX+ / GSBPM / W3C PROV-O schema.
+/// Central PostgreSQL persistence layer backing both CLI (`sin`) and Backend (`sin-server`)
+/// with native JSONB + GIN indexing for flexible SDMX+ dimensions, GSBPM/EPSS validation
+/// monitoring, expert context, and full W3C PROV-O provenance back to data collectors.
 #[derive(Debug, Clone)]
 pub struct CentralStore {
-    pool: AnyPool,
-    is_postgres: bool,
+    pool: PgPool,
 }
 
-const PORTABLE_DDL: &[&str] = &[
+const POSTGRES_DDL: &[&str] = &[
     r#"CREATE TABLE IF NOT EXISTS actors (
         entity_id TEXT PRIMARY KEY,
         display_name TEXT NOT NULL,
@@ -54,14 +54,14 @@ const PORTABLE_DDL: &[&str] = &[
         collected_at TEXT NOT NULL,
         fetched_at TEXT NOT NULL,
         classification TEXT NOT NULL,
-        metadata_json TEXT NOT NULL
+        metadata JSONB NOT NULL DEFAULT '{}'::jsonb
     )"#,
     r#"CREATE TABLE IF NOT EXISTS indicators (
         indicator_id TEXT PRIMARY KEY,
         name TEXT NOT NULL,
         sdsn_code TEXT,
         unit TEXT NOT NULL,
-        higher_is_better INTEGER
+        higher_is_better BOOLEAN
     )"#,
     r#"CREATE TABLE IF NOT EXISTS codelists (
         codelist_id TEXT NOT NULL,
@@ -96,8 +96,8 @@ const PORTABLE_DDL: &[&str] = &[
         obs_value DOUBLE PRECISION,
         obs_value_text TEXT,
         unit TEXT NOT NULL,
-        dimensions_json TEXT NOT NULL,
-        attributes_json TEXT NOT NULL,
+        dimensions JSONB NOT NULL DEFAULT '{}'::jsonb,
+        attributes JSONB NOT NULL DEFAULT '{}'::jsonb,
         created_at TEXT NOT NULL
     )"#,
     r#"CREATE TABLE IF NOT EXISTS validation_checks (
@@ -106,11 +106,11 @@ const PORTABLE_DDL: &[&str] = &[
         gsbpm_phase TEXT NOT NULL,
         epss_indicator_code TEXT,
         rule_name TEXT NOT NULL,
-        passed INTEGER NOT NULL,
+        passed BOOLEAN NOT NULL,
         rows_checked BIGINT NOT NULL,
         rows_failed BIGINT NOT NULL,
         error_rate DOUBLE PRECISION NOT NULL,
-        detail_json TEXT NOT NULL,
+        detail JSONB NOT NULL DEFAULT '{}'::jsonb,
         checked_at TEXT NOT NULL
     )"#,
     r#"CREATE TABLE IF NOT EXISTS expert_contexts (
@@ -143,6 +143,8 @@ const PORTABLE_DDL: &[&str] = &[
     )"#,
     r#"CREATE INDEX IF NOT EXISTS idx_obs_ind_area_time ON observations (indicator_id, ref_area_code, time_period)"#,
     r#"CREATE INDEX IF NOT EXISTS idx_obs_run ON observations (ingestion_run_id)"#,
+    r#"CREATE INDEX IF NOT EXISTS idx_obs_dimensions_gin ON observations USING gin (dimensions jsonb_path_ops)"#,
+    r#"CREATE INDEX IF NOT EXISTS idx_obs_attributes_gin ON observations USING gin (attributes jsonb_path_ops)"#,
     r#"CREATE INDEX IF NOT EXISTS idx_val_run ON validation_checks (run_id)"#,
     r#"CREATE INDEX IF NOT EXISTS idx_val_epss ON validation_checks (epss_indicator_code)"#,
     r#"CREATE INDEX IF NOT EXISTS idx_ctx_ind_area ON expert_contexts (indicator_id, ref_area_code)"#,
@@ -150,53 +152,24 @@ const PORTABLE_DDL: &[&str] = &[
 
 impl CentralStore {
     pub async fn connect(database_url: &str) -> SinResult<Self> {
-        sqlx::any::install_default_drivers();
-
-        let normalized = normalize_database_url(database_url)?;
-        let is_postgres =
-            normalized.starts_with("postgres://") || normalized.starts_with("postgresql://");
-
-        // Ensure SQLite file parent directory exists when using file-backed SQLite.
-        if let Some(file_path) = sqlite_file_path(&normalized) {
-            if let Some(parent) = file_path.parent() {
-                if !parent.as_os_str().is_empty() {
-                    std::fs::create_dir_all(parent)?;
-                }
-            }
-            if !file_path.exists() {
-                std::fs::OpenOptions::new()
-                    .create(true)
-                    .write(true)
-                    .open(&file_path)?;
-            }
-        }
-
-        let max_conns = if normalized.contains(":memory:") { 1 } else { 8 };
-        let pool = AnyPoolOptions::new()
-            .max_connections(max_conns)
+        let normalized = normalize_postgres_url(database_url)?;
+        let pool = PgPoolOptions::new()
+            .max_connections(10)
             .connect(&normalized)
             .await?;
 
-        let store = Self { pool, is_postgres };
+        let store = Self { pool };
         store.init_schema().await?;
         Ok(store)
     }
 
-    pub fn is_postgres(&self) -> bool {
-        self.is_postgres
+    pub fn pool(&self) -> &PgPool {
+        &self.pool
     }
 
     async fn init_schema(&self) -> SinResult<()> {
-        for ddl in PORTABLE_DDL {
+        for ddl in POSTGRES_DDL {
             sqlx::query(ddl).execute(&self.pool).await?;
-        }
-        if self.is_postgres {
-            // Functional JSONB GIN index for ultra-fast flexible SDMX+ dimension slicing on PostgreSQL.
-            let _ = sqlx::query(
-                "CREATE INDEX IF NOT EXISTS idx_obs_dimensions_gin ON observations USING gin ((dimensions_json::jsonb))",
-            )
-            .execute(&self.pool)
-            .await;
         }
         Ok(())
     }
@@ -313,11 +286,10 @@ impl CentralStore {
 
         let artifact_id = format!("art-{}", Uuid::new_v4());
         let fetched_at = Utc::now().to_rfc3339();
-        let meta_str = serde_json::to_string(metadata)?;
 
         sqlx::query(
             "INSERT INTO raw_artifacts
-             (artifact_id, activity_id, collector_entity_id, tier, source_format, source_uri, sha256, byte_size, collected_at, fetched_at, classification, metadata_json)
+             (artifact_id, activity_id, collector_entity_id, tier, source_format, source_uri, sha256, byte_size, collected_at, fetched_at, classification, metadata)
              VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)",
         )
         .bind(&artifact_id)
@@ -331,7 +303,7 @@ impl CentralStore {
         .bind(collected_at)
         .bind(&fetched_at)
         .bind(classification.as_str())
-        .bind(&meta_str)
+        .bind(metadata)
         .execute(&self.pool)
         .await?;
 
@@ -421,9 +393,9 @@ impl CentralStore {
     ) -> SinResult<Vec<String>> {
         let mut ids = Vec::with_capacity(observations.len());
         let now = Utc::now().to_rfc3339();
-        let mut seen_indicators = std::collections::HashSet::new();
+        let mut seen_indicators = HashSet::new();
 
-        // Validate privacy & secrets across the full batch before opening DB transaction
+        // Validate privacy & secrets across the full batch before opening DB transaction.
         for obs in observations {
             assert_no_bnba_or_secret(&obs.dimensions, "observation.dimensions")?;
             assert_no_bnba_or_secret(&obs.attributes, "observation.attributes")?;
@@ -432,8 +404,6 @@ impl CentralStore {
         let mut tx = self.pool.begin().await?;
         for obs in observations {
             let obs_id = format!("obs-{}", Uuid::new_v4());
-            let dim_str = serde_json::to_string(&obs.dimensions)?;
-            let attr_str = serde_json::to_string(&obs.attributes)?;
 
             if seen_indicators.insert(obs.indicator_id.as_str()) {
                 sqlx::query(
@@ -450,7 +420,7 @@ impl CentralStore {
 
             sqlx::query(
                 "INSERT INTO observations
-                 (obs_id, ingestion_run_id, indicator_id, indicator_name, ref_area_code, ref_area_tier, time_period, obs_value, obs_value_text, unit, dimensions_json, attributes_json, created_at)
+                 (obs_id, ingestion_run_id, indicator_id, indicator_name, ref_area_code, ref_area_tier, time_period, obs_value, obs_value_text, unit, dimensions, attributes, created_at)
                  VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)",
             )
             .bind(&obs_id)
@@ -463,8 +433,8 @@ impl CentralStore {
             .bind(obs.obs_value)
             .bind(&obs.obs_value_text)
             .bind(&obs.unit)
-            .bind(&dim_str)
-            .bind(&attr_str)
+            .bind(&obs.dimensions)
+            .bind(&obs.attributes)
             .bind(&now)
             .execute(&mut *tx)
             .await?;
@@ -480,6 +450,7 @@ impl CentralStore {
         run_id: &str,
         check: &ValidationCheckInput,
     ) -> SinResult<ValidationCheckRecord> {
+        assert_no_bnba_or_secret(&check.detail, "validation_check.detail")?;
         let check_id = format!("chk-{}", Uuid::new_v4());
         let checked_at = Utc::now().to_rfc3339();
         let error_rate = if check.rows_checked > 0 {
@@ -487,11 +458,10 @@ impl CentralStore {
         } else {
             0.0
         };
-        let detail_str = serde_json::to_string(&check.detail)?;
 
         sqlx::query(
             "INSERT INTO validation_checks
-             (check_id, run_id, gsbpm_phase, epss_indicator_code, rule_name, passed, rows_checked, rows_failed, error_rate, detail_json, checked_at)
+             (check_id, run_id, gsbpm_phase, epss_indicator_code, rule_name, passed, rows_checked, rows_failed, error_rate, detail, checked_at)
              VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)",
         )
         .bind(&check_id)
@@ -499,11 +469,11 @@ impl CentralStore {
         .bind(&check.gsbpm_phase)
         .bind(&check.epss_indicator_code)
         .bind(&check.rule_name)
-        .bind(if check.passed { 1i32 } else { 0i32 })
+        .bind(check.passed)
         .bind(check.rows_checked)
         .bind(check.rows_failed)
         .bind(error_rate)
-        .bind(&detail_str)
+        .bind(&check.detail)
         .bind(&checked_at)
         .execute(&self.pool)
         .await?;
@@ -529,6 +499,7 @@ impl CentralStore {
     ) -> SinResult<ExpertContextRecord> {
         let context_id = format!("ctx-{}", Uuid::new_v4());
         let created_at = Utc::now().to_rfc3339();
+
         sqlx::query(
             "INSERT INTO expert_contexts
              (context_id, indicator_id, ref_area_code, time_period, evidence_label, author_role, summary, source_ref, created_at)
@@ -563,24 +534,26 @@ impl CentralStore {
         let rows = sqlx::query(
             "SELECT o.obs_id, o.ingestion_run_id, o.indicator_id, o.indicator_name,
                     o.ref_area_code, o.ref_area_tier, o.time_period,
-                    o.obs_value, o.obs_value_text, o.unit, o.dimensions_json, o.attributes_json,
+                    o.obs_value, o.obs_value_text, o.unit, o.dimensions, o.attributes,
                     a.collector_entity_id, a.source_format, a.sha256
              FROM observations o
              JOIN ingestion_runs r ON r.run_id = o.ingestion_run_id
              JOIN raw_artifacts a ON a.artifact_id = r.artifact_id
-             WHERE ($1 IS NULL OR o.indicator_id = $1)
-               AND ($2 IS NULL OR o.ref_area_code = $2)
-               AND ($3 IS NULL OR o.ref_area_tier = $3)
-               AND ($4 IS NULL OR o.time_period = $4)
-               AND ($5 IS NULL OR a.collector_entity_id = $5)
+             WHERE ($1::text IS NULL OR o.indicator_id = $1)
+               AND ($2::text IS NULL OR o.ref_area_code = $2)
+               AND ($3::text IS NULL OR o.ref_area_tier = $3)
+               AND ($4::text IS NULL OR o.time_period = $4)
+               AND ($5::text IS NULL OR a.collector_entity_id = $5)
+               AND ($6::jsonb IS NULL OR o.dimensions @> $6::jsonb)
              ORDER BY o.indicator_id ASC, o.time_period DESC, o.ref_area_code ASC
-             LIMIT $6",
+             LIMIT $7",
         )
         .bind(&filter.indicator_id)
         .bind(&filter.ref_area_code)
         .bind(filter.ref_area_tier.map(|t| t.as_str().to_string()))
         .bind(&filter.time_period)
         .bind(&filter.collector_entity_id)
+        .bind(&filter.dimension_filter)
         .bind(filter.limit.clamp(1, 5000))
         .fetch_all(&self.pool)
         .await?;
@@ -588,8 +561,6 @@ impl CentralStore {
         let mut observations = Vec::with_capacity(rows.len());
         let mut run_ids = Vec::new();
         for r in rows {
-            let dim_str: String = r.try_get("dimensions_json")?;
-            let attr_str: String = r.try_get("attributes_json")?;
             let run_id: String = r.try_get("ingestion_run_id")?;
             if !run_ids.contains(&run_id) {
                 run_ids.push(run_id.clone());
@@ -605,8 +576,8 @@ impl CentralStore {
                 obs_value: r.try_get("obs_value")?,
                 obs_value_text: r.try_get("obs_value_text")?,
                 unit: r.try_get("unit")?,
-                dimensions: serde_json::from_str(&dim_str).unwrap_or(Value::Null),
-                attributes: serde_json::from_str(&attr_str).unwrap_or(Value::Null),
+                dimensions: r.try_get("dimensions")?,
+                attributes: r.try_get("attributes")?,
                 collector_entity_id: r.try_get("collector_entity_id")?,
                 source_format: r.try_get("source_format")?,
                 artifact_sha256: r.try_get("sha256")?,
@@ -655,12 +626,12 @@ impl CentralStore {
         let row = sqlx::query(
             "SELECT o.obs_id, o.ingestion_run_id, o.indicator_id, o.indicator_name,
                     o.ref_area_code, o.ref_area_tier, o.time_period,
-                    o.obs_value, o.obs_value_text, o.unit, o.dimensions_json, o.attributes_json,
+                    o.obs_value, o.obs_value_text, o.unit, o.dimensions, o.attributes,
                     r.artifact_id, r.executor_mode, r.ingestor_name, r.skill_version, r.git_commit,
                     r.started_at, r.finished_at, r.status, r.rows_ingested, r.rows_rejected,
                     a.activity_id, a.collector_entity_id, a.tier AS art_tier, a.source_format,
                     a.source_uri, a.sha256, a.byte_size, a.collected_at, a.fetched_at,
-                    a.classification, a.metadata_json,
+                    a.classification, a.metadata,
                     act.name AS activity_name,
                     ac.display_name AS collector_display_name, ac.tier AS collector_tier
              FROM observations o
@@ -679,9 +650,6 @@ impl CentralStore {
         let indicator_id: String = row.try_get("indicator_id")?;
         let ref_area_code: String = row.try_get("ref_area_code")?;
         let collector_entity_id: String = row.try_get("collector_entity_id")?;
-        let dim_str: String = row.try_get("dimensions_json")?;
-        let attr_str: String = row.try_get("attributes_json")?;
-        let meta_str: String = row.try_get("metadata_json")?;
 
         let observation = ObservationRecord {
             obs_id: row.try_get("obs_id")?,
@@ -694,8 +662,8 @@ impl CentralStore {
             obs_value: row.try_get("obs_value")?,
             obs_value_text: row.try_get("obs_value_text")?,
             unit: row.try_get("unit")?,
-            dimensions: serde_json::from_str(&dim_str).unwrap_or(Value::Null),
-            attributes: serde_json::from_str(&attr_str).unwrap_or(Value::Null),
+            dimensions: row.try_get("dimensions")?,
+            attributes: row.try_get("attributes")?,
             collector_entity_id: collector_entity_id.clone(),
             source_format: row.try_get("source_format")?,
             artifact_sha256: row.try_get("sha256")?,
@@ -727,7 +695,7 @@ impl CentralStore {
             collected_at: row.try_get("collected_at")?,
             fetched_at: row.try_get("fetched_at")?,
             classification: row.try_get("classification")?,
-            metadata_json: serde_json::from_str(&meta_str).unwrap_or(Value::Null),
+            metadata_json: row.try_get("metadata")?,
         };
 
         let activity_name: String = row
@@ -774,12 +742,12 @@ impl CentralStore {
 
         let rows = sqlx::query(
             "SELECT v.check_id, v.run_id, v.gsbpm_phase, v.epss_indicator_code, v.rule_name,
-                    v.passed, v.rows_checked, v.rows_failed, v.error_rate, v.detail_json, v.checked_at
+                    v.passed, v.rows_checked, v.rows_failed, v.error_rate, v.detail, v.checked_at
              FROM validation_checks v
              JOIN ingestion_runs r ON r.run_id = v.run_id
              JOIN raw_artifacts a ON a.artifact_id = r.artifact_id
-             WHERE ($1 IS NULL OR a.collector_entity_id = $1)
-               AND ($2 IS NULL OR v.epss_indicator_code = $2)
+             WHERE ($1::text IS NULL OR a.collector_entity_id = $1)
+               AND ($2::text IS NULL OR v.epss_indicator_code = $2)
              ORDER BY v.checked_at DESC",
         )
         .bind(collector_entity_id)
@@ -794,7 +762,7 @@ impl CentralStore {
 
         for r in rows {
             total_checks += 1;
-            let passed = r.try_get::<i32, _>("passed")? != 0;
+            let passed: bool = r.try_get("passed")?;
             if passed {
                 passed_checks += 1;
             }
@@ -819,7 +787,6 @@ impl CentralStore {
             entry.rows_failed += rows_failed;
 
             if !passed && recent_failures.len() < 20 {
-                let detail_str: String = r.try_get("detail_json")?;
                 recent_failures.push(ValidationCheckRecord {
                     check_id: r.try_get("check_id")?,
                     run_id: r.try_get("run_id")?,
@@ -830,7 +797,7 @@ impl CentralStore {
                     rows_checked,
                     rows_failed,
                     error_rate: r.try_get("error_rate")?,
-                    detail: serde_json::from_str(&detail_str).unwrap_or(Value::Null),
+                    detail: r.try_get("detail")?,
                     checked_at: r.try_get("checked_at")?,
                 });
             }
@@ -936,7 +903,7 @@ impl CentralStore {
     async fn load_checks_for_run(&self, run_id: &str) -> SinResult<Vec<ValidationCheckRecord>> {
         let rows = sqlx::query(
             "SELECT check_id, run_id, gsbpm_phase, epss_indicator_code, rule_name,
-                    passed, rows_checked, rows_failed, error_rate, detail_json, checked_at
+                    passed, rows_checked, rows_failed, error_rate, detail, checked_at
              FROM validation_checks WHERE run_id = $1 ORDER BY checked_at ASC",
         )
         .bind(run_id)
@@ -944,18 +911,17 @@ impl CentralStore {
         .await?;
         let mut out = Vec::with_capacity(rows.len());
         for r in rows {
-            let detail_str: String = r.try_get("detail_json")?;
             out.push(ValidationCheckRecord {
                 check_id: r.try_get("check_id")?,
                 run_id: r.try_get("run_id")?,
                 gsbpm_phase: r.try_get("gsbpm_phase")?,
                 epss_indicator_code: r.try_get("epss_indicator_code")?,
                 rule_name: r.try_get("rule_name")?,
-                passed: r.try_get::<i32, _>("passed")? != 0,
+                passed: r.try_get("passed")?,
                 rows_checked: r.try_get("rows_checked")?,
                 rows_failed: r.try_get("rows_failed")?,
                 error_rate: r.try_get("error_rate")?,
-                detail: serde_json::from_str(&detail_str).unwrap_or(Value::Null),
+                detail: r.try_get("detail")?,
                 checked_at: r.try_get("checked_at")?,
             });
         }
@@ -971,8 +937,8 @@ impl CentralStore {
             "SELECT context_id, indicator_id, ref_area_code, time_period,
                     evidence_label, author_role, summary, source_ref, created_at
              FROM expert_contexts
-             WHERE ($1 IS NULL OR indicator_id IS NULL OR indicator_id = $1)
-               AND ($2 IS NULL OR ref_area_code IS NULL OR ref_area_code = $2)
+             WHERE ($1::text IS NULL OR indicator_id IS NULL OR indicator_id = $1)
+               AND ($2::text IS NULL OR ref_area_code IS NULL OR ref_area_code = $2)
              ORDER BY created_at DESC LIMIT 100",
         )
         .bind(indicator_id)
@@ -998,32 +964,18 @@ impl CentralStore {
     }
 }
 
-fn normalize_database_url(raw: &str) -> SinResult<String> {
+fn normalize_postgres_url(raw: &str) -> SinResult<String> {
     let trimmed = raw.trim();
     if trimmed.is_empty() {
-        return Err(SinError::Validation("DATABASE_URL tidak boleh kosong".into()));
+        return Err(SinError::Validation(
+            "DATABASE_URL PostgreSQL tidak boleh kosong (contoh: postgres://sin_app:sin_dev@127.0.0.1:5432/sin_central)".into(),
+        ));
     }
-    if trimmed.starts_with("sqlite:")
-        || trimmed.starts_with("postgres://")
-        || trimmed.starts_with("postgresql://")
-    {
+    if trimmed.starts_with("postgres://") || trimmed.starts_with("postgresql://") {
         Ok(trimmed.to_string())
     } else {
-        Ok(format!("sqlite://{trimmed}"))
-    }
-}
-
-fn sqlite_file_path(url: &str) -> Option<std::path::PathBuf> {
-    if !url.starts_with("sqlite:") || url.contains(":memory:") {
-        return None;
-    }
-    let stripped = url
-        .trim_start_matches("sqlite://")
-        .trim_start_matches("sqlite:");
-    let before_query = stripped.split('?').next().unwrap_or(stripped);
-    if before_query.is_empty() {
-        None
-    } else {
-        Some(std::path::PathBuf::from(before_query))
+        Err(SinError::Validation(format!(
+            "database sentral hanya mendukung PostgreSQL (`postgres://...` atau `postgresql://...`), diterima: `{trimmed}`"
+        )))
     }
 }

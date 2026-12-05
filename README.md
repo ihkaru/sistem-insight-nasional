@@ -110,7 +110,7 @@ sistem-insight-nasional/
 ├── Cargo.toml                         # Workspace Rust 3-crate (`sin-core`, `sin-cli`, `sin-server`)
 ├── Dockerfile                         # Build multi-tahap untuk `sin-server` & CLI `sin` (siap Coolify)
 ├── docker-compose.coolify.yml         # Stack produksi ThinkStation: PostgreSQL 16 + API + Worker + Scheduler
-├── .env.example                       # Templat konfigurasi lingkungan lokal (SQLite) & Coolify (PostgreSQL)
+├── .env.example                       # Templat konfigurasi lingkungan PostgreSQL 16 (lokal & Coolify)
 ├── .github/workflows/governance.yml   # Pemeriksa otomatis di GitHub (CALM, unit test, tautan & angka)
 ├── .githooks/pre-commit               # Pemeriksa lokal cepat (<2 detik) sebelum commit
 ├── .agents/skills/                    # Keterampilan khusus agen: `calm`, `repo-governance`, `sin-cli`, `data-ingestor`

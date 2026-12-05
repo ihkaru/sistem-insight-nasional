@@ -39,7 +39,7 @@
       "unique-id": "db-central-sdmx-gsbpm",
       "node-type": "database",
       "name": "Database Sentral SDMX+ Konteks GSBPM dan Provenance",
-      "description": "Persisten fleksibel SQLite (lokal) atau PostgreSQL JSONB (Coolify) menyimpan observasi multi-dimensi SDMX+, log validasi kualitas GSBPM/EPSS, konteks pakar, dan silsilah W3C PROV-O sampai pengumpul data."
+      "description": "Persisten sentral PostgreSQL 16 (JSONB native + GIN index) menyimpan observasi multi-dimensi SDMX+, log validasi kualitas GSBPM/EPSS, konteks pakar, dan silsilah W3C PROV-O sampai pengumpul data."
     },
     {
       "unique-id": "sys-sin-core",
@@ -122,7 +122,7 @@
     },
     {
       "unique-id": "rel-l2-03-core-powers-cli",
-      "description": "sin-cli membungkus sin-core secara langsung untuk akses cepat lokal SQLite atau server PostgreSQL",
+      "description": "sin-cli membungkus sin-core secara langsung untuk operasi cepat offline (todo/schema/dry-run) dan kueri PostgreSQL JSONB",
       "relationship-type": {
         "connects": {
           "source": { "node": "sys-sin-core" },

@@ -4,14 +4,14 @@
   "updated": "2026-12-05",
   "source_policy": "Single Source of Truth terstruktur untuk sin-core, sin-cli (Agent-Ready CLI), dan sin-server (laravel/rust-framework); diselaraskan dengan docs/roadmap/phases/*.md dan kalender-tenggat.json.",
   "summary": {
-    "total_items": 102,
-    "done": 22,
+    "total_items": 103,
+    "done": 24,
     "todo": 71,
-    "deferred": 9,
+    "deferred": 8,
     "by_executor": {
       "human_only": 22,
       "agent_only": 57,
-      "hybrid": 23
+      "hybrid": 24
     }
   },
   "items": [
@@ -328,8 +328,8 @@
         "P7"
       ],
       "gate": null,
-      "title": "**Schema Profiling 3.915 Berkas Aktual Bank Oneda",
-      "description": "**Schema Profiling 3.915 Berkas Aktual Bank Oneda:* Unduh sampel representatif berkas XLSX/CSV (prioritas 5 OPD: `Dinkes-PPKB`, `Distan KPKP`, `RSUD dr. Rubini`, `DPMPTSPKUKM`, `BPKAD`) untuk memetakan variasi header bertingkat, sel tergabung (merged cells*), pemisah ribuan, dan kolom wilayah.",
+      "title": "Schema Profiling* 3.915 Berkas Aktual Bank Oneda",
+      "description": "Schema Profiling* 3.915 Berkas Aktual Bank Oneda:** Unduh sampel representatif berkas XLSX/CSV (prioritas 5 OPD: `Dinkes-PPKB`, `Distan KPKP`, `RSUD dr. Rubini`, `DPMPTSPKUKM`, `BPKAD`) untuk memetakan variasi header bertingkat, sel tergabung (merged cells), pemisah ribuan, dan kolom wilayah.",
       "next_actions": [
         "Profilkan sampel CSV/XLSX 5 OPD prioritas Bank Oneda (BPKAD, DPMPTSP-UKM, Dinkes-PPKB, Distan KPKP, RSUD)"
       ]
@@ -358,7 +358,7 @@
         "P7"
       ],
       "gate": null,
-      "title": "Ingesti Konteks Fiskal Daerah (`DJPK Kemenkeu / APBD` — Prioritas Tinggi untuk `P7` & `BPK",
+      "title": "Ingesti Konteks Fiskal Daerah (`DJPK Kemenkeu / APBD` — Prioritas Tinggi untuk `P7` & `BPKAD`)",
       "description": "Ingesti Konteks Fiskal Daerah (`DJPK Kemenkeu / APBD` — Prioritas Tinggi untuk `P7` & `BPKAD`): Tarik data realisasi/postur APBD, PAD, dan TKDD/Dana Desa terbaru Kabupaten Mempawah (`djpk.kemenkeu.go.id`) sebagai pasangan analitik bagi `BPKAD` (Lokus Emas 2028) sekaligus konteks deskriptif tekanan efisiensi fiskal vs lintasan target RPJMD (`RISK-19`), tanpa menunggu BPKAD mengunggah data 2023–2025 ke Bank Oneda.",
       "next_actions": [
         "Tarik data publik postur/realisasi APBD & TKDD Mempawah dari DJPK Kemenkeu sebagai konteks efisiensi fiskal (P7) & BPKAD"
@@ -1171,7 +1171,7 @@
       ],
       "gate": null,
       "title": "Putuskan publikasi dan lisensi deck",
-      "description": "Putuskan publikasi dan lisensi deck: menayangkan ke GitHub Pages (alur manual `deck-pages.yml` sudah disiapkan, tidak aktif) atau Coolify bila butuh backend, dan menerima bahwa templat Swiss berlisensi GNU AGPL-3.0 menjadi bagian hasil build (lihat `NOTICE.md` pada folder vendor).",
+      "description": "Putuskan publikasi dan lisensi deck: menayangkan ke GitHub Pages (alur manual `deck-pages.yml` sudah disiapkan, tidak aktif) atau Coolify di ThinkStation (paket `docker-compose.coolify.yml` + endpoint `/api/v1/deck/reactions` PostgreSQL sudah siap di `PH-0031`/`PH-0031B`), dan menerima bahwa templat Swiss berlisensi GNU AGPL-3.0 menjadi bagian hasil build (lihat `NOTICE.md` pada folder vendor).",
       "next_actions": [
         "Putuskan publikasi deck (GitHub Pages atau Coolify + sin-server) dan kebijakan lisensi AGPL-3.0 templat Swiss"
       ]
@@ -1204,10 +1204,10 @@
         "P7"
       ],
       "gate": null,
-      "title": "*Ko-Adopsi Coding Agent Hub-and-Spoke (BPS ↔ Prakom & Statistisi Diskominfo)",
-      "description": "*Ko-Adopsi Coding Agent Hub-and-Spoke (BPS ↔ Prakom & Statistisi Diskominfo): Susun playbook singkat pemakaian aman Coding Agent (`EA-02`, nol BNBA/PII ke LLM eksternal, cara menjalankan `deck:build`, `brief:tpid`, dan generator draf dokumen) lalu uji langsung bersama fungsional Pranata Komputer & Statistisi Diskominfo (Walidata). Tujuannya menjadikan Coding Agent bahan bakar low-cost, high-impact* lintas instansi tanpa membebani 23 OPD non-teknis dan memutus ketergantungan tunggal (`RISK-18`, `RISK-19`). Tunggangan: koordinasi rutin Walidata & Forum SDI.",
+      "title": "Ko-Adopsi Coding Agent Hub-and-Spoke (BPS ↔ Prakom & Statistisi Diskominfo)",
+      "description": "Ko-Adopsi Coding Agent Hub-and-Spoke (BPS ↔ Prakom & Statistisi Diskominfo):** Susun playbook singkat pemakaian aman Coding Agent (`EA-02`, nol BNBA/PII ke LLM eksternal, cara menjalankan CLI `sin`, `deck:build`, `brief:tpid`, dan Agent Skills berstandar terbuka `.agents/skills/sin-cli` & `data-ingestor`) lalu uji langsung bersama fungsional Pranata Komputer & Statistisi Diskominfo (Walidata). Tujuannya menjadikan Coding Agent bahan bakar low-cost, high-impact lintas instansi tanpa membebani 23 OPD non-teknis dan memutus ketergantungan tunggal (`RISK-18`, `RISK-19`). Tunggangan: koordinasi rutin Walidata & Forum SDI.",
       "next_actions": [
-        "Ajak Prakom/Statistisi Diskominfo demo live deck + Coding Agent aman (nol BNBA/PII) dan uji alur Hub-and-Spoke"
+        "Uji langsung CLI sin, Agent Skills (.agents/skills/sin-cli & data-ingestor), dan deck bersama Prakom/Statistisi Diskominfo (nol BNBA/PII)"
       ]
     },
     {
@@ -1233,8 +1233,8 @@
         "P7"
       ],
       "gate": null,
-      "title": "*Paket Quick-Win Bukti Dukung 2026 untuk EPSS 2028 (5 Indikator Non-Analitik)",
-      "description": "*Paket Quick-Win Bukti Dukung 2026 untuk EPSS 2028 (5 Indikator Non-Analitik): Sebelum batas 31 Desember 2026, bangkitkan draf siap koreksi (`<= 1` jam review) untuk 5 indikator EPSS berbasis dokumen/SOP: draf Rencana Aksi SDI 2027–2029 (`50301`), templat klausul aktualitas KAK (`20301`), templat Advance Release Calendar (`20302`), pakta netralitas metodologi (`40102`), dan SOP Quality Gate Walidata (`40103`), diprioritaskan bagi BPKAD, DPMPTSP-UKM, dan Diskominfo — sebagai bukti nyata low-cost, high-impact* Coding Agent. Tunggangan: Forum SDI & persiapan pembinaan 2027.",
+      "title": "Paket Quick-Win Bukti Dukung 2026 untuk EPSS 2028 (5 Indikator Non-Analitik)",
+      "description": "Paket Quick-Win Bukti Dukung 2026 untuk EPSS 2028 (5 Indikator Non-Analitik): Sebelum batas 31 Desember 2026**, bangkitkan draf siap koreksi (`<= 1` jam review) untuk 5 indikator EPSS berbasis dokumen/SOP: draf Rencana Aksi SDI 2027–2029 (`50301`), templat klausul aktualitas KAK (`20301`), templat Advance Release Calendar (`20302`), pakta netralitas metodologi (`40102`), dan SOP Quality Gate Walidata (`40103`), diprioritaskan bagi BPKAD, DPMPTSP-UKM, dan Diskominfo — sebagai bukti nyata low-cost, high-impact Coding Agent. Tunggangan: Forum SDI & persiapan pembinaan 2027.",
       "next_actions": [
         "Bangkitkan draf Rencana Aksi SDI 2027-2029 (50301) dan 4 templat dokumen EPSS (20301, 20302, 40102, 40103) sebelum 31 Des 2026"
       ]
@@ -1299,7 +1299,7 @@
       "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
       "executor": "agent_only",
       "executor_label": "AGENT - Cepat",
-      "status": "todo",
+      "status": "done",
       "on_demand": false,
       "priority_tier": "P1-segera",
       "human_roles": [],
@@ -1315,9 +1315,9 @@
       ],
       "gate": null,
       "title": "Model Arsitektur Target To-Be (`architecture/to-be/`)",
-      "description": "Model Arsitektur Target To-Be (`architecture/to-be/`): Susun `architecture/to-be/ssn-sdi-mempawah-to-be.architecture.json` beserta `calm timeline` migrasi As-Is → To-Be; lulus `calm validate --strict` dan generate diagram SVG/Mermaid To-Be.",
+      "description": "Model Arsitektur Target To-Be (`architecture/to-be/`): Susun model bertingkat anti-cognitive-debt (`L1` 10 node + 4 subsistem `L2` di `architecture/to-be/subsystems/`) beserta `architecture/timelines/ssn-sdi-mempawah.timeline.json`, `ADR-0001..0004`, dan diagram visual [`09-to-be-layered-visual-diagrams.md`](../../architecture/09-to-be-layered-visual-diagrams.md); lulus `bun run calm:validate:all` (selesai `2026-12-05`).",
       "next_actions": [
-        "Validasi model CALM To-Be L1 + 4 subsistem L2 dan timeline evolusi dengan bun run calm:validate:all"
+        "Selesai 2026-12-05; pertahankan lulus bun run calm:validate:all pada setiap perubahan"
       ]
     },
     {
@@ -1335,8 +1335,8 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "*Kontrak Pengukuran Dampak (Outcome Attribution Matrix)",
-      "description": "*Kontrak Pengukuran Dampak (Outcome Attribution Matrix): Susun dokumen kontrak yang mengaitkan setiap keluaran Insight Engine* dengan alat ukur resmi: target IPS EPSS (fokus pemulihan `30302`, `20501`, `20502`, `20302`), target TPSS SPESIAL (`99,09`), keterisian DSSD SIPD, dan 26 Target RPJMD 2025–2029.",
+      "title": "Kontrak Pengukuran Dampak (Outcome Attribution Matrix)",
+      "description": "Kontrak Pengukuran Dampak (Outcome Attribution Matrix):** Susun dokumen kontrak yang mengaitkan setiap keluaran Insight Engine dengan dampak kesejahteraan mikro serta alat ukur cermin/efek samping resmi: 26 Target RPJMD 2025–2029, IPS EPSS (fokus pemulihan `30302`, `20501`, `20502`, `20302`), TPSS SPESIAL (`99,09`), dan keterisian DSSD SIPD.",
       "next_actions": [
         "Eksekusi PH-0022B sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
       ]
@@ -1356,8 +1356,8 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Skema Kontrak Konteks Pakar (`expert-context.schema.json`) & GitHub Actions CI Gate (`.git",
-      "description": "Skema Kontrak Konteks Pakar (`expert-context.schema.json`) & GitHub Actions CI Gate (`.github/workflows/`): Buat JSON Schema wajib untuk seluruh berkas konteks pakar lapangan, plus workflow CI otomatis yang menjalankan `calm validate`, validasi JSON kamus/crosswalk, dan uji anti-leak portabilitas pada setiap PR.",
+      "title": "Skema Kontrak Konteks Pakar (`expert-context.schema.json`) & GitHub Actions CI Gate",
+      "description": "Skema Kontrak Konteks Pakar (`expert-context.schema.json`) & GitHub Actions CI Gate: (progres parsial `2026-12-05`: `.github/workflows/governance.yml` sudah aktif menjalankan `calm:validate`, uji anti-leak portabilitas, dan uji governance pada setiap PR) — tersisa penyusunan `expert-context.schema.json` untuk validasi berkas wawancara pakar lapangan.",
       "next_actions": [
         "Eksekusi PH-0022C sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
       ]
@@ -1546,19 +1546,66 @@
       "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
       "executor": "agent_only",
       "executor_label": "AGENT - Cepat",
-      "status": "deferred",
-      "on_demand": true,
-      "priority_tier": "P3-on-demand",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
       "human_roles": [],
       "depends_on": [],
       "deadline_refs": [],
-      "goals": [],
-      "pain_points": [],
+      "goals": [
+        "T-Utama",
+        "T0",
+        "T2",
+        "T3"
+      ],
+      "pain_points": [
+        "P1",
+        "P3",
+        "P6",
+        "P7"
+      ],
       "gate": null,
-      "title": "Bangun slice `local-analytical-store`",
-      "description": "Bangun slice `local-analytical-store`: DuckDB / `bun:sqlite` untuk cross-join cepat data BPS + Kalbar + DJPK + 23 OPD Mempawah + 67 Desa.",
+      "title": "Database Sentral PostgreSQL 16 (SDMX+ JSONB + GIN), Multi-Format Ingestor, CLI `sin`, &...",
+      "description": "Database Sentral PostgreSQL 16 (SDMX+ JSONB + GIN), Multi-Format Ingestor, CLI `sin`, & Backend/Worker/Scheduler `laravel-rust`: Bangun workspace Rust 3-crate ([`crates/sin-core`](../../../crates/sin-core/Cargo.toml), [`crates/sin-cli`](../../../crates/sin-cli/Cargo.toml), [`crates/sin-server`](../../../crates/sin-server/Cargo.toml)) di atas PostgreSQL 16 (`JSONB` + GIN index, 11 tabel SDMX+/GSBPM/W3C PROV-O, pagar privasi BNBA/rahasia, parser CSV/Excel/PDF/API/Snapshot lintas 6 tingkatan desa–nasional, queue worker `queue:work`, scheduler `schedule:work`), Agent Skills Open Standard (`.agents/skills/sin-cli` & `data-ingestor`), serta paket `Dockerfile` + `docker-compose.coolify.yml` (`ADR-0003`, `ADR-0004`, selesai `2026-12-05`).",
       "next_actions": [
-        "Tunda sampai dibutuhkan berulang (>=2 keluaran) pasca validasi PH-0019V dan PH-0019G"
+        "Selesai 2026-12-05; lanjutkan deploy Coolify ThinkStation pada PH-0031B"
+      ]
+    },
+    {
+      "id": "PH-0031B",
+      "wave": "Wave 2B: Lapisan Interoperabilitas Data (*Vertical Slice Architecture* — *On-Demand* Pasca-Validasi `PH-0019V`/`PH-0019G`)",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "hybrid",
+      "executor_label": "HYBRID",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [
+        "Arsitek BPS Mempawah",
+        "Prakom & Statistisi Diskominfo Mempawah"
+      ],
+      "depends_on": [
+        "PH-0031"
+      ],
+      "deadline_refs": [
+        "CAL-RENCANA-AKSI-SDI-MEMPAWAH"
+      ],
+      "goals": [
+        "T-Utama",
+        "T0",
+        "T2",
+        "T3"
+      ],
+      "pain_points": [
+        "P4",
+        "P7"
+      ],
+      "gate": null,
+      "title": "Deploy & Verifikasi Produksi PostgreSQL 16 + sin-server di Coolify (ThinkStation)",
+      "description": "Deploy & Verifikasi Produksi PostgreSQL 16 + `sin-server` di Coolify (ThinkStation): Pasang [`docker-compose.coolify.yml`](../../../docker-compose.coolify.yml) pada Coolify ThinkStation, setel rahasia `APP_KEY` & `POSTGRES_PASSWORD`, jalankan migrasi + `sin:ingest-snapshot`, verifikasi worker `queue:work`, scheduler `schedule:work`, serta koneksi CLI `sin` jarak jauh dan penyimpanan reaksi Slide 14 (`/api/v1/deck/reactions`). Tunggangan: uji prototipe deck (`PH-0019V`/`PH-0019X`) & operasional Hub-and-Spoke (`PH-0019Y`).",
+      "next_actions": [
+        "Deploy docker-compose.coolify.yml di Coolify ThinkStation dengan APP_KEY & POSTGRES_PASSWORD aman",
+        "Jalankan `sin-server sin:ingest-snapshot`, verifikasi `/up`, `queue:work`, `schedule:work`, dan `/api/v1/deck/reactions`"
       ]
     },
     {
@@ -2034,8 +2081,8 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Bangun generator OPD Data Quality, Metadata & IPS/TPSS Scorecard otomatis (menggabungkan k",
-      "description": "Bangun generator OPD Data Quality, Metadata & IPS/TPSS Scorecard otomatis (menggabungkan kesehatan file CKAN Bank Oneda + ketepatan rilis ROMANTIK + keterisian INDAH + skor LK-01 SDSN).",
+      "title": "Bangun generator OPD Data Quality, Metadata & IPS/TPSS Scorecard otomatis di atas metrik...",
+      "description": "Bangun generator OPD Data Quality, Metadata & IPS/TPSS Scorecard otomatis di atas metrik validasi PostgreSQL (`sin quality` / `/api/v1/quality`, menggabungkan kesehatan file CKAN Bank Oneda + ketepatan rilis ROMANTIK + keterisian INDAH + skor LK-01 SDSN).",
       "next_actions": [
         "Eksekusi PH-0052 sesuai spesifikasi pada docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md"
       ]
@@ -2214,8 +2261,8 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Rancang skema paket data akar rumput terstandar pada `04-desa-kelurahan/61.02-mempawah/<ko",
-      "description": "Rancang skema paket data akar rumput terstandar pada `04-desa-kelurahan/61.02-mempawah/<kode-kec>/<kode-desa>/` bertumpu pada `master-kode-wilayah-10digit.json` dan integrasi profil Prodeskel / SDGs Desa / DTSEN (dengan kontrol ketat anonimitas `UU PDP 27/2022`).",
+      "title": "Rancang skema paket data akar rumput terstandar pada...",
+      "description": "Rancang skema paket data akar rumput terstandar pada `04-desa-kelurahan/61.02-mempawah/<kode-kec>/<kode-desa>/` bertumpu pada `master-kode-wilayah-10digit.json` dan ingest langsung via `sin ingest file --tier desa` ke PostgreSQL 16 (termasuk integrasi profil Prodeskel / SDGs Desa / agregat DTSEN dengan kontrol ketat anonimitas `UU PDP 27/2022`).",
       "next_actions": [
         "Eksekusi PH-0072 sesuai spesifikasi pada docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md"
       ]
