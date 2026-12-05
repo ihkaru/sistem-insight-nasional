@@ -10,7 +10,10 @@ use sin_core::sync::{
     ingest_youtube_transcript, sync_bps_with_options, sync_ckan_with_options, sync_djpk_all_years,
     sync_djpk_live,
 };
-use sin_core::{ApiIngestRequest, FileIngestRequest, GovernanceTier, IngestReport, SourceFormat};
+use sin_core::{
+    ApiIngestRequest, FileIngestRequest, GovernanceTier, IngestReport, KalbarCkanSyncOptions,
+    SourceFormat, sync_ckan_kalbar,
+};
 
 use crate::services::SinRuntime;
 use crate::services::sin_runtime::map_sin_error;
@@ -27,6 +30,7 @@ pub enum IngestKind {
     BpsSync,
     DjpkSync,
     CkanSync,
+    CkanKalbarSync,
     YoutubeTranscript,
     File,
     Api,
@@ -155,6 +159,21 @@ impl IngestSourceJob {
             activity_name: format!("Sinkronisasi Terjadwal Bank Oneda CKAN 23 OPD ({mode})"),
             collector_entity_id: "kab-6102-walidata".to_string(),
             tier: GovernanceTier::Opd,
+            ..Self::snapshot()
+        }
+    }
+
+    pub fn ckan_kalbar_sync(spec: &str) -> Self {
+        Self {
+            kind: IngestKind::CkanKalbarSync,
+            source: spec.to_string(),
+            format: Some(SourceFormat::ApiJson),
+            activity_id: "act-sync-ckan-kalbar".to_string(),
+            activity_name: "Sinkronisasi Terjadwal Portal Satu Data Prov. Kalbar (14 Kab/Kota)"
+                .to_string(),
+            collector_entity_id: "prov-61-walidata".to_string(),
+            tier: GovernanceTier::Provinsi,
+            ref_area_code: "6100".to_string(),
             ..Self::snapshot()
         }
     }
@@ -310,6 +329,35 @@ impl IngestSourceJob {
                 sync_ckan_with_options(store, &runtime.repo_root, mode, false, None, self.dry_run)
                     .await
                     .map_err(map_sin_error)
+            }
+            IngestKind::CkanKalbarSync => {
+                // Spec format: `<limit>|<force|inc>|<optional_query>` or plain `<limit>` / empty
+                let parts: Vec<&str> = self.source.splitn(3, '|').collect();
+                let limit = parts
+                    .first()
+                    .and_then(|s| s.trim().parse::<usize>().ok())
+                    .filter(|n| *n > 0)
+                    .unwrap_or(25);
+                let force = parts
+                    .get(1)
+                    .map(|s| s.trim().eq_ignore_ascii_case("force"))
+                    .unwrap_or(false);
+                let query = parts
+                    .get(2)
+                    .map(|s| s.trim())
+                    .filter(|s| !s.is_empty())
+                    .map(ToOwned::to_owned);
+                sync_ckan_kalbar(
+                    store,
+                    &KalbarCkanSyncOptions {
+                        query,
+                        limit,
+                        force,
+                        dry_run: self.dry_run,
+                    },
+                )
+                .await
+                .map_err(map_sin_error)
             }
             IngestKind::YoutubeTranscript => {
                 let gw_url = std::env::var("YT_GATEWAY_URL")

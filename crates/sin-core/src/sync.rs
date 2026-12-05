@@ -2420,6 +2420,22 @@ fn resolve_bps_vervar_area(
     (domain.to_string(), fallback_tier)
 }
 
+fn resolve_bps_cell_area(
+    domain: &str,
+    vv_code: &str,
+    vv_lbl: &str,
+    vervar_is_geo_axis: bool,
+    tv_lbl: &str,
+    turvar_is_geo_axis: bool,
+) -> (String, GovernanceTier) {
+    if turvar_is_geo_axis
+        && let Some((geo_code, tier)) = resolve_exact_unambiguous_geo_label(tv_lbl)
+    {
+        return (geo_code.to_string(), tier);
+    }
+    resolve_bps_vervar_area(domain, vv_code, vv_lbl, vervar_is_geo_axis)
+}
+
 fn json_number_f64(v: &Value) -> Option<f64> {
     v.as_f64()
         .or_else(|| v.as_str().and_then(|s| s.trim().replace(',', ".").parse::<f64>().ok()))
@@ -2513,16 +2529,24 @@ fn extract_bps_window_observations(
     let has_zero_turvar = turvars.iter().any(|(c, _)| c == "0");
 
     let vervar_is_geo_axis = is_geo_vervar_axis(vervars.iter().map(|(_, lbl)| lbl.as_str()));
+    let turvar_is_geo_axis =
+        !vervar_is_geo_axis && is_geo_vervar_axis(turvars.iter().map(|(_, lbl)| lbl.as_str()));
 
     let mut out = Vec::new();
     for (vv_code, vv_lbl) in &vervars {
-        let (ref_area, tier) = resolve_bps_vervar_area(domain, vv_code, vv_lbl, vervar_is_geo_axis);
-
         let make_obs = |tv_code: &str, tv_lbl: &str, tt_code: &str, period: String, val: f64| {
+            let (ref_area, tier) = resolve_bps_cell_area(
+                domain,
+                vv_code,
+                vv_lbl,
+                vervar_is_geo_axis,
+                tv_lbl,
+                turvar_is_geo_axis,
+            );
             ObservationInput {
                 indicator_id: ind_id.to_string(),
                 indicator_name: title.to_string(),
-                ref_area_code: ref_area.clone(),
+                ref_area_code: ref_area,
                 ref_area_tier: tier,
                 time_period: period,
                 obs_value: Some(val),
@@ -3836,6 +3860,70 @@ mod tests {
         assert_eq!(resolve_bps_vervar_area("6100", "1", "Supadio-Kubu Raya", true), ("6100".into(), GovernanceTier::Provinsi));
         assert_eq!(resolve_bps_vervar_area("6104", "1", "Mempawah Hilir", false), ("6104100".into(), GovernanceTier::Kecamatan));
         assert_eq!(resolve_bps_vervar_area("6104", "2", "Mempawah Timur", false), ("6104101".into(), GovernanceTier::Kecamatan));
+
+        // Horizontal turvar geo-axis decoupling (e.g. bps.6100.v457 PDRB Lapangan Usaha & bps.6104.v596 Penduduk Kelompok Umur)
+        let doc_turvar_geo = json!({
+            "vervar": [
+                {"val": 1, "label": "A. Pertanian, Kehutanan, dan Perikanan"},
+                {"val": 2, "label": "C. Industri Pengolahan"}
+            ],
+            "turvar": [
+                {"val": 6101, "label": "Sambas"},
+                {"val": 6104, "label": "Mempawah"},
+                {"val": 6171, "label": "Pontianak"},
+                {"val": 6100, "label": "Kalimantan Barat"}
+            ],
+            "tahun": [{"val": 124, "label": "2024"}],
+            "turtahun": [{"val": 0, "label": "Tahunan"}],
+            "datacontent": {
+                "145761041240": 1520.45,
+                "245761711240": 4210.10,
+                "145761001240": 35000.0
+            }
+        });
+        let obs_tv = extract_bps_window_observations(
+            &doc_turvar_geo,
+            "6100",
+            457,
+            "bps.6100.v457",
+            "PDRB ADHB Menurut Lapangan Usaha",
+            "Miliar Rupiah",
+            &None,
+        );
+        assert_eq!(obs_tv.len(), 3);
+        let mempawah_row = obs_tv.iter().find(|o| o.obs_value == Some(1520.45)).unwrap();
+        assert_eq!(mempawah_row.ref_area_code, "6104");
+        assert_eq!(mempawah_row.ref_area_tier, GovernanceTier::Kabkot);
+        let ptk_row = obs_tv.iter().find(|o| o.obs_value == Some(4210.10)).unwrap();
+        assert_eq!(ptk_row.ref_area_code, "6171");
+        let prov_row = obs_tv.iter().find(|o| o.obs_value == Some(35000.0)).unwrap();
+        assert_eq!(prov_row.ref_area_code, "6100");
+        assert_eq!(prov_row.ref_area_tier, GovernanceTier::Provinsi);
+
+        // Protected non-admin PLN UP3 axis ("Area Mempawah", "Area Pontianak") MUST remain at 6100
+        let doc_pln_up3 = json!({
+            "vervar": [{"val": 1, "label": "Rumah Tangga"}],
+            "turvar": [
+                {"val": 1, "label": "Area Mempawah"},
+                {"val": 2, "label": "Area Pontianak"},
+                {"val": 3, "label": "Area Sanggau"}
+            ],
+            "tahun": [{"val": 124, "label": "2024"}],
+            "turtahun": [{"val": 0, "label": "Tahunan"}],
+            "datacontent": {"138311240": 95000.0}
+        });
+        let obs_pln = extract_bps_window_observations(
+            &doc_pln_up3,
+            "6100",
+            383,
+            "bps.6100.v383",
+            "Jumlah Pelanggan Listrik PLN",
+            "Pelanggan",
+            &None,
+        );
+        assert_eq!(obs_pln.len(), 1);
+        assert_eq!(obs_pln[0].ref_area_code, "6100");
+        assert_eq!(obs_pln[0].ref_area_tier, GovernanceTier::Provinsi);
     }
 
     #[test]

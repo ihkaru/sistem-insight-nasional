@@ -4,6 +4,7 @@ pub mod diversity;
 pub mod doctor;
 pub mod error;
 pub mod ingest;
+pub mod kalbar_ckan;
 pub mod models;
 pub mod roadmap;
 pub mod store;
@@ -34,8 +35,13 @@ pub use error::{
 };
 pub use ingest::{
     ApiIngestRequest, DEFAULT_DSSD_CATALOG_REL, FileIngestRequest, IngestReport,
-    ingest_dssd_catalog, is_metadata_code_column, parse_flexible_number, parse_tabular_bytes_smart,
+    header_looks_like_pii, ingest_dssd_catalog, is_kabkot_name_column, is_metadata_code_column,
+    is_year_column, parse_flexible_number, parse_tabular_bytes_smart,
     pick_best_measure_from_cells, resolve_mempawah_kecamatan_code,
+};
+pub use kalbar_ckan::{
+    CKAN_KALBAR_BASE, CKAN_KALBAR_DEFAULT_QUERIES, KalbarCkanSyncOptions,
+    normalize_kalbar_ckan_url, parse_ckan_datastore_records, sync_ckan_kalbar,
 };
 pub use sync::{
     BpsSyncScope, CkanSyncMode, DEFAULT_YT_GATEWAY_URL, YoutubeIngestRequest,

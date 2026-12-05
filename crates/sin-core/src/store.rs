@@ -3041,6 +3041,67 @@ impl CentralStore {
             });
         }
 
+        // Also include ckan_kalbar_prov (Portal Satu Data Prov. Kalbar) whenever synced
+        let kalbar_cnt: i64 = sqlx::query_scalar(
+            "SELECT COUNT(*) FROM source_watermarks WHERE source_family = 'ckan_kalbar_prov'",
+        )
+        .fetch_one(&self.pool)
+        .await?;
+        if kalbar_cnt > 0 {
+            let kb_row = sqlx::query(
+                "SELECT COUNT(*) FILTER (WHERE check_status IN ('updated','unchanged')) AS complete,
+                        COUNT(*) FILTER (WHERE check_status = 'error') AS err_cnt,
+                        COUNT(*) FILTER (WHERE check_status = 'skipped_pii') AS pii_cnt,
+                        COUNT(*) FILTER (WHERE upstream_last_modified IS NOT NULL AND trim(upstream_last_modified) <> '') AS with_ts,
+                        MAX(upstream_last_modified) AS max_up,
+                        MAX(last_checked_at) AS max_chk,
+                        MAX(last_ingested_at) AS max_ing
+                 FROM source_watermarks WHERE source_family = 'ckan_kalbar_prov'",
+            )
+            .fetch_one(&self.pool)
+            .await?;
+            let kb_obs: i64 = sqlx::query_scalar(
+                "SELECT COUNT(*) FROM observations WHERE is_current = TRUE AND indicator_id LIKE 'ckan_kalbar.%'",
+            )
+            .fetch_one(&self.pool)
+            .await?;
+            let kb_periods: Vec<String> = sqlx::query_scalar(
+                "SELECT DISTINCT substring(time_period FROM '^(?:19|20)[0-9]{2}') AS yr
+                 FROM observations
+                 WHERE is_current = TRUE AND indicator_id LIKE 'ckan_kalbar.%' AND time_period ~ '^(?:19|20)[0-9]{2}'
+                 ORDER BY yr ASC",
+            )
+            .fetch_all(&self.pool)
+            .await?;
+            let kb_complete: i64 = kb_row.try_get("complete")?;
+            let kb_err: i64 = kb_row.try_get("err_cnt")?;
+            let kb_pii: i64 = kb_row.try_get("pii_cnt")?;
+            let kb_with_ts: i64 = kb_row.try_get("with_ts")?;
+            families.push(SourceCompletenessFamilyRow {
+                source_family: "ckan_kalbar_prov".into(),
+                display_name: "Portal Satu Data Prov. Kalbar (data.kalbarprov.go.id — 14 Kab/Kota)".into(),
+                expected_sources: kb_complete.max(1),
+                tracked_sources: kalbar_cnt,
+                complete_sources: kb_complete,
+                error_sources: kb_err,
+                pii_blocked_sources: kb_pii,
+                coverage_pct: if kb_complete > 0 { 100.0 } else { 0.0 },
+                all_years_policy: "Dataset strategis kab/kota & RPJMD lintas OPD Kalbar (DataStore + XLSX/CSV, blokir PII EA-02)".into(),
+                min_period: kb_periods.first().cloned(),
+                max_period: kb_periods.last().cloned(),
+                distinct_periods_count: kb_periods.len() as i64,
+                periods_covered: kb_periods,
+                observations_current: kb_obs,
+                has_last_update_mechanism: true,
+                last_update_mechanism: "ckan_kalbar_metadata_modified".into(),
+                sources_with_upstream_timestamp: kb_with_ts,
+                latest_upstream_last_modified: kb_row.try_get("max_up")?,
+                latest_checked_at: kb_row.try_get("max_chk")?,
+                latest_ingested_at: kb_row.try_get("max_ing")?,
+                missing_or_error_sample: Vec::new(),
+            });
+        }
+
         let overall_completeness_pct =
             ((weighted_sum / specs.len() as f64) * 10.0).round() / 10.0;
         let mut next_actions = Vec::new();

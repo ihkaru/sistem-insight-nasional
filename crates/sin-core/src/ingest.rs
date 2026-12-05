@@ -3221,7 +3221,7 @@ pub fn resolve_mempawah_kecamatan_code(raw: &str) -> Option<&'static str> {
     }
 }
 
-fn header_looks_like_pii(norm_header: &str) -> bool {
+pub fn header_looks_like_pii(norm_header: &str) -> bool {
     let h = norm_header.to_ascii_lowercase();
     matches!(
         h.as_str(),
@@ -3245,7 +3245,7 @@ fn header_looks_like_pii(norm_header: &str) -> bool {
         || h.contains("nomor_induk_kependudukan")
 }
 
-fn is_year_column(h: &str) -> Option<String> {
+pub fn is_year_column(h: &str) -> Option<String> {
     let trimmed = h.trim();
     if trimmed.len() == 4
         && trimmed.chars().all(|c| c.is_ascii_digit())
@@ -3255,6 +3255,33 @@ fn is_year_column(h: &str) -> Option<String> {
         return Some(trimmed.to_string());
     }
     None
+}
+
+/// Match column headers carrying kabupaten/kota or provinsi names (handles spaces/slashes like
+/// `"Kabupaten / Kota"`, `"KABUPATEN/KOTA"`, `"nama_kabupaten_kota"`, `"wilayah"`).
+/// Always resolved via strict `resolve_exact_unambiguous_geo_label` — never confuses Kemendagri
+/// `61.02` (Mempawah) with BPS `6102` (Bengkayang).
+pub fn is_kabkot_name_column(col_name: &str) -> bool {
+    let compact: String = col_name
+        .chars()
+        .filter(|c| c.is_ascii_alphanumeric())
+        .map(|c| c.to_ascii_lowercase())
+        .collect();
+    matches!(
+        compact.as_str(),
+        "kabupatenkota"
+            | "namakabupatenkota"
+            | "kabkota"
+            | "namakabkota"
+            | "kabupaten"
+            | "namakabupaten"
+            | "kotakabupaten"
+            | "wilayah"
+            | "namawilayah"
+            | "daerah"
+            | "kabupatenkotasekalbar"
+            | "kabupatenkotasekalimantanbarat"
+    )
 }
 
 /// Returns `true` when a tabular column header represents a metadata, geographic code,
@@ -3270,6 +3297,7 @@ pub fn is_metadata_code_column(col_name: &str) -> bool {
         low.as_str(),
         "no" | "nomor"
             | "id"
+            | "_id"
             | "row_no"
             | "tahun"
             | "year"
@@ -3626,6 +3654,27 @@ pub fn parse_tabular_bytes_smart(
                         row_area = code.to_string();
                         row_tier = GovernanceTier::Kecamatan;
                     }
+                } else if is_kabkot_name_column(&lower) {
+                    if let Some((geo_code, geo_tier)) =
+                        crate::doctor::resolve_exact_unambiguous_geo_label(cell)
+                    {
+                        row_area = geo_code.to_string();
+                        row_tier = geo_tier;
+                    }
+                } else if matches!(
+                    lower.as_str(),
+                    "kode_bps_kabupaten" | "kode_bps_kabkota" | "kode_bps_kabupaten_kota"
+                ) && cell.len() == 4
+                    && cell.starts_with("61")
+                    && cell.chars().all(|c| c.is_ascii_digit())
+                    && row_area == default_area_code
+                {
+                    row_area = cell.clone();
+                    row_tier = if cell == "6100" {
+                        GovernanceTier::Provinsi
+                    } else {
+                        GovernanceTier::Kabkot
+                    };
                 }
                 if !is_wide_years {
                     row_cells.push((key.clone(), cell.clone()));

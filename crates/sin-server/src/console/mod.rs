@@ -37,8 +37,14 @@ fn schedule(schedule: &mut Schedule) {
         .on_queue("ingest")
         .daily_at("02:15");
 
-    // 4b. Daily deterministic 14-point Agent-Readiness Doctor audit after daily sync wave (03:00 UTC = 10:00 WIB)
+    // 4b. Daily deterministic 20-point Agent-Readiness Doctor audit after daily sync wave (03:00 UTC = 10:00 WIB)
     schedule.command("sin:doctor").daily_at("03:00");
+
+    // 4c. Weekly incremental Portal Satu Data Prov. Kalbar (14 kab/kota & RPJMD gap) sync (Wednesdays 04:00 UTC = 11:00 WIB)
+    schedule
+        .job(IngestSourceJob::ckan_kalbar_sync("25|inc|"))
+        .on_queue("ingest")
+        .cron("0 4 * * 3");
 
     // 5. Weekly live DJPK Kemenkeu SIKD ALL-years APBD & TKDD sync (Mondays 03:30 UTC = 10:30 WIB; skips unchanged audited years!)
     schedule
@@ -223,6 +229,25 @@ async fn sin_sync_ckan_rows(
         .await?;
     console.line(format!(
         "CKAN ALL-years rows synced: {} observasi (inserted={}, revised={}, unchanged={})",
+        report.observations_parsed,
+        report.observations_inserted,
+        report.observations_revised,
+        report.observations_unchanged
+    ));
+    Ok(())
+}
+
+/// Run live incremental Portal Satu Data Prov. Kalbar (`data.kalbarprov.go.id`) sync (14 kab/kota & RPJMD gaps).
+#[command("sin:sync-ckan-kalbar")]
+async fn sin_sync_ckan_kalbar(
+    console: &mut Console,
+    runtime: Inject<SinRuntime>,
+) -> laravel::Result<()> {
+    let report = IngestSourceJob::ckan_kalbar_sync("25|inc|")
+        .execute(&runtime)
+        .await?;
+    console.line(format!(
+        "CKAN Kalbar Prov synced: {} observasi (inserted={}, revised={}, unchanged={})",
         report.observations_parsed,
         report.observations_inserted,
         report.observations_revised,

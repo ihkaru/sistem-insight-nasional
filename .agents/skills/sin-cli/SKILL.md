@@ -75,6 +75,8 @@ sin sync bps --scope strategic --all-years --json
 sin sync bps --scope 6104 --all-years --json
 sin sync djpk --all-years --json
 sin sync ckan --mode all --json
+sin sync ckan-kalbar --limit 25 --json
+sin doctor --fix --strict --json
 ```
 Untuk panduan lengkap membangun/menjalankan ingestor lintas format (PDF, Excel, CSV, API, GeoJSON, SDMX) dari level desa hingga nasional, aktifkan juga skill **`data-ingestor`**.
 

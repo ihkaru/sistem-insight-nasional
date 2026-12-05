@@ -202,7 +202,13 @@ pub fn is_geo_vervar_axis<'a>(labels: impl IntoIterator<Item = &'a str>) -> bool
         if norm.is_empty()
             || matches!(
                 norm.as_str(),
-                "total" | "jumlah" | "semua" | "keseluruhan" | "rata-rata" | "total kalbar"
+                "total"
+                    | "jumlah"
+                    | "semua"
+                    | "keseluruhan"
+                    | "rata-rata"
+                    | "total kalbar"
+                    | "tidak ada"
             )
             || norm.starts_with("gabungan ")
         {
@@ -323,7 +329,11 @@ pub fn infer_indicator_semantics(
         u_low.as_str(),
         "" | "unit" | "nilai" | "-" | "n/a" | "unknown" | "tidak ada"
     );
-    let inferred_unit = if is_generic_unit && (indicator_id.starts_with("bps.") || indicator_id.starts_with("ckan.")) {
+    let inferred_unit = if is_generic_unit
+        && (indicator_id.starts_with("bps.")
+            || indicator_id.starts_with("ckan.")
+            || indicator_id.starts_with("ckan_kalbar."))
+    {
         if low.contains("(miliar rupiah)") || low.contains("(milyar rupiah)") {
             Some("Miliar Rupiah")
         } else if low.contains("(juta rupiah)") {
@@ -392,7 +402,7 @@ pub fn infer_indicator_semantics(
 pub fn default_verification_for_indicator(indicator_id: &str) -> &'static str {
     let prefix = indicator_id.split('.').next().unwrap_or("");
     match prefix {
-        "bps" | "ckan" | "djpk" | "dssd" => "data-publik",
+        "bps" | "ckan" | "ckan_kalbar" | "djpk" | "dssd" => "data-publik",
         "reg" | "doc" | "qw" | "video" | "desa" => "dokumen-lokal",
         _ => "dokumen-lokal",
     }
@@ -535,13 +545,14 @@ impl CentralStore {
             sqlx::query(
                 "SELECT indicator_id,
                         COALESCE(dimensions->>'vervar_label', '') AS vv_lbl,
+                        COALESCE(dimensions->>'turvar_label', '') AS tv_lbl,
                         ref_area_code,
                         COUNT(*) AS cnt
                  FROM observations
                  WHERE is_current = TRUE
                    AND indicator_id LIKE 'bps.%'
-                   AND dimensions ? 'vervar_label'
-                 GROUP BY 1, 2, 3",
+                   AND (dimensions ? 'vervar_label' OR dimensions ? 'turvar_label')
+                 GROUP BY 1, 2, 3, 4",
             )
             .fetch_all(self.pool())
             .await
@@ -631,7 +642,7 @@ impl CentralStore {
             pillar: "source_completeness".into(),
             severity: "critical".into(),
             passed: doc03_ok,
-            title: "Kelengkapan 7 keluarga sumber & mekanisme last_update aktif".into(),
+            title: "Kelengkapan seluruh keluarga sumber & mekanisme last_update aktif".into(),
             detail: format!(
                 "Kelengkapan={:.1}%, keluarga={}, watermark={}, error={}, rentang={}",
                 completeness.overall_completeness_pct,
@@ -777,25 +788,39 @@ impl CentralStore {
             auto_fixable: !doc07_ok,
         });
 
-        // Compute table-level BPS geo-axis label mismatches (detects sequential CPI codes AND upstream typos like 6100='Sambas',
-        // while excluding non-geo axes like seaports v353/v356 or trade partner countries v257).
-        let mut by_ind_labels: HashMap<String, Vec<(String, String, i64)>> = HashMap::new();
+        // Compute table-level BPS geo-axis label mismatches across BOTH vertical (`vervar_label`)
+        // and horizontal (`turvar_label`) axes (e.g. PDRB Lapangan Usaha/Pengeluaran, Inflasi IHK,
+        // and Penduduk Kelompok Umur across 14 Kalbar kab/kota), while excluding non-geo axes like
+        // seaports (`v353`/`v356`), PLN UP3 (`v380`/`v383`), or trade partner countries (`v257`).
+        let mut by_ind_labels: HashMap<String, Vec<(String, String, String, i64)>> = HashMap::new();
         for r in bps_vervar_groups {
             let ind: String = r.try_get("indicator_id")?;
-            let lbl: String = r.try_get("vv_lbl")?;
+            let vv_lbl: String = r.try_get("vv_lbl")?;
+            let tv_lbl: String = r.try_get("tv_lbl")?;
             let area: String = r.try_get("ref_area_code")?;
             let cnt: i64 = r.try_get("cnt")?;
-            by_ind_labels.entry(ind).or_default().push((lbl, area, cnt));
+            by_ind_labels
+                .entry(ind)
+                .or_default()
+                .push((vv_lbl, tv_lbl, area, cnt));
         }
         let mut bps_geo_label_mismatches: i64 = 0;
         let mut bps_geo_label_mismatch_indicators: usize = 0;
         for entries in by_ind_labels.values() {
-            if !is_geo_vervar_axis(entries.iter().map(|(l, _, _)| l.as_str())) {
+            let vv_is_geo = is_geo_vervar_axis(entries.iter().map(|(vv, _, _, _)| vv.as_str()));
+            let tv_is_geo =
+                !vv_is_geo && is_geo_vervar_axis(entries.iter().map(|(_, tv, _, _)| tv.as_str()));
+            if !vv_is_geo && !tv_is_geo {
                 continue;
             }
             let mut ind_mismatches = 0i64;
-            for (lbl, area, cnt) in entries {
-                if let Some((expected_code, _)) = resolve_exact_unambiguous_geo_label(lbl)
+            for (vv_lbl, tv_lbl, area, cnt) in entries {
+                let geo_lbl = if vv_is_geo {
+                    vv_lbl.as_str()
+                } else {
+                    tv_lbl.as_str()
+                };
+                if let Some((expected_code, _)) = resolve_exact_unambiguous_geo_label(geo_lbl)
                     && area != expected_code
                 {
                     ind_mismatches += *cnt;
@@ -1408,47 +1433,63 @@ impl CentralStore {
         Ok(affected)
     }
 
-    /// Safely realign `ref_area_code` & `ref_area_tier` on BPS geo-axis tables where `vervar_label`
-    /// is an exact canonical Indonesian/Kalbar geo name (e.g. sequential CPI/IHK codes or BPS typo
-    /// `6100="Sambas"` -> `6101`). Never modifies port or trade-partner tables (`is_geo_vervar_axis` guard).
+    /// Safely realign `ref_area_code` & `ref_area_tier` on BPS geo-axis tables where EITHER
+    /// vertical `vervar_label` OR horizontal `turvar_label` is an exact canonical Indonesian/Kalbar
+    /// geo axis (e.g. sequential CPI/IHK codes, BPS typo `6100="Sambas"` -> `6101`, or 14 kab/kota
+    /// stored horizontally in `turvar_label` on PDRB/Inflasi/Penduduk tables). Never modifies port,
+    /// PLN UP3 (`Area Mempawah`), BMKG station, or trade-partner tables (`is_geo_vervar_axis` guard).
     async fn fix_bps_geo_axis_label_mismatches(&self) -> SinResult<u64> {
         let grouped = sqlx::query(
-            "SELECT indicator_id, COALESCE(dimensions->>'vervar_label', '') AS vv_lbl, ref_area_code
+            "SELECT indicator_id,
+                    COALESCE(dimensions->>'vervar_label', '') AS vv_lbl,
+                    COALESCE(dimensions->>'turvar_label', '') AS tv_lbl,
+                    ref_area_code
              FROM observations
              WHERE is_current = TRUE
                AND indicator_id LIKE 'bps.%'
-               AND dimensions ? 'vervar_label'
-             GROUP BY 1, 2, 3",
+               AND (dimensions ? 'vervar_label' OR dimensions ? 'turvar_label')
+             GROUP BY 1, 2, 3, 4",
         )
         .fetch_all(self.pool())
         .await?;
 
-        let mut by_ind: HashMap<String, Vec<(String, String)>> = HashMap::new();
+        let mut by_ind: HashMap<String, Vec<(String, String, String)>> = HashMap::new();
         for r in grouped {
             let ind: String = r.try_get("indicator_id")?;
-            let lbl: String = r.try_get("vv_lbl")?;
+            let vv_lbl: String = r.try_get("vv_lbl")?;
+            let tv_lbl: String = r.try_get("tv_lbl")?;
             let area: String = r.try_get("ref_area_code")?;
-            by_ind.entry(ind).or_default().push((lbl, area));
+            by_ind.entry(ind).or_default().push((vv_lbl, tv_lbl, area));
         }
 
-        let mut target_indicators: Vec<String> = Vec::new();
+        // Map target indicator_id -> true if vervar_label is geo axis, false if turvar_label is geo axis.
+        let mut target_axis: HashMap<String, bool> = HashMap::new();
         for (ind, entries) in &by_ind {
-            if !is_geo_vervar_axis(entries.iter().map(|(l, _)| l.as_str())) {
+            let vv_is_geo = is_geo_vervar_axis(entries.iter().map(|(vv, _, _)| vv.as_str()));
+            let tv_is_geo =
+                !vv_is_geo && is_geo_vervar_axis(entries.iter().map(|(_, tv, _)| tv.as_str()));
+            if !vv_is_geo && !tv_is_geo {
                 continue;
             }
-            let has_mismatch = entries.iter().any(|(lbl, area)| {
-                resolve_exact_unambiguous_geo_label(lbl)
+            let has_mismatch = entries.iter().any(|(vv_lbl, tv_lbl, area)| {
+                let geo_lbl = if vv_is_geo {
+                    vv_lbl.as_str()
+                } else {
+                    tv_lbl.as_str()
+                };
+                resolve_exact_unambiguous_geo_label(geo_lbl)
                     .map(|(code, _)| code != area.as_str())
                     .unwrap_or(false)
             });
             if has_mismatch {
-                target_indicators.push(ind.clone());
+                target_axis.insert(ind.clone(), vv_is_geo);
             }
         }
 
-        if target_indicators.is_empty() {
+        if target_axis.is_empty() {
             return Ok(0);
         }
+        let target_indicators: Vec<String> = target_axis.keys().cloned().collect();
 
         let candidate_rows = sqlx::query(
             "SELECT obs_id, indicator_id, ref_area_code, ref_area_tier, time_period, dimensions
@@ -1483,12 +1524,14 @@ impl CentralStore {
             let old_tier: String = r.try_get("ref_area_tier")?;
             let period: String = r.try_get("time_period")?;
             let dims: Value = r.try_get("dimensions")?;
-            let vv_lbl = dims
-                .get("vervar_label")
-                .and_then(Value::as_str)
-                .unwrap_or("");
+            let use_vervar = target_axis.get(&ind_id).copied().unwrap_or(true);
+            let geo_lbl = if use_vervar {
+                dims.get("vervar_label").and_then(Value::as_str).unwrap_or("")
+            } else {
+                dims.get("turvar_label").and_then(Value::as_str).unwrap_or("")
+            };
 
-            let Some((new_area, new_tier_enum)) = resolve_exact_unambiguous_geo_label(vv_lbl) else {
+            let Some((new_area, new_tier_enum)) = resolve_exact_unambiguous_geo_label(geo_lbl) else {
                 continue;
             };
             let new_tier = new_tier_enum.as_str();

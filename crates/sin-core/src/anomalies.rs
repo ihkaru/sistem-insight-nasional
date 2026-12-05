@@ -156,7 +156,7 @@ impl CentralStore {
                  FROM observations o
                  JOIN indicators i ON i.indicator_id = o.indicator_id
                  WHERE o.is_current = TRUE
-                   AND o.indicator_id LIKE 'ckan.%'
+                   AND (o.indicator_id LIKE 'ckan.%' OR o.indicator_id LIKE 'ckan_kalbar.%')
                    AND o.obs_value IS NOT NULL
                    AND (
                      o.obs_value IN (61, 6100, 6102, 6104)
@@ -433,7 +433,7 @@ impl CentralStore {
              FROM observations o
              JOIN indicators i ON i.indicator_id = o.indicator_id
              WHERE o.is_current = TRUE
-               AND o.indicator_id LIKE 'ckan.%'
+               AND (o.indicator_id LIKE 'ckan.%' OR o.indicator_id LIKE 'ckan_kalbar.%')
                AND o.obs_value IS NOT NULL
                AND (
                  o.obs_value IN (61, 6100, 6102, 6104)
@@ -539,7 +539,7 @@ impl CentralStore {
              FROM observations o
              JOIN indicators i ON i.indicator_id = o.indicator_id
              WHERE o.is_current = TRUE
-               AND o.indicator_id LIKE 'ckan.%'
+               AND (o.indicator_id LIKE 'ckan.%' OR o.indicator_id LIKE 'ckan_kalbar.%')
                AND o.obs_value IS NOT NULL
                AND o.obs_value > 100
                AND lower(COALESCE(o.unit, i.unit, '')) ~ '(persen|%)'",

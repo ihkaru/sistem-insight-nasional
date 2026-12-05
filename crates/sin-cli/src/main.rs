@@ -12,6 +12,7 @@ use serde_json::{Value, json};
 use sin_core::ingest::{
     ingest_api, ingest_core_documents, ingest_dssd_catalog, ingest_file, ingest_mempawah_snapshot,
 };
+use sin_core::kalbar_ckan::{KalbarCkanSyncOptions, sync_ckan_kalbar};
 use sin_core::sync::{
     BpsSyncScope, CkanSyncMode, DEFAULT_YT_GATEWAY_URL, YoutubeIngestRequest,
     check_sources_last_update, ingest_youtube_transcript, sync_bps_with_options,
@@ -507,6 +508,22 @@ enum SyncCommands {
         #[arg(long)]
         async_job: bool,
     },
+    /// Sinkronisasi Portal Satu Data Prov. Kalbar (`data.kalbarprov.go.id`) untuk dataset 14 kab/kota & gap RPJMD (IKLH, RTLH, IDSD, Investasi, Stunting, Perkawinan, Mempawah).
+    CkanKalbar {
+        /// Kata kunci pencarian CKAN Kalbar (kosongkan untuk paket kurasi strategis RPJMD & 14 kab/kota).
+        #[arg(long)]
+        query: Option<String>,
+        /// Batas jumlah dataset yang disinkronkan dalam sekali jalan.
+        #[arg(long, default_value_t = 25)]
+        limit: usize,
+        /// Abaikan cache watermark `last_modified` dan tarik ulang resource.
+        #[arg(long)]
+        force: bool,
+        #[arg(long)]
+        dry_run: bool,
+        #[arg(long)]
+        async_job: bool,
+    },
 }
 
 #[tokio::main]
@@ -861,7 +878,8 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
             let is_dry = match &target {
                 SyncCommands::Bps { dry_run, .. }
                 | SyncCommands::Djpk { dry_run, .. }
-                | SyncCommands::Ckan { dry_run, .. } => *dry_run,
+                | SyncCommands::Ckan { dry_run, .. }
+                | SyncCommands::CkanKalbar { dry_run, .. } => *dry_run,
             };
             let current_year = chrono::Utc::now().year();
 
@@ -911,6 +929,23 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                     } => json!({
                         "kind": "ckan_sync",
                         "source": mode,
+                        "dry_run": dry_run,
+                        "async_mode": async_job,
+                    }),
+                    SyncCommands::CkanKalbar {
+                        query,
+                        limit,
+                        force,
+                        dry_run,
+                        async_job,
+                    } => json!({
+                        "kind": "ckan_kalbar_sync",
+                        "source": format!(
+                            "{}|{}|{}",
+                            limit,
+                            if force { "force" } else { "inc" },
+                            query.unwrap_or_default()
+                        ),
                         "dry_run": dry_run,
                         "async_mode": async_job,
                     }),
@@ -1007,6 +1042,24 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                         force,
                         max_datasets,
                         dry_run,
+                    )
+                    .await?
+                }
+                SyncCommands::CkanKalbar {
+                    query,
+                    limit,
+                    force,
+                    dry_run,
+                    ..
+                } => {
+                    sync_ckan_kalbar(
+                        store.as_ref(),
+                        &KalbarCkanSyncOptions {
+                            query,
+                            limit,
+                            force,
+                            dry_run,
+                        },
                     )
                     .await?
                 }
