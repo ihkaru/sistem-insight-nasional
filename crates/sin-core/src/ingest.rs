@@ -606,7 +606,7 @@ pub async fn ingest_mempawah_snapshot(
                     } else if row_key.len() == 4 && row_key.chars().all(|c| c.is_ascii_digit()) {
                         (row_key.clone(), GovernanceTier::Kabkot)
                     } else {
-                        (format!("61-{row_key}"), GovernanceTier::Kabkot)
+                        ("6104".to_string(), GovernanceTier::Kabkot)
                     };
 
                     if let Some(year_map) = years_val.as_object() {

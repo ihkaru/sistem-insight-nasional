@@ -105,14 +105,16 @@ pub struct DoctorFixReport {
     pub post_check: DoctorReport,
 }
 
-/// Normalize legacy Mempawah kecamatan codes and erroneous `61-xxxx` prefixes into canonical BPS codes.
+/// Normalize legacy Mempawah kecamatan codes and erroneous `61-*` prefixes into canonical BPS codes.
 pub fn normalize_canonical_area_code(raw: &str) -> String {
     let trimmed = raw.trim();
-    if let Some(rest) = trimmed.strip_prefix("61-")
-        && rest.len() == 4
-        && rest.chars().all(|c| c.is_ascii_digit())
-    {
-        return rest.to_string();
+    if let Some(rest) = trimmed.strip_prefix("61-") {
+        if rest.len() == 4 && rest.chars().all(|c| c.is_ascii_digit()) {
+            return rest.to_string();
+        }
+        if !rest.is_empty() && rest.len() <= 2 && rest.chars().all(|c| c.is_ascii_digit()) {
+            return "6104".to_string();
+        }
     }
     for (old_code, new_code) in OBSOLETE_MEMPAWAH_KEC_REMAP {
         if trimmed == *old_code {
@@ -884,6 +886,8 @@ mod tests {
         assert_eq!(normalize_canonical_area_code("6104061"), "6104121");
         assert_eq!(normalize_canonical_area_code("61-6101"), "6101");
         assert_eq!(normalize_canonical_area_code("61-6171"), "6171");
+        assert_eq!(normalize_canonical_area_code("61-1"), "6104");
+        assert_eq!(normalize_canonical_area_code("61-18"), "6104");
         assert_eq!(normalize_canonical_area_code("6104"), "6104");
         assert_eq!(normalize_canonical_area_code("0000"), "0000");
     }
