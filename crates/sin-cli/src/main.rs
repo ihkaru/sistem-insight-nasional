@@ -232,9 +232,9 @@ enum SourcesCommands {
         #[arg(long, default_value_t = 100)]
         limit: i64,
     },
-    /// Probe ringan `last_update` langsung ke hulu (CKAN metadata_modified, BPS last_update, DJPK HEAD, DSSD, snapshot) tanpa unduh berat.
+    /// Probe ringan `last_update` paralel langsung ke hulu (CKAN created/metadata, BPS 6104/6100 last_update, DJPK 2020..sekarang HEAD, DSSD, snapshot, & 22 dokumen inti) tanpa unduh berat.
     Check {
-        /// Keluarga sumber: all | bps | ckan | djpk | dssd | snapshot
+        /// Keluarga sumber: all | bps | bps_webapi_6100 | ckan | djpk | dssd | snapshot | docs
         #[arg(long, default_value = "all")]
         family: String,
     },
@@ -244,7 +244,7 @@ enum SourcesCommands {
 
 #[derive(Subcommand)]
 enum DbCommands {
-    /// Cek kesehatan operasional PostgreSQL 16 (ping latency, ukuran DB, 15 tabel v2, & 5 indeks krusial GIN/bitemporal/FTS).
+    /// Cek kesehatan operasional PostgreSQL 16 (ping latency, ukuran DB, 17 tabel v2, & 7 indeks krusial GIN/bitemporal/FTS).
     Health,
     /// Jalankan 14 sanity check integritas data & invarian NO DUMMY, privasi EA-02, portabilitas URI, bitemporal, & RSE/CI.
     Sanity {
@@ -1977,9 +1977,14 @@ fn print_sources_check_human(rep: &SourcesCheckReport) {
         rep.families_needing_update, rep.total_families_checked
     );
     for c in &rep.checks {
-        let mark = if c.needs_ingest { "UPDATE" } else { "OK" };
+        let mark = match c.status.as_str() {
+            "error" => "ERROR",
+            "skipped_no_api_key" => "SKIP",
+            _ if c.needs_ingest => "UPDATE",
+            _ => "OK",
+        };
         println!(
-            "  [{:<6}] {:<18} | {:<26} | upstream={} | stored={} | delta={}/{}",
+            "  [{:<6}] {:<18} | {:<36} | upstream={} | stored={} | delta={}/{}",
             mark,
             c.source_family,
             c.check_method,

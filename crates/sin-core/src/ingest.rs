@@ -1645,24 +1645,17 @@ pub async fn ingest_mempawah_snapshot(
     })
 }
 
-/// Bulk Full-Text Search indexer for core regulatory PDFs (with automatic companion-OCR fallback),
-/// 5 Quick-Win EPSS drafts, and curated analytical documents into PostgreSQL `knowledge_documents` & `document_chunks` (GIN tsvector).
-pub async fn ingest_core_documents(
-    store: Option<&CentralStore>,
-    repo_root: &Path,
-    dry_run: bool,
-) -> SinResult<IngestReport> {
-    struct CoreDocSpec<'a> {
-        rel_path: &'a str,
-        activity_id: &'a str,
-        title: &'a str,
-        collector: &'a str,
-        tier: GovernanceTier,
-        area: &'a str,
-        prefix: &'a str,
-    }
+struct CoreDocSpec {
+    rel_path: &'static str,
+    activity_id: &'static str,
+    title: &'static str,
+    collector: &'static str,
+    tier: GovernanceTier,
+    area: &'static str,
+    prefix: &'static str,
+}
 
-    let manifest: &[CoreDocSpec<'_>] = &[
+const CORE_DOCUMENT_MANIFEST: &[CoreDocSpec] = &[
         // 1. Regulasi Nasional Inti (PDF + auto companion OCR fallback)
         CoreDocSpec {
             rel_path: "docs/references/01-nasional/regulasi/raw/UU-16-1997-Statistik.pdf",
@@ -1866,7 +1859,38 @@ pub async fn ingest_core_documents(
             area: "0000",
             prefix: "video.panja_ruu_statistik",
         },
-    ];
+];
+
+/// Compute deterministic aggregate SHA-256 fingerprint across all existing files in the core document manifest.
+/// Matches `ingest_core_documents` byte-for-byte so `sin sources check --family docs` detects any doc addition or edit.
+pub fn compute_core_docs_manifest_sha256(repo_root: &Path) -> (String, usize, usize) {
+    let mut hasher = Sha256::new();
+    let mut found = 0usize;
+    let mut missing = 0usize;
+    for spec in CORE_DOCUMENT_MANIFEST {
+        let full = repo_root.join(spec.rel_path);
+        match std::fs::read(&full) {
+            Ok(bytes) => {
+                let sha = sha256_bytes(&bytes);
+                hasher.update(sha.as_bytes());
+                found += 1;
+            }
+            Err(_) => {
+                missing += 1;
+            }
+        }
+    }
+    (hex::encode(hasher.finalize()), found, missing)
+}
+
+/// Bulk Full-Text Search indexer for core regulatory PDFs (with automatic companion-OCR fallback),
+/// 5 Quick-Win EPSS drafts, and curated analytical documents into PostgreSQL `knowledge_documents` & `document_chunks` (GIN tsvector).
+pub async fn ingest_core_documents(
+    store: Option<&CentralStore>,
+    repo_root: &Path,
+    dry_run: bool,
+) -> SinResult<IngestReport> {
+    let manifest = CORE_DOCUMENT_MANIFEST;
 
     if !dry_run {
         let s = store.ok_or_else(|| {

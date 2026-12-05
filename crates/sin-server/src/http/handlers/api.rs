@@ -637,7 +637,7 @@ pub async fn sources_completeness(runtime: Inject<SinRuntime>) -> ApiResponse {
     }
 }
 
-/// POST /api/v1/sources/check?family=all|bps|ckan|djpk|dssd|snapshot
+/// POST /api/v1/sources/check?family=all|bps|bps_webapi_6100|ckan|djpk|dssd|snapshot|docs
 pub async fn sources_check(
     runtime: Inject<SinRuntime>,
     Query(params): Query<SourcesCheckQueryParams>,

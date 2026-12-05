@@ -1,5 +1,6 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::path::Path;
+use std::sync::Arc;
 use std::time::Duration;
 
 use chrono::{Datelike, Utc};
@@ -10,8 +11,9 @@ use serde_json::{Map, Value, json};
 use crate::doctor::{is_geo_vervar_axis, resolve_exact_unambiguous_geo_label};
 use crate::error::{SinError, SinResult};
 use crate::ingest::{
-    DEFAULT_DSSD_CATALOG_REL, IngestReport, parse_djpk_spreadsheetml, parse_tabular_bytes_smart,
-    resolve_mempawah_kecamatan_code, sha256_bytes,
+    DEFAULT_DSSD_CATALOG_REL, IngestReport, compute_core_docs_manifest_sha256,
+    parse_djpk_spreadsheetml, parse_tabular_bytes_smart, resolve_mempawah_kecamatan_code,
+    sha256_bytes,
 };
 use crate::models::{
     DataClassification, DocumentChunkInput, GovernanceTier, KnowledgeDocumentInput,
@@ -167,8 +169,64 @@ fn build_http_client() -> SinResult<reqwest::Client> {
     reqwest::Client::builder()
         .user_agent(USER_AGENT)
         .timeout(Duration::from_secs(45))
+        .pool_max_idle_per_host(12)
         .build()
         .map_err(|e| SinError::Http(e.to_string()))
+}
+
+/// Lightweight HTTP client for fast upstream `last_update` probes (`sin sources check`),
+/// preventing reverse-proxy 503/504 timeouts when an upstream server is slow or refuses connections.
+fn build_probe_http_client() -> SinResult<reqwest::Client> {
+    reqwest::Client::builder()
+        .user_agent(USER_AGENT)
+        .connect_timeout(Duration::from_secs(4))
+        .timeout(Duration::from_secs(10))
+        .pool_max_idle_per_host(12)
+        .build()
+        .map_err(|e| SinError::Http(e.to_string()))
+}
+
+/// Fail-fast GET helper for lightweight upstream probes: fails immediately on TCP connect errors
+/// (e.g., Connection refused / DNS failure) and retries at most once on transient 429/5xx.
+async fn get_bytes_probe_fast(
+    client: &reqwest::Client,
+    url: &str,
+    secret_to_redact: Option<&str>,
+) -> SinResult<Vec<u8>> {
+    for attempt in 0..2u8 {
+        match client.get(url).send().await {
+            Ok(resp) => {
+                let code = resp.status().as_u16();
+                if resp.status().is_success() {
+                    let bytes = resp
+                        .bytes()
+                        .await
+                        .map_err(|e| SinError::Http(redact_secret(&e.to_string(), secret_to_redact)))?;
+                    return Ok(bytes.to_vec());
+                }
+                if matches!(code, 429 | 500 | 502 | 503 | 504) && attempt == 0 {
+                    tokio::time::sleep(Duration::from_millis(350)).await;
+                    continue;
+                }
+                return Err(SinError::Http(redact_secret(
+                    &format!("HTTP {code} saat mengakses {url}"),
+                    secret_to_redact,
+                )));
+            }
+            Err(e) => {
+                // Do not burn seconds retrying hard TCP connection refusals
+                if attempt == 0 && !e.is_connect() {
+                    tokio::time::sleep(Duration::from_millis(350)).await;
+                    continue;
+                }
+                return Err(SinError::Http(redact_secret(&e.to_string(), secret_to_redact)));
+            }
+        }
+    }
+    Err(SinError::Http(redact_secret(
+        &format!("batas percobaan probe habis untuk {url}"),
+        secret_to_redact,
+    )))
 }
 
 async fn get_bytes_with_backoff(
@@ -2082,65 +2140,99 @@ pub async fn sync_ckan_with_options(
     })
 }
 
-/// Fetch live variable metadata list (`var_id`, `title`, `unit`, `last_update`) from BPS WebAPI `list/model/var`.
+/// Parse a single BPS `list/model/var` JSON page into `(total_pages, items)`.
+fn parse_bps_var_catalog_page(
+    bytes: &[u8],
+) -> SinResult<(u64, Vec<(i64, String, String, Option<String>)>)> {
+    let doc: Value = serde_json::from_slice(bytes)?;
+    if doc.get("data-availability").and_then(Value::as_str) != Some("available") {
+        return Ok((0, Vec::new()));
+    }
+    let mut total_pages = 1u64;
+    let mut out = Vec::new();
+    if let Some(arr) = doc.get("data").and_then(Value::as_array) {
+        if let Some(meta) = arr.first() {
+            total_pages = meta.get("pages").and_then(Value::as_u64).unwrap_or(1);
+        }
+        if let Some(items) = arr.get(1).and_then(Value::as_array) {
+            for it in items {
+                let var_id = it
+                    .get("var_id")
+                    .and_then(|v| {
+                        v.as_i64()
+                            .or_else(|| v.as_str().and_then(|s| s.parse::<i64>().ok()))
+                    })
+                    .unwrap_or(0);
+                if var_id <= 0 {
+                    continue;
+                }
+                let title = clean_html_label(
+                    it.get("title").and_then(Value::as_str).unwrap_or("Indikator BPS"),
+                );
+                let unit = clean_html_label(
+                    it.get("unit").and_then(Value::as_str).unwrap_or("unit"),
+                );
+                let lu = it
+                    .get("last_update")
+                    .or_else(|| it.get("updt_date"))
+                    .and_then(Value::as_str)
+                    .map(|s| s.trim().to_string())
+                    .filter(|s| !s.is_empty());
+                out.push((
+                    var_id,
+                    title,
+                    if unit.is_empty() { "unit".into() } else { unit },
+                    lu,
+                ));
+            }
+        }
+    }
+    Ok((total_pages, out))
+}
+
+/// Fetch live variable metadata list (`var_id`, `title`, `unit`, `last_update`) from BPS WebAPI `list/model/var`
+/// using page-1 discovery followed by bounded concurrent page fetching (max 8 concurrent requests).
 async fn fetch_bps_var_catalog(
     client: &reqwest::Client,
     domain: &str,
     api_key: &str,
 ) -> SinResult<Vec<(i64, String, String, Option<String>)>> {
-    let mut out = Vec::new();
-    let mut page = 1u64;
-    let mut total_pages = 1u64;
-    while page <= total_pages && page <= 60 {
-        let url = format!(
-            "{BPS_VAR_LIST_BASE}/domain/{domain}/page/{page}/key/{}/",
-            api_key.trim()
-        );
-        let bytes = get_bytes_with_backoff(client, &url, None, Some(api_key)).await?;
-        let doc: Value = serde_json::from_slice(&bytes)?;
-        if doc.get("data-availability").and_then(Value::as_str) != Some("available") {
-            break;
+    let key_trimmed = api_key.trim().to_string();
+    let p1_url = format!("{BPS_VAR_LIST_BASE}/domain/{domain}/page/1/key/{key_trimmed}/");
+    let p1_bytes = get_bytes_probe_fast(client, &p1_url, Some(&key_trimmed)).await?;
+    let (total_pages, mut out) = parse_bps_var_catalog_page(&p1_bytes)?;
+    let max_page = total_pages.min(60);
+
+    if max_page > 1 {
+        let sem = Arc::new(tokio::sync::Semaphore::new(8));
+        let mut set = tokio::task::JoinSet::new();
+        for page in 2..=max_page {
+            let permit_sem = Arc::clone(&sem);
+            let cli = client.clone();
+            let dom = domain.to_string();
+            let key = key_trimmed.clone();
+            set.spawn(async move {
+                let _permit = permit_sem
+                    .acquire_owned()
+                    .await
+                    .map_err(|e| SinError::Http(format!("semaphore error: {e}")))?;
+                let url = format!("{BPS_VAR_LIST_BASE}/domain/{dom}/page/{page}/key/{key}/");
+                let bytes = get_bytes_probe_fast(&cli, &url, Some(&key)).await?;
+                let (_, items) = parse_bps_var_catalog_page(&bytes)?;
+                Ok::<_, SinError>(items)
+            });
         }
-        if let Some(arr) = doc.get("data").and_then(Value::as_array) {
-            if let Some(meta) = arr.first() {
-                total_pages = meta.get("pages").and_then(Value::as_u64).unwrap_or(1);
-            }
-            if let Some(items) = arr.get(1).and_then(Value::as_array) {
-                for it in items {
-                    let var_id = it
-                        .get("var_id")
-                        .and_then(|v| {
-                            v.as_i64()
-                                .or_else(|| v.as_str().and_then(|s| s.parse::<i64>().ok()))
-                        })
-                        .unwrap_or(0);
-                    if var_id <= 0 {
-                        continue;
-                    }
-                    let title = clean_html_label(
-                        it.get("title").and_then(Value::as_str).unwrap_or("Indikator BPS"),
-                    );
-                    let unit = clean_html_label(
-                        it.get("unit").and_then(Value::as_str).unwrap_or("unit"),
-                    );
-                    let lu = it
-                        .get("last_update")
-                        .or_else(|| it.get("updt_date"))
-                        .and_then(Value::as_str)
-                        .map(|s| s.trim().to_string())
-                        .filter(|s| !s.is_empty());
-                    out.push((
-                        var_id,
-                        title,
-                        if unit.is_empty() { "unit".into() } else { unit },
-                        lu,
-                    ));
-                }
+        while let Some(joined) = set.join_next().await {
+            match joined {
+                Ok(Ok(items)) => out.extend(items),
+                Ok(Err(e)) => return Err(e),
+                Err(e) => return Err(SinError::Http(format!("task join error: {e}"))),
             }
         }
-        page += 1;
-        tokio::time::sleep(Duration::from_millis(120)).await;
     }
+
+    out.sort_by_key(|(vid, _, _, _)| *vid);
+    out.dedup_by_key(|(vid, _, _, _)| *vid);
     Ok(out)
 }
 
@@ -2960,8 +3052,47 @@ pub async fn sync_bps_with_options(
     })
 }
 
-/// Lightweight per-source `last_update` probe across upstream APIs and local canonical catalogs.
-/// Compares upstream timestamps (`metadata_modified`, BPS `last_update`, DJPK HTTP headers, DSSD `max(lastupdate)`, SHA-256)
+/// Probe live `last_update` concurrently across a domain's strategic anchor variables.
+async fn probe_bps_domain_anchors(
+    client: &reqwest::Client,
+    domain: &str,
+    anchors: &[i64],
+    api_key: &str,
+) -> Option<String> {
+    let cur_yr = Utc::now().year();
+    let latest_th = format!("{}:{}", cur_yr - 1902, cur_yr - 1900);
+    let key_trimmed = api_key.trim().to_string();
+    let mut set = tokio::task::JoinSet::new();
+    for &anchor_var in anchors {
+        let cli = client.clone();
+        let dom = domain.to_string();
+        let th = latest_th.clone();
+        let key = key_trimmed.clone();
+        set.spawn(async move {
+            let probe_url = format!("{BPS_API_BASE}/domain/{dom}/var/{anchor_var}/th/{th}/key/{key}/");
+            let b = get_bytes_probe_fast(&cli, &probe_url, Some(&key)).await.ok()?;
+            let doc = serde_json::from_slice::<Value>(&b).ok()?;
+            doc.get("last_update")
+                .and_then(Value::as_str)
+                .map(|s| s.trim().to_string())
+                .filter(|s| !s.is_empty())
+        });
+    }
+    let mut max_lu: Option<String> = None;
+    while let Some(res) = set.join_next().await {
+        if let Ok(Some(lu)) = res
+            && max_lu.as_deref().map(|cur| lu.as_str() > cur).unwrap_or(true)
+        {
+            max_lu = Some(lu);
+        }
+    }
+    max_lu
+}
+
+/// Lightweight, concurrent per-source `last_update` probe across ALL 7 source families (upstream APIs + local canonical catalogs).
+/// Runs all families in parallel (`tokio::join!`) using fail-fast bounded concurrency so `POST /api/v1/sources/check?family=all`
+/// completes in a few seconds well under reverse-proxy timeouts, comparing upstream timestamps (`created`/`metadata_modified`,
+/// BPS `last_update`, DJPK HTTP `HEAD` headers across 2020..current_year, DSSD `max(lastupdate)`, and SHA-256 manifests)
 /// against PostgreSQL `source_watermarks` WITHOUT performing heavy tabular downloads.
 pub async fn check_sources_last_update(
     store: Option<&CentralStore>,
@@ -2969,14 +3100,23 @@ pub async fn check_sources_last_update(
     family: &str,
     bps_api_key: Option<&str>,
 ) -> SinResult<SourcesCheckReport> {
-    let client = build_http_client()?;
+    let client = build_probe_http_client()?;
     let fam = family.trim().to_ascii_lowercase();
     let check_all = fam.is_empty() || fam == "all";
     let checked_at = Utc::now().to_rfc3339();
-    let mut checks: Vec<SourceCheckItem> = Vec::new();
 
-    // 1. Snapshot & Core Docs (SHA-256 file check)
-    if check_all || fam == "snapshot" || fam == "repo_snapshot" {
+    let run_snapshot = check_all || fam == "snapshot" || fam == "repo_snapshot";
+    let run_docs = check_all || fam == "docs" || fam == "repo_docs";
+    let run_dssd = check_all || fam == "dssd" || fam == "dssd_sipd";
+    let run_ckan = check_all || fam == "ckan" || fam == "ckan_bank_oneda";
+    let run_djpk = check_all || fam == "djpk" || fam == "djpk_apbd";
+    let run_bps = check_all || fam == "bps" || fam == "bps_webapi" || fam == "bps_webapi_6100";
+
+    // 1. Snapshot (SHA-256 file check)
+    let f_snapshot = async {
+        if !run_snapshot {
+            return None;
+        }
         let snap_rel = "docs/references/03-kabupaten-kota/61.02-mempawah/snapshot-data/snapshot-makro-sektoral.json";
         let full = repo_root.join(snap_rel);
         let sha = std::fs::read(&full).ok().map(|b| sha256_bytes(&b));
@@ -2992,384 +3132,392 @@ pub async fn check_sources_last_update(
             .as_ref()
             .and_then(|w| w.content_sha256.as_deref())
             != sha.as_deref();
-        checks.push(SourceCheckItem {
+        Some(SourceCheckItem {
             source_family: "repo_snapshot".into(),
             source_key: "snapshot:mempawah-makro-sektoral".into(),
             check_method: "file_sha256".into(),
             status: if needs { "update_available".into() } else { "up_to_date".into() },
-            upstream_last_modified: sha.clone(),
+            upstream_last_modified: sha,
             stored_last_modified: stored.as_ref().and_then(|w| w.content_sha256.clone()),
             needs_ingest: needs,
             items_checked: 1,
             items_needing_update: usize::from(needs),
             detail: json!({ "source_uri": snap_rel }),
-        });
-    }
+        })
+    };
 
-    // 2. DSSD SIPD e-Walidata 6102 catalog (`max(lastupdate)` + SHA-256)
-    if check_all || fam == "dssd" || fam == "dssd_sipd" {
+    // 2. Core Documents Manifest (22 regulatory PDFs/OCR/EPSS/transcripts — manifest SHA-256)
+    let f_docs = async {
+        if !run_docs {
+            return None;
+        }
+        let (batch_sha, files_found, files_missing) = compute_core_docs_manifest_sha256(repo_root);
+        let stored = if let Some(st) = store {
+            st.get_source_watermark("docs:core-manifest")
+                .await
+                .ok()
+                .flatten()
+        } else {
+            None
+        };
+        let needs = stored
+            .as_ref()
+            .and_then(|w| w.content_sha256.as_deref())
+            != Some(batch_sha.as_str());
+        Some(SourceCheckItem {
+            source_family: "repo_docs".into(),
+            source_key: "docs:core-manifest".into(),
+            check_method: "manifest_sha256".into(),
+            status: if needs { "update_available".into() } else { "up_to_date".into() },
+            upstream_last_modified: Some(batch_sha),
+            stored_last_modified: stored.as_ref().and_then(|w| w.content_sha256.clone()),
+            needs_ingest: needs,
+            items_checked: files_found + files_missing,
+            items_needing_update: usize::from(needs),
+            detail: json!({
+                "source_uri": "manifest://core-documents",
+                "files_found": files_found,
+                "files_missing": files_missing
+            }),
+        })
+    };
+
+    // 3. DSSD SIPD e-Walidata 6102 catalog (`max(lastupdate)` + SHA-256)
+    let f_dssd = async {
+        if !run_dssd {
+            return None;
+        }
         let full = repo_root.join(DEFAULT_DSSD_CATALOG_REL);
         let stored = if let Some(st) = store {
             st.get_source_watermark("dssd:6102:catalog").await.ok().flatten()
         } else {
             None
         };
-        if let Ok(bytes) = std::fs::read(&full) {
-            let sha = sha256_bytes(&bytes);
-            let max_lu: Option<String> = serde_json::from_slice::<Value>(&bytes)
-                .ok()
-                .and_then(|v| {
-                    v.get("indicators").and_then(Value::as_array).and_then(|arr| {
-                        arr.iter()
-                            .filter_map(|i| i.get("lastupdate").and_then(Value::as_str))
-                            .max()
-                            .map(ToOwned::to_owned)
-                    })
-                });
-            let needs = stored.as_ref().and_then(|w| w.content_sha256.as_deref())
-                != Some(sha.as_str());
-            checks.push(SourceCheckItem {
-                source_family: "dssd_sipd".into(),
-                source_key: "dssd:6102:catalog".into(),
-                check_method: "dssd_max_lastupdate_sha256".into(),
-                status: if needs { "update_available".into() } else { "up_to_date".into() },
-                upstream_last_modified: max_lu,
-                stored_last_modified: stored
-                    .as_ref()
-                    .and_then(|w| w.upstream_last_modified.clone()),
-                needs_ingest: needs,
-                items_checked: 1,
-                items_needing_update: usize::from(needs),
-                detail: json!({ "source_uri": DEFAULT_DSSD_CATALOG_REL, "sha256": sha }),
+        let bytes = std::fs::read(&full).ok()?;
+        let sha = sha256_bytes(&bytes);
+        let max_lu: Option<String> = serde_json::from_slice::<Value>(&bytes)
+            .ok()
+            .and_then(|v| {
+                v.get("indicators").and_then(Value::as_array).and_then(|arr| {
+                    arr.iter()
+                        .filter_map(|i| i.get("lastupdate").and_then(Value::as_str))
+                        .max()
+                        .map(ToOwned::to_owned)
+                })
             });
-        }
-    }
+        let needs = stored.as_ref().and_then(|w| w.content_sha256.as_deref()) != Some(sha.as_str());
+        Some(SourceCheckItem {
+            source_family: "dssd_sipd".into(),
+            source_key: "dssd:6102:catalog".into(),
+            check_method: "dssd_max_lastupdate_sha256".into(),
+            status: if needs { "update_available".into() } else { "up_to_date".into() },
+            upstream_last_modified: max_lu,
+            stored_last_modified: stored
+                .as_ref()
+                .and_then(|w| w.upstream_last_modified.clone()),
+            needs_ingest: needs,
+            items_checked: 1,
+            items_needing_update: usize::from(needs),
+            detail: json!({ "source_uri": DEFAULT_DSSD_CATALOG_REL, "sha256": sha }),
+        })
+    };
 
-    // 3. Bank Oneda CKAN (`package_search` `metadata_modified` & resource `last_modified` probe)
-    if check_all || fam == "ckan" || fam == "ckan_bank_oneda" {
-        let mut start = 0usize;
+    // 4. Bank Oneda CKAN (`package_search` concurrent pages + resource `created` watermark probe)
+    let ckan_client = client.clone();
+    let f_ckan = async move {
+        if !run_ckan {
+            return None;
+        }
         let rows = 100usize;
+        let p0_url = format!("{CKAN_BASE}/package_search?rows={rows}&start=0");
         let mut pkgs: Vec<Value> = Vec::new();
         let mut ckan_err: Option<String> = None;
-        loop {
-            let url = format!("{CKAN_BASE}/package_search?rows={rows}&start={start}");
-            match get_bytes_with_backoff(&client, &url, None, None).await {
-                Ok(bytes) => {
-                    let body: Value = serde_json::from_slice(&bytes).unwrap_or(Value::Null);
-                    let count = body
-                        .pointer("/result/count")
-                        .and_then(Value::as_u64)
-                        .unwrap_or(0) as usize;
-                    let batch = body
-                        .pointer("/result/results")
-                        .and_then(Value::as_array)
-                        .cloned()
-                        .unwrap_or_default();
-                    let blen = batch.len();
-                    pkgs.extend(batch);
-                    if pkgs.len() >= count || blen == 0 || start >= 2000 {
-                        break;
+
+        match get_bytes_probe_fast(&ckan_client, &p0_url, None).await {
+            Ok(bytes) => {
+                let body: Value = serde_json::from_slice(&bytes).unwrap_or(Value::Null);
+                let count = body
+                    .pointer("/result/count")
+                    .and_then(Value::as_u64)
+                    .unwrap_or(0) as usize;
+                let batch = body
+                    .pointer("/result/results")
+                    .and_then(Value::as_array)
+                    .cloned()
+                    .unwrap_or_default();
+                pkgs.extend(batch);
+
+                if count > rows {
+                    let sem = Arc::new(tokio::sync::Semaphore::new(4));
+                    let mut set = tokio::task::JoinSet::new();
+                    let mut start = rows;
+                    while start < count.min(2000) {
+                        let permit_sem = Arc::clone(&sem);
+                        let cli = ckan_client.clone();
+                        let url = format!("{CKAN_BASE}/package_search?rows={rows}&start={start}");
+                        set.spawn(async move {
+                            let _p = permit_sem.acquire_owned().await.ok();
+                            let b = get_bytes_probe_fast(&cli, &url, None).await?;
+                            let doc: Value = serde_json::from_slice(&b).unwrap_or(Value::Null);
+                            Ok::<_, SinError>(
+                                doc.pointer("/result/results")
+                                    .and_then(Value::as_array)
+                                    .cloned()
+                                    .unwrap_or_default(),
+                            )
+                        });
+                        start += rows;
                     }
-                    start += rows;
+                    while let Some(res) = set.join_next().await {
+                        match res {
+                            Ok(Ok(b)) => pkgs.extend(b),
+                            Ok(Err(e)) => {
+                                ckan_err = Some(e.to_string());
+                                break;
+                            }
+                            Err(e) => {
+                                ckan_err = Some(format!("task join error: {e}"));
+                                break;
+                            }
+                        }
+                    }
                 }
-                Err(e) => {
-                    ckan_err = Some(e.to_string());
-                    break;
-                }
+            }
+            Err(e) => {
+                ckan_err = Some(e.to_string());
             }
         }
 
+        let stored_wms: HashMap<String, Option<String>> = if let Some(st) = store {
+            st.list_source_watermarks(Some("ckan_bank_oneda"), None, 2000)
+                .await
+                .unwrap_or_default()
+                .into_iter()
+                .map(|w| (w.source_key, w.upstream_last_modified))
+                .collect()
+        } else {
+            HashMap::new()
+        };
+        let stored_cat = stored_wms
+            .get("ckan:mempawah:catalog")
+            .cloned()
+            .flatten();
+
         if let Some(err) = ckan_err {
-            checks.push(SourceCheckItem {
+            return Some(SourceCheckItem {
                 source_family: "ckan_bank_oneda".into(),
                 source_key: "ckan:mempawah:catalog".into(),
-                check_method: "ckan_metadata_modified".into(),
+                check_method: "ckan_created_etag_sha256".into(),
                 status: "error".into(),
                 upstream_last_modified: None,
-                stored_last_modified: None,
+                stored_last_modified: stored_cat,
                 needs_ingest: false,
                 items_checked: 0,
                 items_needing_update: 0,
-                detail: json!({ "error": err }),
-            });
-        } else {
-            let stored_wms: HashMap<String, Option<String>> = if let Some(st) = store {
-                st.list_source_watermarks(Some("ckan_bank_oneda"), None, 2000)
-                    .await
-                    .unwrap_or_default()
-                    .into_iter()
-                    .map(|w| (w.source_key, w.upstream_last_modified))
-                    .collect()
-            } else {
-                HashMap::new()
-            };
-            let max_mod = pkgs
-                .iter()
-                .filter_map(|p| p.get("metadata_modified").and_then(Value::as_str))
-                .max()
-                .map(ToOwned::to_owned);
-            let mut needing_update = 0usize;
-            for pkg in &pkgs {
-                let pkg_mod = pkg
-                    .get("metadata_modified")
-                    .and_then(Value::as_str)
-                    .map(ToOwned::to_owned);
-                let latest_res = pkg
-                    .get("resources")
-                    .and_then(Value::as_array)
-                    .and_then(|arr| {
-                        arr.iter()
-                            .filter(|r| {
-                                let url = r.get("url").and_then(Value::as_str).unwrap_or("").trim();
-                                let fmt = r.get("format").and_then(Value::as_str).unwrap_or("").trim();
-                                (url.starts_with("http://") || url.starts_with("https://"))
-                                    && matches!(fmt.to_ascii_uppercase().as_str(), "CSV" | "XLSX" | "XLS" | "")
-                            })
-                            .max_by_key(|r| {
-                                let n = r.get("name").and_then(Value::as_str).unwrap_or("");
-                                let u = r.get("url").and_then(Value::as_str).unwrap_or("");
-                                let f = r.get("format").and_then(Value::as_str).unwrap_or("");
-                                let is_csv = f.eq_ignore_ascii_case("CSV") || u.to_ascii_lowercase().ends_with(".csv");
-                                let created = r
-                                    .get("created")
-                                    .or_else(|| r.get("last_modified"))
-                                    .and_then(Value::as_str)
-                                    .unwrap_or("")
-                                    .to_string();
-                                (extract_year_hint(&format!("{n} {u}")), is_csv, created)
-                            })
-                    });
-                if let Some(res) = latest_res
-                    && let Some(rid) = res.get("id").and_then(Value::as_str)
-                {
-                    let res_created = res
-                        .get("created")
-                        .or_else(|| res.get("last_modified"))
-                        .and_then(Value::as_str)
-                        .map(ToOwned::to_owned)
-                        .or(pkg_mod);
-                    let wm_key = format!("ckan:mempawah:res:{rid}");
-                    match stored_wms.get(&wm_key) {
-                        None => needing_update += 1,
-                        Some(stored_lm) if stored_lm.is_some() && res_created.is_some() && stored_lm != &res_created => {
-                            // Only flag update if resource created timestamp changed (ignoring Bank Oneda's self-download last_modified bump)
-                            if res_created.as_deref() > stored_lm.as_deref() {
-                                needing_update += 1;
-                            }
-                        }
-                        _ => {}
-                    }
-                }
-            }
-            let stored_cat = stored_wms
-                .get("ckan:mempawah:catalog")
-                .cloned()
-                .flatten();
-            checks.push(SourceCheckItem {
-                source_family: "ckan_bank_oneda".into(),
-                source_key: "ckan:mempawah:catalog".into(),
-                check_method: "ckan_metadata_modified".into(),
-                status: if needing_update > 0 {
-                    "update_available".into()
-                } else {
-                    "up_to_date".into()
-                },
-                upstream_last_modified: max_mod,
-                stored_last_modified: stored_cat,
-                needs_ingest: needing_update > 0,
-                items_checked: pkgs.len(),
-                items_needing_update: needing_update,
                 detail: json!({
-                    "datasets_total": pkgs.len(),
-                    "datasets_with_newer_or_missing_resource": needing_update
+                    "error": err,
+                    "stored_watermarks_count": stored_wms.len()
                 }),
             });
         }
-    }
 
-    // 4. DJPK Kemenkeu SIKD (`HEAD` / header check for current fiscal year)
-    if check_all || fam == "djpk" || fam == "djpk_apbd" {
-        let yr = Utc::now().year();
-        let url = format!("{DJPK_BASE}/csv_apbd?type=apbd&periode=12&tahun={yr}&provinsi=14&pemda=05");
-        let wm_key = format!("djpk:14-05:{yr}");
-        let stored = if let Some(st) = store {
-            st.get_source_watermark(&wm_key).await.ok().flatten()
-        } else {
-            None
-        };
-        match client.head(&url).send().await {
-            Ok(resp) => {
-                let lm = resp
-                    .headers()
-                    .get("last-modified")
-                    .and_then(|v| v.to_str().ok())
-                    .map(|s| s.to_string());
-                let etag = resp
-                    .headers()
-                    .get("etag")
-                    .and_then(|v| v.to_str().ok())
-                    .map(|s| s.to_string());
-                let needs = stored.is_none()
-                    || (lm.is_some() && stored.as_ref().and_then(|w| w.upstream_last_modified.as_deref()) != lm.as_deref())
-                    || (etag.is_some() && stored.as_ref().and_then(|w| w.upstream_etag.as_deref()) != etag.as_deref());
-                checks.push(SourceCheckItem {
-                    source_family: "djpk_apbd".into(),
-                    source_key: wm_key,
-                    check_method: "http_head_etag_last_modified".into(),
-                    status: if needs { "update_available".into() } else { "up_to_date".into() },
-                    upstream_last_modified: lm.or(etag),
-                    stored_last_modified: stored
-                        .as_ref()
-                        .and_then(|w| w.upstream_last_modified.clone()),
-                    needs_ingest: needs,
-                    items_checked: 1,
-                    items_needing_update: usize::from(needs),
-                    detail: json!({ "http_status": resp.status().as_u16(), "year": yr }),
+        let max_mod = pkgs
+            .iter()
+            .filter_map(|p| p.get("metadata_modified").and_then(Value::as_str))
+            .max()
+            .map(ToOwned::to_owned);
+        let mut needing_update = 0usize;
+        for pkg in &pkgs {
+            let pkg_mod = pkg
+                .get("metadata_modified")
+                .and_then(Value::as_str)
+                .map(ToOwned::to_owned);
+            let latest_res = pkg
+                .get("resources")
+                .and_then(Value::as_array)
+                .and_then(|arr| {
+                    arr.iter()
+                        .filter(|r| {
+                            let url = r.get("url").and_then(Value::as_str).unwrap_or("").trim();
+                            let fmt = r.get("format").and_then(Value::as_str).unwrap_or("").trim();
+                            (url.starts_with("http://") || url.starts_with("https://"))
+                                && matches!(fmt.to_ascii_uppercase().as_str(), "CSV" | "XLSX" | "XLS" | "")
+                        })
+                        .max_by_key(|r| {
+                            let n = r.get("name").and_then(Value::as_str).unwrap_or("");
+                            let u = r.get("url").and_then(Value::as_str).unwrap_or("");
+                            let f = r.get("format").and_then(Value::as_str).unwrap_or("");
+                            let is_csv = f.eq_ignore_ascii_case("CSV") || u.to_ascii_lowercase().ends_with(".csv");
+                            let created = r
+                                .get("created")
+                                .or_else(|| r.get("last_modified"))
+                                .and_then(Value::as_str)
+                                .unwrap_or("")
+                                .to_string();
+                            (extract_year_hint(&format!("{n} {u}")), is_csv, created)
+                        })
                 });
-            }
-            Err(e) => {
-                checks.push(SourceCheckItem {
-                    source_family: "djpk_apbd".into(),
-                    source_key: wm_key,
-                    check_method: "http_head_etag_last_modified".into(),
-                    status: "error".into(),
-                    upstream_last_modified: None,
-                    stored_last_modified: stored
-                        .as_ref()
-                        .and_then(|w| w.upstream_last_modified.clone()),
-                    needs_ingest: false,
-                    items_checked: 1,
-                    items_needing_update: 0,
-                    detail: json!({ "error": e.to_string() }),
-                });
+            if let Some(res) = latest_res
+                && let Some(rid) = res.get("id").and_then(Value::as_str)
+            {
+                let res_created = res
+                    .get("created")
+                    .or_else(|| res.get("last_modified"))
+                    .and_then(Value::as_str)
+                    .map(ToOwned::to_owned)
+                    .or(pkg_mod);
+                let wm_key = format!("ckan:mempawah:res:{rid}");
+                match stored_wms.get(&wm_key) {
+                    None => needing_update += 1,
+                    Some(stored_lm)
+                        if stored_lm.is_some()
+                            && res_created.is_some()
+                            && stored_lm != &res_created =>
+                    {
+                        if res_created.as_deref() > stored_lm.as_deref() {
+                            needing_update += 1;
+                        }
+                    }
+                    _ => {}
+                }
             }
         }
-    }
-
-    // 5. BPS WebAPI (`list/model/var` `last_update` delta check for domain 6104 & 6100 when BPS_WEBAPI_KEY is available)
-    if check_all || fam == "bps" || fam == "bps_webapi" || fam == "bps_webapi_6100" {
-        if let Some(key) = bps_api_key.filter(|k| !k.trim().is_empty()) {
-            let stored_list = if let Some(st) = store {
-                st.list_source_watermarks(Some("bps_webapi"), None, 2000)
-                    .await
-                    .unwrap_or_default()
+        Some(SourceCheckItem {
+            source_family: "ckan_bank_oneda".into(),
+            source_key: "ckan:mempawah:catalog".into(),
+            check_method: "ckan_created_etag_sha256".into(),
+            status: if needing_update > 0 {
+                "update_available".into()
             } else {
-                Vec::new()
-            };
-            let stored_status: HashMap<String, (String, Option<String>)> = stored_list
-                .iter()
-                .map(|w| {
-                    (
-                        w.source_key.clone(),
-                        (w.check_status.clone(), w.upstream_last_modified.clone()),
-                    )
-                })
-                .collect();
+                "up_to_date".into()
+            },
+            upstream_last_modified: max_mod,
+            stored_last_modified: stored_cat,
+            needs_ingest: needing_update > 0,
+            items_checked: pkgs.len(),
+            items_needing_update: needing_update,
+            detail: json!({
+                "datasets_total": pkgs.len(),
+                "datasets_with_newer_or_missing_resource": needing_update
+            }),
+        })
+    };
 
-            // Probe live `last_update` on 4 anchor strategic indicators (IPM 407, LPE 459, Kemiskinan 40, TPT 51)
-            let cur_yr = Utc::now().year();
-            let latest_th = format!("{}:{}", cur_yr - 1902, cur_yr - 1900);
-            let mut live_anchor_max: Option<String> = None;
-            for anchor_var in [407i64, 459, 40, 51] {
-                let probe_url = format!(
-                    "{BPS_API_BASE}/domain/6100/var/{anchor_var}/th/{latest_th}/key/{}/",
-                    key.trim()
-                );
-                if let Ok(b) = get_bytes_with_backoff(&client, &probe_url, None, Some(key)).await
-                    && let Ok(doc) = serde_json::from_slice::<Value>(&b)
-                    && let Some(lu) = doc
-                        .get("last_update")
-                        .and_then(Value::as_str)
-                        .map(|s| s.trim().to_string())
-                        .filter(|s| !s.is_empty())
-                    && live_anchor_max
-                        .as_deref()
-                        .map(|cur| lu.as_str() > cur)
-                        .unwrap_or(true)
-                {
-                    live_anchor_max = Some(lu);
-                }
-            }
-
-            let domains_to_check: Vec<(&str, &str)> = if fam == "bps_webapi_6100" {
-                vec![("6100", "bps_webapi_6100")]
-            } else {
-                vec![("6104", "bps_webapi"), ("6100", "bps_webapi_6100")]
-            };
-
-            for (dom, fam_label) in domains_to_check {
-                match fetch_bps_var_catalog(&client, dom, key).await {
-                    Ok(vars) => {
-                        let prefix = format!("bps:{dom}:var:");
-                        let mut needing_update = 0usize;
-                        for (vid, _, _, _) in &vars {
-                            let key_id = format!("{prefix}{vid}");
-                            match stored_status.get(&key_id) {
-                                None => needing_update += 1,
-                                Some((st, _)) if st == "error" => needing_update += 1,
-                                _ => {}
-                            }
-                        }
-                        let stored_max = stored_list
-                            .iter()
-                            .filter(|w| {
-                                w.source_key.starts_with(&prefix)
-                                    || (dom == "6104" && w.source_key.starts_with("bps:strategic"))
-                            })
-                            .filter_map(|w| w.upstream_last_modified.as_deref())
-                            .max()
-                            .map(ToOwned::to_owned);
-                        let anchor_newer = live_anchor_max
-                            .as_deref()
-                            .zip(stored_max.as_deref())
-                            .map(|(up, st)| up > st)
-                            .unwrap_or(live_anchor_max.is_some() && stored_max.is_none());
-                        if anchor_newer && needing_update == 0 {
-                            needing_update = 1;
-                        }
-                        checks.push(SourceCheckItem {
-                            source_family: fam_label.into(),
-                            source_key: format!("bps:{dom}:catalog"),
-                            check_method: "bps_var_catalog_and_anchor_last_update".into(),
-                            status: if needing_update > 0 {
-                                "update_available".into()
-                            } else {
-                                "up_to_date".into()
-                            },
-                            upstream_last_modified: live_anchor_max.clone(),
-                            stored_last_modified: stored_max,
-                            needs_ingest: needing_update > 0,
-                            items_checked: vars.len(),
-                            items_needing_update: needing_update,
-                            detail: json!({
-                                "domain": dom,
-                                "variables_in_catalog": vars.len(),
-                                "variables_missing_or_error": needing_update,
-                                "anchor_strategic_newer": anchor_newer
-                            }),
-                        });
-                    }
-                    Err(e) => {
-                        checks.push(SourceCheckItem {
-                            source_family: fam_label.into(),
-                            source_key: format!("bps:{dom}:catalog"),
-                            check_method: "bps_var_last_update".into(),
-                            status: "error".into(),
-                            upstream_last_modified: None,
-                            stored_last_modified: None,
-                            needs_ingest: false,
-                            items_checked: 0,
-                            items_needing_update: 0,
-                            detail: json!({ "error": e.to_string() }),
-                        });
-                    }
-                }
-            }
+    // 5. DJPK Kemenkeu SIKD (ALL fiscal years 2020..=current_year concurrent HTTP HEAD + watermark coverage)
+    let djpk_client = client.clone();
+    let f_djpk = async move {
+        if !run_djpk {
+            return None;
+        }
+        let end_yr = Utc::now().year().max(2020);
+        let years: Vec<i32> = (2020..=end_yr).collect();
+        let stored_map: HashMap<String, (Option<String>, Option<String>)> = if let Some(st) = store {
+            st.list_source_watermarks(Some("djpk_apbd"), None, 50)
+                .await
+                .unwrap_or_default()
+                .into_iter()
+                .map(|w| (w.source_key, (w.upstream_last_modified, w.upstream_etag)))
+                .collect()
         } else {
-            checks.push(SourceCheckItem {
+            HashMap::new()
+        };
+
+        let mut set = tokio::task::JoinSet::new();
+        for yr in &years {
+            let yr = *yr;
+            let cli = djpk_client.clone();
+            let url = format!("{DJPK_BASE}/csv_apbd?type=apbd&periode=12&tahun={yr}&provinsi=14&pemda=05");
+            set.spawn(async move {
+                match cli.head(&url).send().await {
+                    Ok(resp) => {
+                        let status = resp.status().as_u16();
+                        let lm = resp
+                            .headers()
+                            .get("last-modified")
+                            .and_then(|v| v.to_str().ok())
+                            .map(ToOwned::to_owned);
+                        let etag = resp
+                            .headers()
+                            .get("etag")
+                            .and_then(|v| v.to_str().ok())
+                            .map(ToOwned::to_owned);
+                        Ok::<_, String>((yr, status, lm, etag))
+                    }
+                    Err(e) => Err(format!("{yr}: {e}")),
+                }
+            });
+        }
+
+        let mut errors = Vec::new();
+        let mut needing_update = 0usize;
+        let mut upstream_max: Option<String> = None;
+        let mut head_statuses: BTreeMap<String, u16> = BTreeMap::new();
+        while let Some(res) = set.join_next().await {
+            match res {
+                Ok(Ok((yr, code, lm, etag))) => {
+                    head_statuses.insert(yr.to_string(), code);
+                    let wm_key = format!("djpk:14-05:{yr}");
+                    let stored = stored_map.get(&wm_key);
+                    let needs = stored.is_none()
+                        || (lm.is_some() && stored.and_then(|(s_lm, _)| s_lm.as_deref()) != lm.as_deref())
+                        || (etag.is_some() && stored.and_then(|(_, s_et)| s_et.as_deref()) != etag.as_deref());
+                    if needs {
+                        needing_update += 1;
+                    }
+                    if let Some(tag) = lm.or(etag)
+                        && upstream_max.as_deref().map(|cur| tag.as_str() > cur).unwrap_or(true)
+                    {
+                        upstream_max = Some(tag);
+                    }
+                }
+                Ok(Err(e)) => errors.push(e),
+                Err(e) => errors.push(e.to_string()),
+            }
+        }
+
+        let stored_max = stored_map
+            .values()
+            .filter_map(|(lm, _)| lm.as_deref())
+            .max()
+            .map(ToOwned::to_owned);
+
+        let all_failed = !errors.is_empty() && head_statuses.is_empty();
+        Some(SourceCheckItem {
+            source_family: "djpk_apbd".into(),
+            source_key: format!("djpk:14-05:2020-{end_yr}"),
+            check_method: "http_head_etag_last_modified_all_years".into(),
+            status: if all_failed {
+                "error".into()
+            } else if needing_update > 0 {
+                "update_available".into()
+            } else {
+                "up_to_date".into()
+            },
+            upstream_last_modified: upstream_max,
+            stored_last_modified: stored_max,
+            needs_ingest: !all_failed && needing_update > 0,
+            items_checked: years.len(),
+            items_needing_update: needing_update,
+            detail: json!({
+                "years_range": format!("2020..={end_yr}"),
+                "http_statuses": head_statuses,
+                "errors": errors
+            }),
+        })
+    };
+
+    // 6 & 7. BPS WebAPI 6104 & 6100 concurrently (domain-specific anchors + concurrent var catalogs)
+    let bps_client = client.clone();
+    let f_bps = async move {
+        let mut out: Vec<SourceCheckItem> = Vec::new();
+        if !run_bps {
+            return out;
+        }
+        let Some(key) = bps_api_key.filter(|k| !k.trim().is_empty()) else {
+            out.push(SourceCheckItem {
                 source_family: "bps_webapi".into(),
                 source_key: "bps:6104:catalog".into(),
-                check_method: "bps_var_last_update".into(),
+                check_method: "bps_var_catalog_and_anchor_last_update".into(),
                 status: "skipped_no_api_key".into(),
                 upstream_last_modified: None,
                 stored_last_modified: None,
@@ -3378,10 +3526,155 @@ pub async fn check_sources_last_update(
                 items_needing_update: 0,
                 detail: json!({ "note": "Setel BPS_WEBAPI_KEY via environment/Infisical untuk cek last_update live BPS" }),
             });
+            return out;
+        };
+
+        let stored_list = if let Some(st) = store {
+            st.list_source_watermarks(Some("bps_webapi"), None, 2000)
+                .await
+                .unwrap_or_default()
+        } else {
+            Vec::new()
+        };
+        let stored_status: HashMap<String, (String, Option<String>)> = stored_list
+            .iter()
+            .map(|w| {
+                (
+                    w.source_key.clone(),
+                    (w.check_status.clone(), w.upstream_last_modified.clone()),
+                )
+            })
+            .collect();
+
+        let check_domain = |dom: &'static str, fam_label: &'static str, anchors: &'static [i64]| {
+            let cli = bps_client.clone();
+            let key_owned = key.to_string();
+            let stored_status_ref = &stored_status;
+            let stored_list_ref = &stored_list;
+            async move {
+                let (catalog_res, live_anchor_max) = tokio::join!(
+                    fetch_bps_var_catalog(&cli, dom, &key_owned),
+                    probe_bps_domain_anchors(&cli, dom, anchors, &key_owned),
+                );
+                match catalog_res {
+                    Ok(vars) => {
+                        let prefix = format!("bps:{dom}:var:");
+                        let mut needing_update = 0usize;
+                        for (vid, _, _, _) in &vars {
+                            let key_id = format!("{prefix}{vid}");
+                            match stored_status_ref.get(&key_id) {
+                                None => needing_update += 1,
+                                Some((st, _)) if st == "error" => needing_update += 1,
+                                _ => {}
+                            }
+                        }
+                        let catalog_lu_max = vars
+                            .iter()
+                            .filter_map(|(_, _, _, lu)| lu.as_deref())
+                            .max()
+                            .map(ToOwned::to_owned);
+                        let upstream_lu = match (live_anchor_max.as_deref(), catalog_lu_max.as_deref()) {
+                            (Some(a), Some(c)) => Some(if a >= c { a.to_string() } else { c.to_string() }),
+                            (Some(a), None) => Some(a.to_string()),
+                            (None, Some(c)) => Some(c.to_string()),
+                            (None, None) => None,
+                        };
+                        let stored_max = stored_list_ref
+                            .iter()
+                            .filter(|w| {
+                                w.source_key.starts_with(&prefix)
+                                    || (dom == "6104" && w.source_key.starts_with("bps:strategic"))
+                            })
+                            .filter_map(|w| w.upstream_last_modified.as_deref())
+                            .max()
+                            .map(ToOwned::to_owned);
+                        let anchor_newer = upstream_lu
+                            .as_deref()
+                            .zip(stored_max.as_deref())
+                            .map(|(up, st)| up > st)
+                            .unwrap_or(upstream_lu.is_some() && stored_max.is_none());
+                        if anchor_newer && needing_update == 0 {
+                            needing_update = 1;
+                        }
+                        SourceCheckItem {
+                            source_family: fam_label.into(),
+                            source_key: format!("bps:{dom}:catalog"),
+                            check_method: "bps_var_catalog_and_anchor_last_update".into(),
+                            status: if needing_update > 0 {
+                                "update_available".into()
+                            } else {
+                                "up_to_date".into()
+                            },
+                            upstream_last_modified: upstream_lu,
+                            stored_last_modified: stored_max,
+                            needs_ingest: needing_update > 0,
+                            items_checked: vars.len(),
+                            items_needing_update: needing_update,
+                            detail: json!({
+                                "domain": dom,
+                                "anchors_probed": anchors,
+                                "variables_in_catalog": vars.len(),
+                                "variables_missing_or_error": needing_update,
+                                "anchor_strategic_newer": anchor_newer
+                            }),
+                        }
+                    }
+                    Err(e) => SourceCheckItem {
+                        source_family: fam_label.into(),
+                        source_key: format!("bps:{dom}:catalog"),
+                        check_method: "bps_var_catalog_and_anchor_last_update".into(),
+                        status: "error".into(),
+                        upstream_last_modified: live_anchor_max,
+                        stored_last_modified: None,
+                        needs_ingest: false,
+                        items_checked: 0,
+                        items_needing_update: 0,
+                        detail: json!({ "domain": dom, "error": e.to_string() }),
+                    },
+                }
+            }
+        };
+
+        if fam == "bps_webapi_6100" {
+            out.push(check_domain("6100", "bps_webapi_6100", &[407, 459, 40, 51]).await);
+        } else {
+            let (c6104, c6100) = tokio::join!(
+                check_domain("6104", "bps_webapi", &[30, 89, 34, 43]),
+                check_domain("6100", "bps_webapi_6100", &[407, 459, 40, 51]),
+            );
+            out.push(c6104);
+            out.push(c6100);
         }
+        out
+    };
+
+    let (r_snap, r_docs, r_dssd, r_ckan, r_djpk, r_bps) =
+        tokio::join!(f_snapshot, f_docs, f_dssd, f_ckan, f_djpk, f_bps);
+
+    let mut checks: Vec<SourceCheckItem> = Vec::new();
+    if let Some(c) = r_snap {
+        checks.push(c);
     }
+    if let Some(c) = r_docs {
+        checks.push(c);
+    }
+    if let Some(c) = r_dssd {
+        checks.push(c);
+    }
+    if let Some(c) = r_ckan {
+        checks.push(c);
+    }
+    if let Some(c) = r_djpk {
+        checks.push(c);
+    }
+    checks.extend(r_bps);
 
     let families_needing_update = checks.iter().filter(|c| c.needs_ingest).count();
+    let error_families: Vec<&str> = checks
+        .iter()
+        .filter(|c| c.status == "error")
+        .map(|c| c.source_family.as_str())
+        .collect();
     let mut next_actions = Vec::new();
     for c in checks.iter().filter(|c| c.needs_ingest) {
         match c.source_family.as_str() {
@@ -3391,8 +3684,14 @@ pub async fn check_sources_last_update(
             "bps_webapi_6100" => next_actions.push("Jalankan sinkronisasi inkremental BPS Prov. Kalbar 6100: sin sync bps --scope 6100 --all-years".into()),
             "djpk_apbd" => next_actions.push("Jalankan: sin sync djpk --all-years".into()),
             "repo_snapshot" => next_actions.push("Jalankan: sin ingest snapshot".into()),
+            "repo_docs" => next_actions.push("Jalankan: sin ingest docs".into()),
             _ => {}
         }
+    }
+    for ef in &error_families {
+        next_actions.push(format!(
+            "Sumber `{ef}` tidak terjangkau sementara dari server (upstream error/rate-limit); data yang sudah ter-ingesti di PostgreSQL tetap aman — ulangi `sin sources check --family {ef}` nanti."
+        ));
     }
     if next_actions.is_empty() {
         next_actions.push("Seluruh sumber yang diperiksa sudah mutakhir (up-to-date).".into());
@@ -3537,5 +3836,22 @@ mod tests {
         assert_eq!(blocks[0].1, "Selamat pagi rapat panja");
         assert_eq!(blocks[1].0, "00:02:05");
         assert_eq!(blocks[1].1, "bab kedua RUU");
+    }
+
+    #[tokio::test]
+    async fn check_sources_last_update_supports_docs_and_snapshot_offline() {
+        let repo_root = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .parent()
+            .and_then(|p| p.parent())
+            .expect("workspace root");
+        let rep = check_sources_last_update(None, repo_root, "docs", None)
+            .await
+            .expect("docs check");
+        assert_eq!(rep.total_families_checked, 1);
+        assert_eq!(rep.checks[0].source_family, "repo_docs");
+        assert_eq!(rep.checks[0].source_key, "docs:core-manifest");
+        assert_eq!(rep.checks[0].check_method, "manifest_sha256");
+        assert!(rep.checks[0].items_checked >= 22);
+        assert!(rep.checks[0].upstream_last_modified.is_some());
     }
 }
