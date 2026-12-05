@@ -56,7 +56,25 @@ COPY --chown=sin:sin docs/references/04-desa-kelurahan/61.02-mempawah/master-kod
 COPY --chown=sin:sin docs/references/04-desa-kelurahan/61.02-mempawah/profil-4-desa-cantik-mempawah.json /app/docs/references/04-desa-kelurahan/61.02-mempawah/profil-4-desa-cantik-mempawah.json
 COPY --chown=sin:sin docs/references/04-desa-kelurahan/61.02-mempawah/profil-67-desa-dan-9-kecamatan-mempawah.json /app/docs/references/04-desa-kelurahan/61.02-mempawah/profil-67-desa-dan-9-kecamatan-mempawah.json
 COPY --chown=sin:sin docs/references/04-desa-kelurahan/61.02-mempawah/wilkerstat-2026/6104_muatan.csv /app/docs/references/04-desa-kelurahan/61.02-mempawah/wilkerstat-2026/6104_muatan.csv
+COPY --chown=sin:sin docs/architecture/07-prototipe-deck-insight.md /app/docs/architecture/07-prototipe-deck-insight.md
 COPY --chown=sin:sin docs/references/01-nasional/transkrip-video/ /app/docs/references/01-nasional/transkrip-video/
+COPY --chown=sin:sin docs/references/01-nasional/regulasi/extracted/ /app/docs/references/01-nasional/regulasi/extracted/
+COPY --chown=sin:sin docs/references/01-nasional/regulasi/raw/UU-16-1997-Statistik.pdf /app/docs/references/01-nasional/regulasi/raw/UU-16-1997-Statistik.pdf
+COPY --chown=sin:sin docs/references/01-nasional/regulasi/raw/UU-27-2022-PDP.pdf /app/docs/references/01-nasional/regulasi/raw/UU-27-2022-PDP.pdf
+COPY --chown=sin:sin docs/references/01-nasional/regulasi/raw/Perpres-39-2019-Satu-Data-Indonesia.pdf /app/docs/references/01-nasional/regulasi/raw/Perpres-39-2019-Satu-Data-Indonesia.pdf
+COPY --chown=sin:sin docs/references/01-nasional/regulasi/raw/PP-13-2019-Laporan-dan-Evaluasi-Penyelenggaraan-Pemda.pdf /app/docs/references/01-nasional/regulasi/raw/PP-13-2019-Laporan-dan-Evaluasi-Penyelenggaraan-Pemda.pdf
+COPY --chown=sin:sin docs/references/01-nasional/regulasi/raw/Perban-BPS-3-2022-EPSS.pdf /app/docs/references/01-nasional/regulasi/raw/Perban-BPS-3-2022-EPSS.pdf
+COPY --chown=sin:sin docs/references/01-nasional/regulasi/raw/Permendagri-14-2026-Pedoman-RKPD-2027.pdf /app/docs/references/01-nasional/regulasi/raw/Permendagri-14-2026-Pedoman-RKPD-2027.pdf
+COPY --chown=sin:sin docs/references/01-nasional/regulasi/raw/Inpres-4-2025-DTSEN.pdf /app/docs/references/01-nasional/regulasi/raw/Inpres-4-2025-DTSEN.pdf
+COPY --chown=sin:sin docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/extracted/ /app/docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/extracted/
+COPY --chown=sin:sin docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/raw/Perda-Mempawah-3-2025-RPJMD-2025-2029.pdf /app/docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/raw/Perda-Mempawah-3-2025-RPJMD-2025-2029.pdf
+COPY --chown=sin:sin docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/raw/Perbup-Mempawah-70-2020-Penyelenggara-SDI.pdf /app/docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/raw/Perbup-Mempawah-70-2020-Penyelenggara-SDI.pdf
+COPY --chown=sin:sin docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/raw/Perbup-Mempawah-71-2020-Tata-Kelola-SDI.pdf /app/docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/raw/Perbup-Mempawah-71-2020-Tata-Kelola-SDI.pdf
+COPY --chown=sin:sin docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/lintasan-26-target-rpjmd-dan-fiskal-mempawah.md /app/docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/lintasan-26-target-rpjmd-dan-fiskal-mempawah.md
+COPY --chown=sin:sin docs/references/03-kabupaten-kota/61.02-mempawah/opd-dinas/konteks-fiskal-djpk-apbd-mempawah-2020-2026.md /app/docs/references/03-kabupaten-kota/61.02-mempawah/opd-dinas/konteks-fiskal-djpk-apbd-mempawah-2020-2026.md
+COPY --chown=sin:sin docs/references/03-kabupaten-kota/61.02-mempawah/opd-dinas/profil-skema-bank-oneda-23-opd-mempawah.md /app/docs/references/03-kabupaten-kota/61.02-mempawah/opd-dinas/profil-skema-bank-oneda-23-opd-mempawah.md
+COPY --chown=sin:sin docs/references/04-desa-kelurahan/61.02-mempawah/profil-67-desa-dan-9-kecamatan-mempawah.md /app/docs/references/04-desa-kelurahan/61.02-mempawah/profil-67-desa-dan-9-kecamatan-mempawah.md
+COPY --chown=sin:sin docs/references/03-kabupaten-kota/61.02-mempawah/kegiatan-rutin/peta-kegiatan-rutin-tunggangan.md /app/docs/references/03-kabupaten-kota/61.02-mempawah/kegiatan-rutin/peta-kegiatan-rutin-tunggangan.md
 COPY --chown=sin:sin docs/references/03-kabupaten-kota/61.02-mempawah/paket-quick-win-2026/ /app/docs/references/03-kabupaten-kota/61.02-mempawah/paket-quick-win-2026/
 
 USER sin
