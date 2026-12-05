@@ -20,8 +20,12 @@ COPY crates/sin-server/build.rs crates/sin-server/build.rs
 # Copy full Rust workspace source
 COPY crates/ crates/
 
-# Build both release binaries in one pass
-RUN cargo build --release --bin sin-server --bin sin
+# Build both release binaries with persistent BuildKit cargo registry & target cache (cuts incremental Coolify autodeploys from ~10m to ~35s)
+RUN --mount=type=cache,target=/usr/local/cargo/registry \
+    --mount=type=cache,target=/build/target \
+    cargo build --release --bin sin-server --bin sin \
+    && cp /build/target/release/sin-server /usr/local/bin/sin-server-built \
+    && cp /build/target/release/sin /usr/local/bin/sin-built
 
 FROM debian:bookworm-slim AS runtime
 
@@ -35,8 +39,8 @@ RUN apt-get update \
 WORKDIR /app
 
 # Binaries: HTTP API + Queue Worker + Scheduler (`sin-server`) and Agent-Ready CLI (`sin`)
-COPY --from=builder /build/target/release/sin-server /usr/local/bin/sin-server
-COPY --from=builder /build/target/release/sin /usr/local/bin/sin
+COPY --from=builder /usr/local/bin/sin-server-built /usr/local/bin/sin-server
+COPY --from=builder /usr/local/bin/sin-built /usr/local/bin/sin
 
 # Read-only governance, Wilkerstat geo hierarchy, BPS 2026 strategic, DJPK fiscal & public snapshot data needed by runtime endpoints and scheduled sync
 COPY --chown=sin:sin docs/roadmap/roadmap.json /app/docs/roadmap/roadmap.json

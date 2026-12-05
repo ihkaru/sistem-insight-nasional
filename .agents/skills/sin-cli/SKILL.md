@@ -65,15 +65,16 @@ sin ingest docs --json
 sin ingest dssd --json
 sin ingest youtube "https://www.youtube.com/live/qtN657kyp-s" --json
 
-# Cek `last_update` & status watermark seluruh sumber data (tanpa unduh berat!)
+# Cek kelengkapan semua tahun/periode & mekanisme `last_update` per sumber
+sin sources completeness
 sin sources status --json
 sin sources check --family all --json
 
-# Sinkronisasi hulu live inkremental (hanya menarik sumber yg `last_update`/`ETag`-nya berubah!)
-sin sync bps --scope strategic --from-year 2024 --json
-sin sync bps --scope 6104 --json
-sin sync djpk --year 2026 --json
-sin sync ckan --mode latest --json
+# Sinkronisasi hulu live inkremental (SEMUA tahun tersedia selama ada, skip yg `last_update` tidak berubah!)
+sin sync bps --scope strategic --all-years --json
+sin sync bps --scope 6104 --all-years --json
+sin sync djpk --all-years --json
+sin sync ckan --mode all --json
 ```
 Untuk panduan lengkap membangun/menjalankan ingestor lintas format (PDF, Excel, CSV, API, GeoJSON, SDMX) dari level desa hingga nasional, aktifkan juga skill **`data-ingestor`**.
 

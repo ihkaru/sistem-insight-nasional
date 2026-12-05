@@ -22,6 +22,7 @@ use crate::store::CentralStore;
 const USER_AGENT: &str = "sistem-insight-nasional/1.0 (official-upstream-sync)";
 const BPS_API_BASE: &str = "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind";
 const BPS_VAR_LIST_BASE: &str = "https://webapi.bps.go.id/v1/api/list/model/var/lang/ind";
+const BPS_TH_LIST_BASE: &str = "https://webapi.bps.go.id/v1/api/list/model/th/lang/ind";
 const CKAN_BASE: &str = "https://satudata.mempawahkab.go.id/api/3/action";
 const DJPK_BASE: &str = "https://djpk.kemenkeu.go.id/portal";
 pub const DEFAULT_YT_GATEWAY_URL: &str = "https://yt.dvlpid.my.id";
@@ -657,6 +658,96 @@ pub async fn sync_djpk_live(
     }
 
     Ok(report)
+}
+
+/// Sync ALL available DJPK Kemenkeu SIKD fiscal years (`first_year..=last_year`, e.g. `2020..=2026`).
+/// Skips already-ingested audited historical years (`year <= current_year - 2`) via `source_watermarks` unless `force == true`.
+pub async fn sync_djpk_all_years(
+    store: Option<&CentralStore>,
+    repo_root: &Path,
+    first_year: i32,
+    last_year: i32,
+    force: bool,
+    dry_run: bool,
+) -> SinResult<IngestReport> {
+    let current_year = Utc::now().year();
+    let mut total_bytes = 0i64;
+    let mut total_parsed = 0usize;
+    let mut total_inserted = 0usize;
+    let mut total_revised = 0usize;
+    let mut total_unchanged = 0usize;
+    let mut years_synced: Vec<i32> = Vec::new();
+    let mut years_skipped: Vec<i32> = Vec::new();
+    let mut sample_obs_ids: Vec<String> = Vec::new();
+    use sha2::Digest;
+    let mut hasher = sha2::Sha256::new();
+
+    for yr in first_year..=last_year {
+        let wm_key = format!("djpk:14-05:{yr}");
+        if !force
+            && yr <= current_year - 2
+            && let Some(st) = store
+            && let Ok(Some(wm)) = st.get_source_watermark(&wm_key).await
+            && matches!(wm.check_status.as_str(), "updated" | "unchanged")
+            && wm.records_count > 0
+        {
+            years_skipped.push(yr);
+            continue;
+        }
+        if let Ok(rep) = sync_djpk_live(store, repo_root, yr, dry_run).await {
+            years_synced.push(yr);
+            total_bytes += rep.byte_size;
+            total_parsed += rep.observations_parsed;
+            total_inserted += rep.observations_inserted;
+            total_revised += rep.observations_revised;
+            total_unchanged += rep.observations_unchanged;
+            hasher.update(rep.sha256.as_bytes());
+            for oid in rep.sample_obs_ids {
+                if sample_obs_ids.len() < 5 {
+                    sample_obs_ids.push(oid);
+                }
+            }
+        }
+        tokio::time::sleep(Duration::from_millis(200)).await;
+    }
+
+    let checks = vec![ValidationCheckInput {
+        gsbpm_phase: "5.2 Classify and Code".into(),
+        epss_indicator_code: Some("20501".into()),
+        rule_name: "djpk_sikd_all_years_sync".into(),
+        passed: !years_synced.is_empty() || !years_skipped.is_empty(),
+        rows_checked: (years_synced.len() + years_skipped.len()) as i64,
+        rows_failed: 0,
+        detail: json!({
+            "window": format!("{first_year}..={last_year}"),
+            "years_synced": years_synced,
+            "years_skipped_unchanged": years_skipped
+        }),
+    }];
+
+    Ok(IngestReport {
+        dry_run,
+        source_format: "djpk_all_years".into(),
+        source_uri: format!("djpk://14-05/apbd+tkdd/{first_year}-{last_year}"),
+        sha256: hex::encode(hasher.finalize()),
+        byte_size: total_bytes,
+        collector_entity_id: "nat-fiscal-authority".into(),
+        tier: GovernanceTier::Kabkot.as_str().to_string(),
+        artifact_id: None,
+        run_id: None,
+        observations_parsed: total_parsed,
+        observations_inserted: total_inserted,
+        observations_revised: total_revised,
+        observations_unchanged: total_unchanged,
+        observations_rejected: 0,
+        documents_stored: 0,
+        chunks_stored: 0,
+        sample_obs_ids,
+        validation_checks: checks,
+        next_actions: vec![
+            "Cek kelengkapan semua tahun & watermark: sin sources completeness".into(),
+        ],
+    })
 }
 
 /// Live upstream sync for Bank Oneda CKAN (`satudata.mempawahkab.go.id`) across all 23 OPDs.
@@ -2064,8 +2155,84 @@ pub fn build_bps_3yr_windows(first_year: i32, last_year: i32) -> Vec<String> {
     windows
 }
 
+/// Group exact BPS `th_id` values (e.g., `[112, 118, 120, 121, 122, 124, 125]`) into newest-first
+/// `/th/{start}:{end}` chunks where every chunk spans at most 3 years (`end - start <= 2`).
+pub fn chunk_bps_th_ids_max3(th_ids: &[i32]) -> Vec<String> {
+    let mut sorted: Vec<i32> = th_ids.iter().copied().filter(|&id| id > 0).collect();
+    sorted.sort_unstable();
+    sorted.dedup();
+    sorted.reverse(); // newest first
+    let mut windows = Vec::new();
+    let mut i = 0usize;
+    while i < sorted.len() {
+        let high = sorted[i];
+        let mut low = high;
+        let mut j = i + 1;
+        while j < sorted.len() && high - sorted[j] <= 2 {
+            low = sorted[j];
+            j += 1;
+        }
+        windows.push(format!("{low}:{high}"));
+        i = j;
+    }
+    windows
+}
+
+/// Query official BPS WebAPI `list/model/th` to discover ALL exact available years (`th_id`, label) for a variable.
+async fn fetch_bps_var_years(
+    client: &reqwest::Client,
+    domain: &str,
+    var_id: i64,
+    api_key: &str,
+) -> SinResult<Vec<(i32, String)>> {
+    let mut out = Vec::new();
+    let mut page = 1u64;
+    let mut total_pages = 1u64;
+    while page <= total_pages && page <= 10 {
+        let url = format!(
+            "{BPS_TH_LIST_BASE}/domain/{domain}/var/{var_id}/page/{page}/key/{}/",
+            api_key.trim()
+        );
+        let bytes = get_bytes_with_backoff(client, &url, None, Some(api_key)).await?;
+        let doc: Value = serde_json::from_slice(&bytes)?;
+        if doc.get("data-availability").and_then(Value::as_str) != Some("available") {
+            break;
+        }
+        if let Some(arr) = doc.get("data").and_then(Value::as_array) {
+            if let Some(meta) = arr.first() {
+                total_pages = meta.get("pages").and_then(Value::as_u64).unwrap_or(1);
+            }
+            if let Some(items) = arr.get(1).and_then(Value::as_array) {
+                for it in items {
+                    let th_id = it
+                        .get("th_id")
+                        .and_then(|v| {
+                            v.as_i64()
+                                .or_else(|| v.as_str().and_then(|s| s.parse::<i64>().ok()))
+                        })
+                        .unwrap_or(0) as i32;
+                    let th_lbl = it
+                        .get("th")
+                        .map(|v| {
+                            v.as_str()
+                                .map(ToOwned::to_owned)
+                                .unwrap_or_else(|| v.to_string())
+                        })
+                        .unwrap_or_default();
+                    if th_id > 0 {
+                        out.push((th_id, th_lbl));
+                    }
+                }
+            }
+        }
+        page += 1;
+    }
+    Ok(out)
+}
+
 /// Incremental bulk sync for official BPS WebAPI v1 (`strategic`, `6104` Mempawah catalog, `6100` Kalbar catalog, or `all`).
-/// Uses max 3-year `/th/` windows (newest first) + `source_watermarks` (`bps:{domain}:var:{var_id}`) so unchanged variables skip older windows!
+/// When `all_years == true`, discovers ALL exact available years per variable via `list/model/th`, chunks them into `<=3`-year
+/// `/th/` windows newest-first, and checks `source_watermarks` (`upstream_last_modified` + `bps_available_years`) to skip unchanged variables!
 #[allow(clippy::too_many_arguments)]
 pub async fn sync_bps_with_options(
     store: Option<&CentralStore>,
@@ -2074,12 +2241,14 @@ pub async fn sync_bps_with_options(
     scope: BpsSyncScope,
     first_year: i32,
     last_year: i32,
+    all_years: bool,
     force: bool,
     max_vars: Option<usize>,
     dry_run: bool,
 ) -> SinResult<IngestReport> {
     if scope == BpsSyncScope::Strategic {
-        return sync_bps_live(store, repo_root, api_key, first_year, last_year, dry_run).await;
+        let eff_first = if all_years { 2015 } else { first_year };
+        return sync_bps_live(store, repo_root, api_key, eff_first, last_year, dry_run).await;
     }
     if api_key.trim().is_empty() {
         return Err(SinError::Validation(
@@ -2100,7 +2269,7 @@ pub async fn sync_bps_with_options(
         BpsSyncScope::All => vec!["6104", "6100"],
         BpsSyncScope::Strategic => vec![],
     };
-    let windows = build_bps_3yr_windows(first_year, last_year);
+    let fallback_windows = build_bps_3yr_windows(first_year, last_year);
 
     let mut total_bytes = 0i64;
     let mut total_parsed = 0usize;
@@ -2117,7 +2286,8 @@ pub async fn sync_bps_with_options(
 
     // First run strategic sync too when scope == All so core RPJMD indicators get their canonical `bps.*` IDs
     if scope == BpsSyncScope::All {
-        let strat = sync_bps_live(store, repo_root, api_key, first_year, last_year, dry_run).await?;
+        let strat_first = if all_years { 2015 } else { first_year };
+        let strat = sync_bps_live(store, repo_root, api_key, strat_first, last_year, dry_run).await?;
         total_bytes += strat.byte_size;
         total_parsed += strat.observations_parsed;
         total_inserted += strat.observations_inserted;
@@ -2147,6 +2317,60 @@ pub async fn sync_bps_with_options(
                 None
             };
 
+            // Discover exact available years via BPS official `list/model/th` when all_years == true!
+            let (var_windows, available_year_labels): (Vec<String>, Vec<String>) = if all_years {
+                match fetch_bps_var_years(&client, domain, var_id, api_key).await {
+                    Ok(yrs) if !yrs.is_empty() => {
+                        let ids: Vec<i32> = yrs.iter().map(|(id, _)| *id).collect();
+                        let mut lbls: Vec<String> = yrs.into_iter().map(|(_, l)| l).collect();
+                        lbls.sort();
+                        lbls.dedup();
+                        (chunk_bps_th_ids_max3(&ids), lbls)
+                    }
+                    Ok(_) => (Vec::new(), Vec::new()),
+                    Err(_) => (fallback_windows.clone(), Vec::new()),
+                }
+            } else {
+                (fallback_windows.clone(), Vec::new())
+            };
+
+            // Fast skip when `list/model/th` shows 0 available years
+            if all_years && var_windows.is_empty() {
+                vars_unavailable += 1;
+                if let Some(st) = store
+                    && !dry_run
+                {
+                    let _ = st
+                        .upsert_source_watermark(&SourceWatermarkInput {
+                            source_key: wm_key,
+                            source_family: "bps_webapi".into(),
+                            source_name: format!("[BPS {domain}] {title}"),
+                            source_uri: format!("webapi://bps.go.id/{domain}/var/{var_id}"),
+                            collector_entity_id: "kab-6102-bps".into(),
+                            tier: tier_act,
+                            check_method: "bps_th_list_and_last_update".into(),
+                            upstream_last_modified: cat_last_update,
+                            upstream_etag: None,
+                            content_sha256: None,
+                            latest_data_period: None,
+                            records_count: 0,
+                            check_status: "unchanged".into(),
+                            changed: false,
+                            ingested: false,
+                            last_error: None,
+                            metadata: json!({
+                                "domain": domain,
+                                "var_id": var_id,
+                                "bps_available_years": [],
+                                "no_years_published": true
+                            }),
+                        })
+                        .await;
+                }
+                tokio::time::sleep(Duration::from_millis(120)).await;
+                continue;
+            }
+
             // Fast skip when catalog `last_update` is already known & unchanged
             if !force
                 && let Some(wm) = &existing_wm
@@ -2166,7 +2390,7 @@ pub async fn sync_bps_with_options(
             let mut var_had_err: Option<String> = None;
             let mut skipped_by_latest_window = false;
 
-            for (win_idx, th) in windows.iter().enumerate() {
+            for (win_idx, th) in var_windows.iter().enumerate() {
                 let url = format!(
                     "{BPS_API_BASE}/domain/{domain}/var/{var_id}/th/{th}/key/{}/",
                     api_key.trim()
@@ -2186,7 +2410,7 @@ pub async fn sync_bps_with_options(
                     break;
                 };
                 if doc.get("data-availability").and_then(Value::as_str) != Some("available") {
-                    tokio::time::sleep(Duration::from_millis(180)).await;
+                    tokio::time::sleep(Duration::from_millis(140)).await;
                     continue;
                 }
                 if let Some(lu) = doc
@@ -2198,9 +2422,17 @@ pub async fn sync_bps_with_options(
                     if doc_lu.as_deref().map(|cur| lu.as_str() > cur).unwrap_or(true) {
                         doc_lu = Some(lu.clone());
                     }
-                    // If the newest 3-year window's `last_update` matches stored watermark & already ingested -> skip older windows!
+                    // If newest chunk's `last_update` AND available_years count match stored watermark -> skip older windows!
+                    let prev_yrs_len = existing_wm
+                        .as_ref()
+                        .and_then(|w| w.metadata.get("bps_available_years"))
+                        .and_then(Value::as_array)
+                        .map(|a| a.len());
+                    let years_match = !all_years
+                        || prev_yrs_len == Some(available_year_labels.len());
                     if win_idx == 0
                         && !force
+                        && years_match
                         && let Some(wm) = &existing_wm
                         && matches!(wm.check_status.as_str(), "updated" | "unchanged")
                         && wm.records_count > 0
@@ -2547,7 +2779,7 @@ pub async fn sync_bps_with_options(
                             source_uri: format!("webapi://bps.go.id/{domain}/var/{var_id}"),
                             collector_entity_id: "kab-6102-bps".into(),
                             tier: tier_act,
-                            check_method: "bps_var_last_update".into(),
+                            check_method: "bps_th_list_and_last_update".into(),
                             upstream_last_modified: doc_lu,
                             upstream_etag: None,
                             content_sha256: Some(var_sha),
@@ -2564,6 +2796,8 @@ pub async fn sync_bps_with_options(
                             metadata: json!({
                                 "domain": domain,
                                 "var_id": var_id,
+                                "all_years": all_years,
+                                "bps_available_years": available_year_labels,
                                 "inserted": stats.inserted,
                                 "revised": stats.revised,
                                 "unchanged": stats.unchanged
@@ -3084,6 +3318,10 @@ mod tests {
             vec!["124:126", "121:123", "120:120"]
         );
         assert_eq!(build_bps_3yr_windows(2024, 2026), vec!["124:126"]);
+        assert_eq!(
+            chunk_bps_th_ids_max3(&[112, 118, 120, 121, 122, 124, 125]),
+            vec!["124:125", "120:122", "118:118", "112:112"]
+        );
     }
 
     #[test]

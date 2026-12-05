@@ -618,6 +618,45 @@ pub struct SourcesCheckReport {
     pub next_actions: Vec<String>,
 }
 
+/// Per-source-family completeness & last_update mechanism audit row (`sin sources completeness`).
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+pub struct SourceCompletenessFamilyRow {
+    pub source_family: String,
+    pub display_name: String,
+    pub expected_sources: i64,
+    pub tracked_sources: i64,
+    pub complete_sources: i64,
+    pub error_sources: i64,
+    pub pii_blocked_sources: i64,
+    pub coverage_pct: f64,
+    pub all_years_policy: String,
+    pub min_period: Option<String>,
+    pub max_period: Option<String>,
+    pub distinct_periods_count: i64,
+    pub periods_covered: Vec<String>,
+    pub observations_current: i64,
+    pub has_last_update_mechanism: bool,
+    pub last_update_mechanism: String,
+    pub sources_with_upstream_timestamp: i64,
+    pub latest_upstream_last_modified: Option<String>,
+    pub latest_checked_at: Option<String>,
+    pub latest_ingested_at: Option<String>,
+    pub missing_or_error_sample: Vec<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+pub struct SourcesCompletenessReport {
+    pub schema_version: String,
+    pub generated_at: String,
+    pub overall_completeness_pct: f64,
+    pub all_sources_have_last_update_check: bool,
+    pub total_observations_current: i64,
+    pub total_watermarks: i64,
+    pub distinct_periods_global: Vec<String>,
+    pub families: Vec<SourceCompletenessFamilyRow>,
+    pub next_actions: Vec<String>,
+}
+
 /// Deterministically normalize a JSON value with recursively sorted object keys
 /// so identical dimension sets always produce the exact same `series_key` hash.
 fn canonicalize_json(val: &Value) -> Value {

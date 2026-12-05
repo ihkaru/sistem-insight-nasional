@@ -7,7 +7,8 @@ use sin_core::ingest::{
 };
 use sin_core::sync::{
     BpsSyncScope, CkanSyncMode, DEFAULT_YT_GATEWAY_URL, YoutubeIngestRequest,
-    ingest_youtube_transcript, sync_bps_with_options, sync_ckan_with_options, sync_djpk_live,
+    ingest_youtube_transcript, sync_bps_with_options, sync_ckan_with_options, sync_djpk_all_years,
+    sync_djpk_live,
 };
 use sin_core::{ApiIngestRequest, FileIngestRequest, GovernanceTier, IngestReport, SourceFormat};
 
@@ -171,8 +172,21 @@ impl IngestSourceJob {
         }
     }
 
+    pub fn djpk_sync_all() -> Self {
+        Self {
+            kind: IngestKind::DjpkSync,
+            source: "all".to_string(),
+            format: Some(SourceFormat::ApiJson),
+            activity_id: "act-sync-djpk-all-years".to_string(),
+            activity_name: "Sinkronisasi Terjadwal SIKD DJPK Semua Tahun (2020-terkini)".to_string(),
+            collector_entity_id: "nat-fiscal-authority".to_string(),
+            tier: GovernanceTier::Kabkot,
+            ..Self::snapshot()
+        }
+    }
+
     pub fn bps_sync() -> Self {
-        Self::bps_sync_scope("strategic:2024:2026")
+        Self::bps_sync_scope("strategic:all")
     }
 
     pub fn bps_sync_scope(spec: &str) -> Self {
@@ -217,32 +231,43 @@ impl IngestSourceJob {
             IngestKind::BpsSync => {
                 let api_key = std::env::var("BPS_WEBAPI_KEY").unwrap_or_default();
                 let current_yr = chrono::Utc::now().year();
-                // Supports `2024:2026` OR `scope:from:to` (e.g., `6104:2020:2026`, `strategic:2024:2026`, `all:2020:2026`)
+                // Supports `6104:all`, `all:all`, `strategic:all`, `2024:2026`, or `scope:from:to`
                 let parts: Vec<&str> = self.source.split(':').collect();
-                let (scope, first_yr, last_yr) = if parts.len() >= 3 {
+                let (scope, first_yr, last_yr, all_years) = if parts.len() >= 3 {
+                    let is_all = parts.get(3).map(|s| *s == "all").unwrap_or(false);
                     (
                         BpsSyncScope::parse(parts[0]).unwrap_or(BpsSyncScope::Strategic),
-                        parts[1].parse::<i32>().unwrap_or(current_yr - 2),
+                        parts[1].parse::<i32>().unwrap_or(2015),
                         parts[2].parse::<i32>().unwrap_or(current_yr),
+                        is_all,
                     )
                 } else if parts.len() == 2 {
-                    if let (Ok(a), Ok(b)) = (parts[0].parse::<i32>(), parts[1].parse::<i32>()) {
-                        (BpsSyncScope::Strategic, a, b)
+                    if parts[1].eq_ignore_ascii_case("all") {
+                        (
+                            BpsSyncScope::parse(parts[0]).unwrap_or(BpsSyncScope::Strategic),
+                            2010,
+                            current_yr,
+                            true,
+                        )
+                    } else if let (Ok(a), Ok(b)) = (parts[0].parse::<i32>(), parts[1].parse::<i32>()) {
+                        (BpsSyncScope::Strategic, a, b, false)
                     } else {
                         (
                             BpsSyncScope::parse(parts[0]).unwrap_or(BpsSyncScope::Strategic),
-                            current_yr - 2,
+                            2015,
                             current_yr,
+                            true,
                         )
                     }
                 } else if !self.source.trim().is_empty() {
                     (
                         BpsSyncScope::parse(&self.source).unwrap_or(BpsSyncScope::Strategic),
-                        current_yr - 2,
+                        2010,
                         current_yr,
+                        true,
                     )
                 } else {
-                    (BpsSyncScope::Strategic, current_yr - 2, current_yr)
+                    (BpsSyncScope::Strategic, 2015, current_yr, true)
                 };
                 sync_bps_with_options(
                     store,
@@ -251,6 +276,7 @@ impl IngestSourceJob {
                     scope,
                     first_yr,
                     last_yr,
+                    all_years,
                     false,
                     None,
                     self.dry_run,
@@ -259,14 +285,21 @@ impl IngestSourceJob {
                 .map_err(map_sin_error)
             }
             IngestKind::DjpkSync => {
-                let year = self
-                    .source
-                    .trim()
-                    .parse::<i32>()
-                    .unwrap_or_else(|_| chrono::Utc::now().year());
-                sync_djpk_live(store, &runtime.repo_root, year, self.dry_run)
-                    .await
-                    .map_err(map_sin_error)
+                let cur_yr = chrono::Utc::now().year();
+                if self.source.trim().eq_ignore_ascii_case("all") {
+                    sync_djpk_all_years(store, &runtime.repo_root, 2020, cur_yr, false, self.dry_run)
+                        .await
+                        .map_err(map_sin_error)
+                } else {
+                    let year = self
+                        .source
+                        .trim()
+                        .parse::<i32>()
+                        .unwrap_or(cur_yr);
+                    sync_djpk_live(store, &runtime.repo_root, year, self.dry_run)
+                        .await
+                        .map_err(map_sin_error)
+                }
             }
             IngestKind::CkanSync => {
                 let mode = if self.source.starts_with("ckan://") || self.source.trim().is_empty() {

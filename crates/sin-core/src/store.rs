@@ -15,9 +15,10 @@ use crate::models::{
     ExpertContextRecord, GeoUnitInput, GeoUnitRecord, GovernanceTier, GraphQueryResult,
     IngestionRunRecord, KnowledgeDocumentInput, KnowledgeDocumentRecord, ObservationInput,
     ObservationRecord, ProvenanceTrace, QualityReport, QueryFilter, QueryResult, RawArtifactRecord,
-    SearchHit, SearchResult, SourceFamilySummary, SourceFormat, SourceWatermarkInput,
-    SourceWatermarkRecord, SourcesFreshnessReport, StatisticalActivityInput, ValidationCheckInput,
-    ValidationCheckRecord, assert_no_bnba_or_secret, canonical_series_key,
+    SearchHit, SearchResult, SourceCompletenessFamilyRow, SourceFamilySummary, SourceFormat,
+    SourceWatermarkInput, SourceWatermarkRecord, SourcesCompletenessReport, SourcesFreshnessReport,
+    StatisticalActivityInput, ValidationCheckInput, ValidationCheckRecord,
+    assert_no_bnba_or_secret, canonical_series_key,
 };
 
 /// Unified Multi-Model PostgreSQL 16 v2 persistence layer:
@@ -2530,6 +2531,303 @@ impl CentralStore {
             total_sources,
             families,
             sources,
+            next_actions,
+        })
+    }
+
+    /// Comprehensive per-source completeness & `last_update` mechanism audit across all upstream data families:
+    /// checks whether ALL available years/periods are pulled and whether every source family has an active `last_update` check.
+    pub async fn sources_completeness_report(
+        &self,
+        repo_root: &Path,
+    ) -> SinResult<SourcesCompletenessReport> {
+        let now_year = chrono::Datelike::year(&Utc::now());
+        let generated_at = Utc::now().to_rfc3339();
+
+        // Read deterministic expected catalog sizes from canonical repo files (with clean fallbacks)
+        let bps_6104_expected: i64 = std::fs::read_to_string(
+            repo_root.join("docs/references/05-standar-teknis-interoperabilitas/webapi-bps-katalog-6104.json"),
+        )
+        .ok()
+        .and_then(|s| serde_json::from_str::<Value>(&s).ok())
+        .and_then(|v| v.pointer("/counts/var").and_then(Value::as_i64))
+        .unwrap_or(434);
+        let ckan_datasets_expected: i64 = std::fs::read_to_string(
+            repo_root.join("docs/references/03-kabupaten-kota/61.02-mempawah/opd-dinas/profil-skema-bank-oneda-23-opd-mempawah.json"),
+        )
+        .ok()
+        .and_then(|s| serde_json::from_str::<Value>(&s).ok())
+        .and_then(|v| v.pointer("/totals/datasets_covered").and_then(Value::as_i64))
+        .unwrap_or(426);
+        let djpk_years_expected: i64 = (now_year - 2020 + 1).max(1) as i64;
+
+        let total_observations_current: i64 = sqlx::query_scalar(
+            "SELECT COUNT(*) FROM observations WHERE is_current = TRUE",
+        )
+        .fetch_one(&self.pool)
+        .await?;
+        let total_watermarks: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM source_watermarks")
+            .fetch_one(&self.pool)
+            .await?;
+
+        let distinct_periods_global: Vec<String> = sqlx::query_scalar(
+            "SELECT DISTINCT substring(time_period FROM '^(19|20)[0-9]{2}') AS yr
+             FROM observations
+             WHERE is_current = TRUE AND time_period ~ '^(19|20)[0-9]{2}'
+             ORDER BY yr ASC",
+        )
+        .fetch_all(&self.pool)
+        .await?;
+
+        struct FamilySpec<'a> {
+            family: &'a str,
+            display: &'a str,
+            expected: i64,
+            all_years_policy: &'a str,
+            mechanism: &'a str,
+            obs_prefix_sql: &'a str,
+        }
+        let specs: &[FamilySpec<'_>] = &[
+            FamilySpec {
+                family: "bps_webapi",
+                display: "BPS WebAPI v1 (Strategis + Katalog Penuh 6104)",
+                expected: bps_6104_expected + 1,
+                all_years_policy: "Semua tahun tersedia per variabel via BPS list/model/th (chunk <=3 thn)",
+                mechanism: "bps_th_list_and_last_update",
+                obs_prefix_sql: "indicator_id LIKE 'bps.%'",
+            },
+            FamilySpec {
+                family: "ckan_bank_oneda",
+                display: "Bank Oneda CKAN Mempawah (426 Dataset / 23 OPD)",
+                expected: ckan_datasets_expected,
+                all_years_policy: "Semua tahun unik per dataset (mode=all, dedup CSV/XLSX, blokir PII EA-02)",
+                mechanism: "ckan_created_etag_sha256",
+                obs_prefix_sql: "indicator_id LIKE 'ckan.%'",
+            },
+            FamilySpec {
+                family: "dssd_sipd",
+                display: "SIPD-RI e-Walidata DSSD Mempawah (6102)",
+                expected: 1,
+                all_years_policy: "Semua tahun terisi pada 3.087 indikator lintas 50 urusan (2017–2026)",
+                mechanism: "dssd_max_lastupdate_sha256",
+                obs_prefix_sql: "indicator_id LIKE 'dssd.%'",
+            },
+            FamilySpec {
+                family: "djpk_apbd",
+                display: "SIKD DJPK Kemenkeu APBD & TKDD Mempawah (14/05)",
+                expected: djpk_years_expected,
+                all_years_policy: "Semua tahun anggaran tersedia (2020–tahun berjalan)",
+                mechanism: "http_head_etag_last_modified_sha256",
+                obs_prefix_sql: "indicator_id LIKE 'djpk.%'",
+            },
+            FamilySpec {
+                family: "repo_snapshot",
+                display: "Snapshot Strategis & Wilkerstat 67 Desa / 9 Kecamatan",
+                expected: 1,
+                all_years_policy: "Seluruh seri terverifikasi (2020–2026) + 67 desa & 9 kec",
+                mechanism: "file_sha256",
+                obs_prefix_sql: "indicator_id LIKE 'wilkerstat.%' OR indicator_id LIKE 'desa.%' OR indicator_id LIKE 'kecamatan.%'",
+            },
+            FamilySpec {
+                family: "repo_docs",
+                display: "Dokumen Regulasi, EPSS, & Transkrip Video (FTS GIN)",
+                expected: 1,
+                all_years_policy: "Seluruh 22 dokumen inti & transkrip berindeks tsvector",
+                mechanism: "manifest_sha256",
+                obs_prefix_sql: "indicator_id LIKE 'reg.%' OR indicator_id LIKE 'qw.%' OR indicator_id LIKE 'doc.%' OR indicator_id LIKE 'video.%'",
+            },
+        ];
+
+        let mut families: Vec<SourceCompletenessFamilyRow> = Vec::with_capacity(specs.len());
+        let mut weighted_sum = 0.0f64;
+        let mut all_have_mechanism = true;
+
+        for sp in specs {
+            let wm_row = sqlx::query(
+                "SELECT COUNT(*) AS tracked,
+                        COUNT(*) FILTER (WHERE check_status IN ('updated', 'unchanged')) AS complete,
+                        COUNT(*) FILTER (WHERE check_status = 'error') AS err_cnt,
+                        COUNT(*) FILTER (WHERE check_status = 'skipped_pii') AS pii_cnt,
+                        COUNT(*) FILTER (WHERE upstream_last_modified IS NOT NULL AND trim(upstream_last_modified) <> '') AS with_ts,
+                        MAX(upstream_last_modified) AS max_up,
+                        MAX(last_checked_at) AS max_chk,
+                        MAX(last_ingested_at) AS max_ing
+                 FROM source_watermarks
+                 WHERE source_family = $1",
+            )
+            .bind(sp.family)
+            .fetch_one(&self.pool)
+            .await?;
+
+            let tracked: i64 = wm_row.try_get("tracked")?;
+            let complete: i64 = wm_row.try_get("complete")?;
+            let err_cnt: i64 = wm_row.try_get("err_cnt")?;
+            let pii_cnt: i64 = wm_row.try_get("pii_cnt")?;
+            let with_ts: i64 = wm_row.try_get("with_ts")?;
+            let max_up: Option<String> = wm_row.try_get("max_up")?;
+            let max_chk: Option<String> = wm_row.try_get("max_chk")?;
+            let max_ing: Option<String> = wm_row.try_get("max_ing")?;
+
+            // For CKAN (where mode=all stores multiple year resources per dataset), count distinct datasets completed!
+            let effective_complete: i64 = if sp.family == "ckan_bank_oneda" {
+                sqlx::query_scalar(
+                    "SELECT COUNT(DISTINCT COALESCE(metadata->>'dataset_slug', source_key))
+                     FROM source_watermarks
+                     WHERE source_family = 'ckan_bank_oneda'
+                       AND source_key LIKE 'ckan:mempawah:res:%'
+                       AND check_status IN ('updated', 'unchanged')",
+                )
+                .fetch_one(&self.pool)
+                .await?
+            } else {
+                complete
+            };
+
+            let cov_pct = if sp.expected > 0 {
+                ((effective_complete as f64 / sp.expected as f64).min(1.0) * 1000.0).round() / 10.0
+            } else {
+                100.0
+            };
+            weighted_sum += cov_pct;
+
+            let obs_sql = format!(
+                "SELECT COUNT(*) FROM observations WHERE is_current = TRUE AND ({})",
+                sp.obs_prefix_sql
+            );
+            let obs_count: i64 = sqlx::query_scalar(&obs_sql).fetch_one(&self.pool).await?;
+
+            let per_sql = format!(
+                "SELECT DISTINCT substring(time_period FROM '^(19|20)[0-9]{{2}}') AS yr
+                 FROM observations
+                 WHERE is_current = TRUE AND ({}) AND time_period ~ '^(19|20)[0-9]{{2}}'
+                 ORDER BY yr ASC",
+                sp.obs_prefix_sql
+            );
+            let periods: Vec<String> = sqlx::query_scalar(&per_sql).fetch_all(&self.pool).await?;
+            let min_period = periods.first().cloned();
+            let max_period = periods.last().cloned();
+
+            let err_sample: Vec<String> = sqlx::query_scalar(
+                "SELECT source_key FROM source_watermarks
+                 WHERE source_family = $1 AND check_status = 'error'
+                 ORDER BY source_key ASC LIMIT 10",
+            )
+            .bind(sp.family)
+            .fetch_all(&self.pool)
+            .await?;
+
+            let has_mech = tracked > 0 && max_chk.is_some();
+            if !has_mech {
+                all_have_mechanism = false;
+            }
+
+            families.push(SourceCompletenessFamilyRow {
+                source_family: sp.family.to_string(),
+                display_name: sp.display.to_string(),
+                expected_sources: sp.expected,
+                tracked_sources: tracked,
+                complete_sources: effective_complete,
+                error_sources: err_cnt,
+                pii_blocked_sources: pii_cnt,
+                coverage_pct: cov_pct,
+                all_years_policy: sp.all_years_policy.to_string(),
+                min_period,
+                max_period,
+                distinct_periods_count: periods.len() as i64,
+                periods_covered: periods,
+                observations_current: obs_count,
+                has_last_update_mechanism: has_mech,
+                last_update_mechanism: sp.mechanism.to_string(),
+                sources_with_upstream_timestamp: with_ts,
+                latest_upstream_last_modified: max_up,
+                latest_checked_at: max_chk,
+                latest_ingested_at: max_ing,
+                missing_or_error_sample: err_sample,
+            });
+        }
+
+        // Also include youtube_gateway if any video transcripts have been ingested
+        let yt_cnt: i64 = sqlx::query_scalar(
+            "SELECT COUNT(*) FROM source_watermarks WHERE source_family = 'youtube_gateway'",
+        )
+        .fetch_one(&self.pool)
+        .await?;
+        if yt_cnt > 0 {
+            let yt_row = sqlx::query(
+                "SELECT COUNT(*) FILTER (WHERE check_status IN ('updated','unchanged')) AS complete,
+                        COUNT(*) FILTER (WHERE check_status = 'error') AS err_cnt,
+                        MAX(upstream_last_modified) AS max_up,
+                        MAX(last_checked_at) AS max_chk,
+                        MAX(last_ingested_at) AS max_ing
+                 FROM source_watermarks WHERE source_family = 'youtube_gateway'",
+            )
+            .fetch_one(&self.pool)
+            .await?;
+            families.push(SourceCompletenessFamilyRow {
+                source_family: "youtube_gateway".into(),
+                display_name: "Gateway Transkrip YouTube Resmi (yt-api-gateway)".into(),
+                expected_sources: yt_cnt,
+                tracked_sources: yt_cnt,
+                complete_sources: yt_row.try_get("complete")?,
+                error_sources: yt_row.try_get("err_cnt")?,
+                pii_blocked_sources: 0,
+                coverage_pct: 100.0,
+                all_years_policy: "Seluruh video rapat DPR & bimtek terverifikasi".into(),
+                min_period: None,
+                max_period: None,
+                distinct_periods_count: 0,
+                periods_covered: Vec::new(),
+                observations_current: 0,
+                has_last_update_mechanism: true,
+                last_update_mechanism: "yt_gateway_sha256".into(),
+                sources_with_upstream_timestamp: yt_cnt,
+                latest_upstream_last_modified: yt_row.try_get("max_up")?,
+                latest_checked_at: yt_row.try_get("max_chk")?,
+                latest_ingested_at: yt_row.try_get("max_ing")?,
+                missing_or_error_sample: Vec::new(),
+            });
+        }
+
+        let overall_completeness_pct =
+            ((weighted_sum / specs.len() as f64) * 10.0).round() / 10.0;
+        let mut next_actions = Vec::new();
+        for f in &families {
+            if f.coverage_pct < 99.0 || f.error_sources > 0 {
+                match f.source_family.as_str() {
+                    "bps_webapi" => next_actions.push(format!(
+                        "Tuntaskan BPS 6104 semua tahun ({:.1}%, err={}): sin sync bps --scope 6104 --all-years",
+                        f.coverage_pct, f.error_sources
+                    )),
+                    "ckan_bank_oneda" => next_actions.push(format!(
+                        "Tuntaskan Bank Oneda CKAN semua tahun ({:.1}%, err={}): sin sync ckan --mode all",
+                        f.coverage_pct, f.error_sources
+                    )),
+                    "djpk_apbd" => next_actions.push(format!(
+                        "Tuntaskan DJPK semua TA 2020–{} ({:.1}%): sin sync djpk --all-years",
+                        now_year, f.coverage_pct
+                    )),
+                    "dssd_sipd" => next_actions.push("Jalankan bulk ingest DSSD: sin ingest dssd".into()),
+                    "repo_docs" => next_actions.push("Indeks seluruh 22 dokumen inti: sin ingest docs".into()),
+                    "repo_snapshot" => next_actions.push("Muat snapshot inti: sin ingest snapshot".into()),
+                    _ => {}
+                }
+            }
+        }
+        if next_actions.is_empty() {
+            next_actions.push(
+                "Seluruh keluarga sumber data mencapai kelengkapan penuh & memiliki mekanisme cek last_update aktif. Jalankan `sin sources check --family all` secara berkala.".into(),
+            );
+        }
+
+        Ok(SourcesCompletenessReport {
+            schema_version: "1.0.0".into(),
+            generated_at,
+            overall_completeness_pct,
+            all_sources_have_last_update_check: all_have_mechanism,
+            total_observations_current,
+            total_watermarks,
+            distinct_periods_global,
+            families,
             next_actions,
         })
     }

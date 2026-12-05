@@ -15,14 +15,15 @@ use sin_core::ingest::{
 use sin_core::sync::{
     BpsSyncScope, CkanSyncMode, DEFAULT_YT_GATEWAY_URL, YoutubeIngestRequest,
     check_sources_last_update, ingest_youtube_transcript, sync_bps_with_options,
-    sync_ckan_with_options, sync_djpk_live,
+    sync_ckan_with_options, sync_djpk_all_years, sync_djpk_live,
 };
 use sin_core::{
     ApiIngestRequest, CentralStore, DbHealthReport, DbSanityReport, DbTablesPreviewReport,
     DiversityFocus, DiversityReport, EXIT_OK, EntityLinkInput, ExecutorFilter, FileIngestRequest,
     GeoUnitRecord, GovernanceTier, GraphQueryResult, IngestReport, ProvenanceTrace, QualityReport,
     QueryFilter, QueryResult, SearchResult, SinError, SinResult, SourceFormat, SourcesCheckReport,
-    SourcesFreshnessReport, TodoQuery, TodoReport, analyze_data_diversity, mask_items, query_todos,
+    SourcesCompletenessReport, SourcesFreshnessReport, TodoQuery, TodoReport,
+    analyze_data_diversity, mask_items, query_todos,
 };
 
 use crate::config::{
@@ -227,6 +228,8 @@ enum SourcesCommands {
         #[arg(long, default_value = "all")]
         family: String,
     },
+    /// Audit kelengkapan semua tahun/periode per sumber data + verifikasi mekanisme cek `last_update` di setiap sumber.
+    Completeness,
 }
 
 #[derive(Subcommand)]
@@ -441,15 +444,18 @@ enum IngestCommands {
 
 #[derive(Subcommand)]
 enum SyncCommands {
-    /// Tarik indikator WebAPI BPS (`strategic` | `6104` | `6100` | `all`) dengan cek `last_update` inkremental (butuh env `BPS_WEBAPI_KEY`).
+    /// Tarik indikator WebAPI BPS (`strategic` | `6104` | `6100` | `all`) — dukung `--all-years` (temukan semua tahun tersedia lewat `list/model/th`) + cek `last_update`.
     Bps {
         /// Cakupan sinkronisasi: strategic | 6104 | 6100 | all
         #[arg(long, default_value = "strategic")]
         scope: String,
-        #[arg(long, default_value_t = 2024)]
+        #[arg(long, default_value_t = 2020)]
         from_year: i32,
         #[arg(long)]
         to_year: Option<i32>,
+        /// Tarik seluruh tahun/periode tersedia tiap variabel lewat endpoint resmi BPS `list/model/th`.
+        #[arg(long)]
+        all_years: bool,
         /// Abaikan cache watermark `last_update` dan tarik ulang seluruh variabel pada scope terpilih.
         #[arg(long)]
         force: bool,
@@ -461,19 +467,24 @@ enum SyncCommands {
         #[arg(long)]
         async_job: bool,
     },
-    /// Tarik realisasi APBD & TKDD Kabupaten Mempawah (`14/05`) langsung dari SIKD DJPK Kemenkeu.
+    /// Tarik realisasi APBD & TKDD Kabupaten Mempawah (`14/05`) langsung dari SIKD DJPK Kemenkeu (satu tahun atau `--all-years` 2020–terkini).
     Djpk {
         #[arg(long)]
         year: Option<i32>,
+        /// Tarik semua tahun anggaran tersedia (2020..=tahun berjalan) secara inkremental berdasar watermark.
+        #[arg(long)]
+        all_years: bool,
+        #[arg(long)]
+        force: bool,
         #[arg(long)]
         dry_run: bool,
         #[arg(long)]
         async_job: bool,
     },
-    /// Sinkronisasi CKAN Bank Oneda Mempawah (23 OPD / 426 dataset) dengan cek `last_modified`/`ETag` & blokir PII EA-02.
+    /// Sinkronisasi CKAN Bank Oneda Mempawah (23 OPD / 426 dataset) dengan cek `created`/`ETag` & blokir PII EA-02 (default `all` = semua tahun unik per dataset).
     Ckan {
         /// Mode: metadata | priority | latest | all
-        #[arg(long, default_value = "latest")]
+        #[arg(long, default_value = "all")]
         mode: String,
         /// Abaikan cache watermark `last_modified` dan unduh ulang resource.
         #[arg(long)]
@@ -852,22 +863,33 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                         scope,
                         from_year,
                         to_year,
+                        all_years,
                         dry_run,
                         async_job,
                         ..
                     } => json!({
                         "kind": "bps_sync",
-                        "source": format!("{scope}:{from_year}:{}", to_year.unwrap_or(current_year)),
+                        "source": if all_years {
+                            format!("{scope}:all")
+                        } else {
+                            format!("{scope}:{from_year}:{}", to_year.unwrap_or(current_year))
+                        },
                         "dry_run": dry_run,
                         "async_mode": async_job,
                     }),
                     SyncCommands::Djpk {
                         year,
+                        all_years,
                         dry_run,
                         async_job,
+                        ..
                     } => json!({
                         "kind": "djpk_sync",
-                        "source": year.unwrap_or(current_year).to_string(),
+                        "source": if all_years {
+                            "all".to_string()
+                        } else {
+                            year.unwrap_or(current_year).to_string()
+                        },
                         "dry_run": dry_run,
                         "async_mode": async_job,
                     }),
@@ -910,6 +932,7 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                     scope,
                     from_year,
                     to_year,
+                    all_years,
                     force,
                     max_vars,
                     dry_run,
@@ -917,6 +940,7 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                 } => {
                     let api_key = std::env::var("BPS_WEBAPI_KEY").unwrap_or_default();
                     let parsed_scope = BpsSyncScope::parse(&scope)?;
+                    let eff_all_years = all_years || parsed_scope != BpsSyncScope::Strategic;
                     sync_bps_with_options(
                         store.as_ref(),
                         &repo_root,
@@ -924,20 +948,39 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                         parsed_scope,
                         from_year,
                         to_year.unwrap_or(current_year),
+                        eff_all_years,
                         force,
                         max_vars,
                         dry_run,
                     )
                     .await?
                 }
-                SyncCommands::Djpk { year, dry_run, .. } => {
-                    sync_djpk_live(
-                        store.as_ref(),
-                        &repo_root,
-                        year.unwrap_or(current_year),
-                        dry_run,
-                    )
-                    .await?
+                SyncCommands::Djpk {
+                    year,
+                    all_years,
+                    force,
+                    dry_run,
+                    ..
+                } => {
+                    if all_years {
+                        sync_djpk_all_years(
+                            store.as_ref(),
+                            &repo_root,
+                            2020,
+                            current_year,
+                            force,
+                            dry_run,
+                        )
+                        .await?
+                    } else {
+                        sync_djpk_live(
+                            store.as_ref(),
+                            &repo_root,
+                            year.unwrap_or(current_year),
+                            dry_run,
+                        )
+                        .await?
+                    }
                 }
                 SyncCommands::Ckan {
                     mode,
@@ -994,6 +1037,15 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                     .await?
                 };
                 emit_output(&report, json_mode, print_sources_check_human)?;
+            }
+            SourcesCommands::Completeness => {
+                let report = if let Some(client) = &remote {
+                    client.sources_completeness().await?
+                } else {
+                    let store = CentralStore::connect(&eff.raw_database_url).await?;
+                    store.sources_completeness_report(&repo_root).await?
+                };
+                emit_output(&report, json_mode, print_sources_completeness_human)?;
             }
         },
 
@@ -1274,6 +1326,9 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                     serde_json::to_value(schema_for!(SourcesFreshnessReport))?
                 }
                 "sources-check" => serde_json::to_value(schema_for!(SourcesCheckReport))?,
+                "sources-completeness" => {
+                    serde_json::to_value(schema_for!(SourcesCompletenessReport))?
+                }
                 "search" => serde_json::to_value(schema_for!(SearchResult))?,
                 "graph" => serde_json::to_value(schema_for!(GraphQueryResult))?,
                 "geo" => serde_json::to_value(schema_for!(GeoUnitRecord))?,
@@ -1886,6 +1941,59 @@ fn print_sources_check_human(rep: &SourcesCheckReport) {
     if !rep.next_actions.is_empty() {
         println!();
         println!("  Langkah Berikutnya:");
+        for a in &rep.next_actions {
+            println!("    - {a}");
+        }
+    }
+}
+
+fn print_sources_completeness_human(rep: &SourcesCompletenessReport) {
+    println!(
+        "=== AUDIT KELENGKAPAN SEMUA TAHUN & MEKANISME LAST_UPDATE ({:.1}%) ===",
+        rep.overall_completeness_pct
+    );
+    println!(
+        "  Observasi aktif : {} | Total watermark: {} | Semua sumber punya cek last_update: {}",
+        rep.total_observations_current,
+        rep.total_watermarks,
+        rep.all_sources_have_last_update_check
+    );
+    if !rep.distinct_periods_global.is_empty() {
+        println!(
+            "  Rentang tahun   : {}..{} ({} tahun unik: {})",
+            rep.distinct_periods_global.first().map(String::as_str).unwrap_or("-"),
+            rep.distinct_periods_global.last().map(String::as_str).unwrap_or("-"),
+            rep.distinct_periods_global.len(),
+            rep.distinct_periods_global.join(", ")
+        );
+    }
+    println!();
+    for f in &rep.families {
+        let lu_badge = if f.has_last_update_mechanism { "OK" } else { "MISSING" };
+        println!(
+            "  [{:<7}] {:<16} | {:>5.1}% ({}/{}) | thn={}..{} ({} thn) | obs={:>6} | err={} | pii_blk={}",
+            lu_badge,
+            f.source_family,
+            f.coverage_pct,
+            f.complete_sources,
+            f.expected_sources,
+            f.min_period.as_deref().unwrap_or("-"),
+            f.max_period.as_deref().unwrap_or("-"),
+            f.distinct_periods_count,
+            f.observations_current,
+            f.error_sources,
+            f.pii_blocked_sources
+        );
+        println!(
+            "           Kebijakan : {} | Mekanisme last_update: {} (upstream_max={})",
+            f.all_years_policy,
+            f.last_update_mechanism,
+            f.latest_upstream_last_modified.as_deref().unwrap_or("-")
+        );
+    }
+    if !rep.next_actions.is_empty() {
+        println!();
+        println!("  Rekomendasi Aksi:");
         for a in &rep.next_actions {
             println!("    - {a}");
         }

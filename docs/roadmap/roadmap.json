@@ -1641,11 +1641,11 @@
         "P7"
       ],
       "gate": null,
-      "title": "Mekanisme Cek last_update Lintas Sumber (source_watermarks) & Bulk Ingestion Penuh Hulu (DSSD 6102, Bank Oneda 426 Dataset, & WebAPI BPS)",
-      "description": "Mekanisme Cek `last_update` Lintas Sumber (`source_watermarks`) & Bulk Ingestion Penuh Hulu (DSSD `6102`, Bank Oneda `426` Dataset/23 OPD, & WebAPI BPS `6104`/`6100`): Tambahkan tabel #16 `source_watermarks`, CLI `sin sources status|check`, API `GET /api/v1/sources/freshness` & `POST /api/v1/sources/check`, bulk ingest `sin ingest dssd` (`3.087` indikator terisi / `14.309` sel tahunan lintas `50` urusan), sinkronisasi baris inkremental `sin sync ckan --mode latest|all` (deteksi magic-byte CSV/XLSX/XLS, auto-unpivot tahun, blokir otomatis PII/BNBA `EA-02` -> `skipped_pii`, cek `last_modified`/`ETag`), sinkronisasi inkremental `sin sync bps --scope strategic|6104|6100|all` (cek `last_update` per variabel), scheduler inkremental otomatis, serta verifikasi `15/15` sanity check `NO DUMMY` di PostgreSQL 16 persisten Coolify.",
+      "title": "Mekanisme Cek last_update Lintas Sumber (source_watermarks), Audit Kelengkapan Semua Tahun (sin sources completeness), & Bulk Ingestion Penuh Hulu",
+      "description": "Mekanisme Cek `last_update` Lintas Sumber (`source_watermarks`), Audit Kelengkapan Semua Tahun (`sin sources completeness`), & Bulk Ingestion Penuh Hulu (DSSD `6102`, Bank Oneda `426` Dataset/23 OPD, WebAPI BPS `6104`/`6100`, & DJPK): Tambahkan tabel #16 `source_watermarks`, CLI `sin sources status|check|completeness`, API `/api/v1/sources/{freshness,completeness,check}`, bulk ingest `sin ingest dssd` (`3.087` indikator / `14.309` sel), sinkronisasi semua tahun tersedia (`sin sync ckan --mode all`, `sin sync bps --scope 6104 --all-years` via `list/model/th`, `sin sync djpk --all-years`), scheduler inkremental otomatis, serta `15/15` sanity check `NO DUMMY` di PostgreSQL 16 persisten Coolify.",
       "next_actions": [
-        "Jalankan `sin ingest snapshot`, `sin ingest docs`, `sin ingest dssd`, `sin sync ckan --mode latest`, dan `sin sync bps --scope 6104` ke PostgreSQL Coolify ThinkStation",
-        "Verifikasi `sin sources status`, `sin sources check`, dan `sin db sanity --strict` (15/15 lulus sempurna, NO DUMMY)"
+        "Jalankan `sin ingest snapshot`, `sin ingest docs`, `sin ingest dssd`, `sin sync djpk --all-years`, `sin sync ckan --mode all`, dan `sin sync bps --scope 6104 --all-years` ke PostgreSQL Coolify ThinkStation",
+        "Verifikasi `sin sources completeness`, `sin sources check --family all`, dan `sin db sanity --strict` (15/15 lulus sempurna, NO DUMMY)"
       ]
     },
     {

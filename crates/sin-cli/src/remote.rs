@@ -5,7 +5,7 @@ use sin_core::{
     DbHealthReport, DbSanityReport, DbTablesPreviewReport, DiversityFocus, DiversityReport,
     EntityLinkInput, EntityLinkRecord, GeoUnitRecord, GovernanceTier, GraphQueryResult,
     ProvenanceTrace, QualityReport, QueryFilter, QueryResult, SearchResult, SinError, SinResult,
-    SourcesCheckReport, SourcesFreshnessReport, TodoQuery, TodoReport,
+    SourcesCheckReport, SourcesCompletenessReport, SourcesFreshnessReport, TodoQuery, TodoReport,
 };
 
 /// Lightweight HTTP+JSON client allowing `sin` CLI to operate seamlessly against a remote `sin-server`
@@ -276,6 +276,11 @@ impl RemoteClient {
         let url = format!("{}/api/v1/sources/check", self.base_url);
         let params = vec![("family", family.to_string())];
         self.send_json(self.http.post(&url).query(&params)).await
+    }
+
+    pub async fn sources_completeness(&self) -> SinResult<SourcesCompletenessReport> {
+        let url = format!("{}/api/v1/sources/completeness", self.base_url);
+        self.send_json(self.http.get(&url)).await
     }
 
     pub async fn ping(&self) -> SinResult<Value> {

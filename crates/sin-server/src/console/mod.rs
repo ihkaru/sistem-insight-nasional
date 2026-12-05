@@ -31,21 +31,20 @@ fn schedule(schedule: &mut Schedule) {
         .on_queue("ingest")
         .daily_at("01:30");
 
-    // 4. Daily incremental Bank Oneda CKAN 426-dataset / 23-OPD row sync (02:15 UTC = 09:15 WIB; skips unchanged via source_watermarks!)
+    // 4. Daily incremental Bank Oneda CKAN 426-dataset / 23-OPD ALL-years row sync (02:15 UTC = 09:15 WIB; skips unchanged via source_watermarks!)
     schedule
-        .job(IngestSourceJob::ckan_sync_mode("latest"))
+        .job(IngestSourceJob::ckan_sync_mode("all"))
         .on_queue("ingest")
         .daily_at("02:15");
 
-    // 5. Weekly live DJPK Kemenkeu SIKD APBD & TKDD sync for current fiscal year (Mondays 03:30 UTC = 10:30 WIB)
-    let current_year = chrono::Utc::now().year();
+    // 5. Weekly live DJPK Kemenkeu SIKD ALL-years APBD & TKDD sync (Mondays 03:30 UTC = 10:30 WIB; skips unchanged audited years!)
     schedule
-        .job(IngestSourceJob::djpk_sync(current_year))
+        .job(IngestSourceJob::djpk_sync_all())
         .on_queue("ingest")
         .cron("30 3 * * 1");
 
-    // 6. Weekly live BPS WebAPI 6100/6104 strategic sync (Tuesdays 04:45 UTC = 11:45 WIB)
-    // 7. Weekly incremental BPS 6104 full catalog sync (Sundays 05:30 UTC = 12:30 WIB; skips unchanged via bps last_update!)
+    // 6. Weekly live BPS WebAPI 6100/6104 strategic ALL-years sync (Tuesdays 04:45 UTC = 11:45 WIB)
+    // 7. Weekly incremental BPS 6104 full catalog ALL-years sync via list/model/th (Sundays 05:30 UTC = 12:30 WIB; skips unchanged via last_update!)
     if std::env::var("BPS_WEBAPI_KEY")
         .map(|k| !k.trim().is_empty())
         .unwrap_or(false)
@@ -55,7 +54,7 @@ fn schedule(schedule: &mut Schedule) {
             .on_queue("ingest")
             .cron("45 4 * * 2");
         schedule
-            .job(IngestSourceJob::bps_sync_scope("6104:2020:2026"))
+            .job(IngestSourceJob::bps_sync_scope("6104:all"))
             .on_queue("ingest")
             .cron("30 5 * * 0");
     }
@@ -205,17 +204,17 @@ async fn sin_ingest_dssd(
     Ok(())
 }
 
-/// Run live Bank Oneda CKAN incremental row sync (all 426 datasets latest tabular resource, watermark-checked).
+/// Run live Bank Oneda CKAN ALL-years incremental row sync across all 426 datasets (watermark-checked).
 #[command("sin:sync-ckan-rows")]
 async fn sin_sync_ckan_rows(
     console: &mut Console,
     runtime: Inject<SinRuntime>,
 ) -> laravel::Result<()> {
-    let report = IngestSourceJob::ckan_sync_mode("latest")
+    let report = IngestSourceJob::ckan_sync_mode("all")
         .execute(&runtime)
         .await?;
     console.line(format!(
-        "CKAN rows synced: {} observasi (inserted={}, revised={}, unchanged={})",
+        "CKAN ALL-years rows synced: {} observasi (inserted={}, revised={}, unchanged={})",
         report.observations_parsed,
         report.observations_inserted,
         report.observations_revised,
@@ -224,22 +223,76 @@ async fn sin_sync_ckan_rows(
     Ok(())
 }
 
-/// Run live incremental BPS WebAPI 6104 full catalog sync (watermark-checked via `last_update`).
-#[command("sin:sync-bps-bulk")]
-async fn sin_sync_bps_bulk(
+/// Run live DJPK Kemenkeu SIKD ALL-years sync (2020..=current_year, watermark-checked).
+#[command("sin:sync-djpk-all")]
+async fn sin_sync_djpk_all(
     console: &mut Console,
     runtime: Inject<SinRuntime>,
 ) -> laravel::Result<()> {
-    let report = IngestSourceJob::bps_sync_scope("6104:2020:2026")
-        .execute(&runtime)
-        .await?;
+    let report = IngestSourceJob::djpk_sync_all().execute(&runtime).await?;
     console.line(format!(
-        "BPS 6104 bulk synced: {} observasi (inserted={}, revised={}, unchanged={})",
+        "DJPK ALL-years synced: {} observasi (inserted={}, revised={}, unchanged={})",
         report.observations_parsed,
         report.observations_inserted,
         report.observations_revised,
         report.observations_unchanged
     ));
+    Ok(())
+}
+
+/// Run live incremental BPS WebAPI 6104 full catalog ALL-years sync (via `list/model/th` + `last_update`).
+#[command("sin:sync-bps-bulk")]
+async fn sin_sync_bps_bulk(
+    console: &mut Console,
+    runtime: Inject<SinRuntime>,
+) -> laravel::Result<()> {
+    let report = IngestSourceJob::bps_sync_scope("6104:all")
+        .execute(&runtime)
+        .await?;
+    console.line(format!(
+        "BPS 6104 ALL-years bulk synced: {} observasi (inserted={}, revised={}, unchanged={})",
+        report.observations_parsed,
+        report.observations_inserted,
+        report.observations_revised,
+        report.observations_unchanged
+    ));
+    Ok(())
+}
+
+/// Audit data completeness across all years/periods & per-source last_update mechanisms.
+#[command("sin:sources-completeness")]
+async fn sin_sources_completeness(
+    console: &mut Console,
+    runtime: Inject<SinRuntime>,
+) -> laravel::Result<()> {
+    let store = runtime.store().await.map_err(map_sin_error)?;
+    let rep = store
+        .sources_completeness_report(&runtime.repo_root)
+        .await
+        .map_err(map_sin_error)?;
+    console.line(format!(
+        "Completeness: {:.1}% | Last-update active semua sumber: {} | Observasi aktif: {} | Tahun: {}..{}",
+        rep.overall_completeness_pct,
+        rep.all_sources_have_last_update_check,
+        rep.total_observations_current,
+        rep.distinct_periods_global.first().map(String::as_str).unwrap_or("-"),
+        rep.distinct_periods_global.last().map(String::as_str).unwrap_or("-"),
+    ));
+    for f in rep.families {
+        console.line(format!(
+            "  - {:<16} | {:>5.1}% ({}/{}) | thn={}..{} ({} thn) | obs={:>6} | err={} | mekanisme={}",
+            f.source_family,
+            f.coverage_pct,
+            f.complete_sources,
+            f.expected_sources,
+            f.min_period.as_deref().unwrap_or("-"),
+            f.max_period.as_deref().unwrap_or("-"),
+            f.distinct_periods_count,
+            f.observations_current,
+            f.error_sources,
+            f.last_update_mechanism,
+        ));
+    }
     Ok(())
 }
 

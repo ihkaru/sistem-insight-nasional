@@ -624,6 +624,18 @@ pub async fn sources_freshness(
     }
 }
 
+/// GET /api/v1/sources/completeness
+pub async fn sources_completeness(runtime: Inject<SinRuntime>) -> ApiResponse {
+    let store = match runtime.store().await {
+        Ok(s) => s,
+        Err(err) => return sin_error_response(err),
+    };
+    match store.sources_completeness_report(&runtime.repo_root).await {
+        Ok(report) => (StatusCode::OK, Json(json!(report))),
+        Err(err) => sin_error_response(err),
+    }
+}
+
 /// POST /api/v1/sources/check?family=all|bps|ckan|djpk|dssd|snapshot
 pub async fn sources_check(
     runtime: Inject<SinRuntime>,

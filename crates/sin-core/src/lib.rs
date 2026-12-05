@@ -27,8 +27,9 @@ pub use ingest::{
 };
 pub use sync::{
     BpsSyncScope, CkanSyncMode, DEFAULT_YT_GATEWAY_URL, YoutubeIngestRequest,
-    check_sources_last_update, extract_youtube_video_id, ingest_youtube_transcript, sync_bps_live,
-    sync_bps_with_options, sync_ckan_live, sync_ckan_with_options, sync_djpk_live,
+    build_bps_3yr_windows, check_sources_last_update, chunk_bps_th_ids_max3,
+    extract_youtube_video_id, ingest_youtube_transcript, sync_bps_live, sync_bps_with_options,
+    sync_ckan_live, sync_ckan_with_options, sync_djpk_all_years, sync_djpk_live,
 };
 pub use models::{
     ActorRecord, BatchUpsertStats, DataClassification, DeckReactionInput, DeckReactionRecord,
@@ -36,10 +37,10 @@ pub use models::{
     ExpertContextRecord, GeoUnitInput, GeoUnitRecord, GovernanceTier, GraphQueryResult,
     IngestionRunRecord, KnowledgeDocumentInput, KnowledgeDocumentRecord, ObservationInput,
     ObservationRecord, ProvenanceTrace, QualityReport, QueryFilter, QueryResult, RawArtifactRecord,
-    SearchHit, SearchResult, SourceCheckItem, SourceFamilySummary, SourceFormat,
-    SourceWatermarkInput, SourceWatermarkRecord, SourcesCheckReport, SourcesFreshnessReport,
-    StatisticalActivityInput, ValidationCheckInput, ValidationCheckRecord, assert_no_bnba_or_secret,
-    canonical_series_key,
+    SearchHit, SearchResult, SourceCheckItem, SourceCompletenessFamilyRow, SourceFamilySummary,
+    SourceFormat, SourceWatermarkInput, SourceWatermarkRecord, SourcesCheckReport,
+    SourcesCompletenessReport, SourcesFreshnessReport, StatisticalActivityInput,
+    ValidationCheckInput, ValidationCheckRecord, assert_no_bnba_or_secret, canonical_series_key,
 };
 pub use roadmap::{
     EnrichedTodoItem, ExecutorFilter, ExecutorKind, RoadmapDocument, RoadmapItem, TodoQuery,
