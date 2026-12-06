@@ -599,7 +599,7 @@
       "executor_label": "HUMAN - Kerja Sama",
       "status": "todo",
       "on_demand": false,
-      "priority_tier": "P0-kritis",
+      "priority_tier": "P1-segera",
       "human_roles": [
         "Arsitek BPS Mempawah",
         "Bapperida Mempawah",
@@ -695,7 +695,7 @@
       "executor_label": "HYBRID",
       "status": "todo",
       "on_demand": false,
-      "priority_tier": "P0-kritis",
+      "priority_tier": "P1-segera",
       "human_roles": [
         "Arsitek BPS Mempawah",
         "Kepala BPS Mempawah"
@@ -722,7 +722,7 @@
       ],
       "gate": "A1",
       "title": "Susun dan sajikan MVI #1–#3 manual-assisted tanpa konektor baru",
-      "description": "Susun dan sajikan MVI #1–#3 manual-assisted tanpa konektor baru: (1) Lembar Bahan TPID Mingguan (SP2KP `pasar_id=517` vs HET/HAP); (2) Lembar Bahan Renja per OPD untuk Jan–Feb 2027 (DSSD vs target RPJMD + catatan RSE); (3) Draf Rencana Aksi SDI 2027–2029 dan lampiran capaian indikator LPPD 2026. `[AGENT]` menyiapkan paling lambat minggu pertama Januari 2027; `[HUMAN]` membawanya ke acara yang sudah terjadwal dan mencatat reaksi pemakai.",
+      "description": "Susun dan sajikan MVI #1–#3 manual-assisted tanpa konektor baru: (1) Lembar Bahan TPID Mingguan (SP2KP `pasar_id=517` vs HET/HAP); (2) Lembar Bahan Renja per OPD untuk Jan–Feb 2027 (DSSD vs target RPJMD + catatan RSE); (3) Draf Rencana Aksi SDI 2027–2029 dan lampiran capaian indikator LPPD 2026. `[AGENT]` menyiapkan paling lambat minggu pertama Januari 2027; `[HUMAN]` membawanya ke acara yang sudah terjadwal dan mencatat reaksi pemakai. (Portal web + 22 bahan publik sudah live di https://sin.dvlpid.my.id; siap dipresentasikan pada PH-0019V/PH-0019M)",
       "next_actions": [
         "Bawa Lembar TPID, Lembar Renja, dan Draf Rencana Aksi SDI 2027-2029 ke rapat terjadwal dan catat reaksi di peta-sponsor-menurut-peran.md"
       ]
@@ -952,7 +952,7 @@
       "executor_label": "HUMAN",
       "status": "todo",
       "on_demand": false,
-      "priority_tier": "P0-kritis",
+      "priority_tier": "P1-segera",
       "human_roles": [
         "Arsitek BPS Mempawah",
         "Kepala BPS Mempawah"
@@ -2139,7 +2139,7 @@
       "executor_label": "HYBRID",
       "status": "todo",
       "on_demand": false,
-      "priority_tier": "P0-kritis",
+      "priority_tier": "P1-segera",
       "human_roles": [
         "Arsitek BPS Mempawah",
         "Kepala BPS Mempawah"
@@ -2194,7 +2194,7 @@
       "executor": "hybrid",
       "executor_label": "HYBRID",
       "status": "todo",
-      "on_demand": false,
+      "on_demand": true,
       "priority_tier": "P2-terjadwal",
       "human_roles": [
         "Arsitek BPS Mempawah"
@@ -2203,7 +2203,7 @@
       "deadline_refs": [],
       "goals": [],
       "pain_points": [],
-      "gate": null,
+      "gate": "Gerbang A1–A3 (bahan terbukti dipakai di rapat nyata)",
       "title": "Kalibrasi ulang prioritas pertanyaan kebijakan, perbaiki kualitas visualisasi/narasi, inte",
       "description": "Kalibrasi ulang prioritas pertanyaan kebijakan, perbaiki kualitas visualisasi/narasi, integrasikan ekspor DSSD `SIPD e-Walidata` yang diperoleh dari `PH-0016`, dan perluas cakupan ke seluruh 23 OPD Mempawah.",
       "next_actions": [
@@ -2366,7 +2366,7 @@
       "executor": "hybrid",
       "executor_label": "HYBRID / HUMAN - Siklus Tahunan",
       "status": "todo",
-      "on_demand": false,
+      "on_demand": true,
       "priority_tier": "P2-terjadwal",
       "human_roles": [
         "Arsitek BPS Mempawah"
@@ -2375,7 +2375,7 @@
       "deadline_refs": [],
       "goals": [],
       "pain_points": [],
-      "gate": null,
+      "gate": "Gerbang A1–A3 (bahan terbukti dipakai di rapat nyata)",
       "title": "Eksekusi pendampingan triwulanan 2027 hingga persiapan Pleno & Interviu EPSS 2028 (simulas",
       "description": "Eksekusi pendampingan triwulanan 2027 hingga persiapan Pleno & Interviu EPSS 2028 (simulasi IPS menuju predikat optimal, kurasi paket bukti Lokus Emas `BPKAD` & `DPMPTSPKUKM`, verifikasi lembar checklist Walidata `40103`, serta dokumentasi hasil di Forum SDI).",
       "next_actions": [
@@ -2456,7 +2456,7 @@
       "executor": "hybrid",
       "executor_label": "AGENT / HYBRID",
       "status": "todo",
-      "on_demand": false,
+      "on_demand": true,
       "priority_tier": "P2-terjadwal",
       "human_roles": [
         "Arsitek BPS Mempawah"
@@ -2465,7 +2465,7 @@
       "deadline_refs": [],
       "goals": [],
       "pain_points": [],
-      "gate": null,
+      "gate": "Gerbang A1–A3 (bahan terbukti dipakai di rapat nyata)",
       "title": "Replikasi Lintas Wilayah Kalimantan Barat",
       "description": "Replikasi Lintas Wilayah Kalimantan Barat: Tambahkan konfigurasi wilayah provinsi & kab/kota lain (`61.01` Sambas, `61.71` Pontianak, dst.) di `docs/references/02-provinsi/` & `03-kabupaten-kota/` dan `actor-registry.json` tanpa mengubah kode mesin inti, memanfaatkan benchmark 15.204 dataset `data.kalbarprov.go.id`.",
       "next_actions": [
@@ -2479,7 +2479,7 @@
       "executor": "hybrid",
       "executor_label": "AGENT / HUMAN",
       "status": "todo",
-      "on_demand": false,
+      "on_demand": true,
       "priority_tier": "P2-terjadwal",
       "human_roles": [
         "Arsitek BPS Mempawah"
@@ -2488,7 +2488,7 @@
       "deadline_refs": [],
       "goals": [],
       "pain_points": [],
-      "gate": null,
+      "gate": "Gerbang A1–A3 (bahan terbukti dipakai di rapat nyata)",
       "title": "Konektor SDMX Nasional Penuh & Sinkronisasi Gate 3 (`SG-03`)",
       "description": "Konektor SDMX Nasional Penuh & Sinkronisasi Gate 3 (`SG-03`): Saat layanan SDMX BPS RI dibuka/distabilkan lintas domain, aktifkan penarikan Data Structure Definition (DSD) dan Dataflow otomatis; lakukan audit dampak bersama BPS Prov. Kalbar dan Bapperida/Diskominfo Mempawah sebagai pembuktian portabilitas sebelum skala nasional (`Wave 6`).",
       "next_actions": [
@@ -2630,7 +2630,7 @@
       "executor": "hybrid",
       "executor_label": "HYBRID",
       "status": "todo",
-      "on_demand": false,
+      "on_demand": true,
       "priority_tier": "P4-horizon",
       "human_roles": [
         "Arsitek BPS Mempawah"
@@ -2639,7 +2639,7 @@
       "deadline_refs": [],
       "goals": [],
       "pain_points": [],
-      "gate": null,
+      "gate": "Gerbang A1–A3 (bahan terbukti dipakai di rapat nyata)",
       "title": "Integrasi Penuh Ekosistem DTSEN & GovTech (Perpres 82/2023)",
       "description": "Integrasi Penuh Ekosistem DTSEN & GovTech (Perpres 82/2023): Sinkronkan jalur data agregat/de-identifikasi DTSEN (Inpres 4/2025) & portal layanan digital pemerintah nasional untuk analitik lintas kemiskinan dan perlindungan sosial tanpa pernah mengekspos data mikro mentah ke LLM publik.",
       "next_actions": [
@@ -2653,7 +2653,7 @@
       "executor": "hybrid",
       "executor_label": "HUMAN / HYBRID",
       "status": "todo",
-      "on_demand": false,
+      "on_demand": true,
       "priority_tier": "P4-horizon",
       "human_roles": [
         "Arsitek BPS Mempawah"
@@ -2662,7 +2662,7 @@
       "deadline_refs": [],
       "goals": [],
       "pain_points": [],
-      "gate": null,
+      "gate": "Gerbang A1–A3 (bahan terbukti dipakai di rapat nyata)",
       "title": "Pelembagaan & Replikasi Skala Nasional",
       "description": "Pelembagaan & Replikasi Skala Nasional: Terbitkan paket pedoman adopsi lintas BPS Provinsi / Kab/Kota dan Walidata Pemda se-Indonesia (template cepat `setup-region` di repo: tambahkan folder `02-provinsi/<kode>` + `03-kabupaten-kota/<kode>` + `actor-registry` -> siap berjalan di atas mesin analitik yang sama).",
       "next_actions": [
@@ -2676,7 +2676,7 @@
       "executor": "hybrid",
       "executor_label": "HYBRID - Synchronization Gate 4",
       "status": "todo",
-      "on_demand": false,
+      "on_demand": true,
       "priority_tier": "P4-horizon",
       "human_roles": [
         "Arsitek BPS Mempawah"
@@ -2685,7 +2685,7 @@
       "deadline_refs": [],
       "goals": [],
       "pain_points": [],
-      "gate": null,
+      "gate": "Gerbang A1–A3 (bahan terbukti dipakai di rapat nyata)",
       "title": "Audit Maturitas Akhir & Evaluasi Dampak Multi-Tahun (`2028+`)",
       "description": "Audit Maturitas Akhir & Evaluasi Dampak Multi-Tahun (`2028+`): Evaluasi menyeluruh efektivitas Sistem Insight Nasional berdasarkan tren kenaikan skor IPS EPSS, capaian TPSS, keterukuran dampak kebijakan daerah pada RPJMD 2025–2029, serta adopsi di kabupaten/kota mitra.",
       "next_actions": [

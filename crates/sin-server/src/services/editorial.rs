@@ -624,6 +624,24 @@ pub fn load_live_macro_strip(repo_root: &Path) -> LiveMacroStrip {
 pub fn sanitize_public_editorial_markdown(raw_md: &str) -> String {
     let mut s = raw_md.to_string();
 
+    // 0. Strip leading YAML frontmatter (`---\n...\n---`) if present
+    let trimmed_start = s.trim_start();
+    if let Some(after_open) = trimmed_start.strip_prefix("---\n") {
+        if let Some(end_idx) = after_open.find("\n---") {
+            s = after_open[end_idx + 4..].trim_start_matches('\n').to_string();
+        }
+    }
+
+    // 0b. Strip HTML comments (`<!-- ... -->`) so internal editorial notes never leak
+    while let Some(start) = s.find("<!--") {
+        if let Some(end_rel) = s[start + 4..].find("-->") {
+            s.replace_range(start..start + 4 + end_rel + 3, "");
+        } else {
+            s.truncate(start);
+            break;
+        }
+    }
+
     // 1. Replace known technical tokens & raw API/table identifiers with natural BPS/Pemda Indonesian
     let exact_replacements = [
         ("T1_DESKRIPTIF_TANPA_KLAIM_SEBAB", "Mode Deskriptif (Tanpa Klaim Sebab-Akibat)"),
@@ -641,6 +659,22 @@ pub fn sanitize_public_editorial_markdown(raw_md: &str) -> String {
         ("BPS WebAPI Susenas (`bps.gini`, `6100:41`)", "BPS (Susenas)"),
         ("(y-on-y, `bps.6104.v656`)", "(y-on-y)"),
         ("dari `bps.6104.v656`", "dari publikasi PDRB triwulanan BPS Mempawah"),
+        ("`bps.6100.v243`", "publikasi IPM BPS"),
+        ("bps.6100.v243", "publikasi IPM BPS"),
+        ("`bps.ipm`", "data IPM BPS"),
+        ("bps.ipm", "data IPM BPS"),
+        ("`bps.miskin`", "data kemiskinan BPS"),
+        ("bps.miskin", "data kemiskinan BPS"),
+        ("`bps.tpt`", "data TPT BPS"),
+        ("bps.tpt", "data TPT BPS"),
+        ("`bps.tpak`", "data TPAK BPS"),
+        ("bps.tpak", "data TPAK BPS"),
+        ("`bps.gini`", "data rasio gini BPS"),
+        ("bps.gini", "data rasio gini BPS"),
+        ("`bps.lpe`", "data pertumbuhan ekonomi BPS"),
+        ("bps.lpe", "data pertumbuhan ekonomi BPS"),
+        ("`dssd.2.11.000004`", "data sektoral terverifikasi"),
+        ("dssd.2.11.000004", "data sektoral terverifikasi"),
         ("Bersih (`flags=[]`)", "Terverifikasi Bersih"),
         ("2025 bersih (`flags=[]`)", "2025 Terverifikasi"),
         (" (`rpjmd.21`)", ""),
@@ -649,15 +683,48 @@ pub fn sanitize_public_editorial_markdown(raw_md: &str) -> String {
         (" (`rpjmd.22`)", ""),
         (" (`rpjmd.08`)", ""),
         (" (`rpjmd.10`)", ""),
+        (" (`rpjmd.04`)", ""),
+        (" (`rpjmd.17`)", ""),
         ("(`rpjmd.21`)", ""),
         ("(`rpjmd.25`)", ""),
         ("(`rpjmd.26`)", ""),
         ("(`rpjmd.22`)", ""),
+        ("(`rpjmd.04`)", ""),
+        ("(`rpjmd.10`)", ""),
+        ("(`rpjmd.17`)", ""),
         ("`rpjmd.21`, `rpjmd.25`, `rpjmd.26`", "Pertumbuhan Ekonomi, Kemiskinan, & TPT"),
+        ("`rpjmd.04`", "Indikator RPJMD"),
+        ("`rpjmd.10`", "Indikator RPJMD"),
+        ("`rpjmd.17`", "Indikator RPJMD"),
+        ("rpjmd.04", "Indikator RPJMD"),
+        ("rpjmd.10", "Indikator RPJMD"),
+        ("rpjmd.17", "Indikator RPJMD"),
         ("(`SDSN [10210029]`)", "(data ketenagakerjaan OPD)"),
+        ("SDSN [10210029]", "data ketenagakerjaan OPD"),
+        ("(`SDSN [10410162]`)", "(data sektoral OPD)"),
+        ("SDSN [10410162]", "data sektoral OPD"),
         ("Wilkerstat 2026_1", "Pemetaan Wilkerstat BPS 2026"),
         ("live-db-bridge.json", "basis data terverifikasi"),
+        ("`bun run release:gate`", "pemeriksaan kualitas pra-rilis"),
         ("bun run release:gate", "pemeriksaan kualitas pra-rilis"),
+        ("`bun run epss:map`", "pemetaan kesiapan EPSS"),
+        ("bun run epss:map", "pemetaan kesiapan EPSS"),
+        ("`bun run insight:brief`", "penyusunan ringkasan eksekutif"),
+        ("bun run insight:brief", "penyusunan ringkasan eksekutif"),
+        ("`bun run scorecard:opd`", "pembuatan kartu skor OPD"),
+        ("bun run scorecard:opd", "pembuatan kartu skor OPD"),
+        ("`bun run srn:watch`", "pemantauan rilis data resmi"),
+        ("bun run srn:watch", "pemantauan rilis data resmi"),
+        ("`bun run brief:tpid`", "penyusunan bahan rapat TPID"),
+        ("bun run brief:tpid", "penyusunan bahan rapat TPID"),
+        ("`sin anomalies`", "pemeriksaan anomali data"),
+        ("sin anomalies", "pemeriksaan anomali data"),
+        ("`sin doctor`", "pemeriksaan kesiapan sistem"),
+        ("sin doctor", "pemeriksaan kesiapan sistem"),
+        ("`sin ingest`", "pemutakhiran data resmi"),
+        ("sin ingest", "pemutakhiran data resmi"),
+        ("`sin quality`", "uji kualitas data"),
+        ("sin quality", "uji kualitas data"),
         ("via sin live DB", "melalui basis data resmi"),
         ("`sin`", "basis data resmi"),
         ("Basis data sentral basis data sentral", "Basis data resmi"),
@@ -666,6 +733,7 @@ pub fn sanitize_public_editorial_markdown(raw_md: &str) -> String {
         ("(`RISK-07` / `EA-10` — 0/26 dosier indikator terisi oleh pakar)", "(Analisis deskriptif — menunggu konfirmasi pakar BPS & OPD)"),
         ("(`RISK-07`)", ""),
         ("`RISK-07`", "prinsip kehati-hatian kausal"),
+        ("`RISK-17`", "prinsip netralitas dan transparansi metodologi"),
         ("`RISK-18`", "risiko ketergantungan pada satu personel"),
         ("`RISK-19`", "kesenjangan literasi digital OPD"),
         ("`EA-02`", "ketentuan privasi data individu"),
@@ -678,6 +746,16 @@ pub fn sanitize_public_editorial_markdown(raw_md: &str) -> String {
         ("`PH-0019Z`", "paket dokumen tata kelola 2026"),
         ("`PH-0073..PH-0078`", "program 4 Desa Cantik"),
         ("[MENUNGGU KONFIRMASI HUMAN — ", "[Menunggu Konfirmasi — "),
+        ("`[dokumen-lokal]`", ""),
+        ("[dokumen-lokal]", ""),
+        ("`[praktisi]`", ""),
+        ("[praktisi]", ""),
+        ("`[teks]`", ""),
+        ("[teks]", ""),
+        ("`[sekunder]`", ""),
+        ("[sekunder]", ""),
+        ("`[hipotesis]`", ""),
+        ("[hipotesis]", ""),
         ("`[AGENT]`", ""),
         ("[AGENT]", ""),
         ("`[HUMAN]`", "validasi tim BPS & OPD"),
@@ -914,6 +992,56 @@ mod tests {
                     !slide.body_html.contains(forbidden) && !slide.kicker.contains(forbidden),
                     "leaked internal token `{forbidden}` in deck slide"
                 );
+            }
+        }
+    }
+
+    #[test]
+    fn all_22_catalog_articles_render_zero_internal_jargon() {
+        let root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let forbidden_tokens = [
+            "PH-",
+            "RISK-",
+            "EA-",
+            "<!--",
+            "bps.",
+            "dssd.",
+            "rpjmd.",
+            "ckan.",
+            "bun run",
+            "sin anomalies",
+            "sin doctor",
+            "sin ingest",
+            "sin quality",
+            "[dokumen-lokal]",
+            "[praktisi]",
+            "[teks]",
+            "[sekunder]",
+            "[hipotesis]",
+            "Wilkerstat 2026_1",
+            "SDSN [",
+            "T1_DESKRIPTIF_TANPA_KLAIM_SEBAB",
+            "panel_attrition_partial_release",
+        ];
+        for entry in EDITORIAL_CATALOG {
+            let full_path = root.join(entry.relative_path);
+            let raw = std::fs::read_to_string(&full_path)
+                .unwrap_or_else(|e| panic!("failed reading {}: {e}", full_path.display()));
+            let compiled = compile_markdown_article(entry, &raw, 0, Vec::new());
+            for forbidden in forbidden_tokens {
+                assert!(
+                    !compiled.body_html.contains(forbidden),
+                    "article `{}` leaked `{forbidden}` in body_html",
+                    entry.slug
+                );
+                for slide in &compiled.slides {
+                    assert!(
+                        !slide.body_html.contains(forbidden) && !slide.kicker.contains(forbidden),
+                        "article `{}` leaked `{forbidden}` in slide `{}`",
+                        entry.slug,
+                        slide.title
+                    );
+                }
             }
         }
     }

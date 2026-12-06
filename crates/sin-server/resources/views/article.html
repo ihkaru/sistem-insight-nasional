@@ -76,6 +76,11 @@
 
       <section id="konfirmasi" class="feedback-card" aria-labelledby="konfirmasi-heading">
         <h2 id="konfirmasi-heading">Konfirmasi &amp; Masukan Lapangan</h2>
+        {% if article.card.wave == 4 %}
+        <div class="honesty-strip" style="margin-top: 0.5rem;">
+          <strong>Panduan Singkat Pengisian Pakar (3 Poin Cukup):</strong> (1) Apa faktor pendorong atau penghambat utama di Mempawah? (2) Adakah catatan metodologi atau ketidaksesuaian angka? (3) Program OPD atau desa apa yang paling terkait?
+        </div>
+        {% endif %}
         <p class="feedback-intro">
           Apakah angka, bahasa, dan rekomendasinya sudah cocok untuk rapat di Mempawah? Tuliskan koreksi atau konteks lapangan Anda di sini — masukan langsung tercatat untuk ditindaklanjuti oleh tim penyusun BPS Mempawah.
           {% if article.card.feedback_count > 0 %}
