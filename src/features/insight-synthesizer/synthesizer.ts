@@ -5,7 +5,13 @@
  * and automatic GSBPM/EPSS evidence appendix (`20201`, `20501`, `20502`, `30302`).
  */
 
-export type InsightAudience = "pimpinan" | "bpkad" | "dpmptsp";
+export type InsightAudience =
+  | "pimpinan"
+  | "bpkad"
+  | "dpmptsp"
+  | "dinkes"
+  | "naker-sosial"
+  | "infrastruktur-pangan";
 
 export interface InsightSynthesizerInput {
   audience: InsightAudience;
@@ -55,6 +61,9 @@ export function synthesizeInsightPackage(input: InsightSynthesizerInput): Action
     pimpinan: "Paket Insight Ringkas Pimpinan Daerah & BPS Kabupaten Mempawah (Respons Cepat <= 12 Jam)",
     bpkad: "Paket Insight Lokus Emas #1 — BPKAD Kabupaten Mempawah (Fiskal & Kualitas Data EPSS 2028)",
     dpmptsp: "Paket Insight Lokus Emas #2 — DPMPTSP-UKM Kabupaten Mempawah (Investasi, PDRB, & Klaster Usaha 67 Desa)",
+    dinkes: "Draf Paket Pilot Insight #3 — Dinkes-PPKB & RSUD dr. Rubini (UHH, Stunting, & Konsistensi K1/K4/BOR-BTO)",
+    "naker-sosial": "Draf Paket Pilot Insight #4 — Disperindagnaker & Dinsos P3APMPD (TPT, TPAK, Kemiskinan, & Kesiapan Enklave DTSEN)",
+    "infrastruktur-pangan": "Draf Paket Pilot Insight #5 — Distan KPKP, DPUPR, & Disperkimtan (Pertanian, Konstruksi, RTLH, & Sanitasi)",
   };
 
   const headlineFindings: string[] = [];
@@ -94,11 +103,29 @@ export function synthesizeInsightPackage(input: InsightSynthesizerInput): Action
             "Sandingkan realisasi PMDN 2025 (Rp 4,09 T) dan PMA 2025 (US$ 62,01 Juta) dalam format baku per sektor KBLI agar melampaui indikator EPSS 20501 (Keterbandingan).",
             "Siapkan jadwal koordinasi dengan BPS Mempawah untuk menerima ringkasan agregat klaster usaha SE2026 (bebas BNBA, supresi sel kecil k>=5).",
           ]
-        : [
-            "Gunakan angka makro terbaru (PDRB TW I 2026, IPM, Kemiskinan, TPT, IKLH, RB, SPBE) sebagai bahan baku rapat evaluasi RPJMD & LKPJ Q1 2027.",
-            "Fokuskan pendampingan 2027 pada 2 Lokus Emas EPSS 2028 (BPKAD & DPMPTSP-UKM) dan 8 OPD yang publikasinya masih terhenti <=2023.",
-            "Lengkapi Bagian Pakar 6 dosier prioritas agar layanan respons cepat pimpinan <12 jam dapat menyajikan konteks lapangan secara penuh.",
-          ];
+        : input.audience === "dinkes"
+          ? [
+              "Publikasikan angka Prevalensi Stunting resmi (rpjmd.10) & rasio kunjungan K1/K4 (invarian logis K4 <= K1) pada Bank Oneda beserta catatan metodologi (EPSS 20502).",
+              "Sandingkan capaian UHH Mempawah 2026 (75,13 tahun) dan kontraksi PDRB sektor Jasa Kesehatan TW I 2026 (-4,69% y-on-y) untuk evaluasi layanan puskesmas & RSUD dr. Rubini (BOR/BTO Permenkes 1171/2011).",
+              "Jalankan `bun run release:gate` sebelum publikasi 121+ dataset kesehatan agar tidak ada kolom persentase >100% atau titik ribuan terpotong.",
+            ]
+          : input.audience === "naker-sosial"
+            ? [
+                "Cermati TPT Mempawah 2026 (4,30%) beriringan dengan penurunan TPAK (73,07% -> 69,03%) dan cantumkan batas RSE Sakernas kabupaten sebelum menarik kesimpulan kebijakan (RISK-07).",
+                "Lengkapi LK-01 Kamus SDS untuk Dinsos P3APMPD (1 dari 4 OPD yang belum mengisi) & perbarui publikasi Bank Oneda Dinsos yang masih terhenti di 2023.",
+                "Gunakan validator privasi `validateEnclaveAggregatePayload` (k>=5, nol BNBA) untuk menyiapkan pra-cek sasaran desil 1-2 DTSEN tingkat desa secara aman hukum (EA-02).",
+              ]
+            : input.audience === "infrastruktur-pangan"
+              ? [
+                  "Perbarui publikasi Bank Oneda Distan KPKP (terhenti di 2023) untuk mendampingi rebound PDRB sektor Pertanian TW I 2026 (+13,20% y-on-y) dan mendukung rapat TPID mingguan.",
+                  "Evaluasi kontraksi tajam PDRB sektor Konstruksi TW I 2026 (-56,08% y-on-y) dan publikasikan persentase jalan mantap (rpjmd.17) agar celah data RPJMD DPUPR tertutup.",
+                  "Gunakan data bersih RTLH 2024 (1.761 unit, Portal Kalbar), sanitasi layak 2025 (80,80%), dan air minum layak 2024 (90,19%) untuk penajaman sasaran Disperkimtan per kecamatan/desa.",
+                ]
+              : [
+                  "Gunakan angka makro terbaru (PDRB TW I 2026, IPM, Kemiskinan, TPT, IKLH, RB, SPBE) sebagai bahan baku rapat evaluasi RPJMD & LKPJ Q1 2027.",
+                  "Fokuskan pendampingan 2027 pada 2 Lokus Emas EPSS 2028 (BPKAD & DPMPTSP-UKM) dan 8 OPD yang publikasinya masih terhenti <=2023.",
+                  "Lengkapi Bagian Pakar 6 dosier prioritas agar layanan respons cepat pimpinan <12 jam dapat menyajikan konteks lapangan secara penuh.",
+                ];
 
   const caveatsAndGuardrails: string[] = [
     `Validasi otomatis basis data sentral: ${input.doctorPassed}/${input.doctorTotal} gate Eurostat/DQAF lulus (${input.totalObservations.toLocaleString("id-ID")} observasi aktif).`,

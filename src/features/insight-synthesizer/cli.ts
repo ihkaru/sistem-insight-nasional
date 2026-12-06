@@ -19,7 +19,9 @@ const WILKERSTAT_PATH = resolve(
 
 function main(): void {
   const args = process.argv.slice(2);
-  const audArg = args.find((a) => ["pimpinan", "bpkad", "dpmptsp"].includes(a)) as InsightAudience | undefined;
+  const audArg = args.find((a) =>
+    ["pimpinan", "bpkad", "dpmptsp", "dinkes", "naker-sosial", "infrastruktur-pangan"].includes(a),
+  ) as InsightAudience | undefined;
   const audience: InsightAudience = audArg ?? "pimpinan";
 
   const bridge = existsSync(LIVE_BRIDGE_PATH)
