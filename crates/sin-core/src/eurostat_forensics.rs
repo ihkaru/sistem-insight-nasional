@@ -105,8 +105,10 @@ pub fn compute_hb_outlier_indices(pairs: &[(f64, f64)]) -> Vec<usize> {
 
     let mut out = Vec::new();
     for (idx, e, r) in scores {
+        let (prev, curr) = pairs[idx];
+        let max_sz = prev.max(curr);
         let rel_move = (r - 1.0).abs();
-        if rel_move >= 0.50 && (e < low_bound || e > high_bound) {
+        if max_sz >= 10.0 && rel_move >= 0.50 && (e < low_bound || e > high_bound) {
             out.push(idx);
         }
     }
@@ -428,7 +430,8 @@ impl CentralStore {
         // ---------------------------------------------------------------------
         let level_fut = sqlx::query(
             "SELECT o.obs_id, o.indicator_id, COALESCE(i.name, o.indicator_name) AS name,
-                    o.ref_area_code, o.time_period, o.obs_value,
+                    o.ref_area_code, o.time_period, COALESCE(o.dimensions->>'vervar_label', '') AS vv,
+                    o.obs_value,
                     (COALESCE(o.attributes->'data_quality_flags', '[]'::jsonb) ? 'hidiroglou_berthelot_ratio_outlier') AS hb_flag,
                     (COALESCE(o.attributes->'data_quality_flags', '[]'::jsonb) ? 'intra_indicator_scale_spread') AS sc_flag
              FROM observations o
@@ -436,7 +439,8 @@ impl CentralStore {
              WHERE o.is_current = TRUE AND o.obs_value > 0
                AND COALESCE(o.attributes->'facets'->>'measure_type', '') = 'level'
                AND COALESCE(o.dimensions->>'turvar_label', '') IN ('', 'Tidak Ada')
-               AND NOT (COALESCE(o.attributes->'data_quality_flags', '[]'::jsonb) ? 'upstream_multi_measure_table')",
+               AND NOT (COALESCE(o.attributes->'data_quality_flags', '[]'::jsonb) ? 'upstream_multi_measure_table')
+             ORDER BY o.obs_id",
         )
         .fetch_all(pool);
 
@@ -676,6 +680,7 @@ impl CentralStore {
             name: String,
             area: String,
             tier: &'static str,
+            vv: String,
             period: String,
             year: Option<i32>,
             val: f64,
@@ -698,6 +703,7 @@ impl CentralStore {
                 name: r.try_get("name")?,
                 area,
                 tier,
+                vv: r.try_get("vv")?,
                 period,
                 year,
                 val: r.try_get("obs_value")?,
@@ -706,19 +712,22 @@ impl CentralStore {
             });
         }
 
-        // 29b: Build annual consecutive pairs by (indicator_id, tier, year)
-        let mut by_ind_area_yr: HashMap<(&str, &str, i32), usize> = HashMap::new();
+        // 29b: Build deterministic annual consecutive pairs by (indicator_id, tier, vervar_label, year)
+        let mut by_ind_area_vv_yr: HashMap<(&str, &str, &str, i32), usize> = HashMap::new();
         for (idx, lr) in parsed_levels.iter().enumerate() {
             if let Some(yr) = lr.year {
-                by_ind_area_yr.entry((lr.ind_id.as_str(), lr.area.as_str(), yr)).or_insert(idx);
+                by_ind_area_vv_yr
+                    .entry((lr.ind_id.as_str(), lr.area.as_str(), lr.vv.as_str(), yr))
+                    .or_insert(idx);
             }
         }
-        let mut hb_groups: HashMap<(&str, &'static str, i32), Vec<(usize, f64, f64)>> = HashMap::new();
-        for (&(ind, area, yr), &curr_idx) in &by_ind_area_yr {
-            if let Some(&prev_idx) = by_ind_area_yr.get(&(ind, area, yr - 1)) {
+        let mut hb_groups: HashMap<(&str, &'static str, &str, i32), Vec<(usize, f64, f64)>> =
+            HashMap::new();
+        for (&(ind, area, vv, yr), &curr_idx) in &by_ind_area_vv_yr {
+            if let Some(&prev_idx) = by_ind_area_vv_yr.get(&(ind, area, vv, yr - 1)) {
                 let tier = parsed_levels[curr_idx].tier;
                 hb_groups
-                    .entry((ind, tier, yr))
+                    .entry((ind, tier, vv, yr))
                     .or_default()
                     .push((curr_idx, parsed_levels[prev_idx].val, parsed_levels[curr_idx].val));
             }
