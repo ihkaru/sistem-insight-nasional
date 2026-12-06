@@ -288,7 +288,7 @@ fn chart_desa_cantik_kk_usaha(repo_root: &Path) -> Option<ChartFigure> {
         "Perbandingan Jumlah KK vs Klaster Usaha pada 4 Desa Cantik Mempawah",
         &data,
         "Kepala Keluarga (KK)",
-        "Unit Usaha (Wilkerstat 2026_1)",
+        "Unit Usaha (Pemetaan Wilkerstat BPS 2026)",
     );
 
     Some(ChartFigure {
