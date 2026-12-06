@@ -7,6 +7,7 @@ use laravel::view::{Html, View, view};
 use serde::Serialize;
 
 use crate::services::SinRuntime;
+use crate::services::charts::{ChartFigure, build_home_charts};
 use crate::services::editorial::{
     CompiledArticle, EditorialCardView, LiveMacroStrip, build_catalog_cards,
     load_compiled_article, load_live_macro_strip,
@@ -16,6 +17,7 @@ use crate::services::editorial::{
 struct HomeViewData {
     #[serde(rename = "macro")]
     macro_strip: LiveMacroStrip,
+    home_charts: Vec<ChartFigure>,
     total_articles: usize,
     wave1: Vec<EditorialCardView>,
     wave2: Vec<EditorialCardView>,
@@ -52,11 +54,13 @@ pub async fn home(runtime: Inject<SinRuntime>) -> View {
     let wave3: Vec<_> = cards.iter().filter(|c| c.wave == 3).cloned().collect();
     let wave4: Vec<_> = cards.iter().filter(|c| c.wave == 4).cloned().collect();
     let macro_strip = load_live_macro_strip(&runtime.repo_root);
+    let home_charts = build_home_charts(&runtime.repo_root);
 
     view(
         "portal::home",
         HomeViewData {
             macro_strip,
+            home_charts,
             total_articles,
             wave1,
             wave2,

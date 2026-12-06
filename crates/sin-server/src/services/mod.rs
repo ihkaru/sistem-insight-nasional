@@ -1,3 +1,4 @@
+pub mod charts;
 pub mod editorial;
 pub mod sin_runtime;
 

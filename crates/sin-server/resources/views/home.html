@@ -53,6 +53,30 @@
     </div>
   </section>
 
+  {% if home_charts | length > 0 %}
+  <section class="wave-section" aria-label="Visualisasi Data Utama Mempawah">
+    <div class="wave-header">
+      <h2>Potret Visual Data Resmi Mempawah</h2>
+      <span class="wave-sub">Diagram SVG deterministik langsung dari basis data terverifikasi · ramah ponsel &amp; proyektor</span>
+    </div>
+    <div class="chart-grid">
+      {% for chart in home_charts %}
+      <figure class="chart-figure" id="{{ chart.id }}">
+        <figcaption class="chart-caption">
+          <h3>{{ chart.title }}</h3>
+          <p class="chart-sub">{{ chart.subtitle }}</p>
+        </figcaption>
+        <div class="chart-svg-wrap">{{ chart.svg_html | safe }}</div>
+        {% if chart.caveat %}
+        <p class="chart-caveat">{{ chart.caveat }}</p>
+        {% endif %}
+        <p class="chart-source">{{ chart.source_citation }}</p>
+      </figure>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
   <div class="filter-bar" role="group" aria-label="Filter Gelombang Uji">
     <button type="button" class="filter-chip" data-wave-filter="all" aria-pressed="true">Semua ({{ total_articles }})</button>
     <button type="button" class="filter-chip" data-wave-filter="1" aria-pressed="false">Gelombang 1: Kritis Des 2026 ({{ wave1 | length }})</button>

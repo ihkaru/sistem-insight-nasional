@@ -53,6 +53,24 @@
         </div>
       </header>
 
+      {% if article.charts | length > 0 %}
+      <section class="article-charts" aria-label="Visualisasi Data Terverifikasi">
+        {% for chart in article.charts %}
+        <figure class="chart-figure" id="{{ chart.id }}">
+          <figcaption class="chart-caption">
+            <h3>{{ chart.title }}</h3>
+            <p class="chart-sub">{{ chart.subtitle }}</p>
+          </figcaption>
+          <div class="chart-svg-wrap">{{ chart.svg_html | safe }}</div>
+          {% if chart.caveat %}
+          <p class="chart-caveat">{{ chart.caveat }}</p>
+          {% endif %}
+          <p class="chart-source">{{ chart.source_citation }}</p>
+        </figure>
+        {% endfor %}
+      </section>
+      {% endif %}
+
       <article class="prose">
         {{ article.body_html | safe }}
       </article>

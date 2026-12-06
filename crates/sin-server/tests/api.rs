@@ -203,6 +203,7 @@ async fn editorial_web_portal_article_one_click_deck_and_assets_render_ok(app: A
     home.assert_ok();
     let home_html = home.text();
     assert!(home_html.contains("Sistem Insight Nasional"));
+    assert!(home_html.contains("class=\"sin-chart\""));
     assert!(home_html.contains("/insight/simulasi-t1-pdrb-q1-2026"));
     assert!(home_html.contains("/deck/indikator-strategis"));
 
@@ -210,6 +211,8 @@ async fn editorial_web_portal_article_one_click_deck_and_assets_render_ok(app: A
     article.assert_ok();
     let article_html = article.text();
     assert!(article_html.contains("Paparkan (1-Klik Deck)"));
+    assert!(article_html.contains("class=\"sin-chart\""));
+    assert!(article_html.contains("41,08%"));
     assert!(article_html.contains("Konfirmasi &amp; Masukan Lapangan"));
     assert!(article_html.contains("<div class=\"table-wrap\"><table>"));
 

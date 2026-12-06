@@ -5,6 +5,8 @@ use std::path::Path;
 use pulldown_cmark::{Options, Parser, html};
 use serde::Serialize;
 
+use crate::services::charts::{ChartFigure, build_charts_for_slug};
+
 #[derive(Debug, Clone, Serialize)]
 pub struct EditorialCatalogEntry {
     pub slug: &'static str,
@@ -61,6 +63,7 @@ pub struct CompiledArticle {
     pub source_path: String,
     pub body_html: String,
     pub toc: Vec<TocItem>,
+    pub charts: Vec<ChartFigure>,
     pub slides: Vec<DeckSlideView>,
     pub word_count: usize,
 }
@@ -434,13 +437,15 @@ pub fn load_compiled_article(
     let entry = find_entry(slug)?;
     let full_path = repo_root.join(entry.relative_path);
     let raw_md = fs::read_to_string(&full_path).ok()?;
-    Some(compile_markdown_article(entry, &raw_md, feedback_count))
+    let charts = build_charts_for_slug(repo_root, slug);
+    Some(compile_markdown_article(entry, &raw_md, feedback_count, charts))
 }
 
 pub fn compile_markdown_article(
     entry: &EditorialCatalogEntry,
     raw_md: &str,
     feedback_count: i64,
+    charts: Vec<ChartFigure>,
 ) -> CompiledArticle {
     let word_count = raw_md.split_whitespace().count();
     let reading_minutes = (word_count / 180).max(1);
@@ -448,7 +453,7 @@ pub fn compile_markdown_article(
     let (body_md, toc, sections) = parse_sections_and_strip_h1(raw_md);
     let body_html = render_safe_markdown_html(&body_md);
 
-    let total_slides = sections.len() + 2; // Cover + N sections + Confirmation slide
+    let total_slides = 1 + charts.len() + sections.len() + 1; // Cover + Charts + N sections + Confirmation slide
     let mut slides = Vec::with_capacity(total_slides);
     slides.push(DeckSlideView {
         index: 1,
@@ -469,8 +474,32 @@ pub fn compile_markdown_article(
         ),
     });
 
+    for (c_idx, chart) in charts.iter().enumerate() {
+        let slide_no = 2 + c_idx;
+        let caveat_html = chart
+            .caveat
+            .as_deref()
+            .map(|c| format!("<p class=\"chart-caveat\">{}</p>", escape_html(c)))
+            .unwrap_or_default();
+        slides.push(DeckSlideView {
+            index: slide_no,
+            total: total_slides,
+            kind: "content".to_string(),
+            kicker: format!("Visualisasi {:02} · {}", c_idx + 1, entry.short_title),
+            title: chart.title.clone(),
+            body_html: format!(
+                "<p class=\"chart-sub\">{}</p><div class=\"chart-svg-wrap\">{}</div>{}<p class=\"chart-source\">{}</p>",
+                escape_html(&chart.subtitle),
+                chart.svg_html,
+                caveat_html,
+                escape_html(&chart.source_citation),
+            ),
+            speaker_note: format!("Paparkan grafik {}: {}. {}", chart.title, chart.subtitle, chart.source_citation),
+        });
+    }
+
     for (idx, (sec_title, sec_md)) in sections.into_iter().enumerate() {
-        let slide_no = idx + 2;
+        let slide_no = 2 + charts.len() + idx;
         let rendered = render_safe_markdown_html(&sec_md);
         let note = extract_speaker_note(&sec_title, &sec_md);
         slides.push(DeckSlideView {
@@ -513,6 +542,7 @@ pub fn compile_markdown_article(
         source_path: entry.relative_path.to_string(),
         body_html,
         toc,
+        charts,
         slides,
         word_count,
     }
@@ -716,7 +746,7 @@ mod tests {
     fn compiles_markdown_into_responsive_html_and_one_click_deck_slides() {
         let entry = &EDITORIAL_CATALOG[0];
         let sample = "# Judul Uji\n\n> Status: T1\n\n## 1. Angka Utama\n\n| Indikator | Nilai |\n|---|---|\n| PDRB | 8,25% |\n\n## 2. Rekomendasi\n\n- Uji lapangan segera.\n";
-        let compiled = compile_markdown_article(entry, sample, 2);
+        let compiled = compile_markdown_article(entry, sample, 2, Vec::new());
         assert_eq!(compiled.toc.len(), 2);
         assert_eq!(compiled.slides.len(), 4); // cover + 2 sections + feedback slide
         assert!(compiled.body_html.contains("<div class=\"table-wrap\"><table>"));
