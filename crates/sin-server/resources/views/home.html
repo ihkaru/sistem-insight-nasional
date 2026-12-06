@@ -4,7 +4,7 @@
 
 {% block content %}
 <main class="container" data-home-root data-initial-role="{{ active_role }}">
-  <!-- 1. Active Role Switcher Bar (shown once a role or overview is active) -->
+  {# 1. Active Role Switcher Bar #}
   <section
     class="role-active-bar{% if active_role == '' %} is-hidden{% endif %}"
     data-role-bar
@@ -22,7 +22,7 @@
     </div>
   </section>
 
-  <!-- 2. Role-First Entry Gateway (First screen — Zero Cognitive Overload) -->
+  {# 2. Role-First Entry Gateway #}
   <section
     class="role-gateway{% if active_role != '' %} is-hidden{% endif %}"
     data-role-gateway
@@ -90,7 +90,7 @@
     </div>
   </section>
 
-  <!-- 3. Focused Role Workspace (shown when a specific role is selected) -->
+  {# 3. Focused Role Workspace #}
   <section
     class="role-workspace{% if active_role == '' or active_role == 'semua' %} is-hidden{% endif %}"
     data-role-workspace
@@ -114,7 +114,7 @@
     </div>
     {% endfor %}
 
-    <!-- Role-filtered SVG charts (only 1–2 relevant charts shown) -->
+    {# Role-filtered SVG charts #}
     <section class="wave-section" data-role-charts-wrap>
       <div class="wave-header">
         <h2>Grafik Utama untuk Peran Anda</h2>
@@ -137,7 +137,7 @@
       </div>
     </section>
 
-    <!-- Role-filtered curated briefs -->
+    {# Role-filtered curated briefs #}
     <section class="wave-section">
       <div class="wave-header">
         <h2>Bahan Prioritas untuk Peran Anda</h2>
@@ -169,7 +169,7 @@
       </div>
     </section>
 
-    <!-- Role-filtered mini upcoming deadlines (max 3 shown by JS) -->
+    {# Role-filtered mini upcoming deadlines #}
     <section class="wave-section" data-role-deadlines-wrap>
       <div class="wave-header">
         <h2>Jadwal &amp; Tenggat Terdekat</h2>
@@ -195,7 +195,7 @@
     </section>
   </section>
 
-  <!-- 4. Panoramic Overview Workspace (Gambaran Besar Keseluruhan — ?peran=semua) -->
+  {# 4. Panoramic Overview Workspace #}
   <section
     class="overview-workspace{% if active_role != 'semua' %} is-hidden{% endif %}"
     data-overview-workspace
@@ -365,7 +365,7 @@
       </div>
     </section>
 
-    <!-- Separated Team & Expert Workspace Drawer (prevents cognitive noise for public readers) -->
+    {# Separated Team & Expert Workspace Drawer #}
     <details class="team-drawer">
       <summary>
         <span><strong>Ruang Tim Pembina &amp; Pakar</strong> — {{ expert_team_cards | length }} Draf Pengisian Konteks Indikator &amp; Peta Sponsor</span>

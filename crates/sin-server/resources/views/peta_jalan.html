@@ -45,7 +45,7 @@
     </div>
   </section>
 
-  <!-- Roadmap Controls -->
+  {# Roadmap Controls #}
   <section class="control-panel" aria-label="Saringan Peta Jalan">
     <div class="control-group">
       <div class="control-label">Pelaksana &amp; Status:</div>
@@ -95,7 +95,7 @@
     </div>
   </section>
 
-  <!-- Roadmap Items -->
+  {# Roadmap Items #}
   <section class="cal-list" data-rm-list aria-live="polite">
     {% for item in items %}
     <article
@@ -133,7 +133,7 @@
 
       {% if item.unmet_dependencies | length > 0 %}
       <div class="cal-meta-grid">
-        <div><strong>Menunggu penyelesaian:</strong> {{ item.unmet_dependencies | join(sep=", ") }}</div>
+        <div><strong>Menunggu penyelesaian:</strong> {{ item.unmet_dependencies | join(", ") }}</div>
       </div>
       {% endif %}
 
@@ -172,7 +172,7 @@
     Tidak ada item peta jalan yang cocok dengan kombinasi saringan saat ini.
   </p>
 
-  <!-- Persistent Field Progress Log -->
+  {# Persistent Field Progress Log #}
   <section id="catat-progres" class="feedback-card" aria-labelledby="rm-log-heading">
     <h2 id="rm-log-heading">Catat Progres Lapangan atau Keputusan Tim</h2>
     <p class="feedback-intro">
