@@ -4,26 +4,10 @@ use std::path::Path;
 
 use pulldown_cmark::{Options, Parser, html};
 use serde::Serialize;
+use sin_core::{EditorialCatalogEntryDoc, load_editorial_catalog};
 
+use crate::services::SinRuntime;
 use crate::services::charts::{ChartFigure, build_charts_for_slug};
-
-#[derive(Debug, Clone, Serialize)]
-pub struct EditorialCatalogEntry {
-    pub slug: &'static str,
-    pub title: &'static str,
-    pub short_title: &'static str,
-    pub wave: u8,
-    pub wave_label: &'static str,
-    pub audience: &'static str,
-    pub phase_ref: &'static str,
-    pub epistemic_mode: &'static str,
-    pub deadline_note: &'static str,
-    pub summary: &'static str,
-    pub relative_path: &'static str,
-    pub featured: bool,
-    pub roles: &'static [&'static str],
-    pub is_internal_team: bool,
-}
 
 #[derive(Debug, Clone, Serialize)]
 pub struct EditorialCardView {
@@ -33,6 +17,7 @@ pub struct EditorialCardView {
     pub wave: u8,
     pub wave_label: String,
     pub audience: String,
+    #[serde(skip)]
     pub phase_ref: String,
     pub epistemic_mode: String,
     pub deadline_note: String,
@@ -65,6 +50,7 @@ pub struct DeckSlideView {
 #[derive(Debug, Clone, Serialize)]
 pub struct CompiledArticle {
     pub card: EditorialCardView,
+    #[serde(skip)]
     pub source_path: String,
     pub body_html: String,
     pub toc: Vec<TocItem>,
@@ -84,397 +70,38 @@ pub struct LiveMacroStrip {
     pub total_observations: String,
 }
 
-pub const EDITORIAL_CATALOG: &[EditorialCatalogEntry] = &[
-    // Gelombang 1 — Kritis Sebelum 31 Desember 2026
-    EditorialCatalogEntry {
-        slug: "simulasi-t1-pdrb-q1-2026",
-        title: "Ringkasan Cepat PDRB TW I 2026, Pengangguran, & Kemiskinan Mempawah",
-        short_title: "Ringkasan PDRB TW I 2026 & Tenaga Kerja",
-        wave: 1,
-        wave_label: "Prioritas Desember 2026",
-        audience: "Pimpinan Daerah & BPS Mempawah",
-        phase_ref: "PH-0041D",
-        epistemic_mode: "Analisis Deskriptif (Draf Uji)",
-        deadline_note: "Prioritas Rapat Pimpinan",
-        summary: "Membedah lonjakan pertumbuhan ekonomi Mempawah TW I 2026 (+8,25%, peringkat #2 Kalbar; Industri +41,08% vs Konstruksi -56,08%) berdampingan dengan pengangguran (4,30%) dan kemiskinan (4,49%).",
-        relative_path: "docs/references/03-kabupaten-kota/61.02-mempawah/respons-cepat/simulasi-t1-pdrb-q1-2026-dan-tenaga-kerja.md",
-        featured: true,
-        roles: &["pimpinan", "tpid", "bps"],
-        is_internal_team: false,
-    },
-    EditorialCatalogEntry {
-        slug: "rencana-aksi-sdi-2027-2029",
-        title: "Draf Rencana Aksi Satu Data Indonesia (SDI) Kabupaten Mempawah 2027–2029",
-        short_title: "Draf Rencana Aksi SDI 2027–2029",
-        wave: 1,
-        wave_label: "Prioritas Desember 2026",
-        audience: "Forum SDI, Bapperida, & Diskominfo",
-        phase_ref: "PH-0019Z · EPSS 50301",
-        epistemic_mode: "Draf Regulasi Forum SDI",
-        deadline_note: "Tenggat 31 Des 2026",
-        summary: "Penerus Rencana Aksi SDI 2024–2026 yang berakhir 31 Desember 2026 sekaligus kunci pengamanan bukti dukung tahun pertama untuk penilaian EPSS 2028.",
-        relative_path: "docs/references/03-kabupaten-kota/61.02-mempawah/paket-quick-win-2026/01-draf-rencana-aksi-sdi-mempawah-2027-2029.md",
-        featured: true,
-        roles: &["pimpinan", "walidata", "bps"],
-        is_internal_team: false,
-    },
-    EditorialCatalogEntry {
-        slug: "4-desa-cantik-mempawah",
-        title: "Paket Insight & RKP Desa: 4 Desa Cantik Kabupaten Mempawah",
-        short_title: "Paket Insight 4 Desa Cantik & RKP Desa",
-        wave: 1,
-        wave_label: "Prioritas Desember 2026",
-        audience: "Perangkat 4 Desa Cantik & Pembina BPS",
-        phase_ref: "PH-0073..PH-0078",
-        epistemic_mode: "Data Agregat Desa · Tanpa Identitas Individu",
-        deadline_note: "Tenggat RKP Desa 31 Des 2026",
-        summary: "Profil 91 satuan lingkungan, 4.312 KK, dan 2.098 klaster usaha di Sejegi, Pasir Palembang, Kel. Pasir Wan Salim, dan Sungai Bakau Kecil tanpa data pribadi warga.",
-        relative_path: "docs/references/04-desa-kelurahan/61.02-mempawah/paket-insight-4-desa-cantik-mempawah.md",
-        featured: true,
-        roles: &["desa", "bps"],
-        is_internal_team: false,
-    },
-    EditorialCatalogEntry {
-        slug: "playbook-hub-and-spoke",
-        title: "Panduan 1 Halaman Kerja Sama BPS Mempawah ↔ Diskominfo",
-        short_title: "Panduan Kerja Sama BPS ↔ Diskominfo",
-        wave: 1,
-        wave_label: "Prioritas Desember 2026",
-        audience: "Prakom & Statistisi Diskominfo + BPS",
-        phase_ref: "PH-0019Y · RISK-18/19",
-        epistemic_mode: "Panduan Operasional Bersama",
-        deadline_note: "Aktivasi sebelum Jan 2027",
-        summary: "Membagi peran dapur pengolahan data aman bersama Diskominfo agar 23 OPD cukup menerima hasil jadi yang langsung meringankan kerja mereka.",
-        relative_path: "docs/references/03-kabupaten-kota/61.02-mempawah/walidata-kabkot/playbook-hub-and-spoke-bps-diskominfo.md",
-        featured: false,
-        roles: &["walidata", "bps"],
-        is_internal_team: false,
-    },
-    // Gelombang 2 — Bukti Dukung EPSS 2026 & Forum Rutin
-    EditorialCatalogEntry {
-        slug: "ringkasan-eksekutif-pimpinan",
-        title: "Paket Insight Ringkas Pimpinan Daerah Kabupaten Mempawah",
-        short_title: "Ringkasan Eksekutif Pimpinan Daerah",
-        wave: 2,
-        wave_label: "Forum Rutin & Tata Kelola 2026",
-        audience: "Bupati, Sekda, & Bapperida",
-        phase_ref: "PH-0035 · EA-10",
-        epistemic_mode: "Analisis Deskriptif (Draf Uji)",
-        deadline_note: "Bahan Musrenbang / LKPJ Q1 2027",
-        summary: "Ikhtisar satu layar capaian makro RPJMD 2025–2029, posisi ekonomi TW I 2026, sebaran usaha mikro, dan catatan keterbatasan metodologi secara terbuka.",
-        relative_path: "docs/references/03-kabupaten-kota/61.02-mempawah/respons-cepat/paket-insight-ringkas-pimpinan-mempawah.md",
-        featured: false,
-        roles: &["pimpinan", "bps"],
-        is_internal_team: false,
-    },
-    EditorialCatalogEntry {
-        slug: "lembar-bahan-tpid",
-        title: "Contoh Lembar Bahan Rapat Rutin TPID Mempawah",
-        short_title: "Lembar Bahan Rapat Rutin TPID",
-        wave: 2,
-        wave_label: "Forum Rutin & Tata Kelola 2026",
-        audience: "Tim Pengendalian Inflasi Daerah (TPID)",
-        phase_ref: "PH-0019M · Uji Asumsi A1",
-        epistemic_mode: "Analisis Deskriptif Mingguan",
-        deadline_note: "Rapat rutin TPID berjalan",
-        summary: "Format satu halaman pantauan harga pangan harian/mingguan dan peringatan lonjakan >=5% sebagai bahan langsung rapat TPID tanpa aplikasi baru.",
-        relative_path: "docs/references/03-kabupaten-kota/61.02-mempawah/kegiatan-rutin/contoh-lembar-bahan-tpid-2026-12-04.md",
-        featured: false,
-        roles: &["tpid", "pimpinan", "bps"],
-        is_internal_team: false,
-    },
-    EditorialCatalogEntry {
-        slug: "sop-quality-gate-walidata",
-        title: "Draf SOP Pemeriksaan Kualitas Walidata Diskominfo",
-        short_title: "Draf SOP Uji Kualitas Walidata",
-        wave: 2,
-        wave_label: "Forum Rutin & Tata Kelola 2026",
-        audience: "Walidata Diskominfo Mempawah",
-        phase_ref: "PH-0019Z · EPSS 40103",
-        epistemic_mode: "Templat Tata Kelola 2026",
-        deadline_note: "Kunci bukti dukung 2026",
-        summary: "Prosedur ringkas pemeriksaan kualitas pra-publikasi Bank Oneda untuk mencegah dataset rusak, kolom persen >100%, dan kebocoran data pribadi.",
-        relative_path: "docs/references/03-kabupaten-kota/61.02-mempawah/paket-quick-win-2026/05-draf-sop-quality-gate-walidata-diskominfo.md",
-        featured: false,
-        roles: &["walidata", "bps"],
-        is_internal_team: false,
-    },
-    EditorialCatalogEntry {
-        slug: "arc-opd-2027",
-        title: "Templat Jadwal Rilis Terencana (ARC) OPD 2027",
-        short_title: "Templat Jadwal Rilis OPD 2027",
-        wave: 2,
-        wave_label: "Forum Rutin & Tata Kelola 2026",
-        audience: "23 OPD Produsen Data & Diskominfo",
-        phase_ref: "PH-0019Z · EPSS 20302",
-        epistemic_mode: "Templat Tata Kelola 2026",
-        deadline_note: "Jadwal rilis 2027",
-        summary: "Kalender rilis terencana bagi 23 OPD untuk menaikkan ketepatan waktu dan keterbukaan jadwal publikasi data sektoral.",
-        relative_path: "docs/references/03-kabupaten-kota/61.02-mempawah/paket-quick-win-2026/03-templat-advance-release-calendar-opd-2027.md",
-        featured: false,
-        roles: &["walidata", "opd", "bps"],
-        is_internal_team: false,
-    },
-    EditorialCatalogEntry {
-        slug: "klausul-aktualitas-kak-opd",
-        title: "Templat Klausul Ketepatan Waktu pada KAK OPD",
-        short_title: "Templat Klausul Ketepatan Waktu KAK OPD",
-        wave: 2,
-        wave_label: "Forum Rutin & Tata Kelola 2026",
-        audience: "Perencana 23 OPD & Bapperida",
-        phase_ref: "PH-0019Z · EPSS 20301",
-        epistemic_mode: "Templat Tata Kelola 2026",
-        deadline_note: "Kunci bukti dukung 2026",
-        summary: "Klausul baku yang langsung dapat ditempel ke Kerangka Acuan Kerja (KAK) kegiatan data OPD untuk meningkatkan kepatuhan ketepatan waktu tanpa biaya tambahan.",
-        relative_path: "docs/references/03-kabupaten-kota/61.02-mempawah/paket-quick-win-2026/02-templat-klausul-aktualitas-kak-opd.md",
-        featured: false,
-        roles: &["opd", "pimpinan", "walidata"],
-        is_internal_team: false,
-    },
-    EditorialCatalogEntry {
-        slug: "pakta-netralitas-metodologi",
-        title: "Templat Pakta Netralitas & Transparansi Metodologi Statistik",
-        short_title: "Pakta Netralitas & Transparansi Metodologi",
-        wave: 2,
-        wave_label: "Forum Rutin & Tata Kelola 2026",
-        audience: "Walidata Diskominfo & 23 OPD",
-        phase_ref: "PH-0019Z · EPSS 40102",
-        epistemic_mode: "Templat Tata Kelola 2026",
-        deadline_note: "Kunci bukti dukung 2026",
-        summary: "Lembar komitmen profesionalitas, independensi metodologi, dan keterbukaan catatan revisi bagi produsen data sektoral Kabupaten Mempawah.",
-        relative_path: "docs/references/03-kabupaten-kota/61.02-mempawah/paket-quick-win-2026/04-templat-pakta-netralitas-dan-transparansi-metodologi.md",
-        featured: false,
-        roles: &["walidata", "opd"],
-        is_internal_team: false,
-    },
-    EditorialCatalogEntry {
-        slug: "peta-sponsor-peran",
-        title: "Peta Sponsor Menurut Peran Jabatan & Catatan Uji Awal",
-        short_title: "Peta Sponsor Menurut Peran Jabatan",
-        wave: 2,
-        wave_label: "Ruang Tim Pembina & Pakar",
-        audience: "Tim Pembina BPS Mempawah",
-        phase_ref: "PH-0019S · RISK-18",
-        epistemic_mode: "Catatan Internal Tim Pembina",
-        deadline_note: "Diperbarui tiap sesi uji",
-        summary: "Pemetaan mitra kunci berdasarkan peran jabatan (bukan individu) untuk menjaga keberlanjutan pembinaan lintas OPD saat terjadi mutasi pejabat.",
-        relative_path: "docs/references/03-kabupaten-kota/61.02-mempawah/pakar-lapangan/peta-sponsor-menurut-peran.md",
-        featured: false,
-        roles: &["bps"],
-        is_internal_team: true,
-    },
-    // Gelombang 3 — Pilot 5 Klaster OPD (Lokus Emas EPSS 2028 & Sektor Prioritas)
-    EditorialCatalogEntry {
-        slug: "pilot-lokus-emas-bpkad",
-        title: "Paket Pilot #1: BPKAD — Kapasitas Fiskal, APBD, & Kinerja Daerah",
-        short_title: "Pilot #1 BPKAD (Lokus Prioritas 2028)",
-        wave: 3,
-        wave_label: "Paket 5 Klaster OPD",
-        audience: "BPKAD & TAPD Mempawah",
-        phase_ref: "PH-0037 · Lokus Emas #1",
-        epistemic_mode: "Analisis Deskriptif + Bukti Dukung",
-        deadline_note: "Renja / RKPD Q1 2027",
-        summary: "Menyandingkan dinamika APBD dan transfer pusat dengan capaian makro RPJMD beserta 4 lampiran bukti dukung tata kelola statistik bagi BPKAD.",
-        relative_path: "docs/references/03-kabupaten-kota/61.02-mempawah/opd-dinas/paket-insight-lokus-emas-bpkad.md",
-        featured: false,
-        roles: &["opd", "pimpinan"],
-        is_internal_team: false,
-    },
-    EditorialCatalogEntry {
-        slug: "pilot-lokus-emas-dpmptsp",
-        title: "Paket Pilot #2: DPMPTSP-UKM — Investasi PMDN & Klaster UMKM",
-        short_title: "Pilot #2 DPMPTSP-UKM (Lokus Prioritas 2028)",
-        wave: 3,
-        wave_label: "Paket 5 Klaster OPD",
-        audience: "DPMPTSPKUKM Mempawah",
-        phase_ref: "PH-0038 · Lokus Emas #2",
-        epistemic_mode: "Analisis Deskriptif + Bukti Dukung",
-        deadline_note: "Renja / RKPD Q1 2027",
-        summary: "Realisasi investasi dalam negeri (Rp 4,088 T), peta konsentrasi usaha mikro Pemetaan Wilkerstat BPS 2026, dan daftar perbaikan metadata sektoral.",
-        relative_path: "docs/references/03-kabupaten-kota/61.02-mempawah/opd-dinas/paket-insight-lokus-emas-dpmptsp.md",
-        featured: false,
-        roles: &["opd", "pimpinan"],
-        is_internal_team: false,
-    },
-    EditorialCatalogEntry {
-        slug: "pilot-dinkes-rsud",
-        title: "Paket Pilot #3: Dinkes-PPKB & RSUD dr. Rubini — Harapan Hidup & Kesehatan",
-        short_title: "Pilot #3 Dinkes-PPKB & RSUD dr. Rubini",
-        wave: 3,
-        wave_label: "Paket 5 Klaster OPD",
-        audience: "Dinkes-PPKB & RSUD dr. Rubini",
-        phase_ref: "PH-0039",
-        epistemic_mode: "Analisis Deskriptif + Bukti Dukung",
-        deadline_note: "Renja / Pembinaan 2027",
-        summary: "Menyandingkan Umur Harapan Hidup Mempawah 2026 (75,13 tahun), perlambatan sektor Jasa Kesehatan (-4,69%), serta pemeriksaan konsistensi data layanan kesehatan.",
-        relative_path: "docs/references/03-kabupaten-kota/61.02-mempawah/opd-dinas/paket-insight-pilot-dinkes-rsud.md",
-        featured: false,
-        roles: &["opd"],
-        is_internal_team: false,
-    },
-    EditorialCatalogEntry {
-        slug: "pilot-disperindagnaker-dinsos",
-        title: "Paket Pilot #4: Disperindagnaker & Dinsos — Tenaga Kerja & Kemiskinan",
-        short_title: "Pilot #4 Disperindagnaker & Dinsos",
-        wave: 3,
-        wave_label: "Paket 5 Klaster OPD",
-        audience: "Disperindagnaker & Dinsos P3APMPD",
-        phase_ref: "PH-0040",
-        epistemic_mode: "Analisis Deskriptif + Bukti Dukung",
-        deadline_note: "Renja / Pembinaan 2027",
-        summary: "Mengawal transisi pekerja pasca-kontraksi Konstruksi (-56,08%) vs ekspansi Industri (+41,08%), penurunan pengangguran (4,30%), dan sinkronisasi data sosial.",
-        relative_path: "docs/references/03-kabupaten-kota/61.02-mempawah/opd-dinas/paket-insight-pilot-disperindagnaker-dinsos.md",
-        featured: false,
-        roles: &["opd", "tpid"],
-        is_internal_team: false,
-    },
-    EditorialCatalogEntry {
-        slug: "pilot-distan-dpupr-disperkimtan",
-        title: "Paket Pilot #5: Distan, DPUPR, & Disperkimtan — Pertanian & Permukiman",
-        short_title: "Pilot #5 Distan, DPUPR, & Disperkimtan",
-        wave: 3,
-        wave_label: "Paket 5 Klaster OPD",
-        audience: "Distan, DPUPR, & Disperkimtan",
-        phase_ref: "PH-0041",
-        epistemic_mode: "Analisis Deskriptif + Bukti Dukung",
-        deadline_note: "Renja / Pembinaan 2027",
-        summary: "Menyoroti pertumbuhan Pertanian (+13,20%), sanitasi layak (80,80%), air minum layak (90,19%), serta penyelarasan 1.761 unit rumah tidak layak huni.",
-        relative_path: "docs/references/03-kabupaten-kota/61.02-mempawah/opd-dinas/paket-insight-pilot-distan-dpupr-disperkimtan.md",
-        featured: false,
-        roles: &["opd", "desa"],
-        is_internal_team: false,
-    },
-    // Gelombang 4 — Pengisian 6 Dosier Pakar Gelombang Pertama (Ruang Tim Pembina & Pakar)
-    EditorialCatalogEntry {
-        slug: "dosier-21-pertumbuhan-ekonomi",
-        title: "Profil Indikator #21: Pertumbuhan Ekonomi (Pengisian Konteks Pakar)",
-        short_title: "Profil Indikator #21: Pertumbuhan Ekonomi",
-        wave: 4,
-        wave_label: "Ruang Pakar — 6 Indikator Prioritas",
-        audience: "Tim Neraca BPS Mempawah & Bapperida",
-        phase_ref: "PH-0019P · rpjmd.21",
-        epistemic_mode: "Draf Pakar — Menunggu Konteks",
-        deadline_note: "Target terisi Jan 2027",
-        summary: "Target RPJMD 2025–2030, seri resmi PDRB BPS Mempawah, dan slot pengisian konteks pakar agar penjelasan pertumbuhan ekonomi siap dipakai di rapat pimpinan.",
-        relative_path: "docs/references/03-kabupaten-kota/61.02-mempawah/dosier-indikator/21-pertumbuhan-ekonomi.md",
-        featured: false,
-        roles: &["bps"],
-        is_internal_team: true,
-    },
-    EditorialCatalogEntry {
-        slug: "dosier-25-kemiskinan",
-        title: "Profil Indikator #25: Tingkat Kemiskinan (Pengisian Konteks Pakar)",
-        short_title: "Profil Indikator #25: Tingkat Kemiskinan",
-        wave: 4,
-        wave_label: "Ruang Pakar — 6 Indikator Prioritas",
-        audience: "Tim Sosial BPS Mempawah & Dinsos P3APMPD",
-        phase_ref: "PH-0019P · rpjmd.25",
-        epistemic_mode: "Draf Pakar — Menunggu Konteks",
-        deadline_note: "Target terisi Jan 2027",
-        summary: "Target kemiskinan RPJMD (4,80% → 4,65%), catatan keterbatasan survei Susenas, dan slot konfirmasi program penanggulangan kemiskinan daerah.",
-        relative_path: "docs/references/03-kabupaten-kota/61.02-mempawah/dosier-indikator/25-tingkat-kemiskinan.md",
-        featured: false,
-        roles: &["bps"],
-        is_internal_team: true,
-    },
-    EditorialCatalogEntry {
-        slug: "dosier-26-tpt",
-        title: "Profil Indikator #26: Tingkat Pengangguran Terbuka (Pengisian Konteks Pakar)",
-        short_title: "Profil Indikator #26: Tingkat Pengangguran Terbuka",
-        wave: 4,
-        wave_label: "Ruang Pakar — 6 Indikator Prioritas",
-        audience: "Tim Sosial BPS & Disperindagnaker",
-        phase_ref: "PH-0019P · rpjmd.26",
-        epistemic_mode: "Draf Pakar — Menunggu Konteks",
-        deadline_note: "Target terisi Jan 2027",
-        summary: "Target pengangguran RPJMD (6,57% → 6,16%), pemetaan Sakernas dengan data pencari kerja OPD, dan slot konteks pasar kerja lokal.",
-        relative_path: "docs/references/03-kabupaten-kota/61.02-mempawah/dosier-indikator/26-tingkat-pengangguran-terbuka.md",
-        featured: false,
-        roles: &["bps"],
-        is_internal_team: true,
-    },
-    EditorialCatalogEntry {
-        slug: "dosier-08-ipm",
-        title: "Profil Indikator #08: Indeks Pembangunan Manusia (Pengisian Konteks Pakar)",
-        short_title: "Profil Indikator #08: Indeks Pembangunan Manusia",
-        wave: 4,
-        wave_label: "Ruang Pakar — 6 Indikator Prioritas",
-        audience: "Tim Sosial BPS, Dinkes, & Disdikporapar",
-        phase_ref: "PH-0019P · rpjmd.08",
-        epistemic_mode: "Draf Pakar — Menunggu Konteks",
-        deadline_note: "Target terisi Jan 2027",
-        summary: "Komponen IPM seri terbaru (harapan hidup, lama sekolah, pengeluaran per kapita) beserta slot verifikasi pakar & batas perbandingan antar-tahun.",
-        relative_path: "docs/references/03-kabupaten-kota/61.02-mempawah/dosier-indikator/08-indeks-pembangunan-manusia.md",
-        featured: false,
-        roles: &["bps"],
-        is_internal_team: true,
-    },
-    EditorialCatalogEntry {
-        slug: "dosier-22-rasio-gini",
-        title: "Profil Indikator #22: Rasio Gini Pengeluaran (Pengisian Konteks Pakar)",
-        short_title: "Profil Indikator #22: Rasio Gini",
-        wave: 4,
-        wave_label: "Ruang Pakar — 6 Indikator Prioritas",
-        audience: "Tim Sosial BPS & Bapperida",
-        phase_ref: "PH-0019P · rpjmd.22",
-        epistemic_mode: "Draf Pakar — Menunggu Konteks",
-        deadline_note: "Target terisi Jan 2027",
-        summary: "Ketimpangan pengeluaran Kabupaten Mempawah (2025: 0,257), catatan ketidakpastian sampling Susenas, dan slot konteks pakar daerah.",
-        relative_path: "docs/references/03-kabupaten-kota/61.02-mempawah/dosier-indikator/22-rasio-gini.md",
-        featured: false,
-        roles: &["bps"],
-        is_internal_team: true,
-    },
-    EditorialCatalogEntry {
-        slug: "dosier-10-stunting",
-        title: "Profil Indikator #10: Prevalensi Stunting (Pengisian Konteks Pakar)",
-        short_title: "Profil Indikator #10: Prevalensi Stunting",
-        wave: 4,
-        wave_label: "Ruang Pakar — 6 Indikator Prioritas",
-        audience: "Dinkes-PPKB & Tim Pembina BPS",
-        phase_ref: "PH-0019P · rpjmd.10",
-        epistemic_mode: "Draf Pakar — Menunggu Konteks",
-        deadline_note: "Target terisi Jan 2027",
-        summary: "Profil jembatan pembinaan Dinkes-PPKB untuk menyepakati sumber resmi survei gizi nasional vs pencatatan rutin dan catatan metodologinya.",
-        relative_path: "docs/references/03-kabupaten-kota/61.02-mempawah/dosier-indikator/10-prevalensi-stunting-pendek-dan-sangat-pendek.md",
-        featured: false,
-        roles: &["bps"],
-        is_internal_team: true,
-    },
-];
-
-pub fn find_entry(slug: &str) -> Option<&'static EditorialCatalogEntry> {
-    EDITORIAL_CATALOG.iter().find(|e| e.slug == slug)
-}
-
 pub fn build_catalog_cards(
     repo_root: &Path,
     feedback_counts: &HashMap<String, i64>,
 ) -> Vec<EditorialCardView> {
-    EDITORIAL_CATALOG
+    let Ok(catalog) = load_editorial_catalog(repo_root) else {
+        return Vec::new();
+    };
+    catalog
+        .entries
         .iter()
         .map(|entry| {
-            let full_path = repo_root.join(entry.relative_path);
+            let full_path = repo_root.join(&entry.relative_path);
             let words = fs::read_to_string(&full_path)
                 .map(|s| s.split_whitespace().count())
                 .unwrap_or(240);
             let reading_minutes = (words / 180).max(1);
             EditorialCardView {
-                slug: entry.slug.to_string(),
-                title: entry.title.to_string(),
-                short_title: entry.short_title.to_string(),
+                slug: entry.slug.clone(),
+                title: entry.title.clone(),
+                short_title: entry.short_title.clone(),
                 wave: entry.wave,
-                wave_label: entry.wave_label.to_string(),
-                audience: entry.audience.to_string(),
-                phase_ref: entry.phase_ref.to_string(),
-                epistemic_mode: entry.epistemic_mode.to_string(),
-                deadline_note: entry.deadline_note.to_string(),
-                summary: entry.summary.to_string(),
+                wave_label: entry.wave_label.clone(),
+                audience: entry.audience.clone(),
+                phase_ref: entry.phase_ref.clone(),
+                epistemic_mode: entry.epistemic_mode.clone(),
+                deadline_note: entry.deadline_note.clone(),
+                summary: entry.summary.clone(),
                 featured: entry.featured,
-                roles: entry.roles.iter().map(|r| (*r).to_string()).collect(),
+                roles: entry.roles.clone(),
                 roles_csv: entry.roles.join(","),
                 is_internal_team: entry.is_internal_team,
-                feedback_count: *feedback_counts.get(entry.slug).unwrap_or(&0),
+                feedback_count: *feedback_counts.get(&entry.slug).unwrap_or(&0),
                 reading_minutes,
             }
         })
@@ -486,15 +113,16 @@ pub fn load_compiled_article(
     slug: &str,
     feedback_count: i64,
 ) -> Option<CompiledArticle> {
-    let entry = find_entry(slug)?;
-    let full_path = repo_root.join(entry.relative_path);
+    let catalog = load_editorial_catalog(repo_root).ok()?;
+    let entry = catalog.entries.iter().find(|e| e.slug == slug)?;
+    let full_path = repo_root.join(&entry.relative_path);
     let raw_md = fs::read_to_string(&full_path).ok()?;
     let charts = build_charts_for_slug(repo_root, slug);
     Some(compile_markdown_article(entry, &raw_md, feedback_count, charts))
 }
 
 pub fn compile_markdown_article(
-    entry: &EditorialCatalogEntry,
+    entry: &EditorialCatalogEntryDoc,
     raw_md: &str,
     feedback_count: i64,
     charts: Vec<ChartFigure>,
@@ -512,14 +140,14 @@ pub fn compile_markdown_article(
         index: 1,
         total: total_slides,
         kind: "cover".to_string(),
-        kicker: entry.wave_label.to_string(),
-        title: entry.title.to_string(),
+        kicker: entry.wave_label.clone(),
+        title: entry.title.clone(),
         body_html: format!(
             "<p class=\"deck-lead\">{}</p><div class=\"deck-meta-row\"><span>Audiens: <strong>{}</strong></span><span>Mode: <strong>{}</strong></span><span>Tenggat: <strong>{}</strong></span></div>",
-            escape_html(entry.summary),
-            escape_html(entry.audience),
-            escape_html(entry.epistemic_mode),
-            escape_html(entry.deadline_note),
+            escape_html(&entry.summary),
+            escape_html(&entry.audience),
+            escape_html(&entry.epistemic_mode),
+            escape_html(&entry.deadline_note),
         ),
         speaker_note: format!(
             "Buka paparan untuk {}. Tekankan bahwa materi ini berstatus {} dan terbuka untuk koreksi lapangan sebelum pengesahan.",
@@ -604,15 +232,33 @@ pub fn compile_markdown_article(
     }
 }
 
+pub async fn load_live_macro_strip_live(runtime: &SinRuntime) -> LiveMacroStrip {
+    let mut strip = load_live_macro_strip(&runtime.repo_root);
+    if let Ok(store) = runtime.store().await
+        && let Ok(qr) = store.quality_report().await
+    {
+        if qr.total_observations > 0 {
+            strip.total_observations = format_id_int(qr.total_observations as u64);
+        }
+        if qr.total_checks > 0 {
+            strip.doctor_badge = format!(
+                "{}/{} Pemeriksaan Kualitas Lulus",
+                qr.passed_checks, qr.total_checks
+            );
+        }
+    }
+    strip
+}
+
 pub fn load_live_macro_strip(repo_root: &Path) -> LiveMacroStrip {
     let fallback = LiveMacroStrip {
-        pdrb_q1_yoy: "+8,25%".into(),
-        pdrb_q1_adhb: "Rp 3.604,96 M".into(),
-        tpt_2026: "4,30%".into(),
-        kemiskinan_2025: "4,49%".into(),
-        ipm_2026: "71,49".into(),
-        doctor_badge: "29/29 Uji Kualitas Lulus".into(),
-        total_observations: "269.047".into(),
+        pdrb_q1_yoy: "—".into(),
+        pdrb_q1_adhb: "—".into(),
+        tpt_2026: "—".into(),
+        kemiskinan_2025: "—".into(),
+        ipm_2026: "—".into(),
+        doctor_badge: "Verifikasi Berjalan".into(),
+        total_observations: "0".into(),
     };
 
     let bridge_path =
@@ -624,11 +270,9 @@ pub fn load_live_macro_strip(repo_root: &Path) -> LiveMacroStrip {
         return fallback;
     };
 
-    let passed = val["doctorSummary"]["passedChecks"].as_u64().unwrap_or(29);
-    let total = val["doctorSummary"]["totalChecks"].as_u64().unwrap_or(29);
-    let obs = val["doctorSummary"]["totalObservations"]
-        .as_u64()
-        .unwrap_or(269047);
+    let passed = val["doctorSummary"]["passedChecks"].as_u64().unwrap_or(0);
+    let total = val["doctorSummary"]["totalChecks"].as_u64().unwrap_or(0);
+    let obs = val["doctorSummary"]["totalObservations"].as_u64().unwrap_or(0);
 
     let mut pdrb_yoy = fallback.pdrb_q1_yoy;
     let mut pdrb_adhb = fallback.pdrb_q1_adhb;
@@ -997,10 +641,21 @@ fn format_id_decimal(v: f64) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::path::PathBuf;
+
+    fn repo_root() -> PathBuf {
+        PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .parent()
+            .unwrap()
+            .parent()
+            .unwrap()
+            .to_path_buf()
+    }
 
     #[test]
     fn compiles_markdown_into_responsive_html_and_one_click_deck_slides() {
-        let entry = &EDITORIAL_CATALOG[0];
+        let catalog = load_editorial_catalog(&repo_root()).unwrap();
+        let entry = &catalog.entries[0];
         let sample = "# Judul Uji\n\n> Status: T1\n\n## 1. Angka Utama\n\n| Indikator | Nilai |\n|---|---|\n| PDRB | 8,25% |\n\n## 2. Rekomendasi\n\n- Uji lapangan segera.\n";
         let compiled = compile_markdown_article(entry, sample, 2, Vec::new());
         assert_eq!(compiled.toc.len(), 2);
@@ -1013,21 +668,23 @@ mod tests {
 
     #[test]
     fn every_catalog_slug_is_unique_and_valid() {
+        let catalog = load_editorial_catalog(&repo_root()).unwrap();
         let mut seen = std::collections::HashSet::new();
-        for item in EDITORIAL_CATALOG {
-            assert!(seen.insert(item.slug), "duplicate slug {}", item.slug);
+        for item in &catalog.entries {
+            assert!(seen.insert(item.slug.clone()), "duplicate slug {}", item.slug);
             assert!(
                 item.slug
                     .chars()
                     .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
             );
         }
-        assert!(EDITORIAL_CATALOG.len() >= 22);
+        assert!(catalog.entries.len() >= 22);
     }
 
     #[test]
     fn public_rendering_contains_zero_internal_repo_jargon() {
-        let entry = &EDITORIAL_CATALOG[0];
+        let catalog = load_editorial_catalog(&repo_root()).unwrap();
+        let entry = &catalog.entries[0];
         let dirty = "# Uji\n\n> Mode: `T1_DESKRIPTIF_TANPA_KLAIM_SEBAB` (`PH-0041D`, `RISK-07`, `EA-02`)\n\n## 1. Data\n\nFlag: `panel_attrition_partial_release`.\n";
         let compiled = compile_markdown_article(entry, dirty, 0, Vec::new());
         for forbidden in [
@@ -1053,7 +710,8 @@ mod tests {
 
     #[test]
     fn all_22_catalog_articles_render_zero_internal_jargon() {
-        let root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let root = repo_root();
+        let catalog = load_editorial_catalog(&root).unwrap();
         let forbidden_tokens = [
             "PH-",
             "RISK-",
@@ -1078,8 +736,8 @@ mod tests {
             "T1_DESKRIPTIF_TANPA_KLAIM_SEBAB",
             "panel_attrition_partial_release",
         ];
-        for entry in EDITORIAL_CATALOG {
-            let full_path = root.join(entry.relative_path);
+        for entry in &catalog.entries {
+            let full_path = root.join(&entry.relative_path);
             let raw = std::fs::read_to_string(&full_path)
                 .unwrap_or_else(|e| panic!("failed reading {}: {e}", full_path.display()));
             let compiled = compile_markdown_article(entry, &raw, 0, Vec::new());

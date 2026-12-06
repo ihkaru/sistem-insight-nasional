@@ -202,60 +202,71 @@ async fn editorial_web_portal_article_one_click_deck_and_assets_render_ok(app: A
     let home = app.get("/").await;
     home.assert_ok();
     let home_html = home.text();
+    assert!(home_html.contains("data-page="));
+    assert!(home_html.contains("Home"));
     assert!(home_html.contains("Sistem Insight Nasional"));
-    assert!(home_html.contains("class=\"sin-chart\""));
+    assert!(home_html.contains("simulasi-t1-pdrb-q1-2026"));
+    assert!(home_html.contains("sin-chart"));
     assert!(!home_html.contains("PH-0041D"));
     assert!(!home_html.contains("laravel-rust"));
-    assert!(home_html.contains("/insight/simulasi-t1-pdrb-q1-2026"));
-    assert!(home_html.contains("/deck/indikator-strategis"));
 
     let article = app.get("/insight/simulasi-t1-pdrb-q1-2026").await;
     article.assert_ok();
     let article_html = article.text();
-    assert!(article_html.contains("Paparkan (Mode Slide)"));
-    assert!(article_html.contains("class=\"sin-chart\""));
+    assert!(article_html.contains("Article"));
+    assert!(article_html.contains("sin-chart"));
     assert!(article_html.contains("41,08%"));
     assert!(!article_html.contains("RISK-07"));
     assert!(!article_html.contains("panel_attrition_partial_release"));
-    assert!(article_html.contains("Konfirmasi &amp; Masukan Lapangan"));
-    assert!(article_html.contains("<div class=\"table-wrap\"><table>"));
 
     let deck = app.get("/insight/simulasi-t1-pdrb-q1-2026/deck").await;
     deck.assert_ok();
     let deck_html = deck.text();
-    assert!(deck_html.contains("data-deck-root"));
-    assert!(deck_html.contains("CATATAN PEMBICARA"));
+    assert!(deck_html.contains("Deck"));
+    assert!(deck_html.contains("speaker_note"));
 
     app.get("/deck/indikator-strategis").await.assert_ok();
-    app.get("/vendor/portal/editorial.css").await.assert_ok();
-    app.get("/vendor/portal/portal.js").await.assert_ok();
     app.get("/insight/slug-tidak-ada").await.assert_status(404);
 
-    // Role-first query route, SSoT Calendar, and SSoT Roadmap Control Room
+    // Role-first query route, SSoT Calendar, Unified Jira Timeline, and SSoT Roadmap Control Room
     let desa_home = app.get("/?peran=desa").await;
     desa_home.assert_ok();
     let desa_html = desa_home.text();
-    assert!(desa_html.contains("data-initial-role=\"desa\""));
+    assert!(desa_html.contains("desa"));
     assert!(desa_html.contains("Pemerintah Desa / Desa Cantik"));
 
     let cal = app.get("/kalender?peran=desa").await;
     cal.assert_ok();
     let cal_html = cal.text();
-    assert!(cal_html.contains("Kalender Tenggat"));
+    assert!(cal_html.contains("Calendar"));
     assert!(cal_html.contains("daftar usulan RKP Desa"));
     assert!(!cal_html.contains("PH-0019D"));
+
+    let tl = app.get("/timeline?peran=desa").await;
+    tl.assert_ok();
+    let tl_html = tl.text();
+    assert!(tl_html.contains("Timeline"));
+    assert!(tl_html.contains("CAL-RKPDES-USULAN-KE-KABUPATEN"));
 
     let rm = app.get("/peta-jalan").await;
     rm.assert_ok();
     let rm_html = rm.text();
-    assert!(rm_html.contains("Peta Jalan Eksekusi"));
+    assert!(rm_html.contains("Roadmap"));
     assert!(rm_html.contains("Tugas Manusia"));
     assert!(rm_html.contains("PH-0019V"));
 
-    // Agent-ready SSoT JSON endpoint for Calendar
+    // Agent-ready SSoT JSON endpoints for Calendar, Timeline & Taxonomy
     app.get("/api/v1/calendar?role=desa")
         .await
         .assert_ok();
+    app.get("/api/v1/timeline?role=desa")
+        .await
+        .assert_ok();
+    let tax = app.get("/api/v1/taxonomy").await;
+    tax.assert_ok();
+    let tax_text = tax.text();
+    assert!(tax_text.contains("layak_pakai"));
+    assert!(tax_text.contains("Desa Cantik"));
 }
 
 #[laravel::test]

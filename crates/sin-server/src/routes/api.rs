@@ -5,8 +5,9 @@ use crate::http::handlers::{api, feedback};
 use crate::http::middleware::require_api_key;
 
 pub fn routes(route: &mut Router) {
-    // Public liveness/metadata endpoint for Coolify & `sin config ping`
+    // Public liveness/metadata & canonical taxonomy SSoT endpoints
     route.get("/health", api::health);
+    route.get("/taxonomy", api::taxonomy);
     // Public rate-limited & EA-02 PII-guarded human confirmation/feedback endpoint
     route.post("/public/feedback", feedback::store_public_feedback);
 
@@ -14,6 +15,7 @@ pub fn routes(route: &mut Router) {
     route.middleware(require_api_key).group(|route| {
         route.get("/todos", api::todos);
         route.get("/calendar", api::calendar);
+        route.get("/timeline", api::timeline);
         route.get("/observations", api::observations);
         route.get("/trace/{obs_id}", api::trace);
         route.get("/quality", api::quality);

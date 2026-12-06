@@ -26,8 +26,8 @@ use sin_core::{
     InsightFeedbackInput, InsightFeedbackListResponse, InsightFeedbackRecord,
     InsightFeedbackResolveInput, ProvenanceTrace, QualityReport, QueryFilter, QueryResult,
     SearchResult, SinError, SinResult, SourceFormat, SourcesCheckReport,
-    SourcesCompletenessReport, SourcesFreshnessReport, TodoQuery, TodoReport,
-    analyze_data_diversity, mask_items, query_calendar, query_todos,
+    SourcesCompletenessReport, SourcesFreshnessReport, TimelineQuery, TimelineReport, TodoQuery,
+    TodoReport, analyze_data_diversity, mask_items, query_calendar, query_timeline, query_todos,
 };
 
 use crate::config::{
@@ -129,6 +129,31 @@ enum Commands {
         /// Hanya tampilkan jadwal yang masih perlu konfirmasi tanggal lokal Mempawah.
         #[arg(long)]
         needs_confirmation: bool,
+        /// Batasi kolom JSON pada array items agar hemat token (pisahkan koma).
+        #[arg(long)]
+        fields: Option<String>,
+    },
+
+    /// Tampilkan garis waktu terpadu ala Jira (kalender + roadmap, urut end_date naik lalu start_date naik).
+    Timeline {
+        /// Filter peran: semua | pimpinan | walidata | opd | tpid | desa | bps
+        #[arg(long)]
+        role: Option<String>,
+        /// Filter sumber: all | calendar | human | hybrid | agent
+        #[arg(long)]
+        source: Option<String>,
+        /// Filter label (mis. "Kritis Des 2026", "EPSS & SDI", "Desa Cantik")
+        #[arg(long)]
+        label: Option<String>,
+        /// Sertakan fase roadmap yang sudah selesai.
+        #[arg(long)]
+        include_done: bool,
+        /// Hanya tampilkan item yang perlu konfirmasi tanggal lokal.
+        #[arg(long)]
+        needs_confirmation: bool,
+        /// Tanggal acuan ISO (YYYY-MM-DD) untuk hitung mundur hari.
+        #[arg(long)]
+        as_of: Option<String>,
         /// Batasi kolom JSON pada array items agar hemat token (pisahkan koma).
         #[arg(long)]
         fields: Option<String>,
@@ -761,6 +786,46 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                 println!("{}", serde_json::to_string_pretty(&masked)?);
             } else {
                 print_calendar_human(&report);
+            }
+        }
+
+        Commands::Timeline {
+            role,
+            source,
+            label,
+            include_done,
+            needs_confirmation,
+            as_of,
+            fields,
+        } => {
+            let filter = TimelineQuery {
+                role,
+                source,
+                label,
+                include_done,
+                needs_confirmation_only: needs_confirmation,
+                as_of,
+            };
+            let report = match &remote {
+                Some(client) => client.timeline(&filter).await?,
+                None => query_timeline(&repo_root, &filter)?,
+            };
+            if json_mode {
+                let val = serde_json::to_value(&report)?;
+                let masked = match fields {
+                    Some(f) => {
+                        let cols: Vec<String> = f
+                            .split(',')
+                            .map(|s| s.trim().to_string())
+                            .filter(|s| !s.is_empty())
+                            .collect();
+                        mask_items(&val, &cols)
+                    }
+                    None => val,
+                };
+                println!("{}", serde_json::to_string_pretty(&masked)?);
+            } else {
+                print_timeline_human(&report);
             }
         }
 
@@ -1657,6 +1722,7 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
             let schema: Value = match target.to_ascii_lowercase().as_str() {
                 "todo" => serde_json::to_value(schema_for!(TodoReport))?,
                 "calendar" => serde_json::to_value(schema_for!(CalendarReport))?,
+                "timeline" => serde_json::to_value(schema_for!(TimelineReport))?,
                 "ingest" => serde_json::to_value(schema_for!(IngestReport))?,
                 "query" => serde_json::to_value(schema_for!(QueryResult))?,
                 "trace" => serde_json::to_value(schema_for!(ProvenanceTrace))?,
@@ -2558,5 +2624,32 @@ fn print_calendar_human(report: &CalendarReport) {
         if !ev.notes.is_empty() {
             println!("  Catatan: {}", ev.notes);
         }
+    }
+}
+
+fn print_timeline_human(report: &TimelineReport) {
+    println!(
+        "Timeline Terpadu Mempawah (acuan {}, urut end_date ASC -> start_date ASC | {}/{} terjadwal)",
+        report.as_of, report.scheduled_count, report.total_items
+    );
+    for it in &report.items {
+        let range = match (&it.start_date, &it.end_date) {
+            (Some(s), Some(e)) => format!("{s} -> {e}"),
+            _ => "Belum ditetapkan / Terkunci Gerbang".to_string(),
+        };
+        let rem = it
+            .days_remaining
+            .map(|d| if d >= 0 { format!("H-{d}") } else { format!("H+{}", -d) })
+            .unwrap_or_else(|| "Pending".to_string());
+        println!(
+            "\n[{} | {}] {} — {} ({})",
+            range, rem, it.id, it.title, it.source_label
+        );
+        println!(
+            "  Peran: {} | Label: {} | {}",
+            it.role_labels.join(", "),
+            it.labels.join(", "),
+            it.date_certainty_label
+        );
     }
 }

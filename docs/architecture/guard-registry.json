@@ -267,6 +267,17 @@
       "clock": false,
       "rationale": "Menjaga batas Vertical Slice Architecture deterministik dan cepat (<200ms) tanpa jaringan.",
       "typical_ms": 150
+    },
+    {
+      "id": "ui-file-size-gate",
+      "what": "Batasi setiap berkas UI Inertia/Svelte/CSS/TS di crates/sin-server/resources agar maksimal 300 baris (UI-01)",
+      "tier": "pre-commit",
+      "command": "script:check:ui-size",
+      "network": false,
+      "clock": false,
+      "rationale": "Memaksa komponen UI dipecah kecil, rapi, dapat dipakai ulang, serta cepat diaudit manusia & agen sebelum commit.",
+      "conditional": "crates/sin-server/resources/, public/, atau check-ui-file-limits.ts staged",
+      "typical_ms": 80
     }
   ]
 }

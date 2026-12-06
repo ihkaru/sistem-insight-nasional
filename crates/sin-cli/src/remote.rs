@@ -8,7 +8,8 @@ use sin_core::{
     InsightFeedbackFilter, InsightFeedbackInput, InsightFeedbackListResponse,
     InsightFeedbackRecord, InsightFeedbackResolveInput, ProvenanceTrace, QualityReport,
     QueryFilter, QueryResult, SearchResult, SinError, SinResult, SourcesCheckReport,
-    SourcesCompletenessReport, SourcesFreshnessReport, TodoQuery, TodoReport,
+    SourcesCompletenessReport, SourcesFreshnessReport, TimelineQuery, TimelineReport, TodoQuery,
+    TodoReport,
 };
 
 /// Lightweight HTTP+JSON client allowing `sin` CLI to operate seamlessly against a remote `sin-server`
@@ -131,6 +132,30 @@ impl RemoteClient {
         }
         if let Some(w) = &query.window {
             params.push(("window", w.clone()));
+        }
+        self.send_json(self.http.get(&url).query(&params)).await
+    }
+
+    pub async fn timeline(&self, query: &TimelineQuery) -> SinResult<TimelineReport> {
+        let url = format!("{}/api/v1/timeline", self.base_url);
+        let mut params: Vec<(&str, String)> = vec![
+            ("include_done", query.include_done.to_string()),
+            (
+                "needs_confirmation",
+                query.needs_confirmation_only.to_string(),
+            ),
+        ];
+        if let Some(r) = &query.role {
+            params.push(("role", r.clone()));
+        }
+        if let Some(s) = &query.source {
+            params.push(("source", s.clone()));
+        }
+        if let Some(l) = &query.label {
+            params.push(("label", l.clone()));
+        }
+        if let Some(a) = &query.as_of {
+            params.push(("as_of", a.clone()));
         }
         self.send_json(self.http.get(&url).query(&params)).await
     }

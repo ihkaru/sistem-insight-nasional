@@ -262,16 +262,7 @@ fn fallback_owner_label(owner: &str) -> &'static str {
 }
 
 fn category_display_label(cat: &str) -> &'static str {
-    match cat {
-        "siklus-daerah" => "Perencanaan & Anggaran",
-        "sdi-tata-kelola" => "Tata Kelola SDI",
-        "tpid-harga" => "TPID & Harga Pangan",
-        "rilis-statistik" => "Rilis Statistik BPS",
-        "pembinaan-statistik" => "Pembinaan EPSS & TPSS",
-        "rpjmd-target" => "Target RPJMD",
-        "hukum-horizon" => "Regulasi & Horizon",
-        _ => "Jadwal Lainnya",
-    }
+    crate::taxonomy::calendar_category_label(cat)
 }
 
 fn verification_display_label(ver: &str, needs_conf: bool) -> &'static str {
@@ -313,57 +304,6 @@ fn sanitize_calendar_note(raw: &str) -> String {
         .replace("  ", " ")
         .trim()
         .to_string()
-}
-
-fn linked_insights_for_event(id: &str, category: &str) -> Vec<LinkedInsightRef> {
-    let pairs: &[(&str, &str)] = match id {
-        "CAL-RENCANA-AKSI-SDI-MEMPAWAH" => &[
-            ("rencana-aksi-sdi-2027-2029", "Draf Rencana Aksi SDI 2027–2029"),
-            ("playbook-hub-and-spoke", "Panduan Kerja Sama BPS ↔ Diskominfo"),
-        ],
-        "CAL-RKPDES-USULAN-KE-KABUPATEN" | "CAL-RKPDES-SUSUN" | "CAL-RKPDES-TETAP"
-        | "CAL-SDGS-DESA-2030" => &[("4-desa-cantik-mempawah", "Paket Insight 4 Desa Cantik")],
-        "CAL-RAKOR-INFLASI-SENIN"
-        | "CAL-SP2KP-HARIAN"
-        | "CAL-SP2KP-MINGGUAN"
-        | "CAL-INATRADE-LAPORAN-DISTRIBUSI" => {
-            &[("lembar-bahan-tpid", "Lembar Bahan Rapat Rutin TPID")]
-        }
-        "CAL-RENJA-SURAT-EDARAN"
-        | "CAL-MUSRENBANG-KEC"
-        | "CAL-MUSRENBANG-KAB"
-        | "CAL-LPPD"
-        | "CAL-LKPJ"
-        | "CAL-SAKIP-LAKIP-SKPD" => &[
-            ("ringkasan-eksekutif-pimpinan", "Ringkasan Eksekutif Pimpinan"),
-            ("simulasi-t1-pdrb-q1-2026", "Ringkasan PDRB TW I 2026"),
-        ],
-        "CAL-EPSS-2028" | "CAL-ROMANTIK-SLA" | "CAL-TPSS-TARGET-2026" => &[
-            ("sop-quality-gate-walidata", "SOP Quality Gate Walidata"),
-            ("arc-opd-2027", "Templat ARC OPD 2027"),
-            ("pilot-lokus-emas-bpkad", "Pilot #1 BPKAD"),
-        ],
-        "CAL-BPS-PDB-TRIWULAN" => &[
-            ("simulasi-t1-pdrb-q1-2026", "Ringkasan PDRB TW I 2026"),
-            ("dosier-21-pertumbuhan-ekonomi", "Profil Pertumbuhan Ekonomi"),
-        ],
-        "CAL-BPS-KEMISKINAN" => &[("dosier-25-kemiskinan", "Profil Tingkat Kemiskinan")],
-        "CAL-BPS-SAKERNAS-TPT" => &[("dosier-26-tpt", "Profil TPT")],
-        _ if category == "rpjmd-target" => {
-            &[("ringkasan-eksekutif-pimpinan", "Ringkasan Eksekutif Pimpinan")]
-        }
-        _ if category == "siklus-daerah" => {
-            &[("pilot-lokus-emas-bpkad", "Pilot #1 BPKAD (APBD & RKPD)")]
-        }
-        _ => &[],
-    };
-    pairs
-        .iter()
-        .map(|(slug, label)| LinkedInsightRef {
-            slug: (*slug).to_string(),
-            label: (*label).to_string(),
-        })
-        .collect()
 }
 
 fn build_schedule_and_window(ev: &Value) -> (String, String, String, u32) {
@@ -535,7 +475,9 @@ fn load_actor_names(repo_root: &Path) -> HashMap<String, String> {
                 .or_else(|| a.get("id"))
                 .and_then(Value::as_str);
             let name = a
-                .get("display_name")
+                .get("short_name")
+                .or_else(|| a.get("current_name"))
+                .or_else(|| a.get("display_name"))
                 .or_else(|| a.get("official_name"))
                 .or_else(|| a.get("name"))
                 .and_then(Value::as_str);
@@ -568,6 +510,7 @@ pub fn load_calendar_events(repo_root: &Path) -> SinResult<(String, String, Vec<
         .to_string();
 
     let actor_names = load_actor_names(repo_root);
+    let catalog = crate::catalog::load_editorial_catalog(repo_root).ok();
     let raw_events = doc
         .get("events")
         .and_then(Value::as_array)
@@ -682,7 +625,10 @@ pub fn load_calendar_events(repo_root: &Path) -> SinResult<(String, String, Vec<
 
         let verification_label =
             verification_display_label(&verification, needs_local_confirmation).to_string();
-        let related_insights = linked_insights_for_event(&id, &category);
+        let related_insights = catalog
+            .as_ref()
+            .map(|c| crate::catalog::linked_insights_from_catalog(c, &id, &category))
+            .unwrap_or_default();
 
         out.push(EnrichedCalendarEvent {
             id,

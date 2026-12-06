@@ -50,3 +50,7 @@ docs/architecture/*-generated/build/
 *.sqlite-wal
 *.db-shm
 *.db-wal
+
+# Vite compiled frontend bundle for sin-server (built cleanly in Docker / `bun run web:build`)
+crates/sin-server/public/build/
+crates/sin-server/public/hot

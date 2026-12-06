@@ -1,5 +1,6 @@
 pub mod anomalies;
 pub mod calendar;
+pub mod catalog;
 pub mod db_health;
 pub mod diversity;
 pub mod doctor;
@@ -15,6 +16,8 @@ pub mod models;
 pub mod roadmap;
 pub mod store;
 pub mod sync;
+pub mod taxonomy;
+pub mod timeline;
 
 pub use anomalies::{
     StatisticalForensicsSnapshot, is_structural_constant_indicator, recover_percentage_from_dims,
@@ -88,11 +91,21 @@ pub use calendar::{
     load_calendar_events, normalize_role_id, portal_roles_catalog, query_calendar,
     role_display_label,
 };
+pub use catalog::{
+    EditorialCatalogDocument, EditorialCatalogEntryDoc, FlagshipPortalLink,
+    HomeRoleChartConfig, linked_insights_from_catalog, load_editorial_catalog,
+    related_portal_link_from_catalog,
+};
 pub use roadmap::{
     EnrichedTodoItem, ExecutorFilter, ExecutorKind, RoadmapDocument, RoadmapItem, TodoQuery,
     TodoReport, load_roadmap, mask_items, query_todos,
 };
 pub use store::CentralStore;
+pub use taxonomy::{
+    LabeledOption, PortalTaxonomies, calendar_category_label, canonical_taxonomies,
+    verdict_display_label,
+};
+pub use timeline::{TimelineItem, TimelineQuery, TimelineReport, query_timeline};
 
 #[cfg(test)]
 mod tests {

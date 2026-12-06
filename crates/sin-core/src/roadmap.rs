@@ -255,30 +255,10 @@ fn infer_portal_roles(item: &RoadmapItem) -> Vec<String> {
         .collect()
 }
 
-fn related_portal_link(phase_id: &str) -> Option<(&'static str, &'static str)> {
-    match phase_id {
-        "PH-0019V" | "PH-0019X" => Some(("/deck/indikator-strategis", "Buka Paparan 14 Slide")),
-        "PH-0019P" => Some(("/insight/dosier-21-pertumbuhan-ekonomi", "Buka 6 Dosier Pakar")),
-        "PH-0019Y" => Some(("/insight/playbook-hub-and-spoke", "Panduan BPS ↔ Diskominfo")),
-        "PH-0019Z" => Some(("/insight/rencana-aksi-sdi-2027-2029", "Draf Rencana Aksi SDI")),
-        "PH-0041D" => Some(("/insight/simulasi-t1-pdrb-q1-2026", "Simulasi PDRB TW I 2026")),
-        "PH-0019M" => Some(("/insight/lembar-bahan-tpid", "Lembar Bahan Rapat TPID")),
-        "PH-0019S" | "PH-0019Q" => Some(("/insight/peta-sponsor-peran", "Peta Sponsor Peran")),
-        "PH-0019G" | "PH-0035" => Some(("/insight/ringkasan-eksekutif-pimpinan", "Ringkasan Pimpinan")),
-        "PH-0019D" | "PH-0019E" => Some(("/kalender", "Buka Kalender Tenggat")),
-        "PH-0037" => Some(("/insight/pilot-lokus-emas-bpkad", "Pilot #1 BPKAD")),
-        "PH-0038" => Some(("/insight/pilot-lokus-emas-dpmptsp", "Pilot #2 DPMPTSP-UKM")),
-        "PH-0039" => Some(("/insight/pilot-dinkes-rsud", "Pilot #3 Dinkes & RSUD")),
-        "PH-0040" => Some(("/insight/pilot-disperindagnaker-dinsos", "Pilot #4 Naker & Dinsos")),
-        "PH-0041" => Some(("/insight/pilot-distan-dpupr-disperkimtan", "Pilot #5 Distan & PUPR")),
-        id if id.starts_with("PH-007") => Some(("/insight/4-desa-cantik-mempawah", "Paket 4 Desa Cantik")),
-        _ => None,
-    }
-}
-
 pub fn query_todos(repo_root: &Path, query: &TodoQuery) -> SinResult<TodoReport> {
     let doc = load_roadmap(repo_root)?;
     let cal = load_calendar_lookup(repo_root);
+    let catalog = crate::catalog::load_editorial_catalog(repo_root).ok();
     let role_filter = match &query.role {
         Some(raw) if !raw.trim().is_empty() => {
             let norm = crate::calendar::normalize_role_id(raw).ok_or_else(|| {
@@ -373,8 +353,10 @@ pub fn query_todos(repo_root: &Path, query: &TodoQuery) -> SinResult<TodoReport>
             .iter()
             .map(|r| cal.get(r).cloned().unwrap_or_else(|| r.clone()))
             .collect();
-        let (related_url, related_label) = related_portal_link(&item.id)
-            .map(|(u, l)| (Some(u.to_string()), Some(l.to_string())))
+        let (related_url, related_label) = catalog
+            .as_ref()
+            .and_then(|c| crate::catalog::related_portal_link_from_catalog(c, &item.id))
+            .map(|(u, l)| (Some(u), Some(l)))
             .unwrap_or((None, None));
 
         enriched.push(EnrichedTodoItem {

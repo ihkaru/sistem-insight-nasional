@@ -46,6 +46,7 @@ DECK_PREFIXES = (
     "prototype/",
 )
 GUARD_SCRIPT_PREFIXES = (".agents/skills/repo-governance/scripts/", ".claude/skills/repo-governance/scripts/")
+UI_MODULARITY_PREFIXES = ("crates/sin-server/resources/", "crates/sin-server/public/", "scripts/check-ui-file-limits.ts")
 SKIP_SCAN_PREFIXES = (
     "docs/architecture/as-is-generated/",
     "docs/architecture/to-be-generated/",
@@ -77,6 +78,7 @@ def main() -> int:
     need_src_tests = False
     need_dossier = False
     need_deck = False
+    need_ui_size = False
 
     for rel in files:
         path = ROOT / rel
@@ -111,6 +113,8 @@ def main() -> int:
             need_dossier = True
         if rel.startswith(DECK_PREFIXES):
             need_deck = True
+        if rel.startswith(UI_MODULARITY_PREFIXES):
+            need_ui_size = True
         if rel.startswith(GOVERNANCE_PREFIXES):
             need_gov = True
         if rel.startswith("architecture/"):
@@ -152,6 +156,11 @@ def main() -> int:
             rc = subprocess.run(["bun", "run", script], cwd=ROOT, check=False).returncode
             if rc != 0:
                 return rc
+
+    if need_ui_size:
+        rc = subprocess.run(["bun", "run", "check:ui-size"], cwd=ROOT, check=False).returncode
+        if rc != 0:
+            return rc
 
     if need_gov:
         rc = subprocess.run(

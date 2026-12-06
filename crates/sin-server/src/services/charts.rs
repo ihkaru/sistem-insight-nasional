@@ -3,6 +3,7 @@ use std::path::Path;
 
 use serde::Serialize;
 use serde_json::Value;
+use sin_core::load_editorial_catalog;
 
 #[derive(Debug, Clone, Serialize)]
 pub struct ChartFigure {
@@ -43,115 +44,69 @@ pub struct HomeRoleChart {
 
 pub fn build_home_charts(repo_root: &Path) -> Vec<ChartFigure> {
     let mut out = Vec::new();
-    if let Some(c) = chart_pdrb_kalbar_q1_2026(repo_root) {
-        out.push(c);
-    }
-    if let Some(c) = chart_tpt_trajectory(repo_root) {
-        out.push(c);
+    for id in ["pdrb-kalbar", "tpt-tren"] {
+        if let Some(c) = build_chart_by_id(repo_root, id) {
+            out.push(c);
+        }
     }
     out
 }
 
 pub fn build_home_role_charts(repo_root: &Path) -> Vec<HomeRoleChart> {
+    let Ok(catalog) = load_editorial_catalog(repo_root) else {
+        return Vec::new();
+    };
     let mut out = Vec::new();
-    if let Some(chart) = chart_pdrb_kalbar_q1_2026(repo_root) {
-        out.push(HomeRoleChart {
-            roles_csv: "semua,pimpinan,tpid,opd,bps".into(),
-            show_in_overview: true,
-            chart,
-        });
-    }
-    if let Some(chart) = chart_tpt_trajectory(repo_root) {
-        out.push(HomeRoleChart {
-            roles_csv: "semua,pimpinan,opd,bps".into(),
-            show_in_overview: true,
-            chart,
-        });
-    }
-    if let Some(chart) = chart_desa_cantik_kk_usaha(repo_root) {
-        out.push(HomeRoleChart {
-            roles_csv: "desa,walidata".into(),
-            show_in_overview: false,
-            chart,
-        });
-    }
-    if let Some(chart) = chart_djpk_fiscal_2020_2026(repo_root) {
-        out.push(HomeRoleChart {
-            roles_csv: "walidata".into(),
-            show_in_overview: false,
-            chart,
-        });
+    for item in catalog.home_role_charts {
+        if let Some(chart) = build_chart_by_id(repo_root, &item.chart_id) {
+            out.push(HomeRoleChart {
+                roles_csv: item.roles.join(","),
+                show_in_overview: item.show_in_overview,
+                chart,
+            });
+        }
     }
     out
 }
 
 pub fn build_charts_for_slug(repo_root: &Path, slug: &str) -> Vec<ChartFigure> {
-    let mut out = Vec::new();
-    match slug {
-        "simulasi-t1-pdrb-q1-2026" => {
-            if let Some(c) = chart_pdrb_kalbar_q1_2026(repo_root) {
-                out.push(c);
-            }
-            if let Some(c) = chart_pdrb_sectoral_q1_2026(repo_root) {
-                out.push(c);
-            }
-            if let Some(c) = chart_tpt_trajectory(repo_root) {
-                out.push(c);
-            }
-            if let Some(c) = chart_poverty_trajectory(repo_root) {
-                out.push(c);
-            }
-        }
-        "ringkasan-eksekutif-pimpinan" => {
-            if let Some(c) = chart_pdrb_kalbar_q1_2026(repo_root) {
-                out.push(c);
-            }
-            if let Some(c) = chart_poverty_trajectory(repo_root) {
-                out.push(c);
-            }
-            if let Some(c) = chart_djpk_fiscal_2020_2026(repo_root) {
-                out.push(c);
-            }
-        }
-        "4-desa-cantik-mempawah" | "pilot-lokus-emas-dpmptsp" => {
-            if let Some(c) = chart_desa_cantik_kk_usaha(repo_root) {
-                out.push(c);
-            }
-            if slug == "pilot-lokus-emas-dpmptsp" {
-                if let Some(c) = chart_pdrb_sectoral_q1_2026(repo_root) {
-                    out.push(c);
-                }
-            }
-        }
-        "pilot-lokus-emas-bpkad" => {
-            if let Some(c) = chart_djpk_fiscal_2020_2026(repo_root) {
-                out.push(c);
-            }
-            if let Some(c) = chart_pdrb_kalbar_q1_2026(repo_root) {
-                out.push(c);
-            }
-        }
-        "pilot-disperindagnaker-dinsos" | "dosier-26-tpt" => {
-            if let Some(c) = chart_tpt_trajectory(repo_root) {
-                out.push(c);
-            }
-            if let Some(c) = chart_pdrb_sectoral_q1_2026(repo_root) {
-                out.push(c);
-            }
-        }
-        "pilot-dinkes-rsud" | "pilot-distan-dpupr-disperkimtan" | "dosier-21-pertumbuhan-ekonomi" => {
-            if let Some(c) = chart_pdrb_sectoral_q1_2026(repo_root) {
-                out.push(c);
-            }
-        }
-        "dosier-25-kemiskinan" => {
-            if let Some(c) = chart_poverty_trajectory(repo_root) {
-                out.push(c);
-            }
-        }
-        _ => {}
+    let Ok(catalog) = load_editorial_catalog(repo_root) else {
+        return Vec::new();
+    };
+    let Some(entry) = catalog.entries.iter().find(|e| e.slug == slug) else {
+        return Vec::new();
+    };
+    entry
+        .chart_ids
+        .iter()
+        .filter_map(|id| build_chart_by_id(repo_root, id))
+        .collect()
+}
+
+pub fn build_chart_by_id(repo_root: &Path, chart_id: &str) -> Option<ChartFigure> {
+    match chart_id {
+        "pdrb-kalbar" => chart_pdrb_kalbar_q1_2026(repo_root),
+        "pdrb-sektoral" => chart_pdrb_sectoral_q1_2026(repo_root),
+        "tpt-tren" => chart_tpt_trajectory(repo_root),
+        "kemiskinan-tren" => chart_poverty_trajectory(repo_root),
+        "desa-cantik" => chart_desa_cantik_kk_usaha(repo_root),
+        "djpk-apbd" => chart_djpk_fiscal_2020_2026(repo_root),
+        _ => None,
     }
-    out
+}
+
+fn load_rpjmd_2026_target(repo_root: &Path, rpjmd_id: &str) -> Option<f64> {
+    let path = repo_root.join(
+        "docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/peta-26-rpjmd-rkpd-renja-lppd-dssd.json",
+    );
+    let raw = fs::read_to_string(path).ok()?;
+    let val: Value = serde_json::from_str(&raw).ok()?;
+    let item = val["mappings"]
+        .as_array()?
+        .iter()
+        .find(|m| m["rpjmd_id"].as_str() == Some(rpjmd_id))?;
+    let target = item["targets"]["2026"].as_str()?;
+    target.trim().replace(',', ".").parse::<f64>().ok()
 }
 
 fn chart_pdrb_kalbar_q1_2026(repo_root: &Path) -> Option<ChartFigure> {
@@ -179,21 +134,41 @@ fn chart_pdrb_kalbar_q1_2026(repo_root: &Path) -> Option<ChartFigure> {
         return None;
     }
     data.sort_by(|a, b| b.value.total_cmp(&a.value));
+    let total_kab = data.len();
+    let mpw_rank = data
+        .iter()
+        .position(|d| d.highlight)
+        .map(|i| i + 1)
+        .unwrap_or(1);
+    let mpw_val = data
+        .iter()
+        .find(|d| d.highlight)
+        .map(|d| d.value)
+        .unwrap_or(0.0);
+    let mean_val = data.iter().map(|d| d.value).sum::<f64>() / (total_kab.max(1) as f64);
+    let ref_label = format!("Rata-rata {total_kab} Kab/Kota (+{}%)", fmt_id(mean_val));
 
     let svg_html = render_horizontal_bar_svg(
         "chart-pdrb-kalbar",
         "Peringkat Laju Pertumbuhan PDRB 14 Kabupaten/Kota Kalimantan Barat Triwulan I 2026",
         &data,
-        Some((6.14, "Prov. Kalbar (+6,14%)")),
+        Some((mean_val, &ref_label)),
         "%",
     );
 
+    let sign = if mpw_val >= 0.0 { "+" } else { "" };
     Some(ChartFigure {
         id: "chart-pdrb-kalbar".into(),
         title: "Peringkat Pertumbuhan Ekonomi Se-Kalimantan Barat (2026 TW I)".into(),
-        subtitle: "Laju y-on-y (%), ADHK 2010 · Mempawah #2 (+8,25%) di atas Provinsi (+6,14%)".into(),
+        subtitle: format!(
+            "Laju y-on-y (%), ADHK 2010 · Mempawah #{mpw_rank} ({sign}{}%) di atas rata-rata {total_kab} kab/kota (+{}%)",
+            fmt_id(mpw_val),
+            fmt_id(mean_val)
+        ),
         svg_html,
-        source_citation: "Sumber: BPS Kabupaten Mempawah & Provinsi Kalbar (PDRB Triwulanan ADHK 2010) · 14/14 Kab/Kota lengkap".into(),
+        source_citation: format!(
+            "Sumber: BPS Kabupaten Mempawah & Provinsi Kalbar (PDRB Triwulanan ADHK 2010) · {total_kab}/{total_kab} Kab/Kota lengkap"
+        ),
         caveat: Some("Angka PDRB triwulanan bersifat sementara dan terbuka untuk pemutakhiran pada rilis berikutnya.".into()),
     })
 }
@@ -242,10 +217,19 @@ fn chart_pdrb_sectoral_q1_2026(repo_root: &Path) -> Option<ChartFigure> {
         "%",
     );
 
+    let top_sec = selected
+        .first()
+        .map(|d| format!("{} (+{}%)", d.label, fmt_id(d.value)))
+        .unwrap_or_default();
+    let bot_sec = selected
+        .last()
+        .map(|d| format!("{} ({}%)", d.label, fmt_id(d.value)))
+        .unwrap_or_default();
+
     Some(ChartFigure {
         id: "chart-pdrb-sektoral".into(),
         title: "Pendorong Utama vs Sektor Terkontraksi (PDRB Mempawah 2026 TW I)".into(),
-        subtitle: "Pertumbuhan y-on-y (%) per Lapangan Usaha ADHK 2010 · Industri (+41,08%) vs Konstruksi (-56,08%)".into(),
+        subtitle: format!("Pertumbuhan y-on-y (%) per Lapangan Usaha ADHK 2010 · {top_sec} vs {bot_sec}"),
         svg_html,
         source_citation: "Sumber: BPS Kabupaten Mempawah (PDRB Lapangan Usaha ADHK 2010)".into(),
         caveat: Some("Menampilkan 7 sektor ekspansi tertinggi dan seluruh sektor terkontraksi agar terbaca jelas di layar ponsel.".into()),
@@ -254,6 +238,9 @@ fn chart_pdrb_sectoral_q1_2026(repo_root: &Path) -> Option<ChartFigure> {
 
 fn chart_tpt_trajectory(repo_root: &Path) -> Option<ChartFigure> {
     let (mpw, kb) = load_strategic_indicator_series(repo_root, "rpjmd.26")?;
+    let target_2026 = load_rpjmd_2026_target(repo_root, "rpjmd.26");
+    let target_ref = target_2026
+        .map(|t| (t, format!("Target RPJMD 2026: {}%", fmt_id(t))));
     let svg_html = render_dual_line_svg(
         "chart-tpt-tren",
         "Tren Tingkat Pengangguran Terbuka (TPT) Mempawah vs Kalbar 2020–2026",
@@ -261,14 +248,26 @@ fn chart_tpt_trajectory(repo_root: &Path) -> Option<ChartFigure> {
         "Mempawah (6104)",
         &kb,
         "Prov. Kalbar",
-        Some((6.42, "Target RPJMD 2026: 6,42%")),
+        target_ref.as_ref().map(|(v, s)| (*v, s.as_str())),
         "%",
     );
+
+    let latest_pt = mpw.last();
+    let subtitle = match (latest_pt, target_2026) {
+        (Some(p), Some(t)) => format!(
+            "Persentase angkatan kerja (%) · Mempawah di {}% ({}) vs target RPJMD {}%",
+            fmt_id(p.value),
+            p.label,
+            fmt_id(t)
+        ),
+        (Some(p), None) => format!("Persentase angkatan kerja (%) · capaian terbaru {}% ({})", fmt_id(p.value), p.label),
+        _ => "Persentase angkatan kerja (%) · seri Sakernas Mempawah vs Kalbar".into(),
+    };
 
     Some(ChartFigure {
         id: "chart-tpt-tren".into(),
         title: "Lintasan Tingkat Pengangguran Terbuka (TPT) 2020–2026".into(),
-        subtitle: "Persentase angkatan kerja (%) · Mempawah turun ke 4,30% (2026), lebih rendah dari target 6,42%".into(),
+        subtitle,
         svg_html,
         source_citation: "Sumber: BPS Sakernas & RPJMD Kabupaten Mempawah 2025–2029".into(),
         caveat: Some("Catatan Kualitas: Data 2026 pada tabel provinsi baru terbit sebagian wilayah, sehingga peringkat antar-kabupaten/kota tahun 2026 belum dapat disusun.".into()),
@@ -277,6 +276,9 @@ fn chart_tpt_trajectory(repo_root: &Path) -> Option<ChartFigure> {
 
 fn chart_poverty_trajectory(repo_root: &Path) -> Option<ChartFigure> {
     let (mpw, kb) = load_strategic_indicator_series(repo_root, "rpjmd.25")?;
+    let target_2026 = load_rpjmd_2026_target(repo_root, "rpjmd.25");
+    let target_ref = target_2026
+        .map(|t| (t, format!("Target RPJMD 2026: {}%", fmt_id(t))));
     let svg_html = render_dual_line_svg(
         "chart-kemiskinan-tren",
         "Tren Persentase Penduduk Miskin Mempawah vs Kalbar 2020–2026",
@@ -284,14 +286,24 @@ fn chart_poverty_trajectory(repo_root: &Path) -> Option<ChartFigure> {
         "Mempawah (6104)",
         &kb,
         "Prov. Kalbar",
-        Some((4.77, "Target RPJMD 2026: 4,77%")),
+        target_ref.as_ref().map(|(v, s)| (*v, s.as_str())),
         "%",
     );
+
+    let subtitle = match (mpw.last(), target_2026) {
+        (Some(p), Some(t)) => format!(
+            "Persentase penduduk miskin (%) · {}% ({}) vs target RPJMD {}%, konsisten di bawah Kalbar",
+            fmt_id(p.value),
+            p.label,
+            fmt_id(t)
+        ),
+        _ => "Persentase penduduk di bawah garis kemiskinan (%) · konsisten di bawah rata-rata Kalbar".into(),
+    };
 
     Some(ChartFigure {
         id: "chart-kemiskinan-tren".into(),
         title: "Lintasan Persentase Penduduk Miskin (P0) 2020–2026".into(),
-        subtitle: "Persentase penduduk di bawah garis kemiskinan (%) · konsisten di bawah rata-rata Kalbar".into(),
+        subtitle,
         svg_html,
         source_citation: "Sumber: BPS Susenas & RPJMD Kabupaten Mempawah 2025–2029".into(),
         caveat: Some("Angka Susenas memiliki galat sampling (RSE); perubahan tipis tahun-ke-tahun perlu dikonfirmasi bersama BPS Mempawah.".into()),
@@ -331,10 +343,24 @@ fn chart_desa_cantik_kk_usaha(repo_root: &Path) -> Option<ChartFigure> {
         "Unit Usaha (Pemetaan Wilkerstat BPS 2026)",
     );
 
+    let total_kk = val["totals_4_desa_cantik"]["kk"]
+        .as_u64()
+        .unwrap_or_else(|| data.iter().map(|d| d.a as u64).sum());
+    let total_usaha = val["totals_4_desa_cantik"]["usaha"]
+        .as_u64()
+        .unwrap_or_else(|| data.iter().map(|d| d.b as u64).sum());
+    let total_sls = val["totals_4_desa_cantik"]["sls_total"]
+        .as_u64()
+        .unwrap_or(0);
+
     Some(ChartFigure {
         id: "chart-desa-cantik".into(),
         title: "Profil Agregat 4 Desa Cantik: Rumah Tangga (KK) vs Klaster Usaha".into(),
-        subtitle: "Total 4.312 KK dan 2.098 usaha pada 91 SLS · siap untuk bahan RKP Desa 31 Des 2026".into(),
+        subtitle: format!(
+            "Total {} KK dan {} usaha pada {total_sls} SLS · siap untuk bahan RKP Desa 31 Des 2026",
+            fmt_int_id(total_kk),
+            fmt_int_id(total_usaha)
+        ),
         svg_html,
         source_citation: "Sumber: Pemetaan Wilkerstat BPS 2026 (data agregat desa tanpa identitas individu)".into(),
         caveat: None,
@@ -834,6 +860,18 @@ fn shorten_sector(name: &str) -> String {
     } else {
         name.chars().take(24).collect()
     }
+}
+
+fn fmt_int_id(n: u64) -> String {
+    let s = n.to_string();
+    let mut out = String::new();
+    for (i, ch) in s.chars().rev().enumerate() {
+        if i > 0 && i % 3 == 0 {
+            out.push('.');
+        }
+        out.push(ch);
+    }
+    out.chars().rev().collect()
 }
 
 fn fmt_id(v: f64) -> String {

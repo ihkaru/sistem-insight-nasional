@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sistem Insight Nasional · Kabupaten Mempawah</title>
+  <meta name="description" content="Portal insight kebijakan, timeline Jira lintas peran, kalender tenggat, dan paparan 1-klik Kabupaten Mempawah berbasis data resmi terverifikasi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    (function(){try{var t=localStorage.getItem("sin-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();
+  </script>
+  {{ vite("resources/js/app.ts") }}
+  {{ inertia_head }}
+</head>
+<body>
+  {{ inertia }}
+</body>
+</html>

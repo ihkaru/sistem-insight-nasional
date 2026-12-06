@@ -1,6 +1,17 @@
 # syntax=docker/dockerfile:1.7
 # Multi-stage Dockerfile for Sistem Insight Nasional (Coolify / ThinkStation ready)
-# Compiles both `sin-server` (Laravel Rust API + Queue Worker + Scheduler) and `sin` (Agent-Ready CLI).
+# Compiles Svelte 5 + Inertia.js assets (`frontend`), `sin-server` (Laravel Rust), and `sin` CLI.
+
+FROM oven/bun:1-slim AS frontend
+
+WORKDIR /build
+
+COPY package.json bun.lock vite.config.ts ./
+COPY crates/sin-server/resources/ crates/sin-server/resources/
+
+RUN --mount=type=cache,target=/root/.bun/install/cache \
+    bun install --frozen-lockfile \
+    && bun run web:build
 
 FROM rust:1-slim-bookworm AS builder
 
@@ -41,11 +52,13 @@ WORKDIR /app
 # Binaries: HTTP API + Queue Worker + Scheduler (`sin-server`) and Agent-Ready CLI (`sin`)
 COPY --from=builder /usr/local/bin/sin-server-built /usr/local/bin/sin-server
 COPY --from=builder /usr/local/bin/sin-built /usr/local/bin/sin
+COPY --from=frontend --chown=sin:sin /build/crates/sin-server/public/build /app/public/build
 
 # Read-only governance, Wilkerstat geo hierarchy, BPS 2026 strategic, DJPK fiscal & public snapshot data needed by runtime endpoints and scheduled sync
 COPY --chown=sin:sin docs/roadmap/roadmap.json /app/docs/roadmap/roadmap.json
 COPY --chown=sin:sin docs/references/00-index/actor-registry.json /app/docs/references/00-index/actor-registry.json
 COPY --chown=sin:sin docs/references/00-index/kalender-tenggat.json /app/docs/references/00-index/kalender-tenggat.json
+COPY --chown=sin:sin docs/references/00-index/editorial-catalog.json /app/docs/references/00-index/editorial-catalog.json
 COPY --chown=sin:sin docs/references/05-standar-teknis-interoperabilitas/webapi-bps-katalog-6104.json /app/docs/references/05-standar-teknis-interoperabilitas/webapi-bps-katalog-6104.json
 COPY --chown=sin:sin docs/references/05-standar-teknis-interoperabilitas/webapi-bps-katalog-6100.json /app/docs/references/05-standar-teknis-interoperabilitas/webapi-bps-katalog-6100.json
 COPY --chown=sin:sin docs/references/03-kabupaten-kota/61.02-mempawah/snapshot-data/ /app/docs/references/03-kabupaten-kota/61.02-mempawah/snapshot-data/

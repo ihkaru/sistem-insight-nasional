@@ -1,0 +1,59 @@
+/* Design System Tokens — Editorial Policy Magazine & Jira Timeline */
+:root {
+  --bg-page: #F7F4ED;
+  --bg-sheet: #FFFEFA;
+  --bg-subtle: #EFEAE0;
+  --bg-teal-soft: #E9F3F4;
+  --bg-clay-soft: #FBECE6;
+  --border-rule: #E2DACB;
+  --border-strong: #C9BFA9;
+  --ink-primary: #171A1C;
+  --ink-secondary: #4E565E;
+  --ink-muted: #666F77;
+  --brand-teal: #0E4D58;
+  --brand-teal-hover: #093942;
+  --accent-clay: #B54524;
+  --accent-clay-hover: #94361A;
+  --status-ok: #1D6A4A;
+  --status-warn: #9A5B13;
+  --status-err: #A12622;
+  --bar-calendar: #0E4D58;
+  --bar-human: #B54524;
+  --bar-hybrid: #1D6A4A;
+  --bar-agent: #5B5EA6;
+  --bar-done: #666F77;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --shadow-float: 0 6px 24px rgba(23, 26, 28, 0.08);
+  --max-page: 1120px;
+  --measure: 68ch;
+}
+
+[data-theme="dark"] {
+  --bg-page: #121517;
+  --bg-sheet: #1A1F23;
+  --bg-subtle: #22282D;
+  --bg-teal-soft: #173036;
+  --bg-clay-soft: #351E17;
+  --border-rule: #2C343B;
+  --border-strong: #434E58;
+  --ink-primary: #F2EDE3;
+  --ink-secondary: #B4BDC5;
+  --ink-muted: #8E98A2;
+  --brand-teal: #5EB8C7;
+  --brand-teal-hover: #83CCD8;
+  --accent-clay: #E2734E;
+  --accent-clay-hover: #F08B68;
+  --status-ok: #5AC797;
+  --status-warn: #E8B256;
+  --status-err: #F0716B;
+  --bar-calendar: #2D8796;
+  --bar-human: #D96441;
+  --bar-hybrid: #2F9B6E;
+  --bar-agent: #7F83D1;
+  --bar-done: #6C7680;
+  --shadow-float: 0 8px 28px rgba(0, 0, 0, 0.35);
+}

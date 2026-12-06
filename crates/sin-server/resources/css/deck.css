@@ -1,0 +1,37 @@
+/* 1-Click Presentation Deck Mode */
+.deck-shell { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; background: var(--bg-page); }
+.deck-progress { height: 4px; background: var(--border-rule); width: 100%; flex-shrink: 0; }
+.deck-progress-fill { height: 100%; background: var(--accent-clay); transition: width 0.25s ease; }
+.deck-topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.7rem;
+  padding: 0.55rem 1.1rem; border-bottom: 1px solid var(--border-rule); background: var(--bg-page); flex-shrink: 0; flex-wrap: wrap;
+}
+.deck-stage { flex: 1; position: relative; overflow: hidden; display: flex; align-items: stretch; justify-content: center; }
+.deck-slide {
+  width: 100%; max-width: 1040px; height: 100%; overflow-y: auto;
+  padding: clamp(1.4rem, 4vw, 3rem) clamp(1.2rem, 4vw, 2.8rem);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.deck-kicker { font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-clay); font-weight: 700; margin-bottom: 0.65rem; }
+.deck-slide h1, .deck-slide h2 { font-family: var(--font-serif); line-height: 1.15; letter-spacing: -0.025em; margin: 0 0 1.15rem; }
+.deck-slide.kind-cover h1 { font-size: clamp(2rem, 4.6vw, 3.25rem); max-width: 22ch; }
+.deck-slide.kind-content h2 { font-size: clamp(1.55rem, 3vw, 2.3rem); border-bottom: 2px solid var(--ink-primary); padding-bottom: 0.5rem; }
+.deck-lead { font-size: clamp(1rem, 1.8vw, 1.24rem); color: var(--ink-secondary); max-width: 60ch; }
+.deck-meta-row {
+  display: flex; gap: 1.2rem; flex-wrap: wrap; margin-top: 1.4rem; padding-top: 0.9rem;
+  border-top: 1px solid var(--border-strong); font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-secondary);
+}
+.deck-body { font-size: clamp(0.96rem, 1.4vw, 1.12rem); line-height: 1.65; }
+.deck-footer {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  padding: 0.55rem 1.1rem; border-top: 1px solid var(--border-rule); background: var(--bg-page); flex-shrink: 0;
+}
+.deck-counter { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; }
+.deck-notes { border-top: 2px solid var(--brand-teal); background: var(--bg-sheet); padding: 0.85rem 1.2rem; font-size: 0.9rem; color: var(--ink-secondary); flex-shrink: 0; }
+.deck-overview { position: fixed; inset: 0; z-index: 80; background: rgba(18, 21, 23, 0.92); padding: 1.75rem 1.25rem; overflow-y: auto; }
+.deck-overview-grid { max-width: var(--max-page); margin: 1.25rem auto 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.9rem; }
+.overview-tile {
+  text-align: left; padding: 0.95rem; border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong); background: var(--bg-sheet); color: var(--ink-primary); cursor: pointer; min-height: 96px;
+}
+.overview-tile.is-current { border: 2px solid var(--accent-clay); }

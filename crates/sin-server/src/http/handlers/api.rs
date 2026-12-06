@@ -5,8 +5,8 @@ use serde::Deserialize;
 use serde_json::{Value, json};
 use sin_core::{
     CalendarQuery, DeckReactionInput, DiversityFocus, EntityLinkInput, ExecutorFilter,
-    GovernanceTier, QueryFilter, SinError, SourceFormat, TodoQuery, analyze_data_diversity,
-    query_calendar, query_todos,
+    GovernanceTier, QueryFilter, SinError, SourceFormat, TimelineQuery, TodoQuery,
+    analyze_data_diversity, query_calendar, query_timeline, query_todos,
 };
 
 use crate::http::middleware::SinAuthConfig;
@@ -54,6 +54,18 @@ pub struct CalendarQueryParams {
     pub window: Option<String>,
     #[default]
     pub needs_confirmation: bool,
+}
+
+#[laravel::query]
+pub struct TimelineQueryParams {
+    pub role: Option<String>,
+    pub source: Option<String>,
+    pub label: Option<String>,
+    #[default]
+    pub include_done: bool,
+    #[default]
+    pub needs_confirmation: bool,
+    pub as_of: Option<String>,
 }
 
 #[laravel::query]
@@ -184,6 +196,11 @@ pub async fn health(
     }))
 }
 
+/// GET /api/v1/taxonomy — Public SSoT portal roles, filter taxonomies, and verdicts
+pub async fn taxonomy() -> Json<Value> {
+    Json(json!(sin_core::canonical_taxonomies()))
+}
+
 /// GET /api/v1/todos
 pub async fn todos(
     runtime: Inject<SinRuntime>,
@@ -227,6 +244,26 @@ pub async fn calendar(
     };
 
     match query_calendar(&runtime.repo_root, &query) {
+        Ok(report) => (StatusCode::OK, Json(json!(report))),
+        Err(err) => sin_error_response(err),
+    }
+}
+
+/// GET /api/v1/timeline
+pub async fn timeline(
+    runtime: Inject<SinRuntime>,
+    Query(params): Query<TimelineQueryParams>,
+) -> ApiResponse {
+    let query = TimelineQuery {
+        role: params.role,
+        source: params.source,
+        label: params.label,
+        include_done: params.include_done,
+        needs_confirmation_only: params.needs_confirmation,
+        as_of: params.as_of,
+    };
+
+    match query_timeline(&runtime.repo_root, &query) {
         Ok(report) => (StatusCode::OK, Json(json!(report))),
         Err(err) => sin_error_response(err),
     }

@@ -1,6 +1,8 @@
 use laravel::Application;
 use laravel::foundation::ApplicationBuilder;
+use laravel::inertia;
 
+use crate::http::middleware::HandleInertiaRequests;
 use crate::routes;
 use crate::services::SinRuntime;
 
@@ -15,10 +17,14 @@ pub fn configure() -> ApplicationBuilder {
         .with_views(|views, _| {
             views.namespace("portal", laravel::embed!("resources/views"));
         })
+        .with_middleware(|middleware, _| {
+            middleware.web(|web| {
+                web.append(inertia::middleware(HandleInertiaRequests));
+            });
+        })
         .with_routing(|routing, _| {
             routing
                 .web(routes::web::routes)
-                .assets("portal", laravel::embed!("public/portal"))
                 .api(routes::api::routes)
                 .api_prefix("/api/v1")
                 .health("/up");

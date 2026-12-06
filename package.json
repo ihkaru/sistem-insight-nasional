@@ -21,7 +21,10 @@
     "guards:docs": "python3 .agents/skills/repo-governance/scripts/guards_docs.py",
     "skills:sync": "python3 .agents/skills/repo-governance/scripts/sync_skill_mirror.py",
     "check:vsa": "bun run scripts/check-vsa-boundaries.ts",
-    "check:all": "bun run calm:validate && bun run check:vsa && bun run check:governance",
+    "check:ui-size": "bun run scripts/check-ui-file-limits.ts",
+    "web:dev": "vite",
+    "web:build": "vite build",
+    "check:all": "bun run calm:validate && bun run check:vsa && bun run check:ui-size && bun run check:governance",
     "prepare": "git config core.hooksPath .githooks || true",
     "test": "bun test",
     "brief:tpid": "bun run src/features/tpid-weekly-brief/cli.ts",
@@ -52,7 +55,12 @@
   },
   "devDependencies": {
     "@finos/calm-cli": "^1.74.4",
-    "@types/bun": "latest"
+    "@inertiajs/svelte": "^3.11.0",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@types/bun": "latest",
+    "lucide-svelte": "^1.0.1",
+    "svelte": "^5.60.2",
+    "vite": "^8.4.1"
   },
   "peerDependencies": {
     "typescript": "^7"
