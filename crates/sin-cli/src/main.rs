@@ -142,6 +142,12 @@ enum Commands {
         /// Filter dimensi fleksibel berbentuk JSON mentah (`--dim-json '{"komoditas":"Padi"}'`).
         #[arg(long)]
         dim_json: Option<String>,
+        /// Filter faset semantik kanonis SDMX (`key=value`, bisa diulang, mis. `--facet price_basis=ADHK --facet frequency=quarterly`).
+        #[arg(long = "facet")]
+        facets: Vec<String>,
+        /// Filter faset semantik berbentuk JSON mentah (`--facet-json '{"price_basis":"ADHK","growth_basis":"yoy"}'`).
+        #[arg(long)]
+        facet_json: Option<String>,
         /// Kueri time-travel bitemporal (`AS OF` RFC3339, mis. `2026-12-05T09:00:00Z`).
         #[arg(long)]
         as_of: Option<String>,
@@ -1141,6 +1147,8 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
             collector,
             dims,
             dim_json,
+            facets,
+            facet_json,
             as_of,
             include_history,
             exclude_flagged,
@@ -1154,6 +1162,7 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                 None => None,
             };
             let dimension_filter = build_dimension_filter(&dims, dim_json.as_deref())?;
+            let facet_filter = build_dimension_filter(&facets, facet_json.as_deref())?;
             let filter = QueryFilter {
                 indicator_id: indicator,
                 ref_area_code: area,
@@ -1161,6 +1170,7 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                 time_period: period,
                 collector_entity_id: collector,
                 dimension_filter,
+                facet_filter,
                 as_of,
                 include_history,
                 exclude_flagged,

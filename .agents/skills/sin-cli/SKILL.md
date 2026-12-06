@@ -82,8 +82,9 @@ Untuk panduan lengkap membangun/menjalankan ingestor lintas format (PDF, Excel, 
 
 ### 3. Kueri Observasi SDMX+ Fleksibel (`JSONB @>`, Bitemporal `--as-of`, & Konteks Pakar)
 ```bash
-# Filter standar + filter dimensi dinamis PostgreSQL JSONB (indeks GIN) + filter kualitas data
+# Filter standar + dimensi JSONB (`--dim`) + faset kanonis SDMX (`--facet`) + kualitas data
 sin query --indicator bps.tpt --area 6104 --dim source_channel=webapi_bps --json
+sin query --area 6104 --period "2026 Triwulan I" --facet price_basis=ADHK --facet frequency=quarterly --json
 sin query --indicator bps.6100.v457 --area 6104 --exclude-flagged --json
 sin query --flag cross_source_concept_discrepancy --area 6104 --json
 sin anomalies --area 6104 --limit 30 --json

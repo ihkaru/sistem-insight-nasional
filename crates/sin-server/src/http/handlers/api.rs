@@ -52,6 +52,7 @@ pub struct ObservationQueryParams {
     pub period: Option<String>,
     pub collector: Option<String>,
     pub dim_json: Option<String>,
+    pub facet_json: Option<String>,
     pub as_of: Option<String>,
     #[default]
     pub include_history: bool,
@@ -229,6 +230,23 @@ pub async fn observations(
         _ => None,
     };
 
+    let facet_filter = match params.facet_json.as_deref() {
+        Some(raw) if !raw.trim().is_empty() => match serde_json::from_str::<Value>(raw) {
+            Ok(v) if v.is_object() => Some(v),
+            Ok(_) => {
+                return sin_error_response(SinError::Validation(
+                    "parameter `facet_json` harus berupa objek JSON".into(),
+                ));
+            }
+            Err(e) => {
+                return sin_error_response(SinError::Validation(format!(
+                    "parameter `facet_json` bukan JSON valid: {e}"
+                )));
+            }
+        },
+        _ => None,
+    };
+
     let filter = QueryFilter {
         indicator_id: params.indicator,
         ref_area_code: params.area,
@@ -236,6 +254,7 @@ pub async fn observations(
         time_period: params.period,
         collector_entity_id: params.collector,
         dimension_filter,
+        facet_filter,
         as_of: params.as_of,
         include_history: params.include_history,
         exclude_flagged: params.exclude_flagged,

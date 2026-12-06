@@ -134,6 +134,9 @@ impl RemoteClient {
         if let Some(v) = &filter.dimension_filter {
             params.push(("dim_json", serde_json::to_string(v)?));
         }
+        if let Some(v) = &filter.facet_filter {
+            params.push(("facet_json", serde_json::to_string(v)?));
+        }
         if let Some(v) = &filter.as_of {
             params.push(("as_of", v.clone()));
         }

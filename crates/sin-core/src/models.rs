@@ -434,6 +434,10 @@ pub struct QueryFilter {
     pub collector_entity_id: Option<String>,
     /// Flexible PostgreSQL JSONB containment filter (`dimensions @> $filter::jsonb`).
     pub dimension_filter: Option<Value>,
+    /// Canonical SDMX 3.0 semantic facet filter (`attributes->'facets' @> $facet::jsonb`),
+    /// e.g. `{"price_basis":"ADHK","frequency":"quarterly"}`.
+    #[serde(default)]
+    pub facet_filter: Option<Value>,
     /// Optional bitemporal timestamp (RFC3339) to query historical values AS OF a specific moment.
     pub as_of: Option<String>,
     /// Set true to return all historical revisions instead of only `is_current = TRUE`.
@@ -458,6 +462,7 @@ impl Default for QueryFilter {
             time_period: None,
             collector_entity_id: None,
             dimension_filter: None,
+            facet_filter: None,
             as_of: None,
             include_history: false,
             exclude_flagged: false,

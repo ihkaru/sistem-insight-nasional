@@ -297,6 +297,7 @@ const POSTGRES_DDL: &[&str] = &[
     r#"CREATE INDEX IF NOT EXISTS idx_obs_dimensions_gin ON observations USING gin (dimensions jsonb_path_ops)"#,
     r#"CREATE INDEX IF NOT EXISTS idx_obs_attributes_gin ON observations USING gin (attributes jsonb_path_ops)"#,
     r#"CREATE INDEX IF NOT EXISTS idx_obs_dq_flags_gin ON observations USING gin ((attributes->'data_quality_flags')) WHERE is_current = TRUE AND attributes ? 'data_quality_flags'"#,
+    r#"CREATE INDEX IF NOT EXISTS idx_obs_facets_gin ON observations USING gin ((attributes->'facets') jsonb_path_ops) WHERE is_current = TRUE AND attributes ? 'facets'"#,
     r#"CREATE INDEX IF NOT EXISTS idx_val_run ON validation_checks (run_id)"#,
     r#"CREATE INDEX IF NOT EXISTS idx_val_epss ON validation_checks (epss_indicator_code)"#,
     r#"CREATE INDEX IF NOT EXISTS idx_ctx_ind_area ON expert_contexts (indicator_id, ref_area_code)"#,
@@ -1028,11 +1029,11 @@ impl CentralStore {
                 .map(str::trim)
                 .unwrap_or("")
                 .is_empty();
-            if missing_verif {
-                if !clean.attributes.is_object() {
-                    clean.attributes = json!({});
-                }
-                if let Some(map) = clean.attributes.as_object_mut() {
+            if !clean.attributes.is_object() {
+                clean.attributes = json!({});
+            }
+            if let Some(map) = clean.attributes.as_object_mut() {
+                if missing_verif {
                     map.insert(
                         "verification".into(),
                         json!(crate::doctor::default_verification_for_indicator(
@@ -1040,6 +1041,14 @@ impl CentralStore {
                         )),
                     );
                 }
+                let facets = crate::facets::extract_canonical_facets(
+                    &clean.indicator_id,
+                    &clean.indicator_name,
+                    &clean.time_period,
+                    &clean.unit,
+                    &clean.dimensions,
+                );
+                map.insert("facets".into(), Value::Object(facets));
             }
             normalized_inputs.push(clean);
         }
@@ -2012,6 +2021,7 @@ impl CentralStore {
                )
                AND ($10::boolean = FALSE OR jsonb_array_length(COALESCE(o.attributes->'data_quality_flags', '[]'::jsonb)) = 0)
                AND ($11::text IS NULL OR COALESCE(o.attributes->'data_quality_flags', '[]'::jsonb) ? $11)
+               AND ($12::jsonb IS NULL OR COALESCE(o.attributes->'facets', '{}'::jsonb) @> $12::jsonb)
              ORDER BY o.indicator_id ASC, o.time_period DESC, o.ref_area_code ASC, o.revision_no DESC
              LIMIT $9",
         )
@@ -2032,6 +2042,7 @@ impl CentralStore {
                 .map(str::trim)
                 .filter(|s| !s.is_empty()),
         )
+        .bind(&filter.facet_filter)
         .fetch_all(&self.pool)
         .await?;
 

@@ -3,6 +3,7 @@ pub mod db_health;
 pub mod diversity;
 pub mod doctor;
 pub mod error;
+pub mod facets;
 pub mod forensics;
 pub mod ingest;
 pub mod kalbar_ckan;
@@ -34,6 +35,7 @@ pub use error::{
     EXIT_DRIFT_OR_NOT_FOUND, EXIT_EXTERNAL_OR_IO, EXIT_OK, EXIT_POLICY_OR_GATE_BLOCKED,
     EXIT_USAGE_OR_VALIDATION, SinError, SinResult,
 };
+pub use facets::extract_canonical_facets;
 pub use forensics::{
     AnomalySample, AnomalyTriageReport, AnomalyTriageRow, ComprehensiveForensicsSnapshot,
     FlagCountRow, classify_semantic_concept, is_bounded_share_percentage_metric,

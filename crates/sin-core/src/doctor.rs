@@ -491,6 +491,10 @@ impl CentralStore {
                      AND ref_area_code <> dimensions->>'vervar_code'
                      AND NOT (lower(btrim(COALESCE(dimensions->>'vervar_label', ''))) = 'sambas' AND ref_area_code = '6101')) AS bps_area_mismatch,
                    COUNT(*) FILTER (WHERE attributes->>'verification' IS NULL OR btrim(attributes->>'verification') = '') AS missing_verif,
+                   COUNT(*) FILTER (WHERE NOT (COALESCE(attributes, '{}'::jsonb) ? 'facets')) AS missing_facets,
+                   COUNT(*) FILTER (WHERE attributes->'facets' ? 'price_basis') AS with_price_basis,
+                   COUNT(*) FILTER (WHERE attributes->'facets' ? 'growth_basis') AS with_growth_basis,
+                   COUNT(*) FILTER (WHERE attributes->'facets' ? 'sex') AS with_sex_facet,
                    COUNT(*) FILTER (WHERE time_period !~ '^(?:19|20)[0-9]{2}') AS unparseable_periods,
                    COUNT(*) FILTER (WHERE rse_pct IS NOT NULL) AS rse_rows
                  FROM observations WHERE is_current = TRUE",
@@ -581,7 +585,7 @@ impl CentralStore {
             self.scan_comprehensive_forensics(),
         )?;
 
-        let mut checks = Vec::with_capacity(24);
+        let mut checks = Vec::with_capacity(25);
         let mut remediation = Vec::new();
 
         // DOC-01: Schema health (17 tables + 7 indexes)
@@ -695,6 +699,10 @@ impl CentralStore {
         let bad_geo_codes: i64 = obs_row.try_get("bad_geo_codes")?;
         let bps_area_mismatch: i64 = obs_row.try_get("bps_area_mismatch")?;
         let missing_verif: i64 = obs_row.try_get("missing_verif")?;
+        let missing_facets: i64 = obs_row.try_get("missing_facets")?;
+        let with_price_basis: i64 = obs_row.try_get("with_price_basis")?;
+        let with_growth_basis: i64 = obs_row.try_get("with_growth_basis")?;
+        let with_sex_facet: i64 = obs_row.try_get("with_sex_facet")?;
         let unparseable_periods: i64 = obs_row.try_get("unparseable_periods")?;
         let rse_rows: i64 = obs_row.try_get("rse_rows")?;
 
@@ -1248,6 +1256,26 @@ impl CentralStore {
             auto_fixable: !doc24_ok,
         });
 
+        // DOC-25: Canonical SDMX 3.0 semantic facets 100% populated on active observations
+        let doc25_ok = missing_facets == 0;
+        checks.push(DoctorCheckItem {
+            check_id: "DOC-25".into(),
+            pillar: "canonical_semantic_facets".into(),
+            severity: "warning".into(),
+            passed: doc25_ok,
+            title: "100% observasi memiliki faset semantik kanonis SDMX (price_basis, growth_basis, frequency, methodology_series)".into(),
+            detail: format!(
+                "tanpa_facets={missing_facets}, ber_price_basis(ADHB/ADHK)={with_price_basis}, ber_growth_basis(yoy/qtq/ctc)={with_growth_basis}, ber_sex={with_sex_facet}"
+            ),
+            evidence: json!({
+                "missing_facets_rows": missing_facets,
+                "with_price_basis_rows": with_price_basis,
+                "with_growth_basis_rows": with_growth_basis,
+                "with_sex_facet_rows": with_sex_facet,
+            }),
+            auto_fixable: !doc25_ok,
+        });
+
         let has_auto_fixable = checks.iter().any(|c| !c.passed && c.auto_fixable);
         if has_auto_fixable {
             remediation.push(
@@ -1465,6 +1493,15 @@ impl CentralStore {
             action_id: "FIX-LOCALE-01".into(),
             description: "Pulihkan nilai cacah bulat CKAN yang terpotong pemisah ribuan titik (.ddd -> x1000) dengan jejak audit attributes.parser_remediation".into(),
             rows_affected: locale_repaired,
+            status: "applied".into(),
+        });
+
+        // FIX-FACET-01: Backfill canonical SDMX 3.0 semantic facets (`attributes.facets`)
+        let facets_filled = self.backfill_canonical_facets().await?;
+        actions.push(DoctorFixAction {
+            action_id: "FIX-FACET-01".into(),
+            description: "Isi faset semantik kanonis SDMX (price_basis ADHB/ADHK, base_year, growth_basis yoy/qtq/ctc, frequency, pdrb_approach, methodology_series, sex) ke attributes.facets".into(),
+            rows_affected: facets_filled,
             status: "applied".into(),
         });
 
