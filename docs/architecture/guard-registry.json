@@ -20,7 +20,18 @@
     "guards:docs": "Pembangkit tabel guard di dokumen kebijakan, hasilnya diperiksa guard-registry.",
     "prepare": "Memasang hooksPath git.",
     "brief:tpid": "Menjalankan generator Lembar Bahan TPID (keluaran, bukan guard).",
-    "bps:catalog": "Menarik katalog WebAPI BPS (butuh kunci dari secret manager, bukan guard)."
+    "bps:catalog": "Menarik katalog WebAPI BPS (butuh kunci dari secret manager, bukan guard).",
+    "bridge:sync": "Sinkronisasi live-db-bridge.json dari DB sentral sin live (butuh jaringan, bukan guard).",
+    "bridge:check": "Cek keberadaan & ringkasan snapshot live-db-bridge.json (PH-0031D).",
+    "routine:plan": "Pembangkit jadwal T-minus kegiatan rutin & kerangka MVI (PH-0036B, bergantung tanggal).",
+    "context:resolve": "Pengindeks konteks pakar 26 dosier RPJMD & catatan lapangan (PH-0033).",
+    "guardrails:eval": "Menjalankan Golden Eval Suite 7 skenario statistical-guardrails (PH-0034).",
+    "scorecard:opd": "Pembangkit scorecard mutu data & umpan balik GSBPM/EPSS 23 OPD (PH-0036/PH-0052).",
+    "epss:map": "Pemeta kelengkapan artefak bukti dukung 38 indikator EPSS (PH-0051).",
+    "ledger:sync": "Sinkronisasi closed-loop-ledger.json kohort anomali & catatan pemakaian forum (PH-0036D).",
+    "micro:target": "Pembangkit peta prioritas intervensi mikro 9 kecamatan & 67 desa + validator enklave (PH-0035C).",
+    "fiscal:align": "Pembangkit ringkasan penyelarasan kapasitas fiskal APBD vs RPJMD untuk BPKAD (PH-0035D).",
+    "insight:brief": "Pembangkit Paket Insight Actionable (pimpinan/bpkad/dpmptsp) dengan lampiran EPSS (PH-0035)."
   },
   "guards": [
     {
@@ -244,6 +255,16 @@
       "rationale": "Murni fungsi isi repo. Presentasi yang tayang ke publik tidak boleh berbeda dari model yang diaudit.",
       "conditional": "prototype/ atau slice insight-deck staged",
       "typical_ms": 300
+    },
+    {
+      "id": "vsa-boundary-linter",
+      "what": "Larang impor langsung lintas-slice di bawah src/features/ (VSA PH-0024)",
+      "tier": "pre-commit",
+      "command": "script:check:vsa",
+      "network": false,
+      "clock": false,
+      "rationale": "Menjaga batas Vertical Slice Architecture deterministik dan cepat (<200ms) tanpa jaringan.",
+      "typical_ms": 150
     }
   ]
 }

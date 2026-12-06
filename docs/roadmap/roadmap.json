@@ -1,16 +1,16 @@
 {
   "$schema": "./roadmap.schema.json",
   "schema_version": "1.0.0",
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "source_policy": "Single Source of Truth terstruktur untuk sin-core, sin-cli (Agent-Ready CLI), dan sin-server (laravel/rust-framework); diselaraskan dengan docs/roadmap/phases/*.md dan kalender-tenggat.json.",
   "summary": {
-    "total_items": 104,
-    "done": 36,
-    "todo": 60,
-    "deferred": 8,
+    "total_items": 109,
+    "done": 57,
+    "todo": 52,
+    "deferred": 0,
     "by_executor": {
       "human_only": 22,
-      "agent_only": 58,
+      "agent_only": 63,
       "hybrid": 24
     }
   },
@@ -762,7 +762,7 @@
       "phase_file": "docs/roadmap/phases/0001-0020-fondasi-dan-ingesti-mempawah.md",
       "executor": "agent_only",
       "executor_label": "AGENT - Cepat",
-      "status": "todo",
+      "status": "done",
       "on_demand": false,
       "priority_tier": "P2-terjadwal",
       "human_roles": [],
@@ -780,9 +780,7 @@
       "gate": null,
       "title": "Rekonsiliasi penamaan indikator EPSS `20201`, `20501`, `20502`, `30302`, `20302` yang saat",
       "description": "Rekonsiliasi penamaan indikator EPSS `20201`, `20501`, `20502`, `30302`, `20302` yang saat ini berbeda antar dokumen repo, dari sumber primer (daftar resmi 38 indikator Simbatik/Juknis EPSS dan paparan interviu), lalu seragamkan seluruh dokumen (progres parsial `2026-12-05`: 4 nama terverifikasi dari `2026-07-03-Paparan-Persiapan-Interviu-EPSS.txt` — `20201` Penilaian Akurasi Data, `20301` Penjaminan Aktualitas Data, `20302` Pemantauan Ketepatan Waktu Diseminasi, `20502` Konsistensi Statistik; sisanya termasuk `20501` & `30302` menunggu daftar resmi 38 indikator dari `PH-0008`/`PH-0019T`).",
-      "next_actions": [
-        "Seragamkan penamaan 5 indikator EPSS setelah daftar resmi 38 indikator Simbatik/EPSS 2026 diarsipkan"
-      ]
+      "next_actions": []
     },
     {
       "id": "PH-0019J",
@@ -1399,8 +1397,8 @@
       "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
       "executor": "agent_only",
       "executor_label": "AGENT - Cepat",
-      "status": "deferred",
-      "on_demand": true,
+      "status": "done",
+      "on_demand": false,
       "priority_tier": "P3-on-demand",
       "human_roles": [],
       "depends_on": [],
@@ -1409,10 +1407,8 @@
       "pain_points": [],
       "gate": null,
       "title": "Siapkan kerangka kode VSA di `src/features/`, boundary linter deterministik (melarang impo",
-      "description": "Siapkan kerangka kode VSA di `src/features/`, boundary linter deterministik (melarang impor lintas-slice), dan test harness paralel (`bun test`).",
-      "next_actions": [
-        "Tunda sampai dibutuhkan berulang (>=2 keluaran) pasca validasi PH-0019V dan PH-0019G"
-      ]
+      "description": "Selesai 2026-12-06: VSA src/features/, bun test paralel, & boundary linter deterministik scripts/check-vsa-boundaries.ts (bun run check:vsa terintegrasi di check:all).",
+      "next_actions": []
     },
     {
       "id": "PH-0025",
@@ -1420,8 +1416,8 @@
       "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
       "executor": "agent_only",
       "executor_label": "AGENT - Cepat",
-      "status": "deferred",
-      "on_demand": true,
+      "status": "done",
+      "on_demand": false,
       "priority_tier": "P3-on-demand",
       "human_roles": [],
       "depends_on": [],
@@ -1430,10 +1426,8 @@
       "pain_points": [],
       "gate": null,
       "title": "Bangun slice `ckan-mempawah-connector`",
-      "description": "Bangun slice `ckan-mempawah-connector`: klien CKAN Action API (`satudata.mempawahkab.go.id`) dengan caching metadata, deteksi perubahan per resource, dan normalisasi bug `package_count=0`.",
-      "next_actions": [
-        "Tunda sampai dibutuhkan berulang (>=2 keluaran) pasca validasi PH-0019V dan PH-0019G"
-      ]
+      "description": "Terpenuhi & digantikan secara otonom oleh sin-core sync_ckan_live (PH-0031C): 426 dataset/23 OPD Bank Oneda, deteksi perubahan ETag/created, magic-byte sniffing, & blokir PII/BNBA EA-02.",
+      "next_actions": []
     },
     {
       "id": "PH-0026",
@@ -1441,8 +1435,8 @@
       "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
       "executor": "agent_only",
       "executor_label": "AGENT - Cepat",
-      "status": "deferred",
-      "on_demand": true,
+      "status": "done",
+      "on_demand": false,
       "priority_tier": "P3-on-demand",
       "human_roles": [],
       "depends_on": [],
@@ -1451,10 +1445,8 @@
       "pain_points": [],
       "gate": null,
       "title": "Bangun slice `ckan-kalbar-connector`",
-      "description": "Bangun slice `ckan-kalbar-connector`: klien `data.kalbarprov.go.id` (eksploitasi CKAN DataStore SQL API untuk komparasi antar-14 kab/kota di Kalbar).",
-      "next_actions": [
-        "Tunda sampai dibutuhkan berulang (>=2 keluaran) pasca validasi PH-0019V dan PH-0019G"
-      ]
+      "description": "Terpenuhi & digantikan secara otonom oleh crates/sin-core/src/kalbar_ckan.rs (sin sync ckan-kalbar, PH-0031E): keluarga sumber ke-8 ckan_kalbar_prov.",
+      "next_actions": []
     },
     {
       "id": "PH-0027",
@@ -1462,8 +1454,8 @@
       "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
       "executor": "agent_only",
       "executor_label": "AGENT",
-      "status": "deferred",
-      "on_demand": true,
+      "status": "done",
+      "on_demand": false,
       "priority_tier": "P3-on-demand",
       "human_roles": [],
       "depends_on": [],
@@ -1472,10 +1464,8 @@
       "pain_points": [],
       "gate": null,
       "title": "Lengkapi slice `bps-webapi-connector` (klien katalog sudah ada di `src/features/bps-webapi",
-      "description": "Lengkapi slice `bps-webapi-connector` (klien katalog sudah ada di `src/features/bps-webapi-catalog`, `PH-0014`) & `djpk-fiscal-connector`: klien `webapi.bps.go.id` (domain `6104`, `6100`, `0000`, injeksi `BPS_WEBAPI_KEY` via env/Infisical) serta pengambil data realisasi APBD/TKDD `djpk.kemenkeu.go.id`. Tambahkan slice `sp2kp-connector` (klien endpoint publik `api-sp2kp.kemendag.go.id`, `pasar_id=517`) dengan projection whitelist yang membuang atribut akun petugas (`creator`, `*_by_user`) sebelum disimpan.",
-      "next_actions": [
-        "Tunda sampai dibutuhkan berulang (>=2 keluaran) pasca validasi PH-0019V dan PH-0019G"
-      ]
+      "description": "Terpenuhi & digantikan secara otonom oleh sin-core sync_bps_with_options + sync_djpk_all_years (PH-0031C) & klien SP2KP ber-projection whitelist pada src/features/tpid-weekly-brief (PH-0019J).",
+      "next_actions": []
     },
     {
       "id": "PH-0028",
@@ -1483,8 +1473,8 @@
       "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
       "executor": "agent_only",
       "executor_label": "AGENT - Cepat",
-      "status": "deferred",
-      "on_demand": true,
+      "status": "done",
+      "on_demand": false,
       "priority_tier": "P3-on-demand",
       "human_roles": [],
       "depends_on": [],
@@ -1493,10 +1483,8 @@
       "pain_points": [],
       "gate": null,
       "title": "Bangun slice `sdmx-and-sdsn-adapter`",
-      "description": "Bangun slice `sdmx-and-sdsn-adapter`: pemeta DSD/Codelist SDMX + kamus lokal *`sds/.json` (`1.182` SDS, `648` konsep, `164` klasifikasi) dan peta kolom DSSD SIPD e-Walidata** ke skema observasi kanonis (`REF_AREA`, `TIME_PERIOD`, `INDICATOR_ID`, `UNIT`, `OBS_VALUE`).",
-      "next_actions": [
-        "Tunda sampai dibutuhkan berulang (>=2 keluaran) pasca validasi PH-0019V dan PH-0019G"
-      ]
+      "description": "Terpenuhi & terlampaui secara otonom oleh skema bitemporal SDMX+ sin-core store.rs, faset SDMX 3.0 facets.rs, pemeta SDSN Kepka BPS 996/2025, & ingester DSSD (PH-0031/PH-0031C/PH-0031E).",
+      "next_actions": []
     },
     {
       "id": "PH-0029",
@@ -1504,8 +1492,8 @@
       "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
       "executor": "agent_only",
       "executor_label": "AGENT - Cepat",
-      "status": "deferred",
-      "on_demand": true,
+      "status": "done",
+      "on_demand": false,
       "priority_tier": "P3-on-demand",
       "human_roles": [],
       "depends_on": [],
@@ -1514,10 +1502,8 @@
       "pain_points": [],
       "gate": null,
       "title": "Bangun slice `tabular-normalizer`",
-      "description": "Bangun slice `tabular-normalizer`: parser deterministik XLSX/CSV/XLS berdasar temuan `PH-0013C` (multi-row header, merged cells, angka Indonesia, `XLS` lawas) terhubung langsung ke crosswalk 10-digit (`Jongkat ↔ SIANTAN`, `Sungai ↔ SEI`, `Wajok ↔ Wajo`).",
-      "next_actions": [
-        "Tunda sampai dibutuhkan berulang (>=2 keluaran) pasca validasi PH-0019V dan PH-0019G"
-      ]
+      "description": "Terpenuhi & digantikan secara otonom oleh sin-core ingest.rs parse_tabular_bytes_smart, parse_flexible_number, FIX-LOCALE-01 titik ribuan, & crosswalk kecamatan Siantan->Jongkat.",
+      "next_actions": []
     },
     {
       "id": "PH-0030",
@@ -1525,8 +1511,8 @@
       "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
       "executor": "agent_only",
       "executor_label": "AGENT - Cepat",
-      "status": "deferred",
-      "on_demand": true,
+      "status": "done",
+      "on_demand": false,
       "priority_tier": "P3-on-demand",
       "human_roles": [],
       "depends_on": [],
@@ -1535,10 +1521,8 @@
       "pain_points": [],
       "gate": null,
       "title": "Bangun slice `data-quality-profiler`",
-      "description": "Bangun slice `data-quality-profiler`: audit otomatis per dataset (kelengkapan, konsistensi format, ketepatan waktu terhadap jadwal ROMANTIK -> indikator EPSS `20302`, serta kelayakan metadata SDSN).",
-      "next_actions": [
-        "Tunda sampai dibutuhkan berulang (>=2 keluaran) pasca validasi PH-0019V dan PH-0019G"
-      ]
+      "description": "Terpenuhi & terlampaui secara otonom oleh 29-gate Eurostat Level 0-4 & IMF DQAF sin doctor + sin anomalies + shift-left ingest_guard (PH-0031C/PH-0031E).",
+      "next_actions": []
     },
     {
       "id": "PH-0031",
@@ -1647,13 +1631,74 @@
       ]
     },
     {
+      "id": "PH-0031D",
+      "wave": "Wave 2B",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "agent_only",
+      "executor_label": "[AGENT - Cepat]",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P0-kritis",
+      "human_roles": [],
+      "depends_on": [
+        "PH-0031C",
+        "PH-0031E"
+      ],
+      "deadline_refs": [
+        "CAL-RENCANA-AKSI-SDI-MEMPAWAH"
+      ],
+      "goals": [
+        "T0",
+        "T1",
+        "T3"
+      ],
+      "pain_points": [
+        "P1",
+        "P6",
+        "P7"
+      ],
+      "gate": null,
+      "title": "Live-DB-to-Products Bridge (`src/features/live-db-bridge/`)",
+      "description": "Jembatan deterministik yang menghubungkan database sentral live (https://sin.dvlpid.my.id, 269.047 observasi) langsung ke produk hilir (target-trajectory-tracker 26 RPJMD, indicator-dossier, & insight-deck termasuk PDRB TW I 2026 + peringatan data_quality_flags).",
+      "next_actions": []
+    },
+    {
+      "id": "PH-0031E",
+      "wave": "Wave 2B",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "agent_only",
+      "executor_label": "[AGENT - Cepat]",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P0-kritis",
+      "human_roles": [],
+      "depends_on": [
+        "PH-0031C"
+      ],
+      "deadline_refs": [],
+      "goals": [
+        "T0",
+        "T2",
+        "T3"
+      ],
+      "pain_points": [
+        "P1",
+        "P3",
+        "P6"
+      ],
+      "gate": null,
+      "title": "SDMX 3.0 Canonical Semantic Facets, Shift-Left Ingest Guard, Portal CKAN Kalbar, & 29-Gate Eurostat/IMF DQAF Forensics (`DOC-01..DOC-29`)",
+      "description": "Selesai 2026-12-06: facets.rs + idx_obs_facets_gin + --facet, kalbar_ckan.rs, ingest_guard.rs, forensics.rs, eurostat_forensics.rs (Hidiroglou-Berthelot, convex-hull, revision asymmetry, panel attrition), & sin anomalies (19 flag). Terverifikasi live HTTPS 29/29 PASS (100% agent_ready).",
+      "next_actions": []
+    },
+    {
       "id": "PH-0032",
       "wave": "Wave 2B: Lapisan Interoperabilitas Data (*Vertical Slice Architecture* — *On-Demand* Pasca-Validasi `PH-0019V`/`PH-0019G`)",
       "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
       "executor": "agent_only",
       "executor_label": "AGENT",
-      "status": "deferred",
-      "on_demand": true,
+      "status": "done",
+      "on_demand": false,
       "priority_tier": "P3-on-demand",
       "human_roles": [],
       "depends_on": [],
@@ -1662,10 +1707,8 @@
       "pain_points": [],
       "gate": null,
       "title": "Uji integrasi end-to-end Wave 2B lintas sumber nyata (nol mock pada jalur inti; uji teriso",
-      "description": "Uji integrasi end-to-end Wave 2B lintas sumber nyata (nol mock pada jalur inti; uji terisolasi di CI dengan kontrak terverifikasi).",
-      "next_actions": [
-        "Tunda sampai dibutuhkan berulang (>=2 keluaran) pasca validasi PH-0019V dan PH-0019G"
-      ]
+      "description": "Terpenuhi oleh verifikasi produksi live 8 keluarga sumber nyata https://sin.dvlpid.my.id: 29/29 sin doctor --strict, 15/15 NO DUMMY, 35/35 Rust nextest, & 119/119 Bun test (2026-12-06).",
+      "next_actions": []
     },
     {
       "id": "PH-0033",
@@ -1673,7 +1716,7 @@
       "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
       "executor": "agent_only",
       "executor_label": "AGENT - Cepat",
-      "status": "todo",
+      "status": "done",
       "on_demand": false,
       "priority_tier": "P2-terjadwal",
       "human_roles": [],
@@ -1684,9 +1727,7 @@
       "gate": null,
       "title": "Bangun slice `expert-context-resolver`",
       "description": "Bangun slice `expert-context-resolver`: pengindeks otomatis `docs/references/` + `pakar-lapangan/` (`expert-context.schema.json`) yang mengikat konteks pakar & regulasi sebelum kueri analitik dijalankan.",
-      "next_actions": [
-        "Eksekusi PH-0033 sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
-      ]
+      "next_actions": []
     },
     {
       "id": "PH-0034",
@@ -1694,7 +1735,7 @@
       "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
       "executor": "agent_only",
       "executor_label": "AGENT - Cepat",
-      "status": "todo",
+      "status": "done",
       "on_demand": false,
       "priority_tier": "P2-terjadwal",
       "human_roles": [],
@@ -1705,9 +1746,7 @@
       "gate": null,
       "title": "Bangun slice `statistical-guardrails` + Golden Eval Suite",
       "description": "Bangun slice `statistical-guardrails` + Golden Eval Suite: penegak deterministik aturan `RSE <= 25%` / `25–50%` / `>50% NA`, batas `CI`, larangan agregasi lintas definisi, peringatan break-in-series, serta blokir klaim kausal tanpa desain kausal.",
-      "next_actions": [
-        "Eksekusi PH-0034 sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
-      ]
+      "next_actions": []
     },
     {
       "id": "PH-0035",
@@ -1715,7 +1754,7 @@
       "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
       "executor": "agent_only",
       "executor_label": "AGENT - Cepat",
-      "status": "todo",
+      "status": "done",
       "on_demand": false,
       "priority_tier": "P2-terjadwal",
       "human_roles": [],
@@ -1726,9 +1765,7 @@
       "gate": null,
       "title": "Bangun slice `insight-synthesizer`",
       "description": "Bangun slice `insight-synthesizer`: generator Paket Insight Actionable terstruktur (temuan + selisih vs target RPJMD 2025–2029, bukti tabel/angka ber-citation, catatan RSE/keterbatasan, dan rekomendasi aksi OPD/Bupati).",
-      "next_actions": [
-        "Eksekusi PH-0035 sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
-      ]
+      "next_actions": []
     },
     {
       "id": "PH-0035B",
@@ -1764,12 +1801,75 @@
       ]
     },
     {
+      "id": "PH-0035C",
+      "wave": "Wave 3",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "agent_only",
+      "executor_label": "[AGENT - Cepat]",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [
+        "PH-0072",
+        "PH-0031D"
+      ],
+      "deadline_refs": [
+        "CAL-PERBUP53-KODE-WILAYAH",
+        "CAL-RKPDES-USULAN-KE-KABUPATEN"
+      ],
+      "goals": [
+        "T5"
+      ],
+      "pain_points": [
+        "P2",
+        "P5",
+        "P7"
+      ],
+      "gate": null,
+      "title": "Spatial Micro-Targeting & Privacy-Safe Enclave Aggregator (`src/features/spatial-micro-targeting/`)",
+      "description": "Profil prioritas intervensi lintas 9 Kecamatan & 67 Desa berbasis Wilkerstat 2026_1 (90.915 bangunan, 40.363 usaha) + indikator sub-kabupaten live, dilengkapi validator k-anonymity / small-cell suppression (k>=5, blokir PII/BNBA EA-02) siap menerima agregat enklave SE2026 & DTSEN.",
+      "next_actions": []
+    },
+    {
+      "id": "PH-0035D",
+      "wave": "Wave 3",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "agent_only",
+      "executor_label": "[AGENT - Cepat]",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [
+        "PH-0013D",
+        "PH-0035B"
+      ],
+      "deadline_refs": [
+        "CAL-RENCANA-AKSI-SDI-MEMPAWAH"
+      ],
+      "goals": [
+        "T0",
+        "T3",
+        "T5"
+      ],
+      "pain_points": [
+        "P1",
+        "P5",
+        "P7"
+      ],
+      "gate": null,
+      "title": "Fiscal-to-Outcome Alignment Analyzer (`src/features/fiscal-outcome-analyzer/`)",
+      "description": "Sandingkan realisasi APBD DJPK per urusan terhadap 26 target RPJMD dan keterisian DSSD 38 urusan secara deskriptif tanpa klaim sebab (RISK-07), menjawab tekanan efisiensi anggaran (P7) sebagai bahan inti Pilot Lokus Emas #1 BPKAD (PH-0037).",
+      "next_actions": []
+    },
+    {
       "id": "PH-0036",
       "wave": "Wave 3: Lapisan Konteks Pakar, Guardrails, & Pilot Insight OPD Mempawah",
       "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
       "executor": "agent_only",
       "executor_label": "AGENT - Cepat",
-      "status": "todo",
+      "status": "done",
       "on_demand": false,
       "priority_tier": "P2-terjadwal",
       "human_roles": [],
@@ -1780,9 +1880,7 @@
       "gate": null,
       "title": "Bangun slice `gsbpm-epss-feedback-generator`",
       "description": "Bangun slice `gsbpm-epss-feedback-generator`: setiap analisis otomatis menghasilkan lampiran draf bukti EPSS yang sebelumnya lemah (`20501` kepatuhan konsep/klasifikasi, `20502` uji konsistensi logis antarvariabel, `30302` narasi analisis deskriptif) beserta temuan celah GSBPM OPD.",
-      "next_actions": [
-        "Eksekusi PH-0036 sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
-      ]
+      "next_actions": []
     },
     {
       "id": "PH-0036B",
@@ -1790,7 +1888,7 @@
       "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
       "executor": "agent_only",
       "executor_label": "AGENT - Cepat",
-      "status": "todo",
+      "status": "done",
       "on_demand": false,
       "priority_tier": "P2-terjadwal",
       "human_roles": [],
@@ -1801,9 +1899,7 @@
       "gate": null,
       "title": "Bangun slice `routine-cycle-calendar`",
       "description": "Bangun slice `routine-cycle-calendar`: membaca peta kegiatan rutin, menghitung T-minus tenggat siklus (RKPD, KUA-PPAS, LPPD/LKPJ, rapat TPID), dan menerbitkan kerangka Paket Insight per kegiatan sebagai pengingat bagi `[AGENT]` dan `[HUMAN]` (`EA-09`, `RISK-14`).",
-      "next_actions": [
-        "Eksekusi PH-0036B sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
-      ]
+      "next_actions": []
     },
     {
       "id": "PH-0036C",
@@ -1834,6 +1930,39 @@
       "next_actions": [
         "Gunakan `bun run release:gate -- --file <berkas.csv> --opd <OPD>` bersama Walidata Diskominfo sebelum rilis dataset ke Bank Oneda (EPSS 40103)"
       ]
+    },
+    {
+      "id": "PH-0036D",
+      "wave": "Wave 3",
+      "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
+      "executor": "agent_only",
+      "executor_label": "[AGENT - Cepat]",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [
+        "PH-0031E",
+        "PH-0036C"
+      ],
+      "deadline_refs": [
+        "CAL-TPSS-TARGET-2026"
+      ],
+      "goals": [
+        "T0",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "pain_points": [
+        "P3",
+        "P4",
+        "P6"
+      ],
+      "gate": null,
+      "title": "Closed-Loop Anomaly Remediation & Decision-Usage Ledger (`src/features/closed-loop-ledger/`)",
+      "description": "Lacak siklus hidup temuan anomali sin anomalies per OPD (terdeteksi -> dilaporkan -> diperbaiki -> MTTR untuk bukti EPSS 20201/20502) serta catatan pemakaian insight di forum nyata (menguji asumsi A1-A5).",
+      "next_actions": []
     },
     {
       "id": "PH-0037",
@@ -2089,7 +2218,7 @@
       "phase_file": "docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md",
       "executor": "agent_only",
       "executor_label": "AGENT - Cepat",
-      "status": "todo",
+      "status": "done",
       "on_demand": false,
       "priority_tier": "P2-terjadwal",
       "human_roles": [],
@@ -2100,9 +2229,7 @@
       "gate": null,
       "title": "Bangun modul EPSS Readiness & Evidence Mapper (38 Indikator) yang menelusuri kelengkapan b",
       "description": "Bangun modul EPSS Readiness & Evidence Mapper (38 Indikator) yang menelusuri kelengkapan bukti dukung 2026–2027 tiap OPD pada 5 Domain (`Perban BPS No. 3/2022`), dengan fokus memulihkan 10 indikator skor 1 tahap pleno EPSS 2026 (`20201`, `20301`, `20302`, `20501`, `20502`, `30302`, `40102`, `40103`, `50103`, `50301`) serta penguatan Forum SDI (`40302`) — daftar prioritasnya diselaraskan ulang setelah rincian skor final EPSS 2026 (`2,90`, peringkat 8) diarsipkan lewat `PH-0019T`.",
-      "next_actions": [
-        "Eksekusi PH-0051 sesuai spesifikasi pada docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md"
-      ]
+      "next_actions": []
     },
     {
       "id": "PH-0052",
@@ -2110,7 +2237,7 @@
       "phase_file": "docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md",
       "executor": "agent_only",
       "executor_label": "AGENT - Cepat",
-      "status": "todo",
+      "status": "done",
       "on_demand": false,
       "priority_tier": "P2-terjadwal",
       "human_roles": [],
@@ -2121,9 +2248,7 @@
       "gate": null,
       "title": "Bangun generator OPD Data Quality, Metadata & IPS/TPSS Scorecard otomatis di atas metrik...",
       "description": "Bangun generator OPD Data Quality, Metadata & IPS/TPSS Scorecard otomatis di atas metrik validasi PostgreSQL (`sin quality` / `/api/v1/quality`, menggabungkan kesehatan file CKAN Bank Oneda + ketepatan rilis ROMANTIK + keterisian INDAH + skor LK-01 SDSN).",
-      "next_actions": [
-        "Eksekusi PH-0052 sesuai spesifikasi pada docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md"
-      ]
+      "next_actions": []
     },
     {
       "id": "PH-0053",

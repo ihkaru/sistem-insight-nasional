@@ -137,6 +137,17 @@ interface BpsStrategicFile {
   }>;
 }
 
+interface LiveBridgeOverlayFile {
+  rpjmdRealizations?: Array<{
+    rpjmdId: string;
+    latestYear: number;
+    latestValue: number;
+    sourceLabel?: string;
+    dataQualityFlags?: string[];
+    note?: string;
+  }>;
+}
+
 function toMiliar(rp: number | null | undefined): number | null {
   if (rp === null || rp === undefined) return null;
   return Math.round((rp / 1e9) * 100) / 100;
@@ -152,7 +163,8 @@ export function buildTrajectoryReport(
   deckModel: DeckModelFile,
   djpk: DjpkFiscalFile,
   referenceYear = 2026,
-  bpsStrategic?: BpsStrategicFile
+  bpsStrategic?: BpsStrategicFile,
+  liveBridge?: LiveBridgeOverlayFile
 ): TrajectoryReport {
   const deckById = new Map(
     (deckModel.indicators ?? []).map((ind) => [ind.id, ind])
@@ -161,6 +173,9 @@ export function buildTrajectoryReport(
     (bpsStrategic?.indicators ?? [])
       .filter((ind) => typeof ind.rpjmd_id === "string" && ind.rpjmd_id.length > 0)
       .map((ind) => [ind.rpjmd_id as string, ind])
+  );
+  const liveByRpjmd = new Map(
+    (liveBridge?.rpjmdRealizations ?? []).map((r) => [r.rpjmdId, r])
   );
 
   const indicators: IndicatorTrajectory[] = bridge.mappings.map((m) => {
@@ -188,6 +203,19 @@ export function buildTrajectoryReport(
       latestYear = bpsInd.latest_year;
       latestValue = bpsInd.latest_value;
       fromBpsStrategic = true;
+    }
+
+    const liveInd = liveByRpjmd.get(m.rpjmd_id);
+    let fromLiveBridge = false;
+    if (
+      liveInd &&
+      typeof liveInd.latestYear === "number" &&
+      typeof liveInd.latestValue === "number" &&
+      (latestYear === null || liveInd.latestYear > latestYear)
+    ) {
+      latestYear = liveInd.latestYear;
+      latestValue = liveInd.latestValue;
+      fromLiveBridge = true;
     }
 
     // Pick target year closest to latestYear (2025 baseline if latestYear <= 2025)
@@ -229,6 +257,13 @@ export function buildTrajectoryReport(
     } else if (m.rpjmd_id === "rpjmd.11" && fromBpsStrategic) {
       caveat =
         "RLS 2026 (7,41 tahun) nyaris stagnan dari 2025 (7,40), masih di bawah target RPJMD 2026 (7,50) dan tertinggal dari rata-rata Kalbar (8,16 tahun).";
+    } else if (fromLiveBridge && liveInd) {
+      const flagNote =
+        liveInd.dataQualityFlags && liveInd.dataQualityFlags.length > 0
+          ? ` [PERINGATAN KUALITAS: ${liveInd.dataQualityFlags.join(", ")}]`
+          : "";
+      const extra = liveInd.note ? ` ${liveInd.note}` : "";
+      caveat = `Diisi otomatis dari DB sentral live (${liveInd.sourceLabel ?? "sin live DB"}, PH-0031D); perbandingan bersifat deskriptif.${extra}${flagNote}`;
     } else if (latestYear !== null && latestYear < 2025) {
       const missingSpan = latestYear + 1 === 2025 ? "2025" : `${latestYear + 1}–2025`;
       caveat = `Data publik terakhir baru tersedia hingga ${latestYear} (dibandingkan terhadap target awal 2025); lengkapi angka ${missingSpan} lewat PH-0019W.`;

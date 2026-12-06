@@ -1,0 +1,375 @@
+{
+  "schemaVersion": "1.0.0",
+  "phaseId": "PH-0031D",
+  "syncedFrom": "sin-central-db-live",
+  "doctorSummary": {
+    "overallStatus": "agent_ready",
+    "passedChecks": 29,
+    "totalChecks": 29,
+    "totalObservations": 269047,
+    "totalIndicators": 4427
+  },
+  "anomalyOverview": {
+    "totalFlaggedRows": 29815,
+    "totalFlaggedIndicators": 516,
+    "distinctFlagTypes": 19
+  },
+  "rpjmdRealizations": [
+    {
+      "rpjmdId": "rpjmd.01",
+      "indicatorId": "ckan.sekretariat-daerah.hasil-evaluasi-reformasi-birokrasi-pemkab-mempaw",
+      "indicatorName": "Hasil Evaluasi Reformasi Birokrasi Pemerintah Kabupaten Mempawah",
+      "latestYear": 2025,
+      "latestPeriod": "2025",
+      "latestValue": 73.02,
+      "unit": "Indeks",
+      "sourceLabel": "Bank Oneda (Setda Mempawah) via sin live DB",
+      "dataQualityFlags": [],
+      "facets": {
+        "frequency": "annual",
+        "measure_type": "level"
+      }
+    },
+    {
+      "rpjmdId": "rpjmd.02",
+      "indicatorId": "ckan.sekretariat-daerah.hasil-evaluasi-akuntabilitas-kinerja-pemkab-memp",
+      "indicatorName": "Hasil Evaluasi Akuntabilitas Kinerja Pemerintah Kabupaten Mempawah",
+      "latestYear": 2025,
+      "latestPeriod": "2025",
+      "latestValue": 64.3,
+      "unit": "Nilai",
+      "sourceLabel": "Bank Oneda (Setda Mempawah) via sin live DB",
+      "dataQualityFlags": [],
+      "facets": {
+        "frequency": "annual",
+        "measure_type": "level"
+      }
+    },
+    {
+      "rpjmdId": "rpjmd.06",
+      "indicatorId": "ckan.sekretariat-daerah.indeks-pelayanan-publik-ipp-organisasi-perangkat",
+      "indicatorName": "Indeks Pelayanan Publik (IPP) Perangkat Daerah di Kabupaten Mempawah",
+      "latestYear": 2025,
+      "latestPeriod": "2025",
+      "latestValue": 3.55,
+      "unit": "Indeks",
+      "sourceLabel": "Bank Oneda (Setda Mempawah) via sin live DB",
+      "dataQualityFlags": [],
+      "facets": {
+        "frequency": "annual",
+        "measure_type": "index"
+      }
+    },
+    {
+      "rpjmdId": "rpjmd.07",
+      "indicatorId": "ckan.dinas-komunikasi-dan-informa.indeks-spbe",
+      "indicatorName": "Indeks SPBE",
+      "latestYear": 2025,
+      "latestPeriod": "2025",
+      "latestValue": 2.89,
+      "unit": "Indeks",
+      "sourceLabel": "Bank Oneda (Diskominfo Mempawah) via sin live DB",
+      "dataQualityFlags": [],
+      "facets": {
+        "frequency": "annual",
+        "measure_type": "index"
+      }
+    },
+    {
+      "rpjmdId": "rpjmd.08",
+      "indicatorId": "bps.ipm",
+      "indicatorName": "Indeks Pembangunan Manusia (LF SP2020)",
+      "latestYear": 2026,
+      "latestPeriod": "2026",
+      "latestValue": 71.49,
+      "unit": "Indeks",
+      "sourceLabel": "BPS WebAPI (bps.ipm, seri LF SP2020) via sin live DB",
+      "dataQualityFlags": [
+        "panel_attrition_partial_release"
+      ],
+      "facets": {
+        "frequency": "annual",
+        "measure_type": "index",
+        "methodology_series": "LF_SP2020"
+      }
+    },
+    {
+      "rpjmdId": "rpjmd.09",
+      "indicatorId": "bps.uhh",
+      "indicatorName": "Usia Harapan Hidup saat Lahir (LF SP2020)",
+      "latestYear": 2026,
+      "latestPeriod": "2026",
+      "latestValue": 75.13,
+      "unit": "tahun",
+      "sourceLabel": "BPS WebAPI (bps.uhh) via sin live DB",
+      "dataQualityFlags": [],
+      "facets": {
+        "frequency": "annual",
+        "measure_type": "average_or_intensity",
+        "methodology_series": "LF_SP2020"
+      }
+    },
+    {
+      "rpjmdId": "rpjmd.11",
+      "indicatorId": "bps.rls",
+      "indicatorName": "Rata-Rata Lama Sekolah (RLS)",
+      "latestYear": 2026,
+      "latestPeriod": "2026",
+      "latestValue": 7.41,
+      "unit": "Tahun",
+      "sourceLabel": "BPS WebAPI (bps.rls) via sin live DB",
+      "dataQualityFlags": [],
+      "facets": {
+        "frequency": "annual",
+        "measure_type": "average_or_intensity"
+      }
+    },
+    {
+      "rpjmdId": "rpjmd.12",
+      "indicatorId": "bps.hls",
+      "indicatorName": "Harapan Lama Sekolah (HLS)",
+      "latestYear": 2026,
+      "latestPeriod": "2026",
+      "latestValue": 13.31,
+      "unit": "Tahun",
+      "sourceLabel": "BPS WebAPI (bps.hls) via sin live DB",
+      "dataQualityFlags": [],
+      "facets": {
+        "frequency": "annual",
+        "measure_type": "average_or_intensity"
+      }
+    },
+    {
+      "rpjmdId": "rpjmd.19",
+      "indicatorId": "dssd.2.11.000004",
+      "indicatorName": "Data Capaian IKLH Per tahun",
+      "latestYear": 2025,
+      "latestPeriod": "2025",
+      "latestValue": 67.3,
+      "unit": "Indeks",
+      "sourceLabel": "DSSD SIPD e-Walidata (dssd.2.11.000004 IKLH) via sin live DB",
+      "dataQualityFlags": [],
+      "facets": {
+        "frequency": "annual",
+        "measure_type": "index"
+      }
+    },
+    {
+      "rpjmdId": "rpjmd.21",
+      "indicatorId": "bps.lpe",
+      "indicatorName": "Laju Pertumbuhan Ekonomi (PDRB ADHK 2010)",
+      "latestYear": 2025,
+      "latestPeriod": "2025",
+      "latestValue": 8.24,
+      "unit": "%",
+      "sourceLabel": "BPS WebAPI (bps.lpe) via sin live DB",
+      "dataQualityFlags": [
+        "panel_attrition_partial_release"
+      ],
+      "facets": {
+        "base_year": "2010",
+        "frequency": "annual",
+        "measure_type": "growth_rate",
+        "methodology_series": "Seri_2010",
+        "pdrb_approach": "total",
+        "price_basis": "ADHK"
+      }
+    },
+    {
+      "rpjmdId": "rpjmd.22",
+      "indicatorId": "bps.gini",
+      "indicatorName": "Rasio Gini Pengeluaran",
+      "latestYear": 2025,
+      "latestPeriod": "2025",
+      "latestValue": 0.257,
+      "unit": "Indeks",
+      "sourceLabel": "BPS WebAPI (bps.gini) via sin live DB",
+      "dataQualityFlags": [
+        "panel_attrition_partial_release"
+      ],
+      "facets": {
+        "frequency": "annual",
+        "measure_type": "index"
+      }
+    },
+    {
+      "rpjmdId": "rpjmd.24",
+      "indicatorId": "bps.6100.v243",
+      "indicatorName": "Realisasi Investasi Proyek Penanaman Modal Dalam Negeri (PMDN) Menurut Kabupaten/Kota",
+      "latestYear": 2025,
+      "latestPeriod": "2025",
+      "latestValue": 4.088,
+      "unit": "triliun rupiah (PMDN; belum termasuk PMA USD)",
+      "sourceLabel": "BPS Prov. Kalbar (bps.6100.v243 PMDN) via sin live DB",
+      "dataQualityFlags": [],
+      "facets": {
+        "frequency": "annual",
+        "measure_type": "level"
+      },
+      "note": "Hanya komponen PMDN (Juta -> Triliun); komponen PMA USD (bps.6100.v247) dilaporkan terpisah tanpa asumsi kurs."
+    },
+    {
+      "rpjmdId": "rpjmd.25",
+      "indicatorId": "bps.miskin",
+      "indicatorName": "miskin",
+      "latestYear": 2025,
+      "latestPeriod": "2025",
+      "latestValue": 4.49,
+      "unit": "%",
+      "sourceLabel": "BPS WebAPI (bps.miskin) via sin live DB",
+      "dataQualityFlags": [],
+      "facets": {
+        "frequency": "annual",
+        "measure_type": "rate_pct"
+      }
+    },
+    {
+      "rpjmdId": "rpjmd.26",
+      "indicatorId": "bps.tpt",
+      "indicatorName": "Tingkat Pengangguran Terbuka (TPT)",
+      "latestYear": 2026,
+      "latestPeriod": "2026",
+      "latestValue": 4.3,
+      "unit": "%",
+      "sourceLabel": "BPS WebAPI (bps.tpt) via sin live DB",
+      "dataQualityFlags": [
+        "panel_attrition_partial_release"
+      ],
+      "facets": {
+        "frequency": "annual",
+        "measure_type": "rate_pct"
+      }
+    }
+  ],
+  "pdrbLatestQuarter": {
+    "period": "2026 Triwulan I",
+    "rows": [
+      {
+        "refAreaCode": "6101",
+        "areaLabel": "Kab. Sambas",
+        "period": "2026 Triwulan I",
+        "adhbMiliar": 8122.23,
+        "adhkMiliar": 4303.16,
+        "yoyGrowthPct": 5.21,
+        "flags": []
+      },
+      {
+        "refAreaCode": "6102",
+        "areaLabel": "Kab. Bengkayang",
+        "period": "2026 Triwulan I",
+        "adhbMiliar": 3564.53,
+        "adhkMiliar": 1858.57,
+        "yoyGrowthPct": 4.98,
+        "flags": []
+      },
+      {
+        "refAreaCode": "6103",
+        "areaLabel": "Kab. Landak",
+        "period": "2026 Triwulan I",
+        "adhbMiliar": 4373,
+        "adhkMiliar": 2295.96,
+        "yoyGrowthPct": 4.69,
+        "flags": []
+      },
+      {
+        "refAreaCode": "6104",
+        "areaLabel": "Kab. Mempawah",
+        "period": "2026 Triwulan I",
+        "adhbMiliar": 3604.96,
+        "adhkMiliar": 1770.29,
+        "yoyGrowthPct": 8.25,
+        "flags": []
+      },
+      {
+        "refAreaCode": "6105",
+        "areaLabel": "Kab. Sanggau",
+        "period": "2026 Triwulan I",
+        "adhbMiliar": 7807.48,
+        "adhkMiliar": 4192.17,
+        "yoyGrowthPct": 6.6,
+        "flags": []
+      },
+      {
+        "refAreaCode": "6106",
+        "areaLabel": "Kab. Ketapang",
+        "period": "2026 Triwulan I",
+        "adhbMiliar": 12126.18,
+        "adhkMiliar": 5879.92,
+        "yoyGrowthPct": 8.61,
+        "flags": []
+      },
+      {
+        "refAreaCode": "6107",
+        "areaLabel": "Kab. Sintang",
+        "period": "2026 Triwulan I",
+        "adhbMiliar": 6003.55,
+        "adhkMiliar": 3058.91,
+        "yoyGrowthPct": 5.36,
+        "flags": []
+      },
+      {
+        "refAreaCode": "6108",
+        "areaLabel": "Kab. Kapuas Hulu",
+        "period": "2026 Triwulan I",
+        "adhbMiliar": 4057.34,
+        "adhkMiliar": 1991.93,
+        "yoyGrowthPct": 4.9,
+        "flags": []
+      },
+      {
+        "refAreaCode": "6109",
+        "areaLabel": "Kab. Sekadau",
+        "period": "2026 Triwulan I",
+        "adhbMiliar": 2642.6,
+        "adhkMiliar": 1363.17,
+        "yoyGrowthPct": 5.37,
+        "flags": []
+      },
+      {
+        "refAreaCode": "6110",
+        "areaLabel": "Kab. Melawi",
+        "period": "2026 Triwulan I",
+        "adhbMiliar": 2044.52,
+        "adhkMiliar": 1072.95,
+        "yoyGrowthPct": 5.29,
+        "flags": []
+      },
+      {
+        "refAreaCode": "6111",
+        "areaLabel": "Kab. Kayong Utara",
+        "period": "2026 Triwulan I",
+        "adhbMiliar": 1671.43,
+        "adhkMiliar": 823.73,
+        "yoyGrowthPct": 5.68,
+        "flags": []
+      },
+      {
+        "refAreaCode": "6112",
+        "areaLabel": "Kab. Kubu Raya",
+        "period": "2026 Triwulan I",
+        "adhbMiliar": 11811.48,
+        "adhkMiliar": 5887.04,
+        "yoyGrowthPct": 5.31,
+        "flags": []
+      },
+      {
+        "refAreaCode": "6171",
+        "areaLabel": "Kota Pontianak",
+        "period": "2026 Triwulan I",
+        "adhbMiliar": 14237.96,
+        "adhkMiliar": 7658.63,
+        "yoyGrowthPct": 6.1,
+        "flags": []
+      },
+      {
+        "refAreaCode": "6172",
+        "areaLabel": "Kota Singkawang",
+        "period": "2026 Triwulan I",
+        "adhbMiliar": 4053.51,
+        "adhkMiliar": 2232.93,
+        "yoyGrowthPct": 7.09,
+        "flags": []
+      }
+    ]
+  }
+}

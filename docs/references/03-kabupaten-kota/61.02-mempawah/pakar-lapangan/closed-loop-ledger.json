@@ -1,0 +1,192 @@
+{
+  "schemaVersion": "1.0.0",
+  "phaseId": "PH-0036D",
+  "updatedDate": "2026-12-06",
+  "anomalyCohorts": [
+    {
+      "flag": "multi_measure_mixed_unit",
+      "baselineRows": 23791,
+      "currentRows": 23791,
+      "indicatorsAffected": 14,
+      "status": "terdeteksi",
+      "deltaRows": 0
+    },
+    {
+      "flag": "child_exceeds_parent_additive",
+      "baselineRows": 1762,
+      "currentRows": 1762,
+      "indicatorsAffected": 70,
+      "status": "terdeteksi",
+      "deltaRows": 0
+    },
+    {
+      "flag": "upstream_temporal_outlier_mad",
+      "baselineRows": 1034,
+      "currentRows": 1034,
+      "indicatorsAffected": 221,
+      "status": "terdeteksi",
+      "deltaRows": 0
+    },
+    {
+      "flag": "upstream_percentage_out_of_bounds",
+      "baselineRows": 979,
+      "currentRows": 979,
+      "indicatorsAffected": 49,
+      "status": "terdeteksi",
+      "deltaRows": 0
+    },
+    {
+      "flag": "upstream_sudden_zero_collapse",
+      "baselineRows": 806,
+      "currentRows": 806,
+      "indicatorsAffected": 131,
+      "status": "terdeteksi",
+      "deltaRows": 0
+    },
+    {
+      "flag": "upstream_distribution_sum_mismatch",
+      "baselineRows": 565,
+      "currentRows": 565,
+      "indicatorsAffected": 11,
+      "status": "terdeteksi",
+      "deltaRows": 0
+    },
+    {
+      "flag": "unit_scale_break_100x",
+      "baselineRows": 438,
+      "currentRows": 438,
+      "indicatorsAffected": 113,
+      "status": "terdeteksi",
+      "deltaRows": 0
+    },
+    {
+      "flag": "upstream_spatial_peer_outlier",
+      "baselineRows": 399,
+      "currentRows": 399,
+      "indicatorsAffected": 40,
+      "status": "terdeteksi",
+      "deltaRows": 0
+    },
+    {
+      "flag": "cross_source_concept_discrepancy",
+      "baselineRows": 391,
+      "currentRows": 391,
+      "indicatorsAffected": 31,
+      "status": "terdeteksi",
+      "deltaRows": 0
+    },
+    {
+      "flag": "suspected_carry_forward_flatline",
+      "baselineRows": 324,
+      "currentRows": 324,
+      "indicatorsAffected": 6,
+      "status": "terdeteksi",
+      "deltaRows": 0
+    },
+    {
+      "flag": "intra_indicator_scale_spread",
+      "baselineRows": 80,
+      "currentRows": 80,
+      "indicatorsAffected": 4,
+      "status": "terdeteksi",
+      "deltaRows": 0
+    },
+    {
+      "flag": "hidiroglou_berthelot_ratio_outlier",
+      "baselineRows": 55,
+      "currentRows": 55,
+      "indicatorsAffected": 20,
+      "status": "terdeteksi",
+      "deltaRows": 0
+    },
+    {
+      "flag": "upstream_rollup_additivity_mismatch",
+      "baselineRows": 39,
+      "currentRows": 39,
+      "indicatorsAffected": 7,
+      "status": "terdeteksi",
+      "deltaRows": 0
+    },
+    {
+      "flag": "parent_convex_hull_violation",
+      "baselineRows": 33,
+      "currentRows": 33,
+      "indicatorsAffected": 10,
+      "status": "terdeteksi",
+      "deltaRows": 0
+    },
+    {
+      "flag": "panel_attrition_partial_release",
+      "baselineRows": 22,
+      "currentRows": 22,
+      "indicatorsAffected": 8,
+      "status": "terdeteksi",
+      "deltaRows": 0
+    },
+    {
+      "flag": "revision_vintage_asymmetry",
+      "baselineRows": 6,
+      "currentRows": 6,
+      "indicatorsAffected": 1,
+      "status": "terdeteksi",
+      "deltaRows": 0
+    },
+    {
+      "flag": "internal_subcomponent_additivity_mismatch",
+      "baselineRows": 2,
+      "currentRows": 2,
+      "indicatorsAffected": 2,
+      "status": "terdeteksi",
+      "deltaRows": 0
+    },
+    {
+      "flag": "upstream_negative_physical_value",
+      "baselineRows": 2,
+      "currentRows": 2,
+      "indicatorsAffected": 1,
+      "status": "terdeteksi",
+      "deltaRows": 0
+    },
+    {
+      "flag": "year_as_value_leak",
+      "baselineRows": 2,
+      "currentRows": 2,
+      "indicatorsAffected": 2,
+      "status": "terdeteksi",
+      "deltaRows": 0
+    }
+  ],
+  "decisionUsages": [],
+  "assumptions": [
+    {
+      "id": "A1",
+      "label": "Pimpinan menerima lembar bahan di forum yang sudah ada",
+      "status": "belum_diuji",
+      "evidenceSummary": "0 catatan pemakaian forum tercatat."
+    },
+    {
+      "id": "A2",
+      "label": "Biaya pengisian dosier <= 4 jam & review OPD <= 1 jam",
+      "status": "belum_diuji",
+      "evidenceSummary": "Menunggu pengisian 6 dosier prioritas (PH-0019P) dan pencatatan jam kerja (PH-0019H)."
+    },
+    {
+      "id": "A3",
+      "label": "OPD berani merilis data setelah memakai gerbang kesiapan rilis",
+      "status": "belum_diuji",
+      "evidenceSummary": "Gerbang rilis siap (`bun run release:gate`); menunggu uji lapangan 2 OPD lokus."
+    },
+    {
+      "id": "A4",
+      "label": "Jawaban T1 pimpinan selesai dalam <= 12 jam",
+      "status": "belum_diuji",
+      "evidenceSummary": "Belum ada simulasi latihan 12 jam (PH-0041D)."
+    },
+    {
+      "id": "A5",
+      "label": "Kenaikan IPS EPSS berasal dari perbaikan data & dosier",
+      "status": "belum_diuji",
+      "evidenceSummary": "19 kohort anomali forensik terpantau secara longitudinal."
+    }
+  ]
+}
