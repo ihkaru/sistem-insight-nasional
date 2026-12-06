@@ -21,7 +21,7 @@ hex = "0.4"
 laravel-rust = { version = "0.2", default-features = false, features = ["database-postgres", "minijinja"] }
 lopdf = "0.35"
 mimalloc = "0.1"
-pulldown-cmark = { version = "0.13", default-features = false }
+pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
 schemars = "0.8"
 serde = { version = "1", features = ["derive"] }

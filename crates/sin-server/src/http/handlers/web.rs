@@ -20,6 +20,7 @@ struct HomeViewData {
     wave1: Vec<EditorialCardView>,
     wave2: Vec<EditorialCardView>,
     wave3: Vec<EditorialCardView>,
+    wave4: Vec<EditorialCardView>,
 }
 
 #[derive(Serialize)]
@@ -49,6 +50,7 @@ pub async fn home(runtime: Inject<SinRuntime>) -> View {
     let wave1: Vec<_> = cards.iter().filter(|c| c.wave == 1).cloned().collect();
     let wave2: Vec<_> = cards.iter().filter(|c| c.wave == 2).cloned().collect();
     let wave3: Vec<_> = cards.iter().filter(|c| c.wave == 3).cloned().collect();
+    let wave4: Vec<_> = cards.iter().filter(|c| c.wave == 4).cloned().collect();
     let macro_strip = load_live_macro_strip(&runtime.repo_root);
 
     view(
@@ -59,12 +61,13 @@ pub async fn home(runtime: Inject<SinRuntime>) -> View {
             wave1,
             wave2,
             wave3,
+            wave4,
         },
     )
 }
 
 /// GET /insight/{slug} — Mobile-first Editorial Article Reader + Confirmation Card
-pub async fn article(runtime: Inject<SinRuntime>, Path(slug): Path<String>) -> Response {
+pub async fn article(runtime: Inject<SinRuntime>, Params(slug): Params<String>) -> Response {
     let counts = fetch_feedback_counts(&runtime).await;
     let count = *counts.get(&slug).unwrap_or(&0);
     let Some(compiled) = load_compiled_article(&runtime.repo_root, &slug, count) else {
@@ -82,7 +85,7 @@ pub async fn article(runtime: Inject<SinRuntime>, Path(slug): Path<String>) -> R
 }
 
 /// GET /insight/{slug}/deck — 1-Click Horizontal Swipe Presentation Deck Mode
-pub async fn deck(runtime: Inject<SinRuntime>, Path(slug): Path<String>) -> Response {
+pub async fn deck(runtime: Inject<SinRuntime>, Params(slug): Params<String>) -> Response {
     let counts = fetch_feedback_counts(&runtime).await;
     let count = *counts.get(&slug).unwrap_or(&0);
     let Some(compiled) = load_compiled_article(&runtime.repo_root, &slug, count) else {

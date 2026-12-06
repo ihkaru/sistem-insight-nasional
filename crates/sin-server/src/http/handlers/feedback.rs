@@ -127,7 +127,7 @@ pub async fn list_feedback(
 /// PATCH /api/v1/feedback/{feedback_id} (API-key protected for CLI `sin feedback resolve`)
 pub async fn resolve_feedback(
     runtime: Inject<SinRuntime>,
-    Path(feedback_id): Path<String>,
+    Params(feedback_id): Params<String>,
     request: Request,
 ) -> ApiResponse {
     let input: InsightFeedbackResolveInput = match request.content() {

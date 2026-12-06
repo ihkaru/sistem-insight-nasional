@@ -58,6 +58,7 @@
     <button type="button" class="filter-chip" data-wave-filter="1" aria-pressed="false">Gelombang 1: Kritis Des 2026 ({{ wave1 | length }})</button>
     <button type="button" class="filter-chip" data-wave-filter="2" aria-pressed="false">Gelombang 2: Forum &amp; EPSS ({{ wave2 | length }})</button>
     <button type="button" class="filter-chip" data-wave-filter="3" aria-pressed="false">Gelombang 3: Pilot 5 OPD ({{ wave3 | length }})</button>
+    <button type="button" class="filter-chip" data-wave-filter="4" aria-pressed="false">Gelombang 4: 6 Dosier Pakar ({{ wave4 | length }})</button>
   </div>
 
   <section class="wave-section" data-wave-section="1">
@@ -141,6 +142,35 @@
         <div class="card-actions">
           <a href="/insight/{{ item.slug }}" class="btn btn-teal">Baca Artikel</a>
           <a href="/insight/{{ item.slug }}/deck" class="btn">Mode Paparan (Deck)</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="wave-section" data-wave-section="4">
+    <div class="wave-header">
+      <h2>Gelombang 4 — 6 Dosier Pakar Gelombang Pertama (PH-0019P)</h2>
+      <span class="wave-sub">Kunci naik kelas dari T1 Deskriptif ke T2 Terkonfirmasi Pakar — isi langsung lewat kotak konfirmasi di tiap dosier</span>
+    </div>
+    <div class="card-grid">
+      {% for item in wave4 %}
+      <article class="editorial-card">
+        <div>
+          <div class="card-meta">
+            <span class="badge badge-warn">{{ item.epistemic_mode }}</span>
+            <span class="badge badge-neutral">{{ item.phase_ref }}</span>
+            {% if item.feedback_count > 0 %}
+            <span class="badge badge-ok">{{ item.feedback_count }} masukan</span>
+            {% endif %}
+          </div>
+          <h3><a href="/insight/{{ item.slug }}">{{ item.short_title }}</a></h3>
+          <p class="card-summary">{{ item.summary }}</p>
+          <div class="card-audience">Pengisi Pakar: {{ item.audience }} · {{ item.reading_minutes }} mnt baca</div>
+        </div>
+        <div class="card-actions">
+          <a href="/insight/{{ item.slug }}" class="btn btn-teal">Buka &amp; Isi Masukan Pakar</a>
+          <a href="/insight/{{ item.slug }}/deck" class="btn">Mode Paparan</a>
         </div>
       </article>
       {% endfor %}
