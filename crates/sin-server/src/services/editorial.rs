@@ -117,7 +117,7 @@ pub const EDITORIAL_CATALOG: &[EditorialCatalogEntry] = &[
         wave_label: "Gelombang 1 — Kritis Des 2026",
         audience: "Perangkat 4 Desa Cantik & Pembina BPS",
         phase_ref: "PH-0073..PH-0078",
-        epistemic_mode: "T1 Deskriptif · Privasi k>=5",
+        epistemic_mode: "Data Agregat Desa · Tanpa Identitas Individu",
         deadline_note: "Tenggat RKP Desa 31 Des 2026",
         summary: "Profil 91 SLS, 4.312 KK, dan 2.098 klaster usaha di Sejegi, Pasir Palembang, Kel. Pasir Wan Salim, dan Sungai Bakau Kecil tanpa data individu/BNBA.",
         relative_path: "docs/references/04-desa-kelurahan/61.02-mempawah/paket-insight-4-desa-cantik-mempawah.md",
@@ -125,15 +125,15 @@ pub const EDITORIAL_CATALOG: &[EditorialCatalogEntry] = &[
     },
     EditorialCatalogEntry {
         slug: "playbook-hub-and-spoke",
-        title: "Playbook 1 Halaman Hub-and-Spoke BPS Mempawah ↔ Diskominfo",
-        short_title: "Playbook Hub-and-Spoke BPS ↔ Diskominfo",
+        title: "Panduan 1 Halaman Kerja Sama BPS Mempawah ↔ Diskominfo",
+        short_title: "Panduan Kerja Sama BPS ↔ Diskominfo",
         wave: 1,
         wave_label: "Gelombang 1 — Kritis Des 2026",
         audience: "Prakom & Statistisi Diskominfo + BPS",
         phase_ref: "PH-0019Y · RISK-18/19",
-        epistemic_mode: "Draf Operasional Uji Co-Operator",
+        epistemic_mode: "Draf Operasional Uji Bersama",
         deadline_note: "Aktivasi sebelum Jan 2027",
-        summary: "Membagi peran dapur produksi aman bersama Diskominfo agar 23 OPD non-teknis cukup menerima hasil jadi yang langsung meringankan kerja mereka.",
+        summary: "Membagi peran dapur pengolahan data aman bersama Diskominfo agar 23 OPD cukup menerima hasil jadi yang langsung meringankan kerja mereka.",
         relative_path: "docs/references/03-kabupaten-kota/61.02-mempawah/walidata-kabkot/playbook-hub-and-spoke-bps-diskominfo.md",
         featured: false,
     },
@@ -310,8 +310,8 @@ pub const EDITORIAL_CATALOG: &[EditorialCatalogEntry] = &[
     // Gelombang 4 — Pengisian 6 Dosier Pakar Gelombang Pertama (PH-0019P: T1 -> T2)
     EditorialCatalogEntry {
         slug: "dosier-21-pertumbuhan-ekonomi",
-        title: "Dosier Indikator #21: Pertumbuhan Ekonomi (Zona Pengisian Pakar)",
-        short_title: "Dosier #21: Pertumbuhan Ekonomi",
+        title: "Profil Indikator #21: Pertumbuhan Ekonomi (Pengisian Konteks Pakar)",
+        short_title: "Profil Indikator #21: Pertumbuhan Ekonomi",
         wave: 4,
         wave_label: "Gelombang 4 — 6 Dosier Pakar (PH-0019P)",
         audience: "Tim Neraca BPS Mempawah & Bapperida",
@@ -324,8 +324,8 @@ pub const EDITORIAL_CATALOG: &[EditorialCatalogEntry] = &[
     },
     EditorialCatalogEntry {
         slug: "dosier-25-kemiskinan",
-        title: "Dosier Indikator #25: Tingkat Kemiskinan (Zona Pengisian Pakar)",
-        short_title: "Dosier #25: Tingkat Kemiskinan",
+        title: "Profil Indikator #25: Tingkat Kemiskinan (Pengisian Konteks Pakar)",
+        short_title: "Profil Indikator #25: Tingkat Kemiskinan",
         wave: 4,
         wave_label: "Gelombang 4 — 6 Dosier Pakar (PH-0019P)",
         audience: "Tim Sosial BPS Mempawah & Dinsos P3APMPD",
@@ -338,8 +338,8 @@ pub const EDITORIAL_CATALOG: &[EditorialCatalogEntry] = &[
     },
     EditorialCatalogEntry {
         slug: "dosier-26-tpt",
-        title: "Dosier Indikator #26: Tingkat Pengangguran Terbuka (Zona Pengisian Pakar)",
-        short_title: "Dosier #26: Tingkat Pengangguran Terbuka",
+        title: "Profil Indikator #26: Tingkat Pengangguran Terbuka (Pengisian Konteks Pakar)",
+        short_title: "Profil Indikator #26: Tingkat Pengangguran Terbuka",
         wave: 4,
         wave_label: "Gelombang 4 — 6 Dosier Pakar (PH-0019P)",
         audience: "Tim Sosial BPS & Disperindagnaker",
@@ -352,8 +352,8 @@ pub const EDITORIAL_CATALOG: &[EditorialCatalogEntry] = &[
     },
     EditorialCatalogEntry {
         slug: "dosier-08-ipm",
-        title: "Dosier Indikator #08: Indeks Pembangunan Manusia (Zona Pengisian Pakar)",
-        short_title: "Dosier #08: Indeks Pembangunan Manusia",
+        title: "Profil Indikator #08: Indeks Pembangunan Manusia (Pengisian Konteks Pakar)",
+        short_title: "Profil Indikator #08: Indeks Pembangunan Manusia",
         wave: 4,
         wave_label: "Gelombang 4 — 6 Dosier Pakar (PH-0019P)",
         audience: "Tim Sosial BPS, Dinkes, & Disdikporapar",
@@ -366,8 +366,8 @@ pub const EDITORIAL_CATALOG: &[EditorialCatalogEntry] = &[
     },
     EditorialCatalogEntry {
         slug: "dosier-22-rasio-gini",
-        title: "Dosier Indikator #22: Rasio Gini Pengeluaran (Zona Pengisian Pakar)",
-        short_title: "Dosier #22: Rasio Gini",
+        title: "Profil Indikator #22: Rasio Gini Pengeluaran (Pengisian Konteks Pakar)",
+        short_title: "Profil Indikator #22: Rasio Gini",
         wave: 4,
         wave_label: "Gelombang 4 — 6 Dosier Pakar (PH-0019P)",
         audience: "Tim Sosial BPS & Bapperida",
@@ -380,8 +380,8 @@ pub const EDITORIAL_CATALOG: &[EditorialCatalogEntry] = &[
     },
     EditorialCatalogEntry {
         slug: "dosier-10-stunting",
-        title: "Dosier Indikator #10: Prevalensi Stunting (Zona Pengisian Pakar)",
-        short_title: "Dosier #10: Prevalensi Stunting",
+        title: "Profil Indikator #10: Prevalensi Stunting (Pengisian Konteks Pakar)",
+        short_title: "Profil Indikator #10: Prevalensi Stunting",
         wave: 4,
         wave_label: "Gelombang 4 — 6 Dosier Pakar (PH-0019P)",
         audience: "Dinkes-PPKB & Tim Pembina BPS",
@@ -447,10 +447,11 @@ pub fn compile_markdown_article(
     feedback_count: i64,
     charts: Vec<ChartFigure>,
 ) -> CompiledArticle {
-    let word_count = raw_md.split_whitespace().count();
+    let cleaned_md = sanitize_public_editorial_markdown(raw_md);
+    let word_count = cleaned_md.split_whitespace().count();
     let reading_minutes = (word_count / 180).max(1);
 
-    let (body_md, toc, sections) = parse_sections_and_strip_h1(raw_md);
+    let (body_md, toc, sections) = parse_sections_and_strip_h1(&cleaned_md);
     let body_html = render_safe_markdown_html(&body_md);
 
     let total_slides = 1 + charts.len() + sections.len() + 1; // Cover + Charts + N sections + Confirmation slide
@@ -459,7 +460,7 @@ pub fn compile_markdown_article(
         index: 1,
         total: total_slides,
         kind: "cover".to_string(),
-        kicker: format!("{} · {}", entry.wave_label, entry.phase_ref),
+        kicker: entry.wave_label.to_string(),
         title: entry.title.to_string(),
         body_html: format!(
             "<p class=\"deck-lead\">{}</p><div class=\"deck-meta-row\"><span>Audiens: <strong>{}</strong></span><span>Mode: <strong>{}</strong></span><span>Tenggat: <strong>{}</strong></span></div>",
@@ -519,7 +520,7 @@ pub fn compile_markdown_article(
         kind: "feedback".to_string(),
         kicker: "Konfirmasi & Masukan Lapangan".to_string(),
         title: "Apakah Angka & Rekomendasi Ini Sudah Sesuai Kondisi Lapangan?".to_string(),
-        body_html: "<p class=\"deck-lead\">Catat koreksi angka, penyesuaian bahasa, atau konteks program OPD/desa langsung dari layar ini. Seluruh masukan tersimpan ke basis data sentral dan dapat langsung ditarik tim penyusun melalui CLI <code>sin feedback list</code>.</p>".to_string(),
+        body_html: "<p class=\"deck-lead\">Catat koreksi angka, penyesuaian bahasa, atau konteks program OPD dan desa langsung dari layar ini. Seluruh masukan diterima langsung oleh tim penyusun BPS Mempawah.</p>".to_string(),
         speaker_note: "Berikan 2–3 menit bagi peserta rapat untuk mengetik koreksi atau meminta tambahan indikator melalui form konfirmasi di slide ini (tanpa mengetik NIK/data pribadi warga).".to_string(),
     });
 
@@ -613,9 +614,69 @@ pub fn load_live_macro_strip(repo_root: &Path) -> LiveMacroStrip {
         tpt_2026: tpt,
         kemiskinan_2025: miskin,
         ipm_2026: ipm,
-        doctor_badge: format!("{passed}/{total} Gate PASS"),
+        doctor_badge: format!("{passed}/{total} Pemeriksaan Kualitas Lulus"),
         total_observations: format_id_int(obs),
     }
+}
+
+/// Strips internal repository phase IDs, risk/principle codes, and developer CLI tokens
+/// when rendering markdown documents for public BPS/Pemda/Desa audiences.
+pub fn sanitize_public_editorial_markdown(raw_md: &str) -> String {
+    let mut s = raw_md.to_string();
+
+    // Strip internal phase, risk, and EA codes wrapped in backticks or plain uppercase tokens
+    let exact_replacements = [
+        ("T1_DESKRIPTIF_TANPA_KLAIM_SEBAB", "Mode Deskriptif (Tanpa Klaim Sebab-Akibat)"),
+        ("T2_TERKONFIRMASI_PAKAR", "Terkonfirmasi Pakar BPS & OPD"),
+        ("panel_attrition_partial_release", "rilis parsial (belum lengkap seluruh kab/kota)"),
+        ("revision_vintage_asymmetry", "perbedaan versi revisi triwulanan"),
+        ("child_exceeds_parent_additive", "ketidaksesuaian penjumlahan rincian vs total"),
+        ("live-db-bridge.json", "basis data terverifikasi"),
+        ("bun run release:gate", "pemeriksaan kualitas pra-rilis"),
+        ("`sin`", "basis data sentral"),
+        ("via sin live DB", "melalui basis data resmi"),
+        ("(RISK-07 / EA-10 — 0/26 dosier indikator terisi oleh pakar)", "(Analisis deskriptif — menunggu konfirmasi pakar BPS & OPD)"),
+        ("(`RISK-07` / `EA-10` — 0/26 dosier indikator terisi oleh pakar)", "(Analisis deskriptif — menunggu konfirmasi pakar BPS & OPD)"),
+        ("(`RISK-07`)", ""),
+        ("`RISK-07`", "prinsip kehati-hatian kausal"),
+        ("`RISK-18`", "risiko ketergantungan pada satu personel"),
+        ("`RISK-19`", "kesenjangan literasi digital OPD"),
+        ("`EA-02`", "ketentuan privasi data individu"),
+        ("`EA-04`", "prinsip konteks pakar"),
+        ("`EA-09`", "prinsip efisiensi kegiatan rutin"),
+        ("`EA-10`", "protokol kesiapan jawaban cepat"),
+        ("`PH-0041D`", "latihan respons cepat 12 jam"),
+        ("`PH-0019P`", "prioritas indikator gelombang pertama"),
+        ("`PH-0019Y`", "kerja sama BPS–Diskominfo"),
+        ("`PH-0019Z`", "paket dokumen tata kelola 2026"),
+        ("`PH-0073..PH-0078`", "program 4 Desa Cantik"),
+        ("`[AGENT]`", "penyusunan otomatis"),
+        ("`[HUMAN]`", "validasi tim BPS & OPD"),
+        ("`[HYBRID]`", "kolaborasi tim & sistem"),
+        ("`HUMAN`", "Tim BPS & OPD"),
+        ("`AGENT`", "Otomatis"),
+        ("pra-kerja otonom penyusunan otomatis", "Draf Uji Lapangan"),
+    ];
+    for (from, to) in exact_replacements {
+        s = s.replace(from, to);
+    }
+
+    // Remove any remaining PH-XXXX / RISK-XX / EA-XX / rp-internal tokens cleanly
+    let mut cleaned_lines = Vec::new();
+    for line in s.lines() {
+        let mut l = line.to_string();
+        for prefix in ["PH-", "RISK-", "EA-"] {
+            while let Some(pos) = l.find(prefix) {
+                let end = l[pos + prefix.len()..]
+                    .find(|c: char| !c.is_ascii_alphanumeric() && c != '.' && c != '-')
+                    .map(|off| pos + prefix.len() + off)
+                    .unwrap_or(l.len());
+                l.replace_range(pos..end, "");
+            }
+        }
+        cleaned_lines.push(l.replace("()", "").replace("( )", "").replace("``", ""));
+    }
+    cleaned_lines.join("\n")
 }
 
 fn parse_sections_and_strip_h1(raw_md: &str) -> (String, Vec<TocItem>, Vec<(String, String)>) {
@@ -767,5 +828,31 @@ mod tests {
             );
         }
         assert!(EDITORIAL_CATALOG.len() >= 22);
+    }
+
+    #[test]
+    fn public_rendering_contains_zero_internal_repo_jargon() {
+        let entry = &EDITORIAL_CATALOG[0];
+        let dirty = "# Uji\n\n> Mode: `T1_DESKRIPTIF_TANPA_KLAIM_SEBAB` (`PH-0041D`, `RISK-07`, `EA-02`)\n\n## 1. Data\n\nFlag: `panel_attrition_partial_release`.\n";
+        let compiled = compile_markdown_article(entry, dirty, 0, Vec::new());
+        for forbidden in [
+            "PH-0041D",
+            "RISK-07",
+            "EA-02",
+            "T1_DESKRIPTIF_TANPA_KLAIM_SEBAB",
+            "panel_attrition_partial_release",
+            "sin feedback",
+        ] {
+            assert!(
+                !compiled.body_html.contains(forbidden),
+                "leaked internal token `{forbidden}` in article body_html"
+            );
+            for slide in &compiled.slides {
+                assert!(
+                    !slide.body_html.contains(forbidden) && !slide.kicker.contains(forbidden),
+                    "leaked internal token `{forbidden}` in deck slide"
+                );
+            }
+        }
     }
 }

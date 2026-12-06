@@ -6,13 +6,13 @@
 <main class="container">
   <section class="hero">
     <div class="hero-kicker">Edisi Uji Lapangan · Desember 2026 · {{ macro.doctor_badge }}</div>
-    <h1>Bahan Insight Kebijakan &amp; Tata Kelola Data Mempawah — Siap Baca di Ponsel, 1-Klik Jadi Paparan.</h1>
+    <h1>Bahan Insight Kebijakan &amp; Tata Kelola Data Mempawah — Nyaman Dibaca di Ponsel, Siap Dipaparkan.</h1>
     <p class="hero-lead">
-      Seluruh paket ini ditarik dari basis data sentral terverifikasi (<strong>{{ macro.total_observations }} observasi</strong>, faset SDMX 3.0) dan disiapkan untuk diuji langsung oleh Pimpinan Daerah, BPS, Diskominfo, OPD, dan 4 Desa Cantik sebelum tenggat <strong>31 Desember 2026</strong>. Setiap artikel memuat kotak konfirmasi lapangan di bagian bawah.
+      Seluruh bahan ini disarikan dari data resmi terverifikasi (<strong>{{ macro.total_observations }} catatan data</strong>) untuk dibaca dan dikonfirmasi langsung oleh Pimpinan Daerah, BPS, Diskominfo, Perangkat Daerah, dan 4 Desa Cantik menjelang batas tahun anggaran <strong>31 Desember 2026</strong>.
     </p>
     <div class="masthead-actions">
-      <a href="/insight/simulasi-t1-pdrb-q1-2026" class="btn btn-primary">Buka Simulasi T1 PDRB TW I 2026</a>
-      <a href="/deck/indikator-strategis" class="btn btn-teal">Buka Deck Indikator Strategis (14 Slide)</a>
+      <a href="/insight/simulasi-t1-pdrb-q1-2026" class="btn btn-primary">Baca Ringkasan PDRB TW I 2026</a>
+      <a href="/deck/indikator-strategis" class="btn btn-teal">Buka Paparan Utama (14 Slide)</a>
       <button type="button" class="btn" data-copy-url>Salin Tautan Portal</button>
     </div>
 
@@ -42,10 +42,10 @@
 
   <section class="spotlight" aria-label="Deck Paparan Utama">
     <div>
-      <span class="badge badge-warn">Uji Utama PH-0019V · 15–20 Menit Paparan</span>
-      <h2>Prototipe Deck Indikator Strategis Kabupaten Mempawah (14 Slide)</h2>
+      <span class="badge badge-warn">Paparan Utama · 15–20 Menit</span>
+      <h2>Paparan Indikator Strategis Kabupaten Mempawah (14 Slide)</h2>
       <p>
-        Paparan satu layar penuh siap proyektor untuk Kepala BPS, Bapperida, dan Forum SDI — lengkap dengan catatan pembicara, lintasan RPJMD 2025–2029, posisi EPSS 2024–2028, dan kartu reaksi peserta.
+        Paparan satu layar penuh siap proyektor untuk Kepala BPS, Bapperida, dan Forum Satu Data Indonesia — lengkap dengan catatan pembicara, lintasan RPJMD 2025–2029, capaian EPSS, dan kartu tanggapan peserta.
       </p>
     </div>
     <div>
@@ -57,7 +57,7 @@
   <section class="wave-section" aria-label="Visualisasi Data Utama Mempawah">
     <div class="wave-header">
       <h2>Potret Visual Data Resmi Mempawah</h2>
-      <span class="wave-sub">Diagram SVG deterministik langsung dari basis data terverifikasi · ramah ponsel &amp; proyektor</span>
+      <span class="wave-sub">Grafik langsung dari data resmi terverifikasi · nyaman di layar ponsel maupun proyektor</span>
     </div>
     <div class="chart-grid">
       {% for chart in home_charts %}
@@ -96,7 +96,6 @@
         <div>
           <div class="card-meta">
             <span class="badge badge-warn">{{ item.deadline_note }}</span>
-            <span class="badge badge-neutral">{{ item.phase_ref }}</span>
             {% if item.feedback_count > 0 %}
             <span class="badge badge-ok">{{ item.feedback_count }} masukan</span>
             {% endif %}
@@ -125,7 +124,6 @@
         <div>
           <div class="card-meta">
             <span class="badge badge-neutral">{{ item.epistemic_mode }}</span>
-            <span class="badge badge-neutral">{{ item.phase_ref }}</span>
             {% if item.feedback_count > 0 %}
             <span class="badge badge-ok">{{ item.feedback_count }} masukan</span>
             {% endif %}
@@ -153,8 +151,7 @@
       <article class="editorial-card">
         <div>
           <div class="card-meta">
-            <span class="badge badge-ok">{{ item.phase_ref }}</span>
-            <span class="badge badge-neutral">{{ item.deadline_note }}</span>
+            <span class="badge badge-ok">{{ item.deadline_note }}</span>
             {% if item.feedback_count > 0 %}
             <span class="badge badge-ok">{{ item.feedback_count }} masukan</span>
             {% endif %}
@@ -174,8 +171,8 @@
 
   <section class="wave-section" data-wave-section="4">
     <div class="wave-header">
-      <h2>Gelombang 4 — 6 Dosier Pakar Gelombang Pertama (PH-0019P)</h2>
-      <span class="wave-sub">Kunci naik kelas dari T1 Deskriptif ke T2 Terkonfirmasi Pakar — isi langsung lewat kotak konfirmasi di tiap dosier</span>
+      <h2>Gelombang 4 — 6 Profil Indikator Prioritas (Pengisian Konteks Pakar)</h2>
+      <span class="wave-sub">Mohon tinjauan dan konteks lapangan dari pakar BPS &amp; OPD pengampu melalui kotak masukan di tiap halaman</span>
     </div>
     <div class="card-grid">
       {% for item in wave4 %}
@@ -183,7 +180,6 @@
         <div>
           <div class="card-meta">
             <span class="badge badge-warn">{{ item.epistemic_mode }}</span>
-            <span class="badge badge-neutral">{{ item.phase_ref }}</span>
             {% if item.feedback_count > 0 %}
             <span class="badge badge-ok">{{ item.feedback_count }} masukan</span>
             {% endif %}

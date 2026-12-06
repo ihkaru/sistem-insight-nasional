@@ -56,8 +56,9 @@ sin feedback resolve <feedback_id> --note "Diperbarui di Bagian 4 sesuai konteks
 
 ## 5. Daftar Periksa Pengiriman (*Delivery Gate*)
 
-- [ ] Tidak ada klaim sebab-akibat tanpa rancangan kausal (`RISK-07`).
-- [ ] Tidak ada data pribadi/BNBA (`EA-02`).
+- [ ] **Bebas Jargon Repo (*Zero Repo-Jargon Rule*):** Tidak ada kode internal (`PH-XXXX`, `RISK-XX`, `EA-XX`, `laravel-rust`, `sin-server`, `sin feedback`, `panel_attrition_partial_release`, `T1_DESKRIPTIF_...`) di antarmuka web maupun narasi publik — gunakan bahasa BPS/Pemda yang alami.
+- [ ] Tidak ada klaim sebab-akibat tanpa rancangan kausal.
+- [ ] Tidak ada data pribadi/BNBA (UU 16/1997 & UU 27/2022 PDP).
 - [ ] Nyaman dibaca di layar `360px` tanpa *horizontal overflow* dan target sentuh `>= 44px`.
 - [ ] Mode 1-Klik Deck bekerja dengan tombol `←`/`→`, usap sentuh, `P` catatan pembicara, dan cetak PDF.
 - [ ] Form konfirmasi mengirim sukses ke PostgreSQL dan terbaca kembali lewat `sin feedback list`.

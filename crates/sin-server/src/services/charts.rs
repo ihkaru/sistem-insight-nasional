@@ -153,7 +153,7 @@ fn chart_pdrb_kalbar_q1_2026(repo_root: &Path) -> Option<ChartFigure> {
         title: "Peringkat Pertumbuhan Ekonomi Se-Kalimantan Barat (2026 TW I)".into(),
         subtitle: "Laju y-on-y (%), ADHK 2010 · Mempawah #2 (+8,25%) di atas Provinsi (+6,14%)".into(),
         svg_html,
-        source_citation: "Sumber: BPS WebAPI (bps.pdrb_yoy_tw, faset growth_basis=yoy) · 14/14 Kab/Kota lengkap".into(),
+        source_citation: "Sumber: BPS Kabupaten Mempawah & Provinsi Kalbar (PDRB Triwulanan ADHK 2010) · 14/14 Kab/Kota lengkap".into(),
         caveat: Some("Angka PDRB triwulanan bersifat sementara dan terbuka untuk pemutakhiran pada rilis berikutnya.".into()),
     })
 }
@@ -207,7 +207,7 @@ fn chart_pdrb_sectoral_q1_2026(repo_root: &Path) -> Option<ChartFigure> {
         title: "Pendorong Utama vs Sektor Terkontraksi (PDRB Mempawah 2026 TW I)".into(),
         subtitle: "Pertumbuhan y-on-y (%) per Lapangan Usaha ADHK 2010 · Industri (+41,08%) vs Konstruksi (-56,08%)".into(),
         svg_html,
-        source_citation: "Sumber: BPS Kab. Mempawah (bps.6104.v656, seri ADHK 2010)".into(),
+        source_citation: "Sumber: BPS Kabupaten Mempawah (PDRB Lapangan Usaha ADHK 2010)".into(),
         caveat: Some("Menampilkan 7 sektor ekspansi tertinggi dan seluruh sektor terkontraksi agar terbaca jelas di layar ponsel.".into()),
     })
 }
@@ -230,8 +230,8 @@ fn chart_tpt_trajectory(repo_root: &Path) -> Option<ChartFigure> {
         title: "Lintasan Tingkat Pengangguran Terbuka (TPT) 2020–2026".into(),
         subtitle: "Persentase angkatan kerja (%) · Mempawah turun ke 4,30% (2026), lebih rendah dari target 6,42%".into(),
         svg_html,
-        source_citation: "Sumber: BPS Sakernas (bps.tpt, 6100:51) & RPJMD Kab. Mempawah 2025–2029".into(),
-        caveat: Some("Peringatan Kualitas (panel_attrition_partial_release): Data 2026 pada tabel provinsi belum lengkap 15 wilayah — dilarang menyusun peringkat antar-kab/kota tahun 2026.".into()),
+        source_citation: "Sumber: BPS Sakernas & RPJMD Kabupaten Mempawah 2025–2029".into(),
+        caveat: Some("Catatan Kualitas: Data 2026 pada tabel provinsi baru terbit sebagian wilayah, sehingga peringkat antar-kabupaten/kota tahun 2026 belum dapat disusun.".into()),
     })
 }
 
@@ -253,7 +253,7 @@ fn chart_poverty_trajectory(repo_root: &Path) -> Option<ChartFigure> {
         title: "Lintasan Persentase Penduduk Miskin (P0) 2020–2026".into(),
         subtitle: "Persentase penduduk di bawah garis kemiskinan (%) · konsisten di bawah rata-rata Kalbar".into(),
         svg_html,
-        source_citation: "Sumber: BPS Susenas (bps.miskin, 6100:40) & RPJMD Kab. Mempawah 2025–2029".into(),
+        source_citation: "Sumber: BPS Susenas & RPJMD Kabupaten Mempawah 2025–2029".into(),
         caveat: Some("Angka Susenas memiliki galat sampling (RSE); perubahan tipis tahun-ke-tahun perlu dikonfirmasi bersama BPS Mempawah.".into()),
     })
 }
@@ -294,9 +294,9 @@ fn chart_desa_cantik_kk_usaha(repo_root: &Path) -> Option<ChartFigure> {
     Some(ChartFigure {
         id: "chart-desa-cantik".into(),
         title: "Profil Agregat 4 Desa Cantik: Rumah Tangga (KK) vs Klaster Usaha".into(),
-        subtitle: "Total 4.312 KK dan 2.098 usaha across 91 SLS · siap untuk bahan RKP Desa 31 Des 2026".into(),
+        subtitle: "Total 4.312 KK dan 2.098 usaha pada 91 SLS · siap untuk bahan RKP Desa 31 Des 2026".into(),
         svg_html,
-        source_citation: "Sumber: Wilkerstat BPS 2026_1 (agregat teranonimisasi, privasi k>=5 tanpa BNBA)".into(),
+        source_citation: "Sumber: Pemetaan Wilkerstat BPS 2026 (data agregat desa tanpa identitas individu)".into(),
         caveat: None,
     })
 }
@@ -340,7 +340,7 @@ fn chart_djpk_fiscal_2020_2026(repo_root: &Path) -> Option<ChartFigure> {
         title: "Realisasi Pendapatan vs Belanja APBD Mempawah (2020–2026)".into(),
         subtitle: "Satuan Triliun Rupiah (Rp T) · sumber resmi SIKD DJPK Kemenkeu (kode 14/05)".into(),
         svg_html,
-        source_citation: "Sumber: Portal SIKD DJPK Kemenkeu (konteks-fiskal-djpk-apbd-mempawah-2020-2026.json)".into(),
+        source_citation: "Sumber: Portal SIKD Direktorat Jenderal Perimbangan Keuangan (DJPK Kemenkeu)".into(),
         caveat: Some("Tahun anggaran 2026 berstatus realisasi tahun berjalan, bukan realisasi akhir tahun.".into()),
     })
 }

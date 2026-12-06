@@ -32,9 +32,9 @@ Setiap grafik statistik resmi di web **WAJIB** memuat 3 elemen kejujuran:
 
 1. **Pita Judul + Subjudul Penegas Basis (`SDMX 3.0`):** selalu tulis satuan, periode, dan basis ukur di subjudul (contoh: `Pertumbuhan y-on-y (%), ADHK 2010 · Sumber: BPS WebAPI`).
 2. **Penanda Ketidakpastian / Rilis Parsial:**
-   - Jika data memiliki `panel_attrition_partial_release` (mis. TPT/IPM 2026 yang baru terbit sebagian wilayah), grafik **dilarang** menampilkan peringkat lintas kabupaten/kota 2026 dan **wajib** menyertakan pita peringatan kuning (`Catatan: Rilis parsial — peringkat lintas kab/kota 2026 diblokir`).
+   - Jika data memiliki `panel_attrition_partial_release` (mis. TPT/IPM 2026 yang baru terbit sebagian wilayah), grafik **dilarang** menampilkan peringkat lintas kabupaten/kota 2026 dan **wajib** menyertakan pita peringatan kuning berbahasa publik yang lugas (mis. *"Catatan Kualitas: Data 2026 baru terbit sebagian wilayah — peringkat antar-kabupaten/kota belum dapat disusun"*, tanpa menyebut nama flag teknis internal).
    - Angka survei (Susenas/Sakernas) menyertakan catatan ketidakpastian sampling bila perubahan antar-tahun kecil.
-3. **Kaki Sitasi Permanen (*OWID Pattern*):** setiap figur grafik ditutup dengan baris sumber + ID indikator kanonis (mis. `Sumber: BPS Kab. Mempawah (bps.6104.v656) · Diverifikasi sin doctor 29/29 PASS`).
+3. **Kaki Sitasi Permanen (*OWID Pattern*) Bebas Jargon Teknis:** setiap figur grafik ditutup dengan baris sumber resmi yang mudah dipahami pejabat/masyarakat (mis. `Sumber: BPS Kabupaten Mempawah (PDRB Lapangan Usaha ADHK 2010)` — jangan mencetak ID tabel mentah, nama file `.json`, atau nama CLI internal).
 
 ---
 

@@ -32,7 +32,6 @@
       <header class="article-header">
         <div class="card-meta">
           <span class="badge badge-warn">{{ article.card.epistemic_mode }}</span>
-          <span class="badge badge-neutral">{{ article.card.phase_ref }}</span>
           <span class="badge badge-ok">{{ macro.doctor_badge }}</span>
           <span class="badge badge-neutral">{{ article.card.reading_minutes }} menit baca · {{ article.slides | length }} slide</span>
         </div>
@@ -42,11 +41,11 @@
         </p>
 
         <div class="honesty-strip">
-          <strong>Pagar Kejujuran Epistemik (EA-04 &amp; RISK-07):</strong> Dokumen ini adalah <strong>draf uji lapangan</strong> yang disusun dari data resmi terverifikasi dan belum menggantikan publikasi/keputusan resmi sebelum dikonfirmasi pakar BPS &amp; OPD terkait. Dilarang menafsirkan korelasi deskriptif sebagai sebab-akibat.
+          <strong>Catatan Kejujuran Data:</strong> Bahan ini merupakan <strong>draf uji lapangan</strong> yang disusun dari data resmi terverifikasi dan belum menggantikan publikasi atau keputusan resmi sebelum dikonfirmasi BPS &amp; OPD terkait. Pola tren disajikan secara deskriptif tanpa mengklaim hubungan sebab-akibat.
         </div>
 
         <div class="article-toolbar">
-          <a href="/insight/{{ article.card.slug }}/deck" class="btn btn-primary">Paparkan (1-Klik Deck)</a>
+          <a href="/insight/{{ article.card.slug }}/deck" class="btn btn-primary">Paparkan (Mode Slide)</a>
           <a href="#konfirmasi" class="btn btn-teal">Beri Konfirmasi / Masukan</a>
           <button type="button" class="btn" data-copy-url>Salin Tautan</button>
           <button type="button" class="btn btn-quiet" onclick="window.print()">Cetak / PDF</button>
@@ -78,7 +77,7 @@
       <section id="konfirmasi" class="feedback-card" aria-labelledby="konfirmasi-heading">
         <h2 id="konfirmasi-heading">Konfirmasi &amp; Masukan Lapangan</h2>
         <p class="feedback-intro">
-          Apakah angka, bahasa, dan rekomendasinya sudah cocok untuk rapat di Mempawah? Tuliskan koreksi atau konteks lapangan Anda di sini — masukan langsung tersimpan ke basis data sentral dan ditarik tim penyusun lewat CLI <code>sin feedback list</code>.
+          Apakah angka, bahasa, dan rekomendasinya sudah cocok untuk rapat di Mempawah? Tuliskan koreksi atau konteks lapangan Anda di sini — masukan langsung tercatat untuk ditindaklanjuti oleh tim penyusun BPS Mempawah.
           {% if article.card.feedback_count > 0 %}
           <br /><strong>Sudah ada {{ article.card.feedback_count }} masukan tercatat pada artikel ini.</strong>
           {% endif %}
@@ -127,7 +126,7 @@
           </div>
 
           <div class="privacy-guard-note">
-            <strong>Pagar Privasi EA-02 (UU 27/2022 PDP):</strong> Mohon <strong>jangan menuliskan NIK, nomor KK, nomor HP pribadi, atau nama warga individu</strong>. Sistem otomatis menolak pola data pribadi.
+            <strong>Perlindungan Data Pribadi (UU 27/2022 PDP):</strong> Mohon <strong>jangan menuliskan NIK, nomor KK, nomor HP pribadi, atau nama warga individu</strong>. Sistem otomatis menolak isian yang mengandung data pribadi.
           </div>
 
           <button type="submit" class="btn btn-primary">Kirim Konfirmasi &amp; Masukan</button>
