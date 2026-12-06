@@ -5,6 +5,7 @@ pub mod doctor;
 pub mod error;
 pub mod eurostat_forensics;
 pub mod facets;
+pub mod feedback;
 pub mod forensics;
 pub mod ingest;
 pub mod ingest_guard;
@@ -39,6 +40,11 @@ pub use error::{
 };
 pub use eurostat_forensics::{EurostatForensicsSnapshot, compute_hb_outlier_indices};
 pub use facets::extract_canonical_facets;
+pub use feedback::{
+    ALLOWED_FEEDBACK_STATUSES, ALLOWED_FEEDBACK_VERDICTS, InsightFeedbackFilter,
+    InsightFeedbackInput, InsightFeedbackListResponse, InsightFeedbackRecord,
+    InsightFeedbackResolveInput, validate_and_normalize_feedback, validate_feedback_status,
+};
 pub use ingest_guard::{
     IngestGuardSummary, apply_ingest_guards, area_tier, is_sentinel_magic_value,
     is_year_as_value_leak, parent_area_code,

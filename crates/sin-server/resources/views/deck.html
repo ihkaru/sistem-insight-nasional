@@ -1,0 +1,112 @@
+{% extends "portal::layout" %}
+
+{% block title %}Paparan 1-Klik · {{ article.card.short_title }}{% endblock %}
+{% block body_class %}is-deck{% endblock %}
+
+{% block header %}
+<div class="deck-progress"><div class="deck-progress-fill" data-deck-progress></div></div>
+<header class="deck-topbar">
+  <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
+    <a href="/insight/{{ article.card.slug }}" class="btn btn-quiet">← Mode Artikel</a>
+    <span class="mono" style="font-size: 0.8rem; color: var(--ink-secondary);">{{ article.card.short_title }}</span>
+  </div>
+  <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
+    <button type="button" class="btn btn-quiet" data-deck-notes-toggle>Catatan (P)</button>
+    <button type="button" class="btn btn-quiet" data-deck-overview-toggle>Ringkasan (ESC)</button>
+    <button type="button" class="btn btn-quiet" data-deck-fullscreen>Layar Penuh (F)</button>
+    <button type="button" class="btn btn-quiet" onclick="window.print()">PDF</button>
+    <button type="button" class="btn btn-quiet" data-theme-toggle>Tema</button>
+  </div>
+</header>
+{% endblock %}
+
+{% block content %}
+<main class="deck-stage" data-deck-root>
+  {% for slide in article.slides %}
+  <section
+    class="deck-slide kind-{{ slide.kind }} {% if loop.first %}is-active{% endif %}"
+    data-slide-index="{{ slide.index }}"
+    data-speaker-note="{{ slide.speaker_note }}"
+    aria-label="Slide {{ slide.index }} dari {{ slide.total }}: {{ slide.title }}"
+  >
+    <div class="deck-kicker">{{ slide.kicker }}</div>
+    {% if slide.kind == "cover" %}
+    <h1>{{ slide.title }}</h1>
+    <div class="deck-body">{{ slide.body_html | safe }}</div>
+    {% elif slide.kind == "feedback" %}
+    <h2>{{ slide.title }}</h2>
+    <div class="deck-body">{{ slide.body_html | safe }}</div>
+    <form data-feedback-form novalidate style="margin-top: 1.25rem; max-width: 68ch;">
+      <input type="hidden" name="article_slug" value="{{ article.card.slug }}" />
+      <input type="hidden" name="surface" value="deck" />
+      <div class="hp-field" aria-hidden="true">
+        <label>Website<input type="text" name="website_hp" tabindex="-1" autocomplete="off" /></label>
+      </div>
+      <div class="verdict-grid">
+        <label class="verdict-option"><input type="radio" name="verdict" value="layak_pakai" checked /> Layak pakai</label>
+        <label class="verdict-option"><input type="radio" name="verdict" value="revisi_angka" /> Revisi angka</label>
+        <label class="verdict-option"><input type="radio" name="verdict" value="revisi_bahasa" /> Revisi bahasa</label>
+        <label class="verdict-option"><input type="radio" name="verdict" value="tambah_konteks" /> Tambah konteks</label>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="deck_role">Peran Peninjau</label>
+          <select id="deck_role" name="reviewer_role">
+            <option value="BPS Mempawah">BPS Mempawah</option>
+            <option value="Diskominfo / Walidata">Diskominfo / Walidata</option>
+            <option value="Bapperida">Bapperida</option>
+            <option value="OPD Produsen Data">OPD Produsen Data</option>
+            <option value="Perangkat Desa Cantik">Perangkat Desa Cantik</option>
+            <option value="Pimpinan Daerah">Pimpinan Daerah</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="deck_org">Unit / OPD / Desa (Opsional)</label>
+          <input id="deck_org" name="reviewer_org" type="text" maxlength="120" placeholder="Mis. Kepala BPS, BPKAD, Desa Sejegi" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="deck_comment">Masukan Tulisan Bebas (Bebas NIK/No. HP — EA-02)</label>
+        <textarea id="deck_comment" name="comment" required minlength="3" maxlength="4000" placeholder="Catat reaksi rapat, angka yang perlu dicek ulang, atau pertanyaan lanjutan pimpinan..."></textarea>
+      </div>
+      <div style="margin-top: 0.75rem;">
+        <button type="submit" class="btn btn-primary">Simpan Masukan Paparan</button>
+      </div>
+      <div class="feedback-status" data-feedback-status role="status" aria-live="polite"></div>
+    </form>
+    {% else %}
+    <h2>{{ slide.title }}</h2>
+    <div class="deck-body">{{ slide.body_html | safe }}</div>
+    {% endif %}
+  </section>
+  {% endfor %}
+</main>
+
+<aside class="deck-notes" data-deck-notes aria-label="Catatan Pembicara">
+  <strong class="mono" style="color: var(--brand-teal);">CATATAN PEMBICARA:</strong>
+  <span data-deck-note-text></span>
+</aside>
+
+<footer class="deck-footer">
+  <button type="button" class="btn" data-deck-prev>← Sebelumnya</button>
+  <div class="deck-counter" data-deck-counter>01 / {{ article.slides | length }}</div>
+  <button type="button" class="btn btn-teal" data-deck-next>Berikutnya →</button>
+</footer>
+
+<div class="deck-overview" data-deck-overview role="dialog" aria-modal="true" aria-label="Ringkasan Seluruh Slide">
+  <div style="max-width: var(--max-page); margin: 0 auto; display: flex; justify-content: space-between; align-items: center;">
+    <h2 style="font-family: var(--font-serif); color: #F2EDE3; margin: 0;">Ringkasan Slide ({{ article.slides | length }})</h2>
+    <button type="button" class="btn" data-deck-overview-close>Tutup (ESC)</button>
+  </div>
+  <div class="deck-overview-grid">
+    {% for slide in article.slides %}
+    <button type="button" class="overview-tile" data-overview-jump="{{ loop.index0 }}">
+      <div class="mono" style="font-size: 0.75rem; color: var(--accent-clay); margin-bottom: 0.35rem;">Slide {{ slide.index }}</div>
+      <div style="font-family: var(--font-serif); font-weight: 700; font-size: 1.02rem;">{{ slide.title }}</div>
+    </button>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
+
+{% block footer %}{% endblock %}

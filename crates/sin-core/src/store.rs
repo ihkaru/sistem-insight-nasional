@@ -9,6 +9,11 @@ use uuid::Uuid;
 
 use crate::diversity::DatabaseDiversitySnapshot;
 use crate::error::{SinError, SinResult};
+use crate::feedback::{
+    InsightFeedbackFilter, InsightFeedbackInput, InsightFeedbackListResponse,
+    InsightFeedbackRecord, InsightFeedbackResolveInput, validate_and_normalize_feedback,
+    validate_feedback_status,
+};
 use crate::models::{
     ActorRecord, BatchUpsertStats, DataClassification, DeckReactionInput, DeckReactionRecord,
     DocumentChunkInput, EntityLinkInput, EntityLinkRecord, EpssQualitySummary, ExpertContextInput,
@@ -272,6 +277,20 @@ const POSTGRES_DDL: &[&str] = &[
         notes TEXT,
         updated_at TEXT NOT NULL
     )"#,
+    // 18. Human confirmation & free-text feedback per editorial article/deck (closed-loop web <-> CLI)
+    r#"CREATE TABLE IF NOT EXISTS insight_feedback (
+        feedback_id TEXT PRIMARY KEY,
+        article_slug TEXT NOT NULL,
+        verdict TEXT NOT NULL,
+        reviewer_role TEXT NOT NULL,
+        reviewer_org TEXT,
+        comment TEXT NOT NULL,
+        surface TEXT NOT NULL DEFAULT 'article',
+        status TEXT NOT NULL DEFAULT 'open',
+        resolution_note TEXT,
+        resolved_at TEXT,
+        created_at TEXT NOT NULL
+    )"#,
     // Safe idempotent upgrades if an existing v1 database connects to v2
     r#"ALTER TABLE observations ADD COLUMN IF NOT EXISTS series_key TEXT NOT NULL DEFAULT ''"#,
     r#"ALTER TABLE observations ADD COLUMN IF NOT EXISTS obs_status TEXT NOT NULL DEFAULT 'final'"#,
@@ -307,6 +326,7 @@ const POSTGRES_DDL: &[&str] = &[
     r#"CREATE INDEX IF NOT EXISTS idx_entity_links_rel ON entity_links (relation_type)"#,
     r#"CREATE INDEX IF NOT EXISTS idx_source_watermarks_family_status ON source_watermarks (source_family, check_status, last_checked_at DESC)"#,
     r#"CREATE INDEX IF NOT EXISTS idx_auth_jurisdictions_area ON authority_jurisdictions (ref_area_code, satker_entity_id, valid_from)"#,
+    r#"CREATE INDEX IF NOT EXISTS idx_insight_feedback_slug_status ON insight_feedback (article_slug, status, created_at DESC)"#,
 ];
 
 impl CentralStore {
@@ -2428,6 +2448,191 @@ impl CentralStore {
                 requested_addition: r.try_get("requested_addition")?,
                 created_at: r.try_get("created_at")?,
             });
+        }
+        Ok(out)
+    }
+
+    pub async fn record_insight_feedback(
+        &self,
+        input: &InsightFeedbackInput,
+    ) -> SinResult<InsightFeedbackRecord> {
+        let clean = validate_and_normalize_feedback(input)?;
+        let feedback_id = format!("fb-{}", Uuid::new_v4());
+        let created_at = Utc::now().to_rfc3339();
+        let surface = clean.surface.unwrap_or_else(|| "article".to_string());
+        sqlx::query(
+            "INSERT INTO insight_feedback
+             (feedback_id, article_slug, verdict, reviewer_role, reviewer_org, comment, surface, status, created_at)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, 'open', $8)",
+        )
+        .bind(&feedback_id)
+        .bind(&clean.article_slug)
+        .bind(&clean.verdict)
+        .bind(&clean.reviewer_role)
+        .bind(&clean.reviewer_org)
+        .bind(&clean.comment)
+        .bind(&surface)
+        .bind(&created_at)
+        .execute(&self.pool)
+        .await?;
+
+        Ok(InsightFeedbackRecord {
+            feedback_id,
+            article_slug: clean.article_slug,
+            verdict: clean.verdict,
+            reviewer_role: clean.reviewer_role,
+            reviewer_org: clean.reviewer_org,
+            comment: clean.comment,
+            surface,
+            status: "open".to_string(),
+            resolution_note: None,
+            resolved_at: None,
+            created_at,
+        })
+    }
+
+    pub async fn list_insight_feedback(
+        &self,
+        filter: &InsightFeedbackFilter,
+    ) -> SinResult<InsightFeedbackListResponse> {
+        let limit = filter.limit.unwrap_or(100).clamp(1, 500);
+        let slug = filter
+            .slug
+            .as_deref()
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(str::to_ascii_lowercase);
+        let status = match filter
+            .status
+            .as_deref()
+            .map(str::trim)
+            .filter(|s| !s.is_empty() && !s.eq_ignore_ascii_case("all"))
+        {
+            Some(st) => Some(validate_feedback_status(st)?),
+            None => None,
+        };
+
+        let rows = sqlx::query(
+            "SELECT feedback_id, article_slug, verdict, reviewer_role, reviewer_org,
+                    comment, surface, status, resolution_note, resolved_at, created_at
+             FROM insight_feedback
+             WHERE ($1::text IS NULL OR article_slug = $1)
+               AND ($2::text IS NULL OR status = $2)
+             ORDER BY created_at DESC
+             LIMIT $3",
+        )
+        .bind(&slug)
+        .bind(&status)
+        .bind(limit)
+        .fetch_all(&self.pool)
+        .await?;
+
+        let mut items = Vec::with_capacity(rows.len());
+        let mut open_count = 0usize;
+        let mut resolved_count = 0usize;
+        for r in rows {
+            let st: String = r.try_get("status")?;
+            if st == "resolved" {
+                resolved_count += 1;
+            } else {
+                open_count += 1;
+            }
+            items.push(InsightFeedbackRecord {
+                feedback_id: r.try_get("feedback_id")?,
+                article_slug: r.try_get("article_slug")?,
+                verdict: r.try_get("verdict")?,
+                reviewer_role: r.try_get("reviewer_role")?,
+                reviewer_org: r.try_get("reviewer_org")?,
+                comment: r.try_get("comment")?,
+                surface: r.try_get("surface")?,
+                status: st,
+                resolution_note: r.try_get("resolution_note")?,
+                resolved_at: r.try_get("resolved_at")?,
+                created_at: r.try_get("created_at")?,
+            });
+        }
+
+        Ok(InsightFeedbackListResponse {
+            count: items.len(),
+            open_count,
+            resolved_count,
+            items,
+        })
+    }
+
+    pub async fn resolve_insight_feedback(
+        &self,
+        feedback_id: &str,
+        input: &InsightFeedbackResolveInput,
+    ) -> SinResult<InsightFeedbackRecord> {
+        let target_status = match input.status.as_deref() {
+            Some(s) if !s.trim().is_empty() => validate_feedback_status(s)?,
+            _ => "resolved".to_string(),
+        };
+        let note = input
+            .resolution_note
+            .as_deref()
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(|s| s.chars().take(1000).collect::<String>());
+        let resolved_at = if target_status == "resolved" {
+            Some(Utc::now().to_rfc3339())
+        } else {
+            None
+        };
+
+        let row = sqlx::query(
+            "UPDATE insight_feedback
+             SET status = $2,
+                 resolution_note = COALESCE($3, resolution_note),
+                 resolved_at = COALESCE($4, resolved_at)
+             WHERE feedback_id = $1
+             RETURNING feedback_id, article_slug, verdict, reviewer_role, reviewer_org,
+                       comment, surface, status, resolution_note, resolved_at, created_at",
+        )
+        .bind(feedback_id.trim())
+        .bind(&target_status)
+        .bind(&note)
+        .bind(&resolved_at)
+        .fetch_optional(&self.pool)
+        .await?;
+
+        let Some(r) = row else {
+            return Err(SinError::NotFound(format!(
+                "masukan dengan id `{feedback_id}` tidak ditemukan"
+            )));
+        };
+
+        Ok(InsightFeedbackRecord {
+            feedback_id: r.try_get("feedback_id")?,
+            article_slug: r.try_get("article_slug")?,
+            verdict: r.try_get("verdict")?,
+            reviewer_role: r.try_get("reviewer_role")?,
+            reviewer_org: r.try_get("reviewer_org")?,
+            comment: r.try_get("comment")?,
+            surface: r.try_get("surface")?,
+            status: r.try_get("status")?,
+            resolution_note: r.try_get("resolution_note")?,
+            resolved_at: r.try_get("resolved_at")?,
+            created_at: r.try_get("created_at")?,
+        })
+    }
+
+    pub async fn feedback_counts_by_slug(
+        &self,
+    ) -> SinResult<std::collections::HashMap<String, i64>> {
+        let rows = sqlx::query(
+            "SELECT article_slug, COUNT(*)::bigint AS cnt
+             FROM insight_feedback
+             GROUP BY article_slug",
+        )
+        .fetch_all(&self.pool)
+        .await?;
+        let mut out = std::collections::HashMap::with_capacity(rows.len());
+        for r in rows {
+            let slug: String = r.try_get("article_slug")?;
+            let cnt: i64 = r.try_get("cnt")?;
+            out.insert(slug, cnt);
         }
         Ok(out)
     }

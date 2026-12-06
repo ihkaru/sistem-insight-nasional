@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Sistem Insight Nasional · Kabupaten Mempawah{% endblock %}</title>
+  <meta name="description" content="Portal editorial insight kebijakan, bukti dukung EPSS/SDI, dan paparan 1-klik Kabupaten Mempawah berbasis data resmi terverifikasi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/vendor/portal/editorial.css" />
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  {% block header %}
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a href="/" class="brand">
+        <span class="brand-title">Sistem Insight Nasional</span>
+        <span class="brand-sub">Mempawah · 6104</span>
+      </a>
+      <nav class="masthead-actions" aria-label="Navigasi Utama">
+        <a href="/deck/indikator-strategis" class="btn btn-quiet">Deck Indikator Strategis</a>
+        <button type="button" class="btn btn-quiet" data-theme-toggle aria-label="Ganti Tema Terang atau Gelap">Tema</button>
+      </nav>
+    </div>
+  </header>
+  {% endblock %}
+
+  {% block content %}{% endblock %}
+
+  {% block footer %}
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>
+        <strong>Sistem Insight Nasional — Portal Uji Editorial &amp; Paparan</strong><br />
+        Seluruh sajian publik bebas data individu/BNBA (EA-02 · UU 16/1997 &amp; UU 27/2022 PDP) dan dilarang mengklaim sebab-akibat tanpa rancangan kausal (RISK-07).
+      </div>
+      <div class="mono">
+        sin-server · laravel-rust · SDMX 3.0
+      </div>
+    </div>
+  </footer>
+  {% endblock %}
+
+  <script src="/vendor/portal/portal.js" defer></script>
+</body>
+</html>

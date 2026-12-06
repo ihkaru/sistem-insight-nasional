@@ -1,0 +1,122 @@
+{% extends "portal::layout" %}
+
+{% block title %}{{ article.card.short_title }} · Sistem Insight Nasional{% endblock %}
+
+{% block content %}
+<main class="container">
+  <div class="article-shell">
+    <aside class="toc-desktop" aria-label="Daftar Bagian Artikel">
+      <p class="toc-title">Daftar Bagian</p>
+      <ul class="toc-list">
+        {% for item in article.toc %}
+        <li><a href="#{{ item.id }}">{{ item.title }}</a></li>
+        {% endfor %}
+        <li><a href="#konfirmasi"><strong>Konfirmasi &amp; Masukan</strong></a></li>
+      </ul>
+      <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-rule);">
+        <a href="/" class="btn btn-quiet" style="width: 100%; justify-content: flex-start;">← Semua Bahan Uji</a>
+      </div>
+    </aside>
+
+    <div>
+      <details class="toc-mobile">
+        <summary>Daftar Bagian ({{ article.toc | length }})</summary>
+        <ul class="toc-list" style="padding: 0.75rem 0.9rem;">
+          {% for item in article.toc %}
+          <li><a href="#{{ item.id }}">{{ item.title }}</a></li>
+          {% endfor %}
+          <li><a href="#konfirmasi"><strong>Konfirmasi &amp; Masukan Lapangan</strong></a></li>
+        </ul>
+      </details>
+
+      <header class="article-header">
+        <div class="card-meta">
+          <span class="badge badge-warn">{{ article.card.epistemic_mode }}</span>
+          <span class="badge badge-neutral">{{ article.card.phase_ref }}</span>
+          <span class="badge badge-ok">{{ macro.doctor_badge }}</span>
+          <span class="badge badge-neutral">{{ article.card.reading_minutes }} menit baca · {{ article.slides | length }} slide</span>
+        </div>
+        <h1>{{ article.card.title }}</h1>
+        <p style="margin: 0; color: var(--ink-secondary); max-width: 64ch;">
+          <strong>Audiens:</strong> {{ article.card.audience }} · <strong>Tenggat/Forum:</strong> {{ article.card.deadline_note }}
+        </p>
+
+        <div class="honesty-strip">
+          <strong>Pagar Kejujuran Epistemik (EA-04 &amp; RISK-07):</strong> Dokumen ini adalah <strong>draf uji lapangan</strong> yang disusun dari data resmi terverifikasi dan belum menggantikan publikasi/keputusan resmi sebelum dikonfirmasi pakar BPS &amp; OPD terkait. Dilarang menafsirkan korelasi deskriptif sebagai sebab-akibat.
+        </div>
+
+        <div class="article-toolbar">
+          <a href="/insight/{{ article.card.slug }}/deck" class="btn btn-primary">Paparkan (1-Klik Deck)</a>
+          <a href="#konfirmasi" class="btn btn-teal">Beri Konfirmasi / Masukan</a>
+          <button type="button" class="btn" data-copy-url>Salin Tautan</button>
+          <button type="button" class="btn btn-quiet" onclick="window.print()">Cetak / PDF</button>
+        </div>
+      </header>
+
+      <article class="prose">
+        {{ article.body_html | safe }}
+      </article>
+
+      <section id="konfirmasi" class="feedback-card" aria-labelledby="konfirmasi-heading">
+        <h2 id="konfirmasi-heading">Konfirmasi &amp; Masukan Lapangan</h2>
+        <p class="feedback-intro">
+          Apakah angka, bahasa, dan rekomendasinya sudah cocok untuk rapat di Mempawah? Tuliskan koreksi atau konteks lapangan Anda di sini — masukan langsung tersimpan ke basis data sentral dan ditarik tim penyusun lewat CLI <code>sin feedback list</code>.
+          {% if article.card.feedback_count > 0 %}
+          <br /><strong>Sudah ada {{ article.card.feedback_count }} masukan tercatat pada artikel ini.</strong>
+          {% endif %}
+        </p>
+
+        <form data-feedback-form novalidate>
+          <input type="hidden" name="article_slug" value="{{ article.card.slug }}" />
+          <input type="hidden" name="surface" value="article" />
+          <div class="hp-field" aria-hidden="true">
+            <label>Website<input type="text" name="website_hp" tabindex="-1" autocomplete="off" /></label>
+          </div>
+
+          <fieldset style="border: 0; padding: 0; margin: 0 0 0.9rem;">
+            <legend style="font-size: 0.85rem; font-weight: 700; color: var(--ink-secondary); margin-bottom: 0.45rem;">Penilaian Cepat</legend>
+            <div class="verdict-grid">
+              <label class="verdict-option"><input type="radio" name="verdict" value="layak_pakai" checked /> Layak pakai</label>
+              <label class="verdict-option"><input type="radio" name="verdict" value="revisi_angka" /> Revisi angka</label>
+              <label class="verdict-option"><input type="radio" name="verdict" value="revisi_bahasa" /> Revisi bahasa</label>
+              <label class="verdict-option"><input type="radio" name="verdict" value="tambah_konteks" /> Tambah konteks</label>
+              <label class="verdict-option"><input type="radio" name="verdict" value="belum_relevan" /> Belum relevan</label>
+            </div>
+          </fieldset>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="reviewer_role">Peran Peninjau</label>
+              <select id="reviewer_role" name="reviewer_role">
+                <option value="BPS Mempawah">BPS Mempawah</option>
+                <option value="Diskominfo / Walidata">Diskominfo / Walidata</option>
+                <option value="Bapperida">Bapperida</option>
+                <option value="OPD Produsen Data">OPD Produsen Data</option>
+                <option value="Perangkat Desa Cantik">Perangkat Desa Cantik</option>
+                <option value="Pimpinan Daerah">Pimpinan Daerah</option>
+                <option value="Peninjau Lainnya">Peninjau Lainnya</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="reviewer_org">Unit / OPD / Desa (Opsional)</label>
+              <input id="reviewer_org" name="reviewer_org" type="text" maxlength="120" placeholder="Mis. Tim Neraca, BPKAD, Desa Sejegi" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="comment">Masukan Tulisan Bebas (Koreksi Angka, Konteks Lapangan, atau Permintaan Tambahan)</label>
+            <textarea id="comment" name="comment" required minlength="3" maxlength="4000" placeholder="Contoh: Angka industri pengolahan naik karena pabrik X mulai berproduksi TW I 2026; mohon persingkat tabel di Bagian 2 untuk rapat Bupati."></textarea>
+          </div>
+
+          <div class="privacy-guard-note">
+            <strong>Pagar Privasi EA-02 (UU 27/2022 PDP):</strong> Mohon <strong>jangan menuliskan NIK, nomor KK, nomor HP pribadi, atau nama warga individu</strong>. Sistem otomatis menolak pola data pribadi.
+          </div>
+
+          <button type="submit" class="btn btn-primary">Kirim Konfirmasi &amp; Masukan</button>
+          <div class="feedback-status" data-feedback-status role="status" aria-live="polite"></div>
+        </form>
+      </section>
+    </div>
+  </div>
+</main>
+{% endblock %}

@@ -22,9 +22,11 @@ use sin_core::{
     AnomalyTriageReport, ApiIngestRequest, CentralStore, DbHealthReport, DbSanityReport,
     DbTablesPreviewReport, DiversityFocus, DiversityReport, DoctorFixReport, DoctorReport, EXIT_OK,
     EntityLinkInput, ExecutorFilter, FileIngestRequest, GeoUnitRecord, GovernanceTier,
-    GraphQueryResult, IngestReport, ProvenanceTrace, QualityReport, QueryFilter, QueryResult,
-    SearchResult, SinError, SinResult, SourceFormat, SourcesCheckReport, SourcesCompletenessReport,
-    SourcesFreshnessReport, TodoQuery, TodoReport, analyze_data_diversity, mask_items, query_todos,
+    GraphQueryResult, IngestReport, InsightFeedbackFilter, InsightFeedbackInput,
+    InsightFeedbackListResponse, InsightFeedbackRecord, InsightFeedbackResolveInput,
+    ProvenanceTrace, QualityReport, QueryFilter, QueryResult, SearchResult, SinError, SinResult,
+    SourceFormat, SourcesCheckReport, SourcesCompletenessReport, SourcesFreshnessReport, TodoQuery,
+    TodoReport, analyze_data_diversity, mask_items, query_todos,
 };
 
 use crate::config::{
@@ -243,9 +245,49 @@ enum Commands {
         limit: i64,
     },
 
+    /// Tarik, kirim, & tindak lanjuti konfirmasi serta masukan tulisan bebas manusia dari portal editorial (`insight_feedback`).
+    Feedback {
+        #[command(subcommand)]
+        action: FeedbackCommands,
+    },
+
     /// Introspeksi JSON Schema offline untuk agen AI (todo | ingest | query | trace | quality | diversity | db | doctor | anomalies | sources | search | graph | geo).
     Schema {
         target: String,
+    },
+}
+
+#[derive(Subcommand)]
+enum FeedbackCommands {
+    /// Tarik daftar masukan manusia dari web artikel/deck (`--slug`, `--status open|resolved|all`).
+    List {
+        #[arg(long)]
+        slug: Option<String>,
+        #[arg(long, default_value = "open")]
+        status: String,
+        #[arg(long, default_value_t = 50)]
+        limit: i64,
+    },
+    /// Catat masukan tulisan bebas langsung dari terminal (selaras pagar EA-02).
+    Submit {
+        #[arg(long)]
+        slug: String,
+        #[arg(long, default_value = "tambah_konteks")]
+        verdict: String,
+        #[arg(long, default_value = "BPS Mempawah")]
+        role: String,
+        #[arg(long)]
+        org: Option<String>,
+        #[arg(long)]
+        comment: String,
+    },
+    /// Tandai masukan sudah ditindaklanjuti setelah artikel/dosier diperbarui.
+    Resolve {
+        feedback_id: String,
+        #[arg(long, default_value = "resolved")]
+        status: String,
+        #[arg(long)]
+        note: Option<String>,
     },
 }
 
@@ -1480,6 +1522,71 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
             emit_output(&report, json_mode, print_anomalies_human)?;
         }
 
+        Commands::Feedback { action } => match action {
+            FeedbackCommands::List {
+                slug,
+                status,
+                limit,
+            } => {
+                let filter = InsightFeedbackFilter {
+                    slug,
+                    status: Some(status),
+                    limit: Some(limit),
+                };
+                let report = match &remote {
+                    Some(client) => client.list_feedback(&filter).await?,
+                    None => {
+                        let store = CentralStore::connect(&eff.raw_database_url).await?;
+                        store.list_insight_feedback(&filter).await?
+                    }
+                };
+                emit_output(&report, json_mode, print_feedback_list_human)?;
+            }
+            FeedbackCommands::Submit {
+                slug,
+                verdict,
+                role,
+                org,
+                comment,
+            } => {
+                let input = InsightFeedbackInput {
+                    article_slug: slug,
+                    verdict,
+                    reviewer_role: role,
+                    reviewer_org: org,
+                    comment,
+                    surface: Some("cli".to_string()),
+                    website_hp: None,
+                };
+                let saved = match &remote {
+                    Some(client) => client.submit_feedback(&input).await?,
+                    None => {
+                        let store = CentralStore::connect(&eff.raw_database_url).await?;
+                        store.record_insight_feedback(&input).await?
+                    }
+                };
+                emit_output(&saved, json_mode, print_feedback_record_human)?;
+            }
+            FeedbackCommands::Resolve {
+                feedback_id,
+                status,
+                note,
+            } => {
+                let input = InsightFeedbackResolveInput {
+                    status: Some(status),
+                    resolution_note: note,
+                };
+                let updated = match &remote {
+                    Some(client) => client.resolve_feedback(&feedback_id, &input).await?,
+                    None => {
+                        let store = CentralStore::connect(&eff.raw_database_url).await?;
+                        store.resolve_insight_feedback(&feedback_id, &input).await?
+                    }
+                };
+                emit_output(&updated, json_mode, print_feedback_record_human)?;
+            }
+        },
+
         Commands::Schema { target } => {
             let schema: Value = match target.to_ascii_lowercase().as_str() {
                 "todo" => serde_json::to_value(schema_for!(TodoReport))?,
@@ -2307,5 +2414,49 @@ fn print_anomalies_human(rep: &AnomalyTriageReport) {
                 r.flags.join(",")
             );
         }
+    }
+}
+
+fn print_feedback_list_human(rep: &InsightFeedbackListResponse) {
+    println!(
+        "Masukan & Konfirmasi Manusia Portal Editorial | Total: {} (open={}, resolved={})",
+        rep.count, rep.open_count, rep.resolved_count
+    );
+    if rep.items.is_empty() {
+        println!("  (belum ada masukan pada filter ini)");
+        return;
+    }
+    for item in &rep.items {
+        let org = item
+            .reviewer_org
+            .as_deref()
+            .map(|o| format!(" — {o}"))
+            .unwrap_or_default();
+        println!(
+            "\n[{}] ({}) slug={} verdict={} | {}{} via {}",
+            item.feedback_id,
+            item.status,
+            item.article_slug,
+            item.verdict,
+            item.reviewer_role,
+            org,
+            item.surface
+        );
+        println!("  Komentar: {}", item.comment);
+        if let Some(note) = &item.resolution_note {
+            println!("  Tindak lanjut: {note}");
+        }
+        println!("  Waktu: {}", item.created_at);
+    }
+}
+
+fn print_feedback_record_human(rec: &InsightFeedbackRecord) {
+    println!(
+        "OK [{}] status={} slug={} verdict={} ({})",
+        rec.feedback_id, rec.status, rec.article_slug, rec.verdict, rec.reviewer_role
+    );
+    println!("  Komentar: {}", rec.comment);
+    if let Some(note) = &rec.resolution_note {
+        println!("  Catatan tindak lanjut: {note}");
     }
 }

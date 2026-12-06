@@ -19,6 +19,7 @@ path = "src/main.rs"
 chrono.workspace = true
 laravel-rust.workspace = true
 mimalloc.workspace = true
+pulldown-cmark.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 sin-core = { path = "../sin-core" }

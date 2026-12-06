@@ -21,6 +21,7 @@ pub const EXPECTED_V2_TABLES: &[&str] = &[
     "indicators",
     "ingestion_runs",
     "insight_citations",
+    "insight_feedback",
     "knowledge_documents",
     "observations",
     "raw_artifacts",
@@ -129,6 +130,7 @@ fn table_role(name: &str) -> &'static str {
         "document_chunks" => "Potongan teks + indeks Full-Text Search tsvector GIN",
         "entity_links" => "Graf relasi lintas entitas (RPJMD<->OPD<->DSSD<->Desa<->EPSS)",
         "insight_citations" => "Graf sitasi publikasi nyata ke obs_id & context_id",
+        "insight_feedback" => "Konfirmasi & masukan tulisan bebas manusia per artikel/deck portal editorial (NO DUMMY)",
         "deck_reactions" => "Umpan balik manusia Slide 14 (0 baris bila belum ada interaksi nyata — NO DUMMY)",
         _ => "Tabel database sentral",
     }

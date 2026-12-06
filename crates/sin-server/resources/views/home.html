@@ -1,0 +1,150 @@
+{% extends "portal::layout" %}
+
+{% block title %}Portal Insight & Uji Lapangan · Kabupaten Mempawah{% endblock %}
+
+{% block content %}
+<main class="container">
+  <section class="hero">
+    <div class="hero-kicker">Edisi Uji Lapangan · Desember 2026 · {{ macro.doctor_badge }}</div>
+    <h1>Bahan Insight Kebijakan &amp; Tata Kelola Data Mempawah — Siap Baca di Ponsel, 1-Klik Jadi Paparan.</h1>
+    <p class="hero-lead">
+      Seluruh paket ini ditarik dari basis data sentral terverifikasi (<strong>{{ macro.total_observations }} observasi</strong>, faset SDMX 3.0) dan disiapkan untuk diuji langsung oleh Pimpinan Daerah, BPS, Diskominfo, OPD, dan 4 Desa Cantik sebelum tenggat <strong>31 Desember 2026</strong>. Setiap artikel memuat kotak konfirmasi lapangan di bagian bawah.
+    </p>
+    <div class="masthead-actions">
+      <a href="/insight/simulasi-t1-pdrb-q1-2026" class="btn btn-primary">Buka Simulasi T1 PDRB TW I 2026</a>
+      <a href="/deck/indikator-strategis" class="btn btn-teal">Buka Deck Indikator Strategis (14 Slide)</a>
+      <button type="button" class="btn" data-copy-url>Salin Tautan Portal</button>
+    </div>
+
+    <div class="kpi-strip" aria-label="Ringkasan Indikator Makro Terverifikasi">
+      <div class="kpi-tile">
+        <div class="kpi-label">PDRB TW I 2026 (y-on-y)</div>
+        <div class="kpi-value">{{ macro.pdrb_q1_yoy }}</div>
+        <div class="kpi-note">#2 Kalbar · ADHB {{ macro.pdrb_q1_adhb }}</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">TPT Mempawah (2026)</div>
+        <div class="kpi-value">{{ macro.tpt_2026 }}</div>
+        <div class="kpi-note">Target RPJMD 2026: 6,42% · rilis parsial</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">Kemiskinan (2025)</div>
+        <div class="kpi-value">{{ macro.kemiskinan_2025 }}</div>
+        <div class="kpi-note">Target RPJMD 2025: 4,80%</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">IPM LF SP2020 (2026)</div>
+        <div class="kpi-value">{{ macro.ipm_2026 }}</div>
+        <div class="kpi-note">UHH 75,13 th · kualitas {{ macro.doctor_badge }}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="spotlight" aria-label="Deck Paparan Utama">
+    <div>
+      <span class="badge badge-warn">Uji Utama PH-0019V · 15–20 Menit Paparan</span>
+      <h2>Prototipe Deck Indikator Strategis Kabupaten Mempawah (14 Slide)</h2>
+      <p>
+        Paparan satu layar penuh siap proyektor untuk Kepala BPS, Bapperida, dan Forum SDI — lengkap dengan catatan pembicara, lintasan RPJMD 2025–2029, posisi EPSS 2024–2028, dan kartu reaksi peserta.
+      </p>
+    </div>
+    <div>
+      <a href="/deck/indikator-strategis" class="btn btn-primary">Mulai Paparan Penuh</a>
+    </div>
+  </section>
+
+  <div class="filter-bar" role="group" aria-label="Filter Gelombang Uji">
+    <button type="button" class="filter-chip" data-wave-filter="all" aria-pressed="true">Semua ({{ total_articles }})</button>
+    <button type="button" class="filter-chip" data-wave-filter="1" aria-pressed="false">Gelombang 1: Kritis Des 2026 ({{ wave1 | length }})</button>
+    <button type="button" class="filter-chip" data-wave-filter="2" aria-pressed="false">Gelombang 2: Forum &amp; EPSS ({{ wave2 | length }})</button>
+    <button type="button" class="filter-chip" data-wave-filter="3" aria-pressed="false">Gelombang 3: Pilot 5 OPD ({{ wave3 | length }})</button>
+  </div>
+
+  <section class="wave-section" data-wave-section="1">
+    <div class="wave-header">
+      <h2>Gelombang 1 — Kritis Sebelum 31 Desember 2026</h2>
+      <span class="wave-sub">Prioritas tertinggi: kunci bukti dukung 2026, RKP Desa, dan co-operator Diskominfo</span>
+    </div>
+    <div class="card-grid">
+      {% for item in wave1 %}
+      <article class="editorial-card {% if item.featured %}is-featured{% endif %}">
+        <div>
+          <div class="card-meta">
+            <span class="badge badge-warn">{{ item.deadline_note }}</span>
+            <span class="badge badge-neutral">{{ item.phase_ref }}</span>
+            {% if item.feedback_count > 0 %}
+            <span class="badge badge-ok">{{ item.feedback_count }} masukan</span>
+            {% endif %}
+          </div>
+          <h3><a href="/insight/{{ item.slug }}">{{ item.short_title }}</a></h3>
+          <p class="card-summary">{{ item.summary }}</p>
+          <div class="card-audience">Audiens: {{ item.audience }} · {{ item.reading_minutes }} mnt baca</div>
+        </div>
+        <div class="card-actions">
+          <a href="/insight/{{ item.slug }}" class="btn btn-teal">Baca Artikel</a>
+          <a href="/insight/{{ item.slug }}/deck" class="btn">Mode Paparan (Deck)</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="wave-section" data-wave-section="2">
+    <div class="wave-header">
+      <h2>Gelombang 2 — Forum Rutin &amp; Paket Quick-Win EPSS 2026</h2>
+      <span class="wave-sub">Menunggangi rapat TPID, Forum SDI, dan pengamanan indikator kelembagaan EPSS</span>
+    </div>
+    <div class="card-grid">
+      {% for item in wave2 %}
+      <article class="editorial-card">
+        <div>
+          <div class="card-meta">
+            <span class="badge badge-neutral">{{ item.epistemic_mode }}</span>
+            <span class="badge badge-neutral">{{ item.phase_ref }}</span>
+            {% if item.feedback_count > 0 %}
+            <span class="badge badge-ok">{{ item.feedback_count }} masukan</span>
+            {% endif %}
+          </div>
+          <h3><a href="/insight/{{ item.slug }}">{{ item.short_title }}</a></h3>
+          <p class="card-summary">{{ item.summary }}</p>
+          <div class="card-audience">Audiens: {{ item.audience }} · {{ item.reading_minutes }} mnt baca</div>
+        </div>
+        <div class="card-actions">
+          <a href="/insight/{{ item.slug }}" class="btn btn-teal">Baca Artikel</a>
+          <a href="/insight/{{ item.slug }}/deck" class="btn">Mode Paparan (Deck)</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="wave-section" data-wave-section="3">
+    <div class="wave-header">
+      <h2>Gelombang 3 — Pilot 5 Klaster OPD (Lokus Emas 2028 &amp; Sektor Kunci)</h2>
+      <span class="wave-sub">Setiap paket menyertakan 4 lampiran bukti dukung GSBPM/EPSS otomatis</span>
+    </div>
+    <div class="card-grid">
+      {% for item in wave3 %}
+      <article class="editorial-card">
+        <div>
+          <div class="card-meta">
+            <span class="badge badge-ok">{{ item.phase_ref }}</span>
+            <span class="badge badge-neutral">{{ item.deadline_note }}</span>
+            {% if item.feedback_count > 0 %}
+            <span class="badge badge-ok">{{ item.feedback_count }} masukan</span>
+            {% endif %}
+          </div>
+          <h3><a href="/insight/{{ item.slug }}">{{ item.short_title }}</a></h3>
+          <p class="card-summary">{{ item.summary }}</p>
+          <div class="card-audience">Audiens: {{ item.audience }} · {{ item.reading_minutes }} mnt baca</div>
+        </div>
+        <div class="card-actions">
+          <a href="/insight/{{ item.slug }}" class="btn btn-teal">Baca Artikel</a>
+          <a href="/insight/{{ item.slug }}/deck" class="btn">Mode Paparan (Deck)</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+{% endblock %}

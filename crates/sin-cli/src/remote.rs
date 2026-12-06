@@ -4,9 +4,10 @@ use serde_json::{Value, json};
 use sin_core::{
     AnomalyTriageReport, DbHealthReport, DbSanityReport, DbTablesPreviewReport, DiversityFocus,
     DiversityReport, DoctorFixReport, DoctorReport, EntityLinkInput, EntityLinkRecord,
-    GeoUnitRecord, GovernanceTier, GraphQueryResult, ProvenanceTrace, QualityReport, QueryFilter,
-    QueryResult, SearchResult, SinError, SinResult, SourcesCheckReport, SourcesCompletenessReport,
-    SourcesFreshnessReport, TodoQuery, TodoReport,
+    GeoUnitRecord, GovernanceTier, GraphQueryResult, InsightFeedbackFilter, InsightFeedbackInput,
+    InsightFeedbackListResponse, InsightFeedbackRecord, InsightFeedbackResolveInput,
+    ProvenanceTrace, QualityReport, QueryFilter, QueryResult, SearchResult, SinError, SinResult,
+    SourcesCheckReport, SourcesCompletenessReport, SourcesFreshnessReport, TodoQuery, TodoReport,
 };
 
 /// Lightweight HTTP+JSON client allowing `sin` CLI to operate seamlessly against a remote `sin-server`
@@ -322,6 +323,41 @@ impl RemoteClient {
             params.push(("indicator", i.to_string()));
         }
         self.send_json(self.http.get(&url).query(&params)).await
+    }
+
+    pub async fn list_feedback(
+        &self,
+        filter: &InsightFeedbackFilter,
+    ) -> SinResult<InsightFeedbackListResponse> {
+        let url = format!("{}/api/v1/feedback", self.base_url);
+        let mut params: Vec<(&str, String)> = Vec::new();
+        if let Some(slug) = &filter.slug {
+            params.push(("slug", slug.clone()));
+        }
+        if let Some(status) = &filter.status {
+            params.push(("status", status.clone()));
+        }
+        if let Some(limit) = filter.limit {
+            params.push(("limit", limit.to_string()));
+        }
+        self.send_json(self.http.get(&url).query(&params)).await
+    }
+
+    pub async fn submit_feedback(
+        &self,
+        input: &InsightFeedbackInput,
+    ) -> SinResult<InsightFeedbackRecord> {
+        let url = format!("{}/api/v1/public/feedback", self.base_url);
+        self.send_json(self.http.post(&url).json(input)).await
+    }
+
+    pub async fn resolve_feedback(
+        &self,
+        feedback_id: &str,
+        input: &InsightFeedbackResolveInput,
+    ) -> SinResult<InsightFeedbackRecord> {
+        let url = format!("{}/api/v1/feedback/{}", self.base_url, feedback_id);
+        self.send_json(self.http.patch(&url).json(input)).await
     }
 
     pub async fn ping(&self) -> SinResult<Value> {

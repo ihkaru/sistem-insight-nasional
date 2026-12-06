@@ -196,3 +196,60 @@ async fn api_key_middleware_enforces_bearer_and_x_api_key() {
         .await
         .assert_ok();
 }
+
+#[laravel::test]
+async fn editorial_web_portal_article_one_click_deck_and_assets_render_ok(app: Application) {
+    let home = app.get("/").await;
+    home.assert_ok();
+    let home_html = home.text();
+    assert!(home_html.contains("Sistem Insight Nasional"));
+    assert!(home_html.contains("/insight/simulasi-t1-pdrb-q1-2026"));
+    assert!(home_html.contains("/deck/indikator-strategis"));
+
+    let article = app.get("/insight/simulasi-t1-pdrb-q1-2026").await;
+    article.assert_ok();
+    let article_html = article.text();
+    assert!(article_html.contains("Paparkan (1-Klik Deck)"));
+    assert!(article_html.contains("Konfirmasi &amp; Masukan Lapangan"));
+    assert!(article_html.contains("<div class=\"table-wrap\"><table>"));
+
+    let deck = app.get("/insight/simulasi-t1-pdrb-q1-2026/deck").await;
+    deck.assert_ok();
+    let deck_html = deck.text();
+    assert!(deck_html.contains("data-deck-root"));
+    assert!(deck_html.contains("CATATAN PEMBICARA"));
+
+    app.get("/deck/indikator-strategis").await.assert_ok();
+    app.get("/vendor/portal/editorial.css").await.assert_ok();
+    app.get("/vendor/portal/portal.js").await.assert_ok();
+    app.get("/insight/slug-tidak-ada").await.assert_status(404);
+}
+
+#[laravel::test]
+async fn public_feedback_blocks_pii_and_honeypot_deterministically(app: Application) {
+    // EA-02 Privacy Guard must block 16-digit NIK before DB access (403 Forbidden)
+    let nik_resp = app
+        .post("/api/v1/public/feedback")
+        .json(json!({
+            "article_slug": "simulasi-t1-pdrb-q1-2026",
+            "verdict": "tambah_konteks",
+            "reviewer_role": "BPS Mempawah",
+            "comment": "Cek warga dengan NIK 6102011203900001 di Desa Sejegi",
+            "surface": "article"
+        }))
+        .await;
+    nik_resp.assert_status(403);
+
+    // Anti-spam honeypot must reject bot payload (400 Bad Request)
+    let bot_resp = app
+        .post("/api/v1/public/feedback")
+        .json(json!({
+            "article_slug": "simulasi-t1-pdrb-q1-2026",
+            "verdict": "layak_pakai",
+            "reviewer_role": "Umum",
+            "comment": "Komentar normal",
+            "website_hp": "https://bot.example"
+        }))
+        .await;
+    bot_resp.assert_status(400);
+}

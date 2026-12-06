@@ -1,12 +1,14 @@
 use laravel::prelude::*;
 use serde_json::json;
 
-use crate::http::handlers::api;
+use crate::http::handlers::{api, feedback};
 use crate::http::middleware::require_api_key;
 
 pub fn routes(route: &mut Router) {
     // Public liveness/metadata endpoint for Coolify & `sin config ping`
     route.get("/health", api::health);
+    // Public rate-limited & EA-02 PII-guarded human confirmation/feedback endpoint
+    route.post("/public/feedback", feedback::store_public_feedback);
 
     // Authenticated data, provenance, quality, roadmap, search, graph, geo, and ingestion endpoints
     route.middleware(require_api_key).group(|route| {
@@ -31,6 +33,8 @@ pub fn routes(route: &mut Router) {
         route.post("/ingest/dispatch", api::dispatch_ingest);
         route.get("/deck/reactions", api::list_deck_reactions);
         route.post("/deck/reactions", api::store_deck_reaction);
+        route.get("/feedback", feedback::list_feedback);
+        route.patch("/feedback/{feedback_id}", feedback::resolve_feedback);
     });
 
     route.fallback(async || {

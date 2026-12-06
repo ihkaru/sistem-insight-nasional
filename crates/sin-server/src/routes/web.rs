@@ -1,0 +1,10 @@
+use laravel::prelude::*;
+
+use crate::http::handlers::web;
+
+pub fn routes(route: &mut Router) {
+    route.get("/", web::home);
+    route.get("/insight/{slug}", web::article);
+    route.get("/insight/{slug}/deck", web::deck);
+    route.get("/deck/indikator-strategis", web::flagship_deck);
+}
