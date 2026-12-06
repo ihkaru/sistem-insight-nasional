@@ -235,7 +235,7 @@ pub fn compile_markdown_article(
 pub async fn load_live_macro_strip_live(runtime: &SinRuntime) -> LiveMacroStrip {
     let mut strip = load_live_macro_strip(&runtime.repo_root);
     if let Ok(store) = runtime.store().await
-        && let Ok(qr) = store.quality_report().await
+        && let Ok(qr) = store.quality_report(None, None).await
     {
         if qr.total_observations > 0 {
             strip.total_observations = format_id_int(qr.total_observations as u64);
