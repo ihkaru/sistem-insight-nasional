@@ -83,6 +83,8 @@ pub struct TodoQuery {
     pub ready_only: bool,
     pub wave: Option<String>,
     pub priority_tier: Option<String>,
+    #[serde(default)]
+    pub role: Option<String>,
     pub include_done: bool,
     pub include_deferred: bool,
 }
@@ -94,6 +96,7 @@ impl Default for TodoQuery {
             ready_only: false,
             wave: None,
             priority_tier: None,
+            role: None,
             include_done: false,
             include_deferred: false,
         }
@@ -113,6 +116,12 @@ pub struct EnrichedTodoItem {
     pub is_ready: bool,
     pub unmet_dependencies: Vec<String>,
     pub human_roles: Vec<String>,
+    #[serde(default)]
+    pub portal_roles: Vec<String>,
+    #[serde(default)]
+    pub related_url: Option<String>,
+    #[serde(default)]
+    pub related_label: Option<String>,
     pub deadlines: Vec<String>,
     pub goals: Vec<String>,
     pub pain_points: Vec<String>,
@@ -180,9 +189,107 @@ fn tier_rank(tier: &str) -> u8 {
     }
 }
 
+fn infer_portal_roles(item: &RoadmapItem) -> Vec<String> {
+    let haystack = format!(
+        "{} {} {} {}",
+        item.human_roles.join(" "),
+        item.title,
+        item.description,
+        item.wave
+    )
+    .to_ascii_lowercase();
+    let mut set = HashSet::new();
+    if haystack.contains("bupati")
+        || haystack.contains("sekda")
+        || haystack.contains("bapperida")
+        || haystack.contains("pimpinan")
+        || haystack.contains("sponsor")
+        || haystack.contains("dprd")
+        || haystack.contains("rkpd")
+        || haystack.contains("lkpj")
+        || haystack.contains("rpjmd")
+    {
+        set.insert("pimpinan");
+    }
+    if haystack.contains("diskominfo")
+        || haystack.contains("walidata")
+        || haystack.contains("bank oneda")
+        || haystack.contains("hub-and-spoke")
+        || haystack.contains("prakom")
+        || haystack.contains("sdi")
+    {
+        set.insert("walidata");
+    }
+    if haystack.contains("opd")
+        || haystack.contains("bpkad")
+        || haystack.contains("dpmptsp")
+        || haystack.contains("dinkes")
+        || haystack.contains("disperindag")
+        || haystack.contains("dinsos")
+        || haystack.contains("distan")
+        || haystack.contains("dpupr")
+        || haystack.contains("produsen")
+    {
+        set.insert("opd");
+    }
+    if haystack.contains("tpid") || haystack.contains("inflasi") || haystack.contains("sp2kp") {
+        set.insert("tpid");
+    }
+    if haystack.contains("desa") || haystack.contains("rkpdes") || haystack.contains("sls") {
+        set.insert("desa");
+    }
+    if haystack.contains("bps")
+        || haystack.contains("epss")
+        || haystack.contains("tpss")
+        || haystack.contains("dosier")
+        || haystack.contains("deck")
+        || haystack.contains("arsitek")
+        || set.is_empty()
+    {
+        set.insert("bps");
+    }
+    ["pimpinan", "walidata", "opd", "tpid", "desa", "bps"]
+        .iter()
+        .filter(|r| set.contains(**r))
+        .map(|r| (*r).to_string())
+        .collect()
+}
+
+fn related_portal_link(phase_id: &str) -> Option<(&'static str, &'static str)> {
+    match phase_id {
+        "PH-0019V" | "PH-0019X" => Some(("/deck/indikator-strategis", "Buka Paparan 14 Slide")),
+        "PH-0019P" => Some(("/insight/dosier-21-pertumbuhan-ekonomi", "Buka 6 Dosier Pakar")),
+        "PH-0019Y" => Some(("/insight/playbook-hub-and-spoke", "Panduan BPS ↔ Diskominfo")),
+        "PH-0019Z" => Some(("/insight/rencana-aksi-sdi-2027-2029", "Draf Rencana Aksi SDI")),
+        "PH-0041D" => Some(("/insight/simulasi-t1-pdrb-q1-2026", "Simulasi PDRB TW I 2026")),
+        "PH-0019M" => Some(("/insight/lembar-bahan-tpid", "Lembar Bahan Rapat TPID")),
+        "PH-0019S" | "PH-0019Q" => Some(("/insight/peta-sponsor-peran", "Peta Sponsor Peran")),
+        "PH-0019G" | "PH-0035" => Some(("/insight/ringkasan-eksekutif-pimpinan", "Ringkasan Pimpinan")),
+        "PH-0019D" | "PH-0019E" => Some(("/kalender", "Buka Kalender Tenggat")),
+        "PH-0037" => Some(("/insight/pilot-lokus-emas-bpkad", "Pilot #1 BPKAD")),
+        "PH-0038" => Some(("/insight/pilot-lokus-emas-dpmptsp", "Pilot #2 DPMPTSP-UKM")),
+        "PH-0039" => Some(("/insight/pilot-dinkes-rsud", "Pilot #3 Dinkes & RSUD")),
+        "PH-0040" => Some(("/insight/pilot-disperindagnaker-dinsos", "Pilot #4 Naker & Dinsos")),
+        "PH-0041" => Some(("/insight/pilot-distan-dpupr-disperkimtan", "Pilot #5 Distan & PUPR")),
+        id if id.starts_with("PH-007") => Some(("/insight/4-desa-cantik-mempawah", "Paket 4 Desa Cantik")),
+        _ => None,
+    }
+}
+
 pub fn query_todos(repo_root: &Path, query: &TodoQuery) -> SinResult<TodoReport> {
     let doc = load_roadmap(repo_root)?;
     let cal = load_calendar_lookup(repo_root);
+    let role_filter = match &query.role {
+        Some(raw) if !raw.trim().is_empty() => {
+            let norm = crate::calendar::normalize_role_id(raw).ok_or_else(|| {
+                SinError::Validation(format!(
+                    "peran `{raw}` tidak dikenal (pilih: semua, pimpinan, walidata, opd, tpid, desa, bps)"
+                ))
+            })?;
+            if norm == "semua" { None } else { Some(norm) }
+        }
+        _ => None,
+    };
     let done_ids: HashSet<&str> = doc
         .items
         .iter()
@@ -235,6 +342,13 @@ pub fn query_todos(repo_root: &Path, query: &TodoQuery) -> SinResult<TodoReport>
             continue;
         }
 
+        let portal_roles = infer_portal_roles(item);
+        if let Some(rf) = role_filter {
+            if !portal_roles.iter().any(|r| r == rf) {
+                continue;
+            }
+        }
+
         if let Some(wave_filter) = &query.wave {
             if !item
                 .wave
@@ -259,6 +373,9 @@ pub fn query_todos(repo_root: &Path, query: &TodoQuery) -> SinResult<TodoReport>
             .iter()
             .map(|r| cal.get(r).cloned().unwrap_or_else(|| r.clone()))
             .collect();
+        let (related_url, related_label) = related_portal_link(&item.id)
+            .map(|(u, l)| (Some(u.to_string()), Some(l.to_string())))
+            .unwrap_or((None, None));
 
         enriched.push(EnrichedTodoItem {
             id: item.id.clone(),
@@ -272,6 +389,9 @@ pub fn query_todos(repo_root: &Path, query: &TodoQuery) -> SinResult<TodoReport>
             is_ready,
             unmet_dependencies: unmet,
             human_roles: item.human_roles.clone(),
+            portal_roles,
+            related_url,
+            related_label,
             deadlines,
             goals: item.goals.clone(),
             pain_points: item.pain_points.clone(),

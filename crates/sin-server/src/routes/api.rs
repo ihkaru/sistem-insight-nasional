@@ -13,6 +13,7 @@ pub fn routes(route: &mut Router) {
     // Authenticated data, provenance, quality, roadmap, search, graph, geo, and ingestion endpoints
     route.middleware(require_api_key).group(|route| {
         route.get("/todos", api::todos);
+        route.get("/calendar", api::calendar);
         route.get("/observations", api::observations);
         route.get("/trace/{obs_id}", api::trace);
         route.get("/quality", api::quality);

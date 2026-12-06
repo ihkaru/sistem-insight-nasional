@@ -230,6 +230,32 @@ async fn editorial_web_portal_article_one_click_deck_and_assets_render_ok(app: A
     app.get("/vendor/portal/editorial.css").await.assert_ok();
     app.get("/vendor/portal/portal.js").await.assert_ok();
     app.get("/insight/slug-tidak-ada").await.assert_status(404);
+
+    // Role-first query route, SSoT Calendar, and SSoT Roadmap Control Room
+    let desa_home = app.get("/?peran=desa").await;
+    desa_home.assert_ok();
+    let desa_html = desa_home.text();
+    assert!(desa_html.contains("data-initial-role=\"desa\""));
+    assert!(desa_html.contains("Pemerintah Desa / Desa Cantik"));
+
+    let cal = app.get("/kalender?peran=desa").await;
+    cal.assert_ok();
+    let cal_html = cal.text();
+    assert!(cal_html.contains("Kalender Tenggat"));
+    assert!(cal_html.contains("daftar usulan RKP Desa"));
+    assert!(!cal_html.contains("PH-0019D"));
+
+    let rm = app.get("/peta-jalan").await;
+    rm.assert_ok();
+    let rm_html = rm.text();
+    assert!(rm_html.contains("Peta Jalan Eksekusi"));
+    assert!(rm_html.contains("Tugas Manusia"));
+    assert!(rm_html.contains("PH-0019V"));
+
+    // Agent-ready SSoT JSON endpoint for Calendar
+    app.get("/api/v1/calendar?role=desa")
+        .await
+        .assert_ok();
 }
 
 #[laravel::test]

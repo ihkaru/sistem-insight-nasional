@@ -45,6 +45,7 @@ COPY --from=builder /usr/local/bin/sin-built /usr/local/bin/sin
 # Read-only governance, Wilkerstat geo hierarchy, BPS 2026 strategic, DJPK fiscal & public snapshot data needed by runtime endpoints and scheduled sync
 COPY --chown=sin:sin docs/roadmap/roadmap.json /app/docs/roadmap/roadmap.json
 COPY --chown=sin:sin docs/references/00-index/actor-registry.json /app/docs/references/00-index/actor-registry.json
+COPY --chown=sin:sin docs/references/00-index/kalender-tenggat.json /app/docs/references/00-index/kalender-tenggat.json
 COPY --chown=sin:sin docs/references/05-standar-teknis-interoperabilitas/webapi-bps-katalog-6104.json /app/docs/references/05-standar-teknis-interoperabilitas/webapi-bps-katalog-6104.json
 COPY --chown=sin:sin docs/references/05-standar-teknis-interoperabilitas/webapi-bps-katalog-6100.json /app/docs/references/05-standar-teknis-interoperabilitas/webapi-bps-katalog-6100.json
 COPY --chown=sin:sin docs/references/03-kabupaten-kota/61.02-mempawah/snapshot-data/ /app/docs/references/03-kabupaten-kota/61.02-mempawah/snapshot-data/

@@ -19,14 +19,15 @@ use sin_core::sync::{
     sync_ckan_with_options, sync_djpk_all_years, sync_djpk_live,
 };
 use sin_core::{
-    AnomalyTriageReport, ApiIngestRequest, CentralStore, DbHealthReport, DbSanityReport,
-    DbTablesPreviewReport, DiversityFocus, DiversityReport, DoctorFixReport, DoctorReport, EXIT_OK,
-    EntityLinkInput, ExecutorFilter, FileIngestRequest, GeoUnitRecord, GovernanceTier,
-    GraphQueryResult, IngestReport, InsightFeedbackFilter, InsightFeedbackInput,
-    InsightFeedbackListResponse, InsightFeedbackRecord, InsightFeedbackResolveInput,
-    ProvenanceTrace, QualityReport, QueryFilter, QueryResult, SearchResult, SinError, SinResult,
-    SourceFormat, SourcesCheckReport, SourcesCompletenessReport, SourcesFreshnessReport, TodoQuery,
-    TodoReport, analyze_data_diversity, mask_items, query_todos,
+    AnomalyTriageReport, ApiIngestRequest, CalendarQuery, CalendarReport, CentralStore,
+    DbHealthReport, DbSanityReport, DbTablesPreviewReport, DiversityFocus, DiversityReport,
+    DoctorFixReport, DoctorReport, EXIT_OK, EntityLinkInput, ExecutorFilter, FileIngestRequest,
+    GeoUnitRecord, GovernanceTier, GraphQueryResult, IngestReport, InsightFeedbackFilter,
+    InsightFeedbackInput, InsightFeedbackListResponse, InsightFeedbackRecord,
+    InsightFeedbackResolveInput, ProvenanceTrace, QualityReport, QueryFilter, QueryResult,
+    SearchResult, SinError, SinResult, SourceFormat, SourcesCheckReport,
+    SourcesCompletenessReport, SourcesFreshnessReport, TodoQuery, TodoReport,
+    analyze_data_diversity, mask_items, query_calendar, query_todos,
 };
 
 use crate::config::{
@@ -97,12 +98,37 @@ enum Commands {
         /// Filter prioritas (mis. "P0", "P1").
         #[arg(long)]
         tier: Option<String>,
+        /// Filter peran terlibat: semua | pimpinan | walidata | opd | tpid | desa | bps
+        #[arg(long)]
+        role: Option<String>,
         /// Sertakan item yang sudah selesai.
         #[arg(long)]
         include_done: bool,
         /// Sertakan item on-demand/deferred (Wave 2B).
         #[arg(long)]
         include_deferred: bool,
+        /// Batasi kolom JSON pada array items agar hemat token (pisahkan koma).
+        #[arg(long)]
+        fields: Option<String>,
+    },
+
+    /// Tampilkan kalender tenggat resmi lintas peran (Single Source of Truth dari kalender-tenggat.json).
+    Calendar {
+        /// Filter peran: semua | pimpinan | walidata | opd | tpid | desa | bps
+        #[arg(long)]
+        role: Option<String>,
+        /// Filter kategori siklus (siklus-daerah, sdi-tata-kelola, tpid-harga, rilis-statistik, pembinaan-statistik, rpjmd-target, hukum-horizon)
+        #[arg(long)]
+        category: Option<String>,
+        /// Filter status verifikasi (teks-diarsipkan, dokumen-lokal, sumber-web-sekunder, hipotesis)
+        #[arg(long)]
+        verification: Option<String>,
+        /// Filter jendela waktu (des-2026, rutin, q1-2027, tahunan-2027, horizon)
+        #[arg(long)]
+        window: Option<String>,
+        /// Hanya tampilkan jadwal yang masih perlu konfirmasi tanggal lokal Mempawah.
+        #[arg(long)]
+        needs_confirmation: bool,
         /// Batasi kolom JSON pada array items agar hemat token (pisahkan koma).
         #[arg(long)]
         fields: Option<String>,
@@ -663,6 +689,7 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
             ready,
             wave,
             tier,
+            role,
             include_done,
             include_deferred,
             fields,
@@ -672,6 +699,7 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                 ready_only: ready,
                 wave,
                 priority_tier: tier,
+                role,
                 include_done,
                 include_deferred,
             };
@@ -695,6 +723,44 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                 println!("{}", serde_json::to_string_pretty(&masked)?);
             } else {
                 print_todo_human(&report);
+            }
+        }
+
+        Commands::Calendar {
+            role,
+            category,
+            verification,
+            window,
+            needs_confirmation,
+            fields,
+        } => {
+            let filter = CalendarQuery {
+                role,
+                category,
+                verification,
+                window,
+                needs_confirmation_only: needs_confirmation,
+            };
+            let report = match &remote {
+                Some(client) => client.calendar(&filter).await?,
+                None => query_calendar(&repo_root, &filter)?,
+            };
+            if json_mode {
+                let val = serde_json::to_value(&report)?;
+                let masked = match fields {
+                    Some(f) => {
+                        let cols: Vec<String> = f
+                            .split(',')
+                            .map(|s| s.trim().to_string())
+                            .filter(|s| !s.is_empty())
+                            .collect();
+                        mask_items(&val, &cols)
+                    }
+                    None => val,
+                };
+                println!("{}", serde_json::to_string_pretty(&masked)?);
+            } else {
+                print_calendar_human(&report);
             }
         }
 
@@ -1590,6 +1656,7 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
         Commands::Schema { target } => {
             let schema: Value = match target.to_ascii_lowercase().as_str() {
                 "todo" => serde_json::to_value(schema_for!(TodoReport))?,
+                "calendar" => serde_json::to_value(schema_for!(CalendarReport))?,
                 "ingest" => serde_json::to_value(schema_for!(IngestReport))?,
                 "query" => serde_json::to_value(schema_for!(QueryResult))?,
                 "trace" => serde_json::to_value(schema_for!(ProvenanceTrace))?,
@@ -2458,5 +2525,38 @@ fn print_feedback_record_human(rec: &InsightFeedbackRecord) {
     println!("  Komentar: {}", rec.comment);
     if let Some(note) = &rec.resolution_note {
         println!("  Catatan tindak lanjut: {note}");
+    }
+}
+
+fn print_calendar_human(report: &CalendarReport) {
+    println!(
+        "Kalender Tenggat Mempawah (terverifikasi {}, cocok {}/{}, perlu konfirmasi lokal: {})",
+        report.last_verified,
+        report.matched_count,
+        report.total_events,
+        report.needs_confirmation_count
+    );
+    for ev in &report.items {
+        let conf = if ev.needs_local_confirmation {
+            " [PERLU KONFIRMASI LOKAL]"
+        } else {
+            ""
+        };
+        println!(
+            "\n[{}] {} — {}{}",
+            ev.window_label, ev.schedule_label, ev.title, conf
+        );
+        println!(
+            "  ID: {} | Peran: {} | Kepastian: {}",
+            ev.id,
+            ev.role_labels.join(", "),
+            ev.verification_label
+        );
+        if !ev.legal_basis.is_empty() {
+            println!("  Dasar hukum: {}", ev.legal_basis.join("; "));
+        }
+        if !ev.notes.is_empty() {
+            println!("  Catatan: {}", ev.notes);
+        }
     }
 }

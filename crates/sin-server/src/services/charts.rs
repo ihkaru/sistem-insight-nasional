@@ -34,6 +34,13 @@ struct GroupedDatum {
     b: f64,
 }
 
+#[derive(Debug, Clone, Serialize)]
+pub struct HomeRoleChart {
+    pub roles_csv: String,
+    pub show_in_overview: bool,
+    pub chart: ChartFigure,
+}
+
 pub fn build_home_charts(repo_root: &Path) -> Vec<ChartFigure> {
     let mut out = Vec::new();
     if let Some(c) = chart_pdrb_kalbar_q1_2026(repo_root) {
@@ -41,6 +48,39 @@ pub fn build_home_charts(repo_root: &Path) -> Vec<ChartFigure> {
     }
     if let Some(c) = chart_tpt_trajectory(repo_root) {
         out.push(c);
+    }
+    out
+}
+
+pub fn build_home_role_charts(repo_root: &Path) -> Vec<HomeRoleChart> {
+    let mut out = Vec::new();
+    if let Some(chart) = chart_pdrb_kalbar_q1_2026(repo_root) {
+        out.push(HomeRoleChart {
+            roles_csv: "semua,pimpinan,tpid,opd,bps".into(),
+            show_in_overview: true,
+            chart,
+        });
+    }
+    if let Some(chart) = chart_tpt_trajectory(repo_root) {
+        out.push(HomeRoleChart {
+            roles_csv: "semua,pimpinan,opd,bps".into(),
+            show_in_overview: true,
+            chart,
+        });
+    }
+    if let Some(chart) = chart_desa_cantik_kk_usaha(repo_root) {
+        out.push(HomeRoleChart {
+            roles_csv: "desa,walidata".into(),
+            show_in_overview: false,
+            chart,
+        });
+    }
+    if let Some(chart) = chart_djpk_fiscal_2020_2026(repo_root) {
+        out.push(HomeRoleChart {
+            roles_csv: "walidata".into(),
+            show_in_overview: false,
+            chart,
+        });
     }
     out
 }

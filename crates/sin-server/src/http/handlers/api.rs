@@ -4,8 +4,9 @@ use laravel::prelude::*;
 use serde::Deserialize;
 use serde_json::{Value, json};
 use sin_core::{
-    DeckReactionInput, DiversityFocus, EntityLinkInput, ExecutorFilter, GovernanceTier,
-    QueryFilter, SinError, SourceFormat, TodoQuery, analyze_data_diversity, query_todos,
+    CalendarQuery, DeckReactionInput, DiversityFocus, EntityLinkInput, ExecutorFilter,
+    GovernanceTier, QueryFilter, SinError, SourceFormat, TodoQuery, analyze_data_diversity,
+    query_calendar, query_todos,
 };
 
 use crate::http::middleware::SinAuthConfig;
@@ -38,10 +39,21 @@ pub struct TodoQueryParams {
     pub ready: bool,
     pub wave: Option<String>,
     pub priority_tier: Option<String>,
+    pub role: Option<String>,
     #[default]
     pub include_done: bool,
     #[default]
     pub include_deferred: bool,
+}
+
+#[laravel::query]
+pub struct CalendarQueryParams {
+    pub role: Option<String>,
+    pub category: Option<String>,
+    pub verification: Option<String>,
+    pub window: Option<String>,
+    #[default]
+    pub needs_confirmation: bool,
 }
 
 #[laravel::query]
@@ -190,11 +202,31 @@ pub async fn todos(
         ready_only: params.ready,
         wave: params.wave,
         priority_tier: params.priority_tier,
+        role: params.role,
         include_done: params.include_done,
         include_deferred: params.include_deferred,
     };
 
     match query_todos(&runtime.repo_root, &query) {
+        Ok(report) => (StatusCode::OK, Json(json!(report))),
+        Err(err) => sin_error_response(err),
+    }
+}
+
+/// GET /api/v1/calendar
+pub async fn calendar(
+    runtime: Inject<SinRuntime>,
+    Query(params): Query<CalendarQueryParams>,
+) -> ApiResponse {
+    let query = CalendarQuery {
+        role: params.role,
+        category: params.category,
+        verification: params.verification,
+        window: params.window,
+        needs_confirmation_only: params.needs_confirmation,
+    };
+
+    match query_calendar(&runtime.repo_root, &query) {
         Ok(report) => (StatusCode::OK, Json(json!(report))),
         Err(err) => sin_error_response(err),
     }

@@ -1,4 +1,5 @@
 pub mod anomalies;
+pub mod calendar;
 pub mod db_health;
 pub mod diversity;
 pub mod doctor;
@@ -81,6 +82,11 @@ pub use models::{
     SourceFormat, SourceWatermarkInput, SourceWatermarkRecord, SourcesCheckReport,
     SourcesCompletenessReport, SourcesFreshnessReport, StatisticalActivityInput,
     ValidationCheckInput, ValidationCheckRecord, assert_no_bnba_or_secret, canonical_series_key,
+};
+pub use calendar::{
+    CalendarQuery, CalendarReport, EnrichedCalendarEvent, LinkedInsightRef, PortalRoleMeta,
+    load_calendar_events, normalize_role_id, portal_roles_catalog, query_calendar,
+    role_display_label,
 };
 pub use roadmap::{
     EnrichedTodoItem, ExecutorFilter, ExecutorKind, RoadmapDocument, RoadmapItem, TodoQuery,

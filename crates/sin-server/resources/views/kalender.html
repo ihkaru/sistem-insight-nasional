@@ -1,0 +1,197 @@
+{% extends "portal::layout" %}
+
+{% block title %}Kalender Tenggat Lintas Peran · Kabupaten Mempawah{% endblock %}
+
+{% block content %}
+<main class="container" data-calendar-root data-initial-role="{{ active_role }}">
+  <section class="hero">
+    <div class="hero-kicker">Sumber Tunggal Terverifikasi ({{ last_verified }}) · {{ total_events }} Jadwal Resmi &amp; Siklus Daerah</div>
+    <h1>Kalender Tenggat &amp; Kegiatan Rutin Lintas Peran</h1>
+    <p class="hero-lead">
+      Lihat keseluruhan jadwal perencanaan, tata kelola data, TPID, rilis statistik, dan desa secara utuh — atau saring langsung sesuai peran Anda. Jadwal yang belum memiliki tanggal lokal Mempawah dapat langsung dikonfirmasi di halaman ini.
+    </p>
+
+    <div class="kpi-strip kpi-strip-compact">
+      <div class="kpi-tile">
+        <div class="kpi-label">Total Jadwal Terdaftar</div>
+        <div class="kpi-value">{{ total_events }}</div>
+        <div class="kpi-note">Selaras dengan dasar hukum &amp; siklus resmi</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">Perlu Konfirmasi Lokal</div>
+        <div class="kpi-value">{{ needs_confirmation_count }}</div>
+        <div class="kpi-note">Tanggal pasti rapat Mempawah dapat diusulkan langsung</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">Ditampilkan Saat Ini</div>
+        <div class="kpi-value" data-cal-visible-count>{{ total_events }}</div>
+        <div class="kpi-note" data-cal-active-label>{{ active_role_label }}</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">Konfirmasi Tercatat</div>
+        <div class="kpi-value">{{ calendar_feedback_count }}</div>
+        <div class="kpi-note">Tersimpan permanen untuk pemutakhiran jadwal</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Primary Role Filter -->
+  <section class="control-panel" aria-label="Saringan Kalender">
+    <div class="control-group">
+      <div class="control-label">Saring Menurut Peran:</div>
+      <div class="filter-bar" role="group" aria-label="Filter Peran Kalender">
+        <button type="button" class="filter-chip" data-cal-role="semua" aria-pressed="{% if active_role == 'semua' %}true{% else %}false{% endif %}">
+          Semua Peran ({{ total_events }})
+        </button>
+        {% for r in roles %}
+        <button type="button" class="filter-chip" data-cal-role="{{ r.id }}" aria-pressed="{% if active_role == r.id %}true{% else %}false{% endif %}">
+          {{ r.short_label }} ({{ r.event_count }})
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="control-row">
+      <div class="control-group">
+        <label class="control-label" for="cal-window-select">Jendela Waktu</label>
+        <select id="cal-window-select" class="control-select" data-cal-window>
+          <option value="all">Semua Jendela Waktu</option>
+          <option value="des-2026">Mendesak · Des 2026</option>
+          <option value="rutin">Rutin &amp; Rilis Berkala</option>
+          <option value="q1-2027">Triwulan I (Jan–Mar 2027)</option>
+          <option value="tahunan-2027">Target &amp; Siklus 2027</option>
+          <option value="horizon">Horizon 2028+ / Regulasi</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label class="control-label" for="cal-cat-select">Kategori Siklus</label>
+        <select id="cal-cat-select" class="control-select" data-cal-category>
+          <option value="all">Semua Kategori</option>
+          <option value="siklus-daerah">Perencanaan &amp; Anggaran</option>
+          <option value="sdi-tata-kelola">Tata Kelola SDI</option>
+          <option value="tpid-harga">TPID &amp; Harga Pangan</option>
+          <option value="rilis-statistik">Rilis Statistik BPS</option>
+          <option value="pembinaan-statistik">Pembinaan EPSS &amp; TPSS</option>
+          <option value="rpjmd-target">Target RPJMD</option>
+          <option value="hukum-horizon">Regulasi &amp; Horizon</option>
+        </select>
+      </div>
+
+      <div class="control-group control-group-grow">
+        <label class="control-label" for="cal-search">Cari Jadwal / Dasar Hukum</label>
+        <input id="cal-search" type="search" class="control-input" data-cal-search placeholder="Mis. Musrenbang, RKP Desa, TPID, LKPJ..." />
+      </div>
+    </div>
+
+    <div class="control-toggles">
+      <label class="checkbox-pill">
+        <input type="checkbox" data-cal-needs-confirm />
+        <span>Hanya tampilkan jadwal yang perlu konfirmasi tanggal lokal Mempawah</span>
+      </label>
+      <button type="button" class="btn btn-quiet btn-compact" data-copy-cal-url>Salin Tautan Filter Ini</button>
+    </div>
+  </section>
+
+  <!-- Calendar Event List -->
+  <section class="cal-list" data-cal-list aria-live="polite">
+    {% for ev in events %}
+    <article
+      class="cal-card {% if ev.window_bucket == 'des-2026' %}is-urgent{% endif %}"
+      data-cal-item
+      data-roles="{{ ev.roles_csv }}"
+      data-window="{{ ev.window_bucket }}"
+      data-category="{{ ev.category }}"
+      data-needs-confirm="{% if ev.needs_local_confirmation %}true{% else %}false{% endif %}"
+      data-search="{{ ev.title | lower }} {{ ev.legal_basis_text | lower }} {{ ev.owners_text | lower }} {{ ev.schedule_label | lower }} {{ ev.category_label | lower }}"
+    >
+      <div class="cal-card-head">
+        <div class="card-meta">
+          <span class="badge {% if ev.window_bucket == 'des-2026' %}badge-warn{% else %}badge-ok{% endif %}">{{ ev.schedule_label }}</span>
+          <span class="badge badge-neutral">{{ ev.window_label }}</span>
+          <span class="badge {% if ev.needs_local_confirmation %}badge-warn{% else %}badge-neutral{% endif %}">{{ ev.verification_label }}</span>
+        </div>
+        <span class="cal-cat-tag">{{ ev.category_label }}</span>
+      </div>
+
+      <h2 class="cal-card-title">{{ ev.title }}</h2>
+
+      <div class="cal-meta-grid">
+        <div><strong>Peran terlibat:</strong> {{ ev.owners_text }}</div>
+        {% if ev.legal_basis_text != "" %}
+        <div><strong>Dasar hukum / rujukan:</strong> {{ ev.legal_basis_text }}</div>
+        {% endif %}
+      </div>
+
+      {% if ev.notes != "" %}
+      <p class="cal-note">{{ ev.notes }}</p>
+      {% endif %}
+
+      <div class="cal-card-foot">
+        <div class="cal-links">
+          {% for li in ev.related_insights %}
+          <a href="/insight/{{ li.slug }}" class="btn btn-teal btn-compact">Bahan: {{ li.label }}</a>
+          {% endfor %}
+        </div>
+        {% if ev.needs_local_confirmation %}
+        <button
+          type="button"
+          class="btn btn-compact"
+          data-prefill-cal-confirm="[{{ ev.id }}] {{ ev.title }} — Jadwal lokal Mempawah: "
+        >
+          Konfirmasi Jadwal Lokal
+        </button>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+
+  <p class="empty-state is-hidden" data-cal-empty>
+    Tidak ada jadwal yang cocok dengan kombinasi saringan saat ini. Coba pilih "Semua Peran" atau kosongkan kotak pencarian.
+  </p>
+
+  <!-- Closed-Loop Persistent Local Schedule Confirmation Form -->
+  <section id="konfirmasi-jadwal" class="feedback-card" aria-labelledby="cal-confirm-heading">
+    <h2 id="cal-confirm-heading">Konfirmasi Jadwal Lokal Kabupaten Mempawah</h2>
+    <p class="feedback-intro">
+      Mengetahui jadwal pasti rapat TPID, Forum SDI, Musrenbang, atau kalender rilis OPD di Mempawah? Tuliskan di sini agar tim penyusun dapat mengunci kalender resmi tanpa perlu formulir tambahan.
+    </p>
+    <form data-feedback-form novalidate>
+      <input type="hidden" name="article_slug" value="kalender-tenggat" />
+      <input type="hidden" name="surface" value="calendar" />
+      <input type="hidden" name="verdict" value="tambah_konteks" />
+      <div class="hp-field" aria-hidden="true">
+        <input type="text" name="website_hp" tabindex="-1" autocomplete="off" />
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="cal_reviewer_role">Peran Pengirim</label>
+          <select id="cal_reviewer_role" name="reviewer_role">
+            <option value="Bapperida">Bapperida</option>
+            <option value="Diskominfo / Walidata">Diskominfo / Walidata</option>
+            <option value="BPS Mempawah">BPS Mempawah</option>
+            <option value="OPD Produsen Data">OPD Produsen Data</option>
+            <option value="TPID Mempawah">TPID Mempawah</option>
+            <option value="Perangkat Desa Cantik">Perangkat Desa Cantik</option>
+            <option value="Pimpinan Daerah">Pimpinan Daerah</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cal_reviewer_org">Unit / Instansi (Opsional)</label>
+          <input id="cal_reviewer_org" name="reviewer_org" type="text" maxlength="120" placeholder="Mis. Bidang Statistik Diskominfo, Sekretariat TPID" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="cal_comment">Detail Jadwal Lokal / Koreksi Tanggal</label>
+        <textarea id="cal_comment" name="comment" data-cal-comment required minlength="3" maxlength="4000" placeholder="Contoh: Rapat rutin TPID Mempawah dilaksanakan setiap hari Rabu pukul 09.00 WIB di Ruang Rapat Sekda."></textarea>
+      </div>
+      <div class="privacy-guard-note">
+        <strong>Perlindungan Data Pribadi (UU 27/2022 PDP):</strong> Mohon jangan mencantumkan nomor HP pribadi, NIK, atau data pribadi individu.
+      </div>
+      <button type="submit" class="btn btn-primary">Kirim Konfirmasi Jadwal</button>
+      <div class="feedback-status" data-feedback-status role="status" aria-live="polite"></div>
+    </form>
+  </section>
+</main>
+{% endblock %}

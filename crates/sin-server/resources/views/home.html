@@ -1,31 +1,81 @@
 {% extends "portal::layout" %}
 
-{% block title %}Portal Insight & Uji Lapangan · Kabupaten Mempawah{% endblock %}
+{% block title %}Portal Insight &amp; Paparan Kebijakan · Kabupaten Mempawah{% endblock %}
 
 {% block content %}
-<main class="container">
-  <section class="hero">
-    <div class="hero-kicker">Edisi Uji Lapangan · Desember 2026 · {{ macro.doctor_badge }}</div>
-    <h1>Bahan Insight Kebijakan &amp; Tata Kelola Data Mempawah — Nyaman Dibaca di Ponsel, Siap Dipaparkan.</h1>
+<main class="container" data-home-root data-initial-role="{{ active_role }}">
+  <!-- 1. Active Role Switcher Bar (shown once a role or overview is active) -->
+  <section
+    class="role-active-bar{% if active_role == '' %} is-hidden{% endif %}"
+    data-role-bar
+    aria-label="Peran Tampilan Aktif"
+  >
+    <div class="role-active-meta">
+      <span class="role-active-label">Fokus tampilan:</span>
+      <strong data-active-role-name>{{ active_role_label }}</strong>
+    </div>
+    <div class="role-active-actions">
+      <button type="button" class="btn btn-quiet btn-compact" data-open-role-gateway>Ganti Peran</button>
+      <button type="button" class="btn btn-quiet btn-compact" data-select-role="semua" data-overview-switch>Gambaran Besar</button>
+      <a href="/kalender{% if active_role != '' and active_role != 'semua' %}?peran={{ active_role }}{% endif %}" class="btn btn-quiet btn-compact" data-role-calendar-link>Kalender Peran Ini</a>
+      <button type="button" class="btn btn-compact" data-copy-role-url>Salin Tautan</button>
+    </div>
+  </section>
+
+  <!-- 2. Role-First Entry Gateway (First screen — Zero Cognitive Overload) -->
+  <section
+    class="role-gateway{% if active_role != '' %} is-hidden{% endif %}"
+    data-role-gateway
+    aria-labelledby="gateway-heading"
+  >
+    <div class="hero-kicker">Kabupaten Mempawah · Data Resmi Terverifikasi · {{ macro.doctor_badge }}</div>
+    <h1 id="gateway-heading">Anda membuka portal ini sebagai siapa?</h1>
     <p class="hero-lead">
-      Seluruh bahan ini disarikan dari data resmi terverifikasi (<strong>{{ macro.total_observations }} catatan data</strong>) untuk dibaca dan dikonfirmasi langsung oleh Pimpinan Daerah, BPS, Diskominfo, Perangkat Daerah, dan 4 Desa Cantik menjelang batas tahun anggaran <strong>31 Desember 2026</strong>.
+      Pilih peran Anda agar bahan bacaan, grafik resmi, dan jadwal tenggat langsung menyesuaikan fokus Anda — tanpa perlu menyaring seluruh daftar dokumen. Dapat diganti kapan saja.
     </p>
-    <div class="masthead-actions">
-      <a href="/insight/simulasi-t1-pdrb-q1-2026" class="btn btn-primary">Baca Ringkasan PDRB TW I 2026</a>
-      <a href="/deck/indikator-strategis" class="btn btn-teal">Buka Paparan Utama (14 Slide)</a>
-      <button type="button" class="btn" data-copy-url>Salin Tautan Portal</button>
+
+    <div class="role-grid" role="list" aria-label="Pilihan Peran Pengguna">
+      {% for r in roles %}
+      <button
+        type="button"
+        class="role-card"
+        data-select-role="{{ r.id }}"
+        role="listitem"
+      >
+        <div class="role-card-top">
+          <span class="role-card-title">{{ r.label }}</span>
+          <span class="role-card-arrow" aria-hidden="true">→</span>
+        </div>
+        <p class="role-card-tagline">{{ r.tagline }}</p>
+        <div class="role-card-foot">
+          <span class="role-card-hint">{{ r.audience_hint }}</span>
+          <span class="badge badge-neutral">{{ r.article_count }} bahan · {{ r.event_count }} jadwal</span>
+        </div>
+      </button>
+      {% endfor %}
     </div>
 
-    <div class="kpi-strip" aria-label="Ringkasan Indikator Makro Terverifikasi">
+    <div class="overview-entry">
+      <div>
+        <strong>Ingin melihat gambaran besar keseluruhan?</strong>
+        <p>Tampilkan seluruh {{ total_articles }} bahan, paparan utama 14 slide, grafik makro, kalender {{ total_events }} jadwal, serta ruang kendali tim.</p>
+      </div>
+      <div class="overview-entry-actions">
+        <button type="button" class="btn btn-teal" data-select-role="semua">Lihat Gambaran Besar Keseluruhan</button>
+        <a href="/kalender" class="btn">Buka Kalender ({{ total_events }} Jadwal)</a>
+      </div>
+    </div>
+
+    <div class="kpi-strip kpi-strip-compact" aria-label="Sekilas Indikator Makro Mempawah">
       <div class="kpi-tile">
-        <div class="kpi-label">PDRB TW I 2026 (y-on-y)</div>
+        <div class="kpi-label">Ekonomi TW I 2026</div>
         <div class="kpi-value">{{ macro.pdrb_q1_yoy }}</div>
-        <div class="kpi-note">#2 Kalbar · ADHB {{ macro.pdrb_q1_adhb }}</div>
+        <div class="kpi-note">Peringkat #2 Kalbar · {{ macro.pdrb_q1_adhb }}</div>
       </div>
       <div class="kpi-tile">
-        <div class="kpi-label">TPT Mempawah (2026)</div>
+        <div class="kpi-label">Pengangguran (2026)</div>
         <div class="kpi-value">{{ macro.tpt_2026 }}</div>
-        <div class="kpi-note">Target RPJMD 2026: 6,42% · rilis parsial</div>
+        <div class="kpi-note">Target RPJMD 2026: 6,42%</div>
       </div>
       <div class="kpi-tile">
         <div class="kpi-label">Kemiskinan (2025)</div>
@@ -33,168 +83,321 @@
         <div class="kpi-note">Target RPJMD 2025: 4,80%</div>
       </div>
       <div class="kpi-tile">
-        <div class="kpi-label">IPM LF SP2020 (2026)</div>
+        <div class="kpi-label">IPM Mempawah (2026)</div>
         <div class="kpi-value">{{ macro.ipm_2026 }}</div>
-        <div class="kpi-note">UHH 75,13 th · kualitas {{ macro.doctor_badge }}</div>
+        <div class="kpi-note">Harapan hidup 75,13 tahun</div>
       </div>
     </div>
   </section>
 
-  <section class="spotlight" aria-label="Deck Paparan Utama">
-    <div>
-      <span class="badge badge-warn">Paparan Utama · 15–20 Menit</span>
-      <h2>Paparan Indikator Strategis Kabupaten Mempawah (14 Slide)</h2>
-      <p>
-        Paparan satu layar penuh siap proyektor untuk Kepala BPS, Bapperida, dan Forum Satu Data Indonesia — lengkap dengan catatan pembicara, lintasan RPJMD 2025–2029, capaian EPSS, dan kartu tanggapan peserta.
-      </p>
-    </div>
-    <div>
-      <a href="/deck/indikator-strategis" class="btn btn-primary">Mulai Paparan Penuh</a>
-    </div>
-  </section>
-
-  {% if home_charts | length > 0 %}
-  <section class="wave-section" aria-label="Visualisasi Data Utama Mempawah">
-    <div class="wave-header">
-      <h2>Potret Visual Data Resmi Mempawah</h2>
-      <span class="wave-sub">Grafik langsung dari data resmi terverifikasi · nyaman di layar ponsel maupun proyektor</span>
-    </div>
-    <div class="chart-grid">
-      {% for chart in home_charts %}
-      <figure class="chart-figure" id="{{ chart.id }}">
-        <figcaption class="chart-caption">
-          <h3>{{ chart.title }}</h3>
-          <p class="chart-sub">{{ chart.subtitle }}</p>
-        </figcaption>
-        <div class="chart-svg-wrap">{{ chart.svg_html | safe }}</div>
-        {% if chart.caveat %}
-        <p class="chart-caveat">{{ chart.caveat }}</p>
+  <!-- 3. Focused Role Workspace (shown when a specific role is selected) -->
+  <section
+    class="role-workspace{% if active_role == '' or active_role == 'semua' %} is-hidden{% endif %}"
+    data-role-workspace
+    aria-label="Ruang Fokus Sesuai Peran"
+  >
+    {% for r in roles %}
+    <div
+      class="role-banner{% if active_role != r.id %} is-hidden{% endif %}"
+      data-role-banner="{{ r.id }}"
+    >
+      <div class="hero-kicker">Fokus Peran · {{ r.audience_hint }}</div>
+      <h1>{{ r.label }}</h1>
+      <p class="hero-lead">{{ r.tagline }}</p>
+      <div class="masthead-actions">
+        <a href="{{ r.primary_cta_href }}" class="btn btn-primary">{{ r.primary_cta_label }}</a>
+        <a href="/kalender?peran={{ r.id }}" class="btn btn-teal">Lihat {{ r.event_count }} Jadwal Peran Ini</a>
+        {% if r.id == 'bps' or r.id == 'walidata' %}
+        <a href="/peta-jalan?peran={{ r.id }}" class="btn">Ruang Kendali Peta Jalan</a>
         {% endif %}
-        <p class="chart-source">{{ chart.source_citation }}</p>
-      </figure>
-      {% endfor %}
+      </div>
     </div>
-  </section>
-  {% endif %}
+    {% endfor %}
 
-  <div class="filter-bar" role="group" aria-label="Filter Gelombang Uji">
-    <button type="button" class="filter-chip" data-wave-filter="all" aria-pressed="true">Semua ({{ total_articles }})</button>
-    <button type="button" class="filter-chip" data-wave-filter="1" aria-pressed="false">Gelombang 1: Kritis Des 2026 ({{ wave1 | length }})</button>
-    <button type="button" class="filter-chip" data-wave-filter="2" aria-pressed="false">Gelombang 2: Forum &amp; EPSS ({{ wave2 | length }})</button>
-    <button type="button" class="filter-chip" data-wave-filter="3" aria-pressed="false">Gelombang 3: Pilot 5 OPD ({{ wave3 | length }})</button>
-    <button type="button" class="filter-chip" data-wave-filter="4" aria-pressed="false">Gelombang 4: 6 Dosier Pakar ({{ wave4 | length }})</button>
-  </div>
+    <!-- Role-filtered SVG charts (only 1–2 relevant charts shown) -->
+    <section class="wave-section" data-role-charts-wrap>
+      <div class="wave-header">
+        <h2>Grafik Utama untuk Peran Anda</h2>
+        <span class="wave-sub">Disusun langsung dari data resmi terverifikasi</span>
+      </div>
+      <div class="chart-grid">
+        {% for rc in role_charts %}
+        <figure class="chart-figure" id="role-{{ rc.chart.id }}" data-item-roles="{{ rc.roles_csv }}">
+          <figcaption class="chart-caption">
+            <h3>{{ rc.chart.title }}</h3>
+            <p class="chart-sub">{{ rc.chart.subtitle }}</p>
+          </figcaption>
+          <div class="chart-svg-wrap">{{ rc.chart.svg_html | safe }}</div>
+          {% if rc.chart.caveat %}
+          <p class="chart-caveat">{{ rc.chart.caveat }}</p>
+          {% endif %}
+          <p class="chart-source">{{ rc.chart.source_citation }}</p>
+        </figure>
+        {% endfor %}
+      </div>
+    </section>
 
-  <section class="wave-section" data-wave-section="1">
-    <div class="wave-header">
-      <h2>Gelombang 1 — Kritis Sebelum 31 Desember 2026</h2>
-      <span class="wave-sub">Prioritas tertinggi: kunci bukti dukung 2026, RKP Desa, dan co-operator Diskominfo</span>
-    </div>
-    <div class="card-grid">
-      {% for item in wave1 %}
-      <article class="editorial-card {% if item.featured %}is-featured{% endif %}">
-        <div>
+    <!-- Role-filtered curated briefs -->
+    <section class="wave-section">
+      <div class="wave-header">
+        <h2>Bahan Prioritas untuk Peran Anda</h2>
+        <span class="wave-sub" data-role-brief-count>Menampilkan bahan paling relevan</span>
+      </div>
+      <div class="card-grid" data-role-card-grid>
+        {% for item in all_cards %}
+        <article
+          class="editorial-card {% if item.featured %}is-featured{% endif %}"
+          data-item-roles="{{ item.roles_csv }}"
+        >
+          <div>
+            <div class="card-meta">
+              <span class="badge {% if item.wave == 1 %}badge-warn{% elif item.is_internal_team %}badge-warn{% else %}badge-ok{% endif %}">{{ item.deadline_note }}</span>
+              {% if item.feedback_count > 0 %}
+              <span class="badge badge-ok">{{ item.feedback_count }} masukan</span>
+              {% endif %}
+            </div>
+            <h3><a href="/insight/{{ item.slug }}">{{ item.short_title }}</a></h3>
+            <p class="card-summary">{{ item.summary }}</p>
+            <div class="card-audience">{{ item.audience }} · {{ item.reading_minutes }} mnt baca</div>
+          </div>
+          <div class="card-actions">
+            <a href="/insight/{{ item.slug }}" class="btn btn-teal">{% if item.wave == 4 %}Buka &amp; Isi Masukan Pakar{% else %}Baca Artikel{% endif %}</a>
+            <a href="/insight/{{ item.slug }}/deck" class="btn">Mode Paparan</a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- Role-filtered mini upcoming deadlines (max 3 shown by JS) -->
+    <section class="wave-section" data-role-deadlines-wrap>
+      <div class="wave-header">
+        <h2>Jadwal &amp; Tenggat Terdekat</h2>
+        <a href="/kalender" class="wave-sub" data-role-calendar-link>Lihat kalender lengkap →</a>
+      </div>
+      <div class="mini-cal-grid" data-role-deadline-grid>
+        {% for ev in upcoming_events %}
+        <article class="mini-cal-card" data-item-roles="{{ ev.roles_csv }}">
           <div class="card-meta">
-            <span class="badge badge-warn">{{ item.deadline_note }}</span>
-            {% if item.feedback_count > 0 %}
-            <span class="badge badge-ok">{{ item.feedback_count }} masukan</span>
+            <span class="badge {% if ev.needs_local_confirmation %}badge-warn{% else %}badge-ok{% endif %}">{{ ev.schedule_label }}</span>
+            <span class="badge badge-neutral">{{ ev.window_label }}</span>
+          </div>
+          <h3>{{ ev.title }}</h3>
+          <div class="mini-cal-foot">
+            <span class="card-audience">{{ ev.verification_label }}</span>
+            {% if ev.primary_slug %}
+            <a href="/insight/{{ ev.primary_slug }}" class="mini-cal-link">Bahan: {{ ev.primary_slug_label }} →</a>
             {% endif %}
           </div>
-          <h3><a href="/insight/{{ item.slug }}">{{ item.short_title }}</a></h3>
-          <p class="card-summary">{{ item.summary }}</p>
-          <div class="card-audience">Audiens: {{ item.audience }} · {{ item.reading_minutes }} mnt baca</div>
-        </div>
-        <div class="card-actions">
-          <a href="/insight/{{ item.slug }}" class="btn btn-teal">Baca Artikel</a>
-          <a href="/insight/{{ item.slug }}/deck" class="btn">Mode Paparan (Deck)</a>
-        </div>
-      </article>
-      {% endfor %}
-    </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
   </section>
 
-  <section class="wave-section" data-wave-section="2">
-    <div class="wave-header">
-      <h2>Gelombang 2 — Forum Rutin &amp; Paket Quick-Win EPSS 2026</h2>
-      <span class="wave-sub">Menunggangi rapat TPID, Forum SDI, dan pengamanan indikator kelembagaan EPSS</span>
-    </div>
-    <div class="card-grid">
-      {% for item in wave2 %}
-      <article class="editorial-card">
-        <div>
-          <div class="card-meta">
-            <span class="badge badge-neutral">{{ item.epistemic_mode }}</span>
-            {% if item.feedback_count > 0 %}
-            <span class="badge badge-ok">{{ item.feedback_count }} masukan</span>
-            {% endif %}
-          </div>
-          <h3><a href="/insight/{{ item.slug }}">{{ item.short_title }}</a></h3>
-          <p class="card-summary">{{ item.summary }}</p>
-          <div class="card-audience">Audiens: {{ item.audience }} · {{ item.reading_minutes }} mnt baca</div>
-        </div>
-        <div class="card-actions">
-          <a href="/insight/{{ item.slug }}" class="btn btn-teal">Baca Artikel</a>
-          <a href="/insight/{{ item.slug }}/deck" class="btn">Mode Paparan (Deck)</a>
-        </div>
-      </article>
-      {% endfor %}
-    </div>
-  </section>
+  <!-- 4. Panoramic Overview Workspace (Gambaran Besar Keseluruhan — ?peran=semua) -->
+  <section
+    class="overview-workspace{% if active_role != 'semua' %} is-hidden{% endif %}"
+    data-overview-workspace
+    aria-label="Gambaran Besar Keseluruhan Portal"
+  >
+    <section class="hero">
+      <div class="hero-kicker">Gambaran Besar · Kabupaten Mempawah · {{ macro.doctor_badge }}</div>
+      <h1>Bahan Insight Kebijakan &amp; Tata Kelola Data Mempawah — Nyaman Dibaca di Ponsel, Siap Dipaparkan.</h1>
+      <p class="hero-lead">
+        Disarikan dari <strong>{{ macro.total_observations }} catatan data resmi terverifikasi</strong> untuk mendukung rapat Pimpinan Daerah, pembinaan 23 OPD, Walidata Diskominfo, TPID, dan 4 Desa Cantik menjelang batas tahun anggaran <strong>31 Desember 2026</strong>.
+      </p>
+      <div class="masthead-actions">
+        <a href="/deck/indikator-strategis" class="btn btn-primary">Buka Paparan Utama (14 Slide)</a>
+        <a href="/kalender" class="btn btn-teal">Kalender Lintas Peran ({{ total_events }} Jadwal)</a>
+        <a href="/peta-jalan" class="btn">Peta Jalan ({{ roadmap_done }}/{{ roadmap_total }} Selesai · {{ roadmap_p0_count }} Kritis)</a>
+      </div>
 
-  <section class="wave-section" data-wave-section="3">
-    <div class="wave-header">
-      <h2>Gelombang 3 — Pilot 5 Klaster OPD (Lokus Emas 2028 &amp; Sektor Kunci)</h2>
-      <span class="wave-sub">Setiap paket menyertakan 4 lampiran bukti dukung GSBPM/EPSS otomatis</span>
-    </div>
-    <div class="card-grid">
-      {% for item in wave3 %}
-      <article class="editorial-card">
-        <div>
-          <div class="card-meta">
-            <span class="badge badge-ok">{{ item.deadline_note }}</span>
-            {% if item.feedback_count > 0 %}
-            <span class="badge badge-ok">{{ item.feedback_count }} masukan</span>
-            {% endif %}
-          </div>
-          <h3><a href="/insight/{{ item.slug }}">{{ item.short_title }}</a></h3>
-          <p class="card-summary">{{ item.summary }}</p>
-          <div class="card-audience">Audiens: {{ item.audience }} · {{ item.reading_minutes }} mnt baca</div>
+      <div class="kpi-strip" aria-label="Ringkasan Indikator Makro Terverifikasi">
+        <div class="kpi-tile">
+          <div class="kpi-label">Ekonomi TW I 2026</div>
+          <div class="kpi-value">{{ macro.pdrb_q1_yoy }}</div>
+          <div class="kpi-note">Peringkat #2 Kalbar · {{ macro.pdrb_q1_adhb }}</div>
         </div>
-        <div class="card-actions">
-          <a href="/insight/{{ item.slug }}" class="btn btn-teal">Baca Artikel</a>
-          <a href="/insight/{{ item.slug }}/deck" class="btn">Mode Paparan (Deck)</a>
+        <div class="kpi-tile">
+          <div class="kpi-label">Pengangguran (2026)</div>
+          <div class="kpi-value">{{ macro.tpt_2026 }}</div>
+          <div class="kpi-note">Target RPJMD 2026: 6,42% · rilis parsial</div>
         </div>
-      </article>
-      {% endfor %}
-    </div>
-  </section>
+        <div class="kpi-tile">
+          <div class="kpi-label">Kemiskinan (2025)</div>
+          <div class="kpi-value">{{ macro.kemiskinan_2025 }}</div>
+          <div class="kpi-note">Target RPJMD 2025: 4,80%</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-label">IPM Mempawah (2026)</div>
+          <div class="kpi-value">{{ macro.ipm_2026 }}</div>
+          <div class="kpi-note">Harapan hidup 75,13 th · {{ macro.doctor_badge }}</div>
+        </div>
+      </div>
+    </section>
 
-  <section class="wave-section" data-wave-section="4">
-    <div class="wave-header">
-      <h2>Gelombang 4 — 6 Profil Indikator Prioritas (Pengisian Konteks Pakar)</h2>
-      <span class="wave-sub">Mohon tinjauan dan konteks lapangan dari pakar BPS &amp; OPD pengampu melalui kotak masukan di tiap halaman</span>
-    </div>
-    <div class="card-grid">
-      {% for item in wave4 %}
-      <article class="editorial-card">
-        <div>
-          <div class="card-meta">
-            <span class="badge badge-warn">{{ item.epistemic_mode }}</span>
-            {% if item.feedback_count > 0 %}
-            <span class="badge badge-ok">{{ item.feedback_count }} masukan</span>
-            {% endif %}
-          </div>
-          <h3><a href="/insight/{{ item.slug }}">{{ item.short_title }}</a></h3>
-          <p class="card-summary">{{ item.summary }}</p>
-          <div class="card-audience">Pengisi Pakar: {{ item.audience }} · {{ item.reading_minutes }} mnt baca</div>
-        </div>
-        <div class="card-actions">
-          <a href="/insight/{{ item.slug }}" class="btn btn-teal">Buka &amp; Isi Masukan Pakar</a>
-          <a href="/insight/{{ item.slug }}/deck" class="btn">Mode Paparan</a>
-        </div>
-      </article>
+    <section class="spotlight" aria-label="Deck Paparan Utama">
+      <div>
+        <span class="badge badge-warn">Paparan Utama · 15–20 Menit</span>
+        <h2>Paparan Indikator Strategis Kabupaten Mempawah (14 Slide)</h2>
+        <p>
+          Paparan layar penuh siap proyektor untuk Kepala BPS, Bapperida, dan Forum Satu Data Indonesia — lengkap dengan catatan pembicara, lintasan RPJMD 2025–2029, capaian pembinaan statistik, dan kartu tanggapan peserta.
+        </p>
+      </div>
+      <div>
+        <a href="/deck/indikator-strategis" class="btn btn-primary">Mulai Paparan Penuh</a>
+      </div>
+    </section>
+
+    <section class="wave-section" aria-label="Visualisasi Data Utama Mempawah">
+      <div class="wave-header">
+        <h2>Potret Visual Data Resmi Mempawah</h2>
+        <span class="wave-sub">Grafik langsung dari data resmi terverifikasi · nyaman di ponsel maupun proyektor</span>
+      </div>
+      <div class="chart-grid">
+        {% for rc in role_charts %}
+        {% if rc.show_in_overview %}
+        <figure class="chart-figure" id="{{ rc.chart.id }}">
+          <figcaption class="chart-caption">
+            <h3>{{ rc.chart.title }}</h3>
+            <p class="chart-sub">{{ rc.chart.subtitle }}</p>
+          </figcaption>
+          <div class="chart-svg-wrap">{{ rc.chart.svg_html | safe }}</div>
+          {% if rc.chart.caveat %}
+          <p class="chart-caveat">{{ rc.chart.caveat }}</p>
+          {% endif %}
+          <p class="chart-source">{{ rc.chart.source_citation }}</p>
+        </figure>
+        {% endif %}
+        {% endfor %}
+      </div>
+    </section>
+
+    <div class="filter-bar" role="group" aria-label="Fokus Cepat Peran dari Gambaran Besar">
+      <span class="filter-bar-label">Fokus ke satu peran:</span>
+      {% for r in roles %}
+      <button type="button" class="filter-chip" data-select-role="{{ r.id }}">{{ r.short_label }} ({{ r.article_count }})</button>
       {% endfor %}
     </div>
+
+    <section class="wave-section">
+      <div class="wave-header">
+        <h2>Prioritas Rapat Pimpinan &amp; Forum Rutin</h2>
+        <span class="wave-sub">Bahan siap pakai untuk rapat pimpinan, TPID mingguan, dan Forum SDI 2026</span>
+      </div>
+      <div class="card-grid">
+        {% for item in public_priority_cards %}
+        <article class="editorial-card {% if item.featured %}is-featured{% endif %}">
+          <div>
+            <div class="card-meta">
+              <span class="badge badge-warn">{{ item.deadline_note }}</span>
+              {% if item.feedback_count > 0 %}
+              <span class="badge badge-ok">{{ item.feedback_count }} masukan</span>
+              {% endif %}
+            </div>
+            <h3><a href="/insight/{{ item.slug }}">{{ item.short_title }}</a></h3>
+            <p class="card-summary">{{ item.summary }}</p>
+            <div class="card-audience">{{ item.audience }} · {{ item.reading_minutes }} mnt baca</div>
+          </div>
+          <div class="card-actions">
+            <a href="/insight/{{ item.slug }}" class="btn btn-teal">Baca Artikel</a>
+            <a href="/insight/{{ item.slug }}/deck" class="btn">Mode Paparan</a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="wave-section">
+      <div class="wave-header">
+        <h2>Paket 5 Klaster OPD &amp; 4 Desa Cantik</h2>
+        <span class="wave-sub">Menyandingkan indikator sektoral dengan lampiran bukti dukung pembinaan</span>
+      </div>
+      <div class="card-grid">
+        {% for item in public_opd_desa_cards %}
+        <article class="editorial-card">
+          <div>
+            <div class="card-meta">
+              <span class="badge badge-ok">{{ item.deadline_note }}</span>
+              {% if item.feedback_count > 0 %}
+              <span class="badge badge-ok">{{ item.feedback_count }} masukan</span>
+              {% endif %}
+            </div>
+            <h3><a href="/insight/{{ item.slug }}">{{ item.short_title }}</a></h3>
+            <p class="card-summary">{{ item.summary }}</p>
+            <div class="card-audience">{{ item.audience }} · {{ item.reading_minutes }} mnt baca</div>
+          </div>
+          <div class="card-actions">
+            <a href="/insight/{{ item.slug }}" class="btn btn-teal">Baca Artikel</a>
+            <a href="/insight/{{ item.slug }}/deck" class="btn">Mode Paparan</a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="wave-section">
+      <div class="wave-header">
+        <h2>Templat Tata Kelola Data &amp; Kerja Sama</h2>
+        <span class="wave-sub">Dokumen siap pakai bagi Walidata Diskominfo dan 23 OPD Produsen Data</span>
+      </div>
+      <div class="card-grid">
+        {% for item in public_governance_cards %}
+        <article class="editorial-card">
+          <div>
+            <div class="card-meta">
+              <span class="badge badge-neutral">{{ item.epistemic_mode }}</span>
+              {% if item.feedback_count > 0 %}
+              <span class="badge badge-ok">{{ item.feedback_count }} masukan</span>
+              {% endif %}
+            </div>
+            <h3><a href="/insight/{{ item.slug }}">{{ item.short_title }}</a></h3>
+            <p class="card-summary">{{ item.summary }}</p>
+            <div class="card-audience">{{ item.audience }} · {{ item.reading_minutes }} mnt baca</div>
+          </div>
+          <div class="card-actions">
+            <a href="/insight/{{ item.slug }}" class="btn btn-teal">Baca Artikel</a>
+            <a href="/insight/{{ item.slug }}/deck" class="btn">Mode Paparan</a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- Separated Team & Expert Workspace Drawer (prevents cognitive noise for public readers) -->
+    <details class="team-drawer">
+      <summary>
+        <span><strong>Ruang Tim Pembina &amp; Pakar</strong> — {{ expert_team_cards | length }} Draf Pengisian Konteks Indikator &amp; Peta Sponsor</span>
+        <span class="badge badge-warn">Khusus Tim BPS &amp; Pengampu</span>
+      </summary>
+      <div class="team-drawer-body">
+        <p class="wave-sub" style="margin: 0 0 1rem;">
+          Daftar di bawah adalah draf kerja internal yang menunggu pengisian konteks lapangan oleh tim pakar BPS &amp; OPD pengampu. Untuk memantau seluruh tugas manusia, kolaborasi, dan sistem, buka <a href="/peta-jalan">Ruang Kendali Peta Jalan</a>.
+        </p>
+        <div class="card-grid">
+          {% for item in expert_team_cards %}
+          <article class="editorial-card">
+            <div>
+              <div class="card-meta">
+                <span class="badge badge-warn">{{ item.epistemic_mode }}</span>
+                {% if item.feedback_count > 0 %}
+                <span class="badge badge-ok">{{ item.feedback_count }} masukan</span>
+                {% endif %}
+              </div>
+              <h3><a href="/insight/{{ item.slug }}">{{ item.short_title }}</a></h3>
+              <p class="card-summary">{{ item.summary }}</p>
+              <div class="card-audience">Pengisi: {{ item.audience }} · {{ item.reading_minutes }} mnt baca</div>
+            </div>
+            <div class="card-actions">
+              <a href="/insight/{{ item.slug }}" class="btn btn-teal">Buka &amp; Isi Masukan</a>
+              <a href="/insight/{{ item.slug }}/deck" class="btn">Mode Paparan</a>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </details>
   </section>
 </main>
 {% endblock %}

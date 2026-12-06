@@ -4,6 +4,8 @@ use crate::http::handlers::web;
 
 pub fn routes(route: &mut Router) {
     route.get("/", web::home);
+    route.get("/kalender", web::kalender);
+    route.get("/peta-jalan", web::peta_jalan);
     route.get("/insight/{slug}", web::article);
     route.get("/insight/{slug}/deck", web::deck);
     route.get("/deck/indikator-strategis", web::flagship_deck);

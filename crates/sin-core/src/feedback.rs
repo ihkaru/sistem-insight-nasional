@@ -134,6 +134,8 @@ pub fn validate_and_normalize_feedback(
     let surface = match input.surface.as_deref().map(str::trim) {
         Some("deck") => "deck".to_string(),
         Some("cli") => "cli".to_string(),
+        Some("calendar") => "calendar".to_string(),
+        Some("roadmap") => "roadmap".to_string(),
         _ => "article".to_string(),
     };
 

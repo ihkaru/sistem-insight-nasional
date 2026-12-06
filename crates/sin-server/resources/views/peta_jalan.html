@@ -1,0 +1,217 @@
+{% extends "portal::layout" %}
+
+{% block title %}Ruang Kendali Peta Jalan · Kabupaten Mempawah{% endblock %}
+
+{% block content %}
+<main class="container" data-roadmap-root data-initial-role="{{ active_role }}">
+  <section class="hero">
+    <div class="hero-kicker">Ruang Kendali Tim · Sumber Tunggal Terverifikasi ({{ updated }})</div>
+    <h1>Peta Jalan Eksekusi — Tugas Manusia, Kolaborasi, &amp; Sistem</h1>
+    <p class="hero-lead">
+      Halaman ini membaca langsung berkas tunggal <strong>roadmap</strong> proyek yang sama dengan perintah CLI <code>sin todo</code>, sehingga progres dan prioritas kritis menjelang <strong>31 Desember 2026</strong> dapat dipantau kapan saja dari ponsel maupun laptop.
+    </p>
+
+    <div class="progress-banner" aria-label="Ringkasan Kemajuan Keseluruhan">
+      <div class="progress-banner-head">
+        <strong>Kemajuan Keseluruhan: {{ done_count }} dari {{ total_items }} fase selesai ({{ done_pct }}%)</strong>
+        <span class="badge badge-warn">{{ p0_count }} Fokus Kritis Des 2026</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuenow="{{ done_pct }}" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-fill" style="width: {{ done_pct }}%;"></div>
+      </div>
+    </div>
+
+    <div class="kpi-strip kpi-strip-compact">
+      <div class="kpi-tile">
+        <div class="kpi-label">Tugas Manusia (Belum)</div>
+        <div class="kpi-value">{{ human_todo_count }}</div>
+        <div class="kpi-note">{{ human_ready_count }} siap dikerjakan sekarang</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">Kolaborasi Tim + Sistem</div>
+        <div class="kpi-value">{{ hybrid_todo_count }}</div>
+        <div class="kpi-note">{{ hybrid_ready_count }} siap dikerjakan sekarang</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">Otomatis Sistem (Belum)</div>
+        <div class="kpi-value">{{ agent_todo_count }}</div>
+        <div class="kpi-note">{{ agent_ready_count }} siap dikerjakan</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">Catatan Progres Web</div>
+        <div class="kpi-value">{{ roadmap_feedback_count }}</div>
+        <div class="kpi-note">Tersimpan permanen di basis data</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roadmap Controls -->
+  <section class="control-panel" aria-label="Saringan Peta Jalan">
+    <div class="control-group">
+      <div class="control-label">Pelaksana &amp; Status:</div>
+      <div class="filter-bar" role="group" aria-label="Filter Pelaksana Peta Jalan">
+        <button type="button" class="filter-chip" data-rm-exec="todo_all" aria-pressed="true">Semua Belum Selesai ({{ todo_count }})</button>
+        <button type="button" class="filter-chip" data-rm-exec="human" aria-pressed="false">Tugas Manusia ({{ human_todo_count }})</button>
+        <button type="button" class="filter-chip" data-rm-exec="hybrid" aria-pressed="false">Kolaborasi ({{ hybrid_todo_count }})</button>
+        <button type="button" class="filter-chip" data-rm-exec="agent" aria-pressed="false">Otomatis Sistem ({{ agent_todo_count }})</button>
+        <button type="button" class="filter-chip" data-rm-exec="done" aria-pressed="false">Sudah Selesai ({{ done_count }})</button>
+      </div>
+    </div>
+
+    <div class="control-row">
+      <div class="control-group">
+        <label class="control-label" for="rm-tier-select">Prioritas</label>
+        <select id="rm-tier-select" class="control-select" data-rm-tier>
+          <option value="all">Semua Prioritas</option>
+          <option value="p0">P0 — Kritis Sebelum 31 Des 2026 ({{ p0_count }})</option>
+          <option value="p1">P1 — Segera (Q1 2027)</option>
+          <option value="p2">P2 — Terjadwal 2027</option>
+          <option value="horizon">P3–P4 — On-Demand / Horizon</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label class="control-label" for="rm-role-select">Peran Terlibat</label>
+        <select id="rm-role-select" class="control-select" data-rm-role>
+          <option value="semua" {% if active_role == 'semua' %}selected{% endif %}>Semua Peran</option>
+          {% for r in roles %}
+          <option value="{{ r.id }}" {% if active_role == r.id %}selected{% endif %}>{{ r.short_label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="control-group control-group-grow">
+        <label class="control-label" for="rm-search">Cari ID / Judul Fase</label>
+        <input id="rm-search" type="search" class="control-input" data-rm-search placeholder="Mis. PH-0019V, EPSS, Diskominfo, dosier..." />
+      </div>
+    </div>
+
+    <div class="control-toggles">
+      <label class="checkbox-pill">
+        <input type="checkbox" data-rm-ready-only />
+        <span>Hanya tampilkan tugas yang siap dikerjakan (tidak terblokir prasyarat)</span>
+      </label>
+      <span class="wave-sub"><strong data-rm-visible-count>{{ todo_count }}</strong> item ditampilkan</span>
+    </div>
+  </section>
+
+  <!-- Roadmap Items -->
+  <section class="cal-list" data-rm-list aria-live="polite">
+    {% for item in items %}
+    <article
+      class="cal-card {% if item.priority_group == 'p0' and item.status != 'done' %}is-urgent{% endif %} {% if item.status == 'done' %}is-done{% endif %}"
+      data-rm-item
+      data-exec="{{ item.executor_key }}"
+      data-status="{{ item.status }}"
+      data-tier="{{ item.priority_group }}"
+      data-ready="{% if item.is_ready %}true{% else %}false{% endif %}"
+      data-roles="{{ item.roles_csv }}"
+      data-search="{{ item.id | lower }} {{ item.clean_title | lower }} {{ item.clean_description | lower }} {{ item.priority_tier | lower }}"
+    >
+      <div class="cal-card-head">
+        <div class="card-meta">
+          <span class="badge {% if item.status == 'done' %}badge-ok{% elif item.priority_group == 'p0' %}badge-warn{% else %}badge-neutral{% endif %}">{{ item.id }} · {{ item.priority_tier }}</span>
+          <span class="badge {% if item.executor_key == 'human' %}badge-warn{% elif item.executor_key == 'hybrid' %}badge-ok{% else %}badge-neutral{% endif %}">{{ item.executor_human_label }}</span>
+          {% if item.status == 'done' %}
+          <span class="badge badge-ok">Selesai</span>
+          {% elif item.is_ready %}
+          <span class="badge badge-ok">Siap dikerjakan</span>
+          {% else %}
+          <span class="badge badge-neutral">Menunggu prasyarat</span>
+          {% endif %}
+          {% if item.on_demand %}
+          <span class="badge badge-neutral">On-Demand</span>
+          {% endif %}
+        </div>
+        {% if item.gate %}
+        <span class="cal-cat-tag">Gerbang: {{ item.gate }}</span>
+        {% endif %}
+      </div>
+
+      <h2 class="cal-card-title">{{ item.clean_title }}</h2>
+      <p class="cal-note">{{ item.clean_description }}</p>
+
+      {% if item.unmet_dependencies | length > 0 %}
+      <div class="cal-meta-grid">
+        <div><strong>Menunggu penyelesaian:</strong> {{ item.unmet_dependencies | join(sep=", ") }}</div>
+      </div>
+      {% endif %}
+
+      {% if item.next_actions | length > 0 %}
+      <ul class="rm-actions-list">
+        {% for act in item.next_actions %}
+        <li>{{ act }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+      <div class="cal-card-foot">
+        <div class="cal-links">
+          {% if item.related_url %}
+          <a href="{{ item.related_url }}" class="btn btn-teal btn-compact">{{ item.related_label }}</a>
+          {% endif %}
+          {% for rl in item.role_labels %}
+          <span class="badge badge-neutral">{{ rl }}</span>
+          {% endfor %}
+        </div>
+        {% if item.status != 'done' %}
+        <button
+          type="button"
+          class="btn btn-compact"
+          data-prefill-rm-note="[{{ item.id }}] {{ item.clean_title }} — Pembaruan progres: "
+        >
+          Catat Progres
+        </button>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+
+  <p class="empty-state is-hidden" data-rm-empty>
+    Tidak ada item peta jalan yang cocok dengan kombinasi saringan saat ini.
+  </p>
+
+  <!-- Persistent Field Progress Log -->
+  <section id="catat-progres" class="feedback-card" aria-labelledby="rm-log-heading">
+    <h2 id="rm-log-heading">Catat Progres Lapangan atau Keputusan Tim</h2>
+    <p class="feedback-intro">
+      Laporkan hasil obrolan dengan Kepala BPS, Bapperida, Diskominfo, OPD, atau Desa langsung dari sini. Catatan tersimpan permanen di basis data dan dapat langsung ditarik oleh agen melalui <code>sin feedback list --slug peta-jalan</code> untuk memperbarui status resmi roadmap.
+    </p>
+    <form data-feedback-form novalidate>
+      <input type="hidden" name="article_slug" value="peta-jalan" />
+      <input type="hidden" name="surface" value="roadmap" />
+      <input type="hidden" name="verdict" value="tambah_konteks" />
+      <div class="hp-field" aria-hidden="true">
+        <input type="text" name="website_hp" tabindex="-1" autocomplete="off" />
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="rm_reviewer_role">Peran Pelapor</label>
+          <select id="rm_reviewer_role" name="reviewer_role">
+            <option value="BPS Mempawah">BPS Mempawah</option>
+            <option value="Diskominfo / Walidata">Diskominfo / Walidata</option>
+            <option value="Bapperida">Bapperida</option>
+            <option value="OPD Produsen Data">OPD Produsen Data</option>
+            <option value="Perangkat Desa Cantik">Perangkat Desa Cantik</option>
+            <option value="Pimpinan Daerah">Pimpinan Daerah</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="rm_reviewer_org">Unit / Tim (Opsional)</label>
+          <input id="rm_reviewer_org" name="reviewer_org" type="text" maxlength="120" placeholder="Mis. Tim Pembina EPSS, Prakom Diskominfo" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="rm_comment">Catatan Progres / Keputusan Lapangan</label>
+        <textarea id="rm_comment" name="comment" data-rm-comment required minlength="3" maxlength="4000" placeholder="Contoh: [PH-0019V] Paparan 14 slide sudah diuji dengan Kepala BPS pada 10 Des 2026; disetujui dengan revisi slide 7."></textarea>
+      </div>
+      <div class="privacy-guard-note">
+        <strong>Perlindungan Data Pribadi (UU 27/2022 PDP):</strong> Mohon jangan menuliskan data pribadi individu (NIK/KK/nomor HP pribadi).
+      </div>
+      <button type="submit" class="btn btn-primary">Simpan Catatan Progres</button>
+      <div class="feedback-status" data-feedback-status role="status" aria-live="polite"></div>
+    </form>
+  </section>
+</main>
+{% endblock %}

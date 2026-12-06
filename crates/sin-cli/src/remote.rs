@@ -2,12 +2,13 @@ use reqwest::{Client, RequestBuilder, StatusCode};
 use serde::de::DeserializeOwned;
 use serde_json::{Value, json};
 use sin_core::{
-    AnomalyTriageReport, DbHealthReport, DbSanityReport, DbTablesPreviewReport, DiversityFocus,
-    DiversityReport, DoctorFixReport, DoctorReport, EntityLinkInput, EntityLinkRecord,
-    GeoUnitRecord, GovernanceTier, GraphQueryResult, InsightFeedbackFilter, InsightFeedbackInput,
-    InsightFeedbackListResponse, InsightFeedbackRecord, InsightFeedbackResolveInput,
-    ProvenanceTrace, QualityReport, QueryFilter, QueryResult, SearchResult, SinError, SinResult,
-    SourcesCheckReport, SourcesCompletenessReport, SourcesFreshnessReport, TodoQuery, TodoReport,
+    AnomalyTriageReport, CalendarQuery, CalendarReport, DbHealthReport, DbSanityReport,
+    DbTablesPreviewReport, DiversityFocus, DiversityReport, DoctorFixReport, DoctorReport,
+    EntityLinkInput, EntityLinkRecord, GeoUnitRecord, GovernanceTier, GraphQueryResult,
+    InsightFeedbackFilter, InsightFeedbackInput, InsightFeedbackListResponse,
+    InsightFeedbackRecord, InsightFeedbackResolveInput, ProvenanceTrace, QualityReport,
+    QueryFilter, QueryResult, SearchResult, SinError, SinResult, SourcesCheckReport,
+    SourcesCompletenessReport, SourcesFreshnessReport, TodoQuery, TodoReport,
 };
 
 /// Lightweight HTTP+JSON client allowing `sin` CLI to operate seamlessly against a remote `sin-server`
@@ -106,6 +107,30 @@ impl RemoteClient {
         }
         if let Some(t) = &query.priority_tier {
             params.push(("priority_tier", t.clone()));
+        }
+        if let Some(r) = &query.role {
+            params.push(("role", r.clone()));
+        }
+        self.send_json(self.http.get(&url).query(&params)).await
+    }
+
+    pub async fn calendar(&self, query: &CalendarQuery) -> SinResult<CalendarReport> {
+        let url = format!("{}/api/v1/calendar", self.base_url);
+        let mut params: Vec<(&str, String)> = vec![(
+            "needs_confirmation",
+            query.needs_confirmation_only.to_string(),
+        )];
+        if let Some(r) = &query.role {
+            params.push(("role", r.clone()));
+        }
+        if let Some(c) = &query.category {
+            params.push(("category", c.clone()));
+        }
+        if let Some(v) = &query.verification {
+            params.push(("verification", v.clone()));
+        }
+        if let Some(w) = &query.window {
+            params.push(("window", w.clone()));
         }
         self.send_json(self.http.get(&url).query(&params)).await
     }

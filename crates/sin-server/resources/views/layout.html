@@ -4,11 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{% block title %}Sistem Insight Nasional · Kabupaten Mempawah{% endblock %}</title>
-  <meta name="description" content="Portal editorial insight kebijakan, bukti dukung EPSS/SDI, dan paparan 1-klik Kabupaten Mempawah berbasis data resmi terverifikasi." />
+  <meta name="description" content="Portal insight kebijakan, kalender tenggat lintas peran, dan paparan 1-klik Kabupaten Mempawah berbasis data resmi terverifikasi." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/vendor/portal/editorial.css?v=3" />
+  <link rel="stylesheet" href="/vendor/portal/editorial.css?v=4" />
 </head>
 <body class="{% block body_class %}{% endblock %}">
   {% block header %}
@@ -19,7 +19,10 @@
         <span class="brand-sub">Mempawah · 6104</span>
       </a>
       <nav class="masthead-actions" aria-label="Navigasi Utama">
-        <a href="/deck/indikator-strategis" class="btn btn-quiet">Paparan Indikator Strategis</a>
+        <a href="/" class="btn btn-quiet">Beranda</a>
+        <a href="/kalender" class="btn btn-quiet" data-role-carry-link>Kalender</a>
+        <a href="/deck/indikator-strategis" class="btn btn-quiet">Paparan 14 Slide</a>
+        <a href="/peta-jalan" class="btn btn-quiet" data-role-carry-link>Peta Jalan</a>
         <button type="button" class="btn btn-quiet" data-theme-toggle aria-label="Ganti Tema Terang atau Gelap">Tema</button>
       </nav>
     </div>
@@ -35,13 +38,15 @@
         <strong>Portal Insight Kebijakan Kabupaten Mempawah</strong><br />
         Seluruh sajian publik hanya menampilkan data agregat tanpa identitas individu (UU 16/1997 &amp; UU 27/2022 PDP) dan membedakan fakta tren dari hipotesis kebijakan.
       </div>
-      <div>
-        Disusun untuk BPS, Pemerintah Daerah, &amp; Desa Cantik
+      <div class="footer-links">
+        <a href="/?peran=semua">Gambaran Besar</a> ·
+        <a href="/kalender">Kalender Lintas Peran</a> ·
+        <a href="/peta-jalan">Ruang Kendali Peta Jalan</a>
       </div>
     </div>
   </footer>
   {% endblock %}
 
-  <script src="/vendor/portal/portal.js?v=2" defer></script>
+  <script src="/vendor/portal/portal.js?v=4" defer></script>
 </body>
 </html>
