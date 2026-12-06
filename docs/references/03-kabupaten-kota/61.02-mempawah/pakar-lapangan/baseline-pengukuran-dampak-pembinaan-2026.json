@@ -1,0 +1,14 @@
+{
+  "snapshotDate": "2026-12-06",
+  "label": "Baseline Pra-Pembinaan 2026 (29-gate Eurostat/DQAF)",
+  "totalOpds": 23,
+  "staleOpdsLe2023": 8,
+  "lk01FilledOpds": 19,
+  "xlsLegacyFileCount": 16,
+  "dssdNonZeroPct": 36.8,
+  "rpjmdVerifiedCount": 16,
+  "rpjmdTotalCount": 26,
+  "liveFlaggedRows": 29815,
+  "epssReadyIndicators": 38,
+  "epssTotalIndicators": 38
+}

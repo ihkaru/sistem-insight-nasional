@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sistem-insight-nasional.local/patterns/human-in-the-loop-signoff.pattern.json",
+  "title": "CALM Pattern 04 — Human-in-the-Loop Epistemic Sign-Off & Sekali Dayung Delivery (PH-0021)",
+  "description": "AI agents prepare data, guardrails, and descriptive T1 drafts; causal interpretation, policy sign-off, and official publication require human expert validation (filled indicator dossiers `terisi`) riding scheduled mandatory forums (EA-09, EA-10).",
+  "type": "object",
+  "required": ["patternId", "gates", "maxHumanReviewMinutesPerCycle"],
+  "properties": {
+    "patternId": { "const": "PAT-04-HUMAN-IN-THE-LOOP-SIGNOFF" },
+    "maxHumanReviewMinutesPerCycle": { "type": "integer", "maximum": 60, "default": 60 },
+    "gates": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": [
+        "src/features/expert-context-resolver/resolver.ts (blocks causal claims on kerangka dossiers)",
+        "src/features/statistical-guardrails/guardrails.ts (RSE <=25/25-50/>50 NA & RISK-07)",
+        "src/features/closed-loop-ledger/ledger.ts (records real forum usage & A1-A5 test)"
+      ]
+    }
+  }
+}

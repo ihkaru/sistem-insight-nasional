@@ -46,7 +46,9 @@
     "ledger:sync": "bun run src/features/closed-loop-ledger/cli.ts",
     "micro:target": "bun run src/features/spatial-micro-targeting/cli.ts",
     "fiscal:align": "bun run src/features/fiscal-outcome-analyzer/cli.ts",
-    "insight:brief": "bun run src/features/insight-synthesizer/cli.ts"
+    "insight:brief": "bun run src/features/insight-synthesizer/cli.ts",
+    "impact:eval": "bun run src/features/impact-evaluator/cli.ts",
+    "srn:watch": "bun run src/features/srn-release-watcher/cli.ts"
   },
   "devDependencies": {
     "@finos/calm-cli": "^1.74.4",

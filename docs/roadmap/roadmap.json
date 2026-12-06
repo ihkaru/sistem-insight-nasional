@@ -5,8 +5,8 @@
   "source_policy": "Single Source of Truth terstruktur untuk sin-core, sin-cli (Agent-Ready CLI), dan sin-server (laravel/rust-framework); diselaraskan dengan docs/roadmap/phases/*.md dan kalender-tenggat.json.",
   "summary": {
     "total_items": 109,
-    "done": 57,
-    "todo": 52,
+    "done": 61,
+    "todo": 48,
     "deferred": 0,
     "by_executor": {
       "human_only": 22,
@@ -1276,7 +1276,7 @@
       "phase_file": "docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md",
       "executor": "agent_only",
       "executor_label": "AGENT - Cepat",
-      "status": "todo",
+      "status": "done",
       "on_demand": false,
       "priority_tier": "P2-terjadwal",
       "human_roles": [],
@@ -1287,9 +1287,7 @@
       "gate": null,
       "title": "CALM Patterns & Guardrail Controls (`architecture/patterns/`)",
       "description": "CALM Patterns & Guardrail Controls (`architecture/patterns/`): Definisikan pola arsitektur baku perusahaan (Context-Paired Ingestion Pattern, Privacy & UU PDP Disclosure Control, Cross-Level Registry Adapter berdasar `entity_id`, serta Human-in-the-Loop Sign-off).",
-      "next_actions": [
-        "Eksekusi PH-0021 sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
-      ]
+      "next_actions": []
     },
     {
       "id": "PH-0022",
@@ -2325,7 +2323,7 @@
       "phase_file": "docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md",
       "executor": "agent_only",
       "executor_label": "AGENT - Cepat",
-      "status": "todo",
+      "status": "done",
       "on_demand": false,
       "priority_tier": "P2-terjadwal",
       "human_roles": [],
@@ -2336,9 +2334,7 @@
       "gate": null,
       "title": "Pengukuran Dampak Objektif Pra vs Pasca Pembinaan",
       "description": "Pengukuran Dampak Objektif Pra vs Pasca Pembinaan: hitung persentase penurunan inkonsistensi format (`csv`/`xlsx`/`XLS`), kenaikan ketepatan waktu rilis terhadap target ROMANTIK (`20302`), serta peningkatan jumlah dataset terstruktur di Bank Oneda (terutama lonjakan publikasi `BPKAD` dari baseline 3 dataset).",
-      "next_actions": [
-        "Eksekusi PH-0056 sesuai spesifikasi pada docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md"
-      ]
+      "next_actions": []
     },
     {
       "id": "PH-0056B",
@@ -2551,7 +2547,7 @@
       "phase_file": "docs/roadmap/phases/0101-0120-evolusi-hukum-sdi-ruu-statistik-dan-institusionalisasi.md",
       "executor": "agent_only",
       "executor_label": "AGENT - Cepat",
-      "status": "todo",
+      "status": "done",
       "on_demand": false,
       "priority_tier": "P4-horizon",
       "human_roles": [],
@@ -2562,9 +2558,7 @@
       "gate": null,
       "title": "Perbarui FINOS CALM Controls & Security Classification Engine pada `architecture/to-be/` a",
       "description": "Perbarui FINOS CALM Controls & Security Classification Engine pada `architecture/to-be/` agar setiap dataset dan insight output diberi label akses deterministik (`TERBUKA`, `TERBATAS`, `TERTUTUP`) sesuai UU SDI & UU PDP 27/2022.",
-      "next_actions": [
-        "Eksekusi PH-0104 sesuai spesifikasi pada docs/roadmap/phases/0101-0120-evolusi-hukum-sdi-ruu-statistik-dan-institusionalisasi.md"
-      ]
+      "next_actions": []
     },
     {
       "id": "PH-0105",
@@ -2616,7 +2610,7 @@
       "phase_file": "docs/roadmap/phases/0101-0120-evolusi-hukum-sdi-ruu-statistik-dan-institusionalisasi.md",
       "executor": "agent_only",
       "executor_label": "AGENT",
-      "status": "todo",
+      "status": "done",
       "on_demand": false,
       "priority_tier": "P4-horizon",
       "human_roles": [],
@@ -2627,9 +2621,7 @@
       "gate": null,
       "title": "Bangun modul SRN Compliance & 2-Month Release Watcher selaras amanat RUU Statistik (memant",
       "description": "Bangun modul SRN Compliance & 2-Month Release Watcher selaras amanat RUU Statistik (memantau kesiapan metadata/sinopsis kegiatan untuk status SRN dan tenggat diseminasi).",
-      "next_actions": [
-        "Eksekusi PH-0107 sesuai spesifikasi pada docs/roadmap/phases/0101-0120-evolusi-hukum-sdi-ruu-statistik-dan-institusionalisasi.md"
-      ]
+      "next_actions": []
     },
     {
       "id": "PH-0108",

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sistem-insight-nasional.local/patterns/privacy-uupdp-disclosure-control.pattern.json",
+  "title": "CALM Pattern 02 — Privacy Enclave & UU PDP Statistical Disclosure Control (PH-0021)",
+  "description": "Strict two-zone separation: individual/enterprise microdata (SE2026, DTSEN) stays inside BPS Zona 1 enclave; Zona 2 analytical hubs only accept non-BNBA aggregates passing k-anonymity small-cell suppression (k >= 5) and secondary disclosure checks.",
+  "type": "object",
+  "required": ["patternId", "enforcedLaws", "disclosureParameters", "validators"],
+  "properties": {
+    "patternId": { "const": "PAT-02-PRIVACY-UUPDP-DISCLOSURE" },
+    "enforcedLaws": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": [
+        "UU No. 16 Tahun 1997 tentang Statistik",
+        "UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi",
+        "Inpres No. 4 Tahun 2025 tentang DTSEN"
+      ]
+    },
+    "disclosureParameters": {
+      "type": "object",
+      "properties": {
+        "minCellK": { "type": "integer", "minimum": 5, "default": 5 },
+        "bnbaAllowedInZone2": { "type": "boolean", "const": false }
+      }
+    },
+    "validators": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": [
+        "DOC-04 (sin doctor privacy_ea02)",
+        "src/features/spatial-micro-targeting/targeting.ts::validateEnclaveAggregatePayload",
+        "src/features/opd-release-gate/cli.ts"
+      ]
+    }
+  }
+}

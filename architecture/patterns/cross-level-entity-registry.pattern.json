@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sistem-insight-nasional.local/patterns/cross-level-entity-registry.pattern.json",
+  "title": "CALM Pattern 03 — Anti-Fragile Cross-Level Entity & Geo Registry Adapter (PH-0021)",
+  "description": "All architecture models, datasets, and code decouple temporal display labels (e.g. Siantan->Jongkat, Kab. Pontianak->Mempawah, Bappeda->Bapperida, future BDSN/RUU Statistik) from canonical immutable `entity_id` and 10-digit BPS/Kemendagri crosswalk keys.",
+  "type": "object",
+  "required": ["patternId", "registries", "invariants"],
+  "properties": {
+    "patternId": { "const": "PAT-03-CROSS-LEVEL-ENTITY-REGISTRY" },
+    "registries": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": [
+        "docs/references/00-index/actor-registry.json",
+        "docs/references/04-desa-kelurahan/61.02-mempawah/profil-67-desa-dan-9-kecamatan-mempawah.json"
+      ]
+    },
+    "invariants": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": [
+        "CALM actor node names end with canonical (entity_id)",
+        "REF_AREA decoupled from DATA_PROVIDER (DOC-08)",
+        "100% Kemendagri <-> BPS crosswalk coverage (DOC-07)"
+      ]
+    }
+  }
+}

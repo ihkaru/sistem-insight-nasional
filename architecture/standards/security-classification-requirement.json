@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sistem-insight-nasional.local/standards/security-classification-requirement.json",
+  "title": "Security Classification & Statistical Disclosure Control Requirement (PH-0104)",
+  "description": "Kontrak klasifikasi keamanan 3-tingkat (terbuka, terbatas, rahasia enklave PDP/UU Statistik) untuk seluruh dataset, agregat, dan keluaran insight pada arsitektur To-Be Sistem Insight Nasional.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "classificationTier",
+    "bnbaProhibitedOutsideEnclave",
+    "minCellSuppressionK",
+    "legalBasis",
+    "enforcementGates"
+  ],
+  "properties": {
+    "classificationTier": {
+      "type": "string",
+      "enum": [
+        "terbuka_publik",
+        "terbatas_internal_instansi",
+        "rahasia_enklave_mikro_pdp"
+      ]
+    },
+    "bnbaProhibitedOutsideEnclave": {
+      "type": "boolean",
+      "const": true
+    },
+    "minCellSuppressionK": {
+      "type": "integer",
+      "minimum": 5
+    },
+    "legalBasis": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    },
+    "enforcementGates": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    }
+  }
+}

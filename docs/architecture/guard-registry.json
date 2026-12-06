@@ -31,7 +31,9 @@
     "ledger:sync": "Sinkronisasi closed-loop-ledger.json kohort anomali & catatan pemakaian forum (PH-0036D).",
     "micro:target": "Pembangkit peta prioritas intervensi mikro 9 kecamatan & 67 desa + validator enklave (PH-0035C).",
     "fiscal:align": "Pembangkit ringkasan penyelarasan kapasitas fiskal APBD vs RPJMD untuk BPKAD (PH-0035D).",
-    "insight:brief": "Pembangkit Paket Insight Actionable (pimpinan/bpkad/dpmptsp) dengan lampiran EPSS (PH-0035)."
+    "insight:brief": "Pembangkit Paket Insight Actionable (pimpinan/bpkad/dpmptsp) dengan lampiran EPSS (PH-0035).",
+    "impact:eval": "Pengukuran dampak objektif pra vs pasca pembinaan statistik sektoral (PH-0056).",
+    "srn:watch": "Pemantau kesiapan metadata SRN & batas jeda rilis 23 OPD selaras RUU Statistik (PH-0107)."
   },
   "guards": [
     {

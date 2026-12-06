@@ -1,5 +1,6 @@
 {
   "https://sistem-insight-nasional.local/standards/sdi-compliance-requirement.json": "standards/sdi-compliance-requirement.json",
+  "https://sistem-insight-nasional.local/standards/security-classification-requirement.json": "standards/security-classification-requirement.json",
   "https://sistem-insight-nasional.local/as-is/ssn-sdi-mempawah-as-is.architecture.json": "as-is/ssn-sdi-mempawah-as-is.architecture.json",
   "https://sistem-insight-nasional.local/to-be/ssn-sdi-mempawah-to-be.architecture.json": "to-be/ssn-sdi-mempawah-to-be.architecture.json",
   "https://sistem-insight-nasional.local/to-be/subsystems/l2-01-sumber-data-nasional-daerah.architecture.json": "to-be/subsystems/l2-01-sumber-data-nasional-daerah.architecture.json",

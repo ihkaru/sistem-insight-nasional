@@ -58,7 +58,12 @@
       "node-type": "service",
       "name": "Rust Backend sin-server laravel/rust-framework",
       "description": "Server API REST (/api/v1/* termasuk /sources/freshness & /sources/check), Queue Worker (laravel::queue), dan Scheduler inkremental berbasis source_watermarks (laravel::schedule) berbasis laravel/rust-framework (Tokio dan Axum) terdeploy otomatis via GitHub App di Coolify ThinkStation.",
-      "interfaces": [{ "unique-id": "if-sin-server-http", "protocol": "HTTPS" }]
+      "interfaces": [
+        {
+          "unique-id": "if-sin-server-http",
+          "protocol": "HTTPS"
+        }
+      ]
     },
     {
       "unique-id": "sys-coding-agent-harness",
@@ -86,7 +91,11 @@
       "relationship-type": {
         "interacts": {
           "actor": "actor-bps-mempawah",
-          "nodes": ["sys-sin-cli", "sys-coding-agent-harness", "sys-statistical-guardrails"]
+          "nodes": [
+            "sys-sin-cli",
+            "sys-coding-agent-harness",
+            "sys-statistical-guardrails"
+          ]
         }
       }
     },
@@ -96,7 +105,11 @@
       "relationship-type": {
         "interacts": {
           "actor": "actor-walidata-mempawah",
-          "nodes": ["sys-sin-cli", "sys-coding-agent-harness", "sys-slice-bun-generator"]
+          "nodes": [
+            "sys-sin-cli",
+            "sys-coding-agent-harness",
+            "sys-slice-bun-generator"
+          ]
         }
       }
     },
@@ -105,8 +118,12 @@
       "description": "sin-core membaca roadmap.json, kalender tenggat, konteks pakar, dan menyimpan bukti mentah Bronze ber-SHA256",
       "relationship-type": {
         "connects": {
-          "source": { "node": "data-ssot-repo-dan-bronze" },
-          "destination": { "node": "sys-sin-core" }
+          "source": {
+            "node": "data-ssot-repo-dan-bronze"
+          },
+          "destination": {
+            "node": "sys-sin-core"
+          }
         }
       }
     },
@@ -115,8 +132,12 @@
       "description": "sin-core menulis dan mengquery observasi SDMX+, log validasi GSBPM/EPSS, konteks pakar, dan silsilah PROV-O pada database sentral",
       "relationship-type": {
         "connects": {
-          "source": { "node": "sys-sin-core" },
-          "destination": { "node": "db-central-sdmx-gsbpm" }
+          "source": {
+            "node": "sys-sin-core"
+          },
+          "destination": {
+            "node": "db-central-sdmx-gsbpm"
+          }
         }
       }
     },
@@ -125,8 +146,12 @@
       "description": "sin-cli membungkus sin-core secara langsung untuk operasi cepat offline (todo/schema/dry-run) dan kueri PostgreSQL JSONB",
       "relationship-type": {
         "connects": {
-          "source": { "node": "sys-sin-core" },
-          "destination": { "node": "sys-sin-cli" }
+          "source": {
+            "node": "sys-sin-core"
+          },
+          "destination": {
+            "node": "sys-sin-cli"
+          }
         }
       }
     },
@@ -135,8 +160,12 @@
       "description": "sin-server meng-inject sin-core untuk REST API, background worker queue:work, dan scheduler schedule:work",
       "relationship-type": {
         "connects": {
-          "source": { "node": "sys-sin-core" },
-          "destination": { "node": "sys-sin-server" }
+          "source": {
+            "node": "sys-sin-core"
+          },
+          "destination": {
+            "node": "sys-sin-server"
+          }
         }
       }
     },
@@ -145,8 +174,12 @@
       "description": "Coding Agent memanggil sin-cli --json untuk menarik to-do, menjalankan ingest, mengquery data berpasangan konteks, dan melacak provenance",
       "relationship-type": {
         "connects": {
-          "source": { "node": "sys-coding-agent-harness" },
-          "destination": { "node": "sys-sin-cli" }
+          "source": {
+            "node": "sys-coding-agent-harness"
+          },
+          "destination": {
+            "node": "sys-sin-cli"
+          }
         }
       }
     },
@@ -155,8 +188,12 @@
       "description": "Coding Agent menjalankan slice Bun untuk membangun deck, dosier, dan lembar TPID dari data terverifikasi",
       "relationship-type": {
         "connects": {
-          "source": { "node": "sys-coding-agent-harness" },
-          "destination": { "node": "sys-slice-bun-generator" }
+          "source": {
+            "node": "sys-coding-agent-harness"
+          },
+          "destination": {
+            "node": "sys-slice-bun-generator"
+          }
         }
       }
     },
@@ -165,10 +202,40 @@
       "description": "Seluruh keluaran slice dan perubahan dokumen wajib lulus pemeriksaan guardrails deterministik",
       "relationship-type": {
         "connects": {
-          "source": { "node": "sys-slice-bun-generator" },
-          "destination": { "node": "sys-statistical-guardrails" }
+          "source": {
+            "node": "sys-slice-bun-generator"
+          },
+          "destination": {
+            "node": "sys-statistical-guardrails"
+          }
         }
       }
     }
-  ]
+  ],
+  "controls": {
+    "security-classification-and-disclosure-control": {
+      "description": "Klasifikasi Zona 2 Hub Backend & Coding Agent: hanya menerima data terbuka dan agregat non-BNBA yang lolos shift-left ingest_guard & DOC-04 (PH-0104).",
+      "requirements": [
+        {
+          "requirement-url": "https://sistem-insight-nasional.local/standards/security-classification-requirement.json",
+          "config": {
+            "classificationTier": "terbuka_publik",
+            "bnbaProhibitedOutsideEnclave": true,
+            "minCellSuppressionK": 5,
+            "legalBasis": [
+              "UU No. 16 Tahun 1997 tentang Statistik",
+              "UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi",
+              "Perpres No. 39 Tahun 2019 tentang Satu Data Indonesia"
+            ],
+            "enforcementGates": [
+              "DOC-04 (sin doctor privacy_ea02)",
+              "crates/sin-core/src/ingest_guard.rs",
+              "src/features/spatial-micro-targeting/targeting.ts::validateEnclaveAggregatePayload",
+              "src/features/opd-release-gate/cli.ts"
+            ]
+          }
+        }
+      ]
+    }
+  }
 }

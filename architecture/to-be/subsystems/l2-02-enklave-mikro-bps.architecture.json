@@ -63,7 +63,10 @@
       "relationship-type": {
         "interacts": {
           "actor": "actor-bps-mempawah",
-          "nodes": ["sys-sdc-enclave-aggregator", "data-audit-privasi-enklave"]
+          "nodes": [
+            "sys-sdc-enclave-aggregator",
+            "data-audit-privasi-enklave"
+          ]
         }
       }
     },
@@ -72,8 +75,12 @@
       "description": "Mikrodata SE2026 dibaca secara lokal di dalam zona enklave tanpa keluar jaringan",
       "relationship-type": {
         "connects": {
-          "source": { "node": "sys-se2026-fasih-ipas" },
-          "destination": { "node": "sys-sdc-enclave-aggregator" }
+          "source": {
+            "node": "sys-se2026-fasih-ipas"
+          },
+          "destination": {
+            "node": "sys-sdc-enclave-aggregator"
+          }
         }
       }
     },
@@ -82,8 +89,12 @@
       "description": "Mikrodata DTSEN dibaca secara lokal di dalam zona enklave setelah hak akses dikonfirmasi",
       "relationship-type": {
         "connects": {
-          "source": { "node": "sys-dtsen-bps" },
-          "destination": { "node": "sys-sdc-enclave-aggregator" }
+          "source": {
+            "node": "sys-dtsen-bps"
+          },
+          "destination": {
+            "node": "sys-sdc-enclave-aggregator"
+          }
         }
       }
     },
@@ -92,8 +103,12 @@
       "description": "Kerangka spasial Wilkerstat 2026_1 memetakan observasi ke desa dan SLS",
       "relationship-type": {
         "connects": {
-          "source": { "node": "data-wilkerstat-mempawah-2026" },
-          "destination": { "node": "sys-sdc-enclave-aggregator" }
+          "source": {
+            "node": "data-wilkerstat-mempawah-2026"
+          },
+          "destination": {
+            "node": "sys-sdc-enclave-aggregator"
+          }
         }
       }
     },
@@ -102,8 +117,12 @@
       "description": "Mesin SDC menghasilkan tabel agregat bebas BNBA yang lolos uji ambang sel",
       "relationship-type": {
         "connects": {
-          "source": { "node": "sys-sdc-enclave-aggregator" },
-          "destination": { "node": "data-agregat-spasial-aman" }
+          "source": {
+            "node": "sys-sdc-enclave-aggregator"
+          },
+          "destination": {
+            "node": "data-agregat-spasial-aman"
+          }
         }
       }
     },
@@ -112,10 +131,40 @@
       "description": "Setiap ekspor agregat mencatat parameter supresi sel dan penanggung jawabnya",
       "relationship-type": {
         "connects": {
-          "source": { "node": "sys-sdc-enclave-aggregator" },
-          "destination": { "node": "data-audit-privasi-enklave" }
+          "source": {
+            "node": "sys-sdc-enclave-aggregator"
+          },
+          "destination": {
+            "node": "data-audit-privasi-enklave"
+          }
         }
       }
     }
-  ]
+  ],
+  "controls": {
+    "security-classification-and-disclosure-control": {
+      "description": "Klasifikasi ketat Zona 1 Enklave Mikro BPS (SE2026 & DTSEN): dilarang keras keluar BNBA; hanya agregat teranonimisasi lolos supresi sel kecil k>=5 yang boleh melintasi batas enklave (PH-0104).",
+      "requirements": [
+        {
+          "requirement-url": "https://sistem-insight-nasional.local/standards/security-classification-requirement.json",
+          "config": {
+            "classificationTier": "rahasia_enklave_mikro_pdp",
+            "bnbaProhibitedOutsideEnclave": true,
+            "minCellSuppressionK": 5,
+            "legalBasis": [
+              "UU No. 16 Tahun 1997 tentang Statistik",
+              "UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi",
+              "Perpres No. 39 Tahun 2019 tentang Satu Data Indonesia"
+            ],
+            "enforcementGates": [
+              "DOC-04 (sin doctor privacy_ea02)",
+              "crates/sin-core/src/ingest_guard.rs",
+              "src/features/spatial-micro-targeting/targeting.ts::validateEnclaveAggregatePayload",
+              "src/features/opd-release-gate/cli.ts"
+            ]
+          }
+        }
+      ]
+    }
+  }
 }

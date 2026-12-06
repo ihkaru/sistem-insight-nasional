@@ -137,7 +137,9 @@
       "relationship-type": {
         "interacts": {
           "actor": "actor-opd-mempawah",
-          "nodes": ["sys-l1-sumber-data-terbuka"]
+          "nodes": [
+            "sys-l1-sumber-data-terbuka"
+          ]
         }
       }
     },
@@ -226,7 +228,9 @@
       "relationship-type": {
         "interacts": {
           "actor": "actor-kepala-daerah-mempawah",
-          "nodes": ["sys-l1-delivery-hilir-epss"]
+          "nodes": [
+            "sys-l1-delivery-hilir-epss"
+          ]
         }
       }
     },
@@ -236,7 +240,9 @@
       "relationship-type": {
         "interacts": {
           "actor": "actor-bapperida-mempawah",
-          "nodes": ["sys-l1-delivery-hilir-epss"]
+          "nodes": [
+            "sys-l1-delivery-hilir-epss"
+          ]
         }
       }
     },
@@ -246,7 +252,9 @@
       "relationship-type": {
         "interacts": {
           "actor": "actor-opd-mempawah",
-          "nodes": ["sys-l1-delivery-hilir-epss"]
+          "nodes": [
+            "sys-l1-delivery-hilir-epss"
+          ]
         }
       }
     }
@@ -360,6 +368,30 @@
               "Konektor generik dibangun on-demand pasca validasi pemakai"
             ],
             "enforcementStatus": "planned-to-be"
+          }
+        }
+      ]
+    },
+    "security-classification-and-disclosure-control": {
+      "description": "Klasifikasi keamanan 3-tingkat (terbuka publik, terbatas internal instansi, rahasia enklave PDP/UU Statistik) untuk seluruh dataset dan keluaran insight (PH-0104).",
+      "requirements": [
+        {
+          "requirement-url": "https://sistem-insight-nasional.local/standards/security-classification-requirement.json",
+          "config": {
+            "classificationTier": "terbatas_internal_instansi",
+            "bnbaProhibitedOutsideEnclave": true,
+            "minCellSuppressionK": 5,
+            "legalBasis": [
+              "UU No. 16 Tahun 1997 tentang Statistik",
+              "UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi",
+              "Perpres No. 39 Tahun 2019 tentang Satu Data Indonesia"
+            ],
+            "enforcementGates": [
+              "DOC-04 (sin doctor privacy_ea02)",
+              "crates/sin-core/src/ingest_guard.rs",
+              "src/features/spatial-micro-targeting/targeting.ts::validateEnclaveAggregatePayload",
+              "src/features/opd-release-gate/cli.ts"
+            ]
           }
         }
       ]

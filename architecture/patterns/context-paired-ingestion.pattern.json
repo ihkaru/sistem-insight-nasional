@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sistem-insight-nasional.local/patterns/context-paired-ingestion.pattern.json",
+  "title": "CALM Pattern 01 — Context-Paired Ingestion & Shift-Left Guard (PH-0021)",
+  "description": "Every ingested observation stream must carry epistemic provenance (`verification`), canonical SDMX 3.0 semantic facets (`attributes.facets`), and pass deterministic shift-left forensic validation (`ingest_guard`) prior to bitemporal persistence.",
+  "type": "object",
+  "required": ["patternId", "controls", "requiredArtifacts"],
+  "properties": {
+    "patternId": { "const": "PAT-01-CONTEXT-PAIRED-INGESTION" },
+    "controls": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": [
+        "DOC-04 (Zero PII/BNBA)",
+        "DOC-09 (Epistemic Verification EA-04)",
+        "DOC-25 (SDMX 3.0 Canonical Facets)",
+        "Shift-Left ingest_guard (sentinels, year-as-value, convex-hull, child<=parent)"
+      ]
+    },
+    "requiredArtifacts": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": [
+        "crates/sin-core/src/facets.rs",
+        "crates/sin-core/src/ingest_guard.rs",
+        "docs/references/05-standar-teknis-interoperabilitas/expert-context.schema.json"
+      ]
+    }
+  }
+}
