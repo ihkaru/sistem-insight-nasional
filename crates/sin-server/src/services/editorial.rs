@@ -89,7 +89,7 @@ pub const EDITORIAL_CATALOG: &[EditorialCatalogEntry] = &[
         wave_label: "Gelombang 1 — Kritis Des 2026",
         audience: "Pimpinan Daerah & BPS Mempawah",
         phase_ref: "PH-0041D",
-        epistemic_mode: "T1 Deskriptif (Draf Uji)",
+        epistemic_mode: "Analisis Deskriptif (Draf Uji)",
         deadline_note: "Uji waktu riil <12 jam",
         summary: "Membedah lonjakan PDRB Mempawah TW I 2026 (+8,25%, #2 Kalbar; Industri +41,08% vs Konstruksi -56,08%) berdampingan dengan TPT 4,30%, TPAK 69,03%, dan Kemiskinan 4,49% lengkap dengan pagar RISK-07.",
         relative_path: "docs/references/03-kabupaten-kota/61.02-mempawah/respons-cepat/simulasi-t1-pdrb-q1-2026-dan-tenaga-kerja.md",
@@ -146,7 +146,7 @@ pub const EDITORIAL_CATALOG: &[EditorialCatalogEntry] = &[
         wave_label: "Gelombang 2 — Forum Rutin & EPSS 2026",
         audience: "Bupati, Sekda, & Bapperida",
         phase_ref: "PH-0035 · EA-10",
-        epistemic_mode: "T1 Deskriptif (Draf Uji)",
+        epistemic_mode: "Analisis Deskriptif (Draf Uji)",
         deadline_note: "Bahan Musrenbang / LKPJ Q1 2027",
         summary: "Ikhtisar satu layar capaian makro RPJMD 2025–2029, posisi PDRB TW I 2026, klaster usaha Wilkerstat, dan daftar keterbatasan metodologi secara terbuka.",
         relative_path: "docs/references/03-kabupaten-kota/61.02-mempawah/respons-cepat/paket-insight-ringkas-pimpinan-mempawah.md",
@@ -160,7 +160,7 @@ pub const EDITORIAL_CATALOG: &[EditorialCatalogEntry] = &[
         wave_label: "Gelombang 2 — Forum Rutin & EPSS 2026",
         audience: "Tim Pengendalian Inflasi Daerah (TPID)",
         phase_ref: "PH-0019M · Uji Asumsi A1",
-        epistemic_mode: "T1 Deskriptif Mingguan",
+        epistemic_mode: "Analisis Deskriptif Mingguan",
         deadline_note: "Rapat rutin TPID berjalan",
         summary: "Format satu halaman pantauan harga pangan harian/mingguan dan peringatan lonjakan >=5% sebagai bahan langsung rapat TPID tanpa aplikasi baru.",
         relative_path: "docs/references/03-kabupaten-kota/61.02-mempawah/kegiatan-rutin/contoh-lembar-bahan-tpid-2026-12-04.md",
@@ -619,22 +619,49 @@ pub fn load_live_macro_strip(repo_root: &Path) -> LiveMacroStrip {
     }
 }
 
-/// Strips internal repository phase IDs, risk/principle codes, and developer CLI tokens
-/// when rendering markdown documents for public BPS/Pemda/Desa audiences.
+/// Strips internal repository phase IDs, risk/principle codes, raw DB/API identifiers,
+/// and internal simulation logs when rendering markdown documents for public BPS/Pemda/Desa audiences.
 pub fn sanitize_public_editorial_markdown(raw_md: &str) -> String {
     let mut s = raw_md.to_string();
 
-    // Strip internal phase, risk, and EA codes wrapped in backticks or plain uppercase tokens
+    // 1. Replace known technical tokens & raw API/table identifiers with natural BPS/Pemda Indonesian
     let exact_replacements = [
         ("T1_DESKRIPTIF_TANPA_KLAIM_SEBAB", "Mode Deskriptif (Tanpa Klaim Sebab-Akibat)"),
         ("T2_TERKONFIRMASI_PAKAR", "Terkonfirmasi Pakar BPS & OPD"),
         ("panel_attrition_partial_release", "rilis parsial (belum lengkap seluruh kab/kota)"),
         ("revision_vintage_asymmetry", "perbedaan versi revisi triwulanan"),
         ("child_exceeds_parent_additive", "ketidaksesuaian penjumlahan rincian vs total"),
+        ("BPS WebAPI (bps.pdrb_adhb_tw, faset price_basis=ADHB)", "BPS (PDRB ADHB Triwulanan)"),
+        ("BPS WebAPI (bps.pdrb_adhk_tw, faset price_basis=ADHK, base_year=2010)", "BPS (PDRB ADHK 2010 Triwulanan)"),
+        ("BPS WebAPI (bps.pdrb_yoy_tw, faset growth_basis=yoy)", "BPS (Pertumbuhan PDRB y-on-y)"),
+        ("BPS WebAPI (bps.lpe, 6100:459)", "BPS Provinsi Kalbar"),
+        ("BPS WebAPI Sakernas (bps.tpt, 6100:51)", "BPS (Sakernas)"),
+        ("BPS WebAPI Sakernas (bps.tpak)", "BPS (Sakernas)"),
+        ("BPS WebAPI Susenas (bps.miskin, 6100:40)", "BPS (Susenas)"),
+        ("BPS WebAPI Susenas (bps.gini, 6100:41)", "BPS (Susenas)"),
+        ("(y-on-y, bps.6104.v656)", "(y-on-y)"),
+        ("dari bps.6104.v656", "dari publikasi PDRB triwulanan BPS Mempawah"),
+        ("Bersih (flags=[])", "Terverifikasi Bersih"),
+        ("2025 bersih (flags=[])", "2025 Terverifikasi"),
+        ("tanpa `flags`", "tanpa catatan anomali"),
+        ("tanpa flags", "tanpa catatan anomali"),
+        ("oleh `statistical-guardrails`", "oleh aturan validasi statistik"),
+        ("oleh statistical-guardrails", "oleh aturan validasi statistik"),
+        ("`statistical-guardrails`", "aturan validasi statistik"),
+        ("Indikator (`rpjmd_id`)", "Indikator"),
+        ("(`rpjmd.21`)", ""),
+        ("(`rpjmd.25`)", ""),
+        ("(`rpjmd.26`)", ""),
+        ("(`rpjmd.22`)", ""),
+        ("`rpjmd.21`, `rpjmd.25`, `rpjmd.26`", "Pertumbuhan Ekonomi, Kemiskinan, & TPT"),
+        ("(`SDSN [10210029]`)", "(data ketenagakerjaan OPD)"),
+        ("Wilkerstat 2026_1", "Pemetaan Wilkerstat BPS 2026"),
         ("live-db-bridge.json", "basis data terverifikasi"),
         ("bun run release:gate", "pemeriksaan kualitas pra-rilis"),
-        ("`sin`", "basis data sentral"),
         ("via sin live DB", "melalui basis data resmi"),
+        ("`sin`", "basis data resmi"),
+        ("Basis data sentral basis data sentral", "Basis data resmi"),
+        ("basis data otomatis basis data sentral", "basis data otomatis"),
         ("(RISK-07 / EA-10 — 0/26 dosier indikator terisi oleh pakar)", "(Analisis deskriptif — menunggu konfirmasi pakar BPS & OPD)"),
         ("(`RISK-07` / `EA-10` — 0/26 dosier indikator terisi oleh pakar)", "(Analisis deskriptif — menunggu konfirmasi pakar BPS & OPD)"),
         ("(`RISK-07`)", ""),
@@ -645,25 +672,55 @@ pub fn sanitize_public_editorial_markdown(raw_md: &str) -> String {
         ("`EA-04`", "prinsip konteks pakar"),
         ("`EA-09`", "prinsip efisiensi kegiatan rutin"),
         ("`EA-10`", "protokol kesiapan jawaban cepat"),
-        ("`PH-0041D`", "latihan respons cepat 12 jam"),
+        ("`PH-0041D`", "simulasi respons cepat"),
         ("`PH-0019P`", "prioritas indikator gelombang pertama"),
         ("`PH-0019Y`", "kerja sama BPS–Diskominfo"),
         ("`PH-0019Z`", "paket dokumen tata kelola 2026"),
         ("`PH-0073..PH-0078`", "program 4 Desa Cantik"),
-        ("`[AGENT]`", "penyusunan otomatis"),
+        ("[MENUNGGU KONFIRMASI HUMAN — ", "[Menunggu Konfirmasi — "),
+        ("`[AGENT]`", ""),
+        ("[AGENT]", ""),
         ("`[HUMAN]`", "validasi tim BPS & OPD"),
-        ("`[HYBRID]`", "kolaborasi tim & sistem"),
+        ("`[HYBRID]`", ""),
         ("`HUMAN`", "Tim BPS & OPD"),
         ("`AGENT`", "Otomatis"),
-        ("pra-kerja otonom penyusunan otomatis", "Draf Uji Lapangan"),
+        ("pra-kerja otonom", "Draf uji lapangan"),
+        ("`kerangka` (`0/26` terisi oleh pakar BPS & OPD)", "draf awal (menunggu pengisian pakar BPS & OPD)"),
     ];
     for (from, to) in exact_replacements {
         s = s.replace(from, to);
     }
 
-    // Remove any remaining PH-XXXX / RISK-XX / EA-XX / rp-internal tokens cleanly
+    // 2. Filter internal metadata blockquotes and internal simulation/log sections from public Article view
     let mut cleaned_lines = Vec::new();
+    let mut skip_section = false;
     for line in s.lines() {
+        let trimmed = line.trim();
+
+        // Skip internal simulation-log or slide-outline sections (Article mode already has 1-click Deck!)
+        if trimmed.starts_with("## ") {
+            if trimmed.contains("Kerangka 5 Slide")
+                || trimmed.contains("Catatan Pengukuran Waktu Simulasi")
+            {
+                skip_section = true;
+                continue;
+            } else {
+                skip_section = false;
+            }
+        }
+        if skip_section {
+            continue;
+        }
+
+        // Skip internal top-of-file status/epistemic blockquotes (article.html renders the clean masthead strip)
+        if trimmed.starts_with("> **Status:**")
+            || trimmed.starts_with("> **Mode Epistemik:**")
+            || trimmed.starts_with("> **Tanggal Pembuatan:**")
+            || trimmed.starts_with("> **Jalur Data:**")
+        {
+            continue;
+        }
+
         let mut l = line.to_string();
         for prefix in ["PH-", "RISK-", "EA-"] {
             while let Some(pos) = l.find(prefix) {
@@ -674,7 +731,12 @@ pub fn sanitize_public_editorial_markdown(raw_md: &str) -> String {
                 l.replace_range(pos..end, "");
             }
         }
-        cleaned_lines.push(l.replace("()", "").replace("( )", "").replace("``", ""));
+        cleaned_lines.push(
+            l.replace("()", "")
+                .replace("( )", "")
+                .replace("``", "")
+                .replace("  ", " "),
+        );
     }
     cleaned_lines.join("\n")
 }
