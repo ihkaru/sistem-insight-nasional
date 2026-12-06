@@ -1056,6 +1056,18 @@ impl CentralStore {
             return Ok(stats);
         }
 
+        // 0. Shift-left deterministic O(N) ingest-time forensic guard (sentinels, year-as-value,
+        //    % bounds, negative counts, .ddd locale bugs, convex-hull, child<=parent, & scale spread).
+        let guard_summary = crate::ingest_guard::apply_ingest_guards(&mut normalized_inputs);
+        if guard_summary.flagged_rows > 0 {
+            tracing::warn!(
+                inspected = guard_summary.inspected_rows,
+                flagged = guard_summary.flagged_rows,
+                flags = ?guard_summary.flags_by_type,
+                "shift-left ingest_guard flagged anomalies prior to bitemporal persistence"
+            );
+        }
+
         let mut dedup_order: Vec<String> = Vec::with_capacity(normalized_inputs.len());
         let mut dedup_map: HashMap<String, &ObservationInput> =
             HashMap::with_capacity(normalized_inputs.len());
@@ -2021,7 +2033,7 @@ impl CentralStore {
                )
                AND ($10::boolean = FALSE OR jsonb_array_length(COALESCE(o.attributes->'data_quality_flags', '[]'::jsonb)) = 0)
                AND ($11::text IS NULL OR COALESCE(o.attributes->'data_quality_flags', '[]'::jsonb) ? $11)
-               AND ($12::jsonb IS NULL OR COALESCE(o.attributes->'facets', '{}'::jsonb) @> $12::jsonb)
+               AND ($12::jsonb IS NULL OR ((o.attributes ? 'facets') AND (o.attributes -> 'facets') @> $12::jsonb))
              ORDER BY o.indicator_id ASC, o.time_period DESC, o.ref_area_code ASC, o.revision_no DESC
              LIMIT $9",
         )

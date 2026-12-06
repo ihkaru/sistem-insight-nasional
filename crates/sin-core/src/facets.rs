@@ -163,7 +163,7 @@ pub fn extract_canonical_facets(
         facets.insert("pdrb_approach".into(), Value::String(approach.into()));
     }
 
-    // 6. Measure type (growth_rate | distribution_share | per_capita | index | rate_pct | level)
+    // 6. Measure type (growth_rate | distribution_share | per_capita | average_or_intensity | index | rate_pct | level)
     let measure_type = if growth_basis.is_some()
         || name_low.starts_with("laju ")
         || name_low.starts_with("pertumbuhan ")
@@ -174,6 +174,10 @@ pub fn extract_canonical_facets(
     } else if name_low.contains("distribusi")
         || name_low.contains("struktur ")
         || name_low.contains("komposisi")
+        || name_low.contains("kontribusi")
+        || name_low.contains("pangsa")
+        || name_low.starts_with("persentase penduduk menurut")
+        || name_low.starts_with("persentase luas")
         || name_low.contains("proporsi")
     {
         "distribution_share"
@@ -186,10 +190,39 @@ pub fn extract_canonical_facets(
         || name_low.contains("nilai tukar petani")
     {
         "index"
+    } else if name_low.contains("rata-rata")
+        || name_low.contains("rata - rata")
+        || name_low.contains("rerata")
+        || name_low.contains("kepadatan")
+        || name_low.contains("produktivitas")
+        || name_low.contains("lama sekolah")
+        || name_low.contains("harapan hidup")
+        || name_low.starts_with("harga ")
+        || (name_low.contains(" harga ") && !name_low.contains("dasar harga"))
+        || name_low.starts_with("upah ")
+        || name_low.contains("kurs ")
+        || unit_low.contains("/pohon")
+        || unit_low.contains("/ha")
+        || unit_low.contains("/hektar")
+        || unit_low.contains("/km")
+        || unit_low.contains("/orang")
+        || unit_low.contains("/kapita")
+        || unit_low.contains("/hari")
+        || unit_low.contains("/bulan")
+    {
+        "average_or_intensity"
     } else if matches!(unit_low.as_str(), "persen" | "%")
         || name_low.starts_with("persentase ")
         || name_low.starts_with("tingkat ")
         || name_low.starts_with("cakupan ")
+        || name_low.contains("angka ketergantungan")
+        || name_low.contains("dependency ratio")
+        || name_low.contains("rasio ")
+        || name_low.starts_with("rasio ")
+        || name_low.contains("sex ratio")
+        || name_low.contains("angka partisipasi")
+        || name_low.contains("angka melek")
+        || name_low.contains("prevalensi")
     {
         "rate_pct"
     } else {
@@ -332,11 +365,25 @@ impl CentralStore {
         loop {
             let rows = sqlx::query(
                 "SELECT o.obs_id, o.indicator_id, COALESCE(i.name, o.indicator_name) AS name,
-                        o.time_period, COALESCE(o.unit, i.unit, '') AS unit, o.dimensions
+                        o.time_period, COALESCE(o.unit, i.unit, '') AS unit, o.dimensions,
+                        o.attributes->'facets' AS cur_facets
                  FROM observations o
                  LEFT JOIN indicators i ON i.indicator_id = o.indicator_id
                  WHERE o.is_current = TRUE
-                   AND NOT (COALESCE(o.attributes, '{}'::jsonb) ? 'facets')
+                   AND (
+                        NOT (COALESCE(o.attributes, '{}'::jsonb) ? 'facets')
+                        OR (
+                            COALESCE(o.attributes->'facets'->>'measure_type', '') = 'level'
+                            AND (
+                                COALESCE(i.name, o.indicator_name) ~* '(rata.?rata|rerata|kepadatan|produktivitas|lama sekolah|harapan hidup|^harga |upah |kurs |angka ketergantungan|dependency ratio|rasio|sex ratio|angka partisipasi|angka melek|prevalensi|kontribusi|pangsa)'
+                                OR COALESCE(o.unit, i.unit, '') ~* '/(pohon|ha|hektar|km|orang|kapita|hari|bulan)'
+                            )
+                        )
+                        OR (
+                            COALESCE(o.attributes->'facets'->>'measure_type', '') = 'rate_pct'
+                            AND COALESCE(i.name, o.indicator_name) ~* '^(persentase penduduk menurut|persentase luas)'
+                        )
+                   )
                  LIMIT 10000",
             )
             .fetch_all(pool)
@@ -355,9 +402,16 @@ impl CentralStore {
                 let period: String = r.try_get("time_period")?;
                 let unit: String = r.try_get("unit")?;
                 let dims: Value = r.try_get("dimensions")?;
-                let f = extract_canonical_facets(&ind_id, &name, &period, &unit, &dims);
+                let cur_facets: Option<Value> = r.try_get("cur_facets")?;
+                let f = Value::Object(extract_canonical_facets(&ind_id, &name, &period, &unit, &dims));
+                if cur_facets.as_ref() == Some(&f) {
+                    continue;
+                }
                 ids.push(oid);
-                facets_json.push(Value::Object(f));
+                facets_json.push(f);
+            }
+            if ids.is_empty() {
+                break;
             }
 
             let res = sqlx::query(
@@ -451,5 +505,33 @@ mod tests {
         assert_eq!(f5["sex"], "P");
         assert_eq!(f5["methodology_series"], "LF_SP2020");
         assert_eq!(f5["measure_type"], "index");
+
+        // Non-additive ratios, averages/intensities, & regional distribution shares must never misclassify as additive `level`
+        let f6 = extract_canonical_facets(
+            "bps.6104.v238",
+            "Angka Ketergantungan Menurut Jenis Kelamin",
+            "2024",
+            "Persen",
+            &json!({"turvar_label": "Laki-laki"}),
+        );
+        assert_eq!(f6["measure_type"], "rate_pct");
+
+        let f7 = extract_canonical_facets(
+            "bps.6104.v260",
+            "Rata-rata Produksi Buah-buahan",
+            "2017",
+            "Kuintal/Pohon",
+            &json!({}),
+        );
+        assert_eq!(f7["measure_type"], "average_or_intensity");
+
+        let f8 = extract_canonical_facets(
+            "bps.6100.v99",
+            "Persentase Penduduk Menurut Kabupaten/Kota",
+            "2024",
+            "Persen",
+            &json!({}),
+        );
+        assert_eq!(f8["measure_type"], "distribution_share");
     }
 }

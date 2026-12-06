@@ -3,9 +3,11 @@ pub mod db_health;
 pub mod diversity;
 pub mod doctor;
 pub mod error;
+pub mod eurostat_forensics;
 pub mod facets;
 pub mod forensics;
 pub mod ingest;
+pub mod ingest_guard;
 pub mod kalbar_ckan;
 pub mod models;
 pub mod roadmap;
@@ -35,7 +37,12 @@ pub use error::{
     EXIT_DRIFT_OR_NOT_FOUND, EXIT_EXTERNAL_OR_IO, EXIT_OK, EXIT_POLICY_OR_GATE_BLOCKED,
     EXIT_USAGE_OR_VALIDATION, SinError, SinResult,
 };
+pub use eurostat_forensics::{EurostatForensicsSnapshot, compute_hb_outlier_indices};
 pub use facets::extract_canonical_facets;
+pub use ingest_guard::{
+    IngestGuardSummary, apply_ingest_guards, area_tier, is_sentinel_magic_value,
+    is_year_as_value_leak, parent_area_code,
+};
 pub use forensics::{
     AnomalySample, AnomalyTriageReport, AnomalyTriageRow, ComprehensiveForensicsSnapshot,
     FlagCountRow, classify_semantic_concept, is_bounded_share_percentage_metric,

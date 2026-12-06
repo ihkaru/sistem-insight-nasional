@@ -573,6 +573,7 @@ impl CentralStore {
             bps_vervar_groups,
             forensics,
             comp_forensics,
+            eurostat,
         ) = tokio::try_join!(
             self.db_health_report(),
             self.db_sanity_check(),
@@ -583,9 +584,10 @@ impl CentralStore {
             bps_geo_axis_fut,
             self.scan_statistical_forensics(),
             self.scan_comprehensive_forensics(),
+            self.scan_eurostat_forensics(),
         )?;
 
-        let mut checks = Vec::with_capacity(25);
+        let mut checks = Vec::with_capacity(29);
         let mut remediation = Vec::new();
 
         // DOC-01: Schema health (17 tables + 7 indexes)
@@ -1276,6 +1278,140 @@ impl CentralStore {
             auto_fixable: !doc25_ok,
         });
 
+        // DOC-26: Eurostat Level 4 Hierarchical Multi-Level Coherence (Convex-Hull + Child <= Parent)
+        let doc26_ok = eurostat.unflagged_convex_hull_rows == 0
+            && eurostat.unflagged_child_gt_parent_rows == 0;
+        checks.push(DoctorCheckItem {
+            check_id: "DOC-26".into(),
+            pillar: "hierarchical_multilevel_coherence".into(),
+            severity: "warning".into(),
+            passed: doc26_ok,
+            title: "Koherensi hierarki multi-level (convex-hull induk pada rasio/indeks & batas anak <= induk kecamatan->kab->prov)".into(),
+            detail: format!(
+                "convex_hull_pelanggaran={}/{} (unflagged={}), anak_gt_induk={}/{} (unflagged={})",
+                eurostat.convex_hull_violation_rows,
+                eurostat.convex_hull_checked_slices,
+                eurostat.unflagged_convex_hull_rows,
+                eurostat.child_gt_parent_rows,
+                eurostat.child_gt_parent_checked_pairs,
+                eurostat.unflagged_child_gt_parent_rows
+            ),
+            evidence: json!({
+                "convex_hull_checked_slices": eurostat.convex_hull_checked_slices,
+                "convex_hull_violation_rows": eurostat.convex_hull_violation_rows,
+                "unflagged_convex_hull_rows": eurostat.unflagged_convex_hull_rows,
+                "child_gt_parent_checked_pairs": eurostat.child_gt_parent_checked_pairs,
+                "child_gt_parent_rows": eurostat.child_gt_parent_rows,
+                "unflagged_child_gt_parent_rows": eurostat.unflagged_child_gt_parent_rows,
+                "samples": eurostat.hierarchical_samples,
+            }),
+            auto_fixable: !doc26_ok,
+        });
+
+        // DOC-27: Eurostat Level 2-3 / IMF DQAF Temporal Benchmarking & Mathematical Identities
+        let doc27_ok = eurostat.unflagged_quarterly_annual_rows == 0
+            && eurostat.unflagged_implied_yoy_rows == 0
+            && eurostat.unflagged_gender_additivity_rows == 0;
+        checks.push(DoctorCheckItem {
+            check_id: "DOC-27".into(),
+            pillar: "temporal_math_identities".into(),
+            severity: "warning".into(),
+            passed: doc27_ok,
+            title: "Benchmarking temporal & identitas matematis (sum Q1..Q4=Tahunan, implied vs published YoY, & L+P=Total)".into(),
+            detail: format!(
+                "q_vs_annual={}/{} (unflagged={}), revision_asymmetry_yoy={}/{} (unflagged={}), gender_additivity={}/{} (unflagged={})",
+                eurostat.quarterly_annual_mismatch_rows,
+                eurostat.quarterly_annual_checked_pairs,
+                eurostat.unflagged_quarterly_annual_rows,
+                eurostat.implied_yoy_asymmetry_rows,
+                eurostat.implied_yoy_checked_pairs,
+                eurostat.unflagged_implied_yoy_rows,
+                eurostat.gender_additivity_mismatch_rows,
+                eurostat.gender_additivity_checked_pairs,
+                eurostat.unflagged_gender_additivity_rows
+            ),
+            evidence: json!({
+                "quarterly_annual_checked_pairs": eurostat.quarterly_annual_checked_pairs,
+                "quarterly_annual_mismatch_rows": eurostat.quarterly_annual_mismatch_rows,
+                "unflagged_quarterly_annual_rows": eurostat.unflagged_quarterly_annual_rows,
+                "implied_yoy_checked_pairs": eurostat.implied_yoy_checked_pairs,
+                "implied_yoy_asymmetry_rows": eurostat.implied_yoy_asymmetry_rows,
+                "unflagged_implied_yoy_rows": eurostat.unflagged_implied_yoy_rows,
+                "gender_additivity_checked_pairs": eurostat.gender_additivity_checked_pairs,
+                "gender_additivity_mismatch_rows": eurostat.gender_additivity_mismatch_rows,
+                "unflagged_gender_additivity_rows": eurostat.unflagged_gender_additivity_rows,
+                "samples": eurostat.temporal_math_samples,
+            }),
+            auto_fixable: !doc27_ok,
+        });
+
+        // DOC-28: Panel Balance & Silent API Pagination Truncation Forensics
+        let doc28_ok = eurostat.unflagged_panel_attrition_rows == 0;
+        checks.push(DoctorCheckItem {
+            check_id: "DOC-28".into(),
+            pillar: "panel_balance_truncation".into(),
+            severity: "warning".into(),
+            passed: doc28_ok,
+            title: "Keseimbangan panel lintas-wilayah (panel attrition periode terbaru & deteksi batas paginasi API)".into(),
+            detail: format!(
+                "panel_attrition={} ind/{} baris (dari {} ind multi-wilayah, unflagged={}), suspek_paginasi_api={} ind",
+                eurostat.panel_attrition_indicators,
+                eurostat.panel_attrition_rows,
+                eurostat.multi_geo_indicators_checked,
+                eurostat.unflagged_panel_attrition_rows,
+                eurostat.pagination_cap_suspect_indicators
+            ),
+            evidence: json!({
+                "multi_geo_indicators_checked": eurostat.multi_geo_indicators_checked,
+                "panel_attrition_indicators": eurostat.panel_attrition_indicators,
+                "panel_attrition_rows": eurostat.panel_attrition_rows,
+                "unflagged_panel_attrition_rows": eurostat.unflagged_panel_attrition_rows,
+                "pagination_cap_suspect_indicators": eurostat.pagination_cap_suspect_indicators,
+                "samples": eurostat.panel_samples,
+            }),
+            auto_fixable: !doc28_ok,
+        });
+
+        // DOC-29: Distributional Forensics (Sentinels, Year-as-Value, Hidiroglou-Berthelot, Same-Tier Scale Spread)
+        let doc29_ok = eurostat.unflagged_sentinel_rows == 0
+            && eurostat.unflagged_year_as_value_rows == 0
+            && eurostat.unflagged_hb_outlier_rows == 0
+            && eurostat.unflagged_scale_spread_rows == 0;
+        checks.push(DoctorCheckItem {
+            check_id: "DOC-29".into(),
+            pillar: "distributional_forensics".into(),
+            severity: "warning".into(),
+            passed: doc29_ok,
+            title: "Forensik distribusi & rasio (sentinel, year-as-value, Hidiroglou-Berthelot, & rentang skala >=10.000x per level)".into(),
+            detail: format!(
+                "sentinel={} (unflagged={}), year_as_value={} (unflagged={}), hb_outlier={}/{} grup (unflagged={}), scale_spread={} ind/{} baris (unflagged={})",
+                eurostat.sentinel_magic_rows,
+                eurostat.unflagged_sentinel_rows,
+                eurostat.year_as_value_rows,
+                eurostat.unflagged_year_as_value_rows,
+                eurostat.hb_outlier_rows,
+                eurostat.hb_checked_groups,
+                eurostat.unflagged_hb_outlier_rows,
+                eurostat.scale_spread_indicators,
+                eurostat.scale_spread_rows,
+                eurostat.unflagged_scale_spread_rows
+            ),
+            evidence: json!({
+                "sentinel_magic_rows": eurostat.sentinel_magic_rows,
+                "unflagged_sentinel_rows": eurostat.unflagged_sentinel_rows,
+                "year_as_value_rows": eurostat.year_as_value_rows,
+                "unflagged_year_as_value_rows": eurostat.unflagged_year_as_value_rows,
+                "hb_checked_groups": eurostat.hb_checked_groups,
+                "hb_outlier_rows": eurostat.hb_outlier_rows,
+                "unflagged_hb_outlier_rows": eurostat.unflagged_hb_outlier_rows,
+                "scale_spread_indicators": eurostat.scale_spread_indicators,
+                "scale_spread_rows": eurostat.scale_spread_rows,
+                "unflagged_scale_spread_rows": eurostat.unflagged_scale_spread_rows,
+                "samples": eurostat.distributional_samples,
+            }),
+            auto_fixable: !doc29_ok,
+        });
+
         let has_auto_fixable = checks.iter().any(|c| !c.passed && c.auto_fixable);
         if has_auto_fixable {
             remediation.push(
@@ -1511,6 +1647,15 @@ impl CentralStore {
             action_id: "FIX-FLAG-02".into(),
             description: "Sematkan tag forensik komprehensif lintas-sumber, outlier MAD temporal/wilayah, salah-parse titik ribuan, persen >100, distribusi!=100%, jatuh-nol, & aditivitas rollup (DOC-21..DOC-24)".into(),
             rows_affected: comp_flags_attached,
+            status: "applied".into(),
+        });
+
+        // FIX-FLAG-03: Attach Eurostat ESS Level 2-4, IMF DQAF, & Distributional Forensics flags (DOC-26..DOC-29)
+        let eurostat_flags_attached = self.flag_eurostat_forensics().await?;
+        actions.push(DoctorFixAction {
+            action_id: "FIX-FLAG-03".into(),
+            description: "Sematkan tag forensik Eurostat Level 2-4 & IMF DQAF (convex-hull induk, anak>induk kec->kab, revision asymmetry YoY, panel attrition, sentinel, year-as-value, Hidiroglou-Berthelot, & rentang skala per level)".into(),
+            rows_affected: eurostat_flags_attached,
             status: "applied".into(),
         });
 

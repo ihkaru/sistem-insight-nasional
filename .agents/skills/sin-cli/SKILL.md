@@ -129,7 +129,7 @@ sin db health
 sin db sanity --strict --json
 sin db tables --limit 3
 
-# Audit deterministik 20-poin Agent-Readiness + Forensik Statistik (`DOC-01..DOC-20`) & auto-fix idempoten
+# Audit deterministik 29-poin Agent-Readiness + Forensik Eurostat Level 0-4 & IMF DQAF (`DOC-01..DOC-29`) + Shift-Left Ingest Guard & auto-fix idempoten
 sin doctor --strict --json
 sin doctor --fix --strict --json
 ```
