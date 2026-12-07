@@ -1132,6 +1132,23 @@ mod tests {
         assert!(!report.indeks_desa_2025_kalbar.is_empty());
         assert!(!report.roadmap_gaps.is_empty());
 
+        for meter in &report.meters {
+            for metric in &meter.metrics {
+                assert!(
+                    !metric.source_label.trim().is_empty(),
+                    "welfare metric {} must declare non-empty source_label",
+                    metric.label
+                );
+            }
+        }
+        for gap in &report.roadmap_gaps {
+            assert!(
+                !gap.source_plan.trim().is_empty(),
+                "welfare gap {} must declare non-empty source_plan",
+                gap.id
+            );
+        }
+
         let json = serde_json::to_string(&report).expect("serialize welfare report");
         assert!(!json.contains("PH-012"));
         assert!(!json.contains("bps.6104"));

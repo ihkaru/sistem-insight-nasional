@@ -12,13 +12,14 @@
     title: string;
     subtitle: string;
     scope: string;
+    source: string;
     unit?: string;
     labels: string[];
     series: LineSeries[];
     decimals?: number;
   }
 
-  let { title, subtitle, scope, unit = "", labels, series, decimals = 2 }: Props = $props();
+  let { title, subtitle, scope, source, unit = "", labels, series, decimals = 2 }: Props = $props();
 
   const W = 520;
   const H = 210;
@@ -82,14 +83,14 @@
   ]);
 </script>
 
-<article class="welfare-chart-card">
-  <div class="welfare-chart-head">
+<figure class="welfare-chart-card">
+  <figcaption class="welfare-chart-head">
     <div>
       <h3 style="margin: 0; font-size: 0.98rem">{title}</h3>
       <p style="margin: 0.2rem 0 0; font-size: 0.79rem; color: var(--ink-muted)">{subtitle}</p>
     </div>
     <Badge tone={scope.includes("Provinsi") ? "warn" : "neutral"}>{scope}</Badge>
-  </div>
+  </figcaption>
 
   <div class="welfare-chart-legend">
     {#each series as s (s.name)}
@@ -138,4 +139,8 @@
       {/each}
     {/each}
   </svg>
-</article>
+
+  <footer class="data-source-footer">
+    <strong>Sumber:</strong> {source}
+  </footer>
+</figure>

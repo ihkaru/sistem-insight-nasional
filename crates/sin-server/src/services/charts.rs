@@ -919,5 +919,27 @@ mod tests {
         let bpkad = build_charts_for_slug(&root, "pilot-lokus-emas-bpkad");
         assert_eq!(bpkad.len(), 2);
         assert!(bpkad[0].svg_html.contains("<svg"));
+
+        for chart_id in [
+            "pdrb-kalbar",
+            "pdrb-sektoral",
+            "tpt-tren",
+            "kemiskinan-tren",
+            "desa-cantik",
+            "djpk-apbd",
+        ] {
+            let chart = build_chart_by_id(&root, chart_id).expect("chart builds");
+            assert!(
+                chart.source_citation.trim().starts_with("Sumber:"),
+                "chart {} must start source_citation with 'Sumber:', got {:?}",
+                chart_id,
+                chart.source_citation
+            );
+            assert!(
+                chart.source_citation.trim().len() >= 15,
+                "chart {} source_citation too short",
+                chart_id
+            );
+        }
     }
 }

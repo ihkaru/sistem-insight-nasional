@@ -83,6 +83,7 @@
       title="1. Divergensi Pertumbuhan PDRB vs Belanja Warga (PK-RT)"
       subtitle="Laju tahunan 2020–2025 (%). Jarak makin lebar pada 2025 (+8,24% vs +4,84%)."
       scope="Kab. Mempawah"
+      source="BPS Kab. Mempawah — WebAPI Tabel 2418 & PDRB Pengeluaran ADHK 2010 (2020–2025)"
       unit="%"
       labels={enclaveYears}
       series={[
@@ -95,6 +96,7 @@
       title="2. Sinyal Terkini 2026 Q1–Q3: PDRB vs PK-RT & Porsi Konsumsi"
       subtitle="Data baru BPS 2026 Q1–Q3: saat PDRB >7,6%, porsi PK-RT turun ke 52,74%."
       scope="Kab. Mempawah · 2026"
+      source="BPS Kab. Mempawah — WebAPI PDRB Pengeluaran Triwulanan Seri 2010 (Q1–Q3 2026)"
       unit="%"
       labels={q26Labels}
       series={[
@@ -107,6 +109,7 @@
       title="3. Penyusutan Porsi Belanja Warga vs Lonjakan Investasi (PMTB)"
       subtitle="Distribusi PDRB pengeluaran 2020–2025 (%): porsi PK-RT menyusut 58,96% ke 53,73%."
       scope="Kab. Mempawah"
+      source="BPS Kab. Mempawah — WebAPI Distribusi PDRB Menurut Pengeluaran ADHB (2020–2025)"
       unit="%"
       labels={enclaveYears}
       series={[
@@ -119,6 +122,7 @@
       title="4. Daya Beli Riil per Kapita (2020–2026)"
       subtitle="Pengeluaran riil per kapita disesuaikan (juta Rp/tahun, naik dari Rp7,80 jt ke Rp9,90 jt)."
       scope="Kab. Mempawah"
+      source="BPS Kab. Mempawah — WebAPI Tabel Pengeluaran Riil per Kapita Disesuaikan IPM (2020–2026)"
       unit=" jt"
       labels={walletYears}
       series={[
@@ -134,6 +138,7 @@
       title="5. Kemiskinan (P0) & Pengangguran Terbuka (TPT), 2020–2026"
       subtitle="Persentase penduduk miskin turun ke 4,01% dan TPT ke 4,30% (perlu dikawal kualitas kerja)."
       scope="Kab. Mempawah"
+      source="BPS Kab. Mempawah — Susenas (Kemiskinan P0) & Sakernas (TPT) 2020–2026"
       unit="%"
       labels={povertyYears}
       series={[
@@ -146,6 +151,7 @@
       title="6. Kedalaman (P1) & Garis Kemiskinan (Ribu Rp/bln)"
       subtitle="P1 membaik ke 0,36 (2026) sementara Garis Kemiskinan naik menjadi Rp522 rb/kap/bln."
       scope="Kab. Mempawah"
+      source="BPS Kab. Mempawah — Susenas Makro Indeks Kedalaman (P1) & Keparahan Kemiskinan (P2) 2020–2026"
       decimals={2}
       labels={povertyYears}
       series={[
@@ -158,6 +164,7 @@
       title="7. Struktur Pekerja Formal vs Informal (Sakernas 2023)"
       subtitle="Warna terakota = Formal (44,43% / 66.332 org); warna teal = Informal (55,57% / 82.963 org)."
       scope="Kab. Mempawah"
+      source="BPS Kab. Mempawah — Sakernas Agustus 2023 (Status Pekerjaan Utama)"
       items={report.employment_breakdown}
     />
 
@@ -165,6 +172,7 @@
       title="8. Posisi UMK 2025 Mempawah terhadap 14 Kab/Kota Kalbar"
       subtitle="UMK Mempawah Rp2,88 jt setara UMP Kalbar (sorotan terakota) — di bawah koridor industri lain."
       scope="Pembanding Kalbar (Prov. 61)"
+      source="Disnakertrans Prov. Kalbar / BPS Kalbar WebAPI 6100 — Penetapan UMK Kab/Kota 2025"
       items={umkTopBars}
     />
 
@@ -172,6 +180,7 @@
       title="9. Peringkat Desa Mandiri Indeks Desa 2025 se-Kalbar"
       subtitle="Mempawah #2 se-Kalbar (53/60 desa = 88,33% Mandiri, 5 Maju, 2 Berkembang, 0 Tertinggal)."
       scope="Pembanding Kalbar (Prov. 61)"
+      source="Portal Indeks Desa Kemendesa PDTT & BPS Prov. Kalbar WebAPI 6100 (Rekap 2025)"
       items={id25KalbarBars}
       maxOverride={100}
     />
@@ -180,6 +189,7 @@
       title="10. Kesenjangan IDM 60 Desa per Kecamatan Mempawah (2023)"
       subtitle="Baseline sebelum 6 dimensi: Sadaniang (0,6710) tertinggal 0,2441 poin dari Jongkat (0,9151)."
       scope="Kecamatan / Desa Mempawah"
+      source="Kemendesa PDTT — Indeks Desa Membangun (IDM) 2023 · 60 Desa Kab. Mempawah"
       items={idmBars}
       maxOverride={1}
     />
@@ -188,6 +198,7 @@
       title="11. Struktur UMKM Mempawah Menurut KBLI 2020 (SIDT)"
       subtitle="Didominasi Perdagangan (6.932), Makan-Minum (3.172), & Industri Pengolahan (2.634)."
       scope="Kab. Mempawah · 2024"
+      source="KemenkopUKM (SIDT) & Diskoperindag Kab. Mempawah — KBLI 2020 (2024)"
       items={report.umkm_sectors}
     />
 
@@ -195,6 +206,7 @@
       title="12. Debitur Pembiayaan Mikro KUR & UMi Mempawah (2023–2025)"
       subtitle={`Penyaluran KUR 2023 Rp${report.financing_summary.kur_2023_miliar_rp.toFixed(2).replace(".", ",")} M; debitur UMi tumbuh ke 3.554 pada 2025.`}
       scope="Kab. Mempawah · 2023–2025"
+      source="Ditjen Perbendaharaan (DJPb) Kemenkeu — SIKP Penyaluran KUR & UMi Mempawah 2023–2025"
       items={financingBars}
     />
 
@@ -202,6 +214,7 @@
       title="13. Inklusi Keuangan: Pertumbuhan Agen Laku Pandai (2022–2025)"
       subtitle="Jumlah agen formal (individu + badan hukum) naik +44,0% dari 1.981 (2022) menjadi 2.853 (2025)."
       scope="Kab. Mempawah"
+      source="Otoritas Jasa Keuangan (OJK) / BPS Kab. Mempawah — Agen Laku Pandai (2022–2025)"
       decimals={0}
       labels={lakuYears}
       series={[
@@ -213,6 +226,7 @@
       title="14. Rem Pengaman: IKLH (Poin) & Produksi Beras KSA (Ribu Ton)"
       subtitle="Sinyal waspada: IKLH melandai ke 67,30 (2025) & produksi beras turun -39,6% sejak 2024."
       scope="Kab. Mempawah · Guardrail"
+      source="KLHK / DLH (IKLH) & BPS Kerangka Sampel Area (KSA Produksi Beras) Mempawah"
       decimals={1}
       labels={guardYears}
       series={[

@@ -29,7 +29,19 @@ sys.path.insert(0, str(SCRIPTS_DIR))
 from lib.portability_and_calm import LEAK_PATTERNS, SECRET_PATTERNS, TEXT_EXTS
 
 MAX_FILE_BYTES = 25 * 1024 * 1024  # 25 MB hard cap per staged file
-GOVERNANCE_PREFIXES = ("GEMINI.md", "AGENTS.md", "README.md", "package.json", "docs/", ".agents/", ".claude/", ".github/", ".githooks/")
+GOVERNANCE_PREFIXES = (
+    "GEMINI.md",
+    "AGENTS.md",
+    "README.md",
+    "package.json",
+    "docs/",
+    ".agents/",
+    ".claude/",
+    ".github/",
+    ".githooks/",
+    "crates/sin-server/resources/",
+    "crates/sin-server/src/services/charts.rs",
+)
 SRC_PREFIX = "src/"
 DOSSIER_PREFIXES = (
     "docs/references/03-kabupaten-kota/61.02-mempawah/dosier-indikator/",

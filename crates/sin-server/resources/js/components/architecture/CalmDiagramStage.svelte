@@ -123,6 +123,9 @@
         style={`width: ${zoomPct}%; max-width: none; min-width: 100%;`}
       />
     </div>
+    <footer class="data-source-footer" style="margin-top: 0.7rem">
+      <strong>Sumber Model SSoT:</strong> <code>{model.source_json_path}</code> · Dirender resmi via FINOS CALM Docify SVG
+    </footer>
   {:else}
     <p style="margin: 0.5rem 0 0; color: var(--ink-muted)">
       Diagram SVG belum tersedia untuk lapisan ini. Jalankan <code>bun run calm:docify:all</code>.

@@ -17,7 +17,8 @@
     "calendar:build": "Pembangkit kalender.md dari kalender-tenggat.json, hasilnya diperiksa guard calendar-integrity.",
     "calendar:check": "Varian cek-saja dari calendar:build.",
     "check:governance": "Menjalankan seluruh bagian drift.",
-    "check:all": "calm:validate:all ditambah check:vsa, check:ui-size, dan check:governance.",
+    "check:attribution": "Runner mandiri untuk bagian `attribution` pada check_repo_drift.py.",
+    "check:all": "calm:validate:all ditambah check:vsa, check:ui-size, check:attribution, dan check:governance.",
     "skills:sync": "Perbaikan untuk guard skill-mirror-sync.",
     "guards:docs": "Pembangkit tabel guard di dokumen kebijakan, hasilnya diperiksa guard-registry.",
     "prepare": "Memasang hooksPath git.",
@@ -280,6 +281,17 @@
       "rationale": "Memaksa komponen UI dipecah kecil, rapi, dapat dipakai ulang, serta cepat diaudit manusia & agen sebelum commit.",
       "conditional": "crates/sin-server/resources/, public/, atau check-ui-file-limits.ts staged",
       "typical_ms": 80
+    },
+    {
+      "id": "data-source-attribution",
+      "what": "Setiap grafik SVG/bar, tabel data UI/Markdown, & diagram CALM wajib menyertakan atribusi sumber eksplisit (`source: string` non-opsional)",
+      "tier": "pre-commit",
+      "command": "drift:attribution",
+      "network": false,
+      "clock": false,
+      "rationale": "Mencegah grafik atau tabel tanpa sumber data lolos ke publik (standar ONS/GOV.UK & make illegal states unrepresentable). Pemakai: Pimpinan Daerah, DPRD, BPS & Walidata Diskominfo (2026-12-07).",
+      "conditional": "docs, .agents, .claude, architecture, crates/sin-server/resources/, atau charts.rs staged",
+      "typical_ms": 60
     }
   ]
 }

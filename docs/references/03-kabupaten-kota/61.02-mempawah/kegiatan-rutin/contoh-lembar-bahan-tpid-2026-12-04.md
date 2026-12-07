@@ -25,6 +25,8 @@ Dibuat otomatis dari data publik SP2KP (`pasar_id=517`, 14 hari terakhir). **Bel
 | Gula Pasir Curah | Rp 18.500/kg (2026-12-04) | 0,0% | 0,0% | HAP Rp 17.500 (terarsip) | di atas acuan (+Rp 1.000) | - |
 | Gula Pasir Kemasan | Rp 19.500/kg (2026-12-04) | 0,0% | 0,0% | HAP Rp 17.500 (terarsip) | di atas acuan (+Rp 2.000) | - |
 
+*Sumber: Panel Harga Pangan SP2KP Kemendag (Pasar Sebukit Rama, `pasar_id=517`, per 2026-12-04) vs Acuan HAP/HET.*
+
 ## Seluruh Varian
 
 | Komoditas | Harga terakhir | Harian | 7 hari | Acuan | Status | Wajib penjelasan |
@@ -74,6 +76,8 @@ Dibuat otomatis dari data publik SP2KP (`pasar_id=517`, 14 hari terakhir). **Bel
 | Tempe Bungkus | Rp 20.000/kg (2026-12-04) | 0,0% | 0,0% | - | tanpa acuan | - |
 | Tepung Terigu | Rp 13.000/kg (2026-12-04) | 0,0% | 0,0% | - | tanpa acuan | - |
 | Udang Basah | Rp 55.000/kg (2026-12-04) | 0,0% | 0,0% | - | tanpa acuan | - |
+
+*Sumber: Panel Harga Pangan SP2KP Kemendag (Pasar Sebukit Rama, `pasar_id=517`, seri 14 hari s.d. 2026-12-04).*
 
 ## Acuan yang Dipakai
 

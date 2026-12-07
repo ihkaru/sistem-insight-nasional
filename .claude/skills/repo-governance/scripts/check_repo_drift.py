@@ -11,6 +11,7 @@ from pathlib import Path
 SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPT_DIR))
 
+from lib.attribution_audit import audit_attribution
 from lib.calendar_audit import audit_calendar
 from lib.calm_diagram_safety import audit_calm_diagram_safety
 from lib.evidence_audit import audit_evidence_files
@@ -48,6 +49,7 @@ def run_all_checks(root: Path, with_calm: bool = False, check_anchors: bool = Tr
         "evidence": audit_evidence_files(root),
         "guard_registry": audit_guard_registry(root),
         "skill_mirror": audit_skill_mirror(root, validate_spec=True),
+        "attribution": audit_attribution(root),
     }
     errors: list[str] = []
     warnings: list[str] = []
@@ -100,6 +102,11 @@ def main() -> int:
         print(f"- Derived facts: {report['sections']['facts'].get('assertions_checked', 0)} numeric claims checked")
         print(f"- Evidence data: {report['sections']['evidence']['entries_checked']} entries quote archived text")
         print(f"- Guard registry: {report['sections']['guard_registry']['guards_checked']} guards classified")
+        att = report["sections"]["attribution"]
+        print(
+            f"- Attribution: {att['callsites_checked']} visual callsites, "
+            f"{att['rust_charts_checked']} Rust charts, {att['markdown_tables_checked']} editorial tables verified"
+        )
         print(f"- Summary: {report['error_count']} error(s), {report['warning_count']} warning(s)")
         for err in report["errors"]:
             print(f"  ERROR: {err}")

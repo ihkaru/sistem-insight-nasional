@@ -4,6 +4,7 @@
   import Compass from "lucide-svelte/icons/compass";
   import ArrowUpRight from "lucide-svelte/icons/arrow-up-right";
   import Badge from "@/components/ui/Badge.svelte";
+  import DataTableFigure from "@/components/ui/DataTableFigure.svelte";
   import type { WelfareMethodTrap, WelfareRoadmapGap } from "@/lib/welfare-types";
 
   interface Props {
@@ -36,29 +37,29 @@
   </div>
 </section>
 
-<section class="welfare-panel" style="margin-top: 1rem" aria-label="Daftar Celah Data dan Peta Jalan">
-  <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap">
-    <div style="display: flex; align-items: center; gap: 0.45rem">
+<div style="margin-top: 1rem">
+  <DataTableFigure
+    title="Celah Indikator yang Belum Tersedia (Masuk Peta Jalan)"
+    subtitle="Portal tidak mengarang angka untuk indikator yang belum dirilis di hulu. Setiap celah di bawah ini dijadwalkan dalam rencana integrasi resmi."
+    caption="Daftar celah indikator kesejahteraan mikro beserta status ketersediaan dan rencana sumber pengisian"
+    source="Audit Ketersediaan Database PostgreSQL, Katalog WebAPI BPS 6104/6100, Kemendesa PDTT, SP2KP Kemendag, & Peta Jalan Sistem Insight Nasional"
+  >
+    {#snippet icon()}
       <Compass size={18} />
-      <h2 style="margin: 0; font-size: 1.08rem">Celah Indikator yang Belum Tersedia (Masuk Peta Jalan)</h2>
-    </div>
-    <Link href="/peta-jalan" class="btn btn-quiet btn-compact">
-      <span>Buka Peta Jalan Lengkap</span>
-      <ArrowUpRight size={14} />
-    </Link>
-  </div>
-  <p style="margin: 0.35rem 0 0.65rem; font-size: 0.83rem; color: var(--ink-muted)">
-    Portal tidak mengarang angka untuk indikator yang belum dirilis di hulu. Setiap celah di bawah ini dijadwalkan dalam rencana integrasi resmi.
-  </p>
-
-  <table class="welfare-table">
+    {/snippet}
+    {#snippet headerAction()}
+      <Link href="/peta-jalan" class="btn btn-quiet btn-compact">
+        <span>Buka Peta Jalan Lengkap</span>
+        <ArrowUpRight size={14} />
+      </Link>
+    {/snippet}
     <thead>
       <tr>
-        <th>Meteran</th>
-        <th>Indikator / Kebutuhan Data</th>
-        <th>Status Saat Ini</th>
-        <th>Target Jadwal</th>
-        <th>Jalur Pengisian</th>
+        <th scope="col">Meteran</th>
+        <th scope="col">Indikator / Kebutuhan Data</th>
+        <th scope="col">Status Saat Ini</th>
+        <th scope="col">Target Jadwal</th>
+        <th scope="col">Jalur Pengisian</th>
       </tr>
     </thead>
     <tbody>
@@ -72,5 +73,5 @@
         </tr>
       {/each}
     </tbody>
-  </table>
-</section>
+  </DataTableFigure>
+</div>

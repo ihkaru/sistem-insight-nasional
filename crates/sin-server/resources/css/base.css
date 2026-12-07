@@ -178,6 +178,18 @@ code, pre, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-
 .empty-state { padding: 2rem 1.25rem; text-align: center; background: var(--bg-sheet); border: 1px dashed var(--border-strong); border-radius: var(--radius-md); color: var(--ink-secondary); margin-bottom: 1.75rem; }
 .site-footer { border-top: 1px solid var(--border-rule); padding: 1.5rem 1.25rem; font-size: 0.84rem; color: var(--ink-secondary); }
 .site-footer-inner { max-width: var(--max-page); margin: 0 auto; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.data-table-figure { margin: 0; display: flex; flex-direction: column; gap: 0.45rem; }
+.data-table-figure .table-wrap { margin: 0.4rem 0 0; }
+.data-table-figure .welfare-table { margin-top: 0; }
+.welfare-chart-card { margin: 0; }
+.data-source-footer {
+  margin-top: auto;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--border-rule);
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
 
 @media (max-width: 880px) {
   .role-grid { grid-template-columns: 1fr; }

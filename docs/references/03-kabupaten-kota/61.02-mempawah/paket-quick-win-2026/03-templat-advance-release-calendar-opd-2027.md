@@ -24,6 +24,8 @@
 | 4 | *[Contoh DPMPTSP-UKM]* Realisasi Investasi PMA/PMDN Kabupaten Mempawah | `[Isi kode]` | Tahun 2026 & Semester I 2027 | 28 Feb 2027 & 31 Agu 2027 | `[YYYY-MM-DD]` | `[Tepat / Terlambat X hari]` | `—` |
 | 5 | `[Tambahkan dataset prioritas OPD lainnya]` | `[Isi kode]` | `[Periode]` | `[YYYY-MM-DD]` | `[YYYY-MM-DD]` | `[Tepat / Terlambat]` | `[Keterangan]` |
 
+*Sumber / Rujukan: Templat Jadwal Rilis (ARC 2027) Portal Bank Oneda Kabupaten Mempawah, SIPD e-Walidata, & ROMANTIK v3 BPS.*
+
 ---
 
 ## Prosedur Pemantauan Singkat (Walidata & Pembina Data)

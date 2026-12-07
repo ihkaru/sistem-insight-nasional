@@ -6,26 +6,27 @@
     title: string;
     subtitle: string;
     scope: string;
+    source: string;
     items: NamedMetricBar[];
     accentColor?: string;
     maxOverride?: number;
   }
 
-  let { title, subtitle, scope, items, accentColor = "var(--brand-teal)", maxOverride }: Props = $props();
+  let { title, subtitle, scope, source, items, accentColor = "var(--brand-teal)", maxOverride }: Props = $props();
 
   const maxVal = $derived(
     maxOverride ?? Math.max(1, ...items.map((x) => Math.abs(x.value)))
   );
 </script>
 
-<article class="welfare-chart-card">
-  <div class="welfare-chart-head">
+<figure class="welfare-chart-card">
+  <figcaption class="welfare-chart-head">
     <div>
       <h3 style="margin: 0; font-size: 0.98rem">{title}</h3>
       <p style="margin: 0.2rem 0 0; font-size: 0.79rem; color: var(--ink-muted)">{subtitle}</p>
     </div>
     <Badge tone={scope.includes("Kalbar") || scope.includes("Provinsi") ? "warn" : "neutral"}>{scope}</Badge>
-  </div>
+  </figcaption>
 
   <div class="welfare-hbar-list">
     {#each items as row (row.label)}
@@ -43,4 +44,8 @@
       </div>
     {/each}
   </div>
-</article>
+
+  <footer class="data-source-footer">
+    <strong>Sumber:</strong> {source}
+  </footer>
+</figure>
