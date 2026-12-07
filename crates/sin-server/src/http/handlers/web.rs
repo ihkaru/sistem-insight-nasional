@@ -684,7 +684,7 @@ pub async fn sitemap(runtime: Inject<SinRuntime>) -> Response {
     let counts = fetch_feedback_counts(&runtime).await;
     let total_articles = build_catalog_cards(&runtime.repo_root, &counts).len();
     let total_events = query_calendar(&runtime.repo_root, &CalendarQuery::default())
-        .map(|r| r.events.len())
+        .map(|r| r.total_events)
         .unwrap_or(0);
     let (roadmap_done, roadmap_total) = query_todos(
         &runtime.repo_root,
@@ -695,7 +695,7 @@ pub async fn sitemap(runtime: Inject<SinRuntime>) -> Response {
         },
     )
     .map(|r| {
-        let done = r.items.iter().filter(|i| i.item.status == "done").count();
+        let done = r.items.iter().filter(|i| i.status == "done").count();
         (done, r.items.len())
     })
     .unwrap_or((0, 0));
