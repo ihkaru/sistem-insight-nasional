@@ -1515,6 +1515,21 @@
         "value": 174.71,
         "period_label": "November"
       }
-    ]
+    ],
+    "sp2kp_sebukit_rama_latest": {
+      "date": "2026-12-07",
+      "pasar": "Pasar Sebukit Rama Mempawah (pasar_id=517)",
+      "total_commodities": 45,
+      "beras_medium_rp": 14500,
+      "beras_premium_rp": 16500,
+      "beras_sphp_rp": 12000,
+      "cabai_merah_keriting_rp": 70000,
+      "cabai_rawit_merah_rp": 65000,
+      "gula_curah_rp": 18500,
+      "telur_ayam_ras_rp": 31000,
+      "minyakita_rp": 15700,
+      "bawang_merah_rp": 40000,
+      "daging_ayam_ras_rp": 34000
+    }
   }
 }

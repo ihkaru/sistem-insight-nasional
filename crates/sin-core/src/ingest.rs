@@ -1720,6 +1720,15 @@ const CORE_DOCUMENT_MANIFEST: &[CoreDocSpec] = &[
             area: "0000",
             prefix: "reg.inpres4_2025",
         },
+        CoreDocSpec {
+            rel_path: "docs/references/01-nasional/regulasi/raw/Permendesa-PDT-11-2026-Rincian-Prioritas-Dana-Desa.pdf",
+            activity_id: "act-doc-permendesa-pdt-11-2026",
+            title: "Permendesa PDT No. 11 Tahun 2026 tentang Rincian Prioritas Penggunaan Dana Desa",
+            collector: "nat-village-ministry",
+            tier: GovernanceTier::Nasional,
+            area: "0000",
+            prefix: "reg.permendesa11_2026",
+        },
         // 2. Regulasi Daerah Mempawah (scanned PDF -> auto companion OCR fallback!)
         CoreDocSpec {
             rel_path: "docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/raw/Perda-Mempawah-3-2025-RPJMD-2025-2029.pdf",

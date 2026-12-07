@@ -302,7 +302,7 @@ fn build_prescriptions(f: &ExtractedFacts) -> Vec<PolicyPrescription> {
                 fmt_dec(f.b40_protein, 2),
             ),
             root_cause: format!(
-                "Porsi belanja pangan kabupaten melonjak ke {}% pada 2026 (tertinggi dalam 8 tahun), sementara pantauan harga harian Pasar Sebukit Rama (SP2KP) masih terkunci akses dan pasokan beras lokal turun tajam.",
+                "Porsi belanja pangan kabupaten melonjak ke {}% pada 2026 (tertinggi dalam 8 tahun). Pantauan harian SP2KP Pasar Sebukit Rama (7 Des 2026) mencatat Beras Medium Rp14.500, Beras Premium Rp16.500, Cabai Merah Keriting Rp70.000, & Telur Rp31.000 sudah menembus HET/HAP di tengah turunnya produksi beras lokal.",
                 fmt_dec(f.engel_26, 2),
             ),
             lead_opd: "TPID & Disperindagnaker Kab. Mempawah".into(),
@@ -314,11 +314,11 @@ fn build_prescriptions(f: &ExtractedFacts) -> Vec<PolicyPrescription> {
             role_groups: vec!["bupati_bapperida".into(), "pangan_tpid".into()],
             fiscal_intensity: "Rendah–Sedang (realokasi belanja pangan & operasi pasar)".into(),
             quick_wins_90d: vec![
-                "Aktifkan ulang pasokan data harga harian Pasar Sebukit Rama (SP2KP / pantauan Disperindagnaker) agar rapat TPID mingguan memicu operasi pasar tepat waktu sebelum harga beras & telur melompat.".into(),
+                "Gunakan pantauan harian SP2KP Pasar Sebukit Rama yang kini aktif di portal (7 Des 2026: Beras Medium Rp14.500, Premium Rp16.500, Cabai Keriting Rp70.000 melampaui HET/HAP) untuk memicu operasi pasar TPID mingguan tepat waktu, dan perluas pantauan ke pasar kecamatan pedalaman.".into(),
                 "Arahkan paket pangan murah dan PMT lokal berbasis ikan/telur produksi petani-nelayan Mempawah ke desa dengan proporsi keluarga rentan tertinggi.".into(),
             ],
             structural_12m: vec![
-                "Kunci alokasi Ketahanan Pangan Dana Desa & APBD untuk memendekkan rantai pasok pangan lokal (kelompok tani/nelayan langsung ke warung dan pasar desa) agar margin harga tidak bocor ke luar kabupaten.".into(),
+                "Gunakan payung Permendesa PDT No. 11/2026 (Pasal 5 ayat 1 huruf a & c, Lampiran hal. 17–19) untuk mengarahkan Dana Desa TA 2027 ke lumbung pangan desa, prasarana pemasaran di aset desa, kolam ikan/penetas telur, pekarangan pangan lestari, penyertaan modal unit pangan BUMDesa, serta PMT lokal bergizi.".into(),
                 "Gabungkan edukasi gizi protein lokal (ikan/telur) dalam posyandu & program pencegahan stunting tanpa menambah aplikasi pelaporan baru.".into(),
             ],
             theory_of_change: TheoryOfChangeChain {
@@ -333,7 +333,7 @@ fn build_prescriptions(f: &ExtractedFacts) -> Vec<PolicyPrescription> {
                 EvidenceChartLink { chart_number: 16, label: "Distribusi 40%-40%-20% (2026)".into(), topic: "dompet".into() },
                 EvidenceChartLink { chart_number: 22, label: "Kalori Harian 2009–2026".into(), topic: "dompet".into() },
             ],
-            source_citation: "BPS Kab. Mempawah (Statistik Kesra 2026 Tabel 7.1–7.3, RSE 1,14%–2,84%) & WebAPI Konsumsi 2009–2025".into(),
+            source_citation: "BPS Kab. Mempawah (Statistik Kesra 2026 Tabel 7.1–7.3, RSE 1,14%–2,84%), SP2KP Kemendag (/trx/harga-harian Pasar Sebukit Rama 7 Des 2026), & Permendesa PDT No. 11/2026".into(),
         },
         PolicyPrescription {
             id: "POL-02".into(),
@@ -372,7 +372,7 @@ fn build_prescriptions(f: &ExtractedFacts) -> Vec<PolicyPrescription> {
                     fmt_int(f.kur_25),
                     fmt_int(f.umi_25),
                 ),
-                "Perluas perlindungan BPJS Ketenagakerjaan pekerja informal (BPU) berkolaborasi dengan CSR perusahaan & program provinsi.".into(),
+                "Manfaatkan terobosan Permendesa PDT No. 11/2026 (Pasal 1 angka 17, Pasal 5 ayat 1 huruf d, Pasal 11 ayat 3, Lampiran hal. 20): Dana Desa mulai TA 2027 boleh membiayai bantuan iuran JKK & JKM BPJS Ketenagakerjaan bagi Pekerja Miskin & Tidak Mampu (pekerja mandiri/informal DTSEN Desil I–IV via Musdes + SK Kades) serta Padat Karya Tunai Desa dengan porsi upah 30%–50%.".into(),
             ],
             theory_of_change: TheoryOfChangeChain {
                 action_input: "Kemitraan pemasok UMKM-industri + vokasi berbasis lowongan riil + perlindungan BPU".into(),
@@ -387,7 +387,7 @@ fn build_prescriptions(f: &ExtractedFacts) -> Vec<PolicyPrescription> {
                 EvidenceChartLink { chart_number: 17, label: "Formal vs Informal 2010–2025".into(), topic: "kerja".into() },
                 EvidenceChartLink { chart_number: 11, label: "Struktur 14.478 UMKM".into(), topic: "desa_umkm".into() },
             ],
-            source_citation: "BPS Mempawah (PDRB 2011–2026 Q3, Sakernas 2010–2025), KemenkopUKM SIDT, DJPb SIKP KUR/UMi, & Disnakertrans Kalbar (UMK 2026)".into(),
+            source_citation: "BPS Mempawah (PDRB 2011–2026 Q3, Sakernas 2010–2025), KemenkopUKM SIDT, DJPb SIKP KUR/UMi, Disnakertrans Kalbar (UMK 2026), & Permendesa PDT No. 11/2026".into(),
         },
         PolicyPrescription {
             id: "POL-03".into(),
@@ -412,7 +412,7 @@ fn build_prescriptions(f: &ExtractedFacts) -> Vec<PolicyPrescription> {
             fiscal_intensity: "Sedang (audit lahan cepat + perbaikan irigasi mikro + proteksi RTRW)".into(),
             quick_wins_90d: vec![
                 "Lakukan verifikasi lapangan cepat di sentra padi Mempawah untuk memisahkan 3 pemicu utama penurunan 2024–2026: konversi lahan, saluran irigasi rusak, atau kelangkaan benih/pupuk.".into(),
-                "Prioritaskan pemeliharaan saluran tersier, pompanisasi, dan jadwal distribusi pupuk sebelum musim tanam berikutnya.".into(),
+                "Prioritaskan pemeliharaan saluran tersier, irigasi/embung skala desa, jalan usaha tani, lantai jemur gabah, & benih melalui sinergi Distan dan Dana Desa (Permendesa PDT No. 11/2026 Lampiran hal. 18–19).".into(),
             ],
             structural_12m: vec![
                 "Kunci batas Lahan Pertanian Pangan Berkelanjutan (LP2B) dalam evaluasi RTRW agar sawah produktif terlindungi dari konversi tak terkendali.".into(),
@@ -428,7 +428,7 @@ fn build_prescriptions(f: &ExtractedFacts) -> Vec<PolicyPrescription> {
             evidence_charts: vec![
                 EvidenceChartLink { chart_number: 14, label: "IKLH 2019–2025 & Beras 2018–2026".into(), topic: "lingkungan".into() },
             ],
-            source_citation: "BPS KSA Produksi Beras Kab. Mempawah (2018–2026) & KLHK/DLH IKLH (2019–2025)".into(),
+            source_citation: "BPS KSA Produksi Beras Kab. Mempawah (2018–2026), KLHK/DLH IKLH (2019–2025), & Permendesa PDT No. 11/2026".into(),
         },
         PolicyPrescription {
             id: "POL-04".into(),
@@ -455,7 +455,7 @@ fn build_prescriptions(f: &ExtractedFacts) -> Vec<PolicyPrescription> {
             fiscal_intensity: "Rendah–Sedang (kolaborasi BAKTI/operator + fokus ruas prioritas + agen keuangan)".into(),
             quick_wins_90d: vec![
                 format!(
-                    "Ajukan usulan resmi titik penguatan sinyal/internet publik (BAKTI Komdigi & operator seluler) khusus untuk {} desa blankspot Sadaniang, serta hidupkan kembali Sistem Informasi Desa (SID) pada {} desa yang tidak terbarui.",
+                    "Padukan usulan BAKTI/operator dengan kewenangan eksplisit Permendesa PDT No. 11/2026 (Pasal 5 ayat 2 huruf a & e, Lampiran hal. 20–22) yang membolehkan Dana Desa membiayai tower & jaringan internet warga desa di {} desa blankspot Sadaniang, serta insentif operator data & pemutakhiran SID di {} desa yang stagnan (publikasi via SID kini wajib bersanksi administratif Pasal 13–17).",
                     f.blankspot_sadaniang,
                     f.sid_stagnan,
                 ),
@@ -466,8 +466,8 @@ fn build_prescriptions(f: &ExtractedFacts) -> Vec<PolicyPrescription> {
                 ),
             ],
             structural_12m: vec![
-                "Fokuskan porsi terbatas Belanja Modal & sinergi DAK/provinsi pada 3 ruas jalan penghubung produksi non-aspal di Sadaniang agar biaya angkut hasil pertanian turun.".into(),
-                "Bangun titik kumpul/pasar mingguan komoditas desa untuk mengurangi ketergantungan pada tengkulak luar di 45 desa tanpa pasar permanen.".into(),
+                "Fokuskan porsi terbatas Belanja Modal, sinergi DAK/provinsi, serta kewenangan rabat beton/pengerasan jalan poros & jembatan Desa (Permendesa PDT No. 11/2026 Lampiran hal. 22) pada 3 ruas penghubung produksi non-aspal di Sadaniang.".into(),
+                "Bangun titik kumpul/prasarana pemasaran pangan di aset desa untuk mengurangi ketergantungan pada tengkulak luar di 45 desa tanpa pasar permanen.".into(),
             ],
             theory_of_change: TheoryOfChangeChain {
                 action_input: "Penguatan sinyal 4 desa + perluasan Agen Laku Pandai + perbaikan ruas penghubung Sadaniang".into(),
@@ -481,7 +481,7 @@ fn build_prescriptions(f: &ExtractedFacts) -> Vec<PolicyPrescription> {
                 EvidenceChartLink { chart_number: 18, label: "Disparitas Podes 2025".into(), topic: "desa_umkm".into() },
                 EvidenceChartLink { chart_number: 13, label: "Pertumbuhan Agen Laku Pandai".into(), topic: "desa_umkm".into() },
             ],
-            source_citation: "BPS Mempawah (Podes 2025 Tabel 4.4–6.1), Kemendesa PDTT (IDM 2023 & Indeks Desa 2025), & OJK (Laku Pandai 2022–2025)".into(),
+            source_citation: "BPS Mempawah (Podes 2025 Tabel 4.4–6.1), Kemendesa PDTT (IDM 2023 & Indeks Desa 2025), OJK (Laku Pandai 2022–2025), & Permendesa PDT No. 11/2026".into(),
         },
         PolicyPrescription {
             id: "POL-05".into(),
@@ -508,11 +508,11 @@ fn build_prescriptions(f: &ExtractedFacts) -> Vec<PolicyPrescription> {
             fiscal_intensity: "Rendah (realokasi kualitas belanja Rp146,8 M yang sudah berjalan)".into(),
             quick_wins_90d: vec![
                 format!(
-                    "Terbitkan panduan penyusunan RKP Desa agar belanja pemberdayaan (Rp{} M) difokuskan pada modal produktif keluarga rentan dan penuntasan sisa {}% sanitasi pembuangan tinja ke perairan.",
+                    "Terbitkan panduan penyusunan RKP Desa TA 2027 merujuk Permendesa PDT No. 11/2026 (berlaku pasca TA 2026 sesuai Pasal 21): arahkan belanja pemberdayaan (Rp{} M) ke usaha produktif warga rentan, sanitasi aman (tutup sisa {}% buang tinja ke perairan), bantuan material rumah layak huni Rp10–15 jt bagi warga berisiko stunting/TB, dan laporan digital SID <=1 bulan pasca RKP Desa (Pasal 18).",
                     fmt_dec(f.apbdes_pemberdayaan_m, 2),
                     fmt_dec(f.tinja_perairan_pct, 2),
                 ),
-                "Aktifkan mekanisme agregasi aman (tanpa data pribadi/BNBA keluar) untuk memantau laju naik-kelas keluarga Desil 1–3.".into(),
+                "Aktifkan mekanisme agregasi aman (tanpa data pribadi/BNBA keluar) untuk memantau laju naik-kelas keluarga Desil 1–4 DTSEN.".into(),
             ],
             structural_12m: vec![
                 "Kembangkan unit usaha BUMDesa yang relevan dengan kebutuhan desa (agen keuangan, gudang gabah/pangan, sewa alat tani) agar PADes bertumbuh dari Rp130,6 jt dan mengurangi ketergantungan penuh pada transfer.".into(),
@@ -530,7 +530,7 @@ fn build_prescriptions(f: &ExtractedFacts) -> Vec<PolicyPrescription> {
                 EvidenceChartLink { chart_number: 20, label: "Postur APBDesa 2025".into(), topic: "desa_umkm".into() },
                 EvidenceChartLink { chart_number: 24, label: "Tren APBDesa 2022–2025".into(), topic: "desa_umkm".into() },
             ],
-            source_citation: "BPS Mempawah (Susenas 2009–2026, Kesra 2026) & BPS Prov. Kalbar (Statistik Keuangan Pemdes 2022–2025)".into(),
+            source_citation: "BPS Mempawah (Susenas 2009–2026, Kesra 2026), BPS Prov. Kalbar (Keuangan Pemdes 2022–2025), & Permendesa PDT No. 11/2026".into(),
         },
     ]
 }
@@ -685,7 +685,7 @@ fn build_slides(f: &ExtractedFacts, policies: &[PolicyPrescription]) -> Vec<Poli
         takeaway: "Di ruang fiskal ketat, kebijakan paling efektif adalah kebijakan berbiaya rendah dengan daya ungkit tinggi: data harga harian, kemitraan UMKM-industri, proteksi lahan pangan, dan penajaman Rp146,8 M APBDesa.".into(),
         bullets: vec![
             "Hindari proyek fisik tersebar tipis yang tidak menyelesaikan bottleneck warga.".into(),
-            "Manfaatkan skema kolaborasi non-APBD kabupaten: BAKTI sinyal desa, CSR industri, KUR/UMi, & program provinsi.".into(),
+            "Manfaatkan payung baru Permendesa PDT No. 11/2026 (13 Nov 2026) untuk pembiayaan Dana Desa TA 2027 (iuran JKK/JKM pekerja informal Desil 1–4, internet desa, SID, & lumbung pangan) + BAKTI/CSR/KUR.".into(),
             "Pagar Kejujuran: pisahkan hasil langsung aksi OPD dari angka makro yang dipengaruhi faktor nasional/cuaca.".into(),
         ],
         owner_line: "Pengawal Fiskal: Bupati, Bapperida, BPKAD, & DPRD (RKPD / APBD)".into(),
@@ -706,7 +706,7 @@ fn build_slides(f: &ExtractedFacts, policies: &[PolicyPrescription]) -> Vec<Poli
         big_number_label: "Siklus Aksi-Uji-Sesuaikan (PDIA) sebelum evaluasi triwulan berikutnya".into(),
         takeaway: "Jangan menunggu semua 6 celah data terisi sempurna. Mulai dari tiga tuas yang sudah 100% ada di tangan Pemda hari ini.".into(),
         bullets: vec![
-            "1. Buka jalur data harga harian Pasar Sebukit Rama untuk rapat TPID mingguan (Disperindagnaker).".into(),
+            "1. Pakai sinyal harian SP2KP Pasar Sebukit Rama (Beras Med Rp14.500 & Cabai Rp70.000 per 7 Des 2026) untuk operasi pasar TPID mingguan (Disperindagnaker).".into(),
             "2. Jadwalkan temu kemitraan kontrak UMKM-industri + verifikasi sentra padi (DPMPTSPKUKM & Distan KPKP).".into(),
             "3. Kunci surat usulan 4 desa blankspot Sadaniang & panduan fokus RKP Desa Rp146,8 M (Diskominfo & DPMD).".into(),
         ],
@@ -812,7 +812,7 @@ pub fn load_policy_brief_report(repo_root: &Path) -> SinResult<PolicyBriefReport
         decision_roles,
         headline_signals,
         prescriptions,
-        fiscal_reality_note: "Realitas Anggaran APBD 2026: Pagu Belanja Modal menyempit tajam (23,05% -> 5,12%) dan transfer pusat tertekan. Karena itu seluruh 5 resep kebijakan di atas dirancang mengutamakan realokasi belanja tepat sasaran, regulasi kemitraan industri-UMKM, kolaborasi pusat/provinsi (BAKTI/DAK/KUR), serta penajaman APBDesa Rp146,76 M — bukan usulan proyek fisik baru yang tidak realistis.".into(),
+        fiscal_reality_note: "Realitas Anggaran APBD 2026 & Payung Baru Dana Desa TA 2027: Pagu Belanja Modal APBD kabupaten menyempit tajam (23,05% -> 5,12%) dan transfer pusat tertekan. Hadirnya Permendesa PDT No. 11 Tahun 2026 (ditetapkan 13 Nov 2026, mencabut Permendesa PDTT 7/2023) memberi tuas hukum baru bagi 60 desa untuk menanggung iuran JKK/JKM pekerja informal Desil 1–4 DTSEN, tower/jaringan internet desa, insentif operator SID, lumbung pangan, serta sanitasi & rumah layak huni Rp10–15 jt melalui penajaman APBDesa Rp146,76 M — sehingga intervensi tidak membebani APBD kabupaten.".into(),
         plain_glossary,
         slides,
     })
