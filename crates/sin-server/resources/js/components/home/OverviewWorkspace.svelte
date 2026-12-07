@@ -5,6 +5,7 @@
   import CalendarDays from "lucide-svelte/icons/calendar-days";
   import ListChecks from "lucide-svelte/icons/list-checks";
   import Presentation from "lucide-svelte/icons/presentation";
+  import HeartPulse from "lucide-svelte/icons/heart-pulse";
   import Badge from "@/components/ui/Badge.svelte";
   import KpiStrip from "@/components/ui/KpiStrip.svelte";
   import ChartFigure from "@/components/ui/ChartFigure.svelte";
@@ -84,6 +85,10 @@
       <Link href="/kalender" class="btn">
         <CalendarDays size={15} />
         <span>Kalender ({totalEvents})</span>
+      </Link>
+      <Link href="/kesejahteraan" class="btn btn-quiet">
+        <HeartPulse size={15} />
+        <span>Dashboard 5+1 Kesejahteraan</span>
       </Link>
       <Link href="/peta-jalan" class="btn btn-quiet">
         <ListChecks size={15} />

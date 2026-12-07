@@ -19,6 +19,7 @@ pub mod store;
 pub mod sync;
 pub mod taxonomy;
 pub mod timeline;
+pub mod welfare;
 
 pub use anomalies::{
     StatisticalForensicsSnapshot, is_structural_constant_indicator, recover_percentage_from_dims,
@@ -112,6 +113,11 @@ pub use taxonomy::{
     verdict_display_label,
 };
 pub use timeline::{TimelineItem, TimelineQuery, TimelineReport, query_timeline};
+pub use welfare::{
+    EnclaveYearPoint, KecamatanIdmPoint, PbjtCompareRow, WELFARE_SNAPSHOT_REL,
+    WelfareDashboardReport, WelfareHeadlineVerdict, WelfareMeterCard, WelfareMeterMetric,
+    WelfareMethodTrap, WelfareRoadmapGap, load_welfare_dashboard_report,
+};
 
 #[cfg(test)]
 mod tests {

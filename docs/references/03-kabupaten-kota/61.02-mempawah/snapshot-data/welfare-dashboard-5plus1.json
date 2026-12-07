@@ -1,0 +1,439 @@
+{
+  "schema_version": "1.0.0",
+  "generated_date": "2026-12-07",
+  "ref_area_code": "6104",
+  "ref_area_kemendagri": "61.02",
+  "ref_area_name": "Kabupaten Mempawah",
+  "provenance_note": "Dikompilasi langsung dari database PostgreSQL terpusat dan arsip terkurasi BPS/Pemda tanpa angka rekayasa. Seluruh indikator yang belum tersedia di hulu ditandai eksplisit dan dijadwalkan ke peta jalan.",
+  "meter_1_production_enclave": {
+    "years": [
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "pdrb_lpe_pct": {
+      "2020": 0.18,
+      "2021": 4.1,
+      "2022": 4.7,
+      "2023": 5.09,
+      "2024": 6.62,
+      "2025": 8.24
+    },
+    "pkrt_lpe_pct": {
+      "2020": 0.21,
+      "2021": 2.4,
+      "2022": 4.73,
+      "2023": 4.76,
+      "2024": 5.49,
+      "2025": 4.84
+    },
+    "pmtb_lpe_pct": {
+      "2020": 0.98,
+      "2021": 2.8,
+      "2022": 5.22,
+      "2023": 14.68,
+      "2024": 78.58,
+      "2025": -38.91
+    },
+    "gov_lpe_pct": {
+      "2020": -2.65,
+      "2021": -1.2,
+      "2022": -5.42,
+      "2023": 7.09,
+      "2024": 12.54,
+      "2025": 1.07
+    },
+    "pkrt_share_pct": {
+      "2020": 58.96,
+      "2021": 58.02,
+      "2022": 58.19,
+      "2023": 56.93,
+      "2024": 54.34,
+      "2025": 53.73
+    },
+    "pmtb_share_pct": {
+      "2020": 25.41,
+      "2021": 25.15,
+      "2022": 25.32,
+      "2023": 26.82,
+      "2024": 43.55,
+      "2025": 25.48
+    },
+    "net_export_share_pct": {
+      "2020": -4.07,
+      "2021": -1.93,
+      "2022": 0.06,
+      "2023": -0.63,
+      "2024": -14.82,
+      "2025": 3.79
+    },
+    "pdrb_per_kapita_adhb_juta_rp": {
+      "2020": 28.41,
+      "2021": 29.81,
+      "2022": 32.24,
+      "2023": 35.41,
+      "2024": 39.51,
+      "2025": 43.16
+    },
+    "sectoral_2025_2026_highlights": [
+      {
+        "sector_no": 1,
+        "sector_name": "Pertanian, Kehutanan dan Perikanan",
+        "lpe_2023_pct": -0.5,
+        "lpe_2024_pct": 1.37,
+        "lpe_2025_pct": -4.05,
+        "lpe_2026_q1_yoy_pct": 13.2,
+        "lpe_2026_q2_yoy_pct": -5.52
+      },
+      {
+        "sector_no": 3,
+        "sector_name": "Industri Pengolahan",
+        "lpe_2023_pct": 1.83,
+        "lpe_2024_pct": 19.46,
+        "lpe_2025_pct": 44.05,
+        "lpe_2026_q1_yoy_pct": 41.08,
+        "lpe_2026_q2_yoy_pct": 58.19
+      },
+      {
+        "sector_no": 6,
+        "sector_name": "Konstruksi",
+        "lpe_2023_pct": 11.28,
+        "lpe_2024_pct": 3.25,
+        "lpe_2025_pct": -7.68,
+        "lpe_2026_q1_yoy_pct": -56.08,
+        "lpe_2026_q2_yoy_pct": -45.98
+      },
+      {
+        "sector_no": 7,
+        "sector_name": "Perdagangan Besar dan Eceran, dan Reparasi Mobil dan Sepeda Motor",
+        "lpe_2023_pct": 8.7,
+        "lpe_2024_pct": 7.28,
+        "lpe_2025_pct": 6.4,
+        "lpe_2026_q1_yoy_pct": 4.28,
+        "lpe_2026_q2_yoy_pct": 5.7
+      },
+      {
+        "sector_no": 8,
+        "sector_name": "Transportasi dan Pergudangan",
+        "lpe_2023_pct": 8.1,
+        "lpe_2024_pct": 8.61,
+        "lpe_2025_pct": 4.3,
+        "lpe_2026_q1_yoy_pct": 14.23,
+        "lpe_2026_q2_yoy_pct": 14.19
+      }
+    ],
+    "divergence_pp_2025": 3.4,
+    "pkrt_share_drop_2022_to_2025_pp": -4.46
+  },
+  "meter_2_household_wallet": {
+    "pengeluaran_riil_ribu_rp_tahun": {
+      "2020": 7801,
+      "2021": 7758,
+      "2022": 8049,
+      "2023": 8690,
+      "2024": 9163,
+      "2025": 9518,
+      "2026": 9904
+    },
+    "engel_food_share_pct": {
+      "2018": 59.15,
+      "2019": 56.4,
+      "2020": 54.87,
+      "2021": 54.04,
+      "2022": 55.22,
+      "2023": 55.72
+    },
+    "engel_2023_components_rp_bln": {
+      "makanan": 609778,
+      "bukan_makanan": 484613,
+      "total": 1094391
+    },
+    "gini_ratio": {
+      "2020": 0.273,
+      "2021": 0.283,
+      "2022": 0.302,
+      "2023": 0.291,
+      "2024": 0.254,
+      "2025": 0.257
+    },
+    "protein_gram_kapita_hari": {
+      "2021": 54.67,
+      "2022": 55.08,
+      "2023": 60.73,
+      "2024": 56.99
+    }
+  },
+  "meter_3_job_quality": {
+    "tpt_pct": {
+      "2020": 7.55,
+      "2021": 7.71,
+      "2022": 7.48,
+      "2023": 7.33,
+      "2024": 6.78,
+      "2025": 4.74,
+      "2026": 4.3
+    },
+    "tpak_pct": {
+      "2020": 64.14,
+      "2021": 60.86,
+      "2022": 63.31,
+      "2023": 68.27,
+      "2024": 73.07,
+      "2025": 71.26,
+      "2026": 69.03
+    },
+    "sakernas_2023_employment_structure": {
+      "total_bekerja": 149295,
+      "formal_pekerja": 66332,
+      "formal_pct": 44.43,
+      "informal_pekerja": 82963,
+      "informal_pct": 55.57,
+      "breakdown": {
+        "buruh_karyawan_pegawai": 59984,
+        "berusaha_dibantu_buruh_tetap": 6348,
+        "berusaha_sendiri": 40329,
+        "berusaha_dibantu_buruh_tak_tetap": 13764,
+        "pekerja_keluarga_tak_dibayar": 13475,
+        "pekerja_bebas_non_pertanian": 8699,
+        "pekerja_bebas_pertanian": 6696
+      }
+    }
+  },
+  "meter_4_bottom_mobility": {
+    "p0_miskin_pct": {
+      "2020": 4.95,
+      "2021": 5.18,
+      "2022": 5.32,
+      "2023": 5.21,
+      "2024": 4.83,
+      "2025": 4.49,
+      "2026": 4.01
+    },
+    "miskin_jumlah_ribu_jiwa": {
+      "2020": 13.18,
+      "2021": 13.82,
+      "2022": 14.3,
+      "2023": 14.15,
+      "2024": 13.22,
+      "2025": 12.38,
+      "2026": 11.13
+    },
+    "garis_kemiskinan_rp_bln": {
+      "2020": 379808,
+      "2021": 387948,
+      "2022": 414334,
+      "2023": 444790,
+      "2024": 471845,
+      "2025": 494531,
+      "2026": 521666
+    },
+    "p1_kedalaman": {
+      "2020": 0.41,
+      "2021": 0.52,
+      "2022": 0.42,
+      "2023": 0.51,
+      "2024": 0.49,
+      "2025": 0.47,
+      "2026": 0.36
+    },
+    "p2_keparahan": {
+      "2020": 0.05,
+      "2021": 0.11,
+      "2022": 0.06,
+      "2023": 0.07,
+      "2024": 0.09,
+      "2025": 0.09,
+      "2026": 0.06
+    },
+    "p1_kalbar_2026": 0.85,
+    "p2_kalbar_2026": 0.19
+  },
+  "meter_5_spatial_umkm_fiscal": {
+    "idm_2023_summary": {
+      "total_desa": 60,
+      "total_kecamatan": 9,
+      "highest_kecamatan": "JONGKAT",
+      "highest_avg": 0.9151,
+      "lowest_kecamatan": "SADANIANG",
+      "lowest_avg": 0.671,
+      "kecamatan_gap": 0.2441,
+      "village_min": 0.5584,
+      "village_max": 0.9568,
+      "by_kecamatan": [
+        {
+          "kecamatan": "JONGKAT",
+          "desa_count": 5,
+          "avg_idm": 0.9151,
+          "min_idm": 0.8922,
+          "max_idm": 0.9568
+        },
+        {
+          "kecamatan": "ANJONGAN",
+          "desa_count": 4,
+          "avg_idm": 0.9108,
+          "min_idm": 0.8711,
+          "max_idm": 0.9402
+        },
+        {
+          "kecamatan": "MEMPAWAH TIMUR",
+          "desa_count": 6,
+          "avg_idm": 0.8926,
+          "min_idm": 0.844,
+          "max_idm": 0.9386
+        },
+        {
+          "kecamatan": "MEMPAWAH HILIR",
+          "desa_count": 5,
+          "avg_idm": 0.8916,
+          "min_idm": 0.8713,
+          "max_idm": 0.9163
+        },
+        {
+          "kecamatan": "SUNGAI KUNYIT",
+          "desa_count": 12,
+          "avg_idm": 0.867,
+          "min_idm": 0.7946,
+          "max_idm": 0.9127
+        },
+        {
+          "kecamatan": "SEGEDONG",
+          "desa_count": 6,
+          "avg_idm": 0.8623,
+          "min_idm": 0.8173,
+          "max_idm": 0.8894
+        },
+        {
+          "kecamatan": "SUNGAI PINYUH",
+          "desa_count": 8,
+          "avg_idm": 0.8586,
+          "min_idm": 0.7908,
+          "max_idm": 0.8919
+        },
+        {
+          "kecamatan": "TOHO",
+          "desa_count": 8,
+          "avg_idm": 0.8229,
+          "min_idm": 0.6948,
+          "max_idm": 0.8913
+        },
+        {
+          "kecamatan": "SADANIANG",
+          "desa_count": 6,
+          "avg_idm": 0.671,
+          "min_idm": 0.5584,
+          "max_idm": 0.8419
+        }
+      ]
+    },
+    "usaha_mikro_berizin_raw": {
+      "2023": 8200,
+      "2024": 13.19,
+      "2025": 10.093
+    },
+    "usaha_mikro_quality_note": "Terdapat anomali pemisah ribuan titik vs desimal di sumber e-Walidata antara 2023 (8200 unit) terhadap 2024 (tercatat 13.19) dan 2025 (10.093). Ditampilkan apa adanya dengan penanda mutu data.",
+    "pbjt_bapenda_rp": {
+      "makan_minum": {
+        "2024": 3704900670.36,
+        "2025": 5038991800.0
+      },
+      "perhotelan": {
+        "2024": 310662430.0,
+        "2025": 342333400.0
+      },
+      "tenaga_listrik": {
+        "2024": 17905173008.0,
+        "2025": 19913690286.0
+      },
+      "hiburan": {
+        "2024": 78617400.0,
+        "2025": 145990800.0
+      },
+      "parkir": {
+        "2024": 136921400.0,
+        "2025": 140168021.0
+      }
+    },
+    "wilkerstat_coverage": {
+      "kecamatan_count": 9,
+      "desa_kelurahan_count": 67,
+      "sls_total": 1333,
+      "kk_total": 73640,
+      "usaha_total": 40363
+    }
+  },
+  "meter_6_guardrail": {
+    "iklh_poin": {
+      "2020": 62.11,
+      "2021": 66.21,
+      "2022": 66.28,
+      "2023": 65.41,
+      "2024": 67.98,
+      "2025": 67.3
+    },
+    "inflasi_yoy_terakhir": {
+      "period": "2026-11",
+      "kalbar_yoy_pct": 3.5,
+      "kota_pontianak_yoy_pct": 3.03,
+      "indonesia_yoy_pct": 3.01
+    },
+    "produksi_beras_ton": {
+      "2020": 41266,
+      "2021": 30186,
+      "2022": 29692,
+      "2023": 28900,
+      "2024": 37308,
+      "2025": 25066,
+      "2026": 22550
+    },
+    "ntp_kalbar_prov_context": [
+      {
+        "year": "2018",
+        "value": 100.01,
+        "period_label": "Tahunan"
+      },
+      {
+        "year": "2019",
+        "value": 102.87,
+        "period_label": "Tahunan"
+      },
+      {
+        "year": "2020",
+        "value": 108.45,
+        "period_label": "Tahunan"
+      },
+      {
+        "year": "2021",
+        "value": 128.63,
+        "period_label": "Tahunan"
+      },
+      {
+        "year": "2022",
+        "value": 141.4,
+        "period_label": "Tahunan"
+      },
+      {
+        "year": "2023",
+        "value": 139.03,
+        "period_label": "Tahunan"
+      },
+      {
+        "year": "2024",
+        "value": 154.93,
+        "period_label": "Tahunan"
+      },
+      {
+        "year": "2025",
+        "value": 169.94,
+        "period_label": "Tahunan"
+      },
+      {
+        "year": "2026",
+        "value": 174.71,
+        "period_label": "November"
+      }
+    ]
+  }
+}

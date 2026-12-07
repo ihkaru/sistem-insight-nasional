@@ -280,6 +280,18 @@ async fn editorial_web_portal_article_one_click_deck_and_assets_render_ok(app: A
     assert!(svg.text().contains("<svg"));
 
     app.get("/api/v1/architecture").await.assert_ok();
+
+    // Dashboard 5+1 Kesejahteraan Warga (no internal PH-* jargon leaked on public UI)
+    let wlf = app.get("/kesejahteraan").await;
+    wlf.assert_ok();
+    let wlf_html = wlf.text();
+    assert!(wlf_html.contains("Welfare"));
+    assert!(wlf_html.contains("Meteran 1"));
+    assert!(!wlf_html.contains("PH-0121"));
+
+    let wlf_api = app.get("/api/v1/welfare").await;
+    wlf_api.assert_ok();
+    assert!(wlf_api.text().contains("enclave_series"));
 }
 
 #[laravel::test]

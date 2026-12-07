@@ -7,6 +7,7 @@
   import GanttChartSquare from "lucide-svelte/icons/gantt-chart-square";
   import ListChecks from "lucide-svelte/icons/list-checks";
   import Presentation from "lucide-svelte/icons/presentation";
+  import HeartPulse from "lucide-svelte/icons/heart-pulse";
   import Layers from "lucide-svelte/icons/layers";
   import Home from "lucide-svelte/icons/home";
   import { loadSavedRole, toggleColorTheme, withRoleHref } from "@/lib/roles";
@@ -64,6 +65,13 @@
         <span>Timeline</span>
       </Link>
       <Link
+        href="/kesejahteraan"
+        class="btn btn-quiet btn-compact {activePath === '/kesejahteraan' ? 'is-active' : ''}"
+      >
+        <HeartPulse size={15} />
+        <span>Kesejahteraan 5+1</span>
+      </Link>
+      <Link
         href={withRoleHref("/kalender", effectiveRole)}
         class="btn btn-quiet btn-compact {activePath === '/kalender' ? 'is-active' : ''}"
       >
@@ -110,6 +118,7 @@
     </div>
     <div>
       <Link href="/?peran=semua">Gambaran Besar</Link> ·
+      <Link href="/kesejahteraan">Kesejahteraan 5+1</Link> ·
       <Link href="/timeline">Timeline Jira</Link> ·
       <Link href="/kalender">Kalender</Link> ·
       <Link href="/peta-jalan">Peta Jalan</Link> ·

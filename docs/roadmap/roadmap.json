@@ -1,17 +1,17 @@
 {
   "$schema": "./roadmap.schema.json",
   "schema_version": "1.0.0",
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "source_policy": "Single Source of Truth terstruktur untuk sin-core, sin-cli (Agent-Ready CLI), dan sin-server (laravel/rust-framework); diselaraskan dengan docs/roadmap/phases/*.md dan kalender-tenggat.json.",
   "summary": {
-    "total_items": 109,
+    "total_items": 117,
     "done": 61,
-    "todo": 48,
+    "todo": 56,
     "deferred": 0,
     "by_executor": {
-      "human_only": 22,
-      "agent_only": 63,
-      "hybrid": 24
+      "human_only": 23,
+      "agent_only": 64,
+      "hybrid": 30
     }
   },
   "items": [
@@ -2690,6 +2690,268 @@
       "description": "Audit Maturitas Akhir & Evaluasi Dampak Multi-Tahun (`2028+`): Evaluasi menyeluruh efektivitas Sistem Insight Nasional berdasarkan tren kenaikan skor IPS EPSS, capaian TPSS, keterukuran dampak kebijakan daerah pada RPJMD 2025–2029, serta adopsi di kabupaten/kota mitra.",
       "next_actions": [
         "Eksekusi PH-0116..PH-0120 sesuai spesifikasi pada docs/roadmap/phases/0101-0120-evolusi-hukum-sdi-ruu-statistik-dan-institusionalisasi.md"
+      ]
+    },
+    {
+      "id": "PH-0121",
+      "wave": "Wave 7: Kesejahteraan Mikro, Anti-Kebocoran Enklave, & Dashboard 5+1",
+      "phase_file": "docs/roadmap/phases/0121-0130-kesejahteraan-mikro-enklave-dan-dashboard-5plus1.md",
+      "executor": "hybrid",
+      "executor_label": "HYBRID",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [
+        "Arsitek BPS Mempawah",
+        "Analis Susenas BPS"
+      ],
+      "depends_on": [],
+      "deadline_refs": [
+        "rkpd-2027-musrenbang"
+      ],
+      "goals": [
+        "T2",
+        "T3"
+      ],
+      "pain_points": [
+        "P1",
+        "P3"
+      ],
+      "gate": "RSE <= 25% tingkat kabupaten & catatan under-reporting desil teratas",
+      "title": "Ingesti Susenas Lanjut: Median Pengeluaran Riil, 40% Terbawah, Rasio Palma, & Hampir Miskin (1,2–1,5x GK)",
+      "description": "Mengintegrasikan median pengeluaran per kapita riil, porsi pengeluaran 40% terbawah (shared prosperity), Rasio Palma, pembaruan Engel's share 2024–2026, dan populasi hampir miskin (1,2–1,5x Garis Kemiskinan) dari olahan resmi Susenas Mempawah tanpa memecah sel kecil melewati batas RSE.",
+      "next_actions": [
+        "Koordinasikan tabulasi resmi Susenas Mempawah (median, bottom 40%, Palma, rentan 1,2–1,5x GK) bersama tim Neraca/Sosial BPS Mempawah.",
+        "Tambahkan guard RSE <= 25% sebelum menayangkan seri baru ke Meteran Dompet Warga dan Mobilitas Bawah."
+      ]
+    },
+    {
+      "id": "PH-0122",
+      "wave": "Wave 7: Kesejahteraan Mikro, Anti-Kebocoran Enklave, & Dashboard 5+1",
+      "phase_file": "docs/roadmap/phases/0121-0130-kesejahteraan-mikro-enklave-dan-dashboard-5plus1.md",
+      "executor": "hybrid",
+      "executor_label": "HYBRID",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [
+        "Arsitek BPS Mempawah",
+        "Disnaker / BPJS Ketenagakerjaan"
+      ],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [
+        "T2",
+        "T3"
+      ],
+      "pain_points": [
+        "P1",
+        "P3"
+      ],
+      "gate": "Verifikasi konsistensi definisi Sakernas 2024–2026 & agregat BPJS TK tanpa PII",
+      "title": "Pemutakhiran Sakernas 2024–2026, Upah Riil, Setengah Pengangguran, & BPJS Ketenagakerjaan",
+      "description": "Memutakhirkan struktur pekerja formal vs informal pasca-2023, serta menambahkan median upah bersih riil buruh/pekerja, tingkat setengah pengangguran, dan kepesertaan aktif BPJS Ketenagakerjaan (PU/BPU) Kabupaten Mempawah.",
+      "next_actions": [
+        "Tarik seri Sakernas 2024–2026 (upah riil, setengah pengangguran, status pekerjaan utama).",
+        "Ajukan pertukaran agregat bulanan kepesertaan aktif BPJS TK Mempawah non-PII ke dalam Bank Oneda / PostgreSQL."
+      ]
+    },
+    {
+      "id": "PH-0123",
+      "wave": "Wave 7: Kesejahteraan Mikro, Anti-Kebocoran Enklave, & Dashboard 5+1",
+      "phase_file": "docs/roadmap/phases/0121-0130-kesejahteraan-mikro-enklave-dan-dashboard-5plus1.md",
+      "executor": "human_only",
+      "executor_label": "HUMAN",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [
+        "Arsitek BPS Mempawah",
+        "Dinsos / Bapperida Kab. Mempawah"
+      ],
+      "depends_on": [
+        "PH-0108"
+      ],
+      "deadline_refs": [],
+      "goals": [
+        "T3"
+      ],
+      "pain_points": [
+        "P2",
+        "P3"
+      ],
+      "gate": "Kepatuhan penuh Zona 1 Enklave NDA & UU 27/2022 PDP (0 BNBA keluar)",
+      "title": "Jalur Agregasi Aman DTSEN (Inpres 4/2025): Laju Naik-Kelas Desil 1–3 (Graduation Rate)",
+      "description": "Menyediakan keluaran agregat triwulanan bebas BNBA dari ekosistem DTSEN di Zona 1 untuk menghitung laju rumah tangga Desil 1–3 yang naik kelas desil per triwulan.",
+      "next_actions": [
+        "Susun format tabel agregat transisi desil antar-triwulan yang diizinkan keluar dari Enklave Zona 1.",
+        "Lakukan uji keluaran graduation rate Desil 1–3 bersama Bapperida & Dinsos."
+      ]
+    },
+    {
+      "id": "PH-0124",
+      "wave": "Wave 7: Kesejahteraan Mikro, Anti-Kebocoran Enklave, & Dashboard 5+1",
+      "phase_file": "docs/roadmap/phases/0121-0130-kesejahteraan-mikro-enklave-dan-dashboard-5plus1.md",
+      "executor": "hybrid",
+      "executor_label": "HYBRID",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [
+        "Bapperida / DinsosPemdes",
+        "Arsitek BPS Mempawah"
+      ],
+      "depends_on": [],
+      "deadline_refs": [
+        "rkp-desa-penetapan"
+      ],
+      "goals": [
+        "T1",
+        "T3"
+      ],
+      "pain_points": [
+        "P2",
+        "P6"
+      ],
+      "gate": "Crosswalk penuh 60 desa + 7 kelurahan & pemetaan 6 dimensi Indeks Desa",
+      "title": "Transisi Indeks Desa 6 Dimensi (Permendesa 9/2024 & 5/2026) & Podes Terbaru",
+      "description": "Mengganti baseline IDM 2023 menjadi Indeks Desa 6 dimensi (Layanan Dasar, Sosial, Ekonomi, Lingkungan, Aksesibilitas, Tata Kelola Desa) 2025–2026 plus data Podes terbaru pada Meteran Keadilan Spasial & UMKM.",
+      "next_actions": [
+        "Unduh/ingesti skor Indeks Desa 6 dimensi tahun 2025–2026 tingkat desa/kelurahan Mempawah.",
+        "Hitung indeks disparitas antar-kecamatan dan gabungkan dengan profil 67 desa."
+      ]
+    },
+    {
+      "id": "PH-0125",
+      "wave": "Wave 7: Kesejahteraan Mikro, Anti-Kebocoran Enklave, & Dashboard 5+1",
+      "phase_file": "docs/roadmap/phases/0121-0130-kesejahteraan-mikro-enklave-dan-dashboard-5plus1.md",
+      "executor": "hybrid",
+      "executor_label": "HYBRID",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P2-terjadwal",
+      "human_roles": [
+        "Arsitek BPS Mempawah",
+        "DPMPTSPKUKM / OJK"
+      ],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [
+        "T1",
+        "T3"
+      ],
+      "pain_points": [
+        "P2",
+        "P3"
+      ],
+      "gate": "Agregat SE2026 non-PII lolos disclosure control & koreksi skala 100x e-Walidata",
+      "title": "Integrasi Struktur/Omzet UMKM SE2026, Kredit Mikro/KUR OJK, & Koreksi Skala e-Walidata UMKM",
+      "description": "Mengintegrasikan perbandingan struktur/omzet UMKM vs usaha besar dari Sensus Ekonomi 2026 (SE2026), realisasi KUR/kredit mikro OJK tingkat kabupaten, serta perbaikan anomali pemisah ribuan indikator Usaha Mikro Berizin e-Walidata.",
+      "next_actions": [
+        "Konfirmasi koreksi skala 2024 (13.19 vs 13.190) bersama DPMPTSPKUKM di SIPD e-Walidata.",
+        "Siapkan skema agregasi non-PII SE2026 per kecamatan/KBLI dan minta seri KUR OJK Kalbar/Mempawah."
+      ]
+    },
+    {
+      "id": "PH-0126",
+      "wave": "Wave 7: Kesejahteraan Mikro, Anti-Kebocoran Enklave, & Dashboard 5+1",
+      "phase_file": "docs/roadmap/phases/0121-0130-kesejahteraan-mikro-enklave-dan-dashboard-5plus1.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [
+        "T2",
+        "T3"
+      ],
+      "pain_points": [
+        "P3",
+        "P7"
+      ],
+      "gate": "100% rumus IPEI 21 indikator & PBJT bulanan tervalidasi di sin-core",
+      "title": "Otomasi Ingesti PBJT 2026+, PDRB Pengeluaran Triwulanan 2026+, & Kalkulator IPEI Bappenas",
+      "description": "Memutakhirkan seri PBJT Bapenda 2026+ dan PDRB Pengeluaran triwulanan 2026+ secara otomatis serta mengimplementasikan kalkulator komposit Indeks Pembangunan Ekonomi Inklusif (IPEI Bappenas: 3 pilar, 8 sub-pilar, 21 indikator).",
+      "next_actions": [
+        "Tambahkan parser PBJT 2026+ dan cek kelengkapan 21 komponen IPEI pada database PostgreSQL.",
+        "Publikasikan komposit IPEI dan pembaruan PBJT ke /api/v1/welfare."
+      ]
+    },
+    {
+      "id": "PH-0127",
+      "wave": "Wave 7: Kesejahteraan Mikro, Anti-Kebocoran Enklave, & Dashboard 5+1",
+      "phase_file": "docs/roadmap/phases/0121-0130-kesejahteraan-mikro-enklave-dan-dashboard-5plus1.md",
+      "executor": "hybrid",
+      "executor_label": "HYBRID",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [
+        "Disperindagnaker / TPID Mempawah",
+        "Statistisi BPS"
+      ],
+      "depends_on": [],
+      "deadline_refs": [
+        "tpid-rakor-harian"
+      ],
+      "goals": [
+        "T2",
+        "T3"
+      ],
+      "pain_points": [
+        "P3",
+        "P5"
+      ],
+      "gate": "Data harga harian SP2KP > 0 baris & pengunci batas level Provinsi/Kabupaten aktif",
+      "title": "Pemulihan Akses Resmi IPH / Harga Harian SP2KP & Guard Level Representasi",
+      "description": "Memulihkan ingesti harian komoditas bapokting Pasar Sebukit Rama / IPH Kabupaten Mempawah serta menjaga pemisah metodologis agar IHK kota terpilih, NTP/NTN, dan SPTK tidak dipaksa turun menjadi angka resmi kabupaten.",
+      "next_actions": [
+        "Aktifkan kembali ekspor/kredensial resmi SP2KP/IPH untuk Pasar Sebukit Rama Mempawah.",
+        "Pastikan setiap indikator provinsi di Dashboard 5+1 berlabel eksplisit 'Konteks Provinsi'."
+      ]
+    },
+    {
+      "id": "PH-0128",
+      "wave": "Wave 7: Kesejahteraan Mikro, Anti-Kebocoran Enklave, & Dashboard 5+1",
+      "phase_file": "docs/roadmap/phases/0121-0130-kesejahteraan-mikro-enklave-dan-dashboard-5plus1.md",
+      "executor": "hybrid",
+      "executor_label": "HYBRID - Synchronization Gate 5",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [
+        "Bapperida / DPRD / Kepala Daerah Mempawah",
+        "Kepala BPS Mempawah"
+      ],
+      "depends_on": [
+        "PH-0121",
+        "PH-0122",
+        "PH-0124",
+        "PH-0126",
+        "PH-0127"
+      ],
+      "deadline_refs": [
+        "lkpj-bupati-dprd",
+        "rkpd-2027-musrenbang"
+      ],
+      "goals": [
+        "T2",
+        "T3"
+      ],
+      "pain_points": [
+        "P1",
+        "P3",
+        "P7"
+      ],
+      "gate": "Gerbang A1–A3: aturan baca anti-enclave dipakai dalam pembahasan LKPJ/RKPD",
+      "title": "Adopsi Aturan Baca Dashboard 5+1 dalam Evaluasi RPJMD & LKPJ/RKPD DPRD (2027 Q1–Q2)",
+      "description": "Mengunci aturan keputusan bersama DPRD dan Pemda: pertumbuhan PDRB tinggi dengan Meteran Dompet Warga dan Kualitas Kerja tertinggal menjadi pemicu evaluasi pelatihan vokasi warga asli, penguatan rantai pasok UMKM, dan kontrak manfaat lokal.",
+      "next_actions": [
+        "Ujikan ringkasan eksekutif /kesejahteraan bersama Bapperida dan tim penyusun LKPJ/RKPD 2027.",
+        "Catat umpan balik pemakaian nyata dan tindak lanjut kebijakan daerah ke log portal."
       ]
     }
   ]

@@ -8,9 +8,9 @@ use laravel::view::Html;
 use serde::Serialize;
 use sin_core::{
     CalendarQuery, CalmPortalReport, ExecutorFilter, ExecutorKind, LinkedInsightRef, PortalRoleMeta,
-    TimelineItem, TimelineQuery, TodoQuery, load_calm_portal_report, normalize_role_id,
-    portal_roles_catalog, query_calendar, query_timeline, query_todos, resolve_calm_diagram_svg,
-    role_display_label,
+    TimelineItem, TimelineQuery, TodoQuery, WelfareDashboardReport, load_calm_portal_report,
+    load_welfare_dashboard_report, normalize_role_id, portal_roles_catalog, query_calendar,
+    query_timeline, query_todos, resolve_calm_diagram_svg, role_display_label,
 };
 
 use crate::services::SinRuntime;
@@ -652,6 +652,19 @@ pub async fn architecture_diagram(
         )
             .into_response(),
         Err(_) => (StatusCode::NOT_FOUND, "Diagram CALM tidak ditemukan").into_response(),
+    }
+}
+
+#[derive(Serialize)]
+struct WelfareProps {
+    report: WelfareDashboardReport,
+}
+
+/// GET /kesejahteraan — Dashboard 5+1 Kesejahteraan Warga & Anti-Kebocoran Enklave
+pub async fn welfare(runtime: Inject<SinRuntime>) -> Response {
+    match load_welfare_dashboard_report(&runtime.repo_root) {
+        Ok(report) => inertia::render("Welfare", WelfareProps { report }).into_response(),
+        Err(_) => not_found_page("kesejahteraan"),
     }
 }
 
