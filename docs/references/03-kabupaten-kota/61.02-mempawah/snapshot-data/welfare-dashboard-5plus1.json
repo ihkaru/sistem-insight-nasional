@@ -173,12 +173,20 @@
       "2020": 54.87,
       "2021": 54.04,
       "2022": 55.22,
-      "2023": 55.72
+      "2023": 55.72,
+      "2024": 57.63,
+      "2025": 56.88,
+      "2026": 59.55
     },
     "engel_2023_components_rp_bln": {
       "makanan": 609778,
       "bukan_makanan": 484613,
       "total": 1094391
+    },
+    "engel_2026_components_rp_bln": {
+      "makanan": 766263,
+      "bukan_makanan": 520538,
+      "total": 1286801
     },
     "gini_ratio": {
       "2020": 0.273,
@@ -192,7 +200,58 @@
       "2021": 54.67,
       "2022": 55.08,
       "2023": 60.73,
-      "2024": 56.99
+      "2024": 56.99,
+      "2025": 60.83,
+      "2026": 61.02
+    },
+    "kalori_kkal_kapita_hari_2026": 1912.38,
+    "distribusi_pengeluaran_2026": [
+      {
+        "kelompok": "40 Persen Terbawah",
+        "makanan_rp": 525795,
+        "bukan_makanan_rp": 295240,
+        "total_rp": 821036,
+        "engel_pct": 64.04,
+        "pangsa_konsumsi_pct": 25.52,
+        "kalori_kkal": 1618.66,
+        "protein_gram": 49.24,
+        "rse_total_pct": 1.67,
+        "rse_protein_pct": 1.82
+      },
+      {
+        "kelompok": "40 Persen Menengah",
+        "makanan_rp": 796411,
+        "bukan_makanan_rp": 484605,
+        "total_rp": 1281016,
+        "engel_pct": 62.17,
+        "pangsa_konsumsi_pct": 39.82,
+        "kalori_kkal": 2023.06,
+        "protein_gram": 64.37,
+        "rse_total_pct": 1.14,
+        "rse_protein_pct": 2.42
+      },
+      {
+        "kelompok": "20 Persen Teratas",
+        "makanan_rp": 1187091,
+        "bukan_makanan_rp": 1043121,
+        "total_rp": 2230212,
+        "engel_pct": 53.23,
+        "pangsa_konsumsi_pct": 34.66,
+        "kalori_kkal": 2278.76,
+        "protein_gram": 77.87,
+        "rse_total_pct": 2.41,
+        "rse_protein_pct": 2.84
+      }
+    ],
+    "susenas_2026_hunian": {
+      "rumah_milik_sendiri_pct": 96.41,
+      "bab_sendiri_pct": 92.36,
+      "kloset_leher_angsa_pct": 98.92,
+      "air_minum_kemasan_isi_ulang_pct": 18.79,
+      "air_minum_sumur_terlindung_pct": 77.81,
+      "air_minum_lainnya_pct": 3.4,
+      "air_mandi_tak_terlindung_pct": 58.67,
+      "listrik_pln_pct": 99.89
     }
   },
   "meter_3_job_quality": {
@@ -229,6 +288,51 @@
         "pekerja_bebas_non_pertanian": 8699,
         "pekerja_bebas_pertanian": 6696
       }
+    },
+    "sakernas_2025_employment_structure": {
+      "total_bekerja": 164666,
+      "formal_pekerja": 70170,
+      "formal_pct": 42.61,
+      "informal_pekerja": 94496,
+      "informal_pct": 57.39,
+      "breakdown": {
+        "buruh_karyawan_pegawai": 64858,
+        "berusaha_dibantu_buruh_tetap": 5312,
+        "berusaha_sendiri": 36368,
+        "berusaha_dibantu_buruh_tak_tetap": 28126,
+        "pekerja_keluarga_tak_dibayar": 18055,
+        "pekerja_bebas_non_pertanian": 4281,
+        "pekerja_bebas_pertanian": 7666
+      }
+    },
+    "sakernas_formal_informal_trend": [
+      {
+        "year": "2023",
+        "formal_pct": 44.43,
+        "informal_pct": 55.57,
+        "total_bekerja": 149295
+      },
+      {
+        "year": "2024",
+        "formal_pct": 48.86,
+        "informal_pct": 51.14,
+        "total_bekerja": 163014
+      },
+      {
+        "year": "2025",
+        "formal_pct": 42.61,
+        "informal_pct": 57.39,
+        "total_bekerja": 164666
+      }
+    ],
+    "sakernas_2024_jam_kerja": {
+      "penuh_35plus_pct": 62.39,
+      "kurang_35_pct": 37.6,
+      "jam_15_34_pct": 28.29,
+      "jam_1_14_pct": 8.45,
+      "jam_sementara_0_pct": 0.86,
+      "pekerja_penuh_orang": 101704,
+      "pekerja_kurang_35_orang": 61310
     },
     "umk_2025_kalbar_benchmark": [
       {
@@ -458,6 +562,32 @@
       "sls_total": 1333,
       "kk_total": 73640,
       "usaha_total": 40363
+    },
+    "podes_2025_mempawah": {
+      "total_desa_kelurahan": 67,
+      "desa_count": 60,
+      "kelurahan_count": 7,
+      "jalan_aspal_beton_desa": 64,
+      "jalan_diperkeras_sadaniang_desa": 3,
+      "internet_4g_5g_desa": 62,
+      "internet_3g_desa": 1,
+      "internet_blankspot_sadaniang_desa": 4,
+      "pasar_permanen": 13,
+      "pasar_semi_permanen": 6,
+      "pertokoan": 17,
+      "tanpa_pasar_desa": 45,
+      "bank_pemerintah": 7,
+      "bank_swasta": 2,
+      "bpr": 1,
+      "tanpa_bank_desa": 60,
+      "puskesmas": 14,
+      "pustu": 18,
+      "rumah_sakit": 1,
+      "klinik_utama": 1,
+      "klinik_pratama": 4,
+      "sid_aktif_diperbarui_desa": 41,
+      "sid_tidak_diperbarui_desa": 10,
+      "sid_tidak_ada_desa": 9
     },
     "indeks_desa_2025_mempawah": {
       "kab": "MEMPAWAH",

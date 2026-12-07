@@ -29,8 +29,86 @@ pub struct WelfareDashboardReport {
     pub laku_pandai_series: Vec<SimpleYearPoint>,
     pub financing_summary: FinancingSummary,
     pub guardrail_series: Vec<GuardrailYearPoint>,
+    pub distribusi_2026: Vec<DistribusiPengeluaran2026Item>,
+    pub sakernas_trend: Vec<SakernasTrendPoint>,
+    pub jam_kerja_2024: Option<JamKerja2024Summary>,
+    pub podes_2025: Option<Podes2025Summary>,
+    pub hunian_2026: Option<Susenas2026HunianSummary>,
     pub traps: Vec<WelfareMethodTrap>,
     pub roadmap_gaps: Vec<WelfareRoadmapGap>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct DistribusiPengeluaran2026Item {
+    pub kelompok: String,
+    pub makanan_rp: i64,
+    pub bukan_makanan_rp: i64,
+    pub total_rp: i64,
+    pub engel_pct: f64,
+    pub pangsa_konsumsi_pct: f64,
+    pub kalori_kkal: f64,
+    pub protein_gram: f64,
+    pub rse_total_pct: f64,
+    pub rse_protein_pct: f64,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SakernasTrendPoint {
+    pub year: String,
+    pub formal_pct: f64,
+    pub informal_pct: f64,
+    pub total_bekerja: i64,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct JamKerja2024Summary {
+    pub penuh_35plus_pct: f64,
+    pub kurang_35_pct: f64,
+    pub jam_15_34_pct: f64,
+    pub jam_1_14_pct: f64,
+    pub jam_sementara_0_pct: f64,
+    pub pekerja_penuh_orang: i64,
+    pub pekerja_kurang_35_orang: i64,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Podes2025Summary {
+    pub total_desa_kelurahan: usize,
+    pub desa_count: usize,
+    pub kelurahan_count: usize,
+    pub jalan_aspal_beton_desa: usize,
+    pub jalan_diperkeras_sadaniang_desa: usize,
+    pub internet_4g_5g_desa: usize,
+    pub internet_3g_desa: usize,
+    pub internet_blankspot_sadaniang_desa: usize,
+    pub pasar_permanen: usize,
+    pub pasar_semi_permanen: usize,
+    pub pertokoan: usize,
+    pub tanpa_pasar_desa: usize,
+    pub bank_pemerintah: usize,
+    pub bank_swasta: usize,
+    pub bpr: usize,
+    pub tanpa_bank_desa: usize,
+    pub puskesmas: usize,
+    pub pustu: usize,
+    pub rumah_sakit: usize,
+    pub klinik_utama: usize,
+    pub klinik_pratama: usize,
+    pub sid_aktif_diperbarui_desa: usize,
+    pub sid_tidak_diperbarui_desa: usize,
+    pub sid_tidak_ada_desa: usize,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Susenas2026HunianSummary {
+    pub rumah_milik_sendiri_pct: f64,
+    pub bab_sendiri_pct: f64,
+    pub kloset_leher_angsa_pct: f64,
+    pub air_minum_kemasan_isi_ulang_pct: f64,
+    pub air_minum_sumur_terlindung_pct: f64,
+    pub air_minum_lainnya_pct: f64,
+    pub air_mandi_tak_terlindung_pct: f64,
+    pub listrik_pln_pct: f64,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -229,6 +307,12 @@ struct Meter2Raw {
     engel_food_share_pct: BTreeMap<String, f64>,
     gini_ratio: BTreeMap<String, f64>,
     protein_gram_kapita_hari: BTreeMap<String, f64>,
+    #[serde(default)]
+    kalori_kkal_kapita_hari_2026: Option<f64>,
+    #[serde(default)]
+    distribusi_pengeluaran_2026: Vec<DistribusiPengeluaran2026Item>,
+    #[serde(default)]
+    susenas_2026_hunian: Option<Susenas2026HunianSummary>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -236,6 +320,12 @@ struct Meter3Raw {
     tpt_pct: BTreeMap<String, f64>,
     tpak_pct: BTreeMap<String, f64>,
     sakernas_2023_employment_structure: Sakernas2023Raw,
+    #[serde(default)]
+    sakernas_2025_employment_structure: Option<Sakernas2023Raw>,
+    #[serde(default)]
+    sakernas_formal_informal_trend: Vec<SakernasTrendPoint>,
+    #[serde(default)]
+    sakernas_2024_jam_kerja: Option<JamKerja2024Summary>,
     #[serde(default)]
     umk_2025_kalbar_benchmark: Vec<UmkRowRaw>,
     #[serde(default)]
@@ -292,6 +382,8 @@ struct Meter5Raw {
     pembiayaan_kur_umi_mempawah: Option<PembiayaanRaw>,
     #[serde(default)]
     umkm_sidt_kbli_2020_mempawah: Option<UmkmSidtRaw>,
+    #[serde(default)]
+    podes_2025_mempawah: Option<Podes2025Summary>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -483,7 +575,15 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
 
     let (tpt_y, tpt_v) = latest_kv(&m3.tpt_pct);
     let (_tpak_y, tpak_v) = latest_kv(&m3.tpak_pct);
-    let sak = &m3.sakernas_2023_employment_structure;
+    let sak = m3
+        .sakernas_2025_employment_structure
+        .as_ref()
+        .unwrap_or(&m3.sakernas_2023_employment_structure);
+    let sak_year = if m3.sakernas_2025_employment_structure.is_some() {
+        "2025"
+    } else {
+        "2023"
+    };
     let umk_mempawah = m3
         .umk_2025_kalbar_benchmark
         .iter()
@@ -700,6 +800,16 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
         .map(|u| u.total_units)
         .unwrap_or(0);
 
+    let b40_row = m2
+        .distribusi_pengeluaran_2026
+        .iter()
+        .find(|d| d.kelompok.contains("Terbawah"));
+    let t20_row = m2
+        .distribusi_pengeluaran_2026
+        .iter()
+        .find(|d| d.kelompok.contains("Teratas"));
+    let kalori_26 = m2.kalori_kkal_kapita_hari_2026.unwrap_or(1912.38);
+
     let meters = vec![
         WelfareMeterCard {
             id: "meter-1".into(),
@@ -764,45 +874,53 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
             id: "meter-2".into(),
             code: "Meteran 2".into(),
             title: "Dompet Warga & Tekanan Biaya Hidup".into(),
-            subtitle: "Mengukur daya beli mayoritas warga, porsi pangan (Engel's share), & ketimpangan.".into(),
-            status: "partial".into(),
-            status_label: "Sebagian Tersedia + 3 Celah Hulu".into(),
+            subtitle: "Mengukur daya beli mayoritas warga, porsi pangan (Engel's share), & distribusi 40%-40%-20%.".into(),
+            status: "alert".into(),
+            status_label: "Engel Melonjak ke 59,55% (2026)".into(),
             takeaway: format!(
-                "Pengeluaran riil per kapita naik ke Rp{} rb/thn ({}), namun porsi belanja makanan masih {}% ({}) sehingga mayoritas anggaran rumah tangga sensitif harga pangan.",
-                fmt_int_id(exp_v.round() as i64),
-                exp_y,
+                "Engel's share 2026 melonjak ke {}% (tertinggi sejak 2018; kelompok 40% terbawah {}% dengan total belanja Rp{} rb/kap/bln). Konsumsi kalori rata-rata {} kkal/hr masih di bawah AKG 2.100 kkal.",
                 fmt_dec(engel_v, 2),
-                engel_y,
+                fmt_dec(b40_row.map(|r| r.engel_pct).unwrap_or(64.04), 2),
+                fmt_int_id(b40_row.map(|r| r.total_rp / 1000).unwrap_or(821)),
+                fmt_dec(kalori_26, 0),
             ),
             metrics: vec![
                 WelfareMeterMetric {
-                    label: "Pengeluaran Riil per Kapita".into(),
+                    label: "Pengeluaran Riil per Kapita (IPM)".into(),
                     value: format!("Rp{} rb/thn", fmt_int_id(exp_v.round() as i64)),
                     period: exp_y,
                     source_label: "BPS (Dimensi Standar Hidup Layak IPM)".into(),
                     scope_badge: "Kab. Mempawah".into(),
-                    note: "Angka disesuaikan daya beli, tetapi masih berupa rata-rata/mean.".into(),
+                    note: format!(
+                        "Distribusi Susenas 2026: 40% Terbawah Rp{} rb vs 20% Teratas Rp{} rb/bln (rasio 2,72×; pangsa B40 25,52%).",
+                        fmt_int_id(b40_row.map(|r| r.total_rp / 1000).unwrap_or(821)),
+                        fmt_int_id(t20_row.map(|r| r.total_rp / 1000).unwrap_or(2230)),
+                    ),
                 },
                 WelfareMeterMetric {
                     label: "Porsi Pengeluaran Pangan (Engel's Share)".into(),
                     value: format!("{}%", fmt_dec(engel_v, 2)),
                     period: engel_y,
-                    source_label: "Susenas BPS (Makanan vs Non-Makanan)".into(),
+                    source_label: "BPS Mempawah — Statistik Kesra 2026 Tabel 7.1".into(),
                     scope_badge: "Kab. Mempawah".into(),
-                    note: "Naik dibanding 2021 (54,04%) dan 2022 (55,22%); WebAPI BPS terbaru baru tersedia s.d. 2023.".into(),
+                    note: "Berbalik naik tajam dari 56,88% (2025) menjadi 59,55% (2026); kelompok 40% terbawah 64,04% (RSE 1,67%).".into(),
                 },
                 WelfareMeterMetric {
-                    label: "Rasio Gini & Konsumsi Protein".into(),
-                    value: format!("Gini {} · {} g/hr", fmt_dec(gini_v, 3), fmt_dec(prot_v, 2)),
+                    label: "Gini, Protein, & Kalori Harian".into(),
+                    value: format!("Gini {} · {} g · {} kkal", fmt_dec(gini_v, 3), fmt_dec(prot_v, 2), fmt_dec(kalori_26, 0)),
                     period: format!("{gini_y} / {prot_y}"),
-                    source_label: "Susenas BPS".into(),
+                    source_label: "BPS Mempawah — Statistik Kesra 2026 Tabel 7.2–7.3".into(),
                     scope_badge: "Kab. Mempawah".into(),
-                    note: "Rasio Gini rentan bias under-reporting rumah tangga 10% teratas.".into(),
+                    note: format!(
+                        "Protein 40% terbawah {} g/hr vs 20% teratas {} g/hr (RSE 1,82%–2,84%).",
+                        fmt_dec(b40_row.map(|r| r.protein_gram).unwrap_or(49.24), 2),
+                        fmt_dec(t20_row.map(|r| r.protein_gram).unwrap_or(77.87), 2),
+                    ),
                 },
             ],
             missing_items: vec![
-                "Median pengeluaran per kapita riil & pertumbuhan 40% terbawah (shared prosperity)".into(),
-                "Rasio Palma (rasio 10% teratas terhadap 40% terbawah) & Engel's share 2024–2026".into(),
+                "Median (persentil ke-50) pengeluaran per kapita riil & laju pertumbuhan mikro panel B40".into(),
+                "Rasio Palma resmi (10% teratas / 40% terbawah; saat ini tersedia rasio 20%/40% = 1,36× pangsa)".into(),
             ],
         },
         WelfareMeterCard {
@@ -810,15 +928,16 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
             code: "Meteran 3".into(),
             title: "Kualitas Kerja & Perlindungan Pekerja".into(),
             subtitle: "Mengecek apakah pekerja lokal masuk kerja formal berupah layak atau bertahan di sektor informal.".into(),
-            status: "partial".into(),
-            status_label: "Informal 55,57% · UMK 2025 Setara UMP".into(),
+            status: "alert".into(),
+            status_label: "Informal Naik ke 57,39% (2025)".into(),
             takeaway: format!(
-                "TPT turun ke {}% ({}), tetapi Sakernas terakhir yang terpublikasi (2023) mencatat {}% pekerja informal ({} org) dan UMK 2025 Rp{} setara UMP Kalbar.",
+                "TPT turun ke {}% ({}), tetapi Sakernas Agustus {} mencatat pekerja informal naik kembali ke {}% ({} org) dibanding 2024 (51,14%). Pada 2024, {}% bekerja <35 jam/minggu.",
                 fmt_dec(tpt_v, 2),
                 tpt_y,
+                sak_year,
                 fmt_dec(sak.informal_pct, 2),
                 fmt_int_id(sak.informal_pekerja),
-                fmt_int_id(umk_mempawah),
+                fmt_dec(m3.sakernas_2024_jam_kerja.as_ref().map(|j| j.kurang_35_pct).unwrap_or(37.60), 2),
             ),
             metrics: vec![
                 WelfareMeterMetric {
@@ -827,15 +946,15 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
                     period: tpt_y,
                     source_label: "Sakernas BPS".into(),
                     scope_badge: "Kab. Mempawah".into(),
-                    note: "TPT rendah dapat menyembunyikan kerja paruh waktu berupah rendah.".into(),
+                    note: "TPT turun, tetapi berbarengan dengan naiknya pekerja sektor informal dan pekerja keluarga tak dibayar.".into(),
                 },
                 WelfareMeterMetric {
                     label: "Pekerja Formal vs Informal".into(),
                     value: format!("{}% vs {}%", fmt_dec(sak.formal_pct, 2), fmt_dec(sak.informal_pct, 2)),
-                    period: "2023".into(),
-                    source_label: "Sakernas BPS Kab. Mempawah".into(),
+                    period: sak_year.into(),
+                    source_label: "BPS Prov. Kalbar — Sakernas Ags 2025 Tabel 3.18.1".into(),
                     scope_badge: "Kab. Mempawah".into(),
-                    note: format!("Formal {} dari {} total bekerja.", fmt_int_id(sak.formal_pekerja), fmt_int_id(sak.total_bekerja)),
+                    note: format!("Formal {} dari {} total bekerja; jam kerja <35 jam/mgg (2024): 37,60% (61.310 org).", fmt_int_id(sak.formal_pekerja), fmt_int_id(sak.total_bekerja)),
                 },
                 WelfareMeterMetric {
                     label: "UMK 2025 & Bantuan Jamsos Pekerja Rentan".into(),
@@ -847,7 +966,7 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
                 },
             ],
             missing_items: vec![
-                "Pembaruan struktur formal vs informal Sakernas 2024–2026 & tingkat setengah pengangguran".into(),
+                "Rincian formal/informal Sakernas 2026 & setengah pengangguran 2025–2026 per kabupaten".into(),
                 "Median upah bersih riil buruh kabupaten & kepesertaan aktif penuh BPJS TK (PU/BPU)".into(),
             ],
         },
@@ -942,11 +1061,20 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
                     period: "2025 / 2024".into(),
                     source_label: "Bapenda Mempawah & Diskop UKM Kalbar".into(),
                     scope_badge: "Kab. Mempawah".into(),
-                    note: format!("{} kec · {} desa/kel ({} KK, {} usaha Wilkerstat). {}", m5.wilkerstat_coverage.kecamatan_count, m5.wilkerstat_coverage.desa_kelurahan_count, fmt_int_id(m5.wilkerstat_coverage.kk_total), fmt_int_id(m5.wilkerstat_coverage.usaha_total), m5.usaha_mikro_quality_note),
+                    note: format!(
+                        "{} kec · {} desa/kel ({} KK, {} usaha Wilkerstat). Podes 2025: {} tanpa bank, {} tanpa pasar, 4 blankspot & 3 jalan non-aspal di Sadaniang. {}",
+                        m5.wilkerstat_coverage.kecamatan_count,
+                        m5.wilkerstat_coverage.desa_kelurahan_count,
+                        fmt_int_id(m5.wilkerstat_coverage.kk_total),
+                        fmt_int_id(m5.wilkerstat_coverage.usaha_total),
+                        m5.podes_2025_mempawah.as_ref().map(|p| p.tanpa_bank_desa).unwrap_or(60),
+                        m5.podes_2025_mempawah.as_ref().map(|p| p.tanpa_pasar_desa).unwrap_or(45),
+                        m5.usaha_mikro_quality_note,
+                    ),
                 },
             ],
             missing_items: vec![
-                "Skor granular 6 dimensi Indeks Desa per-desa (portal SID Kemendesa) & Podes terbaru".into(),
+                "Skor granular 6 dimensi Indeks Desa per-desa (portal SID Kemendesa; ringkasan Podes 2025 sudah aktif)".into(),
                 "Omzet UMKM vs usaha besar hasil SE2026, nominal KUR 2024–2025, PBJT 2026+, & komposit IPEI Bappenas".into(),
             ],
         },
@@ -1029,17 +1157,17 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
         WelfareRoadmapGap {
             id: "gap-susenas-median".into(),
             meter_label: "Meteran 2 & 4".into(),
-            indicator_title: "Median pengeluaran riil, konsumsi 40% terbawah, Rasio Palma, & populasi hampir miskin (1,2–1,5× GK)".into(),
-            status_label: "Belum dirilis di WebAPI BPS — dijadwalkan".into(),
+            indicator_title: "Median pengeluaran riil, pertumbuhan panel B40, Rasio Palma (10%/40%), & populasi hampir miskin (1,2–1,5× GK)".into(),
+            status_label: "Distribusi 40%-40%-20% 2026 & Engel 2026 masuk; median & Palma menyusul".into(),
             target_window: "Triwulan I 2027".into(),
-            source_plan: "Tabulasi resmi Susenas BPS Kab. Mempawah dengan guard RSE <= 25%.".into(),
+            source_plan: "Tabulasi mikro Susenas BPS Kab. Mempawah dengan guard RSE <= 25%.".into(),
             action_url: "/peta-jalan".into(),
         },
         WelfareRoadmapGap {
             id: "gap-sakernas-bpjs".into(),
             meter_label: "Meteran 3".into(),
-            indicator_title: "Sakernas 2024–2026 (formal/informal, median upah riil, setengah pengangguran) & kepesertaan penuh BPJS TK".into(),
-            status_label: "UMK 2025 & Jamsos Rentan masuk; Sakernas lanjut menyusul".into(),
+            indicator_title: "Sakernas 2026 (formal/informal, median upah riil, setengah pengangguran 2025–2026) & kepesertaan penuh BPJS TK".into(),
+            status_label: "Sakernas 2024–2025, jam kerja 2024, & UMK 2025 masuk; Sakernas 2026 menyusul".into(),
             target_window: "Triwulan I 2027".into(),
             source_plan: "BPS Kab. Mempawah & pertukaran agregat non-PII BPJS TK / Disnaker.".into(),
             action_url: "/peta-jalan".into(),
@@ -1056,8 +1184,8 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
         WelfareRoadmapGap {
             id: "gap-indeks-desa".into(),
             meter_label: "Meteran 5".into(),
-            indicator_title: "Skor granular 6 dimensi Indeks Desa per-desa (2025–2026) & Podes mutakhir".into(),
-            status_label: "Rekap status 2025 masuk PG; skor 6 dimensi per-desa menunggu SID".into(),
+            indicator_title: "Skor granular 6 dimensi Indeks Desa per-desa (2025–2026)".into(),
+            status_label: "Rekap status ID 2025 & Podes 2025 sudah masuk PG; skor 6 dimensi per-desa menunggu SID".into(),
             target_window: "Triwulan I–II 2027".into(),
             source_plan: "Portal SID Kemendesa (saat ini API lama SSL expired) & DPMD Mempawah.".into(),
             action_url: "/peta-jalan".into(),
@@ -1093,7 +1221,7 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
             summary: "Data BPS triwulanan 2026 terbaru yang baru ditarik ke PostgreSQL mempertegas pola 2025: saat Industri Pengolahan tumbuh di atas 40–58%, pertumbuhan Konsumsi Rumah Tangga (PK-RT) melambat ke +3,86% (Q2) dan +4,65% (Q3), membuat porsi konsumsi warga dalam PDRB menyusut ke 52,74%.".into(),
             decision_rule: "Aturan baca 5+1: PDRB tinggi + Meteran Dompet Warga & Kualitas Kerja tertinggal = alarm evaluasi vokasi tenaga kerja lokal, kemitraan rantai pasok UMKM, dan pengendalian harga pangan.".to_string(),
         },
-        available_count: 22,
+        available_count: 27,
         gap_count: roadmap_gaps.len(),
         meters,
         enclave_series,
@@ -1109,6 +1237,11 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
         laku_pandai_series,
         financing_summary,
         guardrail_series,
+        distribusi_2026: m2.distribusi_pengeluaran_2026.clone(),
+        sakernas_trend: m3.sakernas_formal_informal_trend.clone(),
+        jam_kerja_2024: m3.sakernas_2024_jam_kerja.clone(),
+        podes_2025: m5.podes_2025_mempawah.clone(),
+        hunian_2026: m2.susenas_2026_hunian.clone(),
         traps,
         roadmap_gaps,
     })
@@ -1128,6 +1261,11 @@ mod tests {
         assert_eq!(report.meters.len(), 6);
         assert_eq!(report.quarterly_2026.len(), 3);
         assert_eq!(report.village_disparity.len(), 9);
+        assert_eq!(report.distribusi_2026.len(), 3);
+        assert_eq!(report.sakernas_trend.len(), 3);
+        assert!(report.jam_kerja_2024.is_some());
+        assert!(report.podes_2025.is_some());
+        assert!(report.hunian_2026.is_some());
         assert!(!report.umk_benchmark.is_empty());
         assert!(!report.indeks_desa_2025_kalbar.is_empty());
         assert!(!report.roadmap_gaps.is_empty());

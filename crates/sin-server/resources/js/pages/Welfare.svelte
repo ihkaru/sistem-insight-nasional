@@ -7,6 +7,7 @@
   import AppShell from "@/components/layout/AppShell.svelte";
   import Badge from "@/components/ui/Badge.svelte";
   import WelfareVisualGallery from "@/components/welfare/WelfareVisualGallery.svelte";
+  import WelfareMicroPubGallery from "@/components/welfare/WelfareMicroPubGallery.svelte";
   import WelfareMeterGrid from "@/components/welfare/WelfareMeterGrid.svelte";
   import WelfareEnclavePanel from "@/components/welfare/WelfareEnclavePanel.svelte";
   import WelfareTrapsAndGaps from "@/components/welfare/WelfareTrapsAndGaps.svelte";
@@ -39,7 +40,7 @@
         </div>
         <div class="calm-meta-bar" style="margin-top: 0">
           <Badge tone="ok"><HeartPulse size={12} /> <span>{report.available_count} Seri Hulu Aktif</span></Badge>
-          <Badge tone="neutral"><BarChart3 size={12} /> <span>14 Grafik Visual</span></Badge>
+          <Badge tone="neutral"><BarChart3 size={12} /> <span>18 Grafik Visual</span></Badge>
           <Badge tone="warn"><Database size={12} /> <span>{report.gap_count} Celah Peta Jalan</span></Badge>
         </div>
       </div>
@@ -50,7 +51,7 @@
         </button>
         <button type="button" class="calm-tab" class:is-active={activeTab === "charts"} onclick={() => (activeTab = "charts")}>
           <BarChart3 size={14} />
-          <span>Fokus 14 Grafik</span>
+          <span>Fokus 18 Grafik</span>
         </button>
         <button type="button" class="calm-tab" class:is-active={activeTab === "meters"} onclick={() => (activeTab = "meters")}>
           <span>6 Kartu Meteran (5+1)</span>
@@ -83,6 +84,7 @@
 
     {#if activeTab === "all" || activeTab === "charts"}
       <WelfareVisualGallery {report} />
+      <WelfareMicroPubGallery {report} />
     {/if}
 
     {#if activeTab === "all" || activeTab === "meters" || activeTab === "alert"}

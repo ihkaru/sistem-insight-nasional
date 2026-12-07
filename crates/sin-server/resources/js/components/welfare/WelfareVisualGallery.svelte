@@ -161,10 +161,10 @@
     />
 
     <WelfareBarChart
-      title="7. Struktur Pekerja Formal vs Informal (Sakernas 2023)"
-      subtitle="Warna terakota = Formal (44,43% / 66.332 org); warna teal = Informal (55,57% / 82.963 org)."
+      title="7. Struktur Pekerja Formal vs Informal (Sakernas Agustus 2025)"
+      subtitle="Warna terakota = Formal (42,61% / 70.170 org); warna teal = Informal (57,39% / 94.496 org)."
       scope="Kab. Mempawah"
-      source="BPS Kab. Mempawah — Sakernas Agustus 2023 (Status Pekerjaan Utama)"
+      source="BPS Prov. Kalbar — Keadaan Angkatan Kerja Agustus 2025 Tabel 3.18.1 (Kab. Mempawah)"
       items={report.employment_breakdown}
     />
 

@@ -2091,6 +2091,12 @@ fn parse_csv_bytes(
         let mut dim_map = Map::new();
         let mut time_period = Utc::now().format("%Y").to_string();
         let mut area_code = req.ref_area_code.clone();
+        let mut indicator_id = format!("{}.row", req.indicator_prefix);
+        let mut indicator_name = req.activity_name.clone();
+        let mut unit = req.default_unit.clone();
+        let mut obs_status: Option<String> = None;
+        let mut rse_pct: Option<f64> = None;
+        let mut explicit_obs_val: Option<f64> = None;
         let mut first_num: Option<f64> = None;
 
         for (i, val) in rec.iter().enumerate() {
@@ -2109,17 +2115,42 @@ fn parse_csv_bytes(
             let lower = key.to_ascii_lowercase();
             if lower == "tahun" || lower == "year" || lower == "periode" || lower == "time_period" {
                 time_period = trimmed.to_string();
+                continue;
             } else if matches!(
                 lower.as_str(),
                 "kode_wilayah"
                     | "iddesa"
                     | "ref_area"
+                    | "ref_area_code"
                     | "kode_bps_kabupaten"
                     | "kode_bps_kecamatan"
                     | "kode_wilayah_kerja_statistik"
                     | "kode_wilayah_kerja_statistik_kecamatan"
             ) {
                 area_code = trimmed.to_string();
+                continue;
+            } else if lower == "indicator_id" || lower == "kode_indikator" {
+                indicator_id = trimmed.to_string();
+                continue;
+            } else if lower == "indicator_name" || lower == "nama_indikator" {
+                indicator_name = trimmed.to_string();
+                continue;
+            } else if lower == "unit" || lower == "satuan" {
+                unit = trimmed.to_string();
+                continue;
+            } else if lower == "obs_status" || lower == "status_observasi" {
+                obs_status = Some(trimmed.to_string());
+                continue;
+            } else if lower == "rse_pct" || lower == "rse" {
+                if let Some(v) = parse_flexible_number(trimmed) {
+                    rse_pct = Some(v);
+                }
+                continue;
+            } else if lower == "obs_value" || lower == "nilai" || lower == "value" {
+                if let Some(n) = parse_flexible_number(trimmed) {
+                    explicit_obs_val = Some(n);
+                }
+                continue;
             } else if first_num.is_none()
                 && !matches!(
                     lower.as_str(),
@@ -2131,6 +2162,7 @@ fn parse_csv_bytes(
                         | "kode_faskes"
                         | "kode_puskesmas"
                         | "kode_kbli"
+                        | "no_tabel"
                 )
             {
                 if let Some(n) = parse_flexible_number(trimmed) {
@@ -2140,25 +2172,36 @@ fn parse_csv_bytes(
             dim_map.insert(key, Value::String(trimmed.to_string()));
         }
 
-        if dim_map.is_empty() {
+        let obs_value = explicit_obs_val.or(first_num);
+        let reliability_grade = rse_pct.map(|v| {
+            if v <= 25.0 {
+                "A".to_string()
+            } else if v <= 50.0 {
+                "B".to_string()
+            } else {
+                "C".to_string()
+            }
+        });
+
+        if dim_map.is_empty() && obs_value.is_none() {
             ghost_empty_rows += 1;
             continue;
         }
         observations.push(ObservationInput {
-            indicator_id: format!("{}.row", req.indicator_prefix),
-            indicator_name: req.activity_name.clone(),
+            indicator_id,
+            indicator_name,
             ref_area_code: area_code,
             ref_area_tier: req.tier,
             time_period,
-            obs_value: first_num,
+            obs_value,
             obs_value_text: None,
-            unit: req.default_unit.clone(),
-            obs_status: None,
-            rse_pct: None,
+            unit,
+            obs_status,
+            rse_pct,
             ci_lower: None,
             ci_upper: None,
             sample_n: None,
-            reliability_grade: None,
+            reliability_grade,
             dimensions: Value::Object(dim_map),
             attributes: json!({ "delimiter": (delimiter as char).to_string() }),
         });
@@ -3776,4 +3819,41 @@ pub fn parse_tabular_bytes_smart(
             "headers_sample": headers_sample
         }),
     ))
+}
+
+#[cfg(test)]
+mod csv_canonical_tests {
+    use super::*;
+
+    #[test]
+    fn parse_csv_respects_canonical_sdmx_columns_and_rse_grade() {
+        let csv = "time_period,ref_area_code,indicator_id,indicator_name,obs_value,unit,rse_pct,obs_status,kelompok\n\
+                   2026,6104,bps.pengeluaran_per_kapita_total_rp,Pengeluaran Total per Kapita,821036,rupiah_bulan,1.67,final,40_terbawah\n";
+        let req = FileIngestRequest {
+            path: "sample.csv".into(),
+            format: Some(SourceFormat::Csv),
+            activity_name: "Default Activity".into(),
+            activity_id: "ACT-CSV".into(),
+            collector_entity_id: "COL-BPS".into(),
+            tier: GovernanceTier::Kabkot,
+            ref_area_code: "6104".into(),
+            indicator_prefix: "bps.fallback".into(),
+            default_unit: "unit".into(),
+            executor_mode: "cli".into(),
+            dry_run: true,
+        };
+        let (obs, rejected, _, _) = parse_csv_bytes(csv.as_bytes(), &req).expect("parse csv");
+        assert_eq!(rejected, 0);
+        assert_eq!(obs.len(), 1);
+        let row = &obs[0];
+        assert_eq!(row.indicator_id, "bps.pengeluaran_per_kapita_total_rp");
+        assert_eq!(row.indicator_name, "Pengeluaran Total per Kapita");
+        assert_eq!(row.obs_value, Some(821036.0));
+        assert_eq!(row.unit, "rupiah_bulan");
+        assert_eq!(row.rse_pct, Some(1.67));
+        assert_eq!(row.reliability_grade.as_deref(), Some("A"));
+        assert_eq!(row.obs_status.as_deref(), Some("final"));
+        assert_eq!(row.dimensions.get("kelompok").and_then(Value::as_str), Some("40_terbawah"));
+        assert!(row.dimensions.get("rse_pct").is_none());
+    }
 }
