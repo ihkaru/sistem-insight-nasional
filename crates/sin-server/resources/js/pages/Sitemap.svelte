@@ -92,7 +92,7 @@
         <p>Crosswalk 10-digit penuh, disparitas IDM 60 desa per kecamatan, profil spasial akar rumput, &amp; 4 Desa Cantik percontohan.</p>
         <div class="sitemap-tier-links">
           <Link href="/?peran=desa">Workspace Peran Desa <ArrowUpRight size={13} /></Link>
-          <Link href="/kalender?peran=desa">Kalender RKP Desa <ArrowUpRight size={13} /></Link>
+          <Link href="/timeline?sumber=calendar&tampilan=agenda&peran=desa">Jadwal RKP Desa <ArrowUpRight size={13} /></Link>
         </div>
       </article>
     </section>
@@ -111,8 +111,8 @@
       <div class="welfare-panel">
         <h2 style="margin: 0 0 0.55rem; font-size: 1.05rem">B. Jadwal, Tata Kelola, &amp; Operasi</h2>
         <ul class="sitemap-list">
-          <li><Link href="/timeline"><strong>/timeline</strong> — Timeline Terpadu Jira (Kalender + Peta Jalan)</Link></li>
-          <li><Link href="/kalender"><strong>/kalender</strong> — Kalender Tenggat Resmi ({total_events} peristiwa terverifikasi)</Link></li>
+          <li><Link href="/timeline"><strong>/timeline</strong> — Timeline &amp; Jadwal Terpadu (Kalender + Peta Jalan)</Link></li>
+          <li><Link href="/timeline?sumber=calendar&tampilan=agenda"><strong>/timeline?sumber=calendar</strong> — Agenda Jadwal Resmi ({total_events} peristiwa · alias 301 dari <code>/kalender</code>)</Link></li>
           <li><Link href="/peta-jalan"><strong>/peta-jalan</strong> — Ruang Kendali Peta Jalan ({roadmap_done}/{roadmap_total} selesai)</Link></li>
           <li><Link href="/arsitektur"><strong>/arsitektur</strong> — Visualisasi Arsitektur FINOS CALM ({calm_models} model + SVG)</Link></li>
         </ul>

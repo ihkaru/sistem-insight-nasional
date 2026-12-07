@@ -16,6 +16,8 @@
 
   interface Props {
     active_role: string;
+    initial_source?: string;
+    initial_view?: string;
     as_of: string;
     total_items: number;
     available_labels: string[];
@@ -26,6 +28,8 @@
 
   let {
     active_role,
+    initial_source = "all",
+    initial_view = "gantt",
     as_of,
     total_items,
     available_labels,
@@ -41,12 +45,18 @@
   let search = $state("");
   let hideDone = $state(true);
   let onlyConfirm = $state(false);
-  let forceMobileGantt = $state(false);
+  let viewMode = $state<"gantt" | "agenda">("gantt");
   let activeItem = $state<TimelineItem | null>(null);
   let boardEl = $state<HTMLDivElement | null>(null);
 
   $effect(() => {
     selectedRole = normalizeRole(active_role) || "semua";
+  });
+  $effect(() => {
+    selectedSource = initial_source || "all";
+  });
+  $effect(() => {
+    viewMode = initial_view === "agenda" ? "agenda" : "gantt";
   });
 
   const scale = $derived(buildTimelineScale(zoom, as_of));
@@ -77,6 +87,24 @@
     persistRole(roleId === "semua" ? "" : roleId, true);
   }
 
+  function updateQueryParam(key: string, val: string, defaultVal: string) {
+    if (typeof window === "undefined") return;
+    const url = new URL(window.location.href);
+    if (!val || val === defaultVal) url.searchParams.delete(key);
+    else url.searchParams.set(key, val);
+    window.history.replaceState(null, "", url.pathname + url.search);
+  }
+
+  function onSourceChange(src: string) {
+    selectedSource = src;
+    updateQueryParam("sumber", src, "all");
+  }
+
+  function onViewModeChange(mode: "gantt" | "agenda") {
+    viewMode = mode;
+    updateQueryParam("tampilan", mode, "gantt");
+  }
+
   function jumpToday() {
     if (!boardEl || scale.todayPct === null) return;
     const trackWidth = Math.max(0, boardEl.scrollWidth - 340);
@@ -89,14 +117,14 @@
   });
 </script>
 
-<AppShell title="Timeline Jira Lintas Peran · Kabupaten Mempawah" activePath="/timeline" activeRole={selectedRole} wide={true}>
+<AppShell title="Timeline & Jadwal Lintas Peran · Kabupaten Mempawah" activePath="/timeline" activeRole={selectedRole} wide={true}>
   <main class="tl-page">
     <header class="tl-head">
       <div>
         <div class="hero-kicker">
-          Garis Waktu Terpadu (Acuan {as_of}) · Urut Tenggat Akhir ↑ lalu Tanggal Mulai ↑
+          Garis Waktu &amp; Kalender Terpadu (Acuan {as_of}) · Urut Tenggat Akhir ↑ lalu Mulai ↑
         </div>
-        <h1>Timeline Eksekusi &amp; Tenggat Kabupaten Mempawah</h1>
+        <h1>Timeline &amp; Jadwal Eksekusi Kabupaten Mempawah</h1>
       </div>
       <div class="card-meta" style="margin:0;">
         <Badge tone="ok">{scheduled.length} terjadwal</Badge>
@@ -115,10 +143,12 @@
       bind:search
       bind:hideDone
       bind:onlyConfirm
-      bind:forceMobileGantt
+      {viewMode}
       visibleCount={filteredAll.length}
       totalCount={total_items}
       {onRoleChange}
+      {onSourceChange}
+      {onViewModeChange}
       onJumpToday={jumpToday}
     />
 
@@ -126,13 +156,15 @@
       <TimelineGrid
         items={scheduled}
         {scale}
-        forceScroll={forceMobileGantt}
+        forceScroll={viewMode === "gantt"}
+        hiddenDesktop={viewMode === "agenda"}
         bind:boardEl
         onSelect={(it) => { activeItem = it; }}
       />
       <TimelineMobileList
         items={scheduled}
-        hidden={forceMobileGantt}
+        hidden={viewMode === "gantt"}
+        showAgendaDesktop={viewMode === "agenda"}
         onSelect={(it) => { activeItem = it; }}
       />
     {:else}

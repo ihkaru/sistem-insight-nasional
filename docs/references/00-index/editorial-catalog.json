@@ -31,8 +31,8 @@
       "roadmap_refs": ["PH-0019V", "PH-0019X"]
     },
     {
-      "url": "/kalender",
-      "label": "Buka Kalender Tenggat",
+      "url": "/timeline?sumber=calendar&tampilan=agenda",
+      "label": "Buka Timeline & Jadwal Resmi",
       "roadmap_refs": ["PH-0019D", "PH-0019E"]
     }
   ],

@@ -19,10 +19,12 @@
     search: string;
     hideDone: boolean;
     onlyConfirm: boolean;
-    forceMobileGantt: boolean;
+    viewMode: "gantt" | "agenda";
     visibleCount: number;
     totalCount: number;
     onRoleChange: (role: string) => void;
+    onSourceChange: (src: string) => void;
+    onViewModeChange: (mode: "gantt" | "agenda") => void;
     onJumpToday: () => void;
   }
 
@@ -36,10 +38,12 @@
     search = $bindable(),
     hideDone = $bindable(),
     onlyConfirm = $bindable(),
-    forceMobileGantt = $bindable(),
+    viewMode,
     visibleCount,
     totalCount,
     onRoleChange,
+    onSourceChange,
+    onViewModeChange,
     onJumpToday,
   }: Props = $props();
 
@@ -90,12 +94,27 @@
       />
     </div>
 
-    <select class="control-select" style="width: auto; min-width: 165px;" bind:value={selectedSource} aria-label="Filter Sumber">
+    <select
+      class="control-select"
+      style="width: auto; min-width: 165px;"
+      value={selectedSource}
+      onchange={(e) => onSourceChange(e.currentTarget.value)}
+      aria-label="Filter Sumber"
+    >
       <option value="all">Semua Sumber</option>
       {#each sourceOptions as so (so.key)}
         <option value={so.key}>{so.label}</option>
       {/each}
     </select>
+
+    <button
+      type="button"
+      class="filter-chip"
+      aria-pressed={selectedSource === "calendar"}
+      onclick={() => onSourceChange(selectedSource === "calendar" ? "all" : "calendar")}
+    >
+      Jadwal Resmi (Kalender)
+    </button>
 
     <select class="control-select" style="width: auto; min-width: 175px;" bind:value={selectedLabel} aria-label="Filter Label">
       <option value="all">Semua Label</option>
@@ -126,20 +145,24 @@
         <input type="checkbox" bind:checked={onlyConfirm} />
         <span>Hanya perlu konfirmasi lokal</span>
       </label>
-      <button
-        type="button"
-        class="btn btn-quiet btn-compact"
-        onclick={() => { forceMobileGantt = !forceMobileGantt; }}
-        title="Ganti antara kartu ringkas dan geser Gantt di layar kecil"
-      >
-        {#if forceMobileGantt}
-          <List size={14} />
-          <span>Mode Kartu HP</span>
-        {:else}
+      <div role="group" aria-label="Mode Tampilan" style="display:flex; gap:0.3rem;">
+        <button
+          type="button"
+          class="btn btn-compact {viewMode === 'gantt' ? 'btn-teal' : 'btn-quiet'}"
+          onclick={() => onViewModeChange("gantt")}
+        >
           <Columns3 size={14} />
-          <span>Mode Geser Gantt</span>
-        {/if}
-      </button>
+          <span>Gantt</span>
+        </button>
+        <button
+          type="button"
+          class="btn btn-compact {viewMode === 'agenda' ? 'btn-teal' : 'btn-quiet'}"
+          onclick={() => onViewModeChange("agenda")}
+        >
+          <List size={14} />
+          <span>Daftar Agenda</span>
+        </button>
+      </div>
     </div>
 
     <div class="tl-legend">

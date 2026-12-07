@@ -6,7 +6,6 @@
   import RefreshCw from "lucide-svelte/icons/refresh-cw";
   import LayoutGrid from "lucide-svelte/icons/layout-grid";
   import GanttChartSquare from "lucide-svelte/icons/gantt-chart-square";
-  import CalendarDays from "lucide-svelte/icons/calendar-days";
   import { copyShareUrl, roleLabel, withRoleHref } from "@/lib/roles";
 
   interface Props {
@@ -49,11 +48,7 @@
     {/if}
     <Link href={withRoleHref("/timeline", activeRole)} class="btn btn-quiet btn-compact">
       <GanttChartSquare size={14} />
-      <span>Timeline</span>
-    </Link>
-    <Link href={withRoleHref("/kalender", activeRole)} class="btn btn-quiet btn-compact">
-      <CalendarDays size={14} />
-      <span>Kalender</span>
+      <span>Timeline &amp; Jadwal</span>
     </Link>
     <button type="button" class="btn btn-compact" onclick={onCopy}>
       {#if copied}

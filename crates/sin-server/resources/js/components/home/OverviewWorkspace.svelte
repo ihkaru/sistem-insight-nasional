@@ -2,7 +2,6 @@
   import { Link } from "@inertiajs/svelte";
   import { fly } from "svelte/transition";
   import GanttChartSquare from "lucide-svelte/icons/gantt-chart-square";
-  import CalendarDays from "lucide-svelte/icons/calendar-days";
   import ListChecks from "lucide-svelte/icons/list-checks";
   import Presentation from "lucide-svelte/icons/presentation";
   import HeartPulse from "lucide-svelte/icons/heart-pulse";
@@ -80,11 +79,7 @@
       </a>
       <Link href="/timeline" class="btn btn-teal">
         <GanttChartSquare size={15} />
-        <span>Timeline Jira Lintas Peran</span>
-      </Link>
-      <Link href="/kalender" class="btn">
-        <CalendarDays size={15} />
-        <span>Kalender ({totalEvents})</span>
+        <span>Timeline &amp; {totalEvents} Jadwal Resmi</span>
       </Link>
       <Link href="/kesejahteraan" class="btn btn-quiet">
         <HeartPulse size={15} />

@@ -236,11 +236,14 @@ async fn editorial_web_portal_article_one_click_deck_and_assets_render_ok(app: A
     assert!(desa_html.contains("Pemerintah Desa / Desa Cantik"));
 
     let cal = app.get("/kalender?peran=desa").await;
-    cal.assert_ok();
-    let cal_html = cal.text();
-    assert!(cal_html.contains("Calendar"));
-    assert!(cal_html.contains("daftar usulan RKP Desa"));
-    assert!(!cal_html.contains("PH-0019D"));
+    cal.assert_status(301);
+    cal.assert_header("location", "/timeline?sumber=calendar&peran=desa");
+
+    let tl_cal = app.get("/timeline?sumber=calendar&peran=desa").await;
+    tl_cal.assert_ok();
+    let tl_cal_html = tl_cal.text();
+    assert!(tl_cal_html.contains("Timeline"));
+    assert!(tl_cal_html.contains("CAL-RKPDES-USULAN-KE-KABUPATEN"));
 
     let tl = app.get("/timeline?peran=desa").await;
     tl.assert_ok();

@@ -4,7 +4,6 @@
   import ArrowRight from "lucide-svelte/icons/arrow-right";
   import LayoutGrid from "lucide-svelte/icons/layout-grid";
   import GanttChartSquare from "lucide-svelte/icons/gantt-chart-square";
-  import CalendarDays from "lucide-svelte/icons/calendar-days";
   import Badge from "@/components/ui/Badge.svelte";
   import KpiStrip from "@/components/ui/KpiStrip.svelte";
   import type { LiveMacroStrip, RoleOption } from "@/lib/types";
@@ -64,11 +63,7 @@
       </button>
       <Link href="/timeline" class="btn">
         <GanttChartSquare size={15} />
-        <span>Timeline Jira</span>
-      </Link>
-      <Link href="/kalender" class="btn btn-quiet">
-        <CalendarDays size={15} />
-        <span>Kalender ({totalEvents})</span>
+        <span>Timeline &amp; {totalEvents} Jadwal</span>
       </Link>
     </div>
   </div>

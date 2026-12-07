@@ -3,7 +3,6 @@
   import { Link } from "@inertiajs/svelte";
   import Sun from "lucide-svelte/icons/sun";
   import Moon from "lucide-svelte/icons/moon";
-  import CalendarDays from "lucide-svelte/icons/calendar-days";
   import GanttChartSquare from "lucide-svelte/icons/gantt-chart-square";
   import ListChecks from "lucide-svelte/icons/list-checks";
   import Presentation from "lucide-svelte/icons/presentation";
@@ -71,14 +70,7 @@
         class="btn btn-quiet btn-compact {activePath === '/timeline' ? 'is-active' : ''}"
       >
         <GanttChartSquare size={15} />
-        <span>Timeline</span>
-      </Link>
-      <Link
-        href={withRoleHref("/kalender", effectiveRole)}
-        class="btn btn-quiet btn-compact {activePath === '/kalender' ? 'is-active' : ''}"
-      >
-        <CalendarDays size={15} />
-        <span>Kalender</span>
+        <span>Timeline &amp; Jadwal</span>
       </Link>
       <a href="/deck/indikator-strategis" class="btn btn-quiet btn-compact">
         <Presentation size={15} />

@@ -8,13 +8,19 @@
   interface Props {
     items: TimelineItem[];
     hidden: boolean;
+    showAgendaDesktop?: boolean;
     onSelect: (item: TimelineItem) => void;
   }
 
-  let { items, hidden, onSelect }: Props = $props();
+  let { items, hidden, showAgendaDesktop = false, onSelect }: Props = $props();
 </script>
 
-<div class="tl-mobile-list" class:is-hidden={hidden} aria-label="Daftar Timeline Ringkas Mobile">
+<div
+  class="tl-mobile-list"
+  class:is-hidden={hidden}
+  class:is-agenda-shown={showAgendaDesktop}
+  aria-label="Daftar Agenda dan Timeline"
+>
   {#each items as item (item.id)}
     <button
       type="button"
@@ -35,16 +41,21 @@
       </div>
 
       <div class="tl-row-title" style="font-size: 0.96rem;">{item.title}</div>
+      {#if item.summary}
+        <p class="tl-mcard-summary">{item.summary}</p>
+      {/if}
 
-      <div class="tl-mrange src-{item.source_kind} {item.status === 'done' ? 'is-done' : ''}">
-        <span>Mulai: {formatShortIdDate(item.start_date)}</span>
-        <span>Akhir: {formatShortIdDate(item.end_date)}</span>
-      </div>
+      <div class="tl-mrange">
+        <div class="tl-mrange-bar src-{item.source_kind} {item.status === 'done' ? 'is-done' : ''}">
+          <span>Mulai: {formatShortIdDate(item.start_date)}</span>
+          <span>Akhir: {formatShortIdDate(item.end_date)}</span>
+        </div>
 
-      <div class="card-meta" style="margin: 0.55rem 0 0;">
-        {#each item.labels.slice(0, 3) as lbl}
-          <Badge tone="neutral">{lbl}</Badge>
-        {/each}
+        <div class="card-meta" style="margin: 0.55rem 0 0;">
+          {#each item.labels.slice(0, 3) as lbl}
+            <Badge tone="neutral">{lbl}</Badge>
+          {/each}
+        </div>
       </div>
     </button>
   {/each}

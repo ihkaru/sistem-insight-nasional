@@ -7,7 +7,7 @@ use laravel::prelude::*;
 use laravel::view::Html;
 use serde::Serialize;
 use sin_core::{
-    CalendarQuery, CalmPortalReport, ExecutorFilter, ExecutorKind, LinkedInsightRef, PortalRoleMeta,
+    CalendarQuery, CalmPortalReport, ExecutorFilter, ExecutorKind, PortalRoleMeta,
     TimelineItem, TimelineQuery, TodoQuery, WelfareDashboardReport, load_calm_portal_report,
     load_welfare_dashboard_report, normalize_role_id, portal_roles_catalog, query_calendar,
     query_timeline, query_todos, resolve_calm_diagram_svg, role_display_label,
@@ -23,6 +23,13 @@ use crate::services::editorial::{
 #[laravel::query]
 pub struct RoleQueryParams {
     pub peran: Option<String>,
+}
+
+#[laravel::query]
+pub struct TimelineQueryParams {
+    pub peran: Option<String>,
+    pub sumber: Option<String>,
+    pub tampilan: Option<String>,
 }
 
 #[laravel::query]
@@ -74,38 +81,6 @@ struct HomeProps {
 }
 
 #[derive(Serialize)]
-struct PublicCalendarItem {
-    id: String,
-    title: String,
-    category: String,
-    category_label: String,
-    kind: String,
-    schedule_label: String,
-    window_bucket: String,
-    window_label: String,
-    verification: String,
-    verification_label: String,
-    needs_local_confirmation: bool,
-    owner_labels: Vec<String>,
-    roles: Vec<String>,
-    role_labels: Vec<String>,
-    legal_basis: Vec<String>,
-    related_insights: Vec<LinkedInsightRef>,
-    notes: String,
-}
-
-#[derive(Serialize)]
-struct CalendarProps {
-    active_role: String,
-    last_verified: String,
-    total_events: usize,
-    needs_confirmation_count: usize,
-    roles: Vec<RoleOptionProps>,
-    events: Vec<PublicCalendarItem>,
-    calendar_feedback_count: i64,
-}
-
-#[derive(Serialize)]
 struct RoadmapItemProps {
     id: String,
     wave: String,
@@ -150,6 +125,8 @@ struct RoadmapProps {
 #[derive(Serialize)]
 struct TimelineProps {
     active_role: String,
+    initial_source: String,
+    initial_view: String,
     as_of: String,
     total_items: usize,
     scheduled_count: usize,
@@ -298,74 +275,25 @@ pub async fn home(runtime: Inject<SinRuntime>, Query(params): Query<RoleQueryPar
     )
 }
 
-/// GET /kalender — Role-Filterable Calendar (SSoT: kalender-tenggat.json)
-pub async fn kalender(runtime: Inject<SinRuntime>, Query(params): Query<RoleQueryParams>) -> Page {
-    let counts = fetch_feedback_counts(&runtime).await;
-    let cards = build_catalog_cards(&runtime.repo_root, &counts);
-    let report = query_calendar(&runtime.repo_root, &CalendarQuery::default()).ok();
-
-    let (last_verified, total_events, needs_confirmation_count, event_counts, events) = match report
-    {
-        Some(r) => {
-            let mapped = r
-                .items
-                .into_iter()
-                .map(|ev| PublicCalendarItem {
-                    id: ev.id,
-                    title: ev.title,
-                    category: ev.category,
-                    category_label: ev.category_label,
-                    kind: ev.kind,
-                    schedule_label: ev.schedule_label,
-                    window_bucket: ev.window_bucket,
-                    window_label: ev.window_label,
-                    verification: ev.verification,
-                    verification_label: ev.verification_label,
-                    needs_local_confirmation: ev.needs_local_confirmation,
-                    owner_labels: ev.owner_labels,
-                    roles: ev.roles,
-                    role_labels: ev.role_labels,
-                    legal_basis: ev.legal_basis,
-                    related_insights: ev.related_insights,
-                    notes: ev.notes,
-                })
-                .collect();
-            (
-                r.last_verified,
-                r.total_events,
-                r.needs_confirmation_count,
-                r.counts_by_role,
-                mapped,
-            )
-        }
-        None => (today_iso_date(), 0, 0, HashMap::new(), Vec::new()),
-    };
-
-    let roles = build_role_options(&cards, &event_counts);
-    let active_role = params
+/// GET /kalender — Permanent redirect to unified `/timeline?sumber=calendar` (preserving `?peran=`).
+pub async fn kalender(Query(params): Query<RoleQueryParams>) -> Response {
+    let role = params
         .peran
         .as_deref()
         .and_then(normalize_role_id)
-        .unwrap_or("semua")
-        .to_string();
-    let calendar_feedback_count = *counts.get("kalender-tenggat").unwrap_or(&0);
-
-    inertia::render(
-        "Calendar",
-        CalendarProps {
-            active_role,
-            last_verified,
-            total_events,
-            needs_confirmation_count,
-            roles,
-            events,
-            calendar_feedback_count,
-        },
-    )
+        .filter(|r| *r != "semua");
+    let target = match role {
+        Some(r) => format!("/timeline?sumber=calendar&peran={r}"),
+        None => "/timeline?sumber=calendar".to_string(),
+    };
+    (StatusCode::MOVED_PERMANENTLY, [("location", target)]).into_response()
 }
 
-/// GET /timeline — Full-Page Jira-Style Timeline (SSoT: kalender + roadmap, end_date ASC -> start_date ASC)
-pub async fn timeline(runtime: Inject<SinRuntime>, Query(params): Query<RoleQueryParams>) -> Page {
+/// GET /timeline — Full-Page Unified Jira-Style Timeline & Calendar Agenda (SSoT: kalender + roadmap)
+pub async fn timeline(
+    runtime: Inject<SinRuntime>,
+    Query(params): Query<TimelineQueryParams>,
+) -> Page {
     let counts = fetch_feedback_counts(&runtime).await;
     let cards = build_catalog_cards(&runtime.repo_root, &counts);
     let cal_counts = query_calendar(&runtime.repo_root, &CalendarQuery::default())
@@ -401,6 +329,14 @@ pub async fn timeline(runtime: Inject<SinRuntime>, Query(params): Query<RoleQuer
         .and_then(normalize_role_id)
         .unwrap_or("semua")
         .to_string();
+    let initial_source = match params.sumber.as_deref() {
+        Some("calendar" | "human" | "hybrid" | "agent") => params.sumber.unwrap(),
+        _ => "all".to_string(),
+    };
+    let initial_view = match params.tampilan.as_deref() {
+        Some("agenda") => "agenda".to_string(),
+        _ => "gantt".to_string(),
+    };
     let timeline_feedback_count =
         *counts.get("kalender-tenggat").unwrap_or(&0) + *counts.get("peta-jalan").unwrap_or(&0);
 
@@ -408,6 +344,8 @@ pub async fn timeline(runtime: Inject<SinRuntime>, Query(params): Query<RoleQuer
         "Timeline",
         TimelineProps {
             active_role,
+            initial_source,
+            initial_view,
             as_of,
             total_items,
             scheduled_count,

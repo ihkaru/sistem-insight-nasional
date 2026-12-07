@@ -14,14 +14,20 @@
     items: TimelineItem[];
     scale: TimelineScale;
     forceScroll: boolean;
+    hiddenDesktop?: boolean;
     boardEl?: HTMLDivElement | null;
     onSelect: (item: TimelineItem) => void;
   }
 
-  let { items, scale, forceScroll, boardEl = $bindable(null), onSelect }: Props = $props();
+  let { items, scale, forceScroll, hiddenDesktop = false, boardEl = $bindable(null), onSelect }: Props = $props();
 </script>
 
-<div class="tl-board" class:force-scroll={forceScroll} bind:this={boardEl}>
+<div
+  class="tl-board"
+  class:force-scroll={forceScroll}
+  class:is-hidden-desktop={hiddenDesktop}
+  bind:this={boardEl}
+>
   <div class="tl-canvas" style="--tl-min-width: {scale.minWidthPx}px;">
     <div class="tl-row is-header">
       <div class="tl-left">Item · Urut Tenggat Akhir ↑ lalu Mulai ↑</div>

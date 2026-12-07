@@ -29,8 +29,8 @@
     <div class="site-footer-col">
       <strong class="site-footer-head">Jadwal &amp; Pelaksanaan</strong>
       <ul>
-        <li><Link href="/timeline">Timeline Terpadu (Jira View)</Link></li>
-        <li><Link href="/kalender">Kalender Tenggat Lintas Peran</Link></li>
+        <li><Link href="/timeline">Timeline &amp; Jadwal Terpadu</Link></li>
+        <li><Link href="/timeline?sumber=calendar&tampilan=agenda">Agenda Jadwal Resmi (Kalender)</Link></li>
         <li><Link href="/peta-jalan">Ruang Kendali Peta Jalan</Link></li>
       </ul>
     </div>

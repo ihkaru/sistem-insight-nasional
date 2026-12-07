@@ -66,15 +66,28 @@
 .tl-bar.is-done { background: var(--bar-done); opacity: 0.72; }
 .tl-bar.is-estimasi { border: 2px dashed rgba(255, 255, 255, 0.72); }
 
-/* Mobile Stacked Timeline Cards */
+/* Responsive Stacked Agenda / Timeline Cards */
 .tl-mobile-list { display: none; flex-direction: column; gap: 0.75rem; }
+.tl-board.is-hidden-desktop { display: none; }
+.tl-mobile-list.is-agenda-shown {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: 0.85rem;
+}
 .tl-mcard {
   background: var(--bg-sheet); border: 1px solid var(--border-rule); border-radius: var(--radius-md);
   padding: 0.95rem 1rem; text-align: left; width: 100%; cursor: pointer; font-family: var(--font-sans); color: var(--ink-primary);
+  display: flex; flex-direction: column;
 }
 .tl-mcard.is-urgent { border-left: 4px solid var(--accent-clay); }
+.tl-mcard-summary {
+  margin: 0.35rem 0 0; font-size: 0.82rem; line-height: 1.45; color: var(--ink-secondary);
+}
 .tl-mrange {
-  margin-top: 0.6rem; height: 26px; border-radius: 5px; padding: 0 0.6rem;
+  margin-top: auto; padding-top: 0.55rem;
+}
+.tl-mrange-bar {
+  height: 26px; border-radius: 5px; padding: 0 0.6rem;
   display: flex; align-items: center; justify-content: space-between; color: #FFF; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
 }
 

@@ -3,7 +3,6 @@
   import { fly } from "svelte/transition";
   import { flip } from "svelte/animate";
   import GanttChartSquare from "lucide-svelte/icons/gantt-chart-square";
-  import CalendarDays from "lucide-svelte/icons/calendar-days";
   import ListChecks from "lucide-svelte/icons/list-checks";
   import ArrowRight from "lucide-svelte/icons/arrow-right";
   import Badge from "@/components/ui/Badge.svelte";
@@ -45,11 +44,7 @@
       {/if}
       <Link href={`/timeline?peran=${activeRole}`} class="btn btn-teal">
         <GanttChartSquare size={15} />
-        <span>Timeline Peran Ini</span>
-      </Link>
-      <Link href={`/kalender?peran=${activeRole}`} class="btn">
-        <CalendarDays size={15} />
-        <span>{roleMeta.event_count} Jadwal</span>
+        <span>Timeline &amp; {roleMeta.event_count} Jadwal</span>
       </Link>
       {#if activeRole === "bps" || activeRole === "walidata"}
         <Link href={`/peta-jalan?peran=${activeRole}`} class="btn btn-quiet">
