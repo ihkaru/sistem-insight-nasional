@@ -47,11 +47,11 @@
 
 <section class="welfare-split" aria-label="Grafik Enklave, Spasial Kecamatan, dan PBJT">
   <DataTableFigure
-    title="PDRB vs Belanja Warga (PK-RT), 2020–2025"
+    title="PDRB vs Belanja Warga (PK-RT), 2011–2025"
     subtitle="Menguji apakah laju output ekonomi (LPE) langsung menggerakkan konsumsi rumah tangga atau terserap ke proyek modal (PMTB) & sektor ekspor."
     scope="Kab. Mempawah"
-    caption="Perbandingan laju PDRB, PK-RT riil, porsi PK-RT, porsi PMTB, dan kemiskinan P0 tahun 2020–2025"
-    source="BPS Kab. Mempawah — WebAPI PDRB Pengeluaran (Seri 2010) & Susenas Kemiskinan (2020–2025)"
+    caption="Perbandingan laju PDRB, PK-RT riil, porsi PK-RT, porsi PMTB, dan kemiskinan P0 tahun 2011–2025"
+    source="BPS Kab. Mempawah — WebAPI PDRB Pengeluaran (Seri 2010) & Susenas Kemiskinan (2011–2025)"
   >
     {#snippet icon()}
       <TrendingUp size={17} />
@@ -71,7 +71,7 @@
         <tr>
           <td><strong>{pt.year}</strong></td>
           <td>
-            <span>+{fmtNum(pt.pdrb_lpe_pct)}%</span>
+            <span>{pt.pdrb_lpe_pct >= 0 ? "+" : ""}{fmtNum(pt.pdrb_lpe_pct)}%</span>
             <div class="welfare-bar-track" style="margin-top: 3px">
               <div
                 class="welfare-bar-fill"
@@ -79,7 +79,7 @@
               ></div>
             </div>
           </td>
-          <td>+{fmtNum(pt.pkrt_lpe_pct)}%</td>
+          <td>{pt.pkrt_lpe_pct >= 0 ? "+" : ""}{fmtNum(pt.pkrt_lpe_pct)}%</td>
           <td>{fmtNum(pt.pkrt_share_pct)}%</td>
           <td>{fmtNum(pt.pmtb_share_pct)}%</td>
           <td>{fmtNum(pt.poverty_p0_pct)}%</td>

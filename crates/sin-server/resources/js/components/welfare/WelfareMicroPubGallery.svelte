@@ -11,8 +11,11 @@
 
   let { report }: Props = $props();
 
-  const engelLabels = $derived(report.wallet_series.map((p) => p.year));
-  const engelValues = $derived(report.wallet_series.map((p) => p.engel_share_pct));
+  const engelPoints = $derived(
+    report.wallet_series.filter((p): p is typeof p & { engel_share_pct: number } => p.engel_share_pct !== null)
+  );
+  const engelLabels = $derived(engelPoints.map((p) => p.year));
+  const engelValues = $derived(engelPoints.map((p) => p.engel_share_pct));
 
   const distBars = $derived<NamedMetricBar[]>(
     report.distribusi_2026.map((d) => ({
@@ -141,10 +144,10 @@
 <section class="welfare-gallery" aria-label="Temuan Baru Publikasi Resmi BPS 2024–2026">
   <div class="welfare-gallery-grid">
     <WelfareLineChart
-      title="15. Porsi Pengeluaran Pangan (Engel's Share 2020–2026)"
-      subtitle="Melonjak ke 59,55% pada 2026 (tertinggi 8 tahun terakhir) — tanda daya beli mayoritas tertekan belanja pangan."
+      title="15. Porsi Pengeluaran Pangan (Engel's Share 2017–2026)"
+      subtitle="Seri 10 tahun: melonjak lagi ke 59,55% pada 2026 setelah sempat turun ke 54,04% (2021)."
       scope="Kab. Mempawah"
-      source="BPS Prov. Kalbar (Konsumsi 2020–2025) & BPS Kab. Mempawah (Statistik Kesra 2026 Tabel 7.1)"
+      source="BPS WebAPI Mempawah/Kalbar (2017–2022) & Statistik Konsumsi/Kesra (2023–2026)"
       unit="%"
       labels={engelLabels}
       series={[
@@ -161,12 +164,12 @@
     />
 
     <WelfareLineChart
-      title="17. Dinamika Pekerja Formal vs Informal (Sakernas 2023–2025)"
+      title="17. Dinamika Pekerja Formal vs Informal Mempawah (Sakernas 2010–2025)"
       subtitle={report.jam_kerja_2024
-        ? `Pekerja formal turun lagi ke 42,61% (2025); pada 2024 tercatat ${report.jam_kerja_2024.kurang_35_pct.toFixed(2).replace(".", ",")}% bekerja <35 jam/minggu.`
-        : "Pekerja formal turun lagi ke 42,61% (2025) meski TPT menurun."}
-      scope="Kab. Mempawah"
-      source="BPS Mempawah (Ketenagakerjaan 2023 & 2024 Tabel 6 & 9) + BPS Kalbar (Sakernas Ags 2025 Tabel 3.18.1)"
+        ? `15 titik observasi (2016 tdk diestimasi kab): puncak formal 53,39% (2019), turun ke 42,61% (2025); pada 2024 ${report.jam_kerja_2024.kurang_35_pct.toFixed(2).replace(".", ",")}% <35 jam/mgg.`
+        : "15 titik observasi (2010–2025): pekerja formal turun lagi ke 42,61% (2025)."}
+      scope="Kab. Mempawah · 2010–2025"
+      source="BPS Mempawah (WebAPI Var 157/362 & Stat. Ketenagakerjaan 2019–2024) + Sakernas Kalbar Ags 2025"
       unit="%"
       labels={sakTrendLabels}
       series={[
@@ -186,12 +189,12 @@
 
     {#if provLabels.length > 0}
       <WelfareLineChart
-        title="19. Konteks Provinsi: Informal & Setengah Pengangguran (2024–2026)"
+        title="19. Konteks Provinsi: Informal (2011–2026) & Setengah Pengangguran (2019–2026)"
         subtitle={report.upah_kalbar_gender_2026
-          ? `BRS 5 Nov 2026: informal naik ke 58,19%; rata-rata upah Kalbar Rp3,05 jt (P Rp2,59 jt vs L Rp3,28 jt) di bawah Nas Rp3,42 jt.`
-          : "BRS Sakernas Kalbar Agustus 2026."}
+          ? `16 tahun informal Kalbar (70,20% pada 2011 -> 58,19% pada 2026); setengah pengangguran memuncak 10,42% (2020) lalu 7,95% (2026).`
+          : "Sakernas Prov. Kalbar 2011–2026."}
         scope="Konteks Provinsi (6100)"
-        source="BPS Prov. Kalbar — BRS No. 71/11/61 (5 Nov 2026) & BRS Ketenagakerjaan RI Ags 2026 Lampiran 8–9"
+        source="BPS Prov. Kalbar — WebAPI Var 289 (2011–2018), Keadaan Angkatan Kerja Ags 2019–2023, & BRS 71/11/61 (2024–2026)"
         unit="%"
         labels={provLabels}
         series={[

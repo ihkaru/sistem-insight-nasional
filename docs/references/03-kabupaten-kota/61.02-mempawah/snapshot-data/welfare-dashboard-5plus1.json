@@ -7,6 +7,15 @@
   "provenance_note": "Dikompilasi langsung dari database PostgreSQL terpusat dan arsip terkurasi BPS/Pemda tanpa angka rekayasa. Seluruh indikator yang belum tersedia di hulu ditandai eksplisit dan dijadwalkan ke peta jalan.",
   "meter_1_production_enclave": {
     "years": [
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
       "2020",
       "2021",
       "2022",
@@ -15,6 +24,15 @@
       "2025"
     ],
     "pdrb_lpe_pct": {
+      "2011": 3.0,
+      "2012": 4.06,
+      "2013": 5.44,
+      "2014": 5.67,
+      "2015": 5.62,
+      "2016": 5.99,
+      "2017": 5.87,
+      "2018": 5.82,
+      "2019": 5.81,
       "2020": 0.18,
       "2021": 4.1,
       "2022": 4.7,
@@ -23,6 +41,15 @@
       "2025": 8.24
     },
     "pkrt_lpe_pct": {
+      "2011": 2.34,
+      "2012": 5.35,
+      "2013": 6.09,
+      "2014": 3.47,
+      "2015": 4.67,
+      "2016": 5.73,
+      "2017": 4.96,
+      "2018": 5.55,
+      "2019": 4.76,
       "2020": 0.21,
       "2021": 2.4,
       "2022": 4.73,
@@ -31,6 +58,15 @@
       "2025": 4.84
     },
     "pmtb_lpe_pct": {
+      "2011": 4.54,
+      "2012": 7.45,
+      "2013": 2.81,
+      "2014": 4.07,
+      "2015": 5.03,
+      "2016": 4.12,
+      "2017": 2.35,
+      "2018": 4.23,
+      "2019": 4.78,
       "2020": 0.98,
       "2021": 2.8,
       "2022": 5.22,
@@ -47,6 +83,16 @@
       "2025": 1.07
     },
     "pkrt_share_pct": {
+      "2010": 60.49,
+      "2011": 60.9,
+      "2012": 62.18,
+      "2013": 62.21,
+      "2014": 61.98,
+      "2015": 61.66,
+      "2016": 61.3,
+      "2017": 60.48,
+      "2018": 59.62,
+      "2019": 58.82,
       "2020": 58.96,
       "2021": 58.02,
       "2022": 58.19,
@@ -55,6 +101,16 @@
       "2025": 53.73
     },
     "pmtb_share_pct": {
+      "2010": 24.41,
+      "2011": 24.8,
+      "2012": 26.27,
+      "2013": 25.39,
+      "2014": 25.31,
+      "2015": 25.58,
+      "2016": 25.75,
+      "2017": 25.5,
+      "2018": 25.37,
+      "2019": 25.28,
       "2020": 25.41,
       "2021": 25.15,
       "2022": 25.32,
@@ -155,19 +211,167 @@
         "pmtb_share_pct": 16.75,
         "divergence_pp": 3.02
       }
+    ],
+    "quarterly_series_2023_2026": [
+      {
+        "period": "2023 Q1",
+        "pdrb_yoy_pct": 4.53,
+        "pkrt_yoy_pct": 4.2,
+        "pmtb_yoy_pct": 8.21,
+        "pkrt_share_pct": 57.97,
+        "pmtb_share_pct": 25.25,
+        "divergence_pp": 0.33
+      },
+      {
+        "period": "2023 Q2",
+        "pdrb_yoy_pct": 4.49,
+        "pkrt_yoy_pct": 5.33,
+        "pmtb_yoy_pct": 14.64,
+        "pkrt_share_pct": 57.03,
+        "pmtb_share_pct": 26.59,
+        "divergence_pp": -0.84
+      },
+      {
+        "period": "2023 Q3",
+        "pdrb_yoy_pct": 5.86,
+        "pkrt_yoy_pct": 3.66,
+        "pmtb_yoy_pct": 19.19,
+        "pkrt_share_pct": 55.77,
+        "pmtb_share_pct": 27.83,
+        "divergence_pp": 2.2
+      },
+      {
+        "period": "2023 Q4",
+        "pdrb_yoy_pct": 5.47,
+        "pkrt_yoy_pct": 5.85,
+        "pmtb_yoy_pct": 16.06,
+        "pkrt_share_pct": 57.02,
+        "pmtb_share_pct": 27.46,
+        "divergence_pp": -0.38
+      },
+      {
+        "period": "2024 Q1",
+        "pdrb_yoy_pct": 5.18,
+        "pkrt_yoy_pct": 6.3,
+        "pmtb_yoy_pct": 120.34,
+        "pkrt_share_pct": 56.24,
+        "pmtb_share_pct": 48.59,
+        "divergence_pp": -1.12
+      },
+      {
+        "period": "2024 Q2",
+        "pdrb_yoy_pct": 5.74,
+        "pkrt_yoy_pct": 6.39,
+        "pmtb_yoy_pct": 111.69,
+        "pkrt_share_pct": 55.4,
+        "pmtb_share_pct": 51.59,
+        "divergence_pp": -0.65
+      },
+      {
+        "period": "2024 Q3",
+        "pdrb_yoy_pct": 5.56,
+        "pkrt_yoy_pct": 6.48,
+        "pmtb_yoy_pct": 73.61,
+        "pkrt_share_pct": 53.97,
+        "pmtb_share_pct": 45.24,
+        "divergence_pp": -0.92
+      },
+      {
+        "period": "2024 Q4",
+        "pdrb_yoy_pct": 9.86,
+        "pkrt_yoy_pct": 2.92,
+        "pmtb_yoy_pct": 18.6,
+        "pkrt_share_pct": 52.01,
+        "pmtb_share_pct": 30.11,
+        "divergence_pp": 6.94
+      },
+      {
+        "period": "2025 Q1",
+        "pdrb_yoy_pct": 5.93,
+        "pkrt_yoy_pct": 4.01,
+        "pmtb_yoy_pct": -48.25,
+        "pkrt_share_pct": 55.44,
+        "pmtb_share_pct": 24.96,
+        "divergence_pp": 1.92
+      },
+      {
+        "period": "2025 Q2",
+        "pdrb_yoy_pct": 6.93,
+        "pkrt_yoy_pct": 4.47,
+        "pmtb_yoy_pct": -51.54,
+        "pkrt_share_pct": 55.62,
+        "pmtb_share_pct": 24.22,
+        "divergence_pp": 2.46
+      },
+      {
+        "period": "2025 Q3",
+        "pdrb_yoy_pct": 9.76,
+        "pkrt_yoy_pct": 4.43,
+        "pmtb_yoy_pct": -29.64,
+        "pkrt_share_pct": 52.89,
+        "pmtb_share_pct": 30.02,
+        "divergence_pp": 5.33
+      },
+      {
+        "period": "2025 Q4",
+        "pdrb_yoy_pct": 10.14,
+        "pkrt_yoy_pct": 6.44,
+        "pmtb_yoy_pct": -17.45,
+        "pkrt_share_pct": 51.35,
+        "pmtb_share_pct": 22.83,
+        "divergence_pp": 3.7
+      },
+      {
+        "period": "2026 Q1",
+        "pdrb_yoy_pct": 8.25,
+        "pkrt_yoy_pct": 5.84,
+        "pmtb_yoy_pct": -29.91,
+        "pkrt_share_pct": 55.14,
+        "pmtb_share_pct": 16.27,
+        "divergence_pp": 2.41
+      },
+      {
+        "period": "2026 Q2",
+        "pdrb_yoy_pct": 8.16,
+        "pkrt_yoy_pct": 3.86,
+        "pmtb_yoy_pct": 9.68,
+        "pkrt_share_pct": 54,
+        "pmtb_share_pct": 24.86,
+        "divergence_pp": 4.3
+      },
+      {
+        "period": "2026 Q3",
+        "pdrb_yoy_pct": 7.67,
+        "pkrt_yoy_pct": 4.65,
+        "pmtb_yoy_pct": -42.19,
+        "pkrt_share_pct": 52.74,
+        "pmtb_share_pct": 16.75,
+        "divergence_pp": 3.02
+      }
     ]
   },
   "meter_2_household_wallet": {
     "pengeluaran_riil_ribu_rp_tahun": {
-      "2020": 7801,
-      "2021": 7758,
-      "2022": 8049,
-      "2023": 8690,
-      "2024": 9163,
-      "2025": 9518,
-      "2026": 9904
+      "2010": 6610.81,
+      "2011": 6721.99,
+      "2012": 6862.53,
+      "2013": 6962.19,
+      "2014": 7063.3,
+      "2015": 7238.3,
+      "2016": 7270.0,
+      "2017": 7358.0,
+      "2018": 7779.0,
+      "2019": 7913.0,
+      "2020": 7801.0,
+      "2021": 7758.0,
+      "2022": 8049.0,
+      "2023": 8690.0,
+      "2024": 9163.0,
+      "2025": 9518.0,
+      "2026": 9904.0
     },
     "engel_food_share_pct": {
+      "2017": 62.73,
       "2018": 59.15,
       "2019": 56.4,
       "2020": 54.87,
@@ -189,6 +393,15 @@
       "total": 1286801
     },
     "gini_ratio": {
+      "2011": 0.31,
+      "2012": 0.33,
+      "2013": 0.31,
+      "2014": 0.307,
+      "2015": 0.289,
+      "2016": 0.351,
+      "2017": 0.313,
+      "2018": 0.27,
+      "2019": 0.292,
       "2020": 0.273,
       "2021": 0.283,
       "2022": 0.302,
@@ -263,10 +476,38 @@
       "b40_perkotaan_pct": 20.82,
       "b40_perdesaan_pct": 23.58,
       "p0_maret_2026_pct": 5.78
+    },
+    "kalori_kkal_series": {
+      "2009": 2010.41,
+      "2010": 1926.21,
+      "2011": 1952.01,
+      "2012": 1853.64,
+      "2013": 1848.04,
+      "2014": 1557.64,
+      "2015": 1796.04,
+      "2016": 1955.19,
+      "2017": 1960.58,
+      "2018": 1924.96,
+      "2019": 1912.03,
+      "2020": 1907.88,
+      "2022": 1769.27,
+      "2023": 1948.19,
+      "2024": 1839.19,
+      "2025": 1870.41,
+      "2026": 1912.38
     }
   },
   "meter_3_job_quality": {
     "tpt_pct": {
+      "2010": 7.8,
+      "2011": 3.35,
+      "2012": 4.67,
+      "2013": 5.66,
+      "2014": 5.57,
+      "2015": 7.12,
+      "2017": 6.72,
+      "2018": 6.79,
+      "2019": 5.11,
       "2020": 7.55,
       "2021": 7.71,
       "2022": 7.48,
@@ -318,6 +559,78 @@
     },
     "sakernas_formal_informal_trend": [
       {
+        "year": "2010",
+        "formal_pct": 33.45,
+        "informal_pct": 66.55,
+        "total_bekerja": null
+      },
+      {
+        "year": "2011",
+        "formal_pct": 26.36,
+        "informal_pct": 73.64,
+        "total_bekerja": null
+      },
+      {
+        "year": "2012",
+        "formal_pct": 37.71,
+        "informal_pct": 62.29,
+        "total_bekerja": null
+      },
+      {
+        "year": "2013",
+        "formal_pct": 36.21,
+        "informal_pct": 63.79,
+        "total_bekerja": null
+      },
+      {
+        "year": "2014",
+        "formal_pct": 49.86,
+        "informal_pct": 50.14,
+        "total_bekerja": null
+      },
+      {
+        "year": "2015",
+        "formal_pct": 43.68,
+        "informal_pct": 56.32,
+        "total_bekerja": null
+      },
+      {
+        "year": "2017",
+        "formal_pct": 45.02,
+        "informal_pct": 54.98,
+        "total_bekerja": null
+      },
+      {
+        "year": "2018",
+        "formal_pct": 49.6,
+        "informal_pct": 50.4,
+        "total_bekerja": null
+      },
+      {
+        "year": "2019",
+        "formal_pct": 53.39,
+        "informal_pct": 46.61,
+        "total_bekerja": 112154
+      },
+      {
+        "year": "2020",
+        "formal_pct": 42.52,
+        "informal_pct": 57.48,
+        "total_bekerja": 115985
+      },
+      {
+        "year": "2021",
+        "formal_pct": 45.08,
+        "informal_pct": 54.92,
+        "total_bekerja": 111290
+      },
+      {
+        "year": "2022",
+        "formal_pct": 45.91,
+        "informal_pct": 54.09,
+        "total_bekerja": 117570
+      },
+      {
         "year": "2023",
         "formal_pct": 44.43,
         "informal_pct": 55.57,
@@ -346,6 +659,97 @@
       "pekerja_kurang_35_orang": 61310
     },
     "kalbar_prov_2024_2026_context": [
+      {
+        "year": "2011",
+        "formal_pct": 29.8,
+        "informal_pct": 70.2,
+        "setengah_pengangguran_pct": null,
+        "upah_buruh_rp": null
+      },
+      {
+        "year": "2012",
+        "formal_pct": 32.48,
+        "informal_pct": 67.52,
+        "setengah_pengangguran_pct": null,
+        "upah_buruh_rp": null
+      },
+      {
+        "year": "2013",
+        "formal_pct": 34.01,
+        "informal_pct": 65.99,
+        "setengah_pengangguran_pct": null,
+        "upah_buruh_rp": null
+      },
+      {
+        "year": "2014",
+        "formal_pct": 34.58,
+        "informal_pct": 65.42,
+        "setengah_pengangguran_pct": null,
+        "upah_buruh_rp": null
+      },
+      {
+        "year": "2015",
+        "formal_pct": 34.44,
+        "informal_pct": 65.56,
+        "setengah_pengangguran_pct": null,
+        "upah_buruh_rp": null
+      },
+      {
+        "year": "2016",
+        "formal_pct": 38.19,
+        "informal_pct": 61.81,
+        "setengah_pengangguran_pct": null,
+        "upah_buruh_rp": null
+      },
+      {
+        "year": "2017",
+        "formal_pct": 38.57,
+        "informal_pct": 61.43,
+        "setengah_pengangguran_pct": null,
+        "upah_buruh_rp": null
+      },
+      {
+        "year": "2018",
+        "formal_pct": 40.52,
+        "informal_pct": 59.48,
+        "setengah_pengangguran_pct": null,
+        "upah_buruh_rp": null
+      },
+      {
+        "year": "2019",
+        "formal_pct": 40.02,
+        "informal_pct": 59.98,
+        "setengah_pengangguran_pct": 7.98,
+        "upah_buruh_rp": null
+      },
+      {
+        "year": "2020",
+        "formal_pct": 36.99,
+        "informal_pct": 63.01,
+        "setengah_pengangguran_pct": 10.42,
+        "upah_buruh_rp": null
+      },
+      {
+        "year": "2021",
+        "formal_pct": 39.13,
+        "informal_pct": 60.87,
+        "setengah_pengangguran_pct": 9.62,
+        "upah_buruh_rp": null
+      },
+      {
+        "year": "2022",
+        "formal_pct": 41.23,
+        "informal_pct": 58.77,
+        "setengah_pengangguran_pct": 7.21,
+        "upah_buruh_rp": null
+      },
+      {
+        "year": "2023",
+        "formal_pct": 40.31,
+        "informal_pct": 59.69,
+        "setengah_pengangguran_pct": 6.78,
+        "upah_buruh_rp": null
+      },
       {
         "year": "2024",
         "formal_pct": 43.98,
@@ -440,10 +844,117 @@
         "umk_rp": 2878286
       }
     ],
-    "jamsos_pekerja_rentan_2025_prov": 27
+    "jamsos_pekerja_rentan_2025_prov": 27,
+    "umk_2026_kalbar_benchmark": [
+      {
+        "area": "Kab. Ketapang",
+        "umk_rp": 3561801
+      },
+      {
+        "area": "Kab. Kayong Utara",
+        "umk_rp": 3370586
+      },
+      {
+        "area": "Kab. Bengkayang",
+        "umk_rp": 3252580
+      },
+      {
+        "area": "Kota Singkawang",
+        "umk_rp": 3247387
+      },
+      {
+        "area": "Kab. Mempawah",
+        "umk_rp": 3220801
+      },
+      {
+        "area": "Kab. Landak",
+        "umk_rp": 3211256
+      },
+      {
+        "area": "Kota Pontianak",
+        "umk_rp": 3205220
+      },
+      {
+        "area": "Kab. Sambas",
+        "umk_rp": 3202663
+      },
+      {
+        "area": "Kab. Sintang",
+        "umk_rp": 3187965
+      },
+      {
+        "area": "Kab. Sanggau",
+        "umk_rp": 3121747
+      },
+      {
+        "area": "Kab. Melawi",
+        "umk_rp": 3109431
+      },
+      {
+        "area": "Kab. Kapuas Hulu",
+        "umk_rp": 3106259
+      },
+      {
+        "area": "Kab. Kubu Raya",
+        "umk_rp": 3100000
+      },
+      {
+        "area": "Kab. Sekadau (UMP 2026)",
+        "umk_rp": 3054552
+      },
+      {
+        "area": "UMP Kalimantan Barat",
+        "umk_rp": 3054552
+      }
+    ],
+    "umk_mempawah_history": [
+      {
+        "year": "2019",
+        "value": 2232600
+      },
+      {
+        "year": "2020",
+        "value": 2422594
+      },
+      {
+        "year": "2021",
+        "value": 2422594
+      },
+      {
+        "year": "2022",
+        "value": 2437280
+      },
+      {
+        "year": "2023",
+        "value": 2606472
+      },
+      {
+        "year": "2024",
+        "value": 2702616
+      },
+      {
+        "year": "2025",
+        "value": 2878286
+      },
+      {
+        "year": "2026",
+        "value": 3220801
+      }
+    ]
   },
   "meter_4_bottom_mobility": {
     "p0_miskin_pct": {
+      "2009": 5.46,
+      "2010": 6.41,
+      "2011": 5.97,
+      "2012": 5.64,
+      "2013": 6.3,
+      "2014": 6.0,
+      "2015": 5.52,
+      "2016": 5.75,
+      "2017": 5.94,
+      "2018": 5.61,
+      "2019": 5.32,
       "2020": 4.95,
       "2021": 5.18,
       "2022": 5.32,
@@ -453,6 +964,17 @@
       "2026": 4.01
     },
     "miskin_jumlah_ribu_jiwa": {
+      "2009": 13.1,
+      "2010": 15.0,
+      "2011": 14.09,
+      "2012": 13.71,
+      "2013": 15.6,
+      "2014": 15.0,
+      "2015": 13.88,
+      "2016": 14.61,
+      "2017": 15.3,
+      "2018": 14.61,
+      "2019": 14.2,
       "2020": 13.18,
       "2021": 13.82,
       "2022": 14.3,
@@ -462,6 +984,17 @@
       "2026": 11.13
     },
     "garis_kemiskinan_rp_bln": {
+      "2009": 162518,
+      "2010": 180322,
+      "2011": 206338,
+      "2012": 222737,
+      "2013": 240081,
+      "2014": 253170,
+      "2015": 268242,
+      "2016": 292129,
+      "2017": 318682,
+      "2018": 337350,
+      "2019": 360962,
       "2020": 379808,
       "2021": 387948,
       "2022": 414334,
@@ -471,6 +1004,17 @@
       "2026": 521666
     },
     "p1_kedalaman": {
+      "2009": 0.9,
+      "2010": 0.83,
+      "2011": 0.71,
+      "2012": 0.9,
+      "2013": 0.82,
+      "2014": 0.77,
+      "2015": 0.59,
+      "2016": 0.49,
+      "2017": 0.65,
+      "2018": 0.86,
+      "2019": 0.8,
       "2020": 0.41,
       "2021": 0.52,
       "2022": 0.42,
@@ -480,6 +1024,17 @@
       "2026": 0.36
     },
     "p2_keparahan": {
+      "2009": 0.24,
+      "2010": 0.18,
+      "2011": 0.12,
+      "2012": 0.22,
+      "2013": 0.19,
+      "2014": 0.17,
+      "2015": 0.1,
+      "2016": 0.07,
+      "2017": 0.14,
+      "2018": 0.25,
+      "2019": 0.17,
       "2020": 0.05,
       "2021": 0.11,
       "2022": 0.06,
@@ -835,10 +1390,61 @@
           "units": 148
         }
       ]
-    }
+    },
+    "apbdes_history_2022_2025": [
+      {
+        "year": "2022",
+        "status": "Realisasi",
+        "pendapatan_rp": 127203184320,
+        "belanja_rp": 126510760904,
+        "dana_desa_rp": 59673784320,
+        "add_rp": 58611138560,
+        "pades_rp": 51036894,
+        "pemdes_rp": 52905103716,
+        "pembangunan_rp": 19526153412,
+        "pemberdayaan_rp": 16286848044
+      },
+      {
+        "year": "2023",
+        "status": "Realisasi",
+        "pendapatan_rp": 130804760628,
+        "belanja_rp": 129682225973,
+        "dana_desa_rp": 64290561859,
+        "add_rp": 57742569275,
+        "pades_rp": 37026547,
+        "pemdes_rp": 57653844254,
+        "pembangunan_rp": 36070144721,
+        "pemberdayaan_rp": 14614832231
+      },
+      {
+        "year": "2024",
+        "status": "Realisasi",
+        "pendapatan_rp": 135872650335,
+        "belanja_rp": 130013804377,
+        "dana_desa_rp": 60925047641,
+        "add_rp": 63984685382,
+        "pades_rp": 90633202,
+        "pemdes_rp": 58986258157,
+        "pembangunan_rp": 38865947959,
+        "pemberdayaan_rp": 13351471505
+      },
+      {
+        "year": "2025",
+        "status": "Anggaran",
+        "pendapatan_rp": 136966568421,
+        "belanja_rp": 146760133531,
+        "dana_desa_rp": 61543319999,
+        "add_rp": 63317023936,
+        "pades_rp": 130583202,
+        "pemdes_rp": 63664005922,
+        "pembangunan_rp": 41681415345,
+        "pemberdayaan_rp": 18409939915
+      }
+    ]
   },
   "meter_6_guardrail": {
     "iklh_poin": {
+      "2019": 50.13,
       "2020": 62.11,
       "2021": 66.21,
       "2022": 66.28,
@@ -853,6 +1459,8 @@
       "indonesia_yoy_pct": 3.01
     },
     "produksi_beras_ton": {
+      "2018": 40292,
+      "2019": 40057,
       "2020": 41266,
       "2021": 30186,
       "2022": 29692,

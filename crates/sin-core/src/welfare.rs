@@ -18,10 +18,13 @@ pub struct WelfareDashboardReport {
     pub meters: Vec<WelfareMeterCard>,
     pub enclave_series: Vec<EnclaveYearPoint>,
     pub quarterly_2026: Vec<QuarterlyEnclavePoint>,
+    pub quarterly_series: Vec<QuarterlyEnclavePoint>,
     pub wallet_series: Vec<WalletYearPoint>,
+    pub nutrition_series: Vec<NutritionYearPoint>,
     pub poverty_series: Vec<PovertyYearPoint>,
     pub employment_breakdown: Vec<NamedMetricBar>,
     pub umk_benchmark: Vec<NamedMetricBar>,
+    pub umk_history: Vec<SimpleYearPoint>,
     pub village_disparity: Vec<KecamatanIdmPoint>,
     pub indeks_desa_2025_kalbar: Vec<IndeksDesaKalbarRow>,
     pub pbjt_comparison: Vec<PbjtCompareRow>,
@@ -38,6 +41,7 @@ pub struct WelfareDashboardReport {
     pub kalbar_naker_upah_context: Vec<KalbarNakerUpahPoint>,
     pub upah_kalbar_gender_2026: Option<UpahGenderKalbar2026>,
     pub apbdes_mempawah: Option<ApbdesMempawahSummary>,
+    pub apbdes_history: Vec<ApbdesYearPoint>,
     pub traps: Vec<WelfareMethodTrap>,
     pub roadmap_gaps: Vec<WelfareRoadmapGap>,
 }
@@ -61,7 +65,8 @@ pub struct SakernasTrendPoint {
     pub year: String,
     pub formal_pct: f64,
     pub informal_pct: f64,
-    pub total_bekerja: i64,
+    #[serde(default)]
+    pub total_bekerja: Option<i64>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -135,8 +140,10 @@ pub struct KalbarNakerUpahPoint {
     pub year: String,
     pub formal_pct: f64,
     pub informal_pct: f64,
-    pub setengah_pengangguran_pct: f64,
-    pub upah_buruh_rp: i64,
+    #[serde(default)]
+    pub setengah_pengangguran_pct: Option<f64>,
+    #[serde(default)]
+    pub upah_buruh_rp: Option<i64>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -227,12 +234,33 @@ pub struct WalletYearPoint {
 }
 
 #[derive(Debug, Clone, Serialize)]
+pub struct NutritionYearPoint {
+    pub year: String,
+    pub kalori_kkal: Option<f64>,
+    pub protein_gram: Option<f64>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ApbdesYearPoint {
+    pub year: String,
+    pub status: String,
+    pub pendapatan_rp: f64,
+    pub belanja_rp: f64,
+    pub dana_desa_rp: f64,
+    pub add_rp: f64,
+    pub pades_rp: f64,
+    pub pemdes_rp: f64,
+    pub pembangunan_rp: f64,
+    pub pemberdayaan_rp: f64,
+}
+
+#[derive(Debug, Clone, Serialize)]
 pub struct PovertyYearPoint {
     pub year: String,
     pub p0_pct: f64,
     pub p1_index: f64,
     pub p2_index: f64,
-    pub tpt_pct: f64,
+    pub tpt_pct: Option<f64>,
     pub gk_ribu_rp: f64,
 }
 
@@ -274,7 +302,7 @@ pub struct PbjtCompareRow {
     pub yoy_pct: f64,
 }
 
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct SimpleYearPoint {
     pub year: String,
     pub value: f64,
@@ -344,6 +372,8 @@ struct Meter1Raw {
     pkrt_share_drop_2022_to_2025_pp: f64,
     #[serde(default)]
     quarterly_2026_expenditure: Vec<QuarterlyEnclavePoint>,
+    #[serde(default)]
+    quarterly_series_2023_2026: Vec<QuarterlyEnclavePoint>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -361,6 +391,8 @@ struct Meter2Raw {
     protein_gram_kapita_hari: BTreeMap<String, f64>,
     #[serde(default)]
     kalori_kkal_kapita_hari_2026: Option<f64>,
+    #[serde(default)]
+    kalori_kkal_series: BTreeMap<String, f64>,
     #[serde(default)]
     distribusi_pengeluaran_2026: Vec<DistribusiPengeluaran2026Item>,
     #[serde(default)]
@@ -386,6 +418,10 @@ struct Meter3Raw {
     upah_kalbar_gender_2026: Option<UpahGenderKalbar2026>,
     #[serde(default)]
     umk_2025_kalbar_benchmark: Vec<UmkRowRaw>,
+    #[serde(default)]
+    umk_2026_kalbar_benchmark: Vec<UmkRowRaw>,
+    #[serde(default)]
+    umk_mempawah_history: Vec<SimpleYearPoint>,
     #[serde(default)]
     jamsos_pekerja_rentan_2025_prov: i64,
 }
@@ -444,6 +480,8 @@ struct Meter5Raw {
     podes_2025_mempawah: Option<Podes2025Summary>,
     #[serde(default)]
     apbdes_mempawah_2024_2025: Option<ApbdesMempawahSummary>,
+    #[serde(default)]
+    apbdes_history_2022_2025: Vec<ApbdesYearPoint>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -644,12 +682,16 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
     } else {
         "2023"
     };
-    let umk_mempawah = m3
-        .umk_2025_kalbar_benchmark
+    let active_umk_rows = if !m3.umk_2026_kalbar_benchmark.is_empty() {
+        &m3.umk_2026_kalbar_benchmark
+    } else {
+        &m3.umk_2025_kalbar_benchmark
+    };
+    let umk_mempawah = active_umk_rows
         .iter()
         .find(|x| x.area.to_lowercase().contains("mempawah"))
         .map(|x| x.umk_rp)
-        .unwrap_or(2_878_286);
+        .unwrap_or(3_220_801);
 
     let (p0_y, p0_v) = latest_kv(&m4.p0_miskin_pct);
     let (_, miskin_jiwa) = latest_kv(&m4.miskin_jumlah_ribu_jiwa);
@@ -703,6 +745,22 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
         })
         .collect();
 
+    let mut nutrition_years = std::collections::BTreeSet::new();
+    for yr in m2.kalori_kkal_series.keys() {
+        nutrition_years.insert(yr.clone());
+    }
+    for yr in m2.protein_gram_kapita_hari.keys() {
+        nutrition_years.insert(yr.clone());
+    }
+    let nutrition_series: Vec<NutritionYearPoint> = nutrition_years
+        .into_iter()
+        .map(|yr| NutritionYearPoint {
+            kalori_kkal: m2.kalori_kkal_series.get(&yr).copied(),
+            protein_gram: m2.protein_gram_kapita_hari.get(&yr).copied(),
+            year: yr,
+        })
+        .collect();
+
     let poverty_series: Vec<PovertyYearPoint> = m4
         .p0_miskin_pct
         .iter()
@@ -711,7 +769,7 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
             p0_pct: *p0,
             p1_index: *m4.p1_kedalaman.get(yr).unwrap_or(&0.0),
             p2_index: *m4.p2_keparahan.get(yr).unwrap_or(&0.0),
-            tpt_pct: *m3.tpt_pct.get(yr).unwrap_or(&0.0),
+            tpt_pct: m3.tpt_pct.get(yr).copied(),
             gk_ribu_rp: (*m4.garis_kemiskinan_rp_bln.get(yr).unwrap_or(&0.0) / 1000.0).round(),
         })
         .collect();
@@ -769,8 +827,7 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
         },
     ];
 
-    let umk_benchmark: Vec<NamedMetricBar> = m3
-        .umk_2025_kalbar_benchmark
+    let umk_benchmark: Vec<NamedMetricBar> = active_umk_rows
         .iter()
         .map(|u| {
             let is_memp = u.area.to_lowercase().contains("mempawah");
@@ -1017,17 +1074,17 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
                     note: format!("Formal {} dari {} total bekerja; jam kerja <35 jam/mgg (2024): 37,60% (61.310 org).", fmt_int_id(sak.formal_pekerja), fmt_int_id(sak.total_bekerja)),
                 },
                 WelfareMeterMetric {
-                    label: "UMK 2025 Mempawah & Upah Buruh Konteks Kalbar (Ags 2026)".into(),
+                    label: "UMK 2026 Mempawah & Upah Buruh Konteks Kalbar (Ags 2026)".into(),
                     value: format!(
                         "UMK Rp{} · Upah Kalbar Rp{} ({} org jamsos)",
                         fmt_int_id(umk_mempawah),
                         fmt_int_id(m3.upah_kalbar_gender_2026.as_ref().map(|u| u.total_rp).unwrap_or(3_054_244)),
                         m3.jamsos_pekerja_rentan_2025_prov,
                     ),
-                    period: "2025 / Ags 2026".into(),
-                    source_label: "Satu Data Kalbar & BRS Sakernas RI/Kalbar Ags 2026".into(),
+                    period: "2026 / Ags 2026".into(),
+                    source_label: "Disnakertrans Kalbar (SK Gub 1355/NAKERTRAN/2025) & BRS Sakernas Ags 2026".into(),
                     scope_badge: "Pembanding Kalbar".into(),
-                    note: "Konteks Kalbar Ags 2026: rata-rata upah buruh Rp3,05 jt (P Rp2,59 jt vs L Rp3,28 jt; Nas Rp3,42 jt), informal 58,19%, setengah pengangguran 7,95%.".into(),
+                    note: "UMK 2026 Mempawah naik +11,9% dari 2025 (Rp2,88 jt, peringkat #5 Kalbar). Konteks Kalbar Ags 2026: upah buruh Rp3,05 jt (P Rp2,59 jt vs L Rp3,28 jt), informal 58,19%, setengah pengangguran 7,95%; UMP Kalbar 2027 ditetapkan Rp3,32 jt (SK 1335/NAKERTRAN/2026).".into(),
                 },
             ],
             missing_items: vec![
@@ -1290,15 +1347,22 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
             summary: "Data BPS triwulanan 2026 terbaru yang baru ditarik ke PostgreSQL mempertegas pola 2025: saat Industri Pengolahan tumbuh di atas 40–58%, pertumbuhan Konsumsi Rumah Tangga (PK-RT) melambat ke +3,86% (Q2) dan +4,65% (Q3), membuat porsi konsumsi warga dalam PDRB menyusut ke 52,74%.".into(),
             decision_rule: "Aturan baca 5+1: PDRB tinggi + Meteran Dompet Warga & Kualitas Kerja tertinggal = alarm evaluasi vokasi tenaga kerja lokal, kemitraan rantai pasok UMKM, dan pengendalian harga pangan.".to_string(),
         },
-        available_count: 31,
+        available_count: 35,
         gap_count: roadmap_gaps.len(),
         meters,
         enclave_series,
         quarterly_2026: m1.quarterly_2026_expenditure.clone(),
+        quarterly_series: if m1.quarterly_series_2023_2026.is_empty() {
+            m1.quarterly_2026_expenditure.clone()
+        } else {
+            m1.quarterly_series_2023_2026.clone()
+        },
         wallet_series,
+        nutrition_series,
         poverty_series,
         employment_breakdown,
         umk_benchmark,
+        umk_history: m3.umk_mempawah_history.clone(),
         village_disparity,
         indeks_desa_2025_kalbar: m5.indeks_desa_2025_kalbar_rank.clone(),
         pbjt_comparison: pbjt_rows,
@@ -1315,6 +1379,7 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
         kalbar_naker_upah_context: m3.kalbar_prov_2024_2026_context.clone(),
         upah_kalbar_gender_2026: m3.upah_kalbar_gender_2026.clone(),
         apbdes_mempawah: m5.apbdes_mempawah_2024_2025.clone(),
+        apbdes_history: m5.apbdes_history_2022_2025.clone(),
         traps,
         roadmap_gaps,
     })
@@ -1332,18 +1397,25 @@ mod tests {
             .join("..");
         let report = load_welfare_dashboard_report(&root).expect("welfare snapshot loads");
         assert_eq!(report.meters.len(), 6);
+        assert!(report.enclave_series.len() >= 15);
         assert_eq!(report.quarterly_2026.len(), 3);
+        assert!(report.quarterly_series.len() >= 15);
+        assert!(report.wallet_series.len() >= 17);
+        assert!(report.nutrition_series.len() >= 17);
+        assert!(report.poverty_series.len() >= 18);
         assert_eq!(report.village_disparity.len(), 9);
         assert_eq!(report.distribusi_2026.len(), 3);
-        assert_eq!(report.sakernas_trend.len(), 3);
+        assert!(report.sakernas_trend.len() >= 15);
         assert!(report.jam_kerja_2024.is_some());
         assert!(report.podes_2025.is_some());
         assert!(report.hunian_2026.is_some());
         assert!(report.gini_b40_kalbar_mar2026.is_some());
-        assert_eq!(report.kalbar_naker_upah_context.len(), 3);
+        assert!(report.kalbar_naker_upah_context.len() >= 16);
         assert!(report.upah_kalbar_gender_2026.is_some());
         assert!(report.apbdes_mempawah.is_some());
+        assert!(report.apbdes_history.len() >= 4);
         assert!(!report.umk_benchmark.is_empty());
+        assert!(report.umk_history.len() >= 8);
         assert!(!report.indeks_desa_2025_kalbar.is_empty());
         assert!(!report.roadmap_gaps.is_empty());
 

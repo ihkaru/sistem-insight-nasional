@@ -21,6 +21,8 @@
 
   let { title, subtitle, scope, source, unit = "", labels, series, decimals = 2 }: Props = $props();
 
+  let hoverIdx = $state<number | null>(null);
+
   const W = 520;
   const H = 210;
   const PAD_L = 44;
@@ -76,6 +78,44 @@
     return `${v.toFixed(decimals).replace(".", ",")}${unit}`;
   }
 
+  function compactLabel(raw: string): string {
+    if (labels.length <= 9) return raw;
+    if (raw.includes(" Q")) return raw.replace(/^20/, "").replace(" ", "");
+    return raw;
+  }
+
+  const xTickStep = $derived(labels.length <= 9 ? 1 : Math.ceil(labels.length / 7));
+
+  function showXTick(idx: number): boolean {
+    if (labels.length <= 9) return true;
+    if (idx === 0 || idx === labels.length - 1) return true;
+    if (labels.length - 1 - idx < Math.max(1, Math.floor(xTickStep * 0.6))) return false;
+    return idx % xTickStep === 0;
+  }
+
+  function pivotLabelIndices(values: (number | null)[]): Set<number> {
+    const valid = values
+      .map((v, idx) => ({ v, idx }))
+      .filter((x): x is { v: number; idx: number } => x.v !== null && Number.isFinite(x.v));
+    if (valid.length <= 8) return new Set(valid.map((x) => x.idx));
+    const first = valid[0];
+    const last = valid[valid.length - 1];
+    let minPt = valid[0];
+    let maxPt = valid[0];
+    for (const pt of valid) {
+      if (pt.v < minPt.v) minPt = pt;
+      if (pt.v > maxPt.v) maxPt = pt;
+    }
+    const kept = new Set<number>([first.idx, last.idx]);
+    if (Math.abs(maxPt.idx - first.idx) > 1 && Math.abs(maxPt.idx - last.idx) > 1) kept.add(maxPt.idx);
+    if (Math.abs(minPt.idx - first.idx) > 1 && Math.abs(minPt.idx - last.idx) > 1 && Math.abs(minPt.idx - maxPt.idx) > 1) {
+      kept.add(minPt.idx);
+    }
+    return kept;
+  }
+
+  const showAllPointLabels = $derived(labels.length <= 8);
+
   const ticks = $derived([
     bounds.min,
     bounds.min + (bounds.max - bounds.min) * 0.5,
@@ -110,31 +150,49 @@
     {/each}
 
     {#each labels as lbl, i (lbl)}
-      <text x={xAt(i)} y={H - 8} text-anchor="middle" class="welfare-axis-txt">{lbl}</text>
+      {#if showXTick(i)}
+        <text x={xAt(i)} y={H - 8} text-anchor="middle" class="welfare-axis-txt">{compactLabel(lbl)}</text>
+      {/if}
     {/each}
 
     {#each series as s, sIdx (s.name)}
+      {@const pivots = pivotLabelIndices(s.values)}
       <path
         d={pathFor(s.values)}
         fill="none"
         stroke={s.color}
-        stroke-width="2.6"
+        stroke-width={labels.length > 10 ? "2.2" : "2.6"}
         stroke-dasharray={s.dashed ? "5 4" : undefined}
         stroke-linecap="round"
         stroke-linejoin="round"
       />
       {#each s.values as val, i (i)}
         {#if val !== null}
-          <circle cx={xAt(i)} cy={yAt(val)} r="4" fill={s.color} stroke="var(--bg-sheet)" stroke-width="1.5" />
-          <text
-            x={xAt(i)}
-            y={yAt(val) + (sIdx % 2 === 0 ? -8 : 14)}
-            text-anchor="middle"
-            class="welfare-val-txt"
+          <circle
+            cx={xAt(i)}
+            cy={yAt(val)}
+            r={hoverIdx === i ? "5.2" : labels.length > 10 ? "3.2" : "4"}
             fill={s.color}
+            stroke="var(--bg-sheet)"
+            stroke-width="1.5"
+            role="img"
+            aria-label={`${labels[i]} · ${s.name}: ${fmt(val)}`}
+            onmouseenter={() => (hoverIdx = i)}
+            onmouseleave={() => (hoverIdx = null)}
           >
-            {fmt(val)}
-          </text>
+            <title>{labels[i]} · {s.name}: {fmt(val)}</title>
+          </circle>
+          {#if showAllPointLabels || hoverIdx === i || (hoverIdx === null && pivots.has(i))}
+            <text
+              x={xAt(i)}
+              y={yAt(val) + (sIdx % 2 === 0 ? -8 : 14)}
+              text-anchor={i === 0 ? "start" : i === labels.length - 1 ? "end" : "middle"}
+              class="welfare-val-txt"
+              fill={s.color}
+            >
+              {hoverIdx === i ? `${labels[i]}: ${fmt(val)}` : fmt(val)}
+            </text>
+          {/if}
         {/if}
       {/each}
     {/each}

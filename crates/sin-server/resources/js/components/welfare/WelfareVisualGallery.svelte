@@ -10,7 +10,7 @@
   let { report }: Props = $props();
 
   const enclaveYears = $derived(report.enclave_series.map((p) => p.year));
-  const q26Labels = $derived(report.quarterly_2026.map((q) => q.period));
+  const qLabels = $derived(report.quarterly_series.map((q) => q.period));
   const walletYears = $derived(report.wallet_series.map((w) => w.year));
   const povertyYears = $derived(report.poverty_series.map((p) => p.year));
   const lakuYears = $derived(report.laku_pandai_series.map((p) => p.year));
@@ -80,10 +80,10 @@
 <section class="welfare-gallery" aria-label="Galeri Grafik Visual Kesejahteraan 5+1">
   <div class="welfare-gallery-grid">
     <WelfareLineChart
-      title="1. Divergensi Pertumbuhan PDRB vs Belanja Warga (PK-RT)"
-      subtitle="Laju tahunan 2020–2025 (%). Jarak makin lebar pada 2025 (+8,24% vs +4,84%)."
+      title="1. Divergensi Pertumbuhan PDRB vs Belanja Warga (PK-RT), 2011–2025"
+      subtitle="Seri penuh 15 tahun: sejak 2024 jarak melebar ke +3,40 pp pada 2025 (+8,24% vs +4,84%)."
       scope="Kab. Mempawah"
-      source="BPS Kab. Mempawah — WebAPI Tabel 2418 & PDRB Pengeluaran ADHK 2010 (2020–2025)"
+      source="BPS Kab. Mempawah — WebAPI PDRB Pengeluaran ADHK 2010 (Seri 2011–2025)"
       unit="%"
       labels={enclaveYears}
       series={[
@@ -93,23 +93,23 @@
     />
 
     <WelfareLineChart
-      title="2. Sinyal Terkini 2026 Q1–Q3: PDRB vs PK-RT & Porsi Konsumsi"
-      subtitle="Data baru BPS 2026 Q1–Q3: saat PDRB >7,6%, porsi PK-RT turun ke 52,74%."
-      scope="Kab. Mempawah · 2026"
-      source="BPS Kab. Mempawah — WebAPI PDRB Pengeluaran Triwulanan Seri 2010 (Q1–Q3 2026)"
+      title="2. Sinyal Triwulanan PDRB vs PK-RT (2023 Q1–2026 Q3)"
+      subtitle="15 triwulan penuh: divergensi enklave mulai terlihat pada 2024 Q4 (+9,86% vs +2,92%) hingga 2026 Q3 (+7,67% vs +4,65%)."
+      scope="Kab. Mempawah · 15 Triwulan"
+      source="BPS Kab. Mempawah — WebAPI PDRB Pengeluaran Triwulanan Seri 2010 (2023 Q1–2026 Q3)"
       unit="%"
-      labels={q26Labels}
+      labels={qLabels}
       series={[
-        { name: "PDRB y-on-y", color: "var(--accent-clay)", values: report.quarterly_2026.map((q) => q.pdrb_yoy_pct) },
-        { name: "PK-RT y-on-y", color: "var(--brand-teal)", values: report.quarterly_2026.map((q) => q.pkrt_yoy_pct) },
+        { name: "PDRB y-on-y", color: "var(--accent-clay)", values: report.quarterly_series.map((q) => q.pdrb_yoy_pct) },
+        { name: "PK-RT y-on-y", color: "var(--brand-teal)", values: report.quarterly_series.map((q) => q.pkrt_yoy_pct) },
       ]}
     />
 
     <WelfareLineChart
-      title="3. Penyusutan Porsi Belanja Warga vs Lonjakan Investasi (PMTB)"
-      subtitle="Distribusi PDRB pengeluaran 2020–2025 (%): porsi PK-RT menyusut 58,96% ke 53,73%."
+      title="3. Penyusutan Porsi Belanja Warga vs Investasi (PMTB), 2011–2025"
+      subtitle="Distribusi PDRB ADHB 15 tahun: porsi PK-RT turun konsisten dari 62,21% (2013) ke 53,73% (2025)."
       scope="Kab. Mempawah"
-      source="BPS Kab. Mempawah — WebAPI Distribusi PDRB Menurut Pengeluaran ADHB (2020–2025)"
+      source="BPS Kab. Mempawah — WebAPI Distribusi PDRB Menurut Pengeluaran ADHB (2011–2025)"
       unit="%"
       labels={enclaveYears}
       series={[
@@ -119,10 +119,10 @@
     />
 
     <WelfareLineChart
-      title="4. Daya Beli Riil per Kapita (2020–2026)"
-      subtitle="Pengeluaran riil per kapita disesuaikan (juta Rp/tahun, naik dari Rp7,80 jt ke Rp9,90 jt)."
+      title="4. Daya Beli Riil per Kapita (2010–2026)"
+      subtitle="Pengeluaran riil per kapita disesuaikan 17 tahun (naik dari Rp6,61 jt pada 2010 menjadi Rp9,90 jt pada 2026)."
       scope="Kab. Mempawah"
-      source="BPS Kab. Mempawah — WebAPI Tabel Pengeluaran Riil per Kapita Disesuaikan IPM (2020–2026)"
+      source="BPS Kab. Mempawah — WebAPI Tabel Pengeluaran Riil per Kapita Disesuaikan IPM (2010–2026)"
       unit=" jt"
       labels={walletYears}
       series={[
@@ -135,10 +135,10 @@
     />
 
     <WelfareLineChart
-      title="5. Kemiskinan (P0) & Pengangguran Terbuka (TPT), 2020–2026"
-      subtitle="Persentase penduduk miskin turun ke 4,01% dan TPT ke 4,30% (perlu dikawal kualitas kerja)."
+      title="5. Kemiskinan (P0) & Pengangguran Terbuka (TPT), 2009–2026"
+      subtitle="Seri panjang 18 tahun: P0 turun ke 4,01% & TPT 4,30% (2016 TPT tdk diestimasi di tingkat kab/kota)."
       scope="Kab. Mempawah"
-      source="BPS Kab. Mempawah — Susenas (Kemiskinan P0) & Sakernas (TPT) 2020–2026"
+      source="BPS Kab. Mempawah — Susenas (Kemiskinan P0 2009–2026) & Sakernas (TPT 2010–2026)"
       unit="%"
       labels={povertyYears}
       series={[
@@ -148,10 +148,10 @@
     />
 
     <WelfareLineChart
-      title="6. Kedalaman (P1) & Garis Kemiskinan (Ribu Rp/bln)"
-      subtitle="P1 membaik ke 0,36 (2026) sementara Garis Kemiskinan naik menjadi Rp522 rb/kap/bln."
+      title="6. Kedalaman (P1) & Keparahan Kemiskinan (P2), 2009–2026"
+      subtitle="Indeks P1 membaik dari 0,90 (2009) ke 0,36 (2026) saat Garis Kemiskinan naik Rp163 rb -> Rp522 rb/kap/bln."
       scope="Kab. Mempawah"
-      source="BPS Kab. Mempawah — Susenas Makro Indeks Kedalaman (P1) & Keparahan Kemiskinan (P2) 2020–2026"
+      source="BPS Kab. Mempawah — Susenas Makro Indeks Kedalaman (P1) & Keparahan Kemiskinan (P2) 2009–2026"
       decimals={2}
       labels={povertyYears}
       series={[
@@ -169,10 +169,10 @@
     />
 
     <WelfareBarChart
-      title="8. Posisi UMK 2025 Mempawah terhadap 14 Kab/Kota Kalbar"
-      subtitle="UMK Mempawah Rp2,88 jt setara UMP Kalbar (sorotan terakota) — di bawah koridor industri lain."
+      title="8. Posisi UMK 2026 Mempawah terhadap 14 Kab/Kota Kalbar"
+      subtitle="UMK 2026 Mempawah naik +11,9% menjadi Rp3,22 jt (peringkat #5 Kalbar; UMP Kalbar Rp3,05 jt)."
       scope="Pembanding Kalbar (Prov. 61)"
-      source="Disnakertrans Prov. Kalbar / BPS Kalbar WebAPI 6100 — Penetapan UMK Kab/Kota 2025"
+      source="Disnakertrans Prov. Kalbar (SK Gub 1355/NAKERTRAN/2025) — Penetapan UMK Kab/Kota 2026"
       items={umkTopBars}
     />
 
@@ -223,10 +223,10 @@
     />
 
     <WelfareLineChart
-      title="14. Rem Pengaman: IKLH (Poin) & Produksi Beras KSA (Ribu Ton)"
-      subtitle="Sinyal waspada: IKLH melandai ke 67,30 (2025) & produksi beras turun -39,6% sejak 2024."
+      title="14. Rem Pengaman: IKLH (2019–2025) & Beras KSA (2018–2026)"
+      subtitle="Seri 9 tahun: produksi beras turun dari 40,3 rb ton (2018) ke 22,6 rb ton (2026); IKLH 2019–2025 (50,1 -> 67,3)."
       scope="Kab. Mempawah · Guardrail"
-      source="KLHK / DLH (IKLH) & BPS Kerangka Sampel Area (KSA Produksi Beras) Mempawah"
+      source="KLHK / DLH (IKLH 2019–2025) & BPS KSA Produksi Beras Mempawah (2018–2026)"
       decimals={1}
       labels={guardYears}
       series={[
