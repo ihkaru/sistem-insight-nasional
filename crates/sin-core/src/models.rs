@@ -252,6 +252,7 @@ pub struct ObservationRecord {
     pub attributes: Value,
     pub collector_entity_id: String,
     pub source_format: String,
+    pub source_uri: String,
     pub artifact_sha256: String,
 }
 
@@ -773,4 +774,107 @@ pub fn assert_no_bnba_or_secret(value: &Value, context_label: &str) -> SinResult
         _ => {}
     }
     Ok(())
+}
+
+/// Canonical placeholder tokens that MUST NOT satisfy provenance source requirements.
+pub const FORBIDDEN_SOURCE_PLACEHOLDERS: &[&str] = &[
+    "-",
+    "unknown",
+    "n/a",
+    "na",
+    "null",
+    "none",
+    "tbd",
+    "placeholder",
+    "dummy",
+    "unset",
+];
+
+/// Hard provenance & portability guardrail (`SAN-09` + `SAN-16`):
+/// requires every persisted artifact, document, expert context, graph link, watermark,
+/// and jurisdiction basis to carry a non-empty, non-placeholder, portable source reference.
+pub fn validate_required_source<'a>(field_label: &str, raw: &'a str) -> SinResult<&'a str> {
+    let trimmed = raw.trim();
+    if trimmed.is_empty() {
+        return Err(SinError::Validation(format!(
+            "`{field_label}` wajib diisi dan tidak boleh kosong (invarian provenans 100%)"
+        )));
+    }
+    let lower = trimmed.to_ascii_lowercase();
+    if FORBIDDEN_SOURCE_PLACEHOLDERS.contains(&lower.as_str()) {
+        return Err(SinError::Validation(format!(
+            "`{field_label}` tidak boleh bernilai placeholder `{trimmed}` (wajib tulis URL resmi, kode dokumen repo, atau dasar hukum nyata)"
+        )));
+    }
+    if lower.starts_with("file://")
+        || lower.starts_with("/home/")
+        || lower.starts_with("/users/")
+        || lower.starts_with("/root/")
+        || lower.starts_with("c:\\")
+        || lower.starts_with("d:\\")
+        || lower.starts_with("\\\\")
+    {
+        return Err(SinError::Validation(format!(
+            "`{field_label}` tidak boleh memakai path mesin lokal (`{trimmed}`); gunakan URL HTTPS/API kanonik atau path relatif repo `docs/...` (SAN-09)"
+        )));
+    }
+    Ok(trimmed)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::validate_required_source;
+    use crate::error::SinError;
+
+    #[test]
+    fn validate_required_source_accepts_institutional_and_repo_uris() {
+        assert_eq!(
+            validate_required_source(
+                "raw_artifact.source_uri",
+                "  https://webapi.bps.go.id/v1/api/list/model/data/domain/6104/var/42/key/REDACTED  "
+            )
+            .unwrap(),
+            "https://webapi.bps.go.id/v1/api/list/model/data/domain/6104/var/42/key/REDACTED"
+        );
+        assert_eq!(
+            validate_required_source(
+                "expert_context.source_ref",
+                "docs/references/03-kabupaten-kota/61.02-mempawah/rpjmd.pdf"
+            )
+            .unwrap(),
+            "docs/references/03-kabupaten-kota/61.02-mempawah/rpjmd.pdf"
+        );
+        assert_eq!(
+            validate_required_source("raw_artifact.source_uri", "webapi://6104/var/101").unwrap(),
+            "webapi://6104/var/101"
+        );
+    }
+
+    #[test]
+    fn validate_required_source_rejects_empty_placeholder_and_local_paths() {
+        for bad in [
+            "",
+            "   \t\n ",
+            "-",
+            "unknown",
+            "UNKNOWN",
+            "N/A",
+            "null",
+            "none",
+            "TBD",
+            "placeholder",
+            "dummy",
+            "file:///tmp/data.csv",
+            "/home/user/secret.csv",
+            "/Users/dev/file.xlsx",
+            "/root/downloads/raw.json",
+            "C:\\Users\\bps\\data.csv",
+        ] {
+            let err = validate_required_source("test.source_uri", bad).unwrap_err();
+            assert!(
+                matches!(err, SinError::Validation(_)),
+                "expected Validation error for `{bad}`, got {err:?}"
+            );
+        }
+    }
 }

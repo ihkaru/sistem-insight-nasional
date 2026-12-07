@@ -256,7 +256,7 @@ impl CentralStore {
         })
     }
 
-    /// Deep 15-point structural, bitemporal, privacy (EA-02), portability, FTS, & NO-DUMMY sanity check.
+    /// Deep 16-point structural, bitemporal, provenance, privacy (EA-02), portability, FTS, & NO-DUMMY sanity check.
     /// Optimized with single-pass `observations` scanning, native JSONB `?|` key checks, unique-index
     /// verification for `uq_obs_current_series`, and `tokio::try_join!` parallel execution (< 2s on 300k+ rows).
     pub async fn db_sanity_check(&self) -> SinResult<DbSanityReport> {
@@ -685,6 +685,43 @@ impl CentralStore {
             }),
         });
 
+        // SAN-16: Mandatory source provenance across all 6 core source-bearing tables
+        let src_row = sqlx::query(
+            "SELECT
+               (SELECT COUNT(*) FROM raw_artifacts WHERE length(btrim(source_uri)) = 0 OR lower(btrim(source_uri)) IN ('-','unknown','n/a','na','null','none','tbd','placeholder','dummy','unset')) AS bad_raw_artifacts,
+               (SELECT COUNT(*) FROM knowledge_documents WHERE length(btrim(source_uri)) = 0 OR lower(btrim(source_uri)) IN ('-','unknown','n/a','na','null','none','tbd','placeholder','dummy','unset')) AS bad_knowledge_documents,
+               (SELECT COUNT(*) FROM expert_contexts WHERE length(btrim(source_ref)) = 0 OR lower(btrim(source_ref)) IN ('-','unknown','n/a','na','null','none','tbd','placeholder','dummy','unset')) AS bad_expert_contexts,
+               (SELECT COUNT(*) FROM entity_links WHERE source_ref IS NULL OR length(btrim(source_ref)) = 0 OR lower(btrim(source_ref)) IN ('-','unknown','n/a','na','null','none','tbd','placeholder','dummy','unset')) AS bad_entity_links,
+               (SELECT COUNT(*) FROM source_watermarks WHERE length(btrim(source_uri)) = 0 OR lower(btrim(source_uri)) IN ('-','unknown','n/a','na','null','none','tbd','placeholder','dummy','unset')) AS bad_source_watermarks,
+               (SELECT COUNT(*) FROM authority_jurisdictions WHERE legal_basis IS NULL OR length(btrim(legal_basis)) = 0 OR lower(btrim(legal_basis)) IN ('-','unknown','n/a','na','null','none','tbd','placeholder','dummy','unset')) AS bad_authority_jurisdictions"
+        )
+        .fetch_one(pool)
+        .await?;
+        let bad_raw: i64 = src_row.get("bad_raw_artifacts");
+        let bad_docs: i64 = src_row.get("bad_knowledge_documents");
+        let bad_ctx: i64 = src_row.get("bad_expert_contexts");
+        let bad_links: i64 = src_row.get("bad_entity_links");
+        let bad_wm: i64 = src_row.get("bad_source_watermarks");
+        let bad_jur: i64 = src_row.get("bad_authority_jurisdictions");
+        let total_missing_sources =
+            bad_raw + bad_docs + bad_ctx + bad_links + bad_wm + bad_jur;
+        checks.push(SanityCheckItem {
+            check_id: "SAN-16".into(),
+            category: "provenance".into(),
+            severity: "kritis".into(),
+            passed: total_missing_sources == 0,
+            violations: total_missing_sources,
+            summary: "Wajib sumber provenans (`source_uri`/`source_ref`/`legal_basis`) non-kosong & non-placeholder pada seluruh 6 tabel inti".into(),
+            detail: json!({
+                "bad_raw_artifacts": bad_raw,
+                "bad_knowledge_documents": bad_docs,
+                "bad_expert_contexts": bad_ctx,
+                "bad_entity_links": bad_links,
+                "bad_source_watermarks": bad_wm,
+                "bad_authority_jurisdictions": bad_jur,
+            }),
+        });
+
         // Honest reporting for human-input tables (NEVER seeded with dummy rows)
         let reactions_count: i64 = human_counts.get("reactions_count");
         let citations_count: i64 = human_counts.get("citations_count");
@@ -724,7 +761,7 @@ impl CentralStore {
         let mut next_actions = Vec::new();
         if checks_failed_critical == 0 && checks_failed_warning == 0 {
             next_actions.push(
-                "Seluruh 15 sanity check database lulus sempurna (termasuk NO DUMMY, EA-02 privasi, portabilitas URI, & watermark last_update).".into(),
+                "Seluruh 16 sanity check database lulus sempurna (termasuk NO DUMMY, provenans sumber 100%, EA-02 privasi, portabilitas URI, & watermark last_update).".into(),
             );
         } else {
             for c in checks.iter().filter(|c| !c.passed) {

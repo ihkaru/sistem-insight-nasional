@@ -23,7 +23,7 @@ use crate::models::{
     SearchHit, SearchResult, SourceCompletenessFamilyRow, SourceFamilySummary, SourceFormat,
     SourceWatermarkInput, SourceWatermarkRecord, SourcesCompletenessReport, SourcesFreshnessReport,
     StatisticalActivityInput, ValidationCheckInput, ValidationCheckRecord,
-    assert_no_bnba_or_secret, canonical_series_key,
+    assert_no_bnba_or_secret, canonical_series_key, validate_required_source,
 };
 
 /// Unified Multi-Model PostgreSQL 16 v2 persistence layer:
@@ -327,6 +327,34 @@ const POSTGRES_DDL: &[&str] = &[
     r#"CREATE INDEX IF NOT EXISTS idx_source_watermarks_family_status ON source_watermarks (source_family, check_status, last_checked_at DESC)"#,
     r#"CREATE INDEX IF NOT EXISTS idx_auth_jurisdictions_area ON authority_jurisdictions (ref_area_code, satker_entity_id, valid_from)"#,
     r#"CREATE INDEX IF NOT EXISTS idx_insight_feedback_slug_status ON insight_feedback (article_slug, status, created_at DESC)"#,
+    // Invarian Provenans 100%: tolak string kosong, NULL (entity_links/legal_basis), atau placeholder generik di layer database persisten
+    r#"DO $$
+    BEGIN
+        IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'chk_raw_artifacts_source_uri_nonempty') THEN
+            ALTER TABLE raw_artifacts ADD CONSTRAINT chk_raw_artifacts_source_uri_nonempty
+            CHECK (length(btrim(source_uri)) > 0 AND lower(btrim(source_uri)) NOT IN ('-', 'unknown', 'n/a', 'na', 'null', 'none', 'tbd', 'placeholder', 'dummy', 'unset'));
+        END IF;
+        IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'chk_knowledge_documents_source_uri_nonempty') THEN
+            ALTER TABLE knowledge_documents ADD CONSTRAINT chk_knowledge_documents_source_uri_nonempty
+            CHECK (length(btrim(source_uri)) > 0 AND lower(btrim(source_uri)) NOT IN ('-', 'unknown', 'n/a', 'na', 'null', 'none', 'tbd', 'placeholder', 'dummy', 'unset'));
+        END IF;
+        IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'chk_expert_contexts_source_ref_nonempty') THEN
+            ALTER TABLE expert_contexts ADD CONSTRAINT chk_expert_contexts_source_ref_nonempty
+            CHECK (length(btrim(source_ref)) > 0 AND lower(btrim(source_ref)) NOT IN ('-', 'unknown', 'n/a', 'na', 'null', 'none', 'tbd', 'placeholder', 'dummy', 'unset'));
+        END IF;
+        IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'chk_entity_links_source_ref_required') THEN
+            ALTER TABLE entity_links ADD CONSTRAINT chk_entity_links_source_ref_required
+            CHECK (source_ref IS NOT NULL AND length(btrim(source_ref)) > 0 AND lower(btrim(source_ref)) NOT IN ('-', 'unknown', 'n/a', 'na', 'null', 'none', 'tbd', 'placeholder', 'dummy', 'unset'));
+        END IF;
+        IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'chk_source_watermarks_source_uri_nonempty') THEN
+            ALTER TABLE source_watermarks ADD CONSTRAINT chk_source_watermarks_source_uri_nonempty
+            CHECK (length(btrim(source_uri)) > 0 AND lower(btrim(source_uri)) NOT IN ('-', 'unknown', 'n/a', 'na', 'null', 'none', 'tbd', 'placeholder', 'dummy', 'unset'));
+        END IF;
+        IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'chk_auth_jurisdictions_legal_basis_nonempty') THEN
+            ALTER TABLE authority_jurisdictions ADD CONSTRAINT chk_auth_jurisdictions_legal_basis_nonempty
+            CHECK (legal_basis IS NOT NULL AND length(btrim(legal_basis)) > 0 AND lower(btrim(legal_basis)) NOT IN ('-', 'unknown', 'n/a', 'na', 'null', 'none', 'tbd', 'placeholder', 'dummy', 'unset'));
+        END IF;
+    END $$;"#,
 ];
 
 impl CentralStore {
@@ -880,6 +908,7 @@ impl CentralStore {
         classification: DataClassification,
         metadata: &Value,
     ) -> SinResult<RawArtifactRecord> {
+        let source_uri = validate_required_source("raw_artifact.source_uri", source_uri)?;
         assert_no_bnba_or_secret(metadata, "raw_artifact.metadata")?;
         if classification == DataClassification::Tertutup {
             return Err(SinError::PolicyBlocked(
@@ -1409,6 +1438,7 @@ impl CentralStore {
         &self,
         ctx: &ExpertContextInput,
     ) -> SinResult<ExpertContextRecord> {
+        let _ = validate_required_source("expert_context.source_ref", &ctx.source_ref)?;
         // Idempotent guard: reuse existing context_id if identical indicator/area/period/summary already exists.
         if let Some(row) = sqlx::query(
             "SELECT context_id, created_at FROM expert_contexts
@@ -1721,6 +1751,7 @@ impl CentralStore {
         chunks: &[DocumentChunkInput],
     ) -> SinResult<KnowledgeDocumentRecord> {
         assert_no_bnba_or_secret(&doc.metadata, "knowledge_document.metadata")?;
+        let _ = validate_required_source("knowledge_document.source_uri", &doc.source_uri)?;
         if doc.classification == DataClassification::Tertutup {
             return Err(SinError::PolicyBlocked(
                 "dokumen berklasifikasi TERTUTUP tidak boleh masuk gudang pengetahuan Zona 2 (EA-02)".into(),
@@ -1898,6 +1929,13 @@ impl CentralStore {
     }
 
     pub async fn upsert_entity_link(&self, link: &EntityLinkInput) -> SinResult<EntityLinkRecord> {
+        let raw_source_ref = link.source_ref.as_deref().ok_or_else(|| {
+            SinError::Validation(
+                "`entity_link.source_ref` wajib diisi (tidak boleh kosong/None) untuk provenans graf relasi"
+                    .into(),
+            )
+        })?;
+        let _ = validate_required_source("entity_link.source_ref", raw_source_ref)?;
         let meta = if link.metadata.is_null() {
             json!({})
         } else {
@@ -2037,7 +2075,7 @@ impl CentralStore {
                     o.rse_pct, o.ci_lower, o.ci_upper, o.sample_n, o.reliability_grade,
                     o.revision_no, o.is_current, o.superseded_by, o.valid_from, o.valid_to,
                     o.dimensions, o.attributes,
-                    a.collector_entity_id, a.source_format, a.sha256
+                    a.collector_entity_id, a.source_format, a.source_uri, a.sha256
              FROM observations o
              JOIN ingestion_runs r ON r.run_id = o.ingestion_run_id
              JOIN raw_artifacts a ON a.artifact_id = r.artifact_id
@@ -2114,6 +2152,7 @@ impl CentralStore {
                 attributes: r.try_get("attributes")?,
                 collector_entity_id: r.try_get("collector_entity_id")?,
                 source_format: r.try_get("source_format")?,
+                source_uri: r.try_get("source_uri")?,
                 artifact_sha256: r.try_get("sha256")?,
             });
         }
@@ -2217,6 +2256,7 @@ impl CentralStore {
             attributes: row.try_get("attributes")?,
             collector_entity_id: collector_entity_id.clone(),
             source_format: row.try_get("source_format")?,
+            source_uri: row.try_get("source_uri")?,
             artifact_sha256: row.try_get("sha256")?,
         };
 
@@ -2818,6 +2858,7 @@ impl CentralStore {
         input: &SourceWatermarkInput,
     ) -> SinResult<SourceWatermarkRecord> {
         assert_no_bnba_or_secret(&input.metadata, "source_watermark.metadata")?;
+        let _ = validate_required_source("source_watermark.source_uri", &input.source_uri)?;
         self.ensure_actor_exists(&input.collector_entity_id, input.tier.as_str())
             .await?;
 

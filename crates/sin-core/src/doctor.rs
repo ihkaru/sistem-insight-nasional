@@ -619,7 +619,7 @@ impl CentralStore {
             auto_fixable: false,
         });
 
-        // DOC-02: Core 15-point SAN-01..SAN-15 sanity check
+        // DOC-02: Core 16-point SAN-01..SAN-16 sanity check
         let doc02_ok = sanity.checks_failed_critical == 0 && sanity.checks_failed_warning == 0;
         let dup_series: i64 = sanity
             .checks
@@ -632,7 +632,7 @@ impl CentralStore {
             pillar: "core_sanity".into(),
             severity: "critical".into(),
             passed: doc02_ok,
-            title: "Lulus 15/15 cek dasar integritas & anti-dummy (SAN-01..SAN-15)".into(),
+            title: "Lulus 16/16 cek dasar integritas, provenans sumber, & anti-dummy (SAN-01..SAN-16)".into(),
             detail: format!(
                 "Status={}, lulus={}/{}, critical={}, warning={}",
                 sanity.overall_status,

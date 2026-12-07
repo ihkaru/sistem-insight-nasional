@@ -102,7 +102,7 @@ sin search "produktivitas padi Mempawah" --json
 
 # Graf relasi lintas entitas (Subkegiatan APBD <-> Indikator RPJMD <-> OPD <-> Desa <-> EPSS)
 sin graph query --node geo:geo-6104 --json
-sin graph link --from subkegiatan:2.09.01 --relation funds_indicator --to indicator:bps.miskin --json
+sin graph link --from subkegiatan:2.09.01 --relation funds_indicator --to indicator:bps.miskin --source-ref "docs/references/03-kabupaten-kota/61.02-mempawah/rpjmd-2025-2029.pdf" --json
 
 # Hierarki wilayah temporal (9 kecamatan & 67 desa Wilkerstat 2026_1)
 sin geo list --parent geo-6104 --tier kecamatan --json
@@ -124,7 +124,7 @@ sin diversity --with-db --json
 sin quality --json
 sin quality --collector kab-6102-bps --epss 20302 --json
 
-# Kesehatan database persisten PostgreSQL 16 & 15-point sanity check (NO DUMMY, EA-02, bitemporal, portabilitas, watermarks)
+# Kesehatan database persisten PostgreSQL 16 & 16-point sanity check (NO DUMMY, provenans sumber 100%, EA-02, bitemporal, portabilitas, watermarks)
 sin db health
 sin db sanity --strict --json
 sin db tables --limit 3

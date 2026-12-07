@@ -265,7 +265,7 @@ enum Commands {
         action: GeoCommands,
     },
 
-    /// Kesehatan database persisten PostgreSQL 16, 15-point sanity check (NO DUMMY, privasi EA-02, bitemporal, watermarks), & pratinjau tabel nyata.
+    /// Kesehatan database persisten PostgreSQL 16, 16-point sanity check (NO DUMMY, provenans 100%, privasi EA-02, bitemporal, watermarks), & pratinjau tabel nyata.
     Db {
         #[command(subcommand)]
         action: DbCommands,
@@ -404,7 +404,7 @@ enum GraphCommands {
         #[arg(long, default_value = "dokumen-lokal")]
         evidence: String,
         #[arg(long)]
-        source_ref: Option<String>,
+        source_ref: String,
     },
 }
 
@@ -1446,7 +1446,7 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                     valid_from: None,
                     valid_to: None,
                     evidence_label: evidence,
-                    source_ref,
+                    source_ref: Some(source_ref),
                     metadata: json!({}),
                 };
                 let saved = match &remote {
@@ -2065,14 +2065,15 @@ fn print_query_human(r: &QueryResult) {
     );
     for obs in r.observations.iter().take(15) {
         println!(
-            "- {} | {} [{}] {} = {:?} {} (pengumpul: {})",
+            "- {} | {} [{}] {} = {:?} {} (pengumpul: {} | sumber: {})",
             obs.obs_id,
             obs.indicator_id,
             obs.ref_area_code,
             obs.time_period,
             obs.obs_value,
             obs.unit,
-            obs.collector_entity_id
+            obs.collector_entity_id,
+            obs.source_uri
         );
     }
 }

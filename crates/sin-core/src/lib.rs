@@ -670,7 +670,7 @@ mod tests {
         assert_eq!(health.status, "healthy");
 
         let sanity = store.db_sanity_check().await.unwrap();
-        assert_eq!(sanity.checks_total, 15);
+        assert_eq!(sanity.checks_total, 16);
         assert!(sanity.no_dummy_verified);
         assert!(sanity.privacy_clean);
         assert!(sanity.portable_clean);
