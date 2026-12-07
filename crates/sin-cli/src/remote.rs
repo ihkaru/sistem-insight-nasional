@@ -23,7 +23,7 @@ pub struct RemoteClient {
 impl RemoteClient {
     pub fn new(base_url: &str, api_key: Option<&str>) -> SinResult<Self> {
         let http = Client::builder()
-            .timeout(std::time::Duration::from_secs(45))
+            .timeout(std::time::Duration::from_secs(180))
             .build()
             .map_err(|e| SinError::Http(format!("gagal inisialisasi HTTP client: {e}")))?;
         Ok(Self {

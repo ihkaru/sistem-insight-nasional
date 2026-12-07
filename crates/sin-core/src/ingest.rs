@@ -2098,13 +2098,22 @@ fn parse_csv_bytes(
             continue;
         }
         let mut dim_map = Map::new();
+        let mut attr_map = Map::new();
+        attr_map.insert(
+            "delimiter".into(),
+            Value::String((delimiter as char).to_string()),
+        );
         let mut time_period = Utc::now().format("%Y").to_string();
         let mut area_code = req.ref_area_code.clone();
         let mut indicator_id = format!("{}.row", req.indicator_prefix);
         let mut indicator_name = req.activity_name.clone();
         let mut unit = req.default_unit.clone();
         let mut obs_status: Option<String> = None;
+        let mut obs_value_text: Option<String> = None;
         let mut rse_pct: Option<f64> = None;
+        let mut ci_lower: Option<f64> = None;
+        let mut ci_upper: Option<f64> = None;
+        let mut sample_n: Option<i64> = None;
         let mut explicit_obs_val: Option<f64> = None;
         let mut first_num: Option<f64> = None;
 
@@ -2122,7 +2131,10 @@ fn parse_csv_bytes(
                 continue;
             }
             let lower = key.to_ascii_lowercase();
-            if lower == "tahun" || lower == "year" || lower == "periode" || lower == "time_period" {
+            if matches!(
+                lower.as_str(),
+                "tahun" | "year" | "periode" | "time_period" | "tanggal" | "date"
+            ) {
                 time_period = trimmed.to_string();
                 continue;
             } else if matches!(
@@ -2150,9 +2162,72 @@ fn parse_csv_bytes(
             } else if lower == "obs_status" || lower == "status_observasi" {
                 obs_status = Some(trimmed.to_string());
                 continue;
+            } else if lower == "obs_value_text" || lower == "nilai_teks" {
+                obs_value_text = Some(trimmed.to_string());
+                continue;
             } else if lower == "rse_pct" || lower == "rse" {
                 if let Some(v) = parse_flexible_number(trimmed) {
                     rse_pct = Some(v);
+                }
+                continue;
+            } else if lower == "ci_lower" {
+                if let Some(v) = parse_flexible_number(trimmed) {
+                    ci_lower = Some(v);
+                }
+                continue;
+            } else if lower == "ci_upper" {
+                if let Some(v) = parse_flexible_number(trimmed) {
+                    ci_upper = Some(v);
+                }
+                continue;
+            } else if lower == "sample_n" {
+                if let Ok(n) = trimmed.parse::<i64>() {
+                    sample_n = Some(n);
+                }
+                continue;
+            } else if lower == "attributes_json" {
+                if let Ok(Value::Object(extra)) = serde_json::from_str::<Value>(trimmed) {
+                    for (ek, ev) in extra {
+                        attr_map.insert(ek, ev);
+                    }
+                }
+                continue;
+            } else if lower == "dimensions_json" {
+                if let Ok(Value::Object(extra)) = serde_json::from_str::<Value>(trimmed) {
+                    for (ek, ev) in extra {
+                        dim_map.insert(ek, ev);
+                    }
+                }
+                continue;
+            } else if let Some(attr_key) = lower.strip_prefix("attr_") {
+                if !attr_key.is_empty() {
+                    let keep_as_string = attr_key.contains("kode")
+                        || attr_key.contains("coicop")
+                        || attr_key.contains("kbki")
+                        || attr_key.ends_with("_id")
+                        || attr_key.contains("status")
+                        || attr_key.contains("tanggal")
+                        || attr_key.contains("sumber")
+                        || attr_key.contains("catatan")
+                        || attr_key.contains("penyebab");
+                    let parsed_val = if keep_as_string {
+                        Value::String(trimmed.to_string())
+                    } else if trimmed.eq_ignore_ascii_case("true") {
+                        Value::Bool(true)
+                    } else if trimmed.eq_ignore_ascii_case("false") {
+                        Value::Bool(false)
+                    } else if let Ok(n) = trimmed.parse::<i64>() {
+                        json!(n)
+                    } else if let Ok(f) = trimmed.parse::<f64>() {
+                        if f.is_finite() {
+                            json!(f)
+                        } else {
+                            Value::String(trimmed.to_string())
+                        }
+                    } else {
+                        Value::String(trimmed.to_string())
+                    };
+                    attr_map.insert(attr_key.to_string(), parsed_val);
                 }
                 continue;
             } else if lower == "obs_value" || lower == "nilai" || lower == "value" {
@@ -2192,7 +2267,7 @@ fn parse_csv_bytes(
             }
         });
 
-        if dim_map.is_empty() && obs_value.is_none() {
+        if dim_map.is_empty() && obs_value.is_none() && obs_value_text.is_none() {
             ghost_empty_rows += 1;
             continue;
         }
@@ -2203,16 +2278,16 @@ fn parse_csv_bytes(
             ref_area_tier: req.tier,
             time_period,
             obs_value,
-            obs_value_text: None,
+            obs_value_text,
             unit,
             obs_status,
             rse_pct,
-            ci_lower: None,
-            ci_upper: None,
-            sample_n: None,
+            ci_lower,
+            ci_upper,
+            sample_n,
             reliability_grade,
             dimensions: Value::Object(dim_map),
-            attributes: json!({ "delimiter": (delimiter as char).to_string() }),
+            attributes: Value::Object(attr_map),
         });
     }
 
@@ -3864,5 +3939,37 @@ mod csv_canonical_tests {
         assert_eq!(row.obs_status.as_deref(), Some("final"));
         assert_eq!(row.dimensions.get("kelompok").and_then(Value::as_str), Some("40_terbawah"));
         assert!(row.dimensions.get("rse_pct").is_none());
+    }
+
+    #[test]
+    fn parse_csv_routes_attr_prefix_and_json_columns_without_polluting_series_key() {
+        let csv = "tanggal,ref_area_code,indicator_id,indicator_name,obs_value,unit,obs_status,kategori,attr_kode_kbki,attr_coicop_10,attr_harga_sebelumnya,attr_pasokan,attributes_json\n\
+                   2024-01-02,6104,sp2kp.harga_harian.beras_medium,Harga Harian Beras Medium Pasar Sebukit Rama,14000,Rp/Kg,final,Beras,2316101001,01.1.1.1.01,13800,12.5,\"{\"\"pasar_lat\"\":0.363109}\"\n";
+        let req = FileIngestRequest {
+            path: "sp2kp.csv".into(),
+            format: Some(SourceFormat::Csv),
+            activity_name: "SP2KP".into(),
+            activity_id: "ACT-SP2KP".into(),
+            collector_entity_id: "COL-DISPERINDAG".into(),
+            tier: GovernanceTier::Kabkot,
+            ref_area_code: "6104".into(),
+            indicator_prefix: "sp2kp".into(),
+            default_unit: "Rp/Kg".into(),
+            executor_mode: "cli".into(),
+            dry_run: true,
+        };
+        let (obs, rejected, _, _) = parse_csv_bytes(csv.as_bytes(), &req).expect("parse csv");
+        assert_eq!(rejected, 0);
+        assert_eq!(obs.len(), 1);
+        let row = &obs[0];
+        assert_eq!(row.time_period, "2024-01-02");
+        assert_eq!(row.obs_value, Some(14000.0));
+        assert_eq!(row.dimensions.get("kategori").and_then(Value::as_str), Some("Beras"));
+        assert!(row.dimensions.get("attr_harga_sebelumnya").is_none());
+        assert_eq!(row.attributes.get("kode_kbki").and_then(Value::as_str), Some("2316101001"));
+        assert_eq!(row.attributes.get("coicop_10").and_then(Value::as_str), Some("01.1.1.1.01"));
+        assert_eq!(row.attributes.get("harga_sebelumnya").and_then(Value::as_i64), Some(13800));
+        assert_eq!(row.attributes.get("pasokan").and_then(Value::as_f64), Some(12.5));
+        assert_eq!(row.attributes.get("pasar_lat").and_then(Value::as_f64), Some(0.363109));
     }
 }

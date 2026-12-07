@@ -135,6 +135,14 @@ export interface GuardrailYearPoint {
   beras_ribu_ton: number;
 }
 
+export interface Sp2kpMonthlyPricePoint {
+  month: string;
+  beras_medium_ribu: number;
+  beras_premium_ribu: number;
+  cabai_merah_keriting_ribu: number;
+  cabai_rawit_merah_ribu: number;
+}
+
 export interface WelfareMethodTrap {
   id: string;
   title: string;
@@ -186,6 +194,7 @@ export interface WelfareDashboardReport {
   upah_kalbar_gender_2026: UpahGenderKalbar2026 | null;
   apbdes_mempawah: ApbdesMempawahSummary | null;
   apbdes_history: ApbdesYearPoint[];
+  sp2kp_monthly_series: Sp2kpMonthlyPricePoint[];
   traps: WelfareMethodTrap[];
   roadmap_gaps: WelfareRoadmapGap[];
 }

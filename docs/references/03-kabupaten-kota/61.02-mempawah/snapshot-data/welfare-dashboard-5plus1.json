@@ -1529,7 +1529,264 @@
       "telur_ayam_ras_rp": 31000,
       "minyakita_rp": 15700,
       "bawang_merah_rp": 40000,
-      "daging_ayam_ras_rp": 34000
-    }
+      "daging_ayam_ras_rp": 34000,
+      "history_start_date": "2024-01-02",
+      "history_market_days": 707,
+      "history_total_rows": 32983
+    },
+    "sp2kp_sebukit_rama_monthly_2024_2026": [
+      {
+        "month": "2024-01",
+        "beras_medium_ribu": 15.0,
+        "beras_premium_ribu": 16.0,
+        "cabai_merah_keriting_ribu": 60.0,
+        "cabai_rawit_merah_ribu": 54.32
+      },
+      {
+        "month": "2024-02",
+        "beras_medium_ribu": 15.5,
+        "beras_premium_ribu": 16.78,
+        "cabai_merah_keriting_ribu": 63.89,
+        "cabai_rawit_merah_ribu": 61.11
+      },
+      {
+        "month": "2024-03",
+        "beras_medium_ribu": 15.6,
+        "beras_premium_ribu": 17.35,
+        "cabai_merah_keriting_ribu": 76.67,
+        "cabai_rawit_merah_ribu": 83.06
+      },
+      {
+        "month": "2024-04",
+        "beras_medium_ribu": 15.75,
+        "beras_premium_ribu": 17.5,
+        "cabai_merah_keriting_ribu": 73.12,
+        "cabai_rawit_merah_ribu": 74.69
+      },
+      {
+        "month": "2024-05",
+        "beras_medium_ribu": 14.25,
+        "beras_premium_ribu": 16.81,
+        "cabai_merah_keriting_ribu": 63.06,
+        "cabai_rawit_merah_ribu": 60.56
+      },
+      {
+        "month": "2024-06",
+        "beras_medium_ribu": 13.0,
+        "beras_premium_ribu": 16.5,
+        "cabai_merah_keriting_ribu": 65.0,
+        "cabai_rawit_merah_ribu": 55.0
+      },
+      {
+        "month": "2024-07",
+        "beras_medium_ribu": 13.0,
+        "beras_premium_ribu": 16.5,
+        "cabai_merah_keriting_ribu": 70.0,
+        "cabai_rawit_merah_ribu": 60.0
+      },
+      {
+        "month": "2024-08",
+        "beras_medium_ribu": 13.0,
+        "beras_premium_ribu": 16.5,
+        "cabai_merah_keriting_ribu": 63.18,
+        "cabai_rawit_merah_ribu": 66.82
+      },
+      {
+        "month": "2024-09",
+        "beras_medium_ribu": 13.0,
+        "beras_premium_ribu": 16.5,
+        "cabai_merah_keriting_ribu": 60.0,
+        "cabai_rawit_merah_ribu": 64.0
+      },
+      {
+        "month": "2024-10",
+        "beras_medium_ribu": 13.0,
+        "beras_premium_ribu": 16.5,
+        "cabai_merah_keriting_ribu": 53.04,
+        "cabai_rawit_merah_ribu": 57.17
+      },
+      {
+        "month": "2024-11",
+        "beras_medium_ribu": 13.0,
+        "beras_premium_ribu": 16.5,
+        "cabai_merah_keriting_ribu": 47.5,
+        "cabai_rawit_merah_ribu": 57.5
+      },
+      {
+        "month": "2024-12",
+        "beras_medium_ribu": 13.41,
+        "beras_premium_ribu": 16.5,
+        "cabai_merah_keriting_ribu": 57.75,
+        "cabai_rawit_merah_ribu": 65.25
+      },
+      {
+        "month": "2025-01",
+        "beras_medium_ribu": 14.42,
+        "beras_premium_ribu": 16.5,
+        "cabai_merah_keriting_ribu": 67.37,
+        "cabai_rawit_merah_ribu": 77.37
+      },
+      {
+        "month": "2025-02",
+        "beras_medium_ribu": 14.5,
+        "beras_premium_ribu": 16.5,
+        "cabai_merah_keriting_ribu": 75.0,
+        "cabai_rawit_merah_ribu": 88.5
+      },
+      {
+        "month": "2025-03",
+        "beras_medium_ribu": 14.5,
+        "beras_premium_ribu": 16.5,
+        "cabai_merah_keriting_ribu": 90.0,
+        "cabai_rawit_merah_ribu": 115.79
+      },
+      {
+        "month": "2025-04",
+        "beras_medium_ribu": 14.44,
+        "beras_premium_ribu": 16.44,
+        "cabai_merah_keriting_ribu": 87.5,
+        "cabai_rawit_merah_ribu": 86.56
+      },
+      {
+        "month": "2025-05",
+        "beras_medium_ribu": 14.0,
+        "beras_premium_ribu": 16.0,
+        "cabai_merah_keriting_ribu": 68.82,
+        "cabai_rawit_merah_ribu": 69.71
+      },
+      {
+        "month": "2025-06",
+        "beras_medium_ribu": 14.0,
+        "beras_premium_ribu": 16.0,
+        "cabai_merah_keriting_ribu": 36.67,
+        "cabai_rawit_merah_ribu": 46.11
+      },
+      {
+        "month": "2025-07",
+        "beras_medium_ribu": 14.0,
+        "beras_premium_ribu": 16.0,
+        "cabai_merah_keriting_ribu": 49.56,
+        "cabai_rawit_merah_ribu": 52.39
+      },
+      {
+        "month": "2025-08",
+        "beras_medium_ribu": 14.0,
+        "beras_premium_ribu": 16.0,
+        "cabai_merah_keriting_ribu": 47.25,
+        "cabai_rawit_merah_ribu": 47.25
+      },
+      {
+        "month": "2025-09",
+        "beras_medium_ribu": 14.67,
+        "beras_premium_ribu": 16.87,
+        "cabai_merah_keriting_ribu": 50.48,
+        "cabai_rawit_merah_ribu": 45.24
+      },
+      {
+        "month": "2025-10",
+        "beras_medium_ribu": 14.0,
+        "beras_premium_ribu": 16.0,
+        "cabai_merah_keriting_ribu": 38.7,
+        "cabai_rawit_merah_ribu": 40.22
+      },
+      {
+        "month": "2025-11",
+        "beras_medium_ribu": 13.46,
+        "beras_premium_ribu": 15.46,
+        "cabai_merah_keriting_ribu": 32.25,
+        "cabai_rawit_merah_ribu": 38.75
+      },
+      {
+        "month": "2025-12",
+        "beras_medium_ribu": 13.4,
+        "beras_premium_ribu": 15.4,
+        "cabai_merah_keriting_ribu": 57.48,
+        "cabai_rawit_merah_ribu": 64.09
+      },
+      {
+        "month": "2026-01",
+        "beras_medium_ribu": 13.4,
+        "beras_premium_ribu": 15.4,
+        "cabai_merah_keriting_ribu": 62.5,
+        "cabai_rawit_merah_ribu": 71.5
+      },
+      {
+        "month": "2026-02",
+        "beras_medium_ribu": 13.4,
+        "beras_premium_ribu": 15.4,
+        "cabai_merah_keriting_ribu": 56.11,
+        "cabai_rawit_merah_ribu": 64.44
+      },
+      {
+        "month": "2026-03",
+        "beras_medium_ribu": 13.4,
+        "beras_premium_ribu": 15.4,
+        "cabai_merah_keriting_ribu": 56.75,
+        "cabai_rawit_merah_ribu": 68.5
+      },
+      {
+        "month": "2026-04",
+        "beras_medium_ribu": 13.4,
+        "beras_premium_ribu": 15.4,
+        "cabai_merah_keriting_ribu": 66.43,
+        "cabai_rawit_merah_ribu": 78.81
+      },
+      {
+        "month": "2026-05",
+        "beras_medium_ribu": 13.4,
+        "beras_premium_ribu": 15.4,
+        "cabai_merah_keriting_ribu": 55.94,
+        "cabai_rawit_merah_ribu": 55.62
+      },
+      {
+        "month": "2026-06",
+        "beras_medium_ribu": 13.73,
+        "beras_premium_ribu": 15.73,
+        "cabai_merah_keriting_ribu": 58.75,
+        "cabai_rawit_merah_ribu": 64.0
+      },
+      {
+        "month": "2026-07",
+        "beras_medium_ribu": 14.0,
+        "beras_premium_ribu": 16.0,
+        "cabai_merah_keriting_ribu": 46.3,
+        "cabai_rawit_merah_ribu": 56.3
+      },
+      {
+        "month": "2026-08",
+        "beras_medium_ribu": 14.0,
+        "beras_premium_ribu": 16.0,
+        "cabai_merah_keriting_ribu": 51.32,
+        "cabai_rawit_merah_ribu": 61.32
+      },
+      {
+        "month": "2026-09",
+        "beras_medium_ribu": 14.0,
+        "beras_premium_ribu": 16.0,
+        "cabai_merah_keriting_ribu": 61.82,
+        "cabai_rawit_merah_ribu": 74.09
+      },
+      {
+        "month": "2026-10",
+        "beras_medium_ribu": 14.0,
+        "beras_premium_ribu": 16.0,
+        "cabai_merah_keriting_ribu": 80.45,
+        "cabai_rawit_merah_ribu": 95.45
+      },
+      {
+        "month": "2026-11",
+        "beras_medium_ribu": 14.0,
+        "beras_premium_ribu": 16.0,
+        "cabai_merah_keriting_ribu": 74.76,
+        "cabai_rawit_merah_ribu": 85.24
+      },
+      {
+        "month": "2026-12",
+        "beras_medium_ribu": 14.1,
+        "beras_premium_ribu": 16.1,
+        "cabai_merah_keriting_ribu": 70.0,
+        "cabai_rawit_merah_ribu": 65.0
+      }
+    ]
   }
 }

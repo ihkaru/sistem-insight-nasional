@@ -49,8 +49,12 @@ pub fn extract_canonical_facets(
 
     let combined = format!("{id_low} | {name_low} | {tv_low} | {vv_low}");
 
-    // 1. Frequency (annual | quarterly | monthly | semester)
-    let freq = if period_low.contains("triwulan")
+    // 1. Frequency (daily | weekly | monthly | quarterly | semester | annual)
+    let freq = if is_daily_period(&period_low) || name_low.contains("harian") {
+        "daily"
+    } else if is_weekly_period(&period_low) || name_low.contains("mingguan") {
+        "weekly"
+    } else if period_low.contains("triwulan")
         || period_low.contains("-q1")
         || period_low.contains("-q2")
         || period_low.contains("-q3")
@@ -261,7 +265,37 @@ pub fn extract_canonical_facets(
         facets.insert("urban_rural".into(), Value::String(u.into()));
     }
 
+    // 10. Domain tag for high-frequency market price & trade datasets
+    if id_low.starts_with("sp2kp.")
+        || name_low.contains("harga harian")
+        || name_low.contains("harga eceran")
+        || name_low.contains("pasar sebukit")
+    {
+        facets.insert("domain".into(), Value::String("market_price".into()));
+    }
+
     facets
+}
+
+fn is_daily_period(period_low: &str) -> bool {
+    // ISO YYYY-MM-DD format (exactly 10 chars like 2024-01-02 or 2026-12-07)
+    let bytes = period_low.as_bytes();
+    bytes.len() == 10
+        && bytes[4] == b'-'
+        && bytes[7] == b'-'
+        && period_low[..4].chars().all(|c| c.is_ascii_digit())
+        && period_low[5..7].chars().all(|c| c.is_ascii_digit())
+        && period_low[8..10].chars().all(|c| c.is_ascii_digit())
+}
+
+fn is_weekly_period(period_low: &str) -> bool {
+    // ISO YYYY-Www format (e.g. 2026-w49)
+    let bytes = period_low.as_bytes();
+    bytes.len() == 8
+        && bytes[4] == b'-'
+        && bytes[5] == b'w'
+        && period_low[..4].chars().all(|c| c.is_ascii_digit())
+        && period_low[6..8].chars().all(|c| c.is_ascii_digit())
 }
 
 fn is_monthly_period(period_low: &str) -> bool {
@@ -533,5 +567,25 @@ mod tests {
             &json!({}),
         );
         assert_eq!(f8["measure_type"], "distribution_share");
+
+        let f9 = extract_canonical_facets(
+            "sp2kp.harga_harian.beras_medium",
+            "Harga Harian Beras Medium Pasar Sebukit Rama Mempawah",
+            "2024-01-02",
+            "Rp/Kg",
+            &json!({"kategori": "Beras"}),
+        );
+        assert_eq!(f9["frequency"], "daily");
+        assert_eq!(f9["measure_type"], "average_or_intensity");
+        assert_eq!(f9["domain"], "market_price");
+
+        let f10 = extract_canonical_facets(
+            "bps.iph_mingguan",
+            "Indeks Perkembangan Harga Mingguan",
+            "2026-W49",
+            "Persen",
+            &json!({}),
+        );
+        assert_eq!(f10["frequency"], "weekly");
     }
 }

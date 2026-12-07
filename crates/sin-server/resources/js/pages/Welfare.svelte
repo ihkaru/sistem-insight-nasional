@@ -27,9 +27,9 @@
   let chartTopic = $state<"semua" | "enklave" | "dompet" | "kerja" | "desa_umkm" | "lingkungan">("semua");
 
   const topicFilters: { id: typeof chartTopic; label: string }[] = [
-    { id: "semua", label: "Semua 24 Grafik" },
+    { id: "semua", label: "Semua 26 Grafik" },
     { id: "enklave", label: "Enklave & PDRB (3)" },
-    { id: "dompet", label: "Dompet, Pangan, & Gizi (5)" },
+    { id: "dompet", label: "Dompet, Pangan, & Gizi (7)" },
     { id: "kerja", label: "Kerja & Upah (5)" },
     { id: "desa_umkm", label: "Desa, UMKM, & APBDesa (8)" },
     { id: "lingkungan", label: "Kemiskinan & Lingkungan (3)" },
@@ -68,7 +68,7 @@
         </div>
         <div class="calm-meta-bar" style="margin-top: 0">
           <Badge tone="ok"><HeartPulse size={12} /> <span>{report.available_count} Seri Hulu Aktif</span></Badge>
-          <Badge tone="neutral"><BarChart3 size={12} /> <span>24 Grafik Visual</span></Badge>
+          <Badge tone="neutral"><BarChart3 size={12} /> <span>26 Grafik Visual</span></Badge>
           <Badge tone="warn"><Database size={12} /> <span>{report.gap_count} Celah Peta Jalan</span></Badge>
         </div>
       </div>
@@ -79,7 +79,7 @@
         </button>
         <button type="button" class="calm-tab" class:is-active={activeTab === "charts"} onclick={() => (activeTab = "charts")}>
           <BarChart3 size={14} />
-          <span>Eksplorasi 24 Grafik</span>
+          <span>Eksplorasi 26 Grafik</span>
         </button>
         <button type="button" class="calm-tab" class:is-active={activeTab === "alert"} onclick={() => (activeTab = "alert")}>
           <AlertTriangle size={14} />
@@ -97,9 +97,9 @@
 
     <section class="policy-bridge-banner" aria-label="Jembatan ke Ringkasan Kebijakan">
       <div>
-        <strong>Terlalu banyak angka untuk rapat? Mulai dari keputusan, bukan dari 24 grafik.</strong>
+        <strong>Terlalu banyak angka untuk rapat? Mulai dari keputusan, bukan dari 26 grafik.</strong>
         <p style="margin: 0.2rem 0 0; font-size: 0.88rem; color: var(--ink-secondary)">
-          Kami sudah menyaring 35 seri data ini menjadi 5 resep kebijakan berbahasa warga — lengkap dengan penanggung jawab OPD, langkah cepat 90 hari, dan mode paparan 15 menit.
+          Kami sudah menyaring {report.available_count} seri data ini menjadi 5 resep kebijakan berbahasa warga — lengkap dengan penanggung jawab OPD, langkah cepat 90 hari, dan mode paparan 15 menit.
         </p>
       </div>
       <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; flex-shrink: 0">

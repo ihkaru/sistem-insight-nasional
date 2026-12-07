@@ -42,6 +42,7 @@ pub struct WelfareDashboardReport {
     pub upah_kalbar_gender_2026: Option<UpahGenderKalbar2026>,
     pub apbdes_mempawah: Option<ApbdesMempawahSummary>,
     pub apbdes_history: Vec<ApbdesYearPoint>,
+    pub sp2kp_monthly_series: Vec<Sp2kpMonthlyPricePoint>,
     pub traps: Vec<WelfareMethodTrap>,
     pub roadmap_gaps: Vec<WelfareRoadmapGap>,
 }
@@ -326,6 +327,15 @@ pub struct GuardrailYearPoint {
     pub beras_ribu_ton: f64,
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Sp2kpMonthlyPricePoint {
+    pub month: String,
+    pub beras_medium_ribu: f64,
+    pub beras_premium_ribu: f64,
+    pub cabai_merah_keriting_ribu: f64,
+    pub cabai_rawit_merah_ribu: f64,
+}
+
 #[derive(Debug, Clone, Serialize)]
 pub struct WelfareMethodTrap {
     pub id: String,
@@ -554,6 +564,8 @@ struct Meter6Raw {
     ntp_kalbar_prov_context: Vec<NtpPointRaw>,
     #[serde(default)]
     sp2kp_sebukit_rama_latest: Option<Sp2kpLatestRaw>,
+    #[serde(default)]
+    sp2kp_sebukit_rama_monthly_2024_2026: Vec<Sp2kpMonthlyPricePoint>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -1252,7 +1264,7 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
                     source_label: "SP2KP Kemendag API Publik (/trx/harga-harian pasar_id=517)".into(),
                     scope_badge: "Kab. Mempawah".into(),
                     note: format!(
-                        "{} komoditas harian aktif tanpa token: Cabai Rawit Rp{}, Gula Curah Rp{}, Telur Rp{} melampaui HAP; Beras SPHP Rp{} & Minyakita Rp{} terkendali.",
+                        "Seri penuh 2024–2026 aktif (32.983 baris · 707 hari pasar · {} komoditas harian tanpa token): Cabai Rawit Rp{}, Gula Curah Rp{}, Telur Rp{} melampaui HAP; Beras SPHP Rp{} & Minyakita Rp{} terkendali.",
                         m6.sp2kp_sebukit_rama_latest.as_ref().map(|s| s.total_commodities).unwrap_or(45),
                         fmt_int_id(m6.sp2kp_sebukit_rama_latest.as_ref().map(|s| s.cabai_rawit_merah_rp).unwrap_or(65_000)),
                         fmt_int_id(m6.sp2kp_sebukit_rama_latest.as_ref().map(|s| s.gula_curah_rp).unwrap_or(18_500)),
@@ -1421,6 +1433,7 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
         upah_kalbar_gender_2026: m3.upah_kalbar_gender_2026.clone(),
         apbdes_mempawah: m5.apbdes_mempawah_2024_2025.clone(),
         apbdes_history: m5.apbdes_history_2022_2025.clone(),
+        sp2kp_monthly_series: m6.sp2kp_sebukit_rama_monthly_2024_2026.clone(),
         traps,
         roadmap_gaps,
     })
@@ -1453,6 +1466,7 @@ mod tests {
         assert!(report.gini_b40_kalbar_mar2026.is_some());
         assert!(report.kalbar_naker_upah_context.len() >= 16);
         assert!(report.upah_kalbar_gender_2026.is_some());
+        assert_eq!(report.sp2kp_monthly_series.len(), 36);
         assert!(report.apbdes_mempawah.is_some());
         assert!(report.apbdes_history.len() >= 4);
         assert!(!report.umk_benchmark.is_empty());

@@ -88,15 +88,16 @@ const POSTGRES_DDL: &[&str] = &[
         metadata JSONB NOT NULL DEFAULT '{}'::jsonb,
         UNIQUE (activity_id, sha256)
     )"#,
-    // 5. Indicators registry (SDMX / SDSN)
+    // 5. Indicators registry (SDMX / SDSN / KBKI / COICOP + flexible JSONB metadata)
     r#"CREATE TABLE IF NOT EXISTS indicators (
         indicator_id TEXT PRIMARY KEY,
         name TEXT NOT NULL,
         sdsn_code TEXT,
         unit TEXT NOT NULL,
-        higher_is_better BOOLEAN
+        higher_is_better BOOLEAN,
+        metadata JSONB NOT NULL DEFAULT '{}'::jsonb
     )"#,
-    // 6. Codelists with temporal validity
+    // 6. Codelists with temporal validity & flexible JSONB metadata (pasar, variant, KBKI, COICOP, KBLI, OPD)
     r#"CREATE TABLE IF NOT EXISTS codelists (
         codelist_id TEXT NOT NULL,
         code TEXT NOT NULL,
@@ -104,6 +105,7 @@ const POSTGRES_DDL: &[&str] = &[
         parent_code TEXT,
         valid_from TEXT,
         valid_to TEXT,
+        metadata JSONB NOT NULL DEFAULT '{}'::jsonb,
         PRIMARY KEY (codelist_id, code)
     )"#,
     // 7. Ingestion runs (W3C PROV-O Activity execution)
@@ -304,13 +306,20 @@ const POSTGRES_DDL: &[&str] = &[
     r#"ALTER TABLE observations ADD COLUMN IF NOT EXISTS superseded_by TEXT"#,
     r#"ALTER TABLE observations ADD COLUMN IF NOT EXISTS valid_from TIMESTAMPTZ NOT NULL DEFAULT NOW()"#,
     r#"ALTER TABLE observations ADD COLUMN IF NOT EXISTS valid_to TIMESTAMPTZ"#,
-    // High-performance indexes (B-Tree, Partial Unique, GIN JSONB, GIN Full-Text)
+    r#"ALTER TABLE indicators ADD COLUMN IF NOT EXISTS metadata JSONB NOT NULL DEFAULT '{}'::jsonb"#,
+    r#"ALTER TABLE codelists ADD COLUMN IF NOT EXISTS metadata JSONB NOT NULL DEFAULT '{}'::jsonb"#,
+    // High-performance indexes (B-Tree, Partial Unique, Hot-Path Partial Composite, GIN JSONB, GIN Full-Text)
     r#"CREATE INDEX IF NOT EXISTS idx_geo_bps ON geo_units (bps_code)"#,
     r#"CREATE INDEX IF NOT EXISTS idx_geo_kemendagri ON geo_units (kemendagri_code)"#,
     r#"CREATE INDEX IF NOT EXISTS idx_geo_parent ON geo_units (parent_geo_id)"#,
     r#"CREATE INDEX IF NOT EXISTS idx_geo_aliases_gin ON geo_units USING gin (aliases jsonb_path_ops)"#,
+    r#"CREATE INDEX IF NOT EXISTS idx_indicators_metadata_gin ON indicators USING gin (metadata jsonb_path_ops)"#,
+    r#"CREATE INDEX IF NOT EXISTS idx_codelists_metadata_gin ON codelists USING gin (metadata jsonb_path_ops)"#,
     r#"CREATE UNIQUE INDEX IF NOT EXISTS uq_obs_current_series ON observations (series_key) WHERE is_current = TRUE AND series_key <> ''"#,
     r#"CREATE INDEX IF NOT EXISTS idx_obs_ind_area_time ON observations (indicator_id, ref_area_code, time_period)"#,
+    r#"CREATE INDEX IF NOT EXISTS idx_obs_current_area_time ON observations (ref_area_code, time_period DESC) WHERE is_current = TRUE"#,
+    r#"CREATE INDEX IF NOT EXISTS idx_obs_current_ind_time ON observations (indicator_id, time_period DESC) WHERE is_current = TRUE"#,
+    r#"CREATE INDEX IF NOT EXISTS idx_obs_current_tier_period ON observations (ref_area_tier, time_period DESC) WHERE is_current = TRUE"#,
     r#"CREATE INDEX IF NOT EXISTS idx_obs_run ON observations (ingestion_run_id)"#,
     r#"CREATE INDEX IF NOT EXISTS idx_obs_valid_window ON observations (valid_from, valid_to)"#,
     r#"CREATE INDEX IF NOT EXISTS idx_obs_dimensions_gin ON observations USING gin (dimensions jsonb_path_ops)"#,
@@ -1135,22 +1144,62 @@ impl CentralStore {
 
         let mut tx = self.pool.begin().await?;
 
-        // 1. Upsert unique indicators cleanly in one pass.
+        // 1. Batch-upsert unique indicators cleanly via PostgreSQL UNNEST (preserving & merging flexible JSONB metadata).
         let mut seen_indicators: HashSet<&str> = HashSet::new();
+        let mut ind_rows: Vec<(String, String, String, Value)> = Vec::new();
         for sk in &dedup_order {
             let obs = dedup_map[sk];
             if seen_indicators.insert(obs.indicator_id.as_str()) {
-                sqlx::query(
-                    "INSERT INTO indicators (indicator_id, name, sdsn_code, unit, higher_is_better)
-                     VALUES ($1, $2, NULL, $3, NULL)
-                     ON CONFLICT (indicator_id) DO UPDATE SET name = EXCLUDED.name, unit = EXCLUDED.unit",
-                )
-                .bind(&obs.indicator_id)
-                .bind(&obs.indicator_name)
-                .bind(&obs.unit)
-                .execute(&mut *tx)
-                .await?;
+                let mut meta = serde_json::Map::new();
+                if let Some(facets) = obs.attributes.get("facets").and_then(Value::as_object) {
+                    for k in ["frequency", "measure_type", "domain"] {
+                        if let Some(v) = facets.get(k) {
+                            meta.insert(k.to_string(), v.clone());
+                        }
+                    }
+                }
+                for k in [
+                    "kode_kbki",
+                    "coicop_10",
+                    "coicop_7",
+                    "komoditas_id",
+                    "variant_id",
+                    "pasar_id",
+                    "sumber_data",
+                ] {
+                    if let Some(v) = obs.attributes.get(k) {
+                        meta.insert(k.to_string(), v.clone());
+                    }
+                }
+                ind_rows.push((
+                    obs.indicator_id.clone(),
+                    obs.indicator_name.clone(),
+                    obs.unit.clone(),
+                    Value::Object(meta),
+                ));
             }
+        }
+        for chunk in ind_rows.chunks(500) {
+            let ids: Vec<String> = chunk.iter().map(|r| r.0.clone()).collect();
+            let names: Vec<String> = chunk.iter().map(|r| r.1.clone()).collect();
+            let units: Vec<String> = chunk.iter().map(|r| r.2.clone()).collect();
+            let metas: Vec<Value> = chunk.iter().map(|r| r.3.clone()).collect();
+            sqlx::query(
+                "INSERT INTO indicators (indicator_id, name, sdsn_code, unit, higher_is_better, metadata)
+                 SELECT u.indicator_id, u.name, NULL, u.unit, NULL, u.metadata
+                 FROM UNNEST($1::text[], $2::text[], $3::text[], $4::jsonb[])
+                      AS u(indicator_id, name, unit, metadata)
+                 ON CONFLICT (indicator_id) DO UPDATE
+                 SET name = EXCLUDED.name,
+                     unit = EXCLUDED.unit,
+                     metadata = COALESCE(indicators.metadata, '{}'::jsonb) || EXCLUDED.metadata",
+            )
+            .bind(&ids)
+            .bind(&names)
+            .bind(&units)
+            .bind(&metas)
+            .execute(&mut *tx)
+            .await?;
         }
 
         // 2. Pre-fetch all existing current rows matching our incoming series_keys in chunks of 1,000.
@@ -1162,12 +1211,13 @@ impl CentralStore {
             rse_pct: Option<f64>,
             reliability_grade: Option<String>,
             revision_no: i32,
+            attributes: Value,
         }
         let mut existing_by_sk: HashMap<String, ExistingObs> = HashMap::new();
         for key_chunk in dedup_order.chunks(1000) {
             let keys_vec: Vec<String> = key_chunk.to_vec();
             let rows = sqlx::query(
-                "SELECT series_key, obs_id, obs_value, obs_value_text, obs_status, rse_pct, reliability_grade, revision_no
+                "SELECT series_key, obs_id, obs_value, obs_value_text, obs_status, rse_pct, reliability_grade, revision_no, attributes
                  FROM observations
                  WHERE is_current = TRUE AND series_key = ANY($1)",
             )
@@ -1186,12 +1236,13 @@ impl CentralStore {
                         rse_pct: r.try_get("rse_pct")?,
                         reliability_grade: r.try_get("reliability_grade")?,
                         revision_no: r.try_get("revision_no")?,
+                        attributes: r.try_get("attributes")?,
                     },
                 );
             }
         }
 
-        // 3. Classify into unchanged (skip), revised (close old + insert rev+1), and brand-new (bulk UNNEST insert).
+        // 3. Classify into unchanged (skip or in-place attributes enrichment), revised (close old + insert rev+1), and brand-new (bulk UNNEST insert).
         struct PendingInsert<'a> {
             obs_id: String,
             series_key: String,
@@ -1201,6 +1252,7 @@ impl CentralStore {
         }
         let mut new_inserts: Vec<PendingInsert<'_>> = Vec::new();
         let mut to_close: Vec<(String, String)> = Vec::new(); // (prev_id, new_obs_id)
+        let mut to_enrich_attrs: Vec<(String, Value)> = Vec::new(); // (obs_id, merged_attrs)
 
         for sk in &dedup_order {
             let obs = dedup_map[sk];
@@ -1230,6 +1282,9 @@ impl CentralStore {
                     && same_rse
                     && prev.reliability_grade == obs.reliability_grade
                 {
+                    if prev.attributes != obs.attributes {
+                        to_enrich_attrs.push((prev.obs_id.clone(), obs.attributes.clone()));
+                    }
                     stats.unchanged += 1;
                     if stats.obs_ids.len() < 100 {
                         stats.obs_ids.push(prev.obs_id.clone());
@@ -1264,6 +1319,22 @@ impl CentralStore {
                 });
                 stats.inserted += 1;
             }
+        }
+
+        // 3b. Enrich attributes/facets in-place for unchanged rows when richer metadata arrives.
+        for chunk in to_enrich_attrs.chunks(500) {
+            let obs_ids: Vec<String> = chunk.iter().map(|(id, _)| id.clone()).collect();
+            let attrs: Vec<Value> = chunk.iter().map(|(_, a)| a.clone()).collect();
+            sqlx::query(
+                "UPDATE observations AS o
+                 SET attributes = COALESCE(o.attributes, '{}'::jsonb) || u.attrs
+                 FROM UNNEST($1::text[], $2::jsonb[]) AS u(obs_id, attrs)
+                 WHERE o.obs_id = u.obs_id",
+            )
+            .bind(&obs_ids)
+            .bind(&attrs)
+            .execute(&mut *tx)
+            .await?;
         }
 
         // 4. Close superseded rows first so `uq_obs_current_series` never collides.

@@ -35,6 +35,17 @@
   const apbdesBelanja = $derived(
     report.apbdes_history.map((a) => Number((a.belanja_rp / 1_000_000_000).toFixed(2)))
   );
+
+  const sp2kpLabels = $derived(
+    (report.sp2kp_monthly_series ?? []).map((p) => {
+      const [y, m] = p.month.split("-");
+      return `${y.slice(2)}-${m}`;
+    })
+  );
+  const sp2kpBerasMed = $derived((report.sp2kp_monthly_series ?? []).map((p) => p.beras_medium_ribu));
+  const sp2kpBerasPrem = $derived((report.sp2kp_monthly_series ?? []).map((p) => p.beras_premium_ribu));
+  const sp2kpCabaiKeriting = $derived((report.sp2kp_monthly_series ?? []).map((p) => p.cabai_merah_keriting_ribu));
+  const sp2kpCabaiRawit = $derived((report.sp2kp_monthly_series ?? []).map((p) => p.cabai_rawit_merah_ribu));
 </script>
 
 <section class="welfare-gallery" aria-label="Galeri Seri Historis Panjang Lintas Tahun">
@@ -95,6 +106,36 @@
         series={[
           { name: "Total Pendapatan (Rp M)", color: "var(--brand-teal)", values: apbdesPendapatan },
           { name: "Total Belanja (Rp M)", color: "var(--accent-clay)", dashed: true, values: apbdesBelanja },
+        ]}
+      />
+    {/if}
+
+    {#if show("dompet") && sp2kpLabels.length > 0}
+      <WelfareLineChart
+        title="25. Harga Beras Pasar Sebukit Rama (36 Bulan, 2024–2026)"
+        subtitle="Rata-rata bulanan dari 32.983 catatan harian SP2KP (707 hari pasar): Medium Rp13,0–15,8 rb/kg & Premium Rp15,4–17,5 rb/kg (7 Des 2026 di atas HET)."
+        scope="Pasar Sebukit Rama · 36 Bln"
+        source="SP2KP Kemendag RI — API Publik /trx/harga-harian pasar_id=517 (2024-01-02 s.d. 2026-12-07)"
+        decimals={2}
+        unit=" rb"
+        labels={sp2kpLabels}
+        series={[
+          { name: "Beras Premium (rb/kg)", color: "var(--accent-clay)", values: sp2kpBerasPrem },
+          { name: "Beras Medium (rb/kg)", color: "var(--brand-teal)", values: sp2kpBerasMed },
+        ]}
+      />
+
+      <WelfareLineChart
+        title="26. Volatilitas Cabai Pasar Sebukit Rama (36 Bulan, 2024–2026)"
+        subtitle="Lonjakan musiman ekstrem menjelang Ramadan & akhir tahun: Cabai Rawit memuncak Rp115,8 rb/kg (Mar 2025) & Rp95,5 rb/kg (Okt 2026)."
+        scope="Pasar Sebukit Rama · 36 Bln"
+        source="SP2KP Kemendag RI — API Publik /trx/harga-harian pasar_id=517 (2024-01-02 s.d. 2026-12-07)"
+        decimals={1}
+        unit=" rb"
+        labels={sp2kpLabels}
+        series={[
+          { name: "Cabai Rawit Merah (rb/kg)", color: "var(--accent-clay)", values: sp2kpCabaiRawit },
+          { name: "Cabai Merah Keriting (rb/kg)", color: "var(--brand-teal)", dashed: true, values: sp2kpCabaiKeriting },
         ]}
       />
     {/if}
