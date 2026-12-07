@@ -128,7 +128,7 @@ def main() -> int:
         return 1
 
     if need_calm:
-        rc = subprocess.run(["bun", "run", "calm:validate"], cwd=ROOT, check=False).returncode
+        rc = subprocess.run(["bun", "run", "calm:validate:all"], cwd=ROOT, check=False).returncode
         if rc != 0:
             return rc
 

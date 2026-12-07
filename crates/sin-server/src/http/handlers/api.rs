@@ -6,7 +6,7 @@ use serde_json::{Value, json};
 use sin_core::{
     CalendarQuery, DeckReactionInput, DiversityFocus, EntityLinkInput, ExecutorFilter,
     GovernanceTier, QueryFilter, SinError, SourceFormat, TimelineQuery, TodoQuery,
-    analyze_data_diversity, query_calendar, query_timeline, query_todos,
+    analyze_data_diversity, load_calm_portal_report, query_calendar, query_timeline, query_todos,
 };
 
 use crate::http::middleware::SinAuthConfig;
@@ -199,6 +199,14 @@ pub async fn health(
 /// GET /api/v1/taxonomy — Public SSoT portal roles, filter taxonomies, and verdicts
 pub async fn taxonomy() -> Json<Value> {
     Json(json!(sin_core::canonical_taxonomies()))
+}
+
+/// GET /api/v1/architecture — Public FINOS CALM SSoT models, flows, controls, and diagram URLs
+pub async fn architecture(runtime: Inject<SinRuntime>) -> ApiResponse {
+    match load_calm_portal_report(&runtime.repo_root) {
+        Ok(report) => (StatusCode::OK, Json(json!(report))),
+        Err(err) => sin_error_response(err),
+    }
 }
 
 /// GET /api/v1/todos

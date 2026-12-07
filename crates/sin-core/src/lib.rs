@@ -1,5 +1,6 @@
 pub mod anomalies;
 pub mod calendar;
+pub mod calm;
 pub mod catalog;
 pub mod db_health;
 pub mod diversity;
@@ -90,6 +91,11 @@ pub use calendar::{
     CalendarQuery, CalendarReport, EnrichedCalendarEvent, LinkedInsightRef, PortalRoleMeta,
     load_calendar_events, normalize_role_id, portal_roles_catalog, query_calendar,
     role_display_label,
+};
+pub use calm::{
+    CalmControlView, CalmFlowStepView, CalmFlowView, CalmModelView, CalmNodeView,
+    CalmPortalReport, CalmRelationshipView, CalmTimelineMomentView, load_calm_portal_report,
+    resolve_calm_diagram_svg,
 };
 pub use catalog::{
     EditorialCatalogDocument, EditorialCatalogEntryDoc, FlagshipPortalLink,

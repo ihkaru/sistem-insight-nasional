@@ -70,7 +70,7 @@
     {
       "unique-id": "sys-on-demand-ingestion-adapters",
       "node-type": "service",
-      "name": "Adaptor Ingesti Terjadwal, Deteksi Last-Update, dan Normalizer (sin-core + Scheduler)",
+      "name": "Adaptor Ingesti Terjadwal Deteksi Last-Update dan Normalizer",
       "description": "Konektor sinkronisasi Rust terjadwal & inkremental (sin-core::sync + source_watermarks + sin-server schedule:work & queue:work) dengan mekanisme cek last_update tiap sumber (BPS last_update, CKAN metadata_modified + ETag/Last-Modified, DSSD max lastupdate, DJPK conditional GET, yt-api-gateway SHA-256) untuk bulk ingest DSSD 6102, Bank Oneda 426 dataset/23 OPD (blokir PII EA-02 & auto-unpivot), WebAPI BPS 6104/6100, DJPK SIKD 14/05, dan FTS dokumen.",
       "interfaces": [{ "unique-id": "if-adapters-in", "protocol": "HTTPS" }]
     },

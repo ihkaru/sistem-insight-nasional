@@ -5,9 +5,10 @@ use crate::http::handlers::{api, feedback};
 use crate::http::middleware::require_api_key;
 
 pub fn routes(route: &mut Router) {
-    // Public liveness/metadata & canonical taxonomy SSoT endpoints
+    // Public liveness/metadata & canonical taxonomy + CALM SSoT endpoints
     route.get("/health", api::health);
     route.get("/taxonomy", api::taxonomy);
+    route.get("/architecture", api::architecture);
     // Public rate-limited & EA-02 PII-guarded human confirmation/feedback endpoint
     route.post("/public/feedback", feedback::store_public_feedback);
 

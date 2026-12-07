@@ -267,6 +267,19 @@ async fn editorial_web_portal_article_one_click_deck_and_assets_render_ok(app: A
     let tax_text = tax.text();
     assert!(tax_text.contains("layak_pakai"));
     assert!(tax_text.contains("Desa Cantik"));
+
+    // FINOS CALM SSoT Portal, SVG Endpoint, and JSON API
+    let arch = app.get("/arsitektur?model=to-be-l1").await;
+    arch.assert_ok();
+    let arch_html = arch.text();
+    assert!(arch_html.contains("Architecture"));
+    assert!(arch_html.contains("ssn-sdi-mempawah-to-be-l1"));
+
+    let svg = app.get("/arsitektur/diagram/to-be-l1").await;
+    svg.assert_ok();
+    assert!(svg.text().contains("<svg"));
+
+    app.get("/api/v1/architecture").await.assert_ok();
 }
 
 #[laravel::test]

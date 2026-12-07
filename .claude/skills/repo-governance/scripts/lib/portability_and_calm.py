@@ -103,21 +103,74 @@ def audit_calm_actor_registry_linkage(root: Path) -> list[str]:
     return errors
 
 
+CALM_MODEL_DOC_PAIRS = (
+    ("architecture/as-is/ssn-sdi-mempawah-as-is.architecture.json", "docs/architecture/as-is-generated/docs"),
+    ("architecture/to-be/ssn-sdi-mempawah-to-be.architecture.json", "docs/architecture/to-be-generated/l1/docs"),
+    ("architecture/to-be/subsystems/l2-01-sumber-data-nasional-daerah.architecture.json", "docs/architecture/to-be-generated/l2-01/docs"),
+    ("architecture/to-be/subsystems/l2-02-enklave-mikro-bps.architecture.json", "docs/architecture/to-be-generated/l2-02/docs"),
+    ("architecture/to-be/subsystems/l2-03-hub-agent-dan-backend.architecture.json", "docs/architecture/to-be-generated/l2-03/docs"),
+    ("architecture/to-be/subsystems/l2-04-delivery-hilir-epss.architecture.json", "docs/architecture/to-be-generated/l2-04/docs"),
+)
+
+
+def _check_generated_doc_parity(root: Path, json_rel: str, docs_rel: str, errors: list[str], warnings: list[str]) -> None:
+    """Verify generated CALM docs and flow SVGs match node/rel/flow IDs in JSON cleanly."""
+    model_path = root / json_rel
+    docs_dir = root / docs_rel
+    if not model_path.is_file():
+        return
+    index_md = docs_dir / "index.md"
+    if not index_md.is_file():
+        errors.append(f"missing {docs_rel}/index.md for {json_rel} (run bun run calm:docify:all)")
+        return
+    if model_path.stat().st_mtime > index_md.stat().st_mtime + 60:
+        warnings.append(f"{json_rel} is newer than {docs_rel}/index.md; run bun run calm:docify:all")
+
+    try:
+        data = json.loads(model_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return
+    json_nodes = {n["unique-id"] for n in data.get("nodes", []) if n.get("unique-id")}
+    json_rels = {r["unique-id"] for r in data.get("relationships", []) if r.get("unique-id")}
+    json_flows = {f["unique-id"] for f in data.get("flows", []) if f.get("unique-id")}
+    if not (json_nodes or json_rels or json_flows):
+        return  # Minimal fixture repo without generated CALM tree
+
+    if not (docs_dir / "_diagrams" / "index-1.svg").is_file():
+        errors.append(f"missing overview SVG {docs_rel}/_diagrams/index-1.svg for {json_rel} (run bun run calm:docify:all)")
+
+    nodes_dir = docs_dir / "nodes"
+    gen_nodes = {p.stem for p in nodes_dir.glob("*.md")} if nodes_dir.is_dir() else set()
+    if gen_nodes != json_nodes:
+        errors.append(f"{json_rel} node IDs out of sync with {docs_rel}/nodes (missing={sorted(json_nodes - gen_nodes)[:3]}, stale={sorted(gen_nodes - json_nodes)[:3]})")
+
+    rels_dir = docs_dir / "relationships"
+    gen_rels = {p.stem for p in rels_dir.glob("*.md")} if rels_dir.is_dir() else set()
+    if gen_rels != json_rels:
+        errors.append(f"{json_rel} relationship IDs out of sync with {docs_rel}/relationships")
+
+    flows_dir = docs_dir / "flows"
+    gen_flows = {p.stem for p in flows_dir.glob("*.md")} if flows_dir.is_dir() else set()
+    if gen_flows != json_flows:
+        errors.append(f"{json_rel} flow IDs out of sync with {docs_rel}/flows")
+    for fid in sorted(json_flows):
+        if not (flows_dir / "_diagrams" / f"{fid}-1.svg").is_file():
+            errors.append(f"missing flow SVG {docs_rel}/flows/_diagrams/{fid}-1.svg (run bun run calm:docify:all)")
+
+
 def audit_calm_sync(root: Path, run_cli: bool = True) -> dict:
-    """Verify CALM docs presence, actor-registry linkage, and optionally run calm validate."""
+    """Verify CALM docs/SVG structural parity, actor-registry linkage, and optionally run calm validate."""
     errors: list[str] = []
     warnings: list[str] = []
 
     asis_json = root / "architecture" / "as-is" / "ssn-sdi-mempawah-as-is.architecture.json"
-    asis_doc = root / "docs" / "architecture" / "as-is-generated" / "docs" / "index.md"
     url_map = root / "architecture" / "url-mapping.json"
 
     if not asis_json.is_file():
         errors.append("missing architecture/as-is/ssn-sdi-mempawah-as-is.architecture.json")
-    if not asis_doc.is_file():
-        errors.append("missing docs/architecture/as-is-generated/docs/index.md (run bun run calm:docify)")
-    elif asis_json.is_file() and asis_json.stat().st_mtime > asis_doc.stat().st_mtime + 60:
-        warnings.append("As-Is CALM JSON is newer than as-is-generated/docs/index.md; consider running bun run calm:docify")
+
+    for json_rel, docs_rel in CALM_MODEL_DOC_PAIRS:
+        _check_generated_doc_parity(root, json_rel, docs_rel, errors, warnings)
 
     errors.extend(audit_calm_actor_registry_linkage(root))
 
@@ -126,15 +179,29 @@ def audit_calm_sync(root: Path, run_cli: bool = True) -> dict:
         calm_bin = root / "node_modules" / ".bin" / "calm"
         cmd_prefix = [str(calm_bin)] if calm_bin.exists() else (["calm"] if shutil.which("calm") else None)
         if cmd_prefix:
-            proc = subprocess.run(
-                cmd_prefix + ["validate", "-a", str(asis_json), "-u", str(url_map), "--strict", "-f", "pretty"],
-                cwd=root,
-                capture_output=True,
-                text=True,
-            )
-            cli_status = "passed" if proc.returncode == 0 else "failed"
-            if proc.returncode != 0:
-                errors.append(f"calm validate --strict failed:\n{proc.stdout}\n{proc.stderr}".strip())
+            failed = []
+            for arch_file in sorted((root / "architecture").rglob("*.architecture.json")):
+                proc = subprocess.run(
+                    cmd_prefix + ["validate", "-a", str(arch_file), "-u", str(url_map), "--strict", "-f", "pretty"],
+                    cwd=root,
+                    capture_output=True,
+                    text=True,
+                )
+                if proc.returncode != 0:
+                    failed.append(f"{arch_file.relative_to(root)}:\n{proc.stdout}\n{proc.stderr}".strip())
+            timeline_file = root / "architecture" / "timelines" / "ssn-sdi-mempawah.timeline.json"
+            if timeline_file.is_file():
+                proc = subprocess.run(
+                    cmd_prefix + ["validate", "--timeline", str(timeline_file), "-u", str(url_map), "--strict", "-f", "pretty"],
+                    cwd=root,
+                    capture_output=True,
+                    text=True,
+                )
+                if proc.returncode != 0:
+                    failed.append(f"{timeline_file.relative_to(root)}:\n{proc.stdout}\n{proc.stderr}".strip())
+            cli_status = "passed" if not failed else "failed"
+            if failed:
+                errors.append("calm validate --strict failed:\n" + "\n".join(failed))
         else:
             cli_status = "calm_binary_not_found"
             warnings.append("calm CLI binary not installed locally (run bun install)")

@@ -5,7 +5,9 @@
   "description": "Peta konteks Level 1 (anggaran kognitif <= 12 node) untuk arsitektur target Sistem Insight Nasional studi kasus Kabupaten Mempawah. Menghubungkan aktor inti dengan empat blok subsistem besar yang dapat diperdalam ke Level 2 melalui detailed-architecture.",
   "metadata": [
     {
-      "version": "1.0.0",
+      "version": "1.1.0",
+      "verified-date": "2026-12-07",
+      "implementation-status": "portal-and-hub-foundation-live",
       "layer": "L1-Context",
       "region-code-kemendagri": "61.02",
       "region-code-bps": "6104",
@@ -45,7 +47,7 @@
     {
       "unique-id": "actor-opd-mempawah",
       "node-type": "actor",
-      "name": "23 OPD Produsen Data Lokus BPKAD dan DPMPTSP-UKM (kab-6102-opd-produsen-data)",
+      "name": "OPD Produsen Data (23 OPD) Lokus BPKAD dan DPMPTSP-UKM (kab-6102-opd-produsen-data)",
       "description": "Penerima hasil siap pakai (Spoke) tanpa perlu mengoperasikan Coding Agent dan penyedia data sektoral hulu untuk bukti EPSS 2026-2027."
     },
     {
@@ -88,7 +90,7 @@
       "unique-id": "sys-l1-hub-agent-dan-backend",
       "node-type": "system",
       "name": "Subsistem L2-03 Hub Coding Agent dan Backend Rust",
-      "description": "Zona 2 dapur produksi Hub-and-Spoke berisi Cargo workspace 3-crate (sin-core, sin-cli Agent-Ready, sin-server laravel/rust-framework), slice generator Bun, dan guardrails statistik.",
+      "description": "Zona 2 dapur produksi Hub-and-Spoke live di Coolify: Cargo workspace 3-crate (sin-core dengan SSoT catalog/taxonomy/timeline, sin-cli Agent-Ready, sin-server laravel-rust 0.2.0 + Inertia Svelte 5 + Vite 8), PostgreSQL 16 v2, slice Bun, dan gate deterministik UI <= 300 baris.",
       "details": {
         "detailed-architecture": "https://sistem-insight-nasional.local/to-be/subsystems/l2-03-hub-agent-dan-backend.architecture.json"
       },
@@ -103,7 +105,7 @@
       "unique-id": "sys-l1-delivery-hilir-epss",
       "node-type": "system",
       "name": "Subsistem L2-04 Delivery Hilir dan Bukti EPSS 2028",
-      "description": "Zona 3 keluaran siap pakai yang menunggangi kegiatan rutin (Deck 1-Klik, Dosier 12-Jam, Lembar TPID, Gerbang Kesiapan Rilis, dan Paket Bukti EPSS 2026-2027).",
+      "description": "Zona 3 keluaran live di Portal Web sin.dvlpid.my.id (6 tampilan peran Inertia+Svelte 5, Jira Timeline /timeline, Kalender, Peta Jalan, Arsitektur CALM SSoT /arsitektur, Paparan 1-Klik, Dosier 12-Jam, Lembar TPID, Gerbang Kesiapan Rilis, serta Bukti EPSS).",
       "details": {
         "detailed-architecture": "https://sistem-insight-nasional.local/to-be/subsystems/l2-04-delivery-hilir-epss.architecture.json"
       },
@@ -392,6 +394,23 @@
               "src/features/spatial-micro-targeting/targeting.ts::validateEnclaveAggregatePayload",
               "src/features/opd-release-gate/cli.ts"
             ]
+          }
+        }
+      ]
+    },
+    "ssot-ui-modularity-and-calm-sync": {
+      "description": "Penegakan SSoT lintas CLI/API/Web (editorial-catalog.json, sin-core::taxonomy, CALM docify SVG) serta batas modularitas UI <= 300 baris per file.",
+      "requirements": [
+        {
+          "requirement-url": "https://sistem-insight-nasional.local/standards/sdi-compliance-requirement.json",
+          "config": {
+            "legalBasis": "Prinsip Modularitas UI-01 dan Anti-Drift CALM",
+            "principles": [
+              "Setiap berkas sumber UI Inertia Svelte/CSS/TS wajib <= 300 baris (check:ui-size)",
+              "Taksonomi dan katalog artikel bersumber tunggal dari editorial-catalog.json dan sin-core::taxonomy",
+              "Visualisasi arsitektur docs dan portal web berasal langsung dari calm docify --export-diagrams svg dan model JSON"
+            ],
+            "enforcementStatus": "enforced"
           }
         }
       ]

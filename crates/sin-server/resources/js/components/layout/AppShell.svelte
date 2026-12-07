@@ -7,6 +7,7 @@
   import GanttChartSquare from "lucide-svelte/icons/gantt-chart-square";
   import ListChecks from "lucide-svelte/icons/list-checks";
   import Presentation from "lucide-svelte/icons/presentation";
+  import Layers from "lucide-svelte/icons/layers";
   import Home from "lucide-svelte/icons/home";
   import { loadSavedRole, toggleColorTheme, withRoleHref } from "@/lib/roles";
 
@@ -80,6 +81,13 @@
         <ListChecks size={15} />
         <span>Peta Jalan</span>
       </Link>
+      <Link
+        href="/arsitektur"
+        class="btn btn-quiet btn-compact {activePath === '/arsitektur' ? 'is-active' : ''}"
+      >
+        <Layers size={15} />
+        <span>Arsitektur</span>
+      </Link>
       <button type="button" class="btn btn-quiet btn-compact" onclick={onToggleTheme} aria-label="Ganti Tema">
         {#if theme === "dark"}
           <Sun size={15} />
@@ -104,7 +112,8 @@
       <Link href="/?peran=semua">Gambaran Besar</Link> ·
       <Link href="/timeline">Timeline Jira</Link> ·
       <Link href="/kalender">Kalender</Link> ·
-      <Link href="/peta-jalan">Peta Jalan</Link>
+      <Link href="/peta-jalan">Peta Jalan</Link> ·
+      <Link href="/arsitektur">Arsitektur CALM</Link>
     </div>
   </div>
 </footer>

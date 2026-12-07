@@ -5,7 +5,9 @@
   "description": "Zoom-in Level 2 untuk Zona 3 keluaran siap pakai yang menempel pada kegiatan rutin terjadwal (prinsip Sekali Dayung) bagi pimpinan, TPID, Bapperida, dan 23 OPD.",
   "metadata": [
     {
-      "version": "1.0.0",
+      "version": "1.1.0",
+      "verified-date": "2026-12-07",
+      "implementation-status": "web-portal-and-deck-live",
       "layer": "L2-Subsystem",
       "parent-architecture": "ssn-sdi-mempawah-to-be-l1",
       "cognitive-budget-max-nodes": 12
@@ -39,14 +41,20 @@
     {
       "unique-id": "actor-opd-mempawah",
       "node-type": "actor",
-      "name": "23 OPD Lokus BPKAD dan DPMPTSP-UKM (kab-6102-opd-produsen-data)",
+      "name": "OPD Mempawah (23 OPD) Lokus BPKAD dan DPMPTSP-UKM (kab-6102-opd-produsen-data)",
       "description": "Penerima manfaat Spoke yang mendapatkan paket bukti EPSS 2026-2027 dan gerbang kesiapan rilis tanpa beban aplikasi baru."
+    },
+    {
+      "unique-id": "web-portal-publik-mempawah",
+      "node-type": "webclient",
+      "name": "Portal Web Publik Lintas Peran dan Timeline Jira",
+      "description": "Portal live https://sin.dvlpid.my.id (Inertia + Svelte 5) menyajikan beranda 6 peran, Jira Timeline (/timeline), Kalender, Peta Jalan, Arsitektur CALM (/arsitektur), artikel analitik SVG dinamis, dan formulir umpan balik EA-02 bebas PII."
     },
     {
       "unique-id": "data-deck-presentasi-1klik",
       "node-type": "webclient",
       "name": "Prototipe Deck Presentasi 1-Klik",
-      "description": "Berkas presentasi statis (GitHub Pages atau Coolify) berbasis deck-model.json untuk Kepala BPS narasumber dan forum pimpinan."
+      "description": "Berkas presentasi interaktif (/deck/indikator-strategis dan /insight/{slug}/deck) berbasis deck-model.json serta katalog editorial untuk Kepala BPS narasumber dan forum pimpinan."
     },
     {
       "unique-id": "data-dosier-indikator-12jam",
@@ -76,11 +84,11 @@
   "relationships": [
     {
       "unique-id": "rel-l2-04-pimpinan-uses-deck-dosier",
-      "description": "Pimpinan daerah memakai deck presentasi dan dosier 12 jam saat rapat strategis dan LKPJ",
+      "description": "Pimpinan daerah memakai portal web lintas peran, deck presentasi, dan dosier 12 jam saat rapat strategis dan LKPJ",
       "relationship-type": {
         "interacts": {
           "actor": "actor-kepala-daerah-mempawah",
-          "nodes": ["data-deck-presentasi-1klik", "data-dosier-indikator-12jam"]
+          "nodes": ["web-portal-publik-mempawah", "data-deck-presentasi-1klik", "data-dosier-indikator-12jam"]
         }
       }
     },
@@ -96,11 +104,11 @@
     },
     {
       "unique-id": "rel-l2-04-bapperida-uses-dosier-epss",
-      "description": "Bapperida memakai dosier dan draf Rencana Aksi SDI pada siklus Renja, RKPD, dan Forum SDI",
+      "description": "Bapperida memakai portal timeline, dosier, dan draf Rencana Aksi SDI pada siklus Renja, RKPD, dan Forum SDI",
       "relationship-type": {
         "interacts": {
           "actor": "actor-bapperida-mempawah",
-          "nodes": ["data-dosier-indikator-12jam", "data-paket-bukti-epss-2026-2027"]
+          "nodes": ["web-portal-publik-mempawah", "data-dosier-indikator-12jam", "data-paket-bukti-epss-2026-2027"]
         }
       }
     },
@@ -116,13 +124,37 @@
     },
     {
       "unique-id": "rel-l2-04-opd-uses-gate-epss",
-      "description": "23 OPD memakai Gerbang Kesiapan Rilis dan Paket Bukti EPSS 2026-2027 dalam pembinaan statistik sektoral",
+      "description": "23 OPD memakai Portal Web peran OPD, Gerbang Kesiapan Rilis, dan Paket Bukti EPSS dalam pembinaan statistik sektoral",
       "relationship-type": {
         "interacts": {
           "actor": "actor-opd-mempawah",
-          "nodes": ["sys-gerbang-kesiapan-rilis", "data-paket-bukti-epss-2026-2027"]
+          "nodes": ["web-portal-publik-mempawah", "sys-gerbang-kesiapan-rilis", "data-paket-bukti-epss-2026-2027"]
         }
       }
+    }
+  ],
+  "flows": [
+    {
+      "unique-id": "flow-l2-04-role-portal-and-feedback",
+      "name": "Alur Konsumsi Portal Lintas Peran dan Umpan Balik Publik",
+      "description": "Pemeran daerah mengakses insight, timeline Jira, dan gerbang kesiapan rilis sesuai peran tanpa login rumit serta mengirim koreksi EA-02.",
+      "transitions": [
+        {
+          "relationship-unique-id": "rel-l2-04-pimpinan-uses-deck-dosier",
+          "sequence-number": 1,
+          "description": "Pimpinan Daerah membuka paparan 1-klik, beranda peran pimpinan, dan dosier RPJMD"
+        },
+        {
+          "relationship-unique-id": "rel-l2-04-bapperida-uses-dosier-epss",
+          "sequence-number": 2,
+          "description": "Bapperida memantau tenggat Renja/RKPD lewat Timeline Jira dan menyelaraskan Rencana Aksi SDI"
+        },
+        {
+          "relationship-unique-id": "rel-l2-04-opd-uses-gate-epss",
+          "sequence-number": 3,
+          "description": "23 OPD mengecek gerbang kesiapan rilis serta mengonfirmasi jadwal dan indikator lewat form publik EA-02"
+        }
+      ]
     }
   ]
 }

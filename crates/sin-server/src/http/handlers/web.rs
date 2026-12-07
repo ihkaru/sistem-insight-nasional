@@ -7,9 +7,10 @@ use laravel::prelude::*;
 use laravel::view::Html;
 use serde::Serialize;
 use sin_core::{
-    CalendarQuery, ExecutorFilter, ExecutorKind, LinkedInsightRef, PortalRoleMeta, TimelineItem,
-    TimelineQuery, TodoQuery, normalize_role_id, portal_roles_catalog, query_calendar,
-    query_timeline, query_todos, role_display_label,
+    CalendarQuery, CalmPortalReport, ExecutorFilter, ExecutorKind, LinkedInsightRef, PortalRoleMeta,
+    TimelineItem, TimelineQuery, TodoQuery, load_calm_portal_report, normalize_role_id,
+    portal_roles_catalog, query_calendar, query_timeline, query_todos, resolve_calm_diagram_svg,
+    role_display_label,
 };
 
 use crate::services::SinRuntime;
@@ -22,6 +23,16 @@ use crate::services::editorial::{
 #[laravel::query]
 pub struct RoleQueryParams {
     pub peran: Option<String>,
+}
+
+#[laravel::query]
+pub struct ArchitectureQueryParams {
+    pub model: Option<String>,
+}
+
+#[laravel::query]
+pub struct DiagramQueryParams {
+    pub flow: Option<String>,
 }
 
 #[derive(Serialize)]
@@ -590,6 +601,58 @@ pub async fn deck(runtime: Inject<SinRuntime>, Params(slug): Params<String>) -> 
         return not_found_page(&slug);
     };
     inertia::render("Deck", DeckProps { article: compiled }).into_response()
+}
+
+#[derive(Serialize)]
+struct ArchitectureProps {
+    active_model_key: String,
+    report: CalmPortalReport,
+}
+
+/// GET /arsitektur — Interactive CALM Architecture & Diagram SSoT View
+pub async fn architecture(
+    runtime: Inject<SinRuntime>,
+    Query(params): Query<ArchitectureQueryParams>,
+) -> Response {
+    match load_calm_portal_report(&runtime.repo_root) {
+        Ok(report) => {
+            let active_model_key = params
+                .model
+                .as_deref()
+                .filter(|k| report.models.iter().any(|m| m.model_key == *k))
+                .unwrap_or("to-be-l1")
+                .to_string();
+            inertia::render(
+                "Architecture",
+                ArchitectureProps {
+                    active_model_key,
+                    report,
+                },
+            )
+            .into_response()
+        }
+        Err(_) => not_found_page("arsitektur"),
+    }
+}
+
+/// GET /arsitektur/diagram/{model} — Official CALM Docify Generated SVG Endpoint
+pub async fn architecture_diagram(
+    runtime: Inject<SinRuntime>,
+    Params(model): Params<String>,
+    Query(params): Query<DiagramQueryParams>,
+) -> Response {
+    match resolve_calm_diagram_svg(&runtime.repo_root, &model, params.flow.as_deref()) {
+        Ok(svg) => (
+            StatusCode::OK,
+            [
+                ("content-type", "image/svg+xml; charset=utf-8"),
+                ("cache-control", "public, max-age=300"),
+            ],
+            svg,
+        )
+            .into_response(),
+        Err(_) => (StatusCode::NOT_FOUND, "Diagram CALM tidak ditemukan").into_response(),
+    }
 }
 
 /// GET /deck/indikator-strategis — Serves the flagship 14-slide prototype HTML deck directly

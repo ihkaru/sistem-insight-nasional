@@ -5,7 +5,9 @@
   "description": "Zoom-in Level 2 untuk Zona 2 dapur produksi Hub-and-Spoke yang dioperasikan BPS Mempawah bersama Prakom dan Statistisi Diskominfo. Menggabungkan Database Sentral SDMX+ dan Konteks GSBPM, Ingestor Multi-Format dan Agregator (sin-core), Agent-Ready CLI (sin-cli), serta Backend API Worker Scheduler (sin-server berbasis laravel/rust-framework siap Coolify).",
   "metadata": [
     {
-      "version": "1.1.0",
+      "version": "1.2.0",
+      "verified-date": "2026-12-07",
+      "implementation-status": "live-production",
       "layer": "L2-Subsystem",
       "parent-architecture": "ssn-sdi-mempawah-to-be-l1",
       "adrs": [
@@ -36,28 +38,34 @@
       "description": "Berkas roadmap.json, kalender-tenggat.json, actor-registry.json, konteks pakar, dan arsip bukti mentah tak berubah (PDF, Excel, CSV, API) ber-SHA256."
     },
     {
+      "unique-id": "data-ssot-catalog-taxonomy",
+      "node-type": "data-asset",
+      "name": "Katalog Editorial Taksonomi dan Visualisasi CALM SSoT",
+      "description": "Katalog terpusat editorial-catalog.json, taksonomi kanonis sin-core::taxonomy, model arsitektur CALM v1.3 JSON, dan SVG turunan resmi calm docify sebagai sumber tunggal bagi CLI, API, dan Web."
+    },
+    {
       "unique-id": "db-central-sdmx-gsbpm",
       "node-type": "database",
-      "name": "Database Sentral SDMX+ Konteks GSBPM dan Provenance",
-      "description": "Persisten sentral Unified Multi-Model PostgreSQL 16 v2.1 (16 tabel FK ketat) menyimpan observasi SDMX+ bitemporal JSONB+GIN + RSE/CI, registri watermark last_update tiap sumber (source_watermarks), hierarki wilayah temporal geo_units, dokumen PDF full-text tsvector, graf relasi entity_links, validasi GSBPM/EPSS, dan provenance W3C PROV-O."
+      "name": "Database Sentral SDMX Plus Konteks GSBPM dan Provenance",
+      "description": "Persisten sentral Unified Multi-Model PostgreSQL 16 v2.1 (16 tabel FK ketat) menyimpan observasi SDMX+ bitemporal JSONB+GIN + RSE/CI, registri watermark last_update tiap sumber (source_watermarks), hierarki wilayah temporal geo_units, dokumen PDF full-text tsvector, graf relasi entity_links, validasi GSBPM/EPSS, konfirmasi publik EA-02, dan provenance W3C PROV-O."
     },
     {
       "unique-id": "sys-sin-core",
       "node-type": "service",
       "name": "Rust Crate sin-core Ingestor Agregator dan Provenance",
-      "description": "Pustaka inti Rust murni (sqlx, calamine, csv, lopdf, reqwest, sha2) untuk ingest multi-format lintas desa-nasional, agregator query berpasangan konteks, trace provenance, dan filter roadmap."
+      "description": "Pustaka inti Rust murni (sqlx, calamine, csv, lopdf, reqwest, sha2) untuk ingest multi-format lintas desa-nasional, agregator query, trace provenance, SSoT catalog/taxonomy, resolusi actor-registry, serta penggabungan kalender + roadmap pada sin-core::timeline."
     },
     {
       "unique-id": "sys-sin-cli",
       "node-type": "service",
       "name": "Rust Binary sin-cli Agent-Ready CLI",
-      "description": "CLI mandiri berbasis clap di atas sin-core (sin todo, sin ingest, sin sync, sin sources, sin query, sin trace, sin quality, sin diversity, sin db, sin search, sin graph, sin geo, sin config, sin schema) dengan --json, --fields, --dry-run, mode Remote API, dan exit codes semantik."
+      "description": "CLI mandiri berbasis clap di atas sin-core (sin todo, sin calendar, sin timeline, sin ingest, sin sync, sin sources, sin query, sin trace, sin quality, sin diversity, sin db, sin search, sin graph, sin geo, sin config, sin schema) dengan --json, --fields, --dry-run, mode Remote API, dan exit codes semantik."
     },
     {
       "unique-id": "sys-sin-server",
       "node-type": "service",
-      "name": "Rust Backend sin-server laravel/rust-framework",
-      "description": "Server API REST (/api/v1/* termasuk /sources/freshness & /sources/check), Queue Worker (laravel::queue), dan Scheduler inkremental berbasis source_watermarks (laravel::schedule) berbasis laravel/rust-framework (Tokio dan Axum) terdeploy otomatis via GitHub App di Coolify ThinkStation.",
+      "name": "Rust Backend sin-server laravel-rust 0.2.0",
+      "description": "Server web dan API REST berbasis laravel-rust 0.2.0 + inertia-laravel-rust 0.1.2 (endpoints publik /api/v1/taxonomy, /api/v1/architecture, /api/v1/public/feedback, endpoints terautentikasi /api/v1/timeline, /sources/*, Queue Worker, dan Scheduler inkremental) live di Coolify ThinkStation.",
       "interfaces": [
         {
           "unique-id": "if-sin-server-http",
@@ -66,10 +74,16 @@
       ]
     },
     {
+      "unique-id": "web-portal-inertia-svelte",
+      "node-type": "webclient",
+      "name": "Portal Web Inertia.js Svelte 5 dan Vite 8",
+      "description": "Antarmuka SPA modular berbasiskan @inertiajs/svelte, Svelte 5, Vite 8, dan Bun dengan komponen <= 300 baris per berkas (UI-01): halaman Beranda lintas 6 peran, Jira Timeline (/timeline), Kalender, Peta Jalan, Arsitektur CALM SSoT (/arsitektur), Artikel SVG Dinamis, dan Deck."
+    },
+    {
       "unique-id": "sys-coding-agent-harness",
       "node-type": "system",
       "name": "Harness Coding Agent dan Custom Skills",
-      "description": "AGY CLI, Codex, atau Claude Code dengan custom skill CALM, repo-governance, sin-cli, dan data-ingestor untuk menulis adaptor dan validasi sumber baru."
+      "description": "AGY CLI, Codex, atau Claude Code dengan custom skill CALM, repo-governance, sin-cli, dan data-ingestor untuk menulis adaptor, memelihara UI modular, dan validasi sumber baru."
     },
     {
       "unique-id": "sys-slice-bun-generator",
@@ -80,8 +94,8 @@
     {
       "unique-id": "sys-statistical-guardrails",
       "node-type": "service",
-      "name": "Guardrails Deterministik dan Pemeriksa RSE",
-      "description": "Penjaga otomatis kepatuhan CALM, anti-drift angka, kutipan verbatim, anti-leak kunci/PII, batas RSE/CI, dan larangan klaim sebab."
+      "name": "Guardrails Deterministik UI VSA dan CALM Anti-Drift",
+      "description": "Penjaga otomatis kepatuhan CALM (calm validate + check:diagrams), batas modularitas UI <= 300 baris (UI-01), VSA Boundary Linter (check:vsa), anti-drift angka, kutipan verbatim, anti-leak kunci/PII, batas RSE/CI, dan larangan klaim sebab."
     }
   ],
   "relationships": [
@@ -199,7 +213,7 @@
     },
     {
       "unique-id": "rel-l2-03-generators-checked-by-guards",
-      "description": "Seluruh keluaran slice dan perubahan dokumen wajib lulus pemeriksaan guardrails deterministik",
+      "description": "Seluruh keluaran slice, UI Inertia/Svelte (UI-01 <= 300 baris), dan model CALM wajib lulus pemeriksaan guardrails deterministik",
       "relationship-type": {
         "connects": {
           "source": {
@@ -210,6 +224,105 @@
           }
         }
       }
+    },
+    {
+      "unique-id": "rel-l2-03-catalog-feeds-core",
+      "description": "Katalog editorial, taksonomi SSoT, dan model + SVG CALM dibaca langsung oleh sin-core dan layanan portal sin-server",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "data-ssot-catalog-taxonomy"
+          },
+          "destination": {
+            "node": "sys-sin-core"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l2-03-server-serves-inertia-web",
+      "description": "sin-server mengirimkan shared props taksonomi, SVG CALM SSoT, timeline terurut, dan payload halaman via protokol Inertia.js ke UI Svelte 5",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "sys-sin-server",
+            "interface": "if-sin-server-http"
+          },
+          "destination": {
+            "node": "web-portal-inertia-svelte"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l2-03-web-checked-by-guards",
+      "description": "Setiap berkas Svelte/CSS/TS Portal Web diperiksa gate modularitas UI <= 300 baris (UI-01) dan VSA boundary checker sebelum commit",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "web-portal-inertia-svelte"
+          },
+          "destination": {
+            "node": "sys-statistical-guardrails"
+          }
+        }
+      }
+    }
+  ],
+  "flows": [
+    {
+      "unique-id": "flow-l2-03-ssot-web-delivery",
+      "name": "Alur SSoT Katalog Taksonomi CALM ke Portal Web Inertia",
+      "description": "Alur tunggal penyajian beranda peran, Jira timeline, kalender, dan visualisasi arsitektur CALM tanpa duplikasi definisi di UI.",
+      "transitions": [
+        {
+          "relationship-unique-id": "rel-l2-03-catalog-feeds-core",
+          "sequence-number": 1,
+          "description": "sin-core memuat editorial-catalog.json, taksonomi kanonis, serta artefak CALM SSoT"
+        },
+        {
+          "relationship-unique-id": "rel-l2-03-core-persists-central-db",
+          "sequence-number": 2,
+          "description": "sin-core membaca telemetri kualitas dan observasi live dari PostgreSQL 16"
+        },
+        {
+          "relationship-unique-id": "rel-l2-03-core-powers-server",
+          "sequence-number": 3,
+          "description": "sin-server menyusun props tervalidasi dan bebas jargon internal pada endpoint Web dan API"
+        },
+        {
+          "relationship-unique-id": "rel-l2-03-server-serves-inertia-web",
+          "sequence-number": 4,
+          "description": "Inertia.js + Svelte 5 merender tampilan SPA responsif termasuk /timeline dan /arsitektur"
+        }
+      ]
+    },
+    {
+      "unique-id": "flow-l2-03-agent-ci-guardrail",
+      "name": "Alur Otomasi Coding Agent dan Gate Anti-Drift",
+      "description": "Siklus kerja Coding Agent bersama CLI dan generator yang wajib lolos gate CALM, UI-01, dan anti-drift sebelum deploy.",
+      "transitions": [
+        {
+          "relationship-unique-id": "rel-l2-03-bps-uses-hub",
+          "sequence-number": 1,
+          "description": "Arsitek BPS dan Prakom mengarahkan Coding Agent dan memeriksa mutu GSBPM"
+        },
+        {
+          "relationship-unique-id": "rel-l2-03-agent-invokes-cli",
+          "sequence-number": 2,
+          "description": "Coding Agent memanggil sin-cli --json untuk memantau roadmap, kalender, timeline, dan kualitas DB"
+        },
+        {
+          "relationship-unique-id": "rel-l2-03-agent-runs-generators",
+          "sequence-number": 3,
+          "description": "Coding Agent menjalankan generator Bun serta build UI Vite Svelte 5"
+        },
+        {
+          "relationship-unique-id": "rel-l2-03-generators-checked-by-guards",
+          "sequence-number": 4,
+          "description": "Guardrails mengeksekusi calm validate, check:diagrams, VSA linter, UI-01 <= 300 baris, dan anti-drift"
+        }
+      ]
     }
   ],
   "controls": {

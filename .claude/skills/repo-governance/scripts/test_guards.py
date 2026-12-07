@@ -294,14 +294,45 @@ class DiagramSafetyTest(unittest.TestCase):
         with tmp:
             self.assertEqual(audit_calm_diagram_safety(root)["errors"], [])
         dirty = {
-            "nodes": [{"unique-id": "n1", "name": "Acuan HET, HAP"}],
+            "nodes": [
+                {"unique-id": "n1", "name": "Acuan HET, HAP"},
+                {"unique-id": "n2", "name": "23 OPD Sistem+"},
+            ],
             "relationships": [{"unique-id": "r1", "description": "a; b"}],
             "flows": [{"unique-id": "f1", "transitions": [{"sequence-number": 1, "description": "x # y"}]}],
         }
         tmp, root = self._repo(dirty)
         with tmp:
             errors = audit_calm_diagram_safety(root)["errors"]
-            self.assertEqual(len(errors), 3)
+            self.assertEqual(len(errors), 5)
+
+    def test_structural_parity_detects_missing_generated_node_or_svg(self) -> None:
+        from lib.portability_and_calm import audit_calm_sync
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "architecture/as-is").mkdir(parents=True)
+            (root / "architecture/url-mapping.json").write_text("{}", encoding="utf-8")
+            (root / "architecture/as-is/ssn-sdi-mempawah-as-is.architecture.json").write_text(
+                json.dumps({
+                    "nodes": [{"unique-id": "sys-a", "node-type": "system", "name": "Sistem A"}],
+                    "relationships": [],
+                    "flows": [{"unique-id": "flow-a", "name": "Alur A", "transitions": []}],
+                }),
+                encoding="utf-8",
+            )
+            gen = root / "docs/architecture/as-is-generated/docs"
+            (gen / "_diagrams").mkdir(parents=True)
+            (gen / "nodes").mkdir(parents=True)
+            (gen / "flows/_diagrams").mkdir(parents=True)
+            (gen / "index.md").write_text("# Docs\n", encoding="utf-8")
+            (gen / "_diagrams/index-1.svg").write_text("<svg/>", encoding="utf-8")
+            (gen / "flows/flow-a.md").write_text("# Flow\n", encoding="utf-8")
+            # Missing nodes/sys-a.md and flows/_diagrams/flow-a-1.svg must fail deterministically
+            errs = audit_calm_sync(root, run_cli=False)["errors"]
+            joined = "\n".join(errs)
+            self.assertIn("node IDs out of sync", joined)
+            self.assertIn("missing flow SVG", joined)
 
 
 class SkillMirrorTest(unittest.TestCase):
