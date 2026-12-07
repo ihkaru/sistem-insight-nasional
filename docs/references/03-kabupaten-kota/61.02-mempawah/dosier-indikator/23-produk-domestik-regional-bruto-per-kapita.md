@@ -28,10 +28,10 @@ Hasil pencocokan judul. **Ini petunjuk untuk divalidasi, bukan pemetaan terkonfi
 | Jenis | ID | Judul | Satuan | Skor |
 |---|---|---|---|---|
 | variabel | 84 | Produk Domestik Regional Bruto Menurut Lapangan Usaha | Juta Rupiah | 0.8 |
-| variabel | 639 | Produk Domestik Regional Bruto Atas Dasar Harga Berlaku Menurut Pengeluaran | Milyar Rupiah | 0.8 |
-| variabel | 350 | Produk Domestik Regional Bruto Atas Dasar Harga Berlaku Menurut Lapangan Usaha | Milyar Rupiah | 0.8 |
-| variabel | 625 | Produk Domestik Regional Bruto Triwulanan Menurut Lapangan Usaha Atas Dasar Harga Berlaku | Milyar Rupiah | 0.8 |
-| variabel | 632 | Produk Domestik Regional Bruto (PDRB) Triwulanan Menurut Pengeluaran Atas Dasar Harga Berlaku. | Milyar Rupiah | 0.8 |
+| variabel | 639 | Produk Domestik Regional Bruto Atas Dasar Harga Berlaku Menurut Pengeluaran | Miliar Rupiah | 0.8 |
+| variabel | 350 | Produk Domestik Regional Bruto Atas Dasar Harga Berlaku Menurut Lapangan Usaha | Miliar Rupiah | 0.8 |
+| variabel | 625 | Produk Domestik Regional Bruto Triwulanan Menurut Lapangan Usaha Atas Dasar Harga Berlaku | Miliar Rupiah | 0.8 |
+| variabel | 632 | Produk Domestik Regional Bruto (PDRB) Triwulanan Menurut Pengeluaran Atas Dasar Harga Berlaku. | Miliar Rupiah | 0.8 |
 
 ### Pertanyaan yang Lazim Diajukan
 

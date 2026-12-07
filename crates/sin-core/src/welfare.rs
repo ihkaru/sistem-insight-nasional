@@ -34,6 +34,10 @@ pub struct WelfareDashboardReport {
     pub jam_kerja_2024: Option<JamKerja2024Summary>,
     pub podes_2025: Option<Podes2025Summary>,
     pub hunian_2026: Option<Susenas2026HunianSummary>,
+    pub gini_b40_kalbar_mar2026: Option<GiniB40Kalbar2026>,
+    pub kalbar_naker_upah_context: Vec<KalbarNakerUpahPoint>,
+    pub upah_kalbar_gender_2026: Option<UpahGenderKalbar2026>,
+    pub apbdes_mempawah: Option<ApbdesMempawahSummary>,
     pub traps: Vec<WelfareMethodTrap>,
     pub roadmap_gaps: Vec<WelfareRoadmapGap>,
 }
@@ -109,6 +113,54 @@ pub struct Susenas2026HunianSummary {
     pub air_minum_lainnya_pct: f64,
     pub air_mandi_tak_terlindung_pct: f64,
     pub listrik_pln_pct: f64,
+    #[serde(default)]
+    pub tangki_septik_pct: f64,
+    #[serde(default)]
+    pub tinja_danau_laut_pct: f64,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct GiniB40Kalbar2026 {
+    pub gini_total: f64,
+    pub gini_perkotaan: f64,
+    pub gini_perdesaan: f64,
+    pub b40_pct: f64,
+    pub b40_perkotaan_pct: f64,
+    pub b40_perdesaan_pct: f64,
+    pub p0_maret_2026_pct: f64,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct KalbarNakerUpahPoint {
+    pub year: String,
+    pub formal_pct: f64,
+    pub informal_pct: f64,
+    pub setengah_pengangguran_pct: f64,
+    pub upah_buruh_rp: i64,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct UpahGenderKalbar2026 {
+    pub laki_rp: i64,
+    pub perempuan_rp: i64,
+    pub total_rp: i64,
+    pub nasional_rp: i64,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ApbdesMempawahSummary {
+    pub pendapatan_realisasi_2024_rp: f64,
+    pub pendapatan_anggaran_2025_rp: f64,
+    pub belanja_realisasi_2024_rp: f64,
+    pub belanja_anggaran_2025_rp: f64,
+    pub dana_desa_2025_rp: f64,
+    pub add_2025_rp: f64,
+    pub pades_2025_rp: f64,
+    pub penyelenggaraan_pemdes_2025_rp: f64,
+    pub pembangunan_desa_2025_rp: f64,
+    pub pemberdayaan_2025_rp: f64,
+    pub rse_pendapatan_2025_pct: f64,
+    pub rse_belanja_2025_pct: f64,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -313,6 +365,8 @@ struct Meter2Raw {
     distribusi_pengeluaran_2026: Vec<DistribusiPengeluaran2026Item>,
     #[serde(default)]
     susenas_2026_hunian: Option<Susenas2026HunianSummary>,
+    #[serde(default)]
+    gini_b40_kalbar_mar2026: Option<GiniB40Kalbar2026>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -326,6 +380,10 @@ struct Meter3Raw {
     sakernas_formal_informal_trend: Vec<SakernasTrendPoint>,
     #[serde(default)]
     sakernas_2024_jam_kerja: Option<JamKerja2024Summary>,
+    #[serde(default)]
+    kalbar_prov_2024_2026_context: Vec<KalbarNakerUpahPoint>,
+    #[serde(default)]
+    upah_kalbar_gender_2026: Option<UpahGenderKalbar2026>,
     #[serde(default)]
     umk_2025_kalbar_benchmark: Vec<UmkRowRaw>,
     #[serde(default)]
@@ -384,6 +442,8 @@ struct Meter5Raw {
     umkm_sidt_kbli_2020_mempawah: Option<UmkmSidtRaw>,
     #[serde(default)]
     podes_2025_mempawah: Option<Podes2025Summary>,
+    #[serde(default)]
+    apbdes_mempawah_2024_2025: Option<ApbdesMempawahSummary>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -912,7 +972,7 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
                     source_label: "BPS Mempawah — Statistik Kesra 2026 Tabel 7.2–7.3".into(),
                     scope_badge: "Kab. Mempawah".into(),
                     note: format!(
-                        "Protein 40% terbawah {} g/hr vs 20% teratas {} g/hr (RSE 1,82%–2,84%).",
+                        "Protein 40% terbawah {} g/hr vs 20% teratas {} g/hr (RSE 1,82%–2,84%); tangki septik 82,77% · tinja danau/laut 3,17%. Konteks Kalbar Mar 2026: Gini 0,311 & porsi B40 21,77%.",
                         fmt_dec(b40_row.map(|r| r.protein_gram).unwrap_or(49.24), 2),
                         fmt_dec(t20_row.map(|r| r.protein_gram).unwrap_or(77.87), 2),
                     ),
@@ -957,12 +1017,17 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
                     note: format!("Formal {} dari {} total bekerja; jam kerja <35 jam/mgg (2024): 37,60% (61.310 org).", fmt_int_id(sak.formal_pekerja), fmt_int_id(sak.total_bekerja)),
                 },
                 WelfareMeterMetric {
-                    label: "UMK 2025 & Bantuan Jamsos Pekerja Rentan".into(),
-                    value: format!("Rp{} · {} org", fmt_int_id(umk_mempawah), m3.jamsos_pekerja_rentan_2025_prov),
-                    period: "2025".into(),
-                    source_label: "Satu Data Prov. Kalbar (Disnakertrans & Dinsos)".into(),
+                    label: "UMK 2025 Mempawah & Upah Buruh Konteks Kalbar (Ags 2026)".into(),
+                    value: format!(
+                        "UMK Rp{} · Upah Kalbar Rp{} ({} org jamsos)",
+                        fmt_int_id(umk_mempawah),
+                        fmt_int_id(m3.upah_kalbar_gender_2026.as_ref().map(|u| u.total_rp).unwrap_or(3_054_244)),
+                        m3.jamsos_pekerja_rentan_2025_prov,
+                    ),
+                    period: "2025 / Ags 2026".into(),
+                    source_label: "Satu Data Kalbar & BRS Sakernas RI/Kalbar Ags 2026".into(),
                     scope_badge: "Pembanding Kalbar".into(),
-                    note: "UMK Mempawah sama dengan UMP Kalbar; bantuan jamsos provinsi tercatat 27 pekerja rentan.".into(),
+                    note: "Konteks Kalbar Ags 2026: rata-rata upah buruh Rp3,05 jt (P Rp2,59 jt vs L Rp3,28 jt; Nas Rp3,42 jt), informal 58,19%, setengah pengangguran 7,95%.".into(),
                 },
             ],
             missing_items: vec![
@@ -1062,11 +1127,15 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
                     source_label: "Bapenda Mempawah & Diskop UKM Kalbar".into(),
                     scope_badge: "Kab. Mempawah".into(),
                     note: format!(
-                        "{} kec · {} desa/kel ({} KK, {} usaha Wilkerstat). Podes 2025: {} tanpa bank, {} tanpa pasar, 4 blankspot & 3 jalan non-aspal di Sadaniang. {}",
+                        "{} kec · {} desa/kel ({} KK, {} usaha Wilkerstat). APBDesa 2025 (60 desa): Pendapatan Rp{} M (ADD Rp{} M · DD Rp{} M) & Belanja Rp{} M (RSE 1,41%–2,01%). Podes 2025: {} tanpa bank, {} tanpa pasar, 4 blankspot & 3 jalan non-aspal di Sadaniang. {}",
                         m5.wilkerstat_coverage.kecamatan_count,
                         m5.wilkerstat_coverage.desa_kelurahan_count,
                         fmt_int_id(m5.wilkerstat_coverage.kk_total),
                         fmt_int_id(m5.wilkerstat_coverage.usaha_total),
+                        fmt_dec(m5.apbdes_mempawah_2024_2025.as_ref().map(|a| a.pendapatan_anggaran_2025_rp / 1_000_000_000.0).unwrap_or(136.97), 2),
+                        fmt_dec(m5.apbdes_mempawah_2024_2025.as_ref().map(|a| a.add_2025_rp / 1_000_000_000.0).unwrap_or(63.32), 2),
+                        fmt_dec(m5.apbdes_mempawah_2024_2025.as_ref().map(|a| a.dana_desa_2025_rp / 1_000_000_000.0).unwrap_or(61.54), 2),
+                        fmt_dec(m5.apbdes_mempawah_2024_2025.as_ref().map(|a| a.belanja_anggaran_2025_rp / 1_000_000_000.0).unwrap_or(146.76), 2),
                         m5.podes_2025_mempawah.as_ref().map(|p| p.tanpa_bank_desa).unwrap_or(60),
                         m5.podes_2025_mempawah.as_ref().map(|p| p.tanpa_pasar_desa).unwrap_or(45),
                         m5.usaha_mikro_quality_note,
@@ -1221,7 +1290,7 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
             summary: "Data BPS triwulanan 2026 terbaru yang baru ditarik ke PostgreSQL mempertegas pola 2025: saat Industri Pengolahan tumbuh di atas 40–58%, pertumbuhan Konsumsi Rumah Tangga (PK-RT) melambat ke +3,86% (Q2) dan +4,65% (Q3), membuat porsi konsumsi warga dalam PDRB menyusut ke 52,74%.".into(),
             decision_rule: "Aturan baca 5+1: PDRB tinggi + Meteran Dompet Warga & Kualitas Kerja tertinggal = alarm evaluasi vokasi tenaga kerja lokal, kemitraan rantai pasok UMKM, dan pengendalian harga pangan.".to_string(),
         },
-        available_count: 27,
+        available_count: 31,
         gap_count: roadmap_gaps.len(),
         meters,
         enclave_series,
@@ -1242,6 +1311,10 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
         jam_kerja_2024: m3.sakernas_2024_jam_kerja.clone(),
         podes_2025: m5.podes_2025_mempawah.clone(),
         hunian_2026: m2.susenas_2026_hunian.clone(),
+        gini_b40_kalbar_mar2026: m2.gini_b40_kalbar_mar2026.clone(),
+        kalbar_naker_upah_context: m3.kalbar_prov_2024_2026_context.clone(),
+        upah_kalbar_gender_2026: m3.upah_kalbar_gender_2026.clone(),
+        apbdes_mempawah: m5.apbdes_mempawah_2024_2025.clone(),
         traps,
         roadmap_gaps,
     })
@@ -1266,6 +1339,10 @@ mod tests {
         assert!(report.jam_kerja_2024.is_some());
         assert!(report.podes_2025.is_some());
         assert!(report.hunian_2026.is_some());
+        assert!(report.gini_b40_kalbar_mar2026.is_some());
+        assert_eq!(report.kalbar_naker_upah_context.len(), 3);
+        assert!(report.upah_kalbar_gender_2026.is_some());
+        assert!(report.apbdes_mempawah.is_some());
         assert!(!report.umk_benchmark.is_empty());
         assert!(!report.indeks_desa_2025_kalbar.is_empty());
         assert!(!report.roadmap_gaps.is_empty());

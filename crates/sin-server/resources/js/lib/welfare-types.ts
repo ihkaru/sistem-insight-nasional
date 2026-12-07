@@ -185,6 +185,48 @@ export interface Susenas2026HunianSummary {
   air_minum_lainnya_pct: number;
   air_mandi_tak_terlindung_pct: number;
   listrik_pln_pct: number;
+  tangki_septik_pct: number;
+  tinja_danau_laut_pct: number;
+}
+
+export interface GiniB40Kalbar2026 {
+  gini_total: number;
+  gini_perkotaan: number;
+  gini_perdesaan: number;
+  b40_pct: number;
+  b40_perkotaan_pct: number;
+  b40_perdesaan_pct: number;
+  p0_maret_2026_pct: number;
+}
+
+export interface KalbarNakerUpahPoint {
+  year: string;
+  formal_pct: number;
+  informal_pct: number;
+  setengah_pengangguran_pct: number;
+  upah_buruh_rp: number;
+}
+
+export interface UpahGenderKalbar2026 {
+  laki_rp: number;
+  perempuan_rp: number;
+  total_rp: number;
+  nasional_rp: number;
+}
+
+export interface ApbdesMempawahSummary {
+  pendapatan_realisasi_2024_rp: number;
+  pendapatan_anggaran_2025_rp: number;
+  belanja_realisasi_2024_rp: number;
+  belanja_anggaran_2025_rp: number;
+  dana_desa_2025_rp: number;
+  add_2025_rp: number;
+  pades_2025_rp: number;
+  penyelenggaraan_pemdes_2025_rp: number;
+  pembangunan_desa_2025_rp: number;
+  pemberdayaan_2025_rp: number;
+  rse_pendapatan_2025_pct: number;
+  rse_belanja_2025_pct: number;
 }
 
 export interface WelfareMethodTrap {
@@ -230,6 +272,10 @@ export interface WelfareDashboardReport {
   jam_kerja_2024: JamKerja2024Summary | null;
   podes_2025: Podes2025Summary | null;
   hunian_2026: Susenas2026HunianSummary | null;
+  gini_b40_kalbar_mar2026: GiniB40Kalbar2026 | null;
+  kalbar_naker_upah_context: KalbarNakerUpahPoint[];
+  upah_kalbar_gender_2026: UpahGenderKalbar2026 | null;
+  apbdes_mempawah: ApbdesMempawahSummary | null;
   traps: WelfareMethodTrap[];
   roadmap_gaps: WelfareRoadmapGap[];
 }

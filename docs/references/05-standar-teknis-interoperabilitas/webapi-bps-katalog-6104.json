@@ -1,9 +1,9 @@
 {
   "source": "webapi.bps.go.id /list/model/{var,statictable,subject}",
   "domain": "6104",
-  "retrieved": "2026-12-04",
+  "retrieved": "2026-12-07",
   "counts": {
-    "var": 434,
+    "var": 438,
     "statictable": 13,
     "subject": 33
   },
@@ -2040,7 +2040,7 @@
       "subcsa_id": 531,
       "subcsa_name": "Neraca Ekonomi",
       "vertical": 12,
-      "unit": "Milyar Rupiah",
+      "unit": "Miliar Rupiah",
       "graph_name": "bar"
     },
     {
@@ -4438,7 +4438,7 @@
       "subcsa_id": 531,
       "subcsa_name": "Neraca Ekonomi",
       "vertical": 100,
-      "unit": "Milyar Rupiah",
+      "unit": "Miliar Rupiah",
       "graph_name": "bar"
     },
     {
@@ -4449,7 +4449,7 @@
       "subcsa_id": 531,
       "subcsa_name": "Neraca Ekonomi",
       "vertical": 100,
-      "unit": "Milyar Rupiah",
+      "unit": "Miliar Rupiah",
       "graph_name": "bar"
     },
     {
@@ -4504,7 +4504,7 @@
       "subcsa_id": 531,
       "subcsa_name": "Neraca Ekonomi",
       "vertical": 101,
-      "unit": "Milyar Rupiah",
+      "unit": "Miliar Rupiah",
       "graph_name": "bar"
     },
     {
@@ -4515,7 +4515,7 @@
       "subcsa_id": 531,
       "subcsa_name": "Neraca Ekonomi",
       "vertical": 101,
-      "unit": "Milyar Rupiah",
+      "unit": "Miliar Rupiah",
       "graph_name": "bar"
     },
     {
@@ -4570,7 +4570,7 @@
       "subcsa_id": 531,
       "subcsa_name": "Neraca Ekonomi",
       "vertical": 102,
-      "unit": "Milyar Rupiah",
+      "unit": "Miliar Rupiah",
       "graph_name": "bar"
     },
     {
@@ -4581,7 +4581,7 @@
       "subcsa_id": 531,
       "subcsa_name": "Neraca Ekonomi",
       "vertical": 102,
-      "unit": "Milyar Rupiah",
+      "unit": "Miliar Rupiah",
       "graph_name": "bar"
     },
     {
@@ -4641,84 +4641,84 @@
     },
     {
       "var_id": 646,
-      "title": "Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Berlaku Menurut 17 Kategori Lapangan Usaha",
+      "title": "Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Berlaku Menurut 17 Kategori Lapangan Usaha Kabupaten Mempawah",
       "sub_id": 154,
       "sub_name": "Produk Domestik Regional Bruto (Lapangan Usaha)",
       "subcsa_id": 531,
       "subcsa_name": "Neraca Ekonomi",
       "vertical": 12,
-      "unit": "Milyar Rupiah",
+      "unit": "Miliar Rupiah",
       "graph_name": "bar"
     },
     {
       "var_id": 647,
-      "title": "Produk Domestik Regional Bruto (PDRB) Triwulanan Menurut 6 Komponen Pengeluaran Atas Dasar Harga Berlaku",
+      "title": "Produk Domestik Regional Bruto (PDRB) Triwulanan Menurut Lima Komponen Pengeluaran Atas Dasar Harga Berlaku Kabupaten Mempawah",
       "sub_id": 11,
       "sub_name": "Produk Domestik Regional Bruto (Pengeluaran)",
       "subcsa_id": 531,
       "subcsa_name": "Neraca Ekonomi",
-      "vertical": 102,
-      "unit": "Milyar Rupiah",
+      "vertical": 105,
+      "unit": "Miliar Rupiah",
       "graph_name": "bar"
     },
     {
       "var_id": 648,
-      "title": "Produk Domestik Regional Bruto (PDRB) Triwulanan Menurut 6 Komponen Pengeluaran Atas Dasar Harga Konstan ",
+      "title": "Produk Domestik Regional Bruto (PDRB) Triwulanan Menurut Lima Komponen Pengeluaran Atas Dasar Harga Konstan (2010=100) Kabupaten Mempawah",
       "sub_id": 11,
       "sub_name": "Produk Domestik Regional Bruto (Pengeluaran)",
       "subcsa_id": 531,
       "subcsa_name": "Neraca Ekonomi",
-      "vertical": 102,
-      "unit": "Milyar Rupiah",
+      "vertical": 105,
+      "unit": "Miliar Rupiah",
       "graph_name": "bar"
     },
     {
       "var_id": 649,
-      "title": "Distribusi Produk Domestik Regional Bruto (PDRB) Triwulanan Menurut 6 Komponen Pengeluaran Atas Dasar Harga Berlaku ",
+      "title": "Distribusi Produk Domestik Regional Bruto (PDRB) Triwulanan Menurut Lima Komponen Pengeluaran Atas Dasar Harga Berlaku Kabupaten Mempawah",
       "sub_id": 11,
       "sub_name": "Produk Domestik Regional Bruto (Pengeluaran)",
       "subcsa_id": 531,
       "subcsa_name": "Neraca Ekonomi",
-      "vertical": 102,
+      "vertical": 105,
       "unit": "Persen",
       "graph_name": "bar"
     },
     {
       "var_id": 650,
-      "title": "Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Konstan (2010=100) Menurut 17 Kategori Lapangan Usaha",
+      "title": "Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Konstan (2010=100) Menurut 17 Kategori Lapangan Usaha Kabupaten Mempawah",
       "sub_id": 154,
       "sub_name": "Produk Domestik Regional Bruto (Lapangan Usaha)",
       "subcsa_id": 531,
       "subcsa_name": "Neraca Ekonomi",
       "vertical": 12,
-      "unit": "Milyar Rupiah",
+      "unit": "Miliar Rupiah",
       "graph_name": "bar"
     },
     {
       "var_id": 651,
-      "title": "Laju Pertumbuhan (q-to-q) Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Konstan (2010=100) Menurut 6 Komponen Pengeluaran ",
+      "title": "Laju Pertumbuhan (q-to-q) Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Konstan (2010=100) Menurut Lima Komponen Pengeluaran Kabupaten Mempawah",
       "sub_id": 11,
       "sub_name": "Produk Domestik Regional Bruto (Pengeluaran)",
       "subcsa_id": 531,
       "subcsa_name": "Neraca Ekonomi",
-      "vertical": 102,
+      "vertical": 105,
       "unit": "Persen",
       "graph_name": "bar"
     },
     {
       "var_id": 652,
-      "title": "Laju Pertumbuhan (y-on-y) Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Konstan (2010=100) Menurut 6 Komponen Pengeluaran ",
+      "title": "Laju Pertumbuhan (y-on-y) Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Konstan (2010=100) Menurut Lima Komponen Pengeluaran Kabupaten Mempawah",
       "sub_id": 11,
       "sub_name": "Produk Domestik Regional Bruto (Pengeluaran)",
       "subcsa_id": 531,
       "subcsa_name": "Neraca Ekonomi",
-      "vertical": 102,
+      "vertical": 105,
       "unit": "Persen",
       "graph_name": "bar"
     },
     {
       "var_id": 653,
-      "title": "Distribusi Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Berlaku Menurut 17 Kategori Lapangan Usaha",
+      "title": "Distribusi Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Berlaku Menurut 17 Kategori Lapangan Usaha Kabupaten Mempawah",
       "sub_id": 154,
       "sub_name": "Produk Domestik Regional Bruto (Lapangan Usaha)",
       "subcsa_id": 531,
@@ -4729,18 +4729,18 @@
     },
     {
       "var_id": 654,
-      "title": "Laju Pertumbuhan (c-to-c) Produk Domestik Regional Bruto (PDRB) Triwulanan  Atas Dasar Harga Konstan (2010=100) Menurut 6 Komponen Pengeluaran ",
+      "title": "Laju Pertumbuhan (c-to-c) Produk Domestik Regional Bruto (PDRB) Triwulanan  Atas Dasar Harga Konstan (2010=100) Menurut Lima Komponen Pengeluaran Kabupaten Mempawah",
       "sub_id": 11,
       "sub_name": "Produk Domestik Regional Bruto (Pengeluaran)",
       "subcsa_id": 531,
       "subcsa_name": "Neraca Ekonomi",
-      "vertical": 102,
+      "vertical": 105,
       "unit": "Persen",
       "graph_name": "bar"
     },
     {
       "var_id": 655,
-      "title": "Laju Pertumbuhan (q-to-q) Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Konstan (2010=100) Menurut 17 Kategori Lapangan Usaha",
+      "title": "Laju Pertumbuhan (q-to-q) Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Konstan (2010=100) Menurut 17 Kategori Lapangan Usaha Kabupaten Mempawah",
       "sub_id": 154,
       "sub_name": "Produk Domestik Regional Bruto (Lapangan Usaha)",
       "subcsa_id": 531,
@@ -4751,7 +4751,7 @@
     },
     {
       "var_id": 656,
-      "title": "Laju Pertumbuhan (y-on-y) Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Konstan (2010=100) Menurut 17 Kategori Lapangan Usaha",
+      "title": "Laju Pertumbuhan (y-on-y) Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Konstan (2010=100) Menurut 17 Kategori Lapangan Usaha Kabupaten Mempawah",
       "sub_id": 154,
       "sub_name": "Produk Domestik Regional Bruto (Lapangan Usaha)",
       "subcsa_id": 531,
@@ -4762,7 +4762,7 @@
     },
     {
       "var_id": 657,
-      "title": "Laju Pertumbuhan (c-to-c) Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Konstan (2010=100) Menurut 17 Kategori Lapangan Usaha",
+      "title": "Laju Pertumbuhan (c-to-c) Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Konstan (2010=100) Menurut 17 Kategori Lapangan Usaha Kabupaten Mempawah",
       "sub_id": 154,
       "sub_name": "Produk Domestik Regional Bruto (Lapangan Usaha)",
       "subcsa_id": 531,
@@ -4780,6 +4780,50 @@
       "subcsa_name": "Kondisi Tempat Tinggal, Kemiskinan, dan Permasalahan Sosial Lintas Sektor",
       "vertical": 104,
       "unit": null,
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 659,
+      "title": "Sumber Pertumbuhan (y-on-y) Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Konstan (2010=100) Menurut 17 Kategori Lapangan Usaha Kabupaten Mempawah",
+      "sub_id": null,
+      "sub_name": null,
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 12,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 660,
+      "title": "Sumber Pertumbuhan (c-to-c) Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Konstan (2010=100) Menurut 17 Kategori Lapangan Usaha Kabupaten Mempawah",
+      "sub_id": null,
+      "sub_name": null,
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 12,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 661,
+      "title": "Sumber Pertumbuhan (Y-on-Y) Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Konstan (2010=100) Menurut Lima Komponen Pengeluaran Kabupaten Mempawah",
+      "sub_id": null,
+      "sub_name": null,
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 105,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 662,
+      "title": "Sumber Pertumbuhan (C-to-C) Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Konstan (2010=100) Menurut Lima Komponen Pengeluaran Kabupaten Mempawah",
+      "sub_id": null,
+      "sub_name": null,
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 105,
+      "unit": "Persen",
       "graph_name": "bar"
     }
   ],

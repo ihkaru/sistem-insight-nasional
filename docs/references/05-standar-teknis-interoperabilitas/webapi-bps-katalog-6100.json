@@ -1,9 +1,9 @@
 {
   "source": "webapi.bps.go.id /list/model/{var,statictable,subject}",
   "domain": "6100",
-  "retrieved": "2026-12-04",
+  "retrieved": "2026-12-07",
   "counts": {
-    "var": 314,
+    "var": 322,
     "statictable": 114,
     "subject": 37
   },
@@ -3459,6 +3459,94 @@
       "subcsa_id": 531,
       "subcsa_name": "Neraca Ekonomi",
       "vertical": 58,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 465,
+      "title": "[Seri_2010] Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Berlaku  Menurut Kabupaten/Kota Provinsi Kalimantan Barat",
+      "sub_id": 52,
+      "sub_name": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 64,
+      "unit": "Miliar Rupiah",
+      "graph_name": "line"
+    },
+    {
+      "var_id": 468,
+      "title": "[Seri_2010] Produk Domestik Regional Bruto Triwulanan Atas Dasar Harga Konstan (2010=100) Menurut Kabupaten/Kota Provinsi Kalimantan Barat",
+      "sub_id": null,
+      "sub_name": null,
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 64,
+      "unit": "Miliar Rupiah",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 469,
+      "title": "[Seri_2010] Distribusi Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Berlaku Menurut Kabupaten/Kota Provinsi Kalimantan Barat",
+      "sub_id": null,
+      "sub_name": null,
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 64,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 470,
+      "title": "[Seri_2010] Laju Pertumbuhan (q-to-q) Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Konstan (2010=100) Menurut Kabupaten/Kota Provinsi Kalimantan Barat",
+      "sub_id": null,
+      "sub_name": null,
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 64,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 471,
+      "title": "[Seri_2010] Laju Pertumbuhan (y-on-y) Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Konstan (2010=100) Menurut Kabupaten/Kota Provinsi Kalimantan Barat",
+      "sub_id": null,
+      "sub_name": null,
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 64,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 472,
+      "title": "[Seri_2010] Laju Pertumbuhan (c-to-c) Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Konstan (2010=100) Triwulanan Menurut Kabupaten/Kota Provinsi Kalimantan Barat",
+      "sub_id": null,
+      "sub_name": null,
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 64,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 473,
+      "title": "[Seri_2010] Sumber Pertumbuhan (y-on-y) Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Konstan (2010=100) Menurut Kabupaten/Kota Provinsi Kalimantan Barat",
+      "sub_id": null,
+      "sub_name": null,
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 64,
+      "unit": "Persen",
+      "graph_name": "bar"
+    },
+    {
+      "var_id": 474,
+      "title": "[Seri_2010] Sumber Pertumbuhan (c-to-c) Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Konstan (2010=100) Triwulanan Menurut Kabupaten/Kota Provinsi Kalimantan Barat",
+      "sub_id": null,
+      "sub_name": null,
+      "subcsa_id": 531,
+      "subcsa_name": "Neraca Ekonomi",
+      "vertical": 64,
       "unit": "Persen",
       "graph_name": "bar"
     }

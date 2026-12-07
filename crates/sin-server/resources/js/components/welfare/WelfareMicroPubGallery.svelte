@@ -71,6 +71,68 @@
       : []
   );
 
+  const apbdesBars = $derived<NamedMetricBar[]>(
+    report.apbdes_mempawah
+      ? [
+          {
+            label: "Total Belanja APBDesa 2025 (RSE 2,01%)",
+            value: report.apbdes_mempawah.belanja_anggaran_2025_rp / 1_000_000_000,
+            display_value: `Rp${(report.apbdes_mempawah.belanja_anggaran_2025_rp / 1_000_000_000).toFixed(2).replace(".", ",")} M`,
+            highlight: true,
+            group: "APBDesa",
+          },
+          {
+            label: "Total Pendapatan APBDesa 2025 (RSE 1,41%)",
+            value: report.apbdes_mempawah.pendapatan_anggaran_2025_rp / 1_000_000_000,
+            display_value: `Rp${(report.apbdes_mempawah.pendapatan_anggaran_2025_rp / 1_000_000_000).toFixed(2).replace(".", ",")} M`,
+            highlight: false,
+            group: "APBDesa",
+          },
+          {
+            label: "Penyelenggaraan Pemdes 2025",
+            value: report.apbdes_mempawah.penyelenggaraan_pemdes_2025_rp / 1_000_000_000,
+            display_value: `Rp${(report.apbdes_mempawah.penyelenggaraan_pemdes_2025_rp / 1_000_000_000).toFixed(2).replace(".", ",")} M`,
+            highlight: false,
+            group: "APBDesa",
+          },
+          {
+            label: "Alokasi Dana Desa (ADD) 2025",
+            value: report.apbdes_mempawah.add_2025_rp / 1_000_000_000,
+            display_value: `Rp${(report.apbdes_mempawah.add_2025_rp / 1_000_000_000).toFixed(2).replace(".", ",")} M`,
+            highlight: false,
+            group: "APBDesa",
+          },
+          {
+            label: "Dana Desa (APBN) 2025",
+            value: report.apbdes_mempawah.dana_desa_2025_rp / 1_000_000_000,
+            display_value: `Rp${(report.apbdes_mempawah.dana_desa_2025_rp / 1_000_000_000).toFixed(2).replace(".", ",")} M`,
+            highlight: false,
+            group: "APBDesa",
+          },
+          {
+            label: "Pelaksanaan Pembangunan Desa 2025",
+            value: report.apbdes_mempawah.pembangunan_desa_2025_rp / 1_000_000_000,
+            display_value: `Rp${(report.apbdes_mempawah.pembangunan_desa_2025_rp / 1_000_000_000).toFixed(2).replace(".", ",")} M`,
+            highlight: true,
+            group: "APBDesa",
+          },
+          {
+            label: "Pemberdayaan Masyarakat Desa 2025",
+            value: report.apbdes_mempawah.pemberdayaan_2025_rp / 1_000_000_000,
+            display_value: `Rp${(report.apbdes_mempawah.pemberdayaan_2025_rp / 1_000_000_000).toFixed(2).replace(".", ",")} M`,
+            highlight: false,
+            group: "APBDesa",
+          },
+        ]
+      : []
+  );
+
+  const provLabels = $derived(report.kalbar_naker_upah_context.map((p) => p.year));
+  const provInformal = $derived(report.kalbar_naker_upah_context.map((p) => p.informal_pct));
+  const provUnder = $derived(
+    report.kalbar_naker_upah_context.map((p) => p.setengah_pengangguran_pct)
+  );
+
   function fmtRp(v: number): string {
     return `Rp${Math.round(v).toLocaleString("id-ID")}`;
   }
@@ -121,6 +183,33 @@
       items={podesBars}
       maxOverride={67}
     />
+
+    {#if provLabels.length > 0}
+      <WelfareLineChart
+        title="19. Konteks Provinsi: Informal & Setengah Pengangguran (2024–2026)"
+        subtitle={report.upah_kalbar_gender_2026
+          ? `BRS 5 Nov 2026: informal naik ke 58,19%; rata-rata upah Kalbar Rp3,05 jt (P Rp2,59 jt vs L Rp3,28 jt) di bawah Nas Rp3,42 jt.`
+          : "BRS Sakernas Kalbar Agustus 2026."}
+        scope="Konteks Provinsi (6100)"
+        source="BPS Prov. Kalbar — BRS No. 71/11/61 (5 Nov 2026) & BRS Ketenagakerjaan RI Ags 2026 Lampiran 8–9"
+        unit="%"
+        labels={provLabels}
+        series={[
+          { name: "Pekerja Informal Kalbar (%)", color: "var(--accent-clay)", values: provInformal },
+          { name: "Setengah Pengangguran Kalbar (%)", color: "var(--status-warn)", dashed: true, values: provUnder },
+        ]}
+      />
+    {/if}
+
+    {#if apbdesBars.length > 0}
+      <WelfareBarChart
+        title="20. Postur Keuangan Pemerintah Desa (APBDesa 2025 · 60 Desa)"
+        subtitle="Rilis perdana 26 Nov 2026: PADes baru Rp130,6 jt vs transfer Rp136,03 M; belanja pemberdayaan Rp18,41 M (RSE <= 2,01%)."
+        scope="60 Desa Kab. Mempawah"
+        source="BPS Prov. Kalbar — Statistik Keuangan Pemerintah Desa 2024 & 2025 Tabel 12 & Tabel 21 (26 Nov 2026)"
+        items={apbdesBars}
+      />
+    {/if}
   </div>
 
   {#if report.distribusi_2026.length > 0}

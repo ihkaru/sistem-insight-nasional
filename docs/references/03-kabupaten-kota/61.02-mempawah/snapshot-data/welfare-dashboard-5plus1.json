@@ -251,7 +251,18 @@
       "air_minum_sumur_terlindung_pct": 77.81,
       "air_minum_lainnya_pct": 3.4,
       "air_mandi_tak_terlindung_pct": 58.67,
-      "listrik_pln_pct": 99.89
+      "listrik_pln_pct": 99.89,
+      "tangki_septik_pct": 82.77,
+      "tinja_danau_laut_pct": 3.17
+    },
+    "gini_b40_kalbar_mar2026": {
+      "gini_total": 0.311,
+      "gini_perkotaan": 0.344,
+      "gini_perdesaan": 0.26,
+      "b40_pct": 21.77,
+      "b40_perkotaan_pct": 20.82,
+      "b40_perdesaan_pct": 23.58,
+      "p0_maret_2026_pct": 5.78
     }
   },
   "meter_3_job_quality": {
@@ -333,6 +344,35 @@
       "jam_sementara_0_pct": 0.86,
       "pekerja_penuh_orang": 101704,
       "pekerja_kurang_35_orang": 61310
+    },
+    "kalbar_prov_2024_2026_context": [
+      {
+        "year": "2024",
+        "formal_pct": 43.98,
+        "informal_pct": 56.02,
+        "setengah_pengangguran_pct": 8.25,
+        "upah_buruh_rp": 2904061
+      },
+      {
+        "year": "2025",
+        "formal_pct": 43.61,
+        "informal_pct": 56.39,
+        "setengah_pengangguran_pct": 8.39,
+        "upah_buruh_rp": 2972111
+      },
+      {
+        "year": "2026",
+        "formal_pct": 41.81,
+        "informal_pct": 58.19,
+        "setengah_pengangguran_pct": 7.95,
+        "upah_buruh_rp": 3054244
+      }
+    ],
+    "upah_kalbar_gender_2026": {
+      "laki_rp": 3276470,
+      "perempuan_rp": 2589240,
+      "total_rp": 3054244,
+      "nasional_rp": 3415988
     },
     "umk_2025_kalbar_benchmark": [
       {
@@ -588,6 +628,20 @@
       "sid_aktif_diperbarui_desa": 41,
       "sid_tidak_diperbarui_desa": 10,
       "sid_tidak_ada_desa": 9
+    },
+    "apbdes_mempawah_2024_2025": {
+      "pendapatan_realisasi_2024_rp": 135872650335,
+      "pendapatan_anggaran_2025_rp": 136966568421,
+      "belanja_realisasi_2024_rp": 130013804377,
+      "belanja_anggaran_2025_rp": 146760133531,
+      "dana_desa_2025_rp": 61543319999,
+      "add_2025_rp": 63317023936,
+      "pades_2025_rp": 130583202,
+      "penyelenggaraan_pemdes_2025_rp": 63664005922,
+      "pembangunan_desa_2025_rp": 41681415345,
+      "pemberdayaan_2025_rp": 18409939915,
+      "rse_pendapatan_2025_pct": 1.41,
+      "rse_belanja_2025_pct": 2.01
     },
     "indeks_desa_2025_mempawah": {
       "kab": "MEMPAWAH",
