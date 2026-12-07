@@ -6,8 +6,8 @@ use serde_json::{Value, json};
 use sin_core::{
     CalendarQuery, DeckReactionInput, DiversityFocus, EntityLinkInput, ExecutorFilter,
     GovernanceTier, QueryFilter, SinError, SourceFormat, TimelineQuery, TodoQuery,
-    analyze_data_diversity, load_calm_portal_report, load_welfare_dashboard_report, query_calendar,
-    query_timeline, query_todos,
+    analyze_data_diversity, load_calm_portal_report, load_policy_brief_report,
+    load_welfare_dashboard_report, query_calendar, query_timeline, query_todos,
 };
 
 use crate::http::middleware::SinAuthConfig;
@@ -213,6 +213,14 @@ pub async fn architecture(runtime: Inject<SinRuntime>) -> ApiResponse {
 /// GET /api/v1/welfare — Public Dashboard 5+1 Kesejahteraan Warga SSoT JSON
 pub async fn welfare(runtime: Inject<SinRuntime>) -> ApiResponse {
     match load_welfare_dashboard_report(&runtime.repo_root) {
+        Ok(report) => (StatusCode::OK, Json(json!(report))),
+        Err(err) => sin_error_response(err),
+    }
+}
+
+/// GET /api/v1/policy-brief — Public Decision-First Policy Prescriptions & 9-Slide Deck JSON
+pub async fn policy_brief(runtime: Inject<SinRuntime>) -> ApiResponse {
+    match load_policy_brief_report(&runtime.repo_root) {
         Ok(report) => (StatusCode::OK, Json(json!(report))),
         Err(err) => sin_error_response(err),
     }

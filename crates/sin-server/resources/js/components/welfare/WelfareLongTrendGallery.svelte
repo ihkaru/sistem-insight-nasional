@@ -4,9 +4,11 @@
 
   interface Props {
     report: WelfareDashboardReport;
+    topic?: string;
   }
 
-  let { report }: Props = $props();
+  let { report, topic = "semua" }: Props = $props();
+  const show = (t: string) => topic === "semua" || topic === t;
 
   const giniPoints = $derived(
     report.wallet_series.filter(
@@ -37,7 +39,7 @@
 
 <section class="welfare-gallery" aria-label="Galeri Seri Historis Panjang Lintas Tahun">
   <div class="welfare-gallery-grid">
-    {#if giniLabels.length > 0}
+    {#if show("dompet") && giniLabels.length > 0}
       <WelfareLineChart
         title="21. Evolusi Ketimpangan Pengeluaran: Rasio Gini (2011–2025)"
         subtitle="Seri 15 tahun: memuncak ke 0,351 (2016) lalu melandai ke 0,257 (2025); konteks Kalbar Mar 2026 tercatat 0,311."
@@ -51,7 +53,7 @@
       />
     {/if}
 
-    {#if nutritionLabels.length > 0}
+    {#if show("dompet") && nutritionLabels.length > 0}
       <WelfareLineChart
         title="22. Kecukupan Gizi: Konsumsi Kalori Harian (2009–2026)"
         subtitle="Seri 17 titik (2021 tdk tersedia): seluruh tahun berada di bawah AKG 2.100 kkal/kap/hr (2026: 1.912 kkal; B40: 1.619 kkal)."
@@ -66,7 +68,7 @@
       />
     {/if}
 
-    {#if umkHistLabels.length > 0}
+    {#if show("kerja") && umkHistLabels.length > 0}
       <WelfareLineChart
         title="23. Trajektori UMK Kab. Mempawah (2019–2026)"
         subtitle="Naik dari Rp2,23 jt (2019) menjadi Rp3,22 jt (2026, SK Gub 1355/NAKERTRAN/2025); UMP Kalbar 2027 tercatat Rp3,32 jt."
@@ -81,7 +83,7 @@
       />
     {/if}
 
-    {#if apbdesLabels.length > 0}
+    {#if show("desa_umkm") && apbdesLabels.length > 0}
       <WelfareLineChart
         title="24. Tren Keuangan Pemerintah Desa (APBDesa 2022–2025*)"
         subtitle="60 desa Mempawah: realisasi pendapatan naik Rp127,20 M (2022) ke Rp137,83 M (2024); 2025* angka anggaran (Rp146,76 M belanja)."

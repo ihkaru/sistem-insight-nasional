@@ -7,6 +7,7 @@
   import ListChecks from "lucide-svelte/icons/list-checks";
   import Presentation from "lucide-svelte/icons/presentation";
   import HeartPulse from "lucide-svelte/icons/heart-pulse";
+  import Compass from "lucide-svelte/icons/compass";
   import Layers from "lucide-svelte/icons/layers";
   import Home from "lucide-svelte/icons/home";
   import ScopeRibbon from "@/components/layout/ScopeRibbon.svelte";
@@ -64,6 +65,13 @@
       >
         <HeartPulse size={15} />
         <span>Kesejahteraan</span>
+      </Link>
+      <Link
+        href="/kebijakan"
+        class="btn btn-quiet btn-compact {activePath === '/kebijakan' ? 'is-active' : ''}"
+      >
+        <Compass size={15} />
+        <span>Kebijakan</span>
       </Link>
       <Link
         href={withRoleHref("/timeline", effectiveRole)}

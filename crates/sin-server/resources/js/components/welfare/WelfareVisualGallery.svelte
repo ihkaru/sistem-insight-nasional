@@ -5,9 +5,11 @@
 
   interface Props {
     report: WelfareDashboardReport;
+    topic?: string;
   }
 
-  let { report }: Props = $props();
+  let { report, topic = "semua" }: Props = $props();
+  const show = (t: string) => topic === "semua" || topic === t;
 
   const enclaveYears = $derived(report.enclave_series.map((p) => p.year));
   const qLabels = $derived(report.quarterly_series.map((q) => q.period));
@@ -79,6 +81,7 @@
 
 <section class="welfare-gallery" aria-label="Galeri Grafik Visual Kesejahteraan 5+1">
   <div class="welfare-gallery-grid">
+    {#if show("enklave")}
     <WelfareLineChart
       title="1. Divergensi Pertumbuhan PDRB vs Belanja Warga (PK-RT), 2011–2025"
       subtitle="Seri penuh 15 tahun: sejak 2024 jarak melebar ke +3,40 pp pada 2025 (+8,24% vs +4,84%)."
@@ -117,7 +120,9 @@
         { name: "Porsi PMTB", color: "var(--status-warn)", dashed: true, values: report.enclave_series.map((p) => p.pmtb_share_pct) },
       ]}
     />
+    {/if}
 
+    {#if show("dompet")}
     <WelfareLineChart
       title="4. Daya Beli Riil per Kapita (2010–2026)"
       subtitle="Pengeluaran riil per kapita disesuaikan 17 tahun (naik dari Rp6,61 jt pada 2010 menjadi Rp9,90 jt pada 2026)."
@@ -133,7 +138,9 @@
         },
       ]}
     />
+    {/if}
 
+    {#if show("lingkungan")}
     <WelfareLineChart
       title="5. Kemiskinan (P0) & Pengangguran Terbuka (TPT), 2009–2026"
       subtitle="Seri panjang 18 tahun: P0 turun ke 4,01% & TPT 4,30% (2016 TPT tdk diestimasi di tingkat kab/kota)."
@@ -159,7 +166,9 @@
         { name: "Indeks P2", color: "var(--status-warn)", dashed: true, values: report.poverty_series.map((p) => p.p2_index) },
       ]}
     />
+    {/if}
 
+    {#if show("kerja")}
     <WelfareBarChart
       title="7. Struktur Pekerja Formal vs Informal (Sakernas Agustus 2025)"
       subtitle="Warna terakota = Formal (42,61% / 70.170 org); warna teal = Informal (57,39% / 94.496 org)."
@@ -175,7 +184,9 @@
       source="Disnakertrans Prov. Kalbar (SK Gub 1355/NAKERTRAN/2025) — Penetapan UMK Kab/Kota 2026"
       items={umkTopBars}
     />
+    {/if}
 
+    {#if show("desa_umkm")}
     <WelfareBarChart
       title="9. Peringkat Desa Mandiri Indeks Desa 2025 se-Kalbar"
       subtitle="Mempawah #2 se-Kalbar (53/60 desa = 88,33% Mandiri, 5 Maju, 2 Berkembang, 0 Tertinggal)."
@@ -221,7 +232,9 @@
         { name: "Agen Laku Pandai", color: "var(--status-ok)", values: report.laku_pandai_series.map((p) => p.value) },
       ]}
     />
+    {/if}
 
+    {#if show("lingkungan")}
     <WelfareLineChart
       title="14. Rem Pengaman: IKLH (2019–2025) & Beras KSA (2018–2026)"
       subtitle="Seri 9 tahun: produksi beras turun dari 40,3 rb ton (2018) ke 22,6 rb ton (2026); IKLH 2019–2025 (50,1 -> 67,3)."
@@ -234,5 +247,6 @@
         { name: "Beras (ribu ton)", color: "var(--accent-clay)", dashed: true, values: report.guardrail_series.map((g) => g.beras_ribu_ton) },
       ]}
     />
+    {/if}
   </div>
 </section>

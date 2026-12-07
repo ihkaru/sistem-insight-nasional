@@ -7,10 +7,11 @@ use laravel::prelude::*;
 use laravel::view::Html;
 use serde::Serialize;
 use sin_core::{
-    CalendarQuery, CalmPortalReport, ExecutorFilter, ExecutorKind, PortalRoleMeta,
-    TimelineItem, TimelineQuery, TodoQuery, WelfareDashboardReport, load_calm_portal_report,
-    load_welfare_dashboard_report, normalize_role_id, portal_roles_catalog, query_calendar,
-    query_timeline, query_todos, resolve_calm_diagram_svg, role_display_label,
+    CalendarQuery, CalmPortalReport, ExecutorFilter, ExecutorKind, PolicyBriefReport,
+    PortalRoleMeta, TimelineItem, TimelineQuery, TodoQuery, WelfareDashboardReport,
+    load_calm_portal_report, load_policy_brief_report, load_welfare_dashboard_report,
+    normalize_role_id, portal_roles_catalog, query_calendar, query_timeline, query_todos,
+    resolve_calm_diagram_svg, role_display_label,
 };
 
 use crate::services::SinRuntime;
@@ -603,6 +604,27 @@ pub async fn welfare(runtime: Inject<SinRuntime>) -> Response {
     match load_welfare_dashboard_report(&runtime.repo_root) {
         Ok(report) => inertia::render("Welfare", WelfareProps { report }).into_response(),
         Err(_) => not_found_page("kesejahteraan"),
+    }
+}
+
+#[derive(Serialize)]
+struct PolicyBriefProps {
+    brief: PolicyBriefReport,
+}
+
+/// GET /kebijakan — Decision-First Policy Brief & 5 Preskripsi Kebijakan Kesejahteraan
+pub async fn policy_brief(runtime: Inject<SinRuntime>) -> Response {
+    match load_policy_brief_report(&runtime.repo_root) {
+        Ok(brief) => inertia::render("PolicyBrief", PolicyBriefProps { brief }).into_response(),
+        Err(_) => not_found_page("kebijakan"),
+    }
+}
+
+/// GET /kebijakan/paparan — Mode Paparan 15 Menit (9 Slide Swiss Editorial Live)
+pub async fn policy_deck(runtime: Inject<SinRuntime>) -> Response {
+    match load_policy_brief_report(&runtime.repo_root) {
+        Ok(brief) => inertia::render("PolicyDeck", PolicyBriefProps { brief }).into_response(),
+        Err(_) => not_found_page("kebijakan-paparan"),
     }
 }
 

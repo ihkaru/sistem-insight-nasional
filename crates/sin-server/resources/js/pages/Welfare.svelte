@@ -1,9 +1,13 @@
 <script lang="ts">
+  import { onMount } from "svelte";
   import { Link } from "@inertiajs/svelte";
   import AlertTriangle from "lucide-svelte/icons/alert-triangle";
+  import ArrowRight from "lucide-svelte/icons/arrow-right";
   import BarChart3 from "lucide-svelte/icons/bar-chart-3";
+  import Compass from "lucide-svelte/icons/compass";
   import HeartPulse from "lucide-svelte/icons/heart-pulse";
   import Database from "lucide-svelte/icons/database";
+  import Presentation from "lucide-svelte/icons/presentation";
   import AppShell from "@/components/layout/AppShell.svelte";
   import Badge from "@/components/ui/Badge.svelte";
   import WelfareVisualGallery from "@/components/welfare/WelfareVisualGallery.svelte";
@@ -19,7 +23,30 @@
   }
 
   let { report }: Props = $props();
-  let activeTab = $state<"all" | "charts" | "meters" | "alert">("all");
+  let activeTab = $state<"summary" | "charts" | "alert" | "all">("summary");
+  let chartTopic = $state<"semua" | "enklave" | "dompet" | "kerja" | "desa_umkm" | "lingkungan">("semua");
+
+  const topicFilters: { id: typeof chartTopic; label: string }[] = [
+    { id: "semua", label: "Semua 24 Grafik" },
+    { id: "enklave", label: "Enklave & PDRB (3)" },
+    { id: "dompet", label: "Dompet, Pangan, & Gizi (5)" },
+    { id: "kerja", label: "Kerja & Upah (5)" },
+    { id: "desa_umkm", label: "Desa, UMKM, & APBDesa (8)" },
+    { id: "lingkungan", label: "Kemiskinan & Lingkungan (3)" },
+  ];
+
+  onMount(() => {
+    const params = new URLSearchParams(window.location.search);
+    const t = params.get("tampilan");
+    const tp = params.get("topik");
+    if (t === "grafik" || t === "charts") activeTab = "charts";
+    else if (t === "lengkap" || t === "all") activeTab = "all";
+    else if (t === "waspada" || t === "alert") activeTab = "alert";
+    if (tp && topicFilters.some((f) => f.id === tp)) {
+      chartTopic = tp as typeof chartTopic;
+      if (!t) activeTab = "charts";
+    }
+  });
 
   const visibleMeters = $derived(
     activeTab === "alert" ? report.meters.filter((m) => m.status === "alert") : report.meters
@@ -47,22 +74,43 @@
       </div>
 
       <div class="calm-tabs" role="tablist" aria-label="Pilih Tampilan Dashboard 5+1">
-        <button type="button" class="calm-tab" class:is-active={activeTab === "all"} onclick={() => (activeTab = "all")}>
-          <span>Tampilan Lengkap</span>
+        <button type="button" class="calm-tab" class:is-active={activeTab === "summary"} onclick={() => (activeTab = "summary")}>
+          <span>Ringkasan 6 Meteran</span>
         </button>
         <button type="button" class="calm-tab" class:is-active={activeTab === "charts"} onclick={() => (activeTab = "charts")}>
           <BarChart3 size={14} />
-          <span>Fokus 24 Grafik</span>
-        </button>
-        <button type="button" class="calm-tab" class:is-active={activeTab === "meters"} onclick={() => (activeTab = "meters")}>
-          <span>6 Kartu Meteran (5+1)</span>
+          <span>Eksplorasi 24 Grafik</span>
         </button>
         <button type="button" class="calm-tab" class:is-active={activeTab === "alert"} onclick={() => (activeTab = "alert")}>
           <AlertTriangle size={14} />
           <span>Sinyal Waspada</span>
         </button>
-        <Link href="/peta-situs" class="calm-tab">
-          <span>Peta Situs Nasional</span>
+        <button type="button" class="calm-tab" class:is-active={activeTab === "all"} onclick={() => (activeTab = "all")}>
+          <span>Semua Sekaligus</span>
+        </button>
+        <Link href="/kebijakan" class="calm-tab">
+          <Compass size={14} />
+          <span>5 Resep Kebijakan</span>
+        </Link>
+      </div>
+    </section>
+
+    <section class="policy-bridge-banner" aria-label="Jembatan ke Ringkasan Kebijakan">
+      <div>
+        <strong>Terlalu banyak angka untuk rapat? Mulai dari keputusan, bukan dari 24 grafik.</strong>
+        <p style="margin: 0.2rem 0 0; font-size: 0.88rem; color: var(--ink-secondary)">
+          Kami sudah menyaring 35 seri data ini menjadi 5 resep kebijakan berbahasa warga — lengkap dengan penanggung jawab OPD, langkah cepat 90 hari, dan mode paparan 15 menit.
+        </p>
+      </div>
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; flex-shrink: 0">
+        <Link href="/kebijakan" class="btn btn-primary btn-compact">
+          <Compass size={14} />
+          <span>Buka 5 Resep Kebijakan</span>
+          <ArrowRight size={14} />
+        </Link>
+        <Link href="/kebijakan/paparan" class="btn btn-quiet btn-compact">
+          <Presentation size={14} />
+          <span>Paparan 15 Menit</span>
         </Link>
       </div>
     </section>
@@ -83,13 +131,30 @@
       </div>
     </section>
 
-    {#if activeTab === "all" || activeTab === "charts"}
-      <WelfareVisualGallery {report} />
-      <WelfareMicroPubGallery {report} />
-      <WelfareLongTrendGallery {report} />
+    {#if activeTab === "summary" || activeTab === "alert"}
+      <WelfareMeterGrid meters={visibleMeters} />
     {/if}
 
-    {#if activeTab === "all" || activeTab === "meters" || activeTab === "alert"}
+    {#if activeTab === "all" || activeTab === "charts"}
+      <div class="welfare-topic-bar" role="group" aria-label="Saring grafik menurut topik">
+        <span class="welfare-topic-label">Saring 24 Grafik per Topik:</span>
+        {#each topicFilters as f (f.id)}
+          <button
+            type="button"
+            class="calm-tab"
+            class:is-active={chartTopic === f.id}
+            onclick={() => (chartTopic = f.id)}
+          >
+            <span>{f.label}</span>
+          </button>
+        {/each}
+      </div>
+      <WelfareVisualGallery {report} topic={chartTopic} />
+      <WelfareMicroPubGallery {report} topic={chartTopic} />
+      <WelfareLongTrendGallery {report} topic={chartTopic} />
+    {/if}
+
+    {#if activeTab === "all"}
       <WelfareMeterGrid meters={visibleMeters} />
     {/if}
 

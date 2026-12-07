@@ -22,6 +22,8 @@
         <li><Link href="/peta-situs">Peta Situs &amp; Hierarki 4 Tingkat</Link></li>
         <li><Link href="/?peran=semua">Beranda Lokus Mempawah</Link></li>
         <li><Link href="/kesejahteraan">Dashboard 5+1 Kesejahteraan</Link></li>
+        <li><Link href="/kebijakan">Aksi &amp; Kebijakan (5 Resep Prioritas)</Link></li>
+        <li><Link href="/kebijakan/paparan">Paparan Kebijakan 15 Menit (9 Slide)</Link></li>
         <li><a href="/deck/indikator-strategis">Paparan Indikator Strategis (14 Slide)</a></li>
       </ul>
     </div>
@@ -40,6 +42,7 @@
       <ul>
         <li><Link href="/arsitektur">Arsitektur FINOS CALM (L1/L2)</Link></li>
         <li><a href="/api/v1/welfare">JSON API Kesejahteraan 5+1</a></li>
+        <li><a href="/api/v1/policy-brief">JSON API Resep Kebijakan &amp; 9 Slide</a></li>
         <li><a href="/api/v1/architecture">JSON API Arsitektur CALM</a></li>
         <li><a href="/api/v1/taxonomy">JSON API Taksonomi Portal</a></li>
       </ul>

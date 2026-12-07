@@ -14,6 +14,7 @@ pub mod ingest;
 pub mod ingest_guard;
 pub mod kalbar_ckan;
 pub mod models;
+pub mod policy_brief;
 pub mod roadmap;
 pub mod store;
 pub mod sync;
@@ -102,6 +103,11 @@ pub use catalog::{
     EditorialCatalogDocument, EditorialCatalogEntryDoc, FlagshipPortalLink,
     HomeRoleChartConfig, linked_insights_from_catalog, load_editorial_catalog,
     related_portal_link_from_catalog,
+};
+pub use policy_brief::{
+    EvidenceChartLink, ExecutiveBluf, HumanSignalCard, PlainGlossaryItem, PolicyBriefReport,
+    PolicyDeckSlide, PolicyPrescription, PolicyRoleFilter, TheoryOfChangeChain,
+    load_policy_brief_report,
 };
 pub use roadmap::{
     EnrichedTodoItem, ExecutorFilter, ExecutorKind, RoadmapDocument, RoadmapItem, TodoQuery,

@@ -7,9 +7,11 @@
 
   interface Props {
     report: WelfareDashboardReport;
+    topic?: string;
   }
 
-  let { report }: Props = $props();
+  let { report, topic = "semua" }: Props = $props();
+  const show = (t: string) => topic === "semua" || topic === t;
 
   const engelPoints = $derived(
     report.wallet_series.filter((p): p is typeof p & { engel_share_pct: number } => p.engel_share_pct !== null)
@@ -143,6 +145,7 @@
 
 <section class="welfare-gallery" aria-label="Temuan Baru Publikasi Resmi BPS 2024–2026">
   <div class="welfare-gallery-grid">
+    {#if show("dompet")}
     <WelfareLineChart
       title="15. Porsi Pengeluaran Pangan (Engel's Share 2017–2026)"
       subtitle="Seri 10 tahun: melonjak lagi ke 59,55% pada 2026 setelah sempat turun ke 54,04% (2021)."
@@ -162,7 +165,9 @@
       source="BPS Kab. Mempawah — Statistik Kesra 2026 Tabel 7.1, 7.2, 7.3 & Lampiran 32–34 (RSE < 3%)"
       items={distBars}
     />
+    {/if}
 
+    {#if show("kerja")}
     <WelfareLineChart
       title="17. Dinamika Pekerja Formal vs Informal Mempawah (Sakernas 2010–2025)"
       subtitle={report.jam_kerja_2024
@@ -177,7 +182,9 @@
         { name: "Pekerja Formal (%)", color: "var(--brand-teal)", values: sakFormalVals },
       ]}
     />
+    {/if}
 
+    {#if show("desa_umkm")}
     <WelfareBarChart
       title="18. Disparitas Infrastruktur & Keuangan Desa (Podes 2025)"
       subtitle="4/6 desa di Sadaniang masih blankspot internet & 3/6 jalan diperkeras non-aspal; 60/67 desa/kel tanpa bank fisik."
@@ -186,8 +193,9 @@
       items={podesBars}
       maxOverride={67}
     />
+    {/if}
 
-    {#if provLabels.length > 0}
+    {#if show("kerja") && provLabels.length > 0}
       <WelfareLineChart
         title="19. Konteks Provinsi: Informal (2011–2026) & Setengah Pengangguran (2019–2026)"
         subtitle={report.upah_kalbar_gender_2026
@@ -204,7 +212,7 @@
       />
     {/if}
 
-    {#if apbdesBars.length > 0}
+    {#if show("desa_umkm") && apbdesBars.length > 0}
       <WelfareBarChart
         title="20. Postur Keuangan Pemerintah Desa (APBDesa 2025 · 60 Desa)"
         subtitle="Rilis perdana 26 Nov 2026: PADes baru Rp130,6 jt vs transfer Rp136,03 M; belanja pemberdayaan Rp18,41 M (RSE <= 2,01%)."
@@ -215,7 +223,7 @@
     {/if}
   </div>
 
-  {#if report.distribusi_2026.length > 0}
+  {#if show("dompet") && report.distribusi_2026.length > 0}
     <div style="margin-top: 1rem">
       <DataTableFigure
         title="Rincian Pengeluaran, Gizi (Kalori & Protein), & Uji RSE Susenas Maret 2026"

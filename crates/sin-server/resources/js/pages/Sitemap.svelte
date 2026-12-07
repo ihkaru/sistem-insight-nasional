@@ -103,6 +103,8 @@
         <ul class="sitemap-list">
           <li><Link href="/"><strong>/</strong> — Beranda Portal Berbasis Peran ({total_articles} bahan terkurasi)</Link></li>
           <li><Link href="/kesejahteraan"><strong>/kesejahteraan</strong> — Dashboard 5+1 Kesejahteraan Warga &amp; 24 Grafik Visual</Link></li>
+          <li><Link href="/kebijakan"><strong>/kebijakan</strong> — 5 Resep Kebijakan Kesejahteraan (Bahasa Warga, PDIA, &amp; Filter Peran)</Link></li>
+          <li><Link href="/kebijakan/paparan"><strong>/kebijakan/paparan</strong> — Paparan Keputusan 15 Menit (9 Slide Swiss Editorial Live)</Link></li>
           <li><a href="/deck/indikator-strategis"><strong>/deck/indikator-strategis</strong> — Paparan Eksekutif 14 Slide Siap Proyektor</a></li>
           <li><Link href="/peta-situs"><strong>/peta-situs</strong> — Peta Situs &amp; Hierarki Cakupan Nasional → Daerah</Link></li>
         </ul>
@@ -122,6 +124,7 @@
         <h2 style="margin: 0 0 0.55rem; font-size: 1.05rem">C. Antarmuka JSON Terbuka (Agent-Ready API)</h2>
         <ul class="sitemap-list">
           <li><a href="/api/v1/welfare"><strong>GET /api/v1/welfare</strong> — Data terstruktur Dashboard 5+1 &amp; 24 seri grafik</a></li>
+          <li><a href="/api/v1/policy-brief"><strong>GET /api/v1/policy-brief</strong> — 5 resep kebijakan terstruktur &amp; 9 slide paparan</a></li>
           <li><a href="/api/v1/architecture"><strong>GET /api/v1/architecture</strong> — Katalog model, alur, kontrol, &amp; SVG CALM</a></li>
           <li><a href="/api/v1/calendar"><strong>GET /api/v1/calendar</strong> — Kalender tenggat SSoT lintas peran</a></li>
           <li><a href="/api/v1/timeline"><strong>GET /api/v1/timeline</strong> — Gabungan jadwal kalender &amp; fase roadmap</a></li>
