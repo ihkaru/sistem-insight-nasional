@@ -10,6 +10,8 @@
   import HeartPulse from "lucide-svelte/icons/heart-pulse";
   import Layers from "lucide-svelte/icons/layers";
   import Home from "lucide-svelte/icons/home";
+  import ScopeRibbon from "@/components/layout/ScopeRibbon.svelte";
+  import SiteFooter from "@/components/layout/SiteFooter.svelte";
   import { loadSavedRole, toggleColorTheme, withRoleHref } from "@/lib/roles";
 
   interface Props {
@@ -21,7 +23,7 @@
   }
 
   let {
-    title = "Sistem Insight Nasional · Kabupaten Mempawah",
+    title = "Sistem Insight Nasional · Lokus Kab. Mempawah",
     activePath = "/",
     activeRole = "",
     wide = false,
@@ -49,7 +51,7 @@
   <div class="masthead-inner" class:is-wide={wide}>
     <Link href="/" class="brand">
       <span class="brand-title">Sistem Insight Nasional</span>
-      <span class="brand-sub">Mempawah · 6104</span>
+      <span class="brand-sub">Platform Nasional · Lokus Aktif: Mempawah</span>
     </Link>
 
     <nav class="masthead-actions" aria-label="Navigasi Utama">
@@ -58,18 +60,18 @@
         <span>Beranda</span>
       </Link>
       <Link
+        href="/kesejahteraan"
+        class="btn btn-quiet btn-compact {activePath === '/kesejahteraan' ? 'is-active' : ''}"
+      >
+        <HeartPulse size={15} />
+        <span>Kesejahteraan</span>
+      </Link>
+      <Link
         href={withRoleHref("/timeline", effectiveRole)}
         class="btn btn-quiet btn-compact {activePath === '/timeline' ? 'is-active' : ''}"
       >
         <GanttChartSquare size={15} />
         <span>Timeline</span>
-      </Link>
-      <Link
-        href="/kesejahteraan"
-        class="btn btn-quiet btn-compact {activePath === '/kesejahteraan' ? 'is-active' : ''}"
-      >
-        <HeartPulse size={15} />
-        <span>Kesejahteraan 5+1</span>
       </Link>
       <Link
         href={withRoleHref("/kalender", effectiveRole)}
@@ -80,7 +82,7 @@
       </Link>
       <a href="/deck/indikator-strategis" class="btn btn-quiet btn-compact">
         <Presentation size={15} />
-        <span>Paparan 14 Slide</span>
+        <span>Paparan</span>
       </a>
       <Link
         href={withRoleHref("/peta-jalan", effectiveRole)}
@@ -108,21 +110,8 @@
   </div>
 </header>
 
+<ScopeRibbon {activePath} {wide} />
+
 {@render children()}
 
-<footer class="site-footer">
-  <div class="site-footer-inner">
-    <div>
-      <strong>Portal Insight Kebijakan Kabupaten Mempawah</strong><br />
-      Seluruh sajian publik hanya menampilkan data agregat tanpa identitas individu (UU 16/1997 &amp; UU 27/2022 PDP) dan membedakan fakta tren dari hipotesis kebijakan.
-    </div>
-    <div>
-      <Link href="/?peran=semua">Gambaran Besar</Link> ·
-      <Link href="/kesejahteraan">Kesejahteraan 5+1</Link> ·
-      <Link href="/timeline">Timeline Jira</Link> ·
-      <Link href="/kalender">Kalender</Link> ·
-      <Link href="/peta-jalan">Peta Jalan</Link> ·
-      <Link href="/arsitektur">Arsitektur CALM</Link>
-    </div>
-  </div>
-</footer>
+<SiteFooter />

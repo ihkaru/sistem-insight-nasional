@@ -38,6 +38,40 @@ export interface EnclaveYearPoint {
   poverty_p0_pct: number;
 }
 
+export interface QuarterlyEnclavePoint {
+  period: string;
+  pdrb_yoy_pct: number;
+  pkrt_yoy_pct: number;
+  pmtb_yoy_pct: number;
+  pkrt_share_pct: number;
+  pmtb_share_pct: number;
+  divergence_pp: number;
+}
+
+export interface WalletYearPoint {
+  year: string;
+  real_exp_ribu: number;
+  engel_share_pct: number | null;
+  gini_ratio: number | null;
+}
+
+export interface PovertyYearPoint {
+  year: string;
+  p0_pct: number;
+  p1_index: number;
+  p2_index: number;
+  tpt_pct: number;
+  gk_ribu_rp: number;
+}
+
+export interface NamedMetricBar {
+  label: string;
+  value: number;
+  display_value: string;
+  highlight: boolean;
+  group: string;
+}
+
 export interface KecamatanIdmPoint {
   kecamatan: string;
   desa_count: number;
@@ -46,11 +80,43 @@ export interface KecamatanIdmPoint {
   max_idm: number;
 }
 
+export interface IndeksDesaKalbarRow {
+  kab: string;
+  total_desa: number;
+  mandiri: number;
+  maju: number;
+  berkembang: number;
+  tertinggal: number;
+  sangat_tertinggal: number;
+  mandiri_pct: number;
+}
+
 export interface PbjtCompareRow {
   label: string;
   value_2024_rp: number;
   value_2025_rp: number;
   yoy_pct: number;
+}
+
+export interface SimpleYearPoint {
+  year: string;
+  value: number;
+}
+
+export interface FinancingSummary {
+  kur_2023_miliar_rp: number;
+  kur_2023_debitur: number;
+  kur_2024_debitur: number;
+  kur_2025_debitur: number;
+  umi_2024_debitur: number;
+  umi_2025_debitur: number;
+  kum_peduli_2025_debitur: number;
+}
+
+export interface GuardrailYearPoint {
+  year: string;
+  iklh_poin: number | null;
+  beras_ribu_ton: number;
 }
 
 export interface WelfareMethodTrap {
@@ -79,8 +145,18 @@ export interface WelfareDashboardReport {
   gap_count: number;
   meters: WelfareMeterCard[];
   enclave_series: EnclaveYearPoint[];
+  quarterly_2026: QuarterlyEnclavePoint[];
+  wallet_series: WalletYearPoint[];
+  poverty_series: PovertyYearPoint[];
+  employment_breakdown: NamedMetricBar[];
+  umk_benchmark: NamedMetricBar[];
   village_disparity: KecamatanIdmPoint[];
+  indeks_desa_2025_kalbar: IndeksDesaKalbarRow[];
   pbjt_comparison: PbjtCompareRow[];
+  umkm_sectors: NamedMetricBar[];
+  laku_pandai_series: SimpleYearPoint[];
+  financing_summary: FinancingSummary;
+  guardrail_series: GuardrailYearPoint[];
   traps: WelfareMethodTrap[];
   roadmap_gaps: WelfareRoadmapGap[];
 }

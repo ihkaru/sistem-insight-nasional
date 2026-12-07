@@ -2768,10 +2768,11 @@ pub async fn sync_bps_with_options(
                 continue;
             }
 
-            // Fast skip when catalog `last_update` is already known & unchanged
+            // Fast skip when catalog `last_update` is already known & unchanged (only if >0 rows exist)
             if !force
                 && let Some(wm) = &existing_wm
                 && matches!(wm.check_status.as_str(), "updated" | "unchanged")
+                && wm.records_count > 0
                 && cat_last_update.is_some()
                 && wm.upstream_last_modified == cat_last_update
             {

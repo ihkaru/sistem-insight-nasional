@@ -7,6 +7,7 @@ pub fn routes(route: &mut Router) {
     route.get("/kalender", web::kalender);
     route.get("/timeline", web::timeline);
     route.get("/kesejahteraan", web::welfare);
+    route.get("/peta-situs", web::sitemap);
     route.get("/peta-jalan", web::peta_jalan);
     route.get("/arsitektur", web::architecture);
     route.get("/arsitektur/diagram/{model}", web::architecture_diagram);

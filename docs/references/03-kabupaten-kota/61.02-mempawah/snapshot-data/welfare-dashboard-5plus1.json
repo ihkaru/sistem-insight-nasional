@@ -126,7 +126,36 @@
       }
     ],
     "divergence_pp_2025": 3.4,
-    "pkrt_share_drop_2022_to_2025_pp": -4.46
+    "pkrt_share_drop_2022_to_2025_pp": -4.46,
+    "quarterly_2026_expenditure": [
+      {
+        "period": "2026 Q1",
+        "pdrb_yoy_pct": 8.25,
+        "pkrt_yoy_pct": 5.84,
+        "pmtb_yoy_pct": -29.91,
+        "pkrt_share_pct": 55.14,
+        "pmtb_share_pct": 16.27,
+        "divergence_pp": 2.41
+      },
+      {
+        "period": "2026 Q2",
+        "pdrb_yoy_pct": 8.16,
+        "pkrt_yoy_pct": 3.86,
+        "pmtb_yoy_pct": 9.68,
+        "pkrt_share_pct": 54,
+        "pmtb_share_pct": 24.86,
+        "divergence_pp": 4.3
+      },
+      {
+        "period": "2026 Q3",
+        "pdrb_yoy_pct": 7.67,
+        "pkrt_yoy_pct": 4.65,
+        "pmtb_yoy_pct": -42.19,
+        "pkrt_share_pct": 52.74,
+        "pmtb_share_pct": 16.75,
+        "divergence_pp": 3.02
+      }
+    ]
   },
   "meter_2_household_wallet": {
     "pengeluaran_riil_ribu_rp_tahun": {
@@ -200,7 +229,74 @@
         "pekerja_bebas_non_pertanian": 8699,
         "pekerja_bebas_pertanian": 6696
       }
-    }
+    },
+    "umk_2025_kalbar_benchmark": [
+      {
+        "area": "Kabupaten Ketapang",
+        "umk_rp": 3396267
+      },
+      {
+        "area": "Kabupaten Kayong Utara",
+        "umk_rp": 3220756
+      },
+      {
+        "area": "Kota Singkawang",
+        "umk_rp": 3074566
+      },
+      {
+        "area": "Kabupaten Bengkayang",
+        "umk_rp": 3062260
+      },
+      {
+        "area": "Kabupaten Landak",
+        "umk_rp": 3054906
+      },
+      {
+        "area": "Kabupaten Sintang",
+        "umk_rp": 3039805
+      },
+      {
+        "area": "Kota Pontianak",
+        "umk_rp": 3034820
+      },
+      {
+        "area": "RATA-RATA UMP dan UMK",
+        "umk_rp": 3017409
+      },
+      {
+        "area": "Kabupaten Sambas",
+        "umk_rp": 3015520
+      },
+      {
+        "area": "Kabupaten Sanggau",
+        "umk_rp": 2970885
+      },
+      {
+        "area": "Kabupaten Melawi",
+        "umk_rp": 2953711
+      },
+      {
+        "area": "Kabupaten Kapuas Hulu",
+        "umk_rp": 2924501
+      },
+      {
+        "area": "Kabupaten Sekadau",
+        "umk_rp": 2878286
+      },
+      {
+        "area": "Provinsi Kalimantan Barat",
+        "umk_rp": 2878286
+      },
+      {
+        "area": "Kabupaten Kubu Raya",
+        "umk_rp": 2878286
+      },
+      {
+        "area": "Kabupaten Mempawah",
+        "umk_rp": 2878286
+      }
+    ],
+    "jamsos_pekerja_rentan_2025_prov": 27
   },
   "meter_4_bottom_mobility": {
     "p0_miskin_pct": {
@@ -362,6 +458,199 @@
       "sls_total": 1333,
       "kk_total": 73640,
       "usaha_total": 40363
+    },
+    "indeks_desa_2025_mempawah": {
+      "kab": "MEMPAWAH",
+      "total_desa": 60,
+      "mandiri": 53,
+      "maju": 5,
+      "berkembang": 2,
+      "tertinggal": 0,
+      "sangat_tertinggal": 0,
+      "mandiri_pct": 88.33
+    },
+    "indeks_desa_2025_kalbar_rank": [
+      {
+        "kab": "SAMBAS",
+        "total_desa": 195,
+        "mandiri": 190,
+        "maju": 5,
+        "berkembang": 0,
+        "tertinggal": 0,
+        "sangat_tertinggal": 0,
+        "mandiri_pct": 97.44
+      },
+      {
+        "kab": "MEMPAWAH",
+        "total_desa": 60,
+        "mandiri": 53,
+        "maju": 5,
+        "berkembang": 2,
+        "tertinggal": 0,
+        "sangat_tertinggal": 0,
+        "mandiri_pct": 88.33
+      },
+      {
+        "kab": "KAYONG UTARA",
+        "total_desa": 43,
+        "mandiri": 35,
+        "maju": 8,
+        "berkembang": 0,
+        "tertinggal": 0,
+        "sangat_tertinggal": 0,
+        "mandiri_pct": 81.4
+      },
+      {
+        "kab": "SEKADAU",
+        "total_desa": 94,
+        "mandiri": 68,
+        "maju": 13,
+        "berkembang": 13,
+        "tertinggal": 0,
+        "sangat_tertinggal": 0,
+        "mandiri_pct": 72.34
+      },
+      {
+        "kab": "KUBU RAYA",
+        "total_desa": 123,
+        "mandiri": 85,
+        "maju": 25,
+        "berkembang": 13,
+        "tertinggal": 0,
+        "sangat_tertinggal": 0,
+        "mandiri_pct": 69.11
+      },
+      {
+        "kab": "BENGKAYANG",
+        "total_desa": 122,
+        "mandiri": 63,
+        "maju": 31,
+        "berkembang": 28,
+        "tertinggal": 0,
+        "sangat_tertinggal": 0,
+        "mandiri_pct": 51.64
+      },
+      {
+        "kab": "KETAPANG",
+        "total_desa": 253,
+        "mandiri": 128,
+        "maju": 60,
+        "berkembang": 65,
+        "tertinggal": 0,
+        "sangat_tertinggal": 0,
+        "mandiri_pct": 50.59
+      },
+      {
+        "kab": "KAPUAS HULU",
+        "total_desa": 278,
+        "mandiri": 110,
+        "maju": 112,
+        "berkembang": 56,
+        "tertinggal": 0,
+        "sangat_tertinggal": 0,
+        "mandiri_pct": 39.57
+      },
+      {
+        "kab": "SINTANG",
+        "total_desa": 390,
+        "mandiri": 148,
+        "maju": 106,
+        "berkembang": 136,
+        "tertinggal": 0,
+        "sangat_tertinggal": 0,
+        "mandiri_pct": 37.95
+      },
+      {
+        "kab": "LANDAK",
+        "total_desa": 156,
+        "mandiri": 59,
+        "maju": 42,
+        "berkembang": 55,
+        "tertinggal": 0,
+        "sangat_tertinggal": 0,
+        "mandiri_pct": 37.82
+      },
+      {
+        "kab": "MELAWI",
+        "total_desa": 169,
+        "mandiri": 62,
+        "maju": 44,
+        "berkembang": 63,
+        "tertinggal": 0,
+        "sangat_tertinggal": 0,
+        "mandiri_pct": 36.69
+      },
+      {
+        "kab": "SANGGAU",
+        "total_desa": 163,
+        "mandiri": 44,
+        "maju": 78,
+        "berkembang": 41,
+        "tertinggal": 0,
+        "sangat_tertinggal": 0,
+        "mandiri_pct": 26.99
+      }
+    ],
+    "pembiayaan_kur_umi_mempawah": {
+      "kur_2023_nominal_rp": 263577313000,
+      "kur_2023_debitur": 4273,
+      "debitur_by_year": [
+        {
+          "year": "2024",
+          "debitur_kur": 3396,
+          "debitur_umi": 2700,
+          "debitur_kum_peduli": 42
+        },
+        {
+          "year": "2025",
+          "debitur_kur": 3438,
+          "debitur_umi": 3554,
+          "debitur_kum_peduli": 46
+        }
+      ],
+      "agen_laku_pandai_by_year": {
+        "2022": 1981,
+        "2023": 2282,
+        "2024": 2678,
+        "2025": 2853
+      }
+    },
+    "umkm_sidt_kbli_2020_mempawah": {
+      "total_units": 14478,
+      "top_sectors": [
+        {
+          "sector": "Perdagangan Besar Dan Eceran; Reparasi Dan Perawatan Mobil Dan Sepeda Motor",
+          "units": 6932
+        },
+        {
+          "sector": "Penyediaan Akomodasi Dan Penyediaan Makan Minum",
+          "units": 3172
+        },
+        {
+          "sector": "Industri Pengolahan",
+          "units": 2634
+        },
+        {
+          "sector": "Aktivitas Jasa Lainnya",
+          "units": 605
+        },
+        {
+          "sector": "Pendidikan",
+          "units": 240
+        },
+        {
+          "sector": "Pengangkutan Dan Pergudangan",
+          "units": 195
+        },
+        {
+          "sector": "Aktivitas Penyewaan Dan Sewa Guna Usaha Tanpa Hak Opsi, Ketenagakerjaan, Agen Perjalanan Dan Penunjang Usaha Lainnya",
+          "units": 178
+        },
+        {
+          "sector": "Informasi Dan Komunikasi",
+          "units": 148
+        }
+      ]
     }
   },
   "meter_6_guardrail": {

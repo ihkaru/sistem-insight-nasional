@@ -668,6 +668,60 @@ pub async fn welfare(runtime: Inject<SinRuntime>) -> Response {
     }
 }
 
+#[derive(Serialize)]
+struct SitemapProps {
+    total_articles: usize,
+    total_events: usize,
+    roadmap_done: usize,
+    roadmap_total: usize,
+    calm_models: usize,
+    welfare_series_count: usize,
+    welfare_gaps_count: usize,
+}
+
+/// GET /peta-situs — National-to-Local Sitemap & Regional Coverage Architecture
+pub async fn sitemap(runtime: Inject<SinRuntime>) -> Response {
+    let counts = fetch_feedback_counts(&runtime).await;
+    let total_articles = build_catalog_cards(&runtime.repo_root, &counts).len();
+    let total_events = query_calendar(&runtime.repo_root, &CalendarQuery::default())
+        .map(|r| r.events.len())
+        .unwrap_or(0);
+    let (roadmap_done, roadmap_total) = query_todos(
+        &runtime.repo_root,
+        &TodoQuery {
+            include_done: true,
+            include_deferred: true,
+            ..TodoQuery::default()
+        },
+    )
+    .map(|r| {
+        let done = r.items.iter().filter(|i| i.item.status == "done").count();
+        (done, r.items.len())
+    })
+    .unwrap_or((0, 0));
+    let calm_models = load_calm_portal_report(&runtime.repo_root)
+        .map(|r| r.total_models)
+        .unwrap_or(0);
+    let (welfare_series_count, welfare_gaps_count) =
+        load_welfare_dashboard_report(&runtime.repo_root)
+            .map(|r| (r.available_count, r.gap_count))
+            .unwrap_or((0, 0));
+
+    inertia::render(
+        "Sitemap",
+        SitemapProps {
+            total_articles,
+            total_events,
+            roadmap_done,
+            roadmap_total,
+            calm_models,
+            welfare_series_count,
+            welfare_gaps_count,
+        },
+    )
+    .into_response()
+}
+
 /// GET /deck/indikator-strategis — Serves the flagship 14-slide prototype HTML deck directly
 pub async fn flagship_deck(runtime: Inject<SinRuntime>) -> Response {
     let path = runtime

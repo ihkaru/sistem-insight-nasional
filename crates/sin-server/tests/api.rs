@@ -292,6 +292,11 @@ async fn editorial_web_portal_article_one_click_deck_and_assets_render_ok(app: A
     let wlf_api = app.get("/api/v1/welfare").await;
     wlf_api.assert_ok();
     assert!(wlf_api.text().contains("enclave_series"));
+    assert!(wlf_api.text().contains("quarterly_2026"));
+
+    let sm = app.get("/peta-situs").await;
+    sm.assert_ok();
+    assert!(sm.text().contains("Sitemap"));
 }
 
 #[laravel::test]

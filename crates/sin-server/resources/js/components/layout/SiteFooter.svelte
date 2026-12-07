@@ -1,0 +1,48 @@
+<script lang="ts">
+  import { Link } from "@inertiajs/svelte";
+</script>
+
+<footer class="site-footer">
+  <div class="site-footer-grid">
+    <div class="site-footer-col">
+      <strong class="site-footer-head">Sistem Insight Nasional</strong>
+      <p class="site-footer-note">
+        Platform analitik kebijakan &amp; tata kelola Satu Data Indonesia berarsitektur nasional.
+        Saat ini terisi penuh pada lokus percontohan <strong>Kabupaten Mempawah (61.02 / 6104)</strong>
+        dan siap direplikasi lintas kabupaten/kota di Indonesia.
+      </p>
+      <p class="site-footer-note">
+        Hanya menayangkan data agregat non-PII (UU 16/1997 &amp; UU 27/2022 PDP).
+      </p>
+    </div>
+
+    <div class="site-footer-col">
+      <strong class="site-footer-head">Hierarki Wilayah &amp; Lokus</strong>
+      <ul>
+        <li><Link href="/peta-situs">Peta Situs &amp; Hierarki 4 Tingkat</Link></li>
+        <li><Link href="/?peran=semua">Beranda Lokus Mempawah</Link></li>
+        <li><Link href="/kesejahteraan">Dashboard 5+1 Kesejahteraan</Link></li>
+        <li><a href="/deck/indikator-strategis">Paparan Indikator Strategis (14 Slide)</a></li>
+      </ul>
+    </div>
+
+    <div class="site-footer-col">
+      <strong class="site-footer-head">Jadwal &amp; Pelaksanaan</strong>
+      <ul>
+        <li><Link href="/timeline">Timeline Terpadu (Jira View)</Link></li>
+        <li><Link href="/kalender">Kalender Tenggat Lintas Peran</Link></li>
+        <li><Link href="/peta-jalan">Ruang Kendali Peta Jalan</Link></li>
+      </ul>
+    </div>
+
+    <div class="site-footer-col">
+      <strong class="site-footer-head">Platform Nasional &amp; API</strong>
+      <ul>
+        <li><Link href="/arsitektur">Arsitektur FINOS CALM (L1/L2)</Link></li>
+        <li><a href="/api/v1/welfare">JSON API Kesejahteraan 5+1</a></li>
+        <li><a href="/api/v1/architecture">JSON API Arsitektur CALM</a></li>
+        <li><a href="/api/v1/taxonomy">JSON API Taksonomi Portal</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

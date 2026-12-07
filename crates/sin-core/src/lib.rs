@@ -114,9 +114,11 @@ pub use taxonomy::{
 };
 pub use timeline::{TimelineItem, TimelineQuery, TimelineReport, query_timeline};
 pub use welfare::{
-    EnclaveYearPoint, KecamatanIdmPoint, PbjtCompareRow, WELFARE_SNAPSHOT_REL,
-    WelfareDashboardReport, WelfareHeadlineVerdict, WelfareMeterCard, WelfareMeterMetric,
-    WelfareMethodTrap, WelfareRoadmapGap, load_welfare_dashboard_report,
+    EnclaveYearPoint, FinancingSummary, GuardrailYearPoint, IndeksDesaKalbarRow,
+    KecamatanIdmPoint, NamedMetricBar, PbjtCompareRow, PovertyYearPoint, QuarterlyEnclavePoint,
+    SimpleYearPoint, WELFARE_SNAPSHOT_REL, WalletYearPoint, WelfareDashboardReport,
+    WelfareHeadlineVerdict, WelfareMeterCard, WelfareMeterMetric, WelfareMethodTrap,
+    WelfareRoadmapGap, load_welfare_dashboard_report,
 };
 
 #[cfg(test)]

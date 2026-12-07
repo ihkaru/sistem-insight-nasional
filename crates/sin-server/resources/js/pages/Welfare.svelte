@@ -1,10 +1,12 @@
 <script lang="ts">
   import { Link } from "@inertiajs/svelte";
   import AlertTriangle from "lucide-svelte/icons/alert-triangle";
+  import BarChart3 from "lucide-svelte/icons/bar-chart-3";
   import HeartPulse from "lucide-svelte/icons/heart-pulse";
   import Database from "lucide-svelte/icons/database";
   import AppShell from "@/components/layout/AppShell.svelte";
   import Badge from "@/components/ui/Badge.svelte";
+  import WelfareVisualGallery from "@/components/welfare/WelfareVisualGallery.svelte";
   import WelfareMeterGrid from "@/components/welfare/WelfareMeterGrid.svelte";
   import WelfareEnclavePanel from "@/components/welfare/WelfareEnclavePanel.svelte";
   import WelfareTrapsAndGaps from "@/components/welfare/WelfareTrapsAndGaps.svelte";
@@ -15,19 +17,19 @@
   }
 
   let { report }: Props = $props();
-  let filterMode = $state<"all" | "alert">("all");
+  let activeTab = $state<"all" | "charts" | "meters" | "alert">("all");
 
   const visibleMeters = $derived(
-    filterMode === "alert" ? report.meters.filter((m) => m.status === "alert") : report.meters
+    activeTab === "alert" ? report.meters.filter((m) => m.status === "alert") : report.meters
   );
 </script>
 
-<AppShell title="Dashboard 5+1 Kesejahteraan Warga · Kab. Mempawah" activePath="/kesejahteraan" wide={true}>
+<AppShell title="Dashboard 5+1 Kesejahteraan Warga · Sistem Insight Nasional" activePath="/kesejahteraan" wide={true}>
   <main class="container" style="max-width: 1240px">
     <section class="calm-hero" style="margin-bottom: 1rem">
       <div class="calm-item-head">
         <div>
-          <span class="kicker">Evaluasi Kesejahteraan Mikro &amp; Anti-Enklave · {report.ref_area_name}</span>
+          <span class="kicker">Evaluasi Kesejahteraan Mikro &amp; Anti-Enklave · Lokus {report.ref_area_name}</span>
           <h1 style="margin: 0.25rem 0 0.35rem; font-size: 1.65rem">
             Dashboard 5+1: Mengukur Isi Dompet Warga, Bukan Sekadar Output PDRB
           </h1>
@@ -36,32 +38,29 @@
           </p>
         </div>
         <div class="calm-meta-bar" style="margin-top: 0">
-          <Badge tone="ok"><HeartPulse size={12} /> <span>{report.available_count} Seri Hulu Tersedia</span></Badge>
+          <Badge tone="ok"><HeartPulse size={12} /> <span>{report.available_count} Seri Hulu Aktif</span></Badge>
+          <Badge tone="neutral"><BarChart3 size={12} /> <span>14 Grafik Visual</span></Badge>
           <Badge tone="warn"><Database size={12} /> <span>{report.gap_count} Celah Peta Jalan</span></Badge>
-          <Badge tone="neutral">Pembaruan {report.generated_date}</Badge>
         </div>
       </div>
 
-      <div class="calm-tabs" role="tablist" aria-label="Filter Tampilan Meteran">
-        <button
-          type="button"
-          class="calm-tab"
-          class:is-active={filterMode === "all"}
-          onclick={() => (filterMode = "all")}
-        >
-          <span>Semua Meteran (5+1)</span>
+      <div class="calm-tabs" role="tablist" aria-label="Pilih Tampilan Dashboard 5+1">
+        <button type="button" class="calm-tab" class:is-active={activeTab === "all"} onclick={() => (activeTab = "all")}>
+          <span>Tampilan Lengkap</span>
         </button>
-        <button
-          type="button"
-          class="calm-tab"
-          class:is-active={filterMode === "alert"}
-          onclick={() => (filterMode = "alert")}
-        >
+        <button type="button" class="calm-tab" class:is-active={activeTab === "charts"} onclick={() => (activeTab = "charts")}>
+          <BarChart3 size={14} />
+          <span>Fokus 14 Grafik</span>
+        </button>
+        <button type="button" class="calm-tab" class:is-active={activeTab === "meters"} onclick={() => (activeTab = "meters")}>
+          <span>6 Kartu Meteran (5+1)</span>
+        </button>
+        <button type="button" class="calm-tab" class:is-active={activeTab === "alert"} onclick={() => (activeTab = "alert")}>
           <AlertTriangle size={14} />
-          <span>Fokus Sinyal Waspada</span>
+          <span>Sinyal Waspada</span>
         </button>
-        <Link href="/peta-jalan" class="calm-tab">
-          <span>Lihat Peta Jalan Penutupan Celah</span>
+        <Link href="/peta-situs" class="calm-tab">
+          <span>Peta Situs Nasional</span>
         </Link>
       </div>
     </section>
@@ -82,13 +81,21 @@
       </div>
     </section>
 
-    <WelfareMeterGrid meters={visibleMeters} />
+    {#if activeTab === "all" || activeTab === "charts"}
+      <WelfareVisualGallery {report} />
+    {/if}
 
-    <WelfareEnclavePanel
-      enclaveSeries={report.enclave_series}
-      villageDisparity={report.village_disparity}
-      pbjtComparison={report.pbjt_comparison}
-    />
+    {#if activeTab === "all" || activeTab === "meters" || activeTab === "alert"}
+      <WelfareMeterGrid meters={visibleMeters} />
+    {/if}
+
+    {#if activeTab === "all" || activeTab === "charts"}
+      <WelfareEnclavePanel
+        enclaveSeries={report.enclave_series}
+        villageDisparity={report.village_disparity}
+        pbjtComparison={report.pbjt_comparison}
+      />
+    {/if}
 
     <WelfareTrapsAndGaps traps={report.traps} gaps={report.roadmap_gaps} />
   </main>
