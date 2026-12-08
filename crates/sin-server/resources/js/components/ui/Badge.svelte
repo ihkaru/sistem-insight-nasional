@@ -2,13 +2,18 @@
   import type { Snippet } from "svelte";
 
   interface Props {
-    tone?: "ok" | "warn" | "neutral" | "err";
-    children: Snippet;
+    tone?: "ok" | "warn" | "neutral" | "err" | "brand";
+    label?: string;
+    children?: Snippet;
   }
 
-  let { tone = "neutral", children }: Props = $props();
+  let { tone = "neutral", label, children }: Props = $props();
 </script>
 
 <span class="badge badge-{tone}">
-  {@render children()}
+  {#if children}
+    {@render children()}
+  {:else if label}
+    {label}
+  {/if}
 </span>

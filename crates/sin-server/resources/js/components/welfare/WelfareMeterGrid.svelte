@@ -22,21 +22,23 @@
   {#each meters as meter (meter.id)}
     <article class="welfare-meter-card" class:is-alert={meter.status === "alert"}>
       <div class="welfare-meter-head">
-        <div>
+        <div class="welfare-meter-eyebrow">
           <div class="welfare-meter-code">{meter.code}</div>
-          <h2 style="margin: 0.2rem 0 0.25rem; font-size: 1.08rem">{meter.title}</h2>
+          <Badge tone={toneFor(meter.status)}>
+            {#if meter.status === "alert"}
+              <AlertTriangle size={12} />
+            {:else if meter.status === "ok"}
+              <CheckCircle2 size={12} />
+            {:else}
+              <Clock3 size={12} />
+            {/if}
+            <span>{meter.status_label}</span>
+          </Badge>
+        </div>
+        <div style="min-width: 0">
+          <h2 style="margin: 0.1rem 0 0.25rem; font-size: 1.08rem; line-height: 1.3">{meter.title}</h2>
           <p style="margin: 0; font-size: 0.83rem; color: var(--ink-muted)">{meter.subtitle}</p>
         </div>
-        <Badge tone={toneFor(meter.status)}>
-          {#if meter.status === "alert"}
-            <AlertTriangle size={12} />
-          {:else if meter.status === "ok"}
-            <CheckCircle2 size={12} />
-          {:else}
-            <Clock3 size={12} />
-          {/if}
-          <span>{meter.status_label}</span>
-        </Badge>
       </div>
 
       <p style="margin: 0; font-size: 0.87rem; line-height: 1.48; color: var(--ink-primary)">

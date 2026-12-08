@@ -13,7 +13,7 @@
 <section class="gq-kpi-grid" class:is-compact={compact} aria-label="Empat Sinyal Utama Kualitas Pertumbuhan">
   {#each kpis as kpi (kpi.label)}
     <article class="card gq-kpi-card">
-      <div style="display: flex; justify-content: space-between; gap: 0.4rem; align-items: center">
+      <div style="display: flex; justify-content: space-between; gap: 0.4rem; align-items: center; flex-wrap: wrap">
         <span class="gq-kpi-label">{kpi.label}</span>
         <Badge tone={kpi.tone === "alert" ? "warn" : "neutral"}>{kpi.period}</Badge>
       </div>
@@ -27,12 +27,12 @@
 <style>
   .gq-kpi-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
     gap: 0.85rem;
     margin: 1rem 0 1.25rem;
   }
   .gq-kpi-grid.is-compact {
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
     margin: 0;
   }
   .gq-kpi-card {
@@ -40,6 +40,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.35rem;
+    min-width: 0;
   }
   .gq-kpi-label {
     font-size: 0.78rem;

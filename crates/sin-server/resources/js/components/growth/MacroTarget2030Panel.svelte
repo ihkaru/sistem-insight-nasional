@@ -197,11 +197,11 @@
     gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.9rem;
   }
   .mt2030-group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  .mt2030-card-wrap { display: flex; flex-direction: column; gap: 0.35rem; }
+  .mt2030-card-wrap { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
   .mt2030-strip {
     display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;
-    padding: 0.4rem 0.65rem; border-radius: var(--radius-sm, 6px);
-    background: var(--surface-subtle, rgba(15, 23, 42, 0.04));
+    padding: 0.45rem 0.68rem; border-radius: var(--radius-sm, 6px);
+    background: var(--bg-subtle);
     border: 1px solid var(--border-rule); font-size: 0.78rem;
   }
   .mt2030-kv { color: var(--ink-secondary); font-family: var(--font-mono); font-size: 0.75rem; }

@@ -117,14 +117,14 @@
   .wp-head { margin-bottom: 0.75rem; }
   .wp-subhead {
     display: flex; align-items: center; gap: 0.45rem;
-    font-size: 0.92rem; font-weight: 700; color: var(--ink); margin: 0.9rem 0 0.55rem;
+    font-size: 0.92rem; font-weight: 700; color: var(--ink-primary); margin: 0.9rem 0 0.55rem;
   }
-  .wp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.75rem; }
-  .wp-card { padding: 0.85rem 0.95rem; display: flex; flex-direction: column; gap: 0.26rem; }
-  .wp-top { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; }
+  .wp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 0.75rem; }
+  .wp-card { padding: 0.85rem 0.95rem; display: flex; flex-direction: column; gap: 0.26rem; min-width: 0; }
+  .wp-top { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
   .wp-cat { font-size: 0.72rem; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.03em; }
-  .wp-val { font-size: 1.15rem; color: var(--ink); }
-  .wp-lbl { font-size: 0.82rem; font-weight: 700; color: var(--ink); }
+  .wp-val { font-size: 1.15rem; color: var(--ink-primary); }
+  .wp-lbl { font-size: 0.82rem; font-weight: 700; color: var(--ink-primary); }
   .wp-desc { margin: 0; font-size: 0.8rem; line-height: 1.42; color: var(--ink-secondary); }
   .wp-src { margin-top: auto; padding-top: 0.25rem; font-size: 0.72rem; color: var(--ink-muted); }
   .mono { font-family: var(--font-mono); }

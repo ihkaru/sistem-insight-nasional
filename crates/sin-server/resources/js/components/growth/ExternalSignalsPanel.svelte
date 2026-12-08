@@ -128,29 +128,29 @@
   .ext-header { margin-bottom: 0.85rem; }
   .ext-group-title {
     display: flex; align-items: center; gap: 0.45rem;
-    font-size: 0.92rem; font-weight: 700; color: var(--ink);
+    font-size: 0.92rem; font-weight: 700; color: var(--ink-primary);
     margin: 1rem 0 0.55rem;
   }
   .ext-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
     gap: 0.75rem;
   }
   .ext-card {
     padding: 0.85rem 0.95rem;
-    display: flex; flex-direction: column; gap: 0.3rem;
+    display: flex; flex-direction: column; gap: 0.3rem; min-width: 0;
   }
-  .ext-top { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; }
+  .ext-top { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
   .ext-lbl { font-size: 0.78rem; font-weight: 700; color: var(--ink-muted); }
-  .ext-val { font-size: 1.12rem; color: var(--ink); }
+  .ext-val { font-size: 1.12rem; color: var(--ink-primary); }
   .ext-rel { margin: 0; font-size: 0.82rem; line-height: 1.42; color: var(--ink-secondary); }
   .ext-src { margin-top: auto; font-size: 0.72rem; color: var(--ink-muted); }
-  .ext-asean-card { padding: 0.95rem 1.05rem; }
+  .ext-asean-card { padding: 0.95rem 1.05rem; min-width: 0; }
   .ext-asean-bars { display: flex; flex-direction: column; gap: 0.6rem; }
-  .ext-peer-meta { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.84rem; margin-bottom: 0.2rem; }
+  .ext-peer-meta { display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; font-size: 0.84rem; margin-bottom: 0.2rem; }
   .ext-peer-row.is-idn strong { color: var(--accent-clay); }
   .ext-peer-num { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-secondary); }
-  .ext-bar-track { height: 8px; background: var(--surface-subtle, rgba(15, 23, 42, 0.08)); border-radius: 999px; overflow: hidden; }
+  .ext-bar-track { height: 8px; background: var(--bg-subtle); border-radius: 999px; overflow: hidden; }
   .ext-bar-fill { height: 100%; background: var(--brand-teal); border-radius: 999px; }
   .ext-bar-fill.is-idn { background: var(--accent-clay); }
 </style>

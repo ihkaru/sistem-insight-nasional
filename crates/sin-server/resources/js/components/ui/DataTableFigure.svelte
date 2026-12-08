@@ -29,27 +29,33 @@
 
 <figure class={`welfare-panel data-table-figure ${extraClass}`.trim()}>
   <figcaption class="welfare-chart-head">
-    <div>
+    {#if scope || headerAction}
+      <div class="welfare-chart-eyebrow">
+        {#if scope}
+          <Badge tone={scope.includes("Kalbar") || scope.includes("Provinsi") ? "warn" : "neutral"}>
+            {scope}
+          </Badge>
+        {:else}
+          <span></span>
+        {/if}
+        {#if headerAction}
+          {@render headerAction()}
+        {/if}
+      </div>
+    {/if}
+    <div class="welfare-chart-title-wrap">
       {#if icon}
-        <div style="display: flex; align-items: center; gap: 0.45rem">
+        <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap">
           {@render icon()}
-          <h2 style="margin: 0; font-size: 1.05rem">{title}</h2>
+          <h2 style="margin: 0; font-size: 1.05rem; line-height: 1.32">{title}</h2>
         </div>
       {:else}
-        <h2 style="margin: 0; font-size: 1.05rem">{title}</h2>
+        <h2 style="margin: 0; font-size: 1.05rem; line-height: 1.32">{title}</h2>
       {/if}
       {#if subtitle}
-        <p style="margin: 0.28rem 0 0; font-size: 0.82rem; color: var(--ink-muted)">{subtitle}</p>
+        <p style="margin: 0.28rem 0 0; font-size: 0.82rem; line-height: 1.45; color: var(--ink-muted)">{subtitle}</p>
       {/if}
     </div>
-    {#if scope}
-      <Badge tone={scope.includes("Kalbar") || scope.includes("Provinsi") ? "warn" : "neutral"}>
-        {scope}
-      </Badge>
-    {/if}
-    {#if headerAction}
-      {@render headerAction()}
-    {/if}
   </figcaption>
 
   <div class="table-wrap">

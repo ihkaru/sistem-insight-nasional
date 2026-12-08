@@ -205,33 +205,33 @@
   .dm-actions { display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; }
   .dm-select {
     min-height: 44px; padding: 0.4rem 0.65rem; border-radius: 9px; font-size: 0.82rem;
-    border: 1px solid var(--border-subtle, rgba(15, 23, 42, 0.16));
-    background: var(--surface, #fff); color: var(--ink); max-width: 100%;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-sheet); color: var(--ink-primary); max-width: 100%;
   }
   .dm-btn {
     min-height: 44px; padding: 0.42rem 0.75rem; border-radius: 9px; font-size: 0.8rem; font-weight: 600;
     display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer;
-    border: 1px solid var(--border-subtle, rgba(15, 23, 42, 0.16));
-    background: var(--surface, #fff); color: var(--ink);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-sheet); color: var(--ink-primary);
   }
-  .dm-btn.is-on { border-color: #0369a1; background: rgba(2, 132, 199, 0.1); color: #0369a1; }
+  .dm-btn.is-on { border-color: var(--brand-teal); background: var(--bg-teal-soft); color: var(--brand-teal); }
   .dm-metrics { display: flex; gap: 0.4rem; flex-wrap: wrap; }
   .dm-pill {
     min-height: 44px; padding: 0.38rem 0.72rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
-    cursor: pointer; border: 1px solid var(--border-subtle, rgba(15, 23, 42, 0.14));
-    background: var(--surface-subtle, rgba(15, 23, 42, 0.04)); color: var(--ink-secondary);
+    cursor: pointer; border: 1px solid var(--border-strong);
+    background: var(--bg-subtle); color: var(--ink-primary);
   }
-  .dm-pill.is-active { background: var(--ink, #0f172a); color: #fff; border-color: var(--ink, #0f172a); }
+  .dm-pill.is-active { background: var(--brand-fill); color: var(--on-brand-fill); border-color: var(--brand-fill); }
   .dm-legend { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; font-size: 0.78rem; color: var(--ink-muted); }
-  .dm-legend-title { font-weight: 700; color: var(--ink); }
+  .dm-legend-title { font-weight: 700; color: var(--ink-primary); }
   .dm-legend-items { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
   .dm-legend-bin { display: inline-flex; align-items: center; gap: 0.3rem; }
   .dm-swatch { width: 13px; height: 13px; border-radius: 3px; border: 1px solid rgba(15, 23, 42, 0.18); display: inline-block; }
   .dm-swatch.is-sls { background: rgba(2, 132, 199, 0.18); border: 1.5px dashed #0369a1; }
   .dm-inspector {
     padding: 0.85rem 0.95rem; border-radius: 10px;
-    background: var(--surface-subtle, rgba(15, 23, 42, 0.035));
-    border: 1px solid var(--border-subtle, rgba(15, 23, 42, 0.12));
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-rule);
     display: flex; flex-direction: column; gap: 0.65rem;
   }
   .dm-insp-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }

@@ -248,7 +248,7 @@
 </div>
 
 <style>
-  .ak-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:1rem; margin:1rem 0 1.25rem; }
+  .ak-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:1rem; margin:1rem 0 1.25rem; }
   .ak-card { padding:1.05rem 1.15rem; position:relative; }
   .ak-fields { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:0.65rem; }
   .ak-span { grid-column:1 / -1; }
@@ -261,7 +261,7 @@
     border:1px solid var(--border-rule); background:var(--bg-page); color:var(--ink-secondary);
     border-radius:999px; padding:0.22rem 0.65rem; font-size:0.75rem; font-family:var(--font-mono); cursor:pointer;
   }
-  .ak-scope.is-on { background:var(--brand-teal); color:#fff; border-color:var(--brand-teal); }
+  .ak-scope.is-on { background:var(--brand-fill); color:var(--on-brand-fill); border-color:var(--brand-fill); }
   .ak-alert { display:flex; align-items:center; gap:0.45rem; padding:0.55rem 0.75rem; border-radius:6px; font-size:0.82rem; margin:0.6rem 0; }
   .ak-alert.is-err { background:rgba(185, 28, 28, 0.1); color:#b91c1c; border:1px solid rgba(185, 28, 28, 0.3); }
   .ak-issued { margin-top:0.85rem; padding:0.75rem; border-radius:8px; border:1.5px solid var(--status-ok); background:rgba(21, 128, 61, 0.06); }

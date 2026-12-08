@@ -233,16 +233,16 @@
   .map-stage {
     position: relative; width: 100%; height: clamp(340px, 56vh, 540px);
     border-radius: 12px; overflow: hidden;
-    border: 1px solid var(--border-subtle, rgba(15, 23, 42, 0.12));
-    background: #eef2f5;
+    border: 1px solid var(--border-rule);
+    background: var(--bg-subtle);
   }
   .map-canvas { width: 100%; height: 100%; }
   .map-overlay {
     position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem;
-    background: rgba(248, 250, 252, 0.9); font-size: 0.86rem; font-weight: 600; color: var(--ink-muted);
+    background: var(--bg-sheet); opacity: 0.94; font-size: 0.86rem; font-weight: 600; color: var(--ink-secondary);
     text-align: center;
   }
-  .map-overlay.is-err { color: #b91c1c; }
+  .map-overlay.is-err { color: var(--status-err); }
   .map-hover-pill {
     position: absolute; left: 0.65rem; bottom: 0.65rem; max-width: calc(100% - 1.3rem);
     padding: 0.38rem 0.68rem; border-radius: 999px; pointer-events: none;

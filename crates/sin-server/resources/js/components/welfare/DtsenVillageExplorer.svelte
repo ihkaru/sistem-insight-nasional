@@ -173,22 +173,22 @@
   .dtsen-filter-bar {
     display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem;
     padding: 0.7rem 0.85rem; border-radius: 10px;
-    background: var(--surface-subtle, rgba(15, 23, 42, 0.04));
-    border: 1px solid var(--border-subtle, rgba(15, 23, 42, 0.09));
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-rule);
   }
-  .dtsen-filter-item { display: flex; align-items: center; gap: 0.45rem; font-size: 0.82rem; font-weight: 600; color: var(--ink-muted); }
+  .dtsen-filter-item { display: flex; align-items: center; gap: 0.45rem; font-size: 0.82rem; font-weight: 600; color: var(--ink-muted); max-width: 100%; }
   .dtsen-select {
-    padding: 0.36rem 0.6rem; border-radius: 8px; font-size: 0.82rem;
-    border: 1px solid var(--border-subtle, rgba(15, 23, 42, 0.16));
-    background: var(--surface, #fff); color: var(--ink);
+    padding: 0.36rem 0.6rem; border-radius: 8px; font-size: 0.82rem; max-width: 100%;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-sheet); color: var(--ink-primary);
   }
   .dtsen-prio-btns { display: flex; gap: 0.35rem; flex-wrap: wrap; }
   .dtsen-search {
-    margin-left: auto; display: flex; align-items: center; gap: 0.4rem;
+    margin-left: auto; display: flex; align-items: center; gap: 0.4rem; max-width: 100%;
     padding: 0.32rem 0.6rem; border-radius: 8px;
-    border: 1px solid var(--border-subtle, rgba(15, 23, 42, 0.16));
-    background: var(--surface, #fff); color: var(--ink-muted);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-sheet); color: var(--ink-muted);
   }
-  .dtsen-search input { border: none; outline: none; background: transparent; font-size: 0.82rem; color: var(--ink); min-width: 175px; }
+  .dtsen-search input { border: none; outline: none; background: transparent; font-size: 0.82rem; color: var(--ink-primary); min-width: 0; width: 100%; }
   .mono { font-family: var(--font-mono); }
 </style>

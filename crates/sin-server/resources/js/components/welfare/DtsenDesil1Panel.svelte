@@ -205,28 +205,28 @@
   .dtsen-section { margin: 1.35rem 0 1.25rem; }
   .dtsen-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.85rem; flex-wrap: wrap; margin-bottom: 0.85rem; }
   .dtsen-badges { display: flex; gap: 0.45rem; flex-wrap: wrap; }
-  .dtsen-kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.75rem; margin-bottom: 0.9rem; }
-  .dtsen-kpi { padding: 0.85rem 1rem; display: flex; flex-direction: column; gap: 0.2rem; }
+  .dtsen-kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 0.75rem; margin-bottom: 0.9rem; }
+  .dtsen-kpi { padding: 0.85rem 1rem; display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
   .dtsen-kpi-lbl { font-size: 0.76rem; font-weight: 700; color: var(--ink-muted); }
-  .dtsen-kpi-val { font-size: 1.24rem; color: var(--ink); }
+  .dtsen-kpi-val { font-size: 1.24rem; color: var(--ink-primary); }
   .dtsen-kpi-sub { font-size: 0.8rem; color: var(--ink-secondary); }
-  .dtsen-two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 0.9rem; margin: 0.9rem 0; }
-  .dtsen-panel { padding: 0.95rem 1.05rem; display: flex; flex-direction: column; }
+  .dtsen-two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0.9rem; margin: 0.9rem 0; }
+  .dtsen-panel { padding: 0.95rem 1.05rem; display: flex; flex-direction: column; min-width: 0; }
   .dtsen-panel-sub { margin: 0 0 0.7rem; font-size: 0.82rem; color: var(--ink-muted); }
   .dtsen-bars { display: flex; flex-direction: column; gap: 0.55rem; }
   .dtsen-bars.is-compact { gap: 0.34rem; }
-  .dtsen-bar-meta { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.81rem; margin-bottom: 0.16rem; }
+  .dtsen-bar-meta { display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; font-size: 0.81rem; margin-bottom: 0.16rem; }
   .dtsen-bar-row.is-highlight .dtsen-bar-meta { color: var(--accent-clay); font-weight: 700; }
-  .dtsen-track { height: 7px; border-radius: 999px; background: var(--surface-subtle, rgba(15, 23, 42, 0.08)); overflow: hidden; }
+  .dtsen-track { height: 7px; border-radius: 999px; background: var(--bg-subtle); overflow: hidden; }
   .dtsen-fill { height: 100%; border-radius: 999px; background: var(--brand-teal); }
-  .dtsen-fill.is-warn { background: var(--status-warn, #d97706); }
-  .dtsen-fill.is-alert { background: var(--accent-clay, #b91c1c); }
-  .dtsen-subhead { display: flex; align-items: center; gap: 0.45rem; font-size: 0.92rem; font-weight: 700; color: var(--ink); margin: 0.9rem 0 0.55rem; }
-  .dtsen-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.7rem; }
-  .dtsen-card { padding: 0.8rem 0.9rem; display: flex; flex-direction: column; gap: 0.25rem; }
-  .dtsen-card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; }
+  .dtsen-fill.is-warn { background: var(--status-warn); }
+  .dtsen-fill.is-alert { background: var(--accent-clay); }
+  .dtsen-subhead { display: flex; align-items: center; gap: 0.45rem; font-size: 0.92rem; font-weight: 700; color: var(--ink-primary); margin: 0.9rem 0 0.55rem; }
+  .dtsen-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 0.7rem; }
+  .dtsen-card { padding: 0.8rem 0.9rem; display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+  .dtsen-card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
   .dtsen-cat { font-size: 0.72rem; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.03em; }
-  .dtsen-card-val { font-size: 1.08rem; color: var(--ink); }
+  .dtsen-card-val { font-size: 1.08rem; color: var(--ink-primary); }
   .dtsen-card-lbl { margin: 0; font-size: 0.82rem; line-height: 1.38; color: var(--ink-secondary); }
   .dtsen-src { margin: 0.6rem 0 0; font-size: 0.74rem; color: var(--ink-muted); }
   .mono { font-family: var(--font-mono); }

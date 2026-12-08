@@ -100,8 +100,8 @@
     outline-offset: -2px;
   }
   .vmt-btn.is-active {
-    background: var(--accent-clay);
-    color: #fff;
+    background: var(--accent-fill);
+    color: var(--on-accent-fill);
   }
   @media (pointer: coarse) {
     .vmt-btn {

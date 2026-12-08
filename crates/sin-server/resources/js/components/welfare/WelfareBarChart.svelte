@@ -21,11 +21,13 @@
 
 <figure class="welfare-chart-card">
   <figcaption class="welfare-chart-head">
-    <div>
-      <h3 style="margin: 0; font-size: 0.98rem">{title}</h3>
-      <p style="margin: 0.2rem 0 0; font-size: 0.79rem; color: var(--ink-muted)">{subtitle}</p>
+    <div class="welfare-chart-eyebrow">
+      <Badge tone={scope.includes("Kalbar") || scope.includes("Provinsi") ? "warn" : "neutral"}>{scope}</Badge>
     </div>
-    <Badge tone={scope.includes("Kalbar") || scope.includes("Provinsi") ? "warn" : "neutral"}>{scope}</Badge>
+    <div class="welfare-chart-title-wrap">
+      <h3 style="margin: 0; font-size: 0.98rem; line-height: 1.32">{title}</h3>
+      <p style="margin: 0.2rem 0 0; font-size: 0.79rem; line-height: 1.42; color: var(--ink-muted)">{subtitle}</p>
+    </div>
   </figcaption>
 
   <div class="welfare-hbar-list">

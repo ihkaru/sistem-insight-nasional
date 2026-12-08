@@ -88,7 +88,7 @@
             type="search"
             placeholder="Cari node, relasi, atau ID..."
             bind:value={query}
-            style="width: 100%; padding: 0.4rem 0.65rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--ink)"
+            style="width: 100%; padding: 0.4rem 0.65rem; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg-page); color: var(--ink-primary)"
           />
         </label>
       </div>

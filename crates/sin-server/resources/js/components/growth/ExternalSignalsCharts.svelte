@@ -233,7 +233,7 @@
           { value: -0.5, label: "La Nina (-0,5°C)", color: "var(--brand-teal)" },
         ]}
         labels={history.climate.enso_labels}
-        series={[{ name: "Anomali Suhu Laut ONI (°C)", color: "var(--ink)", values: history.climate.enso_oni }]}
+        series={[{ name: "Anomali Suhu Laut ONI (°C)", color: "var(--ink-primary)", values: history.climate.enso_oni }]}
       />
     {/if}
 
@@ -285,11 +285,12 @@
   .ext-span-full { grid-column: 1 / -1; }
   .ext-mini-tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
   .ext-pill {
-    border: 1px solid var(--border-rule); background: var(--bg-sheet);
-    color: var(--ink-secondary); border-radius: 999px; padding: 0.22rem 0.65rem;
-    font-size: 0.74rem; font-weight: 600; cursor: pointer;
+    border: 1px solid var(--border-strong); background: var(--bg-sheet);
+    color: var(--ink-primary); border-radius: 999px; padding: 0.28rem 0.7rem;
+    font-size: 0.76rem; font-weight: 600; cursor: pointer; min-height: 32px;
   }
+  .ext-pill:focus-visible { outline: 2px solid var(--brand-teal); outline-offset: 2px; }
   .ext-pill.is-on {
-    background: var(--brand-teal); color: #fff; border-color: var(--brand-teal);
+    background: var(--brand-fill); color: var(--on-brand-fill); border-color: var(--brand-fill);
   }
 </style>

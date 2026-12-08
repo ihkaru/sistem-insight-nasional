@@ -107,7 +107,7 @@
     align-items: center;
     gap: 0.5rem;
     margin-bottom: 0.75rem;
-    color: var(--ink);
+    color: var(--ink-primary);
   }
   .gq-head h2 {
     margin: 0;
@@ -115,7 +115,7 @@
   }
   .gq-grid-2 {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
     gap: 0.9rem;
   }
   .gq-card {
@@ -123,6 +123,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.55rem;
+    min-width: 0;
   }
   .gq-card-top {
     display: flex;
@@ -146,7 +147,7 @@
     color: var(--ink-muted);
   }
   .gq-proof-box {
-    background: var(--surface-subtle, rgba(15, 23, 42, 0.03));
+    background: var(--bg-subtle);
     border-left: 3px solid var(--brand-teal);
     padding: 0.55rem 0.75rem;
     border-radius: 6px;
