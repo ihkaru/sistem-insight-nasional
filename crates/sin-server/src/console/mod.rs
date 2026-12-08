@@ -37,13 +37,18 @@ fn schedule(schedule: &mut Schedule) {
         .on_queue("ingest")
         .daily_at("02:15");
 
-    // 4a. Live daily rolling SP2KP Kemendag Pasar Sebukit Rama (pasar_id=517, H-7..today, PII-free; 11:00 UTC = 18:00 WIB Mon-Sat)
+    // 4a. Live daily rolling SP2KP Kemendag Pasar Sebukit Rama (pasar_id=517, H-7..today, PII-free)
+    //     SP2KP daily prices finalize at 14:00 WIB -> Wave 1 at 14:30 WIB (07:30 UTC) + Wave 2 catch-up at 18:30 WIB (11:30 UTC), Mon-Sat.
     schedule
         .job(IngestSourceJob::sp2kp_sync(517, 7))
         .on_queue("ingest")
-        .cron("0 11 * * 1-6");
+        .cron("30 7 * * 1-6");
+    schedule
+        .job(IngestSourceJob::sp2kp_sync(517, 7))
+        .on_queue("ingest")
+        .cron("30 11 * * 1-6");
 
-    // 4a2. Weekly lightweight release sensor (Disnakertrans Kalbar UMK & BPS 6104/6100 BRS/Publikasi; Thursdays 03:15 UTC = 10:15 WIB)
+    // 4a2. Weekly lightweight release sensor (Disnakertrans Kalbar UMK & BPS 0000/6104/6100 BRS/Publikasi; Thursdays 03:15 UTC = 10:15 WIB)
     schedule
         .job(IngestSourceJob::release_watch())
         .on_queue("ingest")
@@ -64,13 +69,18 @@ fn schedule(schedule: &mut Schedule) {
         .on_queue("ingest")
         .cron("30 3 * * 1");
 
-    // 6. Weekly live BPS WebAPI 6100/6104 strategic ALL-years sync (Tuesdays 04:45 UTC = 11:45 WIB)
+    // 6a. Weekly live BPS RI Nasional (0000) macro & welfare sync powering /kualitas-pertumbuhan (Tuesdays 04:15 UTC = 11:15 WIB)
+    // 6b. Weekly live BPS WebAPI 6100/6104 strategic ALL-years sync (Tuesdays 04:45 UTC = 11:45 WIB)
     // 7. Weekly incremental BPS 6104 full catalog ALL-years sync via list/model/th (Sundays 05:30 UTC = 12:30 WIB; skips unchanged via last_update!)
     // 8. Weekly incremental BPS 6100 Prov. Kalbar full catalog ALL-years sync (Sundays 06:15 UTC = 13:15 WIB)
     if std::env::var("BPS_WEBAPI_KEY")
         .map(|k| !k.trim().is_empty())
         .unwrap_or(false)
     {
+        schedule
+            .job(IngestSourceJob::bps_national_sync())
+            .on_queue("ingest")
+            .cron("15 4 * * 2");
         schedule
             .job(IngestSourceJob::bps_sync())
             .on_queue("ingest")
@@ -465,7 +475,7 @@ async fn sin_sync_sp2kp(
     Ok(())
 }
 
-/// Run lightweight external release watcher (Disnakertrans Kalbar UMK & BPS 6104/6100 BRS).
+/// Run lightweight external release watcher (Disnakertrans Kalbar UMK & BPS 0000/6104/6100 BRS).
 #[command("sin:watch-releases")]
 async fn sin_watch_releases(
     console: &mut Console,
@@ -475,6 +485,26 @@ async fn sin_watch_releases(
     console.line(format!(
         "Release Watcher selesai: checked={}, changed={}, unchanged={}",
         report.observations_parsed, report.observations_inserted, report.observations_unchanged
+    ));
+    Ok(())
+}
+
+/// Run live BPS RI Nasional (domain=0000) macro & welfare sync powering /kualitas-pertumbuhan.
+#[command("sin:sync-bps-national")]
+async fn sin_sync_bps_national(
+    console: &mut Console,
+    runtime: Inject<SinRuntime>,
+) -> laravel::Result<()> {
+    let report = IngestSourceJob::bps_national_sync()
+        .execute(&runtime)
+        .await?;
+    console.line(format!(
+        "BPS RI (0000) Nasional Sync selesai: parsed={}, inserted={}, revised={}, unchanged={} (run_id={:?})",
+        report.observations_parsed,
+        report.observations_inserted,
+        report.observations_revised,
+        report.observations_unchanged,
+        report.run_id
     ));
     Ok(())
 }

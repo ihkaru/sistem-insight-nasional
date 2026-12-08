@@ -197,7 +197,7 @@ pub async fn load_growth_quality_report_live(
                  'bps.sakernas_informal_pct', 'bps.pdrb_lpe_persen', 'bps.pkrt_lpe_persen'
              ))
            )
-         ORDER BY time_period ASC",
+         ORDER BY time_period ASC, valid_from ASC, obs_id ASC",
     )
     .fetch_all(st.pool())
     .await

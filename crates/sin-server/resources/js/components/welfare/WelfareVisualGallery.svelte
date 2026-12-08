@@ -125,14 +125,14 @@
     {#if show("dompet")}
     <WelfareLineChart
       title="4. Daya Beli Riil per Kapita (2010–2026)"
-      subtitle="Pengeluaran riil per kapita disesuaikan 17 tahun (naik dari Rp6,61 jt pada 2010 menjadi Rp9,90 jt pada 2026)."
+      subtitle="Pengeluaran riil per kapita disesuaikan IPM (juta Rp/orang/tahun · harga konstan 2012, PPP): naik dari Rp6,61 jt (2010) ke Rp9,90 jt (2026); berbeda dengan Susenas nominal bulanan (Rp1,29 jt/bln)."
       scope="Kab. Mempawah"
-      source="BPS Kab. Mempawah — WebAPI Tabel Pengeluaran Riil per Kapita Disesuaikan IPM (2010–2026)"
-      unit=" jt"
+      source="BPS WebAPI 6104 var 32 (2010–2024) & var 658 (2023–2026); konsisten dengan BPS Kalbar 6100 var 84 (rilis 5 Nov 2026)"
+      unit=" jt/thn"
       labels={walletYears}
       series={[
         {
-          name: "Pengeluaran Riil",
+          name: "Pengeluaran Riil (PPP 2012)",
           color: "var(--status-ok)",
           values: report.wallet_series.map((w) => Number((w.real_exp_ribu / 1000).toFixed(2))),
         },

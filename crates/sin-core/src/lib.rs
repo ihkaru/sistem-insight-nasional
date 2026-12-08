@@ -1,4 +1,5 @@
 pub mod anomalies;
+pub mod bps_national_sync;
 pub mod calendar;
 pub mod calm;
 pub mod catalog;
@@ -74,6 +75,7 @@ pub use kalbar_ckan::{
     CKAN_KALBAR_BASE, CKAN_KALBAR_DEFAULT_QUERIES, KalbarCkanSyncOptions,
     normalize_kalbar_ckan_url, parse_ckan_datastore_records, sync_ckan_kalbar,
 };
+pub use bps_national_sync::{BPS_NATIONAL_ACTIVITY_ID, sync_bps_national_live};
 pub use sp2kp_sync::{
     DEFAULT_SP2KP_PASAR_ID, DISNAKERTRANS_UMK_API_URL, SP2KP_BASE_URL, Sp2kpLiveSummary,
     infer_source_lifecycle, query_sp2kp_live_summary, sync_sp2kp_live, watch_external_releases,

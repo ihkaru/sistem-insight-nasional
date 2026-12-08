@@ -12,7 +12,7 @@ use sin_core::sync::{
 };
 use sin_core::{
     ApiIngestRequest, DEFAULT_SP2KP_PASAR_ID, FileIngestRequest, GovernanceTier, IngestReport,
-    KalbarCkanSyncOptions, SourceFormat, sync_ckan_kalbar, sync_sp2kp_live,
+    KalbarCkanSyncOptions, SourceFormat, sync_bps_national_live, sync_ckan_kalbar, sync_sp2kp_live,
     watch_external_releases,
 };
 
@@ -29,6 +29,7 @@ pub enum IngestKind {
     Docs,
     Dssd,
     BpsSync,
+    BpsNationalSync,
     DjpkSync,
     CkanSync,
     CkanKalbarSync,
@@ -224,6 +225,20 @@ impl IngestSourceJob {
         }
     }
 
+    pub fn bps_national_sync() -> Self {
+        Self {
+            kind: IngestKind::BpsNationalSync,
+            source: "2020:latest".to_string(),
+            format: Some(SourceFormat::ApiJson),
+            activity_id: "act-bps-ri-nasional-makro-live".to_string(),
+            activity_name: "Auto-Sync Indikator Makro & Kesejahteraan Nasional BPS RI (0000)".to_string(),
+            collector_entity_id: "nat-bps-ri".to_string(),
+            tier: GovernanceTier::Nasional,
+            ref_area_code: "0000".to_string(),
+            ..Self::snapshot()
+        }
+    }
+
     pub fn sp2kp_sync(pasar_id: u32, lookback_days: i64) -> Self {
         Self {
             kind: IngestKind::Sp2kpSync,
@@ -331,6 +346,22 @@ impl IngestSourceJob {
                 )
                 .await
                 .map_err(map_sin_error)
+            }
+            IngestKind::BpsNationalSync => {
+                let api_key = std::env::var("BPS_WEBAPI_KEY").unwrap_or_default();
+                let current_yr = chrono::Utc::now().year();
+                let parts: Vec<&str> = self.source.split(':').collect();
+                let first_yr = parts
+                    .first()
+                    .and_then(|s| s.parse::<i32>().ok())
+                    .unwrap_or(2020);
+                let last_yr = parts
+                    .get(1)
+                    .and_then(|s| s.parse::<i32>().ok())
+                    .unwrap_or(current_yr);
+                sync_bps_national_live(store, &runtime.repo_root, &api_key, first_yr, last_yr, self.dry_run)
+                    .await
+                    .map_err(map_sin_error)
             }
             IngestKind::DjpkSync => {
                 let cur_yr = chrono::Utc::now().year();

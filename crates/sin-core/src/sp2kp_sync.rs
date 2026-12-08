@@ -529,7 +529,7 @@ pub async fn sync_sp2kp_live(
         collector_entity_id: "kab-6102-disperindagnaker".into(),
         tier: GovernanceTier::Kabkot,
         romantik_code: None,
-        arc_schedule: Some("Harian Sen-Sab 18:00 WIB (rolling H-7)".into()),
+        arc_schedule: Some("Harian Sen-Sab 14:30 & 18:30 WIB (pasca final 14:00 WIB, rolling H-7)".into()),
         gsbpm_scope: "4.3-5.3".into(),
     })
     .await?;
@@ -709,11 +709,15 @@ pub async fn watch_external_releases(
         }
     }
 
-    // 2. BPS WebAPI Publications & Press Releases sensor (domains 6104 & 6100)
+    // 2. BPS WebAPI Publications & Press Releases sensor (domains 0000 Nasional, 6104 Mempawah & 6100 Kalbar)
     if let Ok(api_key) = std::env::var("BPS_WEBAPI_KEY") {
         let key = api_key.trim();
         if !key.is_empty() {
-            for (domain, label) in [("6104", "BPS Kab. Mempawah"), ("6100", "BPS Prov. Kalbar")] {
+            for (domain, label) in [
+                ("0000", "BPS RI (Nasional)"),
+                ("6104", "BPS Kab. Mempawah"),
+                ("6100", "BPS Prov. Kalbar"),
+            ] {
                 let url = format!(
                     "https://webapi.bps.go.id/v1/api/list/model/pressrelease/lang/ind/domain/{domain}/page/1/key/{key}"
                 );
@@ -753,15 +757,15 @@ pub async fn watch_external_releases(
                                         source_family: "bps_releases".into(),
                                         source_name: format!("{label} — Sensor BRS & Publikasi Baru"),
                                         source_uri: safe_uri,
-                                        collector_entity_id: if domain == "6104" {
-                                            "kab-6102-bps".into()
-                                        } else {
-                                            "prov-61-bps".into()
+                                        collector_entity_id: match domain {
+                                            "0000" => "nat-bps-ri".into(),
+                                            "6104" => "kab-6102-bps".into(),
+                                            _ => "prov-61-bps".into(),
                                         },
-                                        tier: if domain == "6104" {
-                                            GovernanceTier::Kabkot
-                                        } else {
-                                            GovernanceTier::Provinsi
+                                        tier: match domain {
+                                            "0000" => GovernanceTier::Nasional,
+                                            "6104" => GovernanceTier::Kabkot,
+                                            _ => GovernanceTier::Provinsi,
                                         },
                                         check_method: "bps_pressrelease_head_sha256".into(),
                                         upstream_last_modified: latest_date.clone(),
