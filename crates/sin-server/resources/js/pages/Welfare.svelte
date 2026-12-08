@@ -9,8 +9,10 @@
   import Database from "lucide-svelte/icons/database";
   import MapPin from "lucide-svelte/icons/map-pin";
   import Presentation from "lucide-svelte/icons/presentation";
+  import Target from "lucide-svelte/icons/target";
   import AppShell from "@/components/layout/AppShell.svelte";
   import Badge from "@/components/ui/Badge.svelte";
+  import MacroTarget2030Panel from "@/components/growth/MacroTarget2030Panel.svelte";
   import WelfareVisualGallery from "@/components/welfare/WelfareVisualGallery.svelte";
   import WelfareMicroPubGallery from "@/components/welfare/WelfareMicroPubGallery.svelte";
   import WelfareLongTrendGallery from "@/components/welfare/WelfareLongTrendGallery.svelte";
@@ -26,7 +28,7 @@
   }
 
   let { report }: Props = $props();
-  let activeTab = $state<"summary" | "dtsen" | "charts" | "alert" | "all">("summary");
+  let activeTab = $state<"summary" | "target2030" | "dtsen" | "charts" | "alert" | "all">("summary");
   let chartTopic = $state<"semua" | "enklave" | "dompet" | "kerja" | "desa_umkm" | "lingkungan">("semua");
 
   const topicFilters: { id: typeof chartTopic; label: string }[] = [
@@ -43,6 +45,7 @@
     const t = params.get("tampilan");
     const tp = params.get("topik");
     if (t === "grafik" || t === "charts") activeTab = "charts";
+    else if (t === "target2030" || t === "target") activeTab = "target2030";
     else if (t === "dtsen" || t === "desil1") activeTab = "dtsen";
     else if (t === "lengkap" || t === "all") activeTab = "all";
     else if (t === "waspada" || t === "alert") activeTab = "alert";
@@ -81,6 +84,12 @@
         <button type="button" class="calm-tab" class:is-active={activeTab === "summary"} onclick={() => (activeTab = "summary")}>
           <span>Ringkasan 6 Meteran</span>
         </button>
+        {#if report.macro_targets_2030}
+          <button type="button" class="calm-tab" class:is-active={activeTab === "target2030"} onclick={() => (activeTab = "target2030")}>
+            <Target size={14} />
+            <span>Target Makro 2030 (6)</span>
+          </button>
+        {/if}
         {#if report.dtsen_live}
           <button type="button" class="calm-tab" class:is-active={activeTab === "dtsen"} onclick={() => (activeTab = "dtsen")}>
             <MapPin size={14} />
@@ -151,6 +160,10 @@
       {/if}
     {/if}
 
+    {#if activeTab === "target2030" && report.macro_targets_2030}
+      <MacroTarget2030Panel tracker={report.macro_targets_2030} />
+    {/if}
+
     {#if activeTab === "dtsen" && report.dtsen_live}
       <DtsenDesil1Panel dtsen={report.dtsen_live} />
     {/if}
@@ -175,6 +188,9 @@
     {/if}
 
     {#if activeTab === "all"}
+      {#if report.macro_targets_2030}
+        <MacroTarget2030Panel tracker={report.macro_targets_2030} />
+      {/if}
       <WelfareMeterGrid meters={visibleMeters} />
       {#if report.external_pressure_live}
         <WelfareExternalPressurePanel pressure={report.external_pressure_live} />

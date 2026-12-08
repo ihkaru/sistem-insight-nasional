@@ -47,6 +47,8 @@ pub struct WelfareDashboardReport {
     pub dtsen_live: Option<crate::DtsenMempawahLive>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub external_pressure_live: Option<crate::WelfareExternalPressureLive>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub macro_targets_2030: Option<crate::MacroTargetTrackerReport>,
     pub traps: Vec<WelfareMethodTrap>,
     pub roadmap_gaps: Vec<WelfareRoadmapGap>,
 }
@@ -1440,6 +1442,7 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
         sp2kp_monthly_series: m6.sp2kp_sebukit_rama_monthly_2024_2026.clone(),
         dtsen_live: None,
         external_pressure_live: None,
+        macro_targets_2030: None,
         traps,
         roadmap_gaps,
     })
@@ -1453,6 +1456,9 @@ pub async fn load_welfare_dashboard_report_live(
     store: Option<&crate::store::CentralStore>,
 ) -> SinResult<WelfareDashboardReport> {
     let mut report = load_welfare_dashboard_report(repo_root)?;
+    if let Ok(targets) = crate::load_mempawah_macro_targets_live(repo_root, store).await {
+        report.macro_targets_2030 = Some(targets);
+    }
     let Some(st) = store else {
         return Ok(report);
     };

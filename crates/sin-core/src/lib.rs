@@ -10,6 +10,7 @@ pub mod diversity;
 pub mod doctor;
 pub mod error;
 pub mod eurostat_forensics;
+pub mod external_signals_charts;
 pub mod external_sync;
 pub mod facets;
 pub mod feedback;
@@ -19,6 +20,7 @@ pub mod growth_quality;
 pub mod ingest;
 pub mod ingest_guard;
 pub mod kalbar_ckan;
+pub mod macro_targets;
 pub mod models;
 pub mod policy_brief;
 pub mod roadmap;
@@ -104,6 +106,14 @@ pub use data_access::{
 pub use sp2kp_sync::{
     DEFAULT_SP2KP_PASAR_ID, DISNAKERTRANS_UMK_API_URL, SP2KP_BASE_URL, Sp2kpLiveSummary,
     infer_source_lifecycle, query_sp2kp_live_summary, sync_sp2kp_live, watch_external_releases,
+};
+pub use external_signals_charts::{
+    AseanCountrySeries, AseanMultiYearHistory, ClimateHistory, CommoditiesHistory,
+    ExternalSignalsHistory, FxMonetaryHistory, load_external_signals_history_from_pg,
+};
+pub use macro_targets::{
+    MacroTargetIndicator, MacroTargetPoint, MacroTargetTrackerReport,
+    load_mempawah_macro_targets_live,
 };
 pub use geo_spatial::{
     DesaWilkerstatMuatan, MempawahSpatialIndex, load_mempawah_desa_muatan, mempawah_spatial_index,

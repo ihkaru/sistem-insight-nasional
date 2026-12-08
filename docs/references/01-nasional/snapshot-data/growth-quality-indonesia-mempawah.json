@@ -228,6 +228,15 @@
       }
     ],
     "growth_vs_consumption": [
+      { "period": "2011", "gdp_growth_pct": 3.00, "pkrt_growth_pct": 2.34, "pkrt_share_pct": 60.90 },
+      { "period": "2012", "gdp_growth_pct": 4.06, "pkrt_growth_pct": 5.35, "pkrt_share_pct": 62.18 },
+      { "period": "2013", "gdp_growth_pct": 5.44, "pkrt_growth_pct": 6.09, "pkrt_share_pct": 62.21 },
+      { "period": "2014", "gdp_growth_pct": 5.67, "pkrt_growth_pct": 3.47, "pkrt_share_pct": 61.98 },
+      { "period": "2015", "gdp_growth_pct": 5.62, "pkrt_growth_pct": 4.67, "pkrt_share_pct": 61.66 },
+      { "period": "2016", "gdp_growth_pct": 5.99, "pkrt_growth_pct": 5.73, "pkrt_share_pct": 61.30 },
+      { "period": "2017", "gdp_growth_pct": 5.87, "pkrt_growth_pct": 4.96, "pkrt_share_pct": 60.48 },
+      { "period": "2018", "gdp_growth_pct": 5.76, "pkrt_growth_pct": 5.55, "pkrt_share_pct": 59.62 },
+      { "period": "2019", "gdp_growth_pct": 5.78, "pkrt_growth_pct": 4.76, "pkrt_share_pct": 58.82 },
       { "period": "2020", "gdp_growth_pct": 0.18, "pkrt_growth_pct": 0.21, "pkrt_share_pct": 58.96 },
       { "period": "2021", "gdp_growth_pct": 4.10, "pkrt_growth_pct": 2.40, "pkrt_share_pct": 58.02 },
       { "period": "2022", "gdp_growth_pct": 4.70, "pkrt_growth_pct": 4.73, "pkrt_share_pct": 58.19 },
@@ -245,12 +254,18 @@
       { "year": "2025", "pendapatan_miliar_rp": 1078.7, "pad_share_pct": 16.66, "tkdd_share_pct": 77.04, "pegawai_share_pct": 46.82, "modal_share_pct": 7.91 }
     ],
     "labor_welfare_series": [
-      { "year": "2020", "informal_pct": 57.68, "poverty_p0_pct": 4.95, "tpt_pct": 7.55, "gini": 0.305 },
-      { "year": "2021", "informal_pct": 55.38, "poverty_p0_pct": 5.18, "tpt_pct": 7.71, "gini": 0.304 },
-      { "year": "2022", "informal_pct": 52.84, "poverty_p0_pct": 5.32, "tpt_pct": 7.48, "gini": 0.289 },
-      { "year": "2023", "informal_pct": 53.03, "poverty_p0_pct": 5.21, "tpt_pct": 7.33, "gini": 0.284 },
-      { "year": "2024", "informal_pct": 51.14, "poverty_p0_pct": 4.83, "tpt_pct": 6.78, "gini": 0.281 },
-      { "year": "2025", "informal_pct": 57.39, "poverty_p0_pct": 4.49, "tpt_pct": 4.74, "gini": 0.257 }
+      { "year": "2015", "informal_pct": 56.32, "poverty_p0_pct": 5.52, "tpt_pct": 7.12, "gini": 0.289 },
+      { "year": "2016", "informal_pct": null, "poverty_p0_pct": 5.75, "tpt_pct": null, "gini": 0.351 },
+      { "year": "2017", "informal_pct": 54.98, "poverty_p0_pct": 5.94, "tpt_pct": 6.72, "gini": 0.313 },
+      { "year": "2018", "informal_pct": 50.40, "poverty_p0_pct": 5.61, "tpt_pct": 6.79, "gini": 0.270 },
+      { "year": "2019", "informal_pct": 46.61, "poverty_p0_pct": 5.32, "tpt_pct": 5.11, "gini": 0.292 },
+      { "year": "2020", "informal_pct": 57.48, "poverty_p0_pct": 4.95, "tpt_pct": 7.55, "gini": 0.273 },
+      { "year": "2021", "informal_pct": 54.92, "poverty_p0_pct": 5.18, "tpt_pct": 7.71, "gini": 0.283 },
+      { "year": "2022", "informal_pct": 54.09, "poverty_p0_pct": 5.32, "tpt_pct": 7.48, "gini": 0.302 },
+      { "year": "2023", "informal_pct": 55.57, "poverty_p0_pct": 5.21, "tpt_pct": 7.33, "gini": 0.291 },
+      { "year": "2024", "informal_pct": 51.14, "poverty_p0_pct": 4.83, "tpt_pct": 6.78, "gini": 0.254 },
+      { "year": "2025", "informal_pct": 57.39, "poverty_p0_pct": 4.49, "tpt_pct": 4.74, "gini": 0.257 },
+      { "year": "2026", "informal_pct": null, "poverty_p0_pct": 4.01, "tpt_pct": 4.30, "gini": null }
     ],
     "local_countermeasures": [
       "Fokus Saluran Pasar di 9 kecamatan: ikat vokasi lokal, kuota serapan tenaga kerja proyek Kijing/SGAR, dan kemitraan rantai pasok pangan/logistik UMKM Mempawah agar pendapatan masuk dompet warga sebelum pajak.",

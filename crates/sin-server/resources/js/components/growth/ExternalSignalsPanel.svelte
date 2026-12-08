@@ -4,6 +4,7 @@
   import Globe2 from "lucide-svelte/icons/globe-2";
   import Package from "lucide-svelte/icons/package";
   import Badge from "@/components/ui/Badge.svelte";
+  import ExternalSignalsCharts from "@/components/growth/ExternalSignalsCharts.svelte";
   import type { ExternalSignalsLive } from "@/lib/growth-quality-types";
 
   interface Props {
@@ -88,7 +89,12 @@
         {#each signals.asean_tax_peers as row (row.country_iso3)}
           <div class="ext-peer-row" class:is-idn={row.highlight}>
             <div class="ext-peer-meta">
-              <strong>{row.country_name} ({row.year})</strong>
+              <strong>
+                {row.country_name} ({row.year})
+                {#if row.source_note}
+                  <span style="font-weight: 400; font-size: 0.74rem; color: var(--ink-muted)"> · {row.source_note}</span>
+                {/if}
+              </strong>
               <span class="ext-peer-num">
                 {row.tax_ratio_pct.toFixed(2).replace(".", ",")}% PDB
                 {#if row.gdp_growth_pct !== null}
@@ -107,9 +113,13 @@
         {/each}
       </div>
       <span class="ext-src" style="margin-top: 0.65rem; display: block">
-        Sumber: World Bank Open Data WDI (GC.TAX.TOTL.GD.ZS &amp; NY.GDP.MKTP.KD.ZG) — PostgreSQL Live
+        Sumber: World Bank Open Data WDI (GC.TAX.TOTL.GD.ZS &amp; NY.GDP.MKTP.KD.ZG) &amp; Kemenkeu RI LKPP (Indonesia) — PostgreSQL Live
       </span>
     </div>
+  {/if}
+
+  {#if signals.history}
+    <ExternalSignalsCharts history={signals.history} />
   {/if}
 </section>
 

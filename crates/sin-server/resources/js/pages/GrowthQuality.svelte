@@ -8,11 +8,13 @@
   import Globe2 from "lucide-svelte/icons/globe-2";
   import HeartPulse from "lucide-svelte/icons/heart-pulse";
   import ShieldAlert from "lucide-svelte/icons/shield-alert";
+  import Target from "lucide-svelte/icons/target";
   import AppShell from "@/components/layout/AppShell.svelte";
   import Badge from "@/components/ui/Badge.svelte";
   import GrowthQualityCharts from "@/components/growth/GrowthQualityCharts.svelte";
   import GrowthRulesAndLeaks from "@/components/growth/GrowthRulesAndLeaks.svelte";
   import ExternalSignalsPanel from "@/components/growth/ExternalSignalsPanel.svelte";
+  import MacroTarget2030Panel from "@/components/growth/MacroTarget2030Panel.svelte";
   import type { GrowthQualityReport } from "@/lib/growth-quality-types";
 
   interface Props {
@@ -20,17 +22,24 @@
   }
 
   let { report }: Props = $props();
-  // Default Nasional (Indonesia) dulu, kemudian switcher ke Kab. Mempawah
-  let scope = $state<"indonesia" | "mempawah">("indonesia");
+  // Default Nasional (Indonesia) dulu, kemudian switcher ke Kab. Mempawah & Target Makro 2030
+  let scope = $state<"indonesia" | "mempawah" | "target2030">("indonesia");
 
   onMount(() => {
-    const q = new URLSearchParams(window.location.search).get("lokus");
-    if (q === "mempawah" || q === "6104" || q === "6102") {
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get("lokus") ?? params.get("wilayah");
+    const t = params.get("tampilan");
+    if (t === "target2030" || q === "target2030") {
+      scope = "target2030";
+    } else if (q === "mempawah" || q === "6104" || q === "6102") {
       scope = "mempawah";
     }
   });
 
-  const active = $derived(scope === "indonesia" ? report.indonesia : report.mempawah);
+  const activeScope = $derived<"indonesia" | "mempawah">(
+    scope === "indonesia" ? "indonesia" : "mempawah"
+  );
+  const active = $derived(activeScope === "indonesia" ? report.indonesia : report.mempawah);
 </script>
 
 <AppShell
@@ -81,6 +90,17 @@
           <Building2 size={14} />
           <span>2. Kab. Mempawah (Kasus Proyek Besar)</span>
         </button>
+        {#if report.macro_targets_2030}
+          <button
+            type="button"
+            class="calm-tab"
+            class:is-active={scope === "target2030"}
+            onclick={() => (scope = "target2030")}
+          >
+            <Target size={14} />
+            <span>3. Target Makro Mempawah 2030</span>
+          </button>
+        {/if}
         <Link href="/kesejahteraan" class="calm-tab">
           <HeartPulse size={14} />
           <span>Dashboard 5+1</span>
@@ -92,49 +112,57 @@
       </div>
     </section>
 
-    <section class="welfare-verdict" aria-label="Ringkasan Kualitas Pertumbuhan Wilayah">
-      <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem; flex-wrap: wrap">
-        <Badge tone="warn">
-          <ShieldAlert size={12} />
-          <span>{active.verdict_badge}</span>
-        </Badge>
-        <span style="font-size: 0.82rem; color: var(--ink-muted)">{active.scope_name}</span>
-      </div>
-      <h2 style="margin: 0 0 0.35rem; font-size: 1.22rem">{active.verdict_title}</h2>
-      <p style="margin: 0 0 0.55rem; color: var(--ink-secondary)">{active.verdict_summary}</p>
-      <p style="margin: 0; font-size: 0.86rem; color: var(--ink-muted)">
-        <strong>Prinsip baca:</strong> {report.core_thesis.key_principle}
-      </p>
-    </section>
+    {#if scope === "target2030" && report.macro_targets_2030}
+      <MacroTarget2030Panel tracker={report.macro_targets_2030} />
+    {:else}
+      <section class="welfare-verdict" aria-label="Ringkasan Kualitas Pertumbuhan Wilayah">
+        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem; flex-wrap: wrap">
+          <Badge tone="warn">
+            <ShieldAlert size={12} />
+            <span>{active.verdict_badge}</span>
+          </Badge>
+          <span style="font-size: 0.82rem; color: var(--ink-muted)">{active.scope_name}</span>
+        </div>
+        <h2 style="margin: 0 0 0.35rem; font-size: 1.22rem">{active.verdict_title}</h2>
+        <p style="margin: 0 0 0.55rem; color: var(--ink-secondary)">{active.verdict_summary}</p>
+        <p style="margin: 0; font-size: 0.86rem; color: var(--ink-muted)">
+          <strong>Prinsip baca:</strong> {report.core_thesis.key_principle}
+        </p>
+      </section>
 
-    <section class="gq-kpi-grid" aria-label="Empat Sinyal Utama Kualitas Pertumbuhan">
-      {#each active.kpis as kpi (kpi.label)}
-        <article class="card gq-kpi-card">
-          <div style="display: flex; justify-content: space-between; gap: 0.4rem; align-items: center">
-            <span class="gq-kpi-label">{kpi.label}</span>
-            <Badge tone={kpi.tone === "alert" ? "warn" : "neutral"}>{kpi.period}</Badge>
-          </div>
-          <strong class="gq-kpi-val">{kpi.value}</strong>
-          <p class="gq-kpi-note">{kpi.note}</p>
-          <span class="gq-kpi-src">Sumber: {kpi.source}</span>
-        </article>
-      {/each}
-    </section>
+      <section class="gq-kpi-grid" aria-label="Empat Sinyal Utama Kualitas Pertumbuhan">
+        {#each active.kpis as kpi (kpi.label)}
+          <article class="card gq-kpi-card">
+            <div style="display: flex; justify-content: space-between; gap: 0.4rem; align-items: center">
+              <span class="gq-kpi-label">{kpi.label}</span>
+              <Badge tone={kpi.tone === "alert" ? "warn" : "neutral"}>{kpi.period}</Badge>
+            </div>
+            <strong class="gq-kpi-val">{kpi.value}</strong>
+            <p class="gq-kpi-note">{kpi.note}</p>
+            <span class="gq-kpi-src">Sumber: {kpi.source}</span>
+          </article>
+        {/each}
+      </section>
 
-    <GrowthQualityCharts {scope} indonesia={report.indonesia} mempawah={report.mempawah} />
+      <GrowthQualityCharts scope={activeScope} indonesia={report.indonesia} mempawah={report.mempawah} />
 
-    {#if report.external_signals}
-      <ExternalSignalsPanel signals={report.external_signals} />
+      {#if activeScope === "mempawah" && report.macro_targets_2030}
+        <MacroTarget2030Panel tracker={report.macro_targets_2030} />
+      {/if}
+
+      {#if report.external_signals}
+        <ExternalSignalsPanel signals={report.external_signals} />
+      {/if}
+
+      <GrowthRulesAndLeaks
+        scope={activeScope}
+        rules={report.four_structural_rules}
+        leaks={report.four_fiscal_leaks}
+        channels={report.two_channels}
+      />
     {/if}
 
-    <GrowthRulesAndLeaks
-      {scope}
-      rules={report.four_structural_rules}
-      leaks={report.four_fiscal_leaks}
-      channels={report.two_channels}
-    />
-
-    {#if scope === "mempawah"}
+    {#if activeScope === "mempawah"}
       <section class="card gq-action-box" aria-label="Langkah Koreksi Lokal Mempawah">
         <h2 style="margin: 0 0 0.5rem; font-size: 1.08rem">
           Langkah Agar Pertumbuhan Ekonomi Lebih Terasa di Kabupaten Mempawah

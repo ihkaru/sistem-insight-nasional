@@ -42,6 +42,15 @@
   const mpLaborLabels = $derived(mempawah.labor_welfare_series.map((p) => p.year));
   const mpInformalVals = $derived(mempawah.labor_welfare_series.map((p) => p.informal_pct));
   const mpPovVals = $derived(mempawah.labor_welfare_series.map((p) => p.poverty_p0_pct));
+  const mpGdpSpan = $derived(
+    mpGdpLabels.length > 1 ? `${mpGdpLabels[0]}–${mpGdpLabels.at(-1)}` : "2011–2026 Q3"
+  );
+  const mpApbdSpan = $derived(
+    mpApbdLabels.length > 1 ? `${mpApbdLabels[0]}–${mpApbdLabels.at(-1)}` : "2020–2026*"
+  );
+  const mpLaborSpan = $derived(
+    mpLaborLabels.length > 1 ? `${mpLaborLabels[0]}–${mpLaborLabels.at(-1)}` : "2015–2026"
+  );
 </script>
 
 <section class="welfare-gallery" aria-label="Grafik Kualitas Pertumbuhan Ekonomi">
@@ -68,6 +77,7 @@
         source="Kemenkeu RI — LKPP & Nota Keuangan APBN (2020–2025)"
         decimals={2}
         unit="%"
+        referenceLines={[{ value: 3, label: "Batas Defisit UU 3%", color: "var(--accent-clay)" }]}
         labels={idFiscLabels}
         series={[
           { name: "Tax Ratio (% PDB)", color: "var(--brand-teal)", values: idTaxVals },
@@ -104,10 +114,10 @@
       />
     {:else}
       <WelfareLineChart
-        title="1. Ekonomi Mempawah vs Belanja Warga (2020–2026 Q3)"
-        subtitle="PDRB melesat +8,24% (2025) & +7,67% (2026 Q3), tetapi belanja warga (PK-RT) tertinggal di +4,84% & +4,65% (porsi turun ke 52,74%)."
-        scope="Kab. Mempawah"
-        source="BPS Kab. Mempawah — PDRB Pengeluaran ADHK 2010 & Triwulanan (2020–2026 Q3)"
+        title={`1. Ekonomi Mempawah vs Belanja Warga (${mpGdpSpan}, ${mpGdpLabels.length} Titik)`}
+        subtitle="Seri panjang 16 tahun: sejak 2024 PDRB melesat (+6,62% → +8,24% → +7,67% Q3), tetapi belanja warga (PK-RT) tertahan di 4,65%–5,49% (porsi turun dari 62,2% ke 52,74%)."
+        scope={`Kab. Mempawah · ${mpGdpSpan}`}
+        source="BPS Kab. Mempawah — PDRB Pengeluaran ADHK 2010 & Triwulanan (2011–2026 Q3, PostgreSQL Live)"
         decimals={2}
         unit="%"
         labels={mpGdpLabels}
@@ -118,10 +128,10 @@
       />
 
       <WelfareLineChart
-        title="2. Bukti Titik Bocor HKPD: Ketergantungan TKDD Pusat vs Kemandirian PAD"
-        subtitle="PPh Badan & PPN masuk 100% APBN (UU 1/2022 HKPD); saat PDRB rekor 2025, TKDD tetap 77,04% dan PAD hanya 16,66%."
-        scope="APBD Kab. Mempawah"
-        source="DJPK Kemenkeu SIKD — Realisasi APBD Kab. Mempawah (kode 14/05, 2020–2025)"
+        title={`2. Bukti Titik Bocor HKPD: Ketergantungan TKDD Pusat vs Kemandirian PAD (${mpApbdSpan})`}
+        subtitle="PPh Badan & PPN masuk 100% APBN (UU 1/2022 HKPD); saat PDRB rekor 2025, TKDD tetap 77,04% dan PAD hanya 16,66% (2026* realisasi berjalan DJPK)."
+        scope={`APBD Mempawah · ${mpApbdSpan}`}
+        source="DJPK Kemenkeu SIKD — Realisasi APBD Kab. Mempawah (kode 14/05, 2020–2026* PostgreSQL Live)"
         decimals={2}
         unit="%"
         labels={mpApbdLabels}
@@ -132,10 +142,10 @@
       />
 
       <WelfareLineChart
-        title="3. Titik Bocor Belanja Daerah: Belanja Pegawai vs Belanja Modal Produktif"
-        subtitle="Belanja Pegawai naik ke 46,82% (2025), sedangkan Belanja Modal produktif anjlok dari 23,05% (2024) ke 7,91% (2025)."
-        scope="Belanja APBD Mempawah"
-        source="DJPK Kemenkeu SIKD — Realisasi Belanja APBD Kab. Mempawah (2020–2025)"
+        title={`3. Titik Bocor Belanja Daerah: Belanja Pegawai vs Belanja Modal Produktif (${mpApbdSpan})`}
+        subtitle="Belanja Pegawai naik ke 46,82% (2025) & 55,52% (2026* berjalan), sedangkan Belanja Modal anjlok dari 23,05% (2024) ke 7,91% (2025) & 2,62% (2026*)."
+        scope={`Belanja APBD · ${mpApbdSpan}`}
+        source="DJPK Kemenkeu SIKD — Realisasi Belanja APBD Kab. Mempawah (2020–2026* PostgreSQL Live)"
         decimals={2}
         unit="%"
         labels={mpApbdLabels}
@@ -146,10 +156,10 @@
       />
 
       <WelfareLineChart
-        title="4. Saluran Pasar Mempawah: Pekerja Informal vs Kemiskinan P0 (2020–2025)"
-        subtitle="Kemiskinan P0 turun ke 4,49% (2025; 4,01% di 2026), tetapi pekerja informal naik kembali ke 57,39% (Ags 2025)."
-        scope="Kab. Mempawah"
-        source="BPS Kab. Mempawah & Prov. Kalbar — Sakernas (2020–2025) & Susenas (2020–2025)"
+        title={`4. Saluran Pasar Mempawah: Pekerja Informal vs Kemiskinan P0 (${mpLaborSpan})`}
+        subtitle="Seri 12 tahun: Kemiskinan P0 turun dari 5,94% (2017) ke 4,01% (2026), tetapi pekerja informal kembali naik ke 57,39% (Ags 2025; 2016 tdk rilis Sakernas)."
+        scope={`Kab. Mempawah · ${mpLaborSpan}`}
+        source="BPS Kab. Mempawah & Prov. Kalbar — Sakernas (2015–2025) & Susenas (2015–2026, PostgreSQL Live)"
         decimals={2}
         unit="%"
         labels={mpLaborLabels}

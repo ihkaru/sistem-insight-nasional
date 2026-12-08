@@ -13,6 +13,7 @@ import type {
 } from "./welfare-micro-types";
 
 export * from "./welfare-micro-types";
+import type { MacroTargetTrackerReport } from "./growth-live-types";
 export * from "./welfare-live-types";
 import type { DtsenMempawahLive, WelfareExternalPressureLive } from "./welfare-live-types";
 
@@ -199,6 +200,7 @@ export interface WelfareDashboardReport {
   sp2kp_monthly_series: Sp2kpMonthlyPricePoint[];
   dtsen_live?: DtsenMempawahLive;
   external_pressure_live?: WelfareExternalPressureLive;
+  macro_targets_2030?: MacroTargetTrackerReport;
   traps: WelfareMethodTrap[];
   roadmap_gaps: WelfareRoadmapGap[];
 }

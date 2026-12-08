@@ -100,10 +100,10 @@ pub struct LocalApbdStructurePoint {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct LaborWelfarePoint {
     pub year: String,
-    pub informal_pct: f64,
+    pub informal_pct: Option<f64>,
     pub poverty_p0_pct: f64,
-    pub tpt_pct: f64,
-    pub gini: f64,
+    pub tpt_pct: Option<f64>,
+    pub gini: Option<f64>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -158,6 +158,8 @@ pub struct AseanTaxPeerRow {
     pub tax_ratio_pct: f64,
     pub gdp_growth_pct: Option<f64>,
     pub highlight: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_note: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -167,6 +169,8 @@ pub struct ExternalSignalsLive {
     pub commodity_cards: Vec<ExternalSignalCard>,
     pub climate_cards: Vec<ExternalSignalCard>,
     pub asean_tax_peers: Vec<AseanTaxPeerRow>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub history: Option<crate::ExternalSignalsHistory>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -185,6 +189,8 @@ pub struct GrowthQualityReport {
     pub mempawah: MempawahGrowthQuality,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub external_signals: Option<ExternalSignalsLive>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub macro_targets_2030: Option<crate::MacroTargetTrackerReport>,
 }
 
 fn default_source_mode() -> String {
@@ -214,6 +220,9 @@ pub async fn load_growth_quality_report_live(
     store: Option<&CentralStore>,
 ) -> SinResult<GrowthQualityReport> {
     let mut report = load_growth_quality_report(repo_root)?;
+    if let Ok(targets) = crate::load_mempawah_macro_targets_live(repo_root, store).await {
+        report.macro_targets_2030 = Some(targets);
+    }
     let Some(st) = store else {
         return Ok(report);
     };
@@ -226,8 +235,11 @@ pub async fn load_growth_quality_report_live(
            AND (
              (ref_area_code = '0000' AND indicator_id LIKE 'nat.%')
              OR (ref_area_code = '6104' AND indicator_id IN (
-                 'bps.kemiskinan_persen', 'bps.tpt_persen', 'bps.gini_ratio',
-                 'bps.sakernas_informal_pct', 'bps.pdrb_lpe_persen', 'bps.pkrt_lpe_persen'
+                 'bps.miskin_persen', 'bps.tpt', 'bps.gini',
+                 'bps.sakernas_informal_pct', 'bps.lpe',
+                 'djpk.apbd.pendapatan_realisasi', 'djpk.apbd.pad_kemandirian_pct',
+                 'djpk.apbd.tkdd_realisasi', 'djpk.apbd.belanja_pegawai_share_pct',
+                 'djpk.apbd.belanja_modal_share_pct'
              ))
            )
          ORDER BY time_period ASC, valid_from ASC, obs_id ASC",
@@ -298,7 +310,7 @@ pub async fn load_growth_quality_report_live(
     }
     for pt in &mut report.indonesia.labor_welfare_series {
         if let Some(&v) = nat_map.get(&("nat.informal_pct".into(), pt.year.clone())) {
-            pt.informal_pct = v;
+            pt.informal_pct = Some(v);
             hydrated += 1;
         }
         if let Some(&v) = nat_map.get(&("nat.poverty_p0_pct".into(), pt.year.clone())) {
@@ -306,38 +318,98 @@ pub async fn load_growth_quality_report_live(
             hydrated += 1;
         }
         if let Some(&v) = nat_map.get(&("nat.tpt_pct".into(), pt.year.clone())) {
-            pt.tpt_pct = v;
+            pt.tpt_pct = Some(v);
             hydrated += 1;
         }
         if let Some(&v) = nat_map.get(&("nat.gini".into(), pt.year.clone())) {
-            pt.gini = v;
+            pt.gini = Some(v);
             hydrated += 1;
         }
     }
+    for pt in &mut report.mempawah.growth_vs_consumption {
+        if let Some(&v) = mpw_map.get(&("bps.lpe".into(), pt.period.clone())) {
+            pt.gdp_growth_pct = v;
+            hydrated += 1;
+        }
+    }
+    for pt in &mut report.mempawah.apbd_structure_series {
+        let yr = pt.year.trim_end_matches('*').to_string();
+        if let Some(&v) = mpw_map.get(&("djpk.apbd.pendapatan_realisasi".into(), yr.clone())) {
+            pt.pendapatan_miliar_rp = ((v / 1_000_000_000.0) * 10.0).round() / 10.0;
+            hydrated += 1;
+            if let Some(&tkdd) = mpw_map.get(&("djpk.apbd.tkdd_realisasi".into(), yr.clone())) {
+                if v > 0.0 {
+                    pt.tkdd_share_pct = ((tkdd / v) * 10_000.0).round() / 100.0;
+                    hydrated += 1;
+                }
+            }
+        }
+        if let Some(&v) = mpw_map.get(&("djpk.apbd.pad_kemandirian_pct".into(), yr.clone())) {
+            pt.pad_share_pct = v;
+            hydrated += 1;
+        }
+        if let Some(&v) = mpw_map.get(&("djpk.apbd.belanja_pegawai_share_pct".into(), yr.clone())) {
+            pt.pegawai_share_pct = v;
+            hydrated += 1;
+        }
+        if let Some(&v) = mpw_map.get(&("djpk.apbd.belanja_modal_share_pct".into(), yr.clone())) {
+            pt.modal_share_pct = v;
+            hydrated += 1;
+        }
+    }
+    // Append realisasi berjalan 2026* langsung dari PostgreSQL DJPK jika tersedia
+    if !report.mempawah.apbd_structure_series.iter().any(|p| p.year.starts_with("2026")) {
+        if let (Some(&pend), Some(&pad), Some(&peg), Some(&mod_s)) = (
+            mpw_map.get(&("djpk.apbd.pendapatan_realisasi".into(), "2026".into())),
+            mpw_map.get(&("djpk.apbd.pad_kemandirian_pct".into(), "2026".into())),
+            mpw_map.get(&("djpk.apbd.belanja_pegawai_share_pct".into(), "2026".into())),
+            mpw_map.get(&("djpk.apbd.belanja_modal_share_pct".into(), "2026".into())),
+        ) {
+            let tkdd_pct = mpw_map
+                .get(&("djpk.apbd.tkdd_realisasi".into(), "2026".into()))
+                .map(|&t| if pend > 0.0 { ((t / pend) * 10_000.0).round() / 100.0 } else { 0.0 })
+                .unwrap_or(0.0);
+            report.mempawah.apbd_structure_series.push(LocalApbdStructurePoint {
+                year: "2026*".into(),
+                pendapatan_miliar_rp: ((pend / 1_000_000_000.0) * 10.0).round() / 10.0,
+                pad_share_pct: pad,
+                tkdd_share_pct: tkdd_pct,
+                pegawai_share_pct: peg,
+                modal_share_pct: mod_s,
+            });
+            hydrated += 4;
+        }
+    }
     for pt in &mut report.mempawah.labor_welfare_series {
-        if let Some(&v) = mpw_map.get(&("bps.kemiskinan_persen".into(), pt.year.clone())) {
+        if let Some(&v) = mpw_map.get(&("bps.miskin_persen".into(), pt.year.clone())) {
             pt.poverty_p0_pct = v;
             hydrated += 1;
         }
-        if let Some(&v) = mpw_map.get(&("bps.tpt_persen".into(), pt.year.clone())) {
-            pt.tpt_pct = v;
+        if let Some(&v) = mpw_map.get(&("bps.tpt".into(), pt.year.clone())) {
+            pt.tpt_pct = Some(v);
             hydrated += 1;
         }
-        if let Some(&v) = mpw_map.get(&("bps.gini_ratio".into(), pt.year.clone())) {
-            pt.gini = v;
+        if let Some(&v) = mpw_map.get(&("bps.gini".into(), pt.year.clone())) {
+            pt.gini = Some(v);
             hydrated += 1;
         }
         if let Some(&v) = mpw_map.get(&("bps.sakernas_informal_pct".into(), pt.year.clone())) {
-            pt.informal_pct = v;
+            pt.informal_pct = Some(v);
             hydrated += 1;
         }
     }
 
-    if let Ok(Some(ext)) = load_external_signals_from_pg(st).await {
+    if let Ok(Some(ext)) = load_external_signals_from_pg(st, &nat_map).await {
         hydrated += ext.fx_monetary_cards.len()
             + ext.commodity_cards.len()
             + ext.climate_cards.len()
             + ext.asean_tax_peers.len();
+        if let Some(ref h) = ext.history {
+            hydrated += h.fx_monetary.fx_labels.len()
+                + h.commodities.labels.len()
+                + h.climate.enso_labels.len()
+                + h.asean.years.len();
+        }
         report.external_signals = Some(ext);
     }
 
@@ -371,7 +443,10 @@ fn fmt_id_num(v: f64, decimals: usize) -> String {
     }
 }
 
-async fn load_external_signals_from_pg(store: &CentralStore) -> SinResult<Option<ExternalSignalsLive>> {
+async fn load_external_signals_from_pg(
+    store: &CentralStore,
+    nat_map: &BTreeMap<(String, String), f64>,
+) -> SinResult<Option<ExternalSignalsLive>> {
     let total_rows: i64 = sqlx::query_scalar(
         "SELECT COUNT(*) FROM observations
          WHERE is_current = TRUE
@@ -606,7 +681,34 @@ async fn load_external_signals_from_pg(store: &CentralStore) -> SinResult<Option
             country_name: cname,
             year,
             tax_ratio_pct,
+            source_note: Some("World Bank WDI".into()),
         });
+    }
+    // World Bank WDI (GC.TAX.TOTL.GD.ZS) belum menerbitkan angka terbaru untuk Indonesia;
+    // lengkapi langsung dari PostgreSQL `nat.apbn_tax_ratio_pct` (Kemenkeu RI LKPP 2024) agar pembanding utuh.
+    if !asean_tax_peers.iter().any(|r| r.country_iso3 == "IDN") {
+        let idn_tax = nat_map
+            .get(&("nat.apbn_tax_ratio_pct".into(), "2024".into()))
+            .copied()
+            .map(|v| ("2024".to_string(), v))
+            .or_else(|| {
+                nat_map
+                    .iter()
+                    .rev()
+                    .find(|((k, _), _)| k == "nat.apbn_tax_ratio_pct")
+                    .map(|((_, y), &v)| (y.clone(), v))
+            });
+        if let Some((yr, tax_ratio_pct)) = idn_tax {
+            asean_tax_peers.push(AseanTaxPeerRow {
+                country_iso3: "IDN".into(),
+                country_name: "Indonesia".into(),
+                year: yr,
+                tax_ratio_pct,
+                gdp_growth_pct: gdp_map.get("IDN").copied(),
+                highlight: true,
+                source_note: Some("Kemenkeu RI LKPP (WDI kosong)".into()),
+            });
+        }
     }
     asean_tax_peers.sort_by(|a, b| {
         b.tax_ratio_pct
@@ -614,12 +716,15 @@ async fn load_external_signals_from_pg(store: &CentralStore) -> SinResult<Option
             .unwrap_or(std::cmp::Ordering::Equal)
     });
 
+    let history = crate::load_external_signals_history_from_pg(store).await.ok();
+
     Ok(Some(ExternalSignalsLive {
         total_external_rows: total_rows,
         fx_monetary_cards,
         commodity_cards,
         climate_cards,
         asean_tax_peers,
+        history,
     }))
 }
 

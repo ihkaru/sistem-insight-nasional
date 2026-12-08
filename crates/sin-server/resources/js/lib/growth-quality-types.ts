@@ -1,3 +1,10 @@
+import type {
+  ExternalSignalsHistory,
+  MacroTargetTrackerReport,
+} from "./growth-live-types";
+
+export * from "./growth-live-types";
+
 export interface GrowthQualityThesis {
   kicker: string;
   title: string;
@@ -77,10 +84,10 @@ export interface LocalApbdStructurePoint {
 
 export interface LaborWelfarePoint {
   year: string;
-  informal_pct: number;
+  informal_pct: number | null;
   poverty_p0_pct: number;
-  tpt_pct: number;
-  gini: number;
+  tpt_pct: number | null;
+  gini: number | null;
 }
 
 export interface IndonesiaGrowthQuality {
@@ -131,6 +138,7 @@ export interface AseanTaxPeerRow {
   tax_ratio_pct: number;
   gdp_growth_pct: number | null;
   highlight: boolean;
+  source_note?: string;
 }
 
 export interface ExternalSignalsLive {
@@ -139,6 +147,7 @@ export interface ExternalSignalsLive {
   commodity_cards: ExternalSignalCard[];
   climate_cards: ExternalSignalCard[];
   asean_tax_peers: AseanTaxPeerRow[];
+  history?: ExternalSignalsHistory;
 }
 
 export interface GrowthQualityReport {
@@ -153,4 +162,5 @@ export interface GrowthQualityReport {
   indonesia: IndonesiaGrowthQuality;
   mempawah: MempawahGrowthQuality;
   external_signals?: ExternalSignalsLive;
+  macro_targets_2030?: MacroTargetTrackerReport;
 }
