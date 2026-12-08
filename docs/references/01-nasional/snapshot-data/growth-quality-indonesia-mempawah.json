@@ -1,0 +1,261 @@
+{
+  "schema_version": "1.0.0",
+  "generated_date": "2026-12-08",
+  "core_thesis": {
+    "kicker": "Pemantau Kualitas Pertumbuhan Ekonomi · Nasional & Daerah",
+    "title": "Pertumbuhan Ekonomi adalah Syarat Perlu, Bukan Syarat Cukup bagi Kesejahteraan",
+    "summary": "Tidak ada negara atau daerah yang berhasil memangkas kemiskinan secara masif tanpa pertumbuhan PDB/PDRB. Namun, dampak setiap 1% pertumbuhan terhadap isi dompet warga sangat ditentukan oleh saluran transmisinya: Saluran Pasar (cepat, langsung, minim bocor) vs Saluran Fiskal (lambat, tak langsung, rawan bocor di empat titik).",
+    "key_principle": "Kesalahannya bukan pada target pertumbuhan itu sendiri, melainkan pada anggapan bahwa setiap 1% pertumbuhan dari sektor apa pun punya dampak yang sama terhadap rakyat kecil, serta menggantungkan harapan pada tetesan balik APBN pusat yang secara hukum fiskal memang tidak didesain untuk langsung mengembalikan pajak korporasi besar ke kabupaten lokasi proyek."
+  },
+  "four_structural_rules": [
+    {
+      "id": "rule-01",
+      "code": "Aturan 1",
+      "title": "Batas Defisit 3% & Utang 60% PDB (UU No. 17/2003)",
+      "mechanism": "PDB adalah angka pembagi (denominator) dari rasio defisit dan utang negara. Saat pertumbuhan melambat, ruang belanja negara langsung tercekik secara otomatis.",
+      "indonesia_proof": "Pasca pandemi (defisit -6,14% di 2020), APBN kembali di bawah batas 3% sejak 2022 (-2,35%) hingga 2025 (-2,50%) & target 2026 (-2,68%), dengan rasio utang dijaga di 39,2%–40,9% PDB.",
+      "mempawah_proof": "Pemda kabupaten tidak boleh menerbitkan SBN bebas; ruang belanjanya sangat bergantung pada transfer APBN (77,04% dari pendapatan APBD 2025 Mempawah berasal dari TKDD).",
+      "source": "UU No. 17/2003 Keuangan Negara; Kemenkeu RI — LKPP & Nota Keuangan APBN 2020–2026; DJPK SIKD Mempawah"
+    },
+    {
+      "id": "rule-02",
+      "code": "Aturan 2",
+      "title": "Rumus Target Pajak APBN & Tax Buoyancy",
+      "mechanism": "Proyeksi penerimaan negara tiap tahun dihitung dari asumsi pertumbuhan PDB nominal dikalikan elastisitas pajak. Tanpa ekspansi ekonomi, kapasitas membiayai bansos, pendidikan, dan kesehatan mentok.",
+      "indonesia_proof": "Tax ratio Indonesia berkisar 10,08%–10,38% PDB (2022–2024; target 2025 10,02%), masih tertinggal dibanding peers ASEAN sehingga ruang fiskal sangat sensitif pada laju PDB.",
+      "mempawah_proof": "Kemandirian PAD Mempawah hanya 16,66% pada 2025 (Rp179,7 M dari total pendapatan Rp1.078,7 M), bertumpu pada pajak lokal (PBJT, PBB-P2, BPHTB).",
+      "source": "Kemenkeu RI — APBN KiTa 2020–2026; DJPK Kemenkeu SIKD Kab. Mempawah (kode 14/05)"
+    },
+    {
+      "id": "rule-03",
+      "code": "Aturan 3",
+      "title": "Penilaian Pasar Keuangan & Biaya Bunga Utang",
+      "mechanism": "Lembaga pemeringkat kredit dan investor SBN membaca laju PDB sebagai jaminan kemampuan bayar. Pertumbuhan kuat menekan imbal hasil (yield) SBN agar beban bunga utang tidak meledak.",
+      "indonesia_proof": "Beban pembayaran bunga utang APBN mencapai Rp488,4 T (2024), Rp552,1 T (outlook 2025), dan Rp599,44 T (RAPBN 2026, ~2,2–2,3% PDB) — menyedot ruang belanja produktif.",
+      "mempawah_proof": "Ketika fiskal pusat tertekan bunga utang & subsidi energi, efisiensi transfer ke daerah (TKD) langsung memangkas ruang belanja modal kabupaten (modal Mempawah turun dari 23,05% di 2024 ke 7,91% di 2025).",
+      "source": "Kemenkeu RI — Nota Keuangan RAPBN 2026; DJPK SIKD Realisasi APBD Mempawah 2020–2026"
+    },
+    {
+      "id": "rule-04",
+      "code": "Aturan 4",
+      "title": "Tekanan Demografi & Target IKU RPJPN/RPJMD",
+      "mechanism": "Jutaan angkatan kerja baru masuk setiap tahun sehingga ekonomi wajib berekspansi agar pengangguran tidak meledak. Di daerah, laju PDRB dikunci sebagai Indikator Kinerja Utama (IKU) RPJMD.",
+      "indonesia_proof": "Pertumbuhan PDB stabil 5,03%–5,47% (2022–2026 Q3) menurunkan TPT nasional dari 7,07% (2020) ke 4,75% (Ags 2026), tetapi pekerja informal tetap 57,93%.",
+      "mempawah_proof": "PDRB Mempawah +8,24% (2025) & +7,67% (2026 Q3) menurunkan TPT ke 4,30% (2026), tetapi pekerja informal justru naik kembali ke 57,39% (Ags 2025) dan 37,60% bekerja <35 jam/minggu (2024).",
+      "source": "BPS RI — Sakernas 2020–2026; BPS Kab. Mempawah & Kalbar — Sakernas 2020–2026; Perda RPJMD Mempawah 3/2025"
+    }
+  ],
+  "four_fiscal_leaks": [
+    {
+      "id": "leak-01",
+      "stage": "1. Usaha Besar Tumbuh → Pajak Melonjak?",
+      "assumption": "Nilai tambah besar otomatis menghasilkan setoran pajak korporasi besar.",
+      "reality": "Banyak mega-proyek, smelter hilirisasi, dan tenant KEK menerima tax holiday (pembebasan PPh Badan 5–20 tahun), tax allowance, dan pembebasan bea masuk barang modal. Selama dekade pertama, PDRB meroket tetapi PPh Badannya nyaris nol.",
+      "indonesia_evidence": "Belanja Perpajakan (Tax Expenditure) Kemenkeu melonjak >2× lipat dari Rp278,3 T (2021) → Rp362,5 T (2023) → Rp400,1 T (2024) → Rp523,6 T (2025; 2,20% PDB) → proyeksi Rp572,9 T (2026).",
+      "mempawah_evidence": "Industri Pengolahan Mempawah melesat +40%–58% (2025–2026 Q3) didorong fasilitas hilirisasi/smelter SGAR & koridor Kijing, tetapi tax holiday pusat menahan lonjakan setoran PPh Badan di fase awal operasi.",
+      "severity": "kritis",
+      "source": "Kemenkeu RI — Laporan Belanja Perpajakan BKF 2021–2026; BPS Kab. Mempawah PDRB 2025–2026 Q3"
+    },
+    {
+      "id": "leak-02",
+      "stage": "2. Pajak Naik → Daerah Lokasi Ikut Kaya?",
+      "assumption": "Kabupaten tempat proyek berdiri otomatis menerima tambahan anggaran besar bagi warganya.",
+      "reality": "Berdasarkan UU No. 1/2022 (HKPD), PPh Badan dan PPN masuk 100% ke APBN pusat dan tidak dibagi hasil lewat DBH. Kabupaten hanya kebagian pajak lokal (PBB-P2, BPHTB, PBJT), DBH PPh 21 (bila NPWP disetor lokal, bukan kantor pusat Jakarta), dan DBH SDA/sawit.",
+      "indonesia_evidence": "Skema distribusi HKPD meredistribusi PPh Badan & PPN ke seluruh Indonesia melalui DAU/DAK nasional, sementara biaya sosial, infrastruktur jalan, dan ekologi ditanggung kabupaten lokasi proyek.",
+      "mempawah_evidence": "Saat PDRB Mempawah melonjak +8,24% (2025), total pendapatan APBD justru turun dari Rp1.196,5 M (2024) ke Rp1.078,7 M (2025) & anggaran 2026 Rp931,0 M; ketergantungan TKDD tetap 77,04% dan PAD hanya 16,66%.",
+      "severity": "kritis",
+      "source": "UU No. 1/2022 tentang HKPD; DJPK Kemenkeu SIKD Realisasi APBD Mempawah 2020–2026"
+    },
+    {
+      "id": "leak-03",
+      "stage": "3. APBN/APBD Membesar → Program Rakyat Kecil?",
+      "assumption": "Tambahan penerimaan langsung mengalir ke layanan produktif bagi warga rentan.",
+      "reality": "Porsi besar anggaran tersedot belanja kaku: bunga utang, belanja pegawai, serta subsidi energi berbasis komoditas yang secara empiris lebih banyak dinikmati kelas menengah-atas. Bansos konsumtif menahan kemiskinan tetapi belum mengangkat produktivitas permanen.",
+      "indonesia_evidence": "Bunga utang APBN 2026 mencapai Rp599,44 T ditambah realisasi subsidi & kompensasi energi-nonenergi Rp415,8 T (s.d. Okt 2026), jauh melampaui ruang belanja modal produktif murni.",
+      "mempawah_evidence": "Belanja Pegawai Mempawah membengkak dari 36,69% (2024) menjadi 46,82% (2025) & 55,52% (realisasi berjalan 2026), sedangkan Belanja Modal produktif anjlok dari 23,05% (2024) ke 7,91% (2025).",
+      "severity": "tinggi",
+      "source": "Kemenkeu RI — APBN KiTa Okt 2026 & Nota Keuangan 2026; DJPK SIKD Mempawah 2020–2026"
+    },
+    {
+      "id": "leak-04",
+      "stage": "4. Belanja Publik → Berputar Kembali ke Korporasi Besar?",
+      "assumption": "Dana publik membangun aset produktif yang dinikmati luas oleh UMKM dan warga lokal.",
+      "reality": "Memiliki dua wajah: wajah produktif (crowding-in jalan, pelabuhan, listrik) vs wajah bermasalah (proyek mercusuar, PMN tanpa kenaikan produktivitas, atau rent-seeking di mana margin proyek kembali berputar di lingkaran kontraktor besar).",
+      "indonesia_evidence": "Rasio investasi/PMTB nasional bertahan tinggi, namun keterlibatan UMKM lokal pada rantai pasok mega-proyek belum otomatis menaikkan porsi pekerja formal (masih 42,07% di Ags 2026).",
+      "mempawah_evidence": "Lonjakan PMTB +94% pada 2024 (porsi PMTB 43,55% PDRB) mendorong pertumbuhan konstruksi/smelter, namun porsi konsumsi warga (PK-RT) menyusut ke 53,73% (2025) & 52,74% (2026 Q3); perlu skema padat karya & kemitraan UMKM lokal.",
+      "severity": "sedang",
+      "source": "BPS RI — PDB & Sakernas Ags 2026; BPS Kab. Mempawah — PDRB Pengeluaran 2020–2026 Q3"
+    }
+  ],
+  "two_channels": [
+    {
+      "id": "market-channel",
+      "name": "Saluran Pasar (Market Channel)",
+      "speed_badge": "Cepat · Langsung · Minim Bocor",
+      "tone": "ok",
+      "how_it_works": "Pertumbuhan terjadi pada sektor yang menyerap banyak tenaga kerja lokal dan membeli bahan baku dari petani, nelayan, serta UMKM setempat (agroindustri, manufaktur padat karya, perdagangan, logistik lokal, pariwisata).",
+      "why_it_works": "Pendapatan langsung masuk ke dompet warga sebelum negara menarik pajak. Di saluran ini, pertumbuhan ekonomi benar-benar bekerja sebagai leading indicator kesejahteraan mikro.",
+      "indonesia_status": "Parsial: Kemiskinan P0 turun ke 8,07% (Mar 2026) & TPT ke 4,75% (Ags 2026), tetapi 57,93% pekerja masih informal dan pertumbuhan PK-RT (+4,98% di 2025) tertinggal tipis di bawah PDB (+5,11%).",
+      "mempawah_status": "Tertekan Enklave: PDRB +8,24% (2025) & +7,67% (2026 Q3), tetapi PK-RT tertinggal (+4,84% / +4,65%), porsi PK-RT menyusut ke 52,74%, dan pekerja informal naik ke 57,39% (Ags 2025)."
+    },
+    {
+      "id": "fiscal-channel",
+      "name": "Saluran Fiskal (Fiscal Channel)",
+      "speed_badge": "Lambat · Tak Langsung · Rawan Bocor",
+      "tone": "warn",
+      "how_it_works": "Pertumbuhan bertumpu pada sektor padat modal atau ekstraktif, lalu kesejahteraan diharapkan menetes lewat pajak korporasi → APBN → transfer daerah, bansos, dan infrastruktur.",
+      "why_it_works": "Gagal menjadi leading indicator otomatis. Baru terasa ke warga kecil jika tax holiday dibatasi ketat, tata kelola bersih, dan belanja diarahkan ke aset produktif kelas bawah (vokasi, kesehatan, irigasi, akses pasar desa — termasuk Dana Desa Permendesa PDT 11/2026).",
+      "indonesia_status": "Rentan Bocor: Tax ratio ~10% PDB sementara Belanja Perpajakan Rp523,6–572,9 T, Bunga Utang Rp599,4 T, dan Subsidi Energi Rp415,8 T menyempitkan ruang aset produktif.",
+      "mempawah_status": "Macet di Pusat-Daerah: PPh Badan & PPN 100% ke APBN (UU 1/2022 HKPD), pendapatan APBD Mempawah turun ke Rp1.078,7 M (2025), dan Belanja Modal anjlok ke 7,91% sementara Belanja Pegawai 46,82%."
+    }
+  ],
+  "indonesia": {
+    "scope_id": "indonesia",
+    "scope_name": "Republik Indonesia (Nasional · 0000)",
+    "subtitle": "Pantauan Kualitas Pertumbuhan Makro, Transmisi Fiskal APBN, & Serapan Kerja Formal Nasional (2020–2026)",
+    "verdict_status": "warning",
+    "verdict_badge": "Nasional · Syarat Perlu Terpenuhi, Saluran Fiskal & Formalisasi Tertahan",
+    "verdict_title": "PDB Stabil 5,0%–5,5%, tetapi Informalitas 57,93% & Belanja Kaku/Tax Expenditure Membesar",
+    "verdict_summary": "Ekonomi Indonesia berhasil menjaga stabilitas makro (PDB +5,11% di 2025 & +5,47% di 2026 Q3, defisit <3% PDB, kemiskinan turun ke 8,07%). Namun kualitas transmisi belum optimal: konsumsi rumah tangga tumbuh sedikit di bawah PDB (porsi turun ke 51,97% di 2026 Q3), pekerja informal masih 57,93%, sementara Belanja Perpajakan (Rp572,9 T) dan Bunga Utang (Rp599,44 T) menyedot ruang fiskal.",
+    "kpis": [
+      {
+        "label": "PDB vs Belanja Warga (PK-RT)",
+        "value": "+5,47% vs +5,04%",
+        "period": "2026 Q3 (2025: +5,11% vs +4,98%)",
+        "tone": "warn",
+        "note": "Porsi PK-RT terhadap PDB menyusut ke 51,97% pada 2026 Q3 (dari 53,88% tahun 2025).",
+        "source": "BPS RI — Pertumbuhan Ekonomi Indonesia 2025 & Triwulan III 2026"
+      },
+      {
+        "label": "Saluran Pasar: Informalitas & Kemiskinan",
+        "value": "57,93% Informal · 8,07% P0",
+        "period": "Ags / Mar 2026",
+        "tone": "warn",
+        "note": "TPT turun ke 4,75% dan Gini ke 0,368, namun lebih dari separuh pekerja tetap tanpa jaminan formal.",
+        "source": "BPS RI — Sakernas Ags 2026 & Susenas Mar 2026"
+      },
+      {
+        "label": "Titik Bocor 1: Tax Ratio vs Belanja Perpajakan",
+        "value": "10,08% PDB · Rp572,9 T Insentif",
+        "period": "2024 / Proyeksi 2026",
+        "tone": "alert",
+        "note": "Belanja perpajakan naik >2× sejak 2021 (Rp278,3 T → Rp523,6 T di 2025 → Rp572,9 T proyeksi 2026).",
+        "source": "Kemenkeu RI — Laporan Belanja Perpajakan BKF 2021–2026"
+      },
+      {
+        "label": "Titik Bocor 3: Bunga Utang & Defisit APBN",
+        "value": "Rp599,4 T Bunga · -2,68% Defisit",
+        "period": "RAPBN / APBN 2026",
+        "tone": "alert",
+        "note": "Bunga utang naik dari Rp488,4 T (2024) ke Rp599,44 T (2026); rasio utang 40,91% PDB (2025, batas UU 60%).",
+        "source": "Kemenkeu RI — Nota Keuangan & APBN KiTa 2024–2026"
+      }
+    ],
+    "growth_vs_consumption": [
+      { "period": "2020", "gdp_growth_pct": -2.07, "pkrt_growth_pct": -2.63, "pkrt_share_pct": 57.60 },
+      { "period": "2021", "gdp_growth_pct": 3.70, "pkrt_growth_pct": 2.02, "pkrt_share_pct": 54.40 },
+      { "period": "2022", "gdp_growth_pct": 5.31, "pkrt_growth_pct": 4.93, "pkrt_share_pct": 52.50 },
+      { "period": "2023", "gdp_growth_pct": 5.05, "pkrt_growth_pct": 4.82, "pkrt_share_pct": 53.18 },
+      { "period": "2024", "gdp_growth_pct": 5.03, "pkrt_growth_pct": 4.92, "pkrt_share_pct": 54.04 },
+      { "period": "2025", "gdp_growth_pct": 5.11, "pkrt_growth_pct": 4.98, "pkrt_share_pct": 53.88 },
+      { "period": "2026 Q3", "gdp_growth_pct": 5.47, "pkrt_growth_pct": 5.04, "pkrt_share_pct": 51.97 }
+    ],
+    "fiscal_space_series": [
+      { "year": "2020", "tax_ratio_pct": 8.33, "deficit_pct_gdp": 6.14, "debt_ratio_pct_gdp": 39.76 },
+      { "year": "2021", "tax_ratio_pct": 9.11, "deficit_pct_gdp": 4.57, "debt_ratio_pct_gdp": 40.73 },
+      { "year": "2022", "tax_ratio_pct": 10.38, "deficit_pct_gdp": 2.35, "debt_ratio_pct_gdp": 39.70 },
+      { "year": "2023", "tax_ratio_pct": 10.31, "deficit_pct_gdp": 1.61, "debt_ratio_pct_gdp": 39.21 },
+      { "year": "2024", "tax_ratio_pct": 10.08, "deficit_pct_gdp": 2.30, "debt_ratio_pct_gdp": 39.81 },
+      { "year": "2025", "tax_ratio_pct": 10.02, "deficit_pct_gdp": 2.50, "debt_ratio_pct_gdp": 40.91 }
+    ],
+    "fiscal_leakage_triliun": [
+      { "year": "2021", "tax_expenditure_t": 278.3, "debt_interest_t": null },
+      { "year": "2023", "tax_expenditure_t": 362.5, "debt_interest_t": null },
+      { "year": "2024", "tax_expenditure_t": 400.1, "debt_interest_t": 488.4 },
+      { "year": "2025", "tax_expenditure_t": 523.6, "debt_interest_t": 552.1 },
+      { "year": "2026*", "tax_expenditure_t": 572.9, "debt_interest_t": 599.44 }
+    ],
+    "labor_welfare_series": [
+      { "year": "2020", "informal_pct": 60.47, "poverty_p0_pct": 10.19, "tpt_pct": 7.07, "gini": 0.381 },
+      { "year": "2021", "informal_pct": 60.80, "poverty_p0_pct": 10.14, "tpt_pct": 6.49, "gini": 0.384 },
+      { "year": "2022", "informal_pct": 60.10, "poverty_p0_pct": 9.57, "tpt_pct": 5.86, "gini": 0.384 },
+      { "year": "2023", "informal_pct": 59.80, "poverty_p0_pct": 9.36, "tpt_pct": 5.32, "gini": 0.388 },
+      { "year": "2024", "informal_pct": 59.50, "poverty_p0_pct": 9.03, "tpt_pct": 4.91, "gini": 0.379 },
+      { "year": "2025", "informal_pct": 58.40, "poverty_p0_pct": 8.47, "tpt_pct": 4.85, "gini": 0.375 },
+      { "year": "2026", "informal_pct": 57.93, "poverty_p0_pct": 8.07, "tpt_pct": 4.75, "gini": 0.368 }
+    ]
+  },
+  "mempawah": {
+    "scope_id": "mempawah",
+    "scope_name": "Kabupaten Mempawah (Lokus Aktif · 61.02 / 6104)",
+    "subtitle": "Studi Kasus Nyata Enklave Hilirisasi: PDRB Melesat +8,24%, tetapi Transmisi Fiskal HKPD & Saluran Pasar Tertinggal",
+    "verdict_status": "alert",
+    "verdict_badge": "Mempawah · Bukti Empiris 4 Titik Kebocoran Fiskal & Risiko Enklave",
+    "verdict_title": "PDRB +8,24% (2025) & +7,67% (2026 Q3), namun APBD Menyusut, Modal 7,91%, & Informalitas Naik 57,39%",
+    "verdict_summary": "Kabupaten Mempawah adalah ilustrasi paling jernih mengapa pertumbuhan PDRB tinggi dari proyek padat modal tidak otomatis memakmurkan APBD maupun warga lokal. Saat Industri Pengolahan melesat >40%, PPh Badan & PPN masuk 100% ke pusat (UU 1/2022 HKPD), realisasi APBD Mempawah justru turun ke Rp1.078,7 M (2025), Belanja Modal anjlok ke 7,91%, dan pekerja informal naik kembali ke 57,39%.",
+    "kpis": [
+      {
+        "label": "PDRB vs Belanja Warga (PK-RT)",
+        "value": "+7,67% vs +4,65%",
+        "period": "2026 Q3 (2025: +8,24% vs +4,84%)",
+        "tone": "alert",
+        "note": "Jarak divergensi +3,40 pp (2025) & +3,02 pp (2026 Q3); porsi PK-RT menyusut ke 52,74%.",
+        "source": "BPS Kab. Mempawah — PDRB Pengeluaran ADHK/ADHB 2020–2026 Q3"
+      },
+      {
+        "label": "Saluran Pasar: Informalitas & Gizi B40",
+        "value": "57,39% Informal · 62,58% Engel B40",
+        "period": "Ags 2025 / Mar 2026",
+        "tone": "alert",
+        "note": "Informal naik dari 51,14% (2024) ke 57,39% (2025); warga 40% terbawah habis 62,58% untuk pangan.",
+        "source": "BPS Prov. Kalbar Sakernas Ags 2025; BPS Mempawah Statistik Kesra 2026"
+      },
+      {
+        "label": "Titik Bocor 2 (HKPD): PAD vs TKDD Pusat",
+        "value": "16,66% PAD · 77,04% TKDD",
+        "period": "Realisasi APBD 2025",
+        "tone": "alert",
+        "note": "Realisasi pendapatan APBD turun dari Rp1.196,5 M (2024) ke Rp1.078,7 M (2025) meski PDRB rekor +8,24%.",
+        "source": "DJPK Kemenkeu SIKD — Realisasi APBD Kab. Mempawah (kode 14/05) 2020–2026"
+      },
+      {
+        "label": "Titik Bocor 3: Belanja Pegawai vs Modal",
+        "value": "46,82% Pegawai · 7,91% Modal",
+        "period": "Realisasi APBD 2025",
+        "tone": "alert",
+        "note": "Belanja Modal produktif anjlok dari 23,05% (2024) ke 7,91% (2025); wajib pengungkit Dana Desa 60 desa.",
+        "source": "DJPK Kemenkeu SIKD Kab. Mempawah 2020–2026; Permendesa PDT No. 11/2026"
+      }
+    ],
+    "growth_vs_consumption": [
+      { "period": "2020", "gdp_growth_pct": 0.18, "pkrt_growth_pct": 0.21, "pkrt_share_pct": 58.96 },
+      { "period": "2021", "gdp_growth_pct": 4.10, "pkrt_growth_pct": 2.40, "pkrt_share_pct": 58.02 },
+      { "period": "2022", "gdp_growth_pct": 4.70, "pkrt_growth_pct": 4.73, "pkrt_share_pct": 58.19 },
+      { "period": "2023", "gdp_growth_pct": 5.09, "pkrt_growth_pct": 4.76, "pkrt_share_pct": 56.93 },
+      { "period": "2024", "gdp_growth_pct": 6.62, "pkrt_growth_pct": 5.49, "pkrt_share_pct": 54.34 },
+      { "period": "2025", "gdp_growth_pct": 8.24, "pkrt_growth_pct": 4.84, "pkrt_share_pct": 53.73 },
+      { "period": "2026 Q3", "gdp_growth_pct": 7.67, "pkrt_growth_pct": 4.65, "pkrt_share_pct": 52.74 }
+    ],
+    "apbd_structure_series": [
+      { "year": "2020", "pendapatan_miliar_rp": 976.6, "pad_share_pct": 10.10, "tkdd_share_pct": 80.75, "pegawai_share_pct": 41.56, "modal_share_pct": 16.77 },
+      { "year": "2021", "pendapatan_miliar_rp": 1022.0, "pad_share_pct": 9.41, "tkdd_share_pct": 79.76, "pegawai_share_pct": 41.98, "modal_share_pct": 17.03 },
+      { "year": "2022", "pendapatan_miliar_rp": 1049.3, "pad_share_pct": 14.72, "tkdd_share_pct": 78.35, "pegawai_share_pct": 40.13, "modal_share_pct": 17.03 },
+      { "year": "2023", "pendapatan_miliar_rp": 1021.9, "pad_share_pct": 13.85, "tkdd_share_pct": 78.41, "pegawai_share_pct": 38.72, "modal_share_pct": 18.07 },
+      { "year": "2024", "pendapatan_miliar_rp": 1196.5, "pad_share_pct": 12.32, "tkdd_share_pct": 77.64, "pegawai_share_pct": 36.69, "modal_share_pct": 23.05 },
+      { "year": "2025", "pendapatan_miliar_rp": 1078.7, "pad_share_pct": 16.66, "tkdd_share_pct": 77.04, "pegawai_share_pct": 46.82, "modal_share_pct": 7.91 }
+    ],
+    "labor_welfare_series": [
+      { "year": "2020", "informal_pct": 57.68, "poverty_p0_pct": 4.95, "tpt_pct": 7.55, "gini": 0.305 },
+      { "year": "2021", "informal_pct": 55.38, "poverty_p0_pct": 5.18, "tpt_pct": 7.71, "gini": 0.304 },
+      { "year": "2022", "informal_pct": 52.84, "poverty_p0_pct": 5.32, "tpt_pct": 7.48, "gini": 0.289 },
+      { "year": "2023", "informal_pct": 53.03, "poverty_p0_pct": 5.21, "tpt_pct": 7.33, "gini": 0.284 },
+      { "year": "2024", "informal_pct": 51.14, "poverty_p0_pct": 4.83, "tpt_pct": 6.78, "gini": 0.281 },
+      { "year": "2025", "informal_pct": 57.39, "poverty_p0_pct": 4.49, "tpt_pct": 4.74, "gini": 0.257 }
+    ],
+    "local_countermeasures": [
+      "Fokus Saluran Pasar di 9 kecamatan: ikat vokasi lokal, kuota serapan tenaga kerja proyek Kijing/SGAR, dan kemitraan rantai pasok pangan/logistik UMKM Mempawah agar pendapatan masuk dompet warga sebelum pajak.",
+      "Jangan menunggu tetesan PPh Badan/PPN pusat: optimalkan basis pajak lokal yang sah menurut UU 1/2022 HKPD (PBJT makan-minum/hotel/listrik, PBB-P2 kawasan industri, BPHTB) & pastikan pemotongan PPh 21 pekerja proyek memakai NPWP cabang lokal.",
+      "Gunakan APBDesa 60 desa (Rp146,76 M anggaran 2025) berdasarkan Permendesa PDT No. 11/2026 sebagai pengungkit aset produktif bawah (lumbung pangan, jalan usaha tani, internet/SID desa, dan bantuan iuran JKK/JKM BPJS TK pekerja informal DTSEN Desil I–IV)."
+    ]
+  }
+}

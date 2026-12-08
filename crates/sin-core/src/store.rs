@@ -262,7 +262,9 @@ const POSTGRES_DDL: &[&str] = &[
         last_changed_at TEXT,
         last_ingested_at TEXT,
         last_error TEXT,
-        metadata JSONB NOT NULL DEFAULT '{}'::jsonb
+        metadata JSONB NOT NULL DEFAULT '{}'::jsonb,
+        lifecycle_class TEXT NOT NULL DEFAULT 'live_periodic',
+        max_stale_days INTEGER
     )"#,
     // 17. Bitemporal many-to-many authority-to-territory mapping (SDMX DATA_PROVIDER <-> REF_AREA; supports pemekaran / DOB multi-wilayah satker)
     r#"CREATE TABLE IF NOT EXISTS authority_jurisdictions (
@@ -308,6 +310,9 @@ const POSTGRES_DDL: &[&str] = &[
     r#"ALTER TABLE observations ADD COLUMN IF NOT EXISTS valid_to TIMESTAMPTZ"#,
     r#"ALTER TABLE indicators ADD COLUMN IF NOT EXISTS metadata JSONB NOT NULL DEFAULT '{}'::jsonb"#,
     r#"ALTER TABLE codelists ADD COLUMN IF NOT EXISTS metadata JSONB NOT NULL DEFAULT '{}'::jsonb"#,
+    r#"ALTER TABLE source_watermarks ADD COLUMN IF NOT EXISTS lifecycle_class TEXT NOT NULL DEFAULT 'live_periodic'"#,
+    r#"ALTER TABLE source_watermarks ADD COLUMN IF NOT EXISTS max_stale_days INTEGER"#,
+    r#"CREATE INDEX IF NOT EXISTS idx_source_watermarks_lifecycle ON source_watermarks (lifecycle_class, check_status)"#,
     // High-performance indexes (B-Tree, Partial Unique, Hot-Path Partial Composite, GIN JSONB, GIN Full-Text)
     r#"CREATE INDEX IF NOT EXISTS idx_geo_bps ON geo_units (bps_code)"#,
     r#"CREATE INDEX IF NOT EXISTS idx_geo_kemendagri ON geo_units (kemendagri_code)"#,
@@ -2936,13 +2941,20 @@ impl CentralStore {
         let now = Utc::now().to_rfc3339();
         let changed_at = if input.changed { Some(now.clone()) } else { None };
         let ingested_at = if input.ingested { Some(now.clone()) } else { None };
+        let (lifecycle_class, max_stale_days) = crate::sp2kp_sync::infer_source_lifecycle(
+            &input.source_key,
+            &input.source_family,
+            input.latest_data_period.as_deref(),
+            &input.metadata,
+        );
 
         let row = sqlx::query(
             "INSERT INTO source_watermarks
              (source_key, source_family, source_name, source_uri, collector_entity_id, tier, check_method,
               upstream_last_modified, upstream_etag, content_sha256, latest_data_period, records_count,
-              check_status, last_checked_at, last_changed_at, last_ingested_at, last_error, metadata)
-             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18)
+              check_status, last_checked_at, last_changed_at, last_ingested_at, last_error, metadata,
+              lifecycle_class, max_stale_days)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20)
              ON CONFLICT (source_key) DO UPDATE SET
                source_family = EXCLUDED.source_family,
                source_name = EXCLUDED.source_name,
@@ -2960,10 +2972,13 @@ impl CentralStore {
                last_changed_at = COALESCE(EXCLUDED.last_changed_at, source_watermarks.last_changed_at),
                last_ingested_at = COALESCE(EXCLUDED.last_ingested_at, source_watermarks.last_ingested_at),
                last_error = EXCLUDED.last_error,
-               metadata = EXCLUDED.metadata
+               metadata = EXCLUDED.metadata,
+               lifecycle_class = EXCLUDED.lifecycle_class,
+               max_stale_days = EXCLUDED.max_stale_days
              RETURNING source_key, source_family, source_name, source_uri, collector_entity_id, tier, check_method,
                        upstream_last_modified, upstream_etag, content_sha256, latest_data_period, records_count,
-                       check_status, last_checked_at, last_changed_at, last_ingested_at, last_error, metadata",
+                       check_status, last_checked_at, last_changed_at, last_ingested_at, last_error, metadata,
+                       lifecycle_class, max_stale_days",
         )
         .bind(&input.source_key)
         .bind(&input.source_family)
@@ -2983,6 +2998,8 @@ impl CentralStore {
         .bind(&ingested_at)
         .bind(&input.last_error)
         .bind(&input.metadata)
+        .bind(lifecycle_class)
+        .bind(max_stale_days)
         .fetch_one(&self.pool)
         .await?;
 
@@ -2996,7 +3013,8 @@ impl CentralStore {
         let row = sqlx::query(
             "SELECT source_key, source_family, source_name, source_uri, collector_entity_id, tier, check_method,
                     upstream_last_modified, upstream_etag, content_sha256, latest_data_period, records_count,
-                    check_status, last_checked_at, last_changed_at, last_ingested_at, last_error, metadata
+                    check_status, last_checked_at, last_changed_at, last_ingested_at, last_error, metadata,
+                    lifecycle_class, max_stale_days
              FROM source_watermarks
              WHERE source_key = $1",
         )
@@ -3018,7 +3036,8 @@ impl CentralStore {
         let rows = sqlx::query(
             "SELECT source_key, source_family, source_name, source_uri, collector_entity_id, tier, check_method,
                     upstream_last_modified, upstream_etag, content_sha256, latest_data_period, records_count,
-                    check_status, last_checked_at, last_changed_at, last_ingested_at, last_error, metadata
+                    check_status, last_checked_at, last_changed_at, last_ingested_at, last_error, metadata,
+                    lifecycle_class, max_stale_days
              FROM source_watermarks
              WHERE ($1::text IS NULL OR source_family = $1)
                AND ($2::text IS NULL OR check_status = $2)
@@ -3522,6 +3541,10 @@ fn row_to_source_watermark(r: &sqlx::postgres::PgRow) -> Result<SourceWatermarkR
         last_ingested_at: r.try_get("last_ingested_at")?,
         last_error: r.try_get("last_error")?,
         metadata: r.try_get("metadata")?,
+        lifecycle_class: r
+            .try_get::<String, _>("lifecycle_class")
+            .unwrap_or_else(|_| "live_periodic".to_string()),
+        max_stale_days: r.try_get("max_stale_days").ok().flatten(),
     })
 }
 

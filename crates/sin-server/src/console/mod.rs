@@ -37,6 +37,18 @@ fn schedule(schedule: &mut Schedule) {
         .on_queue("ingest")
         .daily_at("02:15");
 
+    // 4a. Live daily rolling SP2KP Kemendag Pasar Sebukit Rama (pasar_id=517, H-7..today, PII-free; 11:00 UTC = 18:00 WIB Mon-Sat)
+    schedule
+        .job(IngestSourceJob::sp2kp_sync(517, 7))
+        .on_queue("ingest")
+        .cron("0 11 * * 1-6");
+
+    // 4a2. Weekly lightweight release sensor (Disnakertrans Kalbar UMK & BPS 6104/6100 BRS/Publikasi; Thursdays 03:15 UTC = 10:15 WIB)
+    schedule
+        .job(IngestSourceJob::release_watch())
+        .on_queue("ingest")
+        .cron("15 3 * * 4");
+
     // 4b. Daily deterministic 20-point Agent-Readiness Doctor audit after daily sync wave (03:00 UTC = 10:00 WIB)
     schedule.command("sin:doctor").daily_at("03:00");
 
@@ -430,5 +442,39 @@ async fn sin_doctor(
             report.overall_status
         )));
     }
+    Ok(())
+}
+
+/// Run live rolling-window SP2KP Pasar Sebukit Rama daily price sync (PII-free, bitemporal).
+#[command("sin:sync-sp2kp")]
+async fn sin_sync_sp2kp(
+    console: &mut Console,
+    runtime: Inject<SinRuntime>,
+) -> laravel::Result<()> {
+    let report = IngestSourceJob::sp2kp_sync(517, 7)
+        .execute(&runtime)
+        .await?;
+    console.line(format!(
+        "SP2KP Sync selesai: parsed={}, inserted={}, revised={}, unchanged={} (run_id={:?})",
+        report.observations_parsed,
+        report.observations_inserted,
+        report.observations_revised,
+        report.observations_unchanged,
+        report.run_id
+    ));
+    Ok(())
+}
+
+/// Run lightweight external release watcher (Disnakertrans Kalbar UMK & BPS 6104/6100 BRS).
+#[command("sin:watch-releases")]
+async fn sin_watch_releases(
+    console: &mut Console,
+    runtime: Inject<SinRuntime>,
+) -> laravel::Result<()> {
+    let report = IngestSourceJob::release_watch().execute(&runtime).await?;
+    console.line(format!(
+        "Release Watcher selesai: checked={}, changed={}, unchanged={}",
+        report.observations_parsed, report.observations_inserted, report.observations_unchanged
+    ));
     Ok(())
 }

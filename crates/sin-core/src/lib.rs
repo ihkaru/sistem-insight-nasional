@@ -10,12 +10,14 @@ pub mod eurostat_forensics;
 pub mod facets;
 pub mod feedback;
 pub mod forensics;
+pub mod growth_quality;
 pub mod ingest;
 pub mod ingest_guard;
 pub mod kalbar_ckan;
 pub mod models;
 pub mod policy_brief;
 pub mod roadmap;
+pub mod sp2kp_sync;
 pub mod store;
 pub mod sync;
 pub mod taxonomy;
@@ -72,6 +74,16 @@ pub use kalbar_ckan::{
     CKAN_KALBAR_BASE, CKAN_KALBAR_DEFAULT_QUERIES, KalbarCkanSyncOptions,
     normalize_kalbar_ckan_url, parse_ckan_datastore_records, sync_ckan_kalbar,
 };
+pub use sp2kp_sync::{
+    DEFAULT_SP2KP_PASAR_ID, DISNAKERTRANS_UMK_API_URL, SP2KP_BASE_URL, Sp2kpLiveSummary,
+    infer_source_lifecycle, query_sp2kp_live_summary, sync_sp2kp_live, watch_external_releases,
+};
+pub use growth_quality::{
+    GROWTH_QUALITY_SNAPSHOT_REL, GrowthQualityReport, load_growth_quality_report,
+    load_growth_quality_report_live,
+};
+pub use policy_brief::load_policy_brief_report_live;
+pub use welfare::load_welfare_dashboard_report_live;
 pub use sync::{
     BpsSyncScope, CkanSyncMode, DEFAULT_YT_GATEWAY_URL, YoutubeIngestRequest,
     build_bps_3yr_windows, check_sources_last_update, chunk_bps_th_ids_max3,

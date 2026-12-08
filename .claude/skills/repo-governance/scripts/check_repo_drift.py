@@ -18,6 +18,7 @@ from lib.evidence_audit import audit_evidence_files
 from lib.facts_audit import audit_facts
 from lib.guard_registry import audit_guard_registry
 from lib.markdown_links import audit_markdown_links
+from lib.pg_first_audit import audit_pg_first
 from lib.portability_and_calm import audit_calm_sync, audit_portability_and_secrets
 from lib.references_audit import audit_references_and_json
 from lib.roadmap_audit import audit_roadmap
@@ -50,6 +51,7 @@ def run_all_checks(root: Path, with_calm: bool = False, check_anchors: bool = Tr
         "guard_registry": audit_guard_registry(root),
         "skill_mirror": audit_skill_mirror(root, validate_spec=True),
         "attribution": audit_attribution(root),
+        "pg_first": audit_pg_first(root),
     }
     errors: list[str] = []
     warnings: list[str] = []
@@ -106,6 +108,11 @@ def main() -> int:
         print(
             f"- Attribution: {att['callsites_checked']} visual callsites, "
             f"{att['rust_charts_checked']} Rust charts, {att['markdown_tables_checked']} editorial tables verified"
+        )
+        pg = report["sections"]["pg_first"]
+        print(
+            f"- PG-First Analytics: {pg['handlers_checked']} live handlers, "
+            f"{pg['svelte_files_checked']} Svelte files verified (0 static hardcodes)"
         )
         print(f"- Summary: {report['error_count']} error(s), {report['warning_count']} warning(s)")
         for err in report["errors"]:

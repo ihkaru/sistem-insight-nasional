@@ -3,7 +3,10 @@ use std::path::Path;
 use serde::Serialize;
 
 use crate::error::SinResult;
-use crate::welfare::{WelfareDashboardReport, load_welfare_dashboard_report};
+use crate::store::CentralStore;
+use crate::welfare::{
+    WelfareDashboardReport, load_welfare_dashboard_report, load_welfare_dashboard_report_live,
+};
 
 #[derive(Debug, Clone, Serialize)]
 pub struct PolicyBriefReport {
@@ -724,7 +727,21 @@ fn build_slides(f: &ExtractedFacts, policies: &[PolicyPrescription]) -> Vec<Poli
 
 pub fn load_policy_brief_report(repo_root: &Path) -> SinResult<PolicyBriefReport> {
     let w = load_welfare_dashboard_report(repo_root)?;
-    let f = extract_facts(&w);
+    Ok(build_policy_brief_from_welfare(&w))
+}
+
+/// PostgreSQL-First live Policy Brief loader (`INV-PG-FIRST`): builds prescriptions & 9-slide deck
+/// from live PostgreSQL-backed welfare metrics (gracefully falling back when offline).
+pub async fn load_policy_brief_report_live(
+    repo_root: &Path,
+    store: Option<&CentralStore>,
+) -> SinResult<PolicyBriefReport> {
+    let w = load_welfare_dashboard_report_live(repo_root, store).await?;
+    Ok(build_policy_brief_from_welfare(&w))
+}
+
+fn build_policy_brief_from_welfare(w: &WelfareDashboardReport) -> PolicyBriefReport {
+    let f = extract_facts(w);
     let prescriptions = build_prescriptions(&f);
     let slides = build_slides(&f, &prescriptions);
     let plain_glossary = build_glossary(&f);
@@ -792,9 +809,9 @@ pub fn load_policy_brief_report(repo_root: &Path) -> SinResult<PolicyBriefReport
         },
     ];
 
-    Ok(PolicyBriefReport {
-        generated_date: w.generated_date,
-        ref_area_name: w.ref_area_name,
+    PolicyBriefReport {
+        generated_date: w.generated_date.clone(),
+        ref_area_name: w.ref_area_name.clone(),
         executive_bluf: ExecutiveBluf {
             kicker: "Ringkasan Keputusan Kebijakan · Bebas Jargon Statistik".into(),
             headline: "5 Langkah Konkret Agar Pertumbuhan Ekonomi Benar-Benar Terasa di Dompet Warga".into(),
@@ -815,7 +832,7 @@ pub fn load_policy_brief_report(repo_root: &Path) -> SinResult<PolicyBriefReport
         fiscal_reality_note: "Realitas Anggaran APBD 2026 & Payung Baru Dana Desa TA 2027: Pagu Belanja Modal APBD kabupaten menyempit tajam (23,05% -> 5,12%) dan transfer pusat tertekan. Hadirnya Permendesa PDT No. 11 Tahun 2026 (ditetapkan 13 Nov 2026, mencabut Permendesa PDTT 7/2023) memberi tuas hukum baru bagi 60 desa untuk menanggung iuran JKK/JKM pekerja informal Desil 1–4 DTSEN, tower/jaringan internet desa, insentif operator SID, lumbung pangan, serta sanitasi & rumah layak huni Rp10–15 jt melalui penajaman APBDesa Rp146,76 M — sehingga intervensi tidak membebani APBD kabupaten.".into(),
         plain_glossary,
         slides,
-    })
+    }
 }
 
 #[cfg(test)]

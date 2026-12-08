@@ -6,8 +6,9 @@ use serde_json::{Value, json};
 use sin_core::{
     CalendarQuery, DeckReactionInput, DiversityFocus, EntityLinkInput, ExecutorFilter,
     GovernanceTier, QueryFilter, SinError, SourceFormat, TimelineQuery, TodoQuery,
-    analyze_data_diversity, load_calm_portal_report, load_policy_brief_report,
-    load_welfare_dashboard_report, query_calendar, query_timeline, query_todos,
+    analyze_data_diversity, load_calm_portal_report, load_growth_quality_report_live,
+    load_policy_brief_report_live, load_welfare_dashboard_report_live, query_calendar,
+    query_timeline, query_todos,
 };
 
 use crate::http::middleware::SinAuthConfig;
@@ -210,17 +211,28 @@ pub async fn architecture(runtime: Inject<SinRuntime>) -> ApiResponse {
     }
 }
 
-/// GET /api/v1/welfare — Public Dashboard 5+1 Kesejahteraan Warga SSoT JSON
-pub async fn welfare(runtime: Inject<SinRuntime>) -> ApiResponse {
-    match load_welfare_dashboard_report(&runtime.repo_root) {
+/// GET /api/v1/growth-quality — Public Pemantau Kualitas Pertumbuhan Ekonomi (PostgreSQL-First: Indonesia Nasional & Mempawah)
+pub async fn growth_quality(runtime: Inject<SinRuntime>) -> ApiResponse {
+    let store = runtime.store().await.ok();
+    match load_growth_quality_report_live(&runtime.repo_root, store).await {
         Ok(report) => (StatusCode::OK, Json(json!(report))),
         Err(err) => sin_error_response(err),
     }
 }
 
-/// GET /api/v1/policy-brief — Public Decision-First Policy Prescriptions & 9-Slide Deck JSON
+/// GET /api/v1/welfare — Public Dashboard 5+1 Kesejahteraan Warga SSoT JSON (live PG SP2KP overlay)
+pub async fn welfare(runtime: Inject<SinRuntime>) -> ApiResponse {
+    let store = runtime.store().await.ok();
+    match load_welfare_dashboard_report_live(&runtime.repo_root, store).await {
+        Ok(report) => (StatusCode::OK, Json(json!(report))),
+        Err(err) => sin_error_response(err),
+    }
+}
+
+/// GET /api/v1/policy-brief — Public Decision-First Policy Prescriptions & 9-Slide Deck JSON (PostgreSQL-First)
 pub async fn policy_brief(runtime: Inject<SinRuntime>) -> ApiResponse {
-    match load_policy_brief_report(&runtime.repo_root) {
+    let store = runtime.store().await.ok();
+    match load_policy_brief_report_live(&runtime.repo_root, store).await {
         Ok(report) => (StatusCode::OK, Json(json!(report))),
         Err(err) => sin_error_response(err),
     }

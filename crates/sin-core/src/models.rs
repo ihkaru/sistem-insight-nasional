@@ -583,6 +583,14 @@ pub struct SourceWatermarkRecord {
     pub last_ingested_at: Option<String>,
     pub last_error: Option<String>,
     pub metadata: Value,
+    #[serde(default = "default_lifecycle_class")]
+    pub lifecycle_class: String,
+    #[serde(default)]
+    pub max_stale_days: Option<i32>,
+}
+
+fn default_lifecycle_class() -> String {
+    "live_periodic".to_string()
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]

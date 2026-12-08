@@ -1439,6 +1439,64 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
     })
 }
 
+/// Live-PG-backed welfare dashboard loader: overlays fresh SP2KP Pasar Sebukit Rama prices &
+/// 36-month rolling series directly from PostgreSQL `observations` (gracefully falling back to
+/// the curated JSON snapshot when offline or empty).
+pub async fn load_welfare_dashboard_report_live(
+    repo_root: &Path,
+    store: Option<&crate::store::CentralStore>,
+) -> SinResult<WelfareDashboardReport> {
+    let mut report = load_welfare_dashboard_report(repo_root)?;
+    let Some(st) = store else {
+        return Ok(report);
+    };
+    let Ok(Some(live)) = crate::sp2kp_sync::query_sp2kp_live_summary(st).await else {
+        return Ok(report);
+    };
+
+    if !live.monthly_series.is_empty() {
+        report.sp2kp_monthly_series = live.monthly_series;
+    }
+
+    if let Some(m6) = report.meters.iter_mut().find(|m| m.id == "meter-6") {
+        let bm = live.beras_medium_rp.unwrap_or(14_500);
+        let bp = live.beras_premium_rp.unwrap_or(16_500);
+        let cm = live.cabai_merah_keriting_rp.unwrap_or(70_000);
+        let cr = live.cabai_rawit_merah_rp.unwrap_or(65_000);
+        let gl = live.gula_curah_rp.unwrap_or(18_500);
+        let tl = live.telur_ayam_ras_rp.unwrap_or(31_000);
+        let sp = live.beras_sphp_rp.unwrap_or(12_000);
+        let mk = live.minyakita_rp.unwrap_or(15_700);
+
+        m6.status_label = format!(
+            "SP2KP Live PG s.d. {} · Beras & Cabai di Atas HET/HAP",
+            live.latest_date
+        );
+        if let Some(metric) = m6.metrics.first_mut() {
+            metric.value = format!(
+                "Beras Med Rp{} · Prem Rp{} · Cabai Rp{}",
+                fmt_int_id(bm),
+                fmt_int_id(bp),
+                fmt_int_id(cm),
+            );
+            metric.period = live.latest_date.clone();
+            metric.note = format!(
+                "Live PostgreSQL ({} baris · {} hari pasar · {} komoditas harian otomatis): Cabai Rawit Rp{}, Gula Curah Rp{}, Telur Rp{}; Beras SPHP Rp{} & Minyakita Rp{}.",
+                fmt_int_id(live.history_total_rows),
+                fmt_int_id(live.history_market_days),
+                live.total_commodities,
+                fmt_int_id(cr),
+                fmt_int_id(gl),
+                fmt_int_id(tl),
+                fmt_int_id(sp),
+                fmt_int_id(mk),
+            );
+        }
+    }
+
+    Ok(report)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -11,8 +11,9 @@ use sin_core::sync::{
     sync_djpk_live,
 };
 use sin_core::{
-    ApiIngestRequest, FileIngestRequest, GovernanceTier, IngestReport, KalbarCkanSyncOptions,
-    SourceFormat, sync_ckan_kalbar,
+    ApiIngestRequest, DEFAULT_SP2KP_PASAR_ID, FileIngestRequest, GovernanceTier, IngestReport,
+    KalbarCkanSyncOptions, SourceFormat, sync_ckan_kalbar, sync_sp2kp_live,
+    watch_external_releases,
 };
 
 use crate::services::SinRuntime;
@@ -31,6 +32,8 @@ pub enum IngestKind {
     DjpkSync,
     CkanSync,
     CkanKalbarSync,
+    Sp2kpSync,
+    ReleaseWatch,
     YoutubeTranscript,
     File,
     Api,
@@ -221,6 +224,32 @@ impl IngestSourceJob {
         }
     }
 
+    pub fn sp2kp_sync(pasar_id: u32, lookback_days: i64) -> Self {
+        Self {
+            kind: IngestKind::Sp2kpSync,
+            source: format!("{pasar_id}:{lookback_days}"),
+            format: Some(SourceFormat::ApiJson),
+            activity_id: format!("act-sync-sp2kp-pasar-{pasar_id}"),
+            activity_name: format!("Auto-Sync Harian SP2KP Pasar {pasar_id} (H-{lookback_days})"),
+            collector_entity_id: "kab-6102-disperindagnaker".to_string(),
+            tier: GovernanceTier::Kabkot,
+            ..Self::snapshot()
+        }
+    }
+
+    pub fn release_watch() -> Self {
+        Self {
+            kind: IngestKind::ReleaseWatch,
+            source: "all".to_string(),
+            format: Some(SourceFormat::ApiJson),
+            activity_id: "act-watch-external-releases".to_string(),
+            activity_name: "Sensor Rilis Berkala (UMK Disnakertrans & BRS/Publikasi BPS)".to_string(),
+            collector_entity_id: "kab-6102-bps".to_string(),
+            tier: GovernanceTier::Kabkot,
+            ..Self::snapshot()
+        }
+    }
+
     pub async fn execute(&self, runtime: &SinRuntime) -> laravel::Result<IngestReport> {
         let store = if self.dry_run {
             None
@@ -359,6 +388,23 @@ impl IngestSourceJob {
                 .await
                 .map_err(map_sin_error)
             }
+            IngestKind::Sp2kpSync => {
+                let parts: Vec<&str> = self.source.split(':').collect();
+                let pasar_id = parts
+                    .first()
+                    .and_then(|s| s.parse::<u32>().ok())
+                    .unwrap_or(DEFAULT_SP2KP_PASAR_ID);
+                let lookback_days = parts
+                    .get(1)
+                    .and_then(|s| s.parse::<i64>().ok())
+                    .unwrap_or(7);
+                sync_sp2kp_live(store, pasar_id, lookback_days, self.dry_run)
+                    .await
+                    .map_err(map_sin_error)
+            }
+            IngestKind::ReleaseWatch => watch_external_releases(store, self.dry_run)
+                .await
+                .map_err(map_sin_error),
             IngestKind::YoutubeTranscript => {
                 let gw_url = std::env::var("YT_GATEWAY_URL")
                     .ok()

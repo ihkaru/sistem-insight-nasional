@@ -7,6 +7,7 @@
   import ListChecks from "lucide-svelte/icons/list-checks";
   import Presentation from "lucide-svelte/icons/presentation";
   import HeartPulse from "lucide-svelte/icons/heart-pulse";
+  import Activity from "lucide-svelte/icons/activity";
   import Compass from "lucide-svelte/icons/compass";
   import Layers from "lucide-svelte/icons/layers";
   import Home from "lucide-svelte/icons/home";
@@ -58,6 +59,13 @@
       <Link href="/" class="btn btn-quiet btn-compact {activePath === '/' ? 'is-active' : ''}">
         <Home size={15} />
         <span>Beranda</span>
+      </Link>
+      <Link
+        href="/kualitas-pertumbuhan"
+        class="btn btn-quiet btn-compact {activePath === '/kualitas-pertumbuhan' ? 'is-active' : ''}"
+      >
+        <Activity size={15} />
+        <span>Kualitas Pertumbuhan</span>
       </Link>
       <Link
         href="/kesejahteraan"

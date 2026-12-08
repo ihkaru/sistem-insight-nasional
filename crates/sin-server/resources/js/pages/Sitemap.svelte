@@ -102,7 +102,8 @@
         <h2 style="margin: 0 0 0.55rem; font-size: 1.05rem">A. Halaman Publik &amp; Analitik</h2>
         <ul class="sitemap-list">
           <li><Link href="/"><strong>/</strong> — Beranda Portal Berbasis Peran ({total_articles} bahan terkurasi)</Link></li>
-          <li><Link href="/kesejahteraan"><strong>/kesejahteraan</strong> — Dashboard 5+1 Kesejahteraan Warga &amp; 24 Grafik Visual</Link></li>
+          <li><Link href="/kualitas-pertumbuhan"><strong>/kualitas-pertumbuhan</strong> — Pemantau Kualitas Pertumbuhan Ekonomi (Indonesia Nasional &amp; Kab. Mempawah)</Link></li>
+          <li><Link href="/kesejahteraan"><strong>/kesejahteraan</strong> — Dashboard 5+1 Kesejahteraan Warga &amp; 26 Grafik Visual</Link></li>
           <li><Link href="/kebijakan"><strong>/kebijakan</strong> — 5 Resep Kebijakan Kesejahteraan (Bahasa Warga, PDIA, &amp; Filter Peran)</Link></li>
           <li><Link href="/kebijakan/paparan"><strong>/kebijakan/paparan</strong> — Paparan Keputusan 15 Menit (9 Slide Swiss Editorial Live)</Link></li>
           <li><a href="/deck/indikator-strategis"><strong>/deck/indikator-strategis</strong> — Paparan Eksekutif 14 Slide Siap Proyektor</a></li>

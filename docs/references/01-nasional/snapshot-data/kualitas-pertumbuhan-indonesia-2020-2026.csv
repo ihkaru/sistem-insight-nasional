@@ -1,0 +1,76 @@
+time_period,ref_area_code,indicator_id,indicator_name,obs_value,unit,obs_status,kategori,sumber_publikasi,no_tabel,attr_scope
+2020,0000,nat.pdb_yoy_pct,Laju Pertumbuhan PDB Riil Indonesia (c-to-c), -2.07,persen,final,Makro PDB,BPS RI — Pertumbuhan Ekonomi Indonesia 2020-2025,BRS-PDB-RI,indonesia
+2021,0000,nat.pdb_yoy_pct,Laju Pertumbuhan PDB Riil Indonesia (c-to-c),3.70,persen,final,Makro PDB,BPS RI — Pertumbuhan Ekonomi Indonesia 2020-2025,BRS-PDB-RI,indonesia
+2022,0000,nat.pdb_yoy_pct,Laju Pertumbuhan PDB Riil Indonesia (c-to-c),5.31,persen,final,Makro PDB,BPS RI — Pertumbuhan Ekonomi Indonesia 2020-2025,BRS-PDB-RI,indonesia
+2023,0000,nat.pdb_yoy_pct,Laju Pertumbuhan PDB Riil Indonesia (c-to-c),5.05,persen,final,Makro PDB,BPS RI — Pertumbuhan Ekonomi Indonesia 2020-2025,BRS-PDB-RI,indonesia
+2024,0000,nat.pdb_yoy_pct,Laju Pertumbuhan PDB Riil Indonesia (c-to-c),5.03,persen,final,Makro PDB,BPS RI — Pertumbuhan Ekonomi Indonesia 2020-2025,BRS-PDB-RI,indonesia
+2025,0000,nat.pdb_yoy_pct,Laju Pertumbuhan PDB Riil Indonesia (c-to-c),5.11,persen,final,Makro PDB,BPS RI — Pertumbuhan Ekonomi Indonesia 2025,BRS-PDB-RI,indonesia
+2026 Q3,0000,nat.pdb_yoy_pct,Laju Pertumbuhan PDB Riil Indonesia (y-on-y),5.47,persen,provisional,Makro PDB,BPS RI — Pertumbuhan Ekonomi Indonesia Triwulan III 2026,BRS-PDB-RI-Q3-2026,indonesia
+2020,0000,nat.pkrt_yoy_pct,Laju Pertumbuhan Konsumsi Rumah Tangga (PK-RT) Indonesia,-2.63,persen,final,Konsumsi RT,BPS RI — PDB Pengeluaran Indonesia 2020-2025,BRS-PKRT-RI,indonesia
+2021,0000,nat.pkrt_yoy_pct,Laju Pertumbuhan Konsumsi Rumah Tangga (PK-RT) Indonesia,2.02,persen,final,Konsumsi RT,BPS RI — PDB Pengeluaran Indonesia 2020-2025,BRS-PKRT-RI,indonesia
+2022,0000,nat.pkrt_yoy_pct,Laju Pertumbuhan Konsumsi Rumah Tangga (PK-RT) Indonesia,4.93,persen,final,Konsumsi RT,BPS RI — PDB Pengeluaran Indonesia 2020-2025,BRS-PKRT-RI,indonesia
+2023,0000,nat.pkrt_yoy_pct,Laju Pertumbuhan Konsumsi Rumah Tangga (PK-RT) Indonesia,4.82,persen,final,Konsumsi RT,BPS RI — PDB Pengeluaran Indonesia 2020-2025,BRS-PKRT-RI,indonesia
+2024,0000,nat.pkrt_yoy_pct,Laju Pertumbuhan Konsumsi Rumah Tangga (PK-RT) Indonesia,4.92,persen,final,Konsumsi RT,BPS RI — PDB Pengeluaran Indonesia 2020-2025,BRS-PKRT-RI,indonesia
+2025,0000,nat.pkrt_yoy_pct,Laju Pertumbuhan Konsumsi Rumah Tangga (PK-RT) Indonesia,4.98,persen,final,Konsumsi RT,BPS RI — PDB Pengeluaran Indonesia 2025,BRS-PKRT-RI,indonesia
+2026 Q3,0000,nat.pkrt_yoy_pct,Laju Pertumbuhan Konsumsi Rumah Tangga (PK-RT) Indonesia,5.04,persen,provisional,Konsumsi RT,BPS RI — PDB Pengeluaran Triwulan III 2026,BRS-PKRT-RI-Q3-2026,indonesia
+2020,0000,nat.pkrt_share_pct,Porsi Konsumsi Rumah Tangga (PK-RT) terhadap PDB Indonesia,57.60,persen,final,Struktur PDB,BPS RI — Distribusi PDB Pengeluaran ADHB 2020-2025,BRS-DIST-RI,indonesia
+2021,0000,nat.pkrt_share_pct,Porsi Konsumsi Rumah Tangga (PK-RT) terhadap PDB Indonesia,54.40,persen,final,Struktur PDB,BPS RI — Distribusi PDB Pengeluaran ADHB 2020-2025,BRS-DIST-RI,indonesia
+2022,0000,nat.pkrt_share_pct,Porsi Konsumsi Rumah Tangga (PK-RT) terhadap PDB Indonesia,52.50,persen,final,Struktur PDB,BPS RI — Distribusi PDB Pengeluaran ADHB 2020-2025,BRS-DIST-RI,indonesia
+2023,0000,nat.pkrt_share_pct,Porsi Konsumsi Rumah Tangga (PK-RT) terhadap PDB Indonesia,53.18,persen,final,Struktur PDB,BPS RI — Distribusi PDB Pengeluaran ADHB 2020-2025,BRS-DIST-RI,indonesia
+2024,0000,nat.pkrt_share_pct,Porsi Konsumsi Rumah Tangga (PK-RT) terhadap PDB Indonesia,54.04,persen,final,Struktur PDB,BPS RI — Distribusi PDB Pengeluaran ADHB 2020-2025,BRS-DIST-RI,indonesia
+2025,0000,nat.pkrt_share_pct,Porsi Konsumsi Rumah Tangga (PK-RT) terhadap PDB Indonesia,53.88,persen,final,Struktur PDB,BPS RI — Distribusi PDB Pengeluaran ADHB 2025,BRS-DIST-RI,indonesia
+2026 Q3,0000,nat.pkrt_share_pct,Porsi Konsumsi Rumah Tangga (PK-RT) terhadap PDB Indonesia,51.97,persen,provisional,Struktur PDB,BPS RI — Distribusi PDB Pengeluaran Triwulan III 2026,BRS-DIST-RI-Q3-2026,indonesia
+2020,0000,nat.apbn_tax_ratio_pct,Tax Ratio Penerimaan Perpajakan terhadap PDB Indonesia,8.33,persen,final,Fiskal APBN,Kemenkeu RI — LKPP & Nota Keuangan APBN 2020-2025,APBN-TAX-RATIO,indonesia
+2021,0000,nat.apbn_tax_ratio_pct,Tax Ratio Penerimaan Perpajakan terhadap PDB Indonesia,9.11,persen,final,Fiskal APBN,Kemenkeu RI — LKPP & Nota Keuangan APBN 2020-2025,APBN-TAX-RATIO,indonesia
+2022,0000,nat.apbn_tax_ratio_pct,Tax Ratio Penerimaan Perpajakan terhadap PDB Indonesia,10.38,persen,final,Fiskal APBN,Kemenkeu RI — LKPP & Nota Keuangan APBN 2020-2025,APBN-TAX-RATIO,indonesia
+2023,0000,nat.apbn_tax_ratio_pct,Tax Ratio Penerimaan Perpajakan terhadap PDB Indonesia,10.31,persen,final,Fiskal APBN,Kemenkeu RI — LKPP & Nota Keuangan APBN 2020-2025,APBN-TAX-RATIO,indonesia
+2024,0000,nat.apbn_tax_ratio_pct,Tax Ratio Penerimaan Perpajakan terhadap PDB Indonesia,10.08,persen,final,Fiskal APBN,Kemenkeu RI — LKPP & Nota Keuangan APBN 2020-2025,APBN-TAX-RATIO,indonesia
+2025,0000,nat.apbn_tax_ratio_pct,Tax Ratio Penerimaan Perpajakan terhadap PDB Indonesia,10.02,persen,provisional,Fiskal APBN,Kemenkeu RI — Nota Keuangan APBN 2025,APBN-TAX-RATIO,indonesia
+2020,0000,nat.apbn_deficit_pct_gdp,Defisit APBN terhadap PDB Indonesia (nilai absolut),6.14,persen,final,Fiskal APBN,Kemenkeu RI — LKPP & Nota Keuangan APBN 2020-2025,APBN-DEFICIT,indonesia
+2021,0000,nat.apbn_deficit_pct_gdp,Defisit APBN terhadap PDB Indonesia (nilai absolut),4.57,persen,final,Fiskal APBN,Kemenkeu RI — LKPP & Nota Keuangan APBN 2020-2025,APBN-DEFICIT,indonesia
+2022,0000,nat.apbn_deficit_pct_gdp,Defisit APBN terhadap PDB Indonesia (nilai absolut),2.35,persen,final,Fiskal APBN,Kemenkeu RI — LKPP & Nota Keuangan APBN 2020-2025,APBN-DEFICIT,indonesia
+2023,0000,nat.apbn_deficit_pct_gdp,Defisit APBN terhadap PDB Indonesia (nilai absolut),1.61,persen,final,Fiskal APBN,Kemenkeu RI — LKPP & Nota Keuangan APBN 2020-2025,APBN-DEFICIT,indonesia
+2024,0000,nat.apbn_deficit_pct_gdp,Defisit APBN terhadap PDB Indonesia (nilai absolut),2.30,persen,final,Fiskal APBN,Kemenkeu RI — LKPP & Nota Keuangan APBN 2020-2025,APBN-DEFICIT,indonesia
+2025,0000,nat.apbn_deficit_pct_gdp,Defisit APBN terhadap PDB Indonesia (nilai absolut),2.50,persen,provisional,Fiskal APBN,Kemenkeu RI — Nota Keuangan & Outlook APBN 2025,APBN-DEFICIT,indonesia
+2020,0000,nat.apbn_debt_ratio_pct_gdp,Rasio Utang Pemerintah terhadap PDB Indonesia,39.76,persen,final,Fiskal APBN,Kemenkeu RI — DJPPR & Nota Keuangan APBN 2020-2025,APBN-DEBT-RATIO,indonesia
+2021,0000,nat.apbn_debt_ratio_pct_gdp,Rasio Utang Pemerintah terhadap PDB Indonesia,40.73,persen,final,Fiskal APBN,Kemenkeu RI — DJPPR & Nota Keuangan APBN 2020-2025,APBN-DEBT-RATIO,indonesia
+2022,0000,nat.apbn_debt_ratio_pct_gdp,Rasio Utang Pemerintah terhadap PDB Indonesia,39.70,persen,final,Fiskal APBN,Kemenkeu RI — DJPPR & Nota Keuangan APBN 2020-2025,APBN-DEBT-RATIO,indonesia
+2023,0000,nat.apbn_debt_ratio_pct_gdp,Rasio Utang Pemerintah terhadap PDB Indonesia,39.21,persen,final,Fiskal APBN,Kemenkeu RI — DJPPR & Nota Keuangan APBN 2020-2025,APBN-DEBT-RATIO,indonesia
+2024,0000,nat.apbn_debt_ratio_pct_gdp,Rasio Utang Pemerintah terhadap PDB Indonesia,39.81,persen,final,Fiskal APBN,Kemenkeu RI — DJPPR & Nota Keuangan APBN 2020-2025,APBN-DEBT-RATIO,indonesia
+2025,0000,nat.apbn_debt_ratio_pct_gdp,Rasio Utang Pemerintah terhadap PDB Indonesia,40.91,persen,provisional,Fiskal APBN,Kemenkeu RI — DJPPR & APBN KiTa 2025,APBN-DEBT-RATIO,indonesia
+2021,0000,nat.apbn_tax_expenditure_t,Belanja Perpajakan (Tax Expenditure) Indonesia,278.3,triliun_rp,final,Kebocoran Fiskal,Kemenkeu RI — Laporan Belanja Perpajakan BKF 2021-2026,BKF-TAX-EXP,indonesia
+2023,0000,nat.apbn_tax_expenditure_t,Belanja Perpajakan (Tax Expenditure) Indonesia,362.5,triliun_rp,final,Kebocoran Fiskal,Kemenkeu RI — Laporan Belanja Perpajakan BKF 2021-2026,BKF-TAX-EXP,indonesia
+2024,0000,nat.apbn_tax_expenditure_t,Belanja Perpajakan (Tax Expenditure) Indonesia,400.1,triliun_rp,final,Kebocoran Fiskal,Kemenkeu RI — Laporan Belanja Perpajakan BKF 2021-2026,BKF-TAX-EXP,indonesia
+2025,0000,nat.apbn_tax_expenditure_t,Belanja Perpajakan (Tax Expenditure) Indonesia,523.6,triliun_rp,provisional,Kebocoran Fiskal,Kemenkeu RI — Laporan Belanja Perpajakan BKF 2025,BKF-TAX-EXP,indonesia
+2026*,0000,nat.apbn_tax_expenditure_t,Belanja Perpajakan (Tax Expenditure) Indonesia,572.9,triliun_rp,provisional,Kebocoran Fiskal,Kemenkeu RI — Proyeksi Belanja Perpajakan BKF 2026,BKF-TAX-EXP,indonesia
+2024,0000,nat.apbn_debt_interest_t,Pembayaran Bunga Utang APBN Indonesia,488.4,triliun_rp,final,Kebocoran Fiskal,Kemenkeu RI — LKPP & Nota Keuangan APBN 2024-2026,APBN-DEBT-INT,indonesia
+2025,0000,nat.apbn_debt_interest_t,Pembayaran Bunga Utang APBN Indonesia,552.1,triliun_rp,provisional,Kebocoran Fiskal,Kemenkeu RI — Outlook APBN 2025,APBN-DEBT-INT,indonesia
+2026*,0000,nat.apbn_debt_interest_t,Pembayaran Bunga Utang APBN Indonesia,599.44,triliun_rp,provisional,Kebocoran Fiskal,Kemenkeu RI — Buku Nota Keuangan RAPBN 2026,APBN-DEBT-INT,indonesia
+2020,0000,nat.informal_pct,Persentase Pekerja Informal Indonesia (Sakernas Ags),60.47,persen,final,Saluran Pasar,BPS RI — Sakernas Agustus 2020-2026,SAKERNAS-RI-INF,indonesia
+2021,0000,nat.informal_pct,Persentase Pekerja Informal Indonesia (Sakernas Ags),60.80,persen,final,Saluran Pasar,BPS RI — Sakernas Agustus 2020-2026,SAKERNAS-RI-INF,indonesia
+2022,0000,nat.informal_pct,Persentase Pekerja Informal Indonesia (Sakernas Ags),60.10,persen,final,Saluran Pasar,BPS RI — Sakernas Agustus 2020-2026,SAKERNAS-RI-INF,indonesia
+2023,0000,nat.informal_pct,Persentase Pekerja Informal Indonesia (Sakernas Ags),59.80,persen,final,Saluran Pasar,BPS RI — Sakernas Agustus 2020-2026,SAKERNAS-RI-INF,indonesia
+2024,0000,nat.informal_pct,Persentase Pekerja Informal Indonesia (Sakernas Ags),59.50,persen,final,Saluran Pasar,BPS RI — Sakernas Agustus 2020-2026,SAKERNAS-RI-INF,indonesia
+2025,0000,nat.informal_pct,Persentase Pekerja Informal Indonesia (Sakernas Ags),58.40,persen,final,Saluran Pasar,BPS RI — Sakernas Agustus 2025,SAKERNAS-RI-INF,indonesia
+2026,0000,nat.informal_pct,Persentase Pekerja Informal Indonesia (Sakernas Ags),57.93,persen,final,Saluran Pasar,BPS RI — Sakernas Agustus 2026,SAKERNAS-RI-INF,indonesia
+2020,0000,nat.poverty_p0_pct,Persentase Penduduk Miskin (P0) Indonesia (Susenas Mar),10.19,persen,final,Kesejahteraan,BPS RI — Susenas Maret 2020-2026,SUSENAS-RI-P0,indonesia
+2021,0000,nat.poverty_p0_pct,Persentase Penduduk Miskin (P0) Indonesia (Susenas Mar),10.14,persen,final,Kesejahteraan,BPS RI — Susenas Maret 2020-2026,SUSENAS-RI-P0,indonesia
+2022,0000,nat.poverty_p0_pct,Persentase Penduduk Miskin (P0) Indonesia (Susenas Mar),9.57,persen,final,Kesejahteraan,BPS RI — Susenas Maret 2020-2026,SUSENAS-RI-P0,indonesia
+2023,0000,nat.poverty_p0_pct,Persentase Penduduk Miskin (P0) Indonesia (Susenas Mar),9.36,persen,final,Kesejahteraan,BPS RI — Susenas Maret 2020-2026,SUSENAS-RI-P0,indonesia
+2024,0000,nat.poverty_p0_pct,Persentase Penduduk Miskin (P0) Indonesia (Susenas Mar),9.03,persen,final,Kesejahteraan,BPS RI — Susenas Maret 2020-2026,SUSENAS-RI-P0,indonesia
+2025,0000,nat.poverty_p0_pct,Persentase Penduduk Miskin (P0) Indonesia (Susenas Mar),8.47,persen,final,Kesejahteraan,BPS RI — Susenas Maret 2025,SUSENAS-RI-P0,indonesia
+2026,0000,nat.poverty_p0_pct,Persentase Penduduk Miskin (P0) Indonesia (Susenas Mar),8.07,persen,final,Kesejahteraan,BPS RI — Susenas Maret 2026,SUSENAS-RI-P0,indonesia
+2020,0000,nat.tpt_pct,Tingkat Pengangguran Terbuka (TPT) Indonesia (Sakernas Ags),7.07,persen,final,Ketenagakerjaan,BPS RI — Sakernas Agustus 2020-2026,SAKERNAS-RI-TPT,indonesia
+2021,0000,nat.tpt_pct,Tingkat Pengangguran Terbuka (TPT) Indonesia (Sakernas Ags),6.49,persen,final,Ketenagakerjaan,BPS RI — Sakernas Agustus 2020-2026,SAKERNAS-RI-TPT,indonesia
+2022,0000,nat.tpt_pct,Tingkat Pengangguran Terbuka (TPT) Indonesia (Sakernas Ags),5.86,persen,final,Ketenagakerjaan,BPS RI — Sakernas Agustus 2020-2026,SAKERNAS-RI-TPT,indonesia
+2023,0000,nat.tpt_pct,Tingkat Pengangguran Terbuka (TPT) Indonesia (Sakernas Ags),5.32,persen,final,Ketenagakerjaan,BPS RI — Sakernas Agustus 2020-2026,SAKERNAS-RI-TPT,indonesia
+2024,0000,nat.tpt_pct,Tingkat Pengangguran Terbuka (TPT) Indonesia (Sakernas Ags),4.91,persen,final,Ketenagakerjaan,BPS RI — Sakernas Agustus 2020-2026,SAKERNAS-RI-TPT,indonesia
+2025,0000,nat.tpt_pct,Tingkat Pengangguran Terbuka (TPT) Indonesia (Sakernas Ags),4.85,persen,final,Ketenagakerjaan,BPS RI — Sakernas Agustus 2025,SAKERNAS-RI-TPT,indonesia
+2026,0000,nat.tpt_pct,Tingkat Pengangguran Terbuka (TPT) Indonesia (Sakernas Ags),4.75,persen,final,Ketenagakerjaan,BPS RI — Sakernas Agustus 2026,SAKERNAS-RI-TPT,indonesia
+2020,0000,nat.gini,Rasio Gini Indonesia (Susenas Maret),0.381,indeks,final,Ketimpangan,BPS RI — Susenas Maret 2020-2026,SUSENAS-RI-GINI,indonesia
+2021,0000,nat.gini,Rasio Gini Indonesia (Susenas Maret),0.384,indeks,final,Ketimpangan,BPS RI — Susenas Maret 2020-2026,SUSENAS-RI-GINI,indonesia
+2022,0000,nat.gini,Rasio Gini Indonesia (Susenas Maret),0.384,indeks,final,Ketimpangan,BPS RI — Susenas Maret 2020-2026,SUSENAS-RI-GINI,indonesia
+2023,0000,nat.gini,Rasio Gini Indonesia (Susenas Maret),0.388,indeks,final,Ketimpangan,BPS RI — Susenas Maret 2020-2026,SUSENAS-RI-GINI,indonesia
+2024,0000,nat.gini,Rasio Gini Indonesia (Susenas Maret),0.379,indeks,final,Ketimpangan,BPS RI — Susenas Maret 2020-2026,SUSENAS-RI-GINI,indonesia
+2025,0000,nat.gini,Rasio Gini Indonesia (Susenas Maret),0.375,indeks,final,Ketimpangan,BPS RI — Susenas Maret 2025,SUSENAS-RI-GINI,indonesia
+2026,0000,nat.gini,Rasio Gini Indonesia (Susenas Maret),0.368,indeks,final,Ketimpangan,BPS RI — Susenas Maret 2026,SUSENAS-RI-GINI,indonesia

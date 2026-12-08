@@ -9,6 +9,7 @@ pub fn routes(route: &mut Router) {
     route.get("/health", api::health);
     route.get("/taxonomy", api::taxonomy);
     route.get("/architecture", api::architecture);
+    route.get("/growth-quality", api::growth_quality);
     route.get("/welfare", api::welfare);
     route.get("/policy-brief", api::policy_brief);
     // Public rate-limited & EA-02 PII-guarded human confirmation/feedback endpoint

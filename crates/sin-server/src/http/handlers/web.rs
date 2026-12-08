@@ -7,11 +7,12 @@ use laravel::prelude::*;
 use laravel::view::Html;
 use serde::Serialize;
 use sin_core::{
-    CalendarQuery, CalmPortalReport, ExecutorFilter, ExecutorKind, PolicyBriefReport,
-    PortalRoleMeta, TimelineItem, TimelineQuery, TodoQuery, WelfareDashboardReport,
-    load_calm_portal_report, load_policy_brief_report, load_welfare_dashboard_report,
-    normalize_role_id, portal_roles_catalog, query_calendar, query_timeline, query_todos,
-    resolve_calm_diagram_svg, role_display_label,
+    CalendarQuery, CalmPortalReport, ExecutorFilter, ExecutorKind, GrowthQualityReport,
+    PolicyBriefReport, PortalRoleMeta, TimelineItem, TimelineQuery, TodoQuery,
+    WelfareDashboardReport, load_calm_portal_report, load_growth_quality_report_live,
+    load_policy_brief_report_live, load_welfare_dashboard_report,
+    load_welfare_dashboard_report_live, normalize_role_id, portal_roles_catalog, query_calendar,
+    query_timeline, query_todos, resolve_calm_diagram_svg, role_display_label,
 };
 
 use crate::services::SinRuntime;
@@ -595,13 +596,28 @@ pub async fn architecture_diagram(
 }
 
 #[derive(Serialize)]
+struct GrowthQualityProps {
+    report: GrowthQualityReport,
+}
+
+/// GET /kualitas-pertumbuhan — Pemantau Kualitas Pertumbuhan Ekonomi (PostgreSQL-First: Indonesia Nasional & Kab. Mempawah)
+pub async fn growth_quality(runtime: Inject<SinRuntime>) -> Response {
+    let store = runtime.store().await.ok();
+    match load_growth_quality_report_live(&runtime.repo_root, store).await {
+        Ok(report) => inertia::render("GrowthQuality", GrowthQualityProps { report }).into_response(),
+        Err(_) => not_found_page("kualitas-pertumbuhan"),
+    }
+}
+
+#[derive(Serialize)]
 struct WelfareProps {
     report: WelfareDashboardReport,
 }
 
-/// GET /kesejahteraan — Dashboard 5+1 Kesejahteraan Warga & Anti-Kebocoran Enklave
+/// GET /kesejahteraan — Dashboard 5+1 Kesejahteraan Warga & Anti-Kebocoran Enklave (live PG SP2KP overlay)
 pub async fn welfare(runtime: Inject<SinRuntime>) -> Response {
-    match load_welfare_dashboard_report(&runtime.repo_root) {
+    let store = runtime.store().await.ok();
+    match load_welfare_dashboard_report_live(&runtime.repo_root, store).await {
         Ok(report) => inertia::render("Welfare", WelfareProps { report }).into_response(),
         Err(_) => not_found_page("kesejahteraan"),
     }
@@ -612,17 +628,19 @@ struct PolicyBriefProps {
     brief: PolicyBriefReport,
 }
 
-/// GET /kebijakan — Decision-First Policy Brief & 5 Preskripsi Kebijakan Kesejahteraan
+/// GET /kebijakan — Decision-First Policy Brief & 5 Preskripsi Kebijakan Kesejahteraan (PostgreSQL-First)
 pub async fn policy_brief(runtime: Inject<SinRuntime>) -> Response {
-    match load_policy_brief_report(&runtime.repo_root) {
+    let store = runtime.store().await.ok();
+    match load_policy_brief_report_live(&runtime.repo_root, store).await {
         Ok(brief) => inertia::render("PolicyBrief", PolicyBriefProps { brief }).into_response(),
         Err(_) => not_found_page("kebijakan"),
     }
 }
 
-/// GET /kebijakan/paparan — Mode Paparan 15 Menit (9 Slide Swiss Editorial Live)
+/// GET /kebijakan/paparan — Mode Paparan 15 Menit (9 Slide Swiss Editorial Live, PostgreSQL-First)
 pub async fn policy_deck(runtime: Inject<SinRuntime>) -> Response {
-    match load_policy_brief_report(&runtime.repo_root) {
+    let store = runtime.store().await.ok();
+    match load_policy_brief_report_live(&runtime.repo_root, store).await {
         Ok(brief) => inertia::render("PolicyDeck", PolicyBriefProps { brief }).into_response(),
         Err(_) => not_found_page("kebijakan-paparan"),
     }

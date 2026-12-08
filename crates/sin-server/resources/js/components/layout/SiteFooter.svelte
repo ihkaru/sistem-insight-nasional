@@ -21,6 +21,7 @@
       <ul>
         <li><Link href="/peta-situs">Peta Situs &amp; Hierarki 4 Tingkat</Link></li>
         <li><Link href="/?peran=semua">Beranda Lokus Mempawah</Link></li>
+        <li><Link href="/kualitas-pertumbuhan">Kualitas Pertumbuhan (Nasional &amp; Mempawah)</Link></li>
         <li><Link href="/kesejahteraan">Dashboard 5+1 Kesejahteraan</Link></li>
         <li><Link href="/kebijakan">Aksi &amp; Kebijakan (5 Resep Prioritas)</Link></li>
         <li><Link href="/kebijakan/paparan">Paparan Kebijakan 15 Menit (9 Slide)</Link></li>
@@ -41,6 +42,7 @@
       <strong class="site-footer-head">Platform Nasional &amp; API</strong>
       <ul>
         <li><Link href="/arsitektur">Arsitektur FINOS CALM (L1/L2)</Link></li>
+        <li><a href="/api/v1/growth-quality">JSON API Kualitas Pertumbuhan (RI &amp; Mempawah)</a></li>
         <li><a href="/api/v1/welfare">JSON API Kesejahteraan 5+1</a></li>
         <li><a href="/api/v1/policy-brief">JSON API Resep Kebijakan &amp; 9 Slide</a></li>
         <li><a href="/api/v1/architecture">JSON API Arsitektur CALM</a></li>
