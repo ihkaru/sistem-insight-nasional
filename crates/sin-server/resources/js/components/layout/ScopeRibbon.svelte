@@ -23,7 +23,7 @@
       <span class="scope-pill">Prov. Kalimantan Barat (61)</span>
       <ChevronRight size={13} class="scope-sep" />
       <span class="scope-pill is-active-locus">
-        <strong>Kab. Mempawah (61.02 / 6104)</strong> · Lokus Aktif
+        <strong>Kab. Mempawah (61.02 / 6104)</strong> · Wilayah Pantauan
       </span>
       <ChevronRight size={13} class="scope-sep" />
       <span class="scope-meta">9 Kec · 67 Desa/Kel</span>

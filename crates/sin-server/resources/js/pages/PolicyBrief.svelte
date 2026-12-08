@@ -44,7 +44,7 @@
     <section class="calm-hero" style="margin-bottom: 1rem">
       <div class="calm-item-head">
         <div>
-          <span class="kicker">{brief.executive_bluf.kicker} · Lokus {brief.ref_area_name}</span>
+          <span class="kicker">{brief.executive_bluf.kicker} · {brief.ref_area_name}</span>
           <h1 style="margin: 0.25rem 0 0.45rem; font-size: 1.72rem; font-family: var(--font-serif)">
             {brief.executive_bluf.headline}
           </h1>

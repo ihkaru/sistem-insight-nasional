@@ -36,7 +36,7 @@
 </script>
 
 <AppShell
-  title="Arsitektur CALM SSoT · Sistem Insight Nasional"
+  title="Arsitektur Sistem CALM · Sistem Insight Nasional"
   activePath="/arsitektur"
   wide={true}
 >

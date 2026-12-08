@@ -124,7 +124,7 @@
       />
     </div>
     <footer class="data-source-footer" style="margin-top: 0.7rem">
-      <strong>Sumber Model SSoT:</strong> <code>{model.source_json_path}</code> · Dirender resmi via FINOS CALM Docify SVG
+      <strong>Sumber Model Resmi:</strong> <code>{model.source_json_path}</code> · Dirender resmi via FINOS CALM Docify SVG
     </footer>
   {:else}
     <p style="margin: 0.5rem 0 0; color: var(--ink-muted)">

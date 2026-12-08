@@ -28,7 +28,7 @@
 
   const topicFilters: { id: typeof chartTopic; label: string }[] = [
     { id: "semua", label: "Semua 26 Grafik" },
-    { id: "enklave", label: "Enklave & PDRB (3)" },
+    { id: "enklave", label: "Ekonomi vs Belanja Warga (3)" },
     { id: "dompet", label: "Dompet, Pangan, & Gizi (7)" },
     { id: "kerja", label: "Kerja & Upah (5)" },
     { id: "desa_umkm", label: "Desa, UMKM, & APBDesa (8)" },
@@ -58,7 +58,7 @@
     <section class="calm-hero" style="margin-bottom: 1rem">
       <div class="calm-item-head">
         <div>
-          <span class="kicker">Evaluasi Kesejahteraan Mikro &amp; Anti-Enklave · Lokus {report.ref_area_name}</span>
+          <span class="kicker">Evaluasi Kesejahteraan Warga &amp; Pemerataan Ekonomi · {report.ref_area_name}</span>
           <h1 style="margin: 0.25rem 0 0.35rem; font-size: 1.65rem">
             Dashboard 5+1: Mengukur Isi Dompet Warga, Bukan Sekadar Output PDRB
           </h1>
@@ -67,7 +67,7 @@
           </p>
         </div>
         <div class="calm-meta-bar" style="margin-top: 0">
-          <Badge tone="ok"><HeartPulse size={12} /> <span>{report.available_count} Seri Hulu Aktif</span></Badge>
+          <Badge tone="ok"><HeartPulse size={12} /> <span>{report.available_count} Data Resmi Aktif</span></Badge>
           <Badge tone="neutral"><BarChart3 size={12} /> <span>26 Grafik Visual</span></Badge>
           <Badge tone="warn"><Database size={12} /> <span>{report.gap_count} Celah Peta Jalan</span></Badge>
         </div>

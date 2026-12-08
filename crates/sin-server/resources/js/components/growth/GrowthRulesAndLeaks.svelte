@@ -20,10 +20,10 @@
   let { scope, rules, leaks, channels }: Props = $props();
 </script>
 
-<section class="gq-section" aria-label="Dua Saluran Transmisi Pertumbuhan">
+<section class="gq-section" aria-label="Dua Jalur Manfaat Ekonomi ke Warga">
   <div class="gq-head">
     <ArrowRightLeft size={16} />
-    <h2>Dua Saluran Transmisi: Mengapa Kualitas Pertumbuhan Lebih Menentukan</h2>
+    <h2>Dua Jalur Manfaat Ekonomi ke Warga: Mengapa Kualitas Pertumbuhan Lebih Menentukan</h2>
   </div>
   <div class="gq-grid-2">
     {#each channels as ch (ch.id)}

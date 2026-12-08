@@ -165,7 +165,7 @@
         </div>
         <div class="control-group control-group-grow">
           <label class="control-label" for="rm-q">Cari ID / Judul Fase</label>
-          <input id="rm-q" type="search" class="control-input" bind:value={search} placeholder="Mis. PH-0019V, EPSS, Diskominfo, dosier..." />
+          <input id="rm-q" type="search" class="control-input" bind:value={search} placeholder="Mis. PH-0019V, EPSS, Diskominfo, laporan..." />
         </div>
       </div>
 

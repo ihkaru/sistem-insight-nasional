@@ -45,7 +45,7 @@
   }
 </script>
 
-<section class="welfare-split" aria-label="Grafik Enklave, Spasial Kecamatan, dan PBJT">
+<section class="welfare-split" aria-label="Perbandingan PDRB vs Belanja Warga, Spasial Kecamatan, dan PBJT">
   <DataTableFigure
     title="PDRB vs Belanja Warga (PK-RT), 2011–2025"
     subtitle="Menguji apakah laju output ekonomi (LPE) langsung menggerakkan konsumsi rumah tangga atau terserap ke proyek modal (PMTB) & sektor ekspor."
@@ -101,7 +101,7 @@
 <div style="margin-top: 1rem">
   <DataTableFigure
     title="Denyut Ekonomi Lokal via Realisasi PBJT Bapenda (2024 vs 2025)"
-    subtitle="Rekap 12 bulan realisasi Pajak Barang & Jasa Tertentu sebagai proksi perputaran uang riil UMKM kuliner, hotel, listrik, & jasa lokal."
+    subtitle="Rekap 12 bulan realisasi Pajak Barang & Jasa Tertentu sebagai gambaran terdekat perputaran uang riil UMKM kuliner, hotel, listrik, & jasa lokal."
     scope="Kab. Mempawah · 2024–2025"
     caption="Perbandingan realisasi PBJT per jenis tahun anggaran 2024 dan 2025 beserta pertumbuhan YoY"
     source="Bapenda Kab. Mempawah & Portal Satu Data Mempawah — Realisasi PBJT Bulanan 2024–2025"

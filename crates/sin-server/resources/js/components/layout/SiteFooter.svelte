@@ -8,7 +8,7 @@
       <strong class="site-footer-head">Sistem Insight Nasional</strong>
       <p class="site-footer-note">
         Platform analitik kebijakan &amp; tata kelola Satu Data Indonesia berarsitektur nasional.
-        Saat ini terisi penuh pada lokus percontohan <strong>Kabupaten Mempawah (61.02 / 6104)</strong>
+        Saat ini terisi penuh pada wilayah percontohan <strong>Kabupaten Mempawah (61.02 / 6104)</strong>
         dan siap direplikasi lintas kabupaten/kota di Indonesia.
       </p>
       <p class="site-footer-note">
@@ -17,10 +17,10 @@
     </div>
 
     <div class="site-footer-col">
-      <strong class="site-footer-head">Hierarki Wilayah &amp; Lokus</strong>
+      <strong class="site-footer-head">Cakupan Wilayah</strong>
       <ul>
         <li><Link href="/peta-situs">Peta Situs &amp; Hierarki 4 Tingkat</Link></li>
-        <li><Link href="/?peran=semua">Beranda Lokus Mempawah</Link></li>
+        <li><Link href="/?peran=semua">Beranda Kab. Mempawah</Link></li>
         <li><Link href="/kualitas-pertumbuhan">Kualitas Pertumbuhan (Nasional &amp; Mempawah)</Link></li>
         <li><Link href="/kesejahteraan">Dashboard 5+1 Kesejahteraan</Link></li>
         <li><Link href="/kebijakan">Aksi &amp; Kebijakan (5 Resep Prioritas)</Link></li>

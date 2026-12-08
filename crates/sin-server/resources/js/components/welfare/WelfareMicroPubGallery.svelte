@@ -21,7 +21,7 @@
 
   const distBars = $derived<NamedMetricBar[]>(
     report.distribusi_2026.map((d) => ({
-      label: `${d.kelompok} (Engel ${d.engel_pct.toFixed(2).replace(".", ",")}% · Protein ${d.protein_gram.toFixed(2).replace(".", ",")}g · RSE ${d.rse_total_pct.toFixed(2).replace(".", ",")}%)`,
+      label: `${d.kelompok} (Porsi Makan ${d.engel_pct.toFixed(2).replace(".", ",")}% · Protein ${d.protein_gram.toFixed(2).replace(".", ",")}g · RSE ${d.rse_total_pct.toFixed(2).replace(".", ",")}%)`,
       value: d.total_rp / 1000,
       display_value: `Rp${(d.total_rp / 1000).toFixed(0)} rb`,
       highlight: d.kelompok.includes("Terbawah"),
@@ -147,14 +147,14 @@
   <div class="welfare-gallery-grid">
     {#if show("dompet")}
     <WelfareLineChart
-      title="15. Porsi Pengeluaran Pangan (Engel's Share 2017–2026)"
+      title="15. Porsi Belanja Makanan Warga (2017–2026)"
       subtitle="Seri 10 tahun: melonjak lagi ke 59,55% pada 2026 setelah sempat turun ke 54,04% (2021)."
       scope="Kab. Mempawah"
       source="BPS WebAPI Mempawah/Kalbar (2017–2022) & Statistik Konsumsi/Kesra (2023–2026)"
       unit="%"
       labels={engelLabels}
       series={[
-        { name: "Engel's Share (Porsi Makanan %)", color: "var(--accent-clay)", values: engelValues },
+        { name: "Porsi Belanja Makanan (%)", color: "var(--accent-clay)", values: engelValues },
       ]}
     />
 
@@ -240,7 +240,7 @@
             <th scope="col">Kelompok Pengeluaran</th>
             <th scope="col">Makanan/Bln</th>
             <th scope="col">Total/Kap/Bln</th>
-            <th scope="col">Engel</th>
+            <th scope="col">Porsi Makan</th>
             <th scope="col">Pangsa Total</th>
             <th scope="col">Kalori &amp; Protein/Hr</th>
             <th scope="col">RSE Total</th>

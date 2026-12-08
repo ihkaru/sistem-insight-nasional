@@ -32,14 +32,14 @@
 <AppShell title="Peta Situs & Hierarki Wilayah · Sistem Insight Nasional" activePath="/peta-situs" wide={true}>
   <main class="container" style="max-width: 1200px">
     <section class="calm-hero" style="margin-bottom: 1.1rem">
-      <span class="kicker">Arsitektur Informasi · Sistem Nasional dengan Lokus Percontohan Daerah</span>
+      <span class="kicker">Arsitektur Informasi · Sistem Nasional dengan Wilayah Percontohan Daerah</span>
       <h1 style="margin: 0.25rem 0 0.4rem; font-size: 1.65rem">
         Peta Situs &amp; Hierarki Cakupan Wilayah (Nasional → Desa)
       </h1>
       <p style="margin: 0; max-width: 78ch; color: var(--ink-muted)">
         Sistem Insight Nasional dirancang sebagai mesin analitik standar nasional yang dapat direplikasi lintas
         provinsi dan kabupaten/kota. Untuk memastikan akurasi lapangan, seluruh modul operasional saat ini diisi penuh
-        pada lokus percontohan <strong>Kabupaten Mempawah (61.02 / 6104)</strong> dengan pembanding Provinsi Kalimantan Barat.
+        pada wilayah percontohan <strong>Kabupaten Mempawah (61.02 / 6104)</strong> dengan pembanding Provinsi Kalimantan Barat.
       </p>
     </section>
 
@@ -72,10 +72,10 @@
       <article class="sitemap-tier-card is-active">
         <div class="sitemap-tier-head">
           <MapPin size={18} />
-          <Badge tone="warn">Lokus Operasional Penuh</Badge>
+          <Badge tone="warn">Wilayah Operasional Penuh</Badge>
         </div>
         <h2>3. Kab. Mempawah (61.02 / 6104)</h2>
-        <p>Lokus rintisan terisi penuh: 26 target RPJMD, 23 OPD Bank Oneda, {total_articles} bahan editorial, {welfare_series_count} seri kesejahteraan, &amp; paparan pimpinan.</p>
+        <p>Wilayah rintisan terisi penuh: 26 target RPJMD, 23 OPD Bank Oneda, {total_articles} bahan editorial, {welfare_series_count} seri kesejahteraan, &amp; paparan pimpinan.</p>
         <div class="sitemap-tier-links">
           <Link href="/?peran=semua">Beranda Peran Mempawah <ArrowUpRight size={13} /></Link>
           <Link href="/kesejahteraan">Dashboard 5+1 ({welfare_gaps_count} celah terbuka) <ArrowUpRight size={13} /></Link>
@@ -124,12 +124,15 @@
       <div class="welfare-panel">
         <h2 style="margin: 0 0 0.55rem; font-size: 1.05rem">C. Antarmuka JSON Terbuka (Agent-Ready API)</h2>
         <ul class="sitemap-list">
-          <li><a href="/api/v1/welfare"><strong>GET /api/v1/welfare</strong> — Data terstruktur Dashboard 5+1 &amp; 24 seri grafik</a></li>
+          <li><a href="/api/v1/openapi.json"><strong>GET /api/v1/openapi.json</strong> — Spesifikasi OpenAPI 3.1.0 seluruh endpoint publik &amp; data PostgreSQL</a></li>
+          <li><a href="/api/v1/growth-quality"><strong>GET /api/v1/growth-quality</strong> — Kualitas Pertumbuhan Ekonomi (Indonesia &amp; Mempawah)</a></li>
+          <li><a href="/api/v1/welfare"><strong>GET /api/v1/welfare</strong> — Data terstruktur Dashboard 5+1 &amp; 26 grafik visual</a></li>
           <li><a href="/api/v1/policy-brief"><strong>GET /api/v1/policy-brief</strong> — 5 resep kebijakan terstruktur &amp; 9 slide paparan</a></li>
           <li><a href="/api/v1/architecture"><strong>GET /api/v1/architecture</strong> — Katalog model, alur, kontrol, &amp; SVG CALM</a></li>
-          <li><a href="/api/v1/calendar"><strong>GET /api/v1/calendar</strong> — Kalender tenggat SSoT lintas peran</a></li>
+          <li><a href="/api/v1/calendar"><strong>GET /api/v1/calendar</strong> — Kalender tenggat resmi lintas peran</a></li>
           <li><a href="/api/v1/timeline"><strong>GET /api/v1/timeline</strong> — Gabungan jadwal kalender &amp; fase roadmap</a></li>
-          <li><a href="/api/v1/taxonomy"><strong>GET /api/v1/taxonomy</strong> — Taksonomi resmi peran, status, &amp; verdict portal</a></li>
+          <li><a href="/api/v1/taxonomy"><strong>GET /api/v1/taxonomy</strong> — Taksonomi resmi peran, status, &amp; kategori portal</a></li>
+          <li><strong>GET /api/v1/indicators, /observations, /documents</strong> — Akses penuh seluruh data PostgreSQL dengan paginasi kursor (memerlukan API Key)</li>
         </ul>
       </div>
 

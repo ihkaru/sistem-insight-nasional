@@ -867,7 +867,7 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
                 value: u.umk_rp as f64,
                 display_value: format!("Rp{} jt", fmt_dec(u.umk_rp as f64 / 1_000_000.0, 2)),
                 highlight: is_memp,
-                group: if is_memp { "Lokus Aktif".into() } else { "Kalbar".into() },
+                group: if is_memp { "Wilayah Pantauan".into() } else { "Kalbar".into() },
             }
         })
         .collect();
@@ -959,10 +959,10 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
         WelfareMeterCard {
             id: "meter-1".into(),
             code: "Meteran 1".into(),
-            title: "Produksi & Deteksi Enklave".into(),
+            title: "Produksi Daerah vs Belanja Warga".into(),
             subtitle: "Memisahkan lonjakan output korporasi/konstruksi dari belanja rumah tangga lokal.".into(),
             status: "alert".into(),
-            status_label: "Divergensi Berlanjut s.d. 2026 Q3".into(),
+            status_label: "Kesenjangan Berlanjut s.d. 2026 Q3".into(),
             takeaway: format!(
                 "Pada 2025, PDRB tumbuh +{}% vs PK-RT +{}% (selisih +{} pp). Data baru 2026 Q3 menunjukkan pola sama: PDRB +{}% vs PK-RT +{}% dengan porsi PK-RT turun lagi ke {}%.",
                 fmt_dec(pdrb_25, 2),
@@ -990,9 +990,9 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
                         fmt_dec(q3_26.map(|q| q.pkrt_share_pct).unwrap_or(0.0), 2),
                     ),
                     period: "2026 Q3".into(),
-                    source_label: "BPS Kab. Mempawah (Live Ingest 2026)".into(),
+                    source_label: "BPS Kab. Mempawah (Data Resmi 2026)".into(),
                     scope_badge: "Kab. Mempawah".into(),
-                    note: "PDRB per kapita ADHB 2025 Rp".to_string() + &fmt_dec(pdrb_kap_25, 2) + " jt sensitif terhadap outlier sektor industri.",
+                    note: "PDRB per kapita ADHB 2025 Rp".to_string() + &fmt_dec(pdrb_kap_25, 2) + " jt mudah terangkat oleh lonjakan satu sektor industri besar.",
                 },
                 WelfareMeterMetric {
                     label: "Industri vs Pertanian (Q2 y-on-y)".into(),
@@ -1019,11 +1019,11 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
             id: "meter-2".into(),
             code: "Meteran 2".into(),
             title: "Dompet Warga & Tekanan Biaya Hidup".into(),
-            subtitle: "Mengukur daya beli mayoritas warga, porsi pangan (Engel's share), & distribusi 40%-40%-20%.".into(),
+            subtitle: "Mengukur daya beli mayoritas warga, porsi belanja makanan, & distribusi 40%-40%-20%.".into(),
             status: "alert".into(),
-            status_label: "Engel Melonjak ke 59,55% (2026)".into(),
+            status_label: "Porsi Makanan Melonjak ke 59,55% (2026)".into(),
             takeaway: format!(
-                "Engel's share 2026 melonjak ke {}% (tertinggi sejak 2018; kelompok 40% terbawah {}% dengan total belanja Rp{} rb/kap/bln). Konsumsi kalori rata-rata {} kkal/hr masih di bawah AKG 2.100 kkal.",
+                "Porsi belanja makanan 2026 melonjak ke {}% (tertinggi sejak 2018; kelompok 40% terbawah {}% dengan total belanja Rp{} rb/kap/bln). Konsumsi kalori rata-rata {} kkal/hr masih di bawah AKG 2.100 kkal.",
                 fmt_dec(engel_v, 2),
                 fmt_dec(b40_row.map(|r| r.engel_pct).unwrap_or(64.04), 2),
                 fmt_int_id(b40_row.map(|r| r.total_rp / 1000).unwrap_or(821)),
@@ -1043,7 +1043,7 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
                     ),
                 },
                 WelfareMeterMetric {
-                    label: "Porsi Pengeluaran Pangan (Engel's Share)".into(),
+                    label: "Porsi Belanja Makanan Warga".into(),
                     value: format!("{}%", fmt_dec(engel_v, 2)),
                     period: engel_y,
                     source_label: "BPS Mempawah — Statistik Kesra 2026 Tabel 7.1".into(),
@@ -1290,7 +1290,7 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
                     note: "Turun berturut dari 37.308 ton (2024) ke 25.066 ton (2025).".into(),
                 },
                 WelfareMeterMetric {
-                    label: "Inflasi Proksi & NTP Konteks Provinsi".into(),
+                    label: "Inflasi Pendekatan & NTP Konteks Provinsi".into(),
                     value: format!(
                         "Pontianak {}% · NTP {}",
                         fmt_dec(m6.inflasi_yoy_terakhir.kota_pontianak_yoy_pct, 2),
@@ -1337,7 +1337,7 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
             id: "gap-susenas-median".into(),
             meter_label: "Meteran 2 & 4".into(),
             indicator_title: "Median pengeluaran riil, pertumbuhan panel B40, Rasio Palma (10%/40%), & populasi hampir miskin (1,2–1,5× GK)".into(),
-            status_label: "Distribusi 40%-40%-20% 2026 & Engel 2026 masuk; median & Palma menyusul".into(),
+            status_label: "Distribusi 40%-40%-20% & porsi makanan 2026 masuk; median & Palma menyusul".into(),
             target_window: "Triwulan I 2027".into(),
             source_plan: "Tabulasi mikro Susenas BPS Kab. Mempawah dengan guard RSE <= 25%.".into(),
             action_url: "/peta-jalan".into(),
@@ -1357,7 +1357,7 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
             indicator_title: "Laju naik-kelas desil keluarga (graduation rate Desil 1–3) berbasis DTSEN triwulanan".into(),
             status_label: "Menunggu jalur agregat bebas BNBA".into(),
             target_window: "Triwulan II 2027".into(),
-            source_plan: "Agregasi tertutup Enklave Zona 1 (Inpres 4/2025, 0 BNBA keluar).".into(),
+            source_plan: "Agregasi tertutup ruang aman data mikro (Inpres 4/2025, 0 data individu keluar).".into(),
             action_url: "/peta-jalan".into(),
         },
         WelfareRoadmapGap {
@@ -1395,7 +1395,7 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
         provenance_note: snap.provenance_note,
         headline_verdict: WelfareHeadlineVerdict {
             status: "warning".into(),
-            status_label: "Alarm Divergensi Enklave (Terverifikasi s.d. 2026 Q3)".into(),
+            status_label: "Sinyal Peringatan: Ekonomi Naik, Belanja Warga Tertinggal (s.d. 2026 Q3)".into(),
             title: "PDRB 2025 (+8,24%) & 2026 Q3 (+7,67%) Melaju, Belanja Warga Tertinggal (+4,65%)".into(),
             summary: "Data BPS triwulanan 2026 terbaru yang baru ditarik ke PostgreSQL mempertegas pola 2025: saat Industri Pengolahan tumbuh di atas 40–58%, pertumbuhan Konsumsi Rumah Tangga (PK-RT) melambat ke +3,86% (Q2) dan +4,65% (Q3), membuat porsi konsumsi warga dalam PDRB menyusut ke 52,74%.".into(),
             decision_rule: "Aturan baca 5+1: PDRB tinggi + Meteran Dompet Warga & Kualitas Kerja tertinggal = alarm evaluasi vokasi tenaga kerja lokal, kemitraan rantai pasok UMKM, dan pengendalian harga pangan.".to_string(),
@@ -1553,5 +1553,48 @@ mod tests {
         assert!(!json.contains("PH-012"));
         assert!(!json.contains("bps.6104"));
         assert!(!json.contains("dssd."));
+
+        // Anti-jargon check on user-facing display fields
+        let mut display_texts: Vec<&str> = vec![
+            &report.provenance_note,
+            &report.headline_verdict.status_label,
+            &report.headline_verdict.title,
+            &report.headline_verdict.summary,
+            &report.headline_verdict.decision_rule,
+        ];
+        for m in &report.meters {
+            display_texts.extend([
+                m.title.as_str(),
+                m.subtitle.as_str(),
+                m.status_label.as_str(),
+                m.takeaway.as_str(),
+            ]);
+            for x in &m.metrics {
+                display_texts.extend([x.label.as_str(), x.source_label.as_str(), x.note.as_str()]);
+            }
+        }
+        for g in &report.roadmap_gaps {
+            display_texts.extend([
+                g.indicator_title.as_str(),
+                g.status_label.as_str(),
+                g.source_plan.as_str(),
+            ]);
+        }
+        let joined = display_texts.join("\n").to_lowercase();
+        for banned in [
+            "enklave",
+            "divergensi",
+            "engel's share",
+            "lokus",
+            "proksi",
+            "outlier",
+            "live ingest",
+            "di hulu",
+        ] {
+            assert!(
+                !joined.contains(banned),
+                "welfare display copy must not contain rare jargon '{banned}'"
+            );
+        }
     }
 }

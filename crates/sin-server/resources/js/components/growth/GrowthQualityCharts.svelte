@@ -104,7 +104,7 @@
       />
     {:else}
       <WelfareLineChart
-        title="1. Divergensi Enklave Mempawah: PDRB vs Belanja Warga (2020–2026 Q3)"
+        title="1. Ekonomi Mempawah vs Belanja Warga (2020–2026 Q3)"
         subtitle="PDRB melesat +8,24% (2025) & +7,67% (2026 Q3), tetapi belanja warga (PK-RT) tertinggal di +4,84% & +4,65% (porsi turun ke 52,74%)."
         scope="Kab. Mempawah"
         source="BPS Kab. Mempawah — PDRB Pengeluaran ADHK 2010 & Triwulanan (2020–2026 Q3)"

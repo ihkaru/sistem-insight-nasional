@@ -66,7 +66,7 @@
 
       {#if meter.missing_items.length > 0}
         <div class="welfare-missing-box">
-          <strong>Celah Hulu (Masuk Peta Jalan):</strong>
+          <strong>Data Belum Tersedia (Masuk Rencana):</strong>
           <ul>
             {#each meter.missing_items as gap (gap)}
               <li>{gap}</li>

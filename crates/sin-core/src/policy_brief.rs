@@ -327,9 +327,9 @@ fn build_prescriptions(f: &ExtractedFacts) -> Vec<PolicyPrescription> {
             theory_of_change: TheoryOfChangeChain {
                 action_input: "Pemantauan harga harian TPID + operasi pasar tepat waktu + kontrak pangan lokal desa".into(),
                 immediate_output: "Gejolak harga beras & lauk hewani di pasar rakyat mereda lebih cepat".into(),
-                citizen_outcome: "Porsi belanja makan (Engel) turun ke <57% dan kalori keluarga 40% terbawah mendekati 2.100 kkal/hari".into(),
+                citizen_outcome: "Porsi belanja makanan turun ke <57% dan kalori keluarga 40% terbawah mendekati 2.100 kkal/hari".into(),
             },
-            success_metric: "Pasar Sebukit Rama terpantau harian, Engel's Share kembali <=56,5%, dan kalori rata-rata naik >2.000 kkal/hari.".into(),
+            success_metric: "Pasar Sebukit Rama terpantau harian, porsi belanja makanan kembali <=56,5%, dan kalori rata-rata naik >2.000 kkal/hari.".into(),
             honesty_guardrail: "Pagar Kejujuran: Pemda tidak mengendalikan harga komoditas global/nasional, tetapi berwenang langsung pada kelancaran distribusi pasar lokal, operasi pasar TPID, dan prioritas pangan desa.".into(),
             evidence_charts: vec![
                 EvidenceChartLink { chart_number: 15, label: "Porsi Belanja Pangan 2017–2026".into(), topic: "dompet".into() },
@@ -341,7 +341,7 @@ fn build_prescriptions(f: &ExtractedFacts) -> Vec<PolicyPrescription> {
         PolicyPrescription {
             id: "POL-02".into(),
             priority_rank: 2,
-            urgency_label: "Prioritas 2 · Anti-Enklave".into(),
+            urgency_label: "Prioritas 2 · Pemerataan Ekonomi".into(),
             title: "Sambungkan Industri Besar ke Kerja Formal & Rantai Pasok UMKM Lokal".into(),
             plain_problem: format!(
                 "Ekonomi Mempawah tumbuh kencang (+{}% pada 2025 & +{}% di 2026 Q3), tetapi belanja harian warga tertinggal (+{}% di Q3; porsi menyusut ke {}%). Hampir 6 dari 10 pekerja ({}%) berada di sektor informal tanpa jaminan tetap, dan {}% bekerja di bawah 35 jam/minggu.",
@@ -550,8 +550,8 @@ fn build_glossary(f: &ExtractedFacts) -> Vec<PlainGlossaryItem> {
             ),
         },
         PlainGlossaryItem {
-            term: "Engel's Share (Porsi Pangan)".into(),
-            plain_meaning: "Berapa rupiah dari setiap Rp10 uang belanja warga yang habis hanya untuk membeli makanan. Makin tinggi angkanya, makin sempit sisa uang untuk pendidikan, kesehatan, dan tabungan.".into(),
+            term: "Porsi Belanja Makanan (Porsi Pangan)".into(),
+            plain_meaning: "Berapa rupiah dari setiap Rp10 uang belanja warga yang habis hanya untuk membeli makanan (dalam ekonomi dikenal sebagai rasio Engel). Makin tinggi angkanya, makin sempit sisa uang untuk pendidikan, kesehatan, dan tabungan.".into(),
             mempawah_example: format!(
                 "Keluarga 40% terbawah menghabiskan Rp6,4 dari setiap Rp10 ({}%) hanya untuk makan.",
                 fmt_dec(f.b40_engel, 2),
@@ -714,7 +714,7 @@ fn build_slides(f: &ExtractedFacts, policies: &[PolicyPrescription]) -> Vec<Poli
             "3. Kunci surat usulan 4 desa blankspot Sadaniang & panduan fokus RKP Desa Rp146,8 M (Diskominfo & DPMD).".into(),
         ],
         owner_line: "Tindak Lanjut: Evaluasi progres 90 hari di Dashboard Kesejahteraan (/kesejahteraan) & Peta Jalan (/peta-jalan)".into(),
-        source_citation: "Sintesis 35 Seri Hulu Aktif & 24 Grafik Dashboard 5+1 Kab. Mempawah".into(),
+        source_citation: "Sintesis 36 Data Resmi Aktif & 26 Grafik Dashboard 5+1 Kab. Mempawah".into(),
         speaker_notes: vec![
             "Tutup paparan dengan meminta konfirmasi 1 penanggung jawab untuk tiap poin dari 3 keputusan minggu ini.".into(),
             "Tekankan prinsip PDIA: coba cepat 90 hari, ukur hasilnya, lalu perbaiki pada siklus berikutnya.".into(),
@@ -750,7 +750,7 @@ fn build_policy_brief_from_welfare(w: &WelfareDashboardReport) -> PolicyBriefRep
         HumanSignalCard {
             id: "sig-pangan".into(),
             plain_headline: "Rp6,4 dari setiap Rp10 uang keluarga lapisan bawah habis hanya untuk makan".into(),
-            figure: format!("{}% Engel B40 · {} kkal", fmt_dec(f.b40_engel, 1), fmt_dec(f.b40_kalori, 0)),
+            figure: format!("{}% Pangan 40% Terbawah · {} kkal", fmt_dec(f.b40_engel, 1), fmt_dec(f.b40_kalori, 0)),
             technical_basis: format!("Porsi makanan rata-rata melonjak ke {}%; kalori B40 kurang ~481 kkal dari AKG 2.100.", fmt_dec(f.engel_26, 2)),
             linked_policy_id: "POL-01".into(),
             source_citation: "BPS Mempawah — Statistik Kesra 2026 Tabel 7.1–7.2 (RSE 1,67%)".into(),
@@ -790,7 +790,7 @@ fn build_policy_brief_from_welfare(w: &WelfareDashboardReport) -> PolicyBriefRep
         PolicyRoleFilter {
             id: "bupati_bapperida".into(),
             label: "Bupati & Bapperida".into(),
-            focus: "Arah RKPD, realokasi belanja, & pengawalan anti-enklave".into(),
+            focus: "Arah RKPD, realokasi belanja, & pengawalan pemerataan ekonomi".into(),
         },
         PolicyRoleFilter {
             id: "pangan_tpid".into(),
@@ -874,5 +874,45 @@ mod tests {
         assert!(!json.contains("bps.6104"));
         assert!(!json.contains("dssd."));
         assert!(!json.contains("PH-012"));
+
+        // Anti-jargon check on user-facing headlines, signals, prescriptions, roles, and slides
+        let mut display_texts: Vec<&str> = vec![
+            &brief.executive_bluf.kicker,
+            &brief.executive_bluf.headline,
+            &brief.executive_bluf.summary,
+            &brief.fiscal_reality_note,
+        ];
+        for sig in &brief.headline_signals {
+            display_texts.extend([
+                sig.plain_headline.as_str(),
+                sig.figure.as_str(),
+                sig.technical_basis.as_str(),
+            ]);
+        }
+        for r in &brief.decision_roles {
+            display_texts.extend([r.label.as_str(), r.focus.as_str()]);
+        }
+        for p in &brief.prescriptions {
+            display_texts.extend([
+                p.urgency_label.as_str(),
+                p.title.as_str(),
+                p.plain_problem.as_str(),
+                p.success_metric.as_str(),
+            ]);
+        }
+        for s in &brief.slides {
+            display_texts.extend([
+                s.title.as_str(),
+                s.takeaway.as_str(),
+                s.source_citation.as_str(),
+            ]);
+        }
+        let joined = display_texts.join("\n").to_lowercase();
+        for banned in ["enklave", "divergensi", "engel's share", "engel b40", "seri hulu", "lokus"] {
+            assert!(
+                !joined.contains(banned),
+                "policy brief display copy must not contain rare jargon '{banned}'"
+            );
+        }
     }
 }

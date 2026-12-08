@@ -4,7 +4,7 @@
   "ref_area_code": "6104",
   "ref_area_kemendagri": "61.02",
   "ref_area_name": "Kabupaten Mempawah",
-  "provenance_note": "Dikompilasi langsung dari database PostgreSQL terpusat dan arsip terkurasi BPS/Pemda tanpa angka rekayasa. Seluruh indikator yang belum tersedia di hulu ditandai eksplisit dan dijadwalkan ke peta jalan.",
+  "provenance_note": "Dikompilasi langsung dari database PostgreSQL terpusat dan arsip terkurasi BPS/Pemda tanpa angka rekayasa. Seluruh indikator yang belum diterbitkan instansi sumber ditandai eksplisit dan dijadwalkan ke peta jalan.",
   "meter_1_production_enclave": {
     "years": [
       "2011",

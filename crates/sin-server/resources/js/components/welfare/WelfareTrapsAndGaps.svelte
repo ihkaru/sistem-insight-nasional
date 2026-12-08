@@ -40,7 +40,7 @@
 <div style="margin-top: 1rem">
   <DataTableFigure
     title="Celah Indikator yang Belum Tersedia (Masuk Peta Jalan)"
-    subtitle="Portal tidak mengarang angka untuk indikator yang belum dirilis di hulu. Setiap celah di bawah ini dijadwalkan dalam rencana integrasi resmi."
+    subtitle="Portal tidak mengarang angka untuk indikator yang belum diterbitkan instansi sumber. Setiap celah di bawah ini dijadwalkan dalam rencana integrasi resmi."
     caption="Daftar celah indikator kesejahteraan mikro beserta status ketersediaan dan rencana sumber pengisian"
     source="Audit Ketersediaan Database PostgreSQL, Katalog WebAPI BPS 6104/6100, Kemendesa PDTT, SP2KP Kemendag, & Peta Jalan Sistem Insight Nasional"
   >

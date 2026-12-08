@@ -24,7 +24,7 @@
   }
 
   let {
-    title = "Sistem Insight Nasional · Lokus Kab. Mempawah",
+    title = "Sistem Insight Nasional · Kab. Mempawah",
     activePath = "/",
     activeRole = "",
     wide = false,
@@ -52,7 +52,7 @@
   <div class="masthead-inner" class:is-wide={wide}>
     <Link href="/" class="brand">
       <span class="brand-title">Sistem Insight Nasional</span>
-      <span class="brand-sub">Platform Nasional · Lokus Aktif: Mempawah</span>
+      <span class="brand-sub">Platform Nasional · Wilayah Pantauan: Mempawah</span>
     </Link>
 
     <nav class="masthead-actions" aria-label="Navigasi Utama">

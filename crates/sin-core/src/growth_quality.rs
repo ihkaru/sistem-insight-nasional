@@ -336,5 +336,56 @@ mod tests {
         for kpi in report.indonesia.kpis.iter().chain(report.mempawah.kpis.iter()) {
             assert!(!kpi.source.trim().is_empty());
         }
+
+        // Anti-jargon guard on all visible narrative & KPI strings
+        let mut texts: Vec<&str> = vec![
+            &report.core_thesis.kicker,
+            &report.core_thesis.title,
+            &report.core_thesis.summary,
+            &report.core_thesis.key_principle,
+            &report.indonesia.scope_name,
+            &report.indonesia.subtitle,
+            &report.indonesia.verdict_badge,
+            &report.indonesia.verdict_title,
+            &report.indonesia.verdict_summary,
+            &report.mempawah.scope_name,
+            &report.mempawah.subtitle,
+            &report.mempawah.verdict_badge,
+            &report.mempawah.verdict_title,
+            &report.mempawah.verdict_summary,
+        ];
+        for r in &report.four_structural_rules {
+            texts.extend([r.title.as_str(), r.mechanism.as_str(), r.indonesia_proof.as_str(), r.mempawah_proof.as_str()]);
+        }
+        for l in &report.four_fiscal_leaks {
+            texts.extend([l.stage.as_str(), l.assumption.as_str(), l.reality.as_str(), l.indonesia_evidence.as_str(), l.mempawah_evidence.as_str()]);
+        }
+        for c in &report.two_channels {
+            texts.extend([c.name.as_str(), c.how_it_works.as_str(), c.why_it_works.as_str(), c.indonesia_status.as_str(), c.mempawah_status.as_str()]);
+        }
+        for k in report.indonesia.kpis.iter().chain(report.mempawah.kpis.iter()) {
+            texts.extend([k.label.as_str(), k.value.as_str(), k.note.as_str()]);
+        }
+        for cm in &report.mempawah.local_countermeasures {
+            texts.push(cm.as_str());
+        }
+        let joined = texts.join("\n").to_lowercase();
+        for banned in [
+            "enklave",
+            "divergensi",
+            "engel b40",
+            "lokus",
+            "denominator",
+            "tax buoyancy",
+            "tax expenditure",
+            "crowding-in",
+            "rent-seeking",
+            "pengungkit",
+        ] {
+            assert!(
+                !joined.contains(banned),
+                "growth quality display copy must not contain rare jargon '{banned}'"
+            );
+        }
     }
 }

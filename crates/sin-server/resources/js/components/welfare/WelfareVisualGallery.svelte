@@ -83,7 +83,7 @@
   <div class="welfare-gallery-grid">
     {#if show("enklave")}
     <WelfareLineChart
-      title="1. Divergensi Pertumbuhan PDRB vs Belanja Warga (PK-RT), 2011–2025"
+      title="1. Jarak Pertumbuhan Ekonomi (PDRB) vs Belanja Warga (PK-RT), 2011–2025"
       subtitle="Seri penuh 15 tahun: sejak 2024 jarak melebar ke +3,40 pp pada 2025 (+8,24% vs +4,84%)."
       scope="Kab. Mempawah"
       source="BPS Kab. Mempawah — WebAPI PDRB Pengeluaran ADHK 2010 (Seri 2011–2025)"
@@ -97,7 +97,7 @@
 
     <WelfareLineChart
       title="2. Sinyal Triwulanan PDRB vs PK-RT (2023 Q1–2026 Q3)"
-      subtitle="15 triwulan penuh: divergensi enklave mulai terlihat pada 2024 Q4 (+9,86% vs +2,92%) hingga 2026 Q3 (+7,67% vs +4,65%)."
+      subtitle="15 triwulan penuh: jarak pertumbuhan ekonomi dan belanja warga mulai melebar pada 2024 Q4 (+9,86% vs +2,92%) hingga 2026 Q3 (+7,67% vs +4,65%)."
       scope="Kab. Mempawah · 15 Triwulan"
       source="BPS Kab. Mempawah — WebAPI PDRB Pengeluaran Triwulanan Seri 2010 (2023 Q1–2026 Q3)"
       unit="%"

@@ -61,7 +61,7 @@
         </div>
       </div>
 
-      <div class="calm-tabs" role="tablist" aria-label="Pilih Lokus Analisis Kualitas Pertumbuhan">
+      <div class="calm-tabs" role="tablist" aria-label="Pilih Wilayah Analisis Kualitas Pertumbuhan">
         <button
           type="button"
           class="calm-tab"
@@ -78,7 +78,7 @@
           onclick={() => (scope = "mempawah")}
         >
           <Building2 size={14} />
-          <span>2. Kab. Mempawah (Lokus Enklave)</span>
+          <span>2. Kab. Mempawah (Kasus Proyek Besar)</span>
         </button>
         <Link href="/kesejahteraan" class="calm-tab">
           <HeartPulse size={14} />
@@ -91,7 +91,7 @@
       </div>
     </section>
 
-    <section class="welfare-verdict" aria-label="Vonis Kualitas Pertumbuhan Lokus Aktif">
+    <section class="welfare-verdict" aria-label="Ringkasan Kualitas Pertumbuhan Wilayah">
       <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem; flex-wrap: wrap">
         <Badge tone="warn">
           <ShieldAlert size={12} />
@@ -132,7 +132,7 @@
     {#if scope === "mempawah"}
       <section class="card gq-action-box" aria-label="Langkah Koreksi Lokal Mempawah">
         <h2 style="margin: 0 0 0.5rem; font-size: 1.08rem">
-          Langkah Koreksi Transmisi Pertumbuhan di Kabupaten Mempawah
+          Langkah Agar Pertumbuhan Ekonomi Lebih Terasa di Kabupaten Mempawah
         </h2>
         <ol class="gq-list">
           {#each report.mempawah.local_countermeasures as item (item)}
