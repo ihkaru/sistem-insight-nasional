@@ -10,6 +10,7 @@ pub mod diversity;
 pub mod doctor;
 pub mod error;
 pub mod eurostat_forensics;
+pub mod external_sync;
 pub mod facets;
 pub mod feedback;
 pub mod forensics;
@@ -82,6 +83,11 @@ pub use api_guard::{
     sha256_hex,
 };
 pub use bps_national_sync::{BPS_NATIONAL_ACTIVITY_ID, sync_bps_national_live};
+pub use external_sync::{
+    CLIMATE_ACTIVITY_ID, COMMODITY_ACTIVITY_ID, FX_MONETARY_ACTIVITY_ID, WB_ASEAN_ACTIVITY_ID,
+    sync_climate_live, sync_commodities_live, sync_external_all_live, sync_fx_monetary_live,
+    sync_worldbank_asean_live,
+};
 pub use data_access::{
     ActivityListResponse, ActorListResponse, ArtifactListResponse, CodelistCursor,
     CodelistEntryItem, CodelistListResponse, DocumentCatalogItem, DocumentChunkItem,

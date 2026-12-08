@@ -402,7 +402,8 @@ pub fn infer_indicator_semantics(
 pub fn default_verification_for_indicator(indicator_id: &str) -> &'static str {
     let prefix = indicator_id.split('.').next().unwrap_or("");
     match prefix {
-        "bps" | "ckan" | "ckan_kalbar" | "djpk" | "dssd" => "data-publik",
+        "bps" | "ckan" | "ckan_kalbar" | "djpk" | "dssd" | "sp2kp" | "nat" | "fx" | "mon"
+        | "comm" | "climate" | "wb" | "disnakertrans" => "data-publik",
         "reg" | "doc" | "qw" | "video" | "desa" => "dokumen-lokal",
         _ => "dokumen-lokal",
     }

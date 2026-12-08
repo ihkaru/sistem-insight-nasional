@@ -139,6 +139,37 @@ pub struct MempawahGrowthQuality {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ExternalSignalCard {
+    pub id: String,
+    pub category: String,
+    pub label: String,
+    pub value: String,
+    pub period: String,
+    pub tone: String,
+    pub relevance: String,
+    pub source: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct AseanTaxPeerRow {
+    pub country_iso3: String,
+    pub country_name: String,
+    pub year: String,
+    pub tax_ratio_pct: f64,
+    pub gdp_growth_pct: Option<f64>,
+    pub highlight: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ExternalSignalsLive {
+    pub total_external_rows: i64,
+    pub fx_monetary_cards: Vec<ExternalSignalCard>,
+    pub commodity_cards: Vec<ExternalSignalCard>,
+    pub climate_cards: Vec<ExternalSignalCard>,
+    pub asean_tax_peers: Vec<AseanTaxPeerRow>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GrowthQualityReport {
     pub schema_version: String,
     pub generated_date: String,
@@ -152,6 +183,8 @@ pub struct GrowthQualityReport {
     pub two_channels: Vec<TransmissionChannelCard>,
     pub indonesia: IndonesiaGrowthQuality,
     pub mempawah: MempawahGrowthQuality,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub external_signals: Option<ExternalSignalsLive>,
 }
 
 fn default_source_mode() -> String {
@@ -300,11 +333,294 @@ pub async fn load_growth_quality_report_live(
         }
     }
 
+    if let Ok(Some(ext)) = load_external_signals_from_pg(st).await {
+        hydrated += ext.fx_monetary_cards.len()
+            + ext.commodity_cards.len()
+            + ext.climate_cards.len()
+            + ext.asean_tax_peers.len();
+        report.external_signals = Some(ext);
+    }
+
     if hydrated > 0 {
         report.data_source_mode = "postgresql_live".into();
         report.pg_rows_hydrated = hydrated;
     }
     Ok(report)
+}
+
+fn fmt_id_num(v: f64, decimals: usize) -> String {
+    let fixed = format!("{v:.decimals$}");
+    let mut parts = fixed.split('.');
+    let int_part = parts.next().unwrap_or("0");
+    let frac_part = parts.next();
+    let neg = int_part.starts_with('-');
+    let digits = int_part.trim_start_matches('-');
+    let mut grouped = String::new();
+    for (idx, ch) in digits.chars().rev().enumerate() {
+        if idx > 0 && idx % 3 == 0 {
+            grouped.push('.');
+        }
+        grouped.push(ch);
+    }
+    let int_fmt: String = grouped.chars().rev().collect();
+    match (neg, frac_part) {
+        (true, Some(f)) => format!("-{int_fmt},{f}"),
+        (false, Some(f)) => format!("{int_fmt},{f}"),
+        (true, None) => format!("-{int_fmt}"),
+        (false, None) => int_fmt,
+    }
+}
+
+async fn load_external_signals_from_pg(store: &CentralStore) -> SinResult<Option<ExternalSignalsLive>> {
+    let total_rows: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM observations
+         WHERE is_current = TRUE
+           AND (indicator_id LIKE 'fx.%' OR indicator_id LIKE 'mon.%'
+             OR indicator_id LIKE 'comm.%' OR indicator_id LIKE 'climate.%'
+             OR indicator_id LIKE 'wb.%')",
+    )
+    .fetch_one(store.pool())
+    .await
+    .unwrap_or(0);
+
+    if total_rows == 0 {
+        return Ok(None);
+    }
+
+    let latest_rows = sqlx::query(
+        "SELECT DISTINCT ON (indicator_id)
+                indicator_id, time_period, obs_value, unit, attributes
+         FROM observations
+         WHERE is_current = TRUE
+           AND obs_value IS NOT NULL
+           AND indicator_id IN (
+             'fx.usdidr_ecb_daily', 'fx.sgdidr_ecb_daily', 'mon.bi_rate_pct', 'mon.reer_indonesia_index',
+             'comm.palm_oil_usd_mt', 'comm.aluminum_usd_mt', 'comm.brent_crude_usd_bbl',
+             'comm.rubber_tsr20_usd_kg', 'comm.rice_thai_5pct_usd_mt', 'comm.urea_usd_mt',
+             'climate.enso_oni_anomaly', 'climate.mempawah_rain_mm_monthly'
+           )
+         ORDER BY indicator_id, time_period DESC, obs_id DESC",
+    )
+    .fetch_all(store.pool())
+    .await?;
+
+    let mut latest_map: BTreeMap<String, (String, f64, serde_json::Value)> = BTreeMap::new();
+    for r in latest_rows {
+        let id: String = r.try_get("indicator_id")?;
+        let tp: String = r.try_get("time_period")?;
+        let val: f64 = r.try_get("obs_value")?;
+        let attrs: serde_json::Value = r.try_get("attributes")?;
+        latest_map.insert(id, (tp, val, attrs));
+    }
+
+    let mut fx_monetary_cards = Vec::new();
+    if let Some((tp, val, _)) = latest_map.get("fx.usdidr_ecb_daily") {
+        fx_monetary_cards.push(ExternalSignalCard {
+            id: "fx-usdidr".into(),
+            category: "Moneter".into(),
+            label: "Kurs USD/IDR (Referensi Bank Sentral)".into(),
+            value: format!("Rp{}", fmt_id_num(*val, 0)),
+            period: tp.clone(),
+            tone: if *val >= 16500.0 { "alert" } else { "neutral" }.into(),
+            relevance: "Pelemahan Rupiah langsung menaikkan biaya pangan impor, bahan baku pabrik, dan beban utang valas.".into(),
+            source: "ECB Reference Rates (Frankfurter API) — PostgreSQL Live".into(),
+        });
+    }
+    if let Some((tp, val, _)) = latest_map.get("mon.bi_rate_pct") {
+        fx_monetary_cards.push(ExternalSignalCard {
+            id: "mon-birate".into(),
+            category: "Moneter".into(),
+            label: "Suku Bunga Acuan BI-Rate".into(),
+            value: format!("{}%", fmt_id_num(*val, 2)),
+            period: tp.clone(),
+            tone: if *val >= 5.75 { "warn" } else { "neutral" }.into(),
+            relevance: "Suku bunga tinggi menjaga Rupiah, tetapi menahan kredit usaha lokal dan cicilan rumah tangga.".into(),
+            source: "Bank Indonesia via BIS SDMX (WS_CBPOL) — PostgreSQL Live".into(),
+        });
+    }
+    if let Some((tp, val, _)) = latest_map.get("fx.sgdidr_ecb_daily") {
+        fx_monetary_cards.push(ExternalSignalCard {
+            id: "fx-sgdidr".into(),
+            category: "Moneter".into(),
+            label: "Kurs SGD/IDR (Jalur Dagang Regional)".into(),
+            value: format!("Rp{}", fmt_id_num(*val, 0)),
+            period: tp.clone(),
+            tone: "neutral".into(),
+            relevance: "Acuan biaya perdagangan dan logistik pelabuhan lintas batas Kalimantan Barat–Singapura.".into(),
+            source: "ECB Reference Rates (Frankfurter API) — PostgreSQL Live".into(),
+        });
+    }
+    if let Some((tp, val, _)) = latest_map.get("mon.reer_indonesia_index") {
+        fx_monetary_cards.push(ExternalSignalCard {
+            id: "mon-reer".into(),
+            category: "Moneter".into(),
+            label: "Daya Saing Riil Rupiah (Indeks REER)".into(),
+            value: fmt_id_num(*val, 2),
+            period: tp.clone(),
+            tone: "neutral".into(),
+            relevance: "Mengukur daya saing harga ekspor Indonesia terhadap 64 negara mitra dagang utama.".into(),
+            source: "BIS SDMX (WS_EER Indonesia) — PostgreSQL Live".into(),
+        });
+    }
+
+    let commodity_defs = [
+        ("comm.palm_oil_usd_mt", "Minyak Sawit (CPO Global)", "USD/ton", "Menentukan pendapatan pekebun sawit Kalbar/Mempawah & DBH Sawit."),
+        ("comm.aluminum_usd_mt", "Aluminium Global (LME)", "USD/ton", "Penentu prospek nilai tambah smelter alumina SGAR di Kabupaten Mempawah."),
+        ("comm.brent_crude_usd_bbl", "Minyak Mentah Brent", "USD/barel", "Menaikkan beban subsidi energi APBN & biaya bahan bakar melaut nelayan."),
+        ("comm.rice_thai_5pct_usd_mt", "Beras Acuan Global (Thai 5%)", "USD/ton", "Sinyal dini 1–3 bulan sebelum harga beras lokal Pasar Sebukit Rama bergerak."),
+        ("comm.rubber_tsr20_usd_kg", "Karet Alam (TSR20)", "USD/kg", "Berpengaruh langsung pada isi dompet petani karet rakyat pedalaman."),
+        ("comm.urea_usd_mt", "Pupuk Urea Global", "USD/ton", "Menentukan biaya tanam petani padi Mempawah & ruang subsidi pupuk."),
+    ];
+    let mut commodity_cards = Vec::new();
+    for (ind_id, lbl, unit_lbl, rel) in commodity_defs {
+        if let Some((tp, val, _)) = latest_map.get(ind_id) {
+            let decs = if unit_lbl == "USD/kg" { 2 } else { 1 };
+            commodity_cards.push(ExternalSignalCard {
+                id: ind_id.replace('.', "-"),
+                category: "Komoditas".into(),
+                label: lbl.into(),
+                value: format!("${} {}", fmt_id_num(*val, decs), unit_lbl.replace("USD/", "/")),
+                period: tp.clone(),
+                tone: if ind_id == "comm.brent_crude_usd_bbl" && *val >= 90.0 { "alert" } else { "neutral" }.into(),
+                relevance: rel.into(),
+                source: "World Bank Commodity Markets (Pink Sheet) — PostgreSQL Live".into(),
+            });
+        }
+    }
+
+    let mut climate_cards = Vec::new();
+    if let Some((tp, val, attrs)) = latest_map.get("climate.enso_oni_anomaly") {
+        let phase = attrs
+            .get("enso_phase")
+            .and_then(|v| v.as_str())
+            .unwrap_or("Terpantau");
+        climate_cards.push(ExternalSignalCard {
+            id: "climate-enso".into(),
+            category: "Iklim".into(),
+            label: format!("Sinyal Iklim ENSO ({phase})"),
+            value: format!("{}{} °C", if *val >= 0.0 { "+" } else { "" }, fmt_id_num(*val, 2)),
+            period: tp.clone(),
+            tone: if val.abs() >= 1.5 { "alert" } else if val.abs() >= 0.5 { "warn" } else { "neutral" }.into(),
+            relevance: "Anomali El Nino/La Nina memicu kekeringan atau banjir sawah — berkorelasi langsung dengan turunnya panen beras Mempawah.".into(),
+            source: "NOAA Climate Prediction Center (ONI) — PostgreSQL Live".into(),
+        });
+    }
+    if let Some((tp, val, _)) = latest_map.get("climate.mempawah_rain_mm_monthly") {
+        climate_cards.push(ExternalSignalCard {
+            id: "climate-rain-mpw".into(),
+            category: "Iklim".into(),
+            label: "Curah Hujan Bulanan Kab. Mempawah".into(),
+            value: format!("{} mm", fmt_id_num(*val, 1)),
+            period: tp.clone(),
+            tone: "neutral".into(),
+            relevance: "Rekam hujan bulanan ERA5 untuk memantau risiko banjir pesisir, kekeringan gambut, & jadwal tanam padi.".into(),
+            source: "Open-Meteo ERA5 Historical Archive (Mempawah) — PostgreSQL Live".into(),
+        });
+    }
+
+    // Aggregate latest BMKG forecast across all 9 Mempawah kecamatan from PostgreSQL
+    if let Ok(Some(bmkg_row)) = sqlx::query(
+        "SELECT MAX(time_period) AS latest_day,
+                COUNT(DISTINCT ref_area_code) AS kec_count,
+                AVG(obs_value) FILTER (WHERE indicator_id = 'climate.bmkg_rain_forecast_mm') AS avg_rain,
+                MAX(obs_value) FILTER (WHERE indicator_id = 'climate.bmkg_temp_max_c') AS max_temp,
+                MAX(obs_value) FILTER (WHERE indicator_id = 'climate.bmkg_wind_max_kmh') AS max_wind
+         FROM observations
+         WHERE is_current = TRUE
+           AND indicator_id IN ('climate.bmkg_rain_forecast_mm', 'climate.bmkg_temp_max_c', 'climate.bmkg_wind_max_kmh')
+           AND time_period >= to_char(CURRENT_DATE, 'YYYY-MM-DD')",
+    )
+    .fetch_optional(store.pool())
+    .await
+    {
+        let kec_count: i64 = bmkg_row.try_get("kec_count").unwrap_or(0);
+        if kec_count > 0 {
+            let latest_day: String = bmkg_row.try_get::<Option<String>, _>("latest_day").unwrap_or(None).unwrap_or_else(|| "Terkini".into());
+            let avg_rain: f64 = bmkg_row.try_get::<Option<f64>, _>("avg_rain").unwrap_or(None).unwrap_or(0.0);
+            let max_temp: f64 = bmkg_row.try_get::<Option<f64>, _>("max_temp").unwrap_or(None).unwrap_or(0.0);
+            let max_wind: f64 = bmkg_row.try_get::<Option<f64>, _>("max_wind").unwrap_or(None).unwrap_or(0.0);
+            climate_cards.push(ExternalSignalCard {
+                id: "climate-bmkg-9kec".into(),
+                category: "Cuaca".into(),
+                label: format!("Prakiraan BMKG ({kec_count} Kecamatan Mempawah)"),
+                value: format!("Maks {}°C · Angin {} km/jam", fmt_id_num(max_temp, 0), fmt_id_num(max_wind, 1)),
+                period: format!("s.d. {latest_day}"),
+                tone: if max_wind >= 25.0 || avg_rain >= 35.0 { "warn" } else { "neutral" }.into(),
+                relevance: format!("Rata-rata prakiraan hujan {} mm/hari di 9 kecamatan — acuan dini nelayan pesisir & operasional Pelabuhan Kijing.", fmt_id_num(avg_rain, 1)),
+                source: "BMKG Open Data Prakiraan Cuaca Desa (api.bmkg.go.id) — PostgreSQL Live".into(),
+            });
+        }
+    }
+
+    // ASEAN-5 Tax Ratio & GDP growth peers directly from PostgreSQL (`wb.tax_revenue_pct_gdp` + `wb.gdp_growth_pct`)
+    let tax_rows = sqlx::query(
+        "SELECT DISTINCT ON (dimensions->>'country_iso3')
+                dimensions->>'country_iso3' AS iso3,
+                COALESCE(dimensions->>'country_name', dimensions->>'country_iso3') AS cname,
+                time_period,
+                obs_value
+         FROM observations
+         WHERE is_current = TRUE
+           AND indicator_id = 'wb.tax_revenue_pct_gdp'
+           AND obs_value IS NOT NULL
+         ORDER BY dimensions->>'country_iso3', time_period DESC",
+    )
+    .fetch_all(store.pool())
+    .await
+    .unwrap_or_default();
+
+    let gdp_rows = sqlx::query(
+        "SELECT DISTINCT ON (dimensions->>'country_iso3')
+                dimensions->>'country_iso3' AS iso3,
+                obs_value
+         FROM observations
+         WHERE is_current = TRUE
+           AND indicator_id = 'wb.gdp_growth_pct'
+           AND obs_value IS NOT NULL
+         ORDER BY dimensions->>'country_iso3', time_period DESC",
+    )
+    .fetch_all(store.pool())
+    .await
+    .unwrap_or_default();
+
+    let mut gdp_map: BTreeMap<String, f64> = BTreeMap::new();
+    for r in gdp_rows {
+        if let (Ok(iso), Ok(v)) = (r.try_get::<String, _>("iso3"), r.try_get::<f64, _>("obs_value")) {
+            gdp_map.insert(iso, v);
+        }
+    }
+
+    let mut asean_tax_peers: Vec<AseanTaxPeerRow> = Vec::new();
+    for r in tax_rows {
+        let iso3: String = r.try_get("iso3").unwrap_or_default();
+        let cname: String = r.try_get("cname").unwrap_or_else(|_| iso3.clone());
+        let year: String = r.try_get("time_period").unwrap_or_default();
+        let tax_ratio_pct: f64 = r.try_get("obs_value").unwrap_or(0.0);
+        if iso3.is_empty() {
+            continue;
+        }
+        asean_tax_peers.push(AseanTaxPeerRow {
+            highlight: iso3 == "IDN",
+            gdp_growth_pct: gdp_map.get(&iso3).copied(),
+            country_iso3: iso3,
+            country_name: cname,
+            year,
+            tax_ratio_pct,
+        });
+    }
+    asean_tax_peers.sort_by(|a, b| {
+        b.tax_ratio_pct
+            .partial_cmp(&a.tax_ratio_pct)
+            .unwrap_or(std::cmp::Ordering::Equal)
+    });
+
+    Ok(Some(ExternalSignalsLive {
+        total_external_rows: total_rows,
+        fx_monetary_cards,
+        commodity_cards,
+        climate_cards,
+        asean_tax_peers,
+    }))
 }
 
 #[cfg(test)]

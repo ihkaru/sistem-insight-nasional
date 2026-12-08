@@ -73,6 +73,18 @@ pub fn infer_source_lifecycle(
         return ("live_periodic", Some(14));
     }
 
+    if fam == "fx_monetary" || fam == "climate_bmkg_noaa" {
+        return ("live_daily", Some(5));
+    }
+
+    if fam == "wb_pink_sheet" {
+        return ("live_periodic", Some(40));
+    }
+
+    if fam == "worldbank_wdi" {
+        return ("annual_arc", Some(180));
+    }
+
     if fam == "disnakertrans_umk" || key.contains("umk") || key.contains("ump") {
         return ("annual_arc", Some(365));
     }

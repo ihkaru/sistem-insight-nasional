@@ -45,7 +45,7 @@ where
         .map(|s| sha256_hex(s.trim().as_bytes())[..12].to_string())
         .unwrap_or_else(|| "anon".to_string());
     let scoped_key = format!("{route_scope}:{caller}:{raw_key}");
-    let body_hash = sha256_hex(request.content().unwrap_or(&[]));
+    let body_hash = sha256_hex(request.content().map_or(&[] as &[u8], |v| v.as_ref()));
 
     let store = IdempotencyStore::global();
     match store.begin(&scoped_key, &body_hash) {

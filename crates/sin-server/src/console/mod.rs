@@ -54,6 +54,34 @@ fn schedule(schedule: &mut Schedule) {
         .on_queue("ingest")
         .cron("15 3 * * 4");
 
+    // 4a3. Daily authoritative Rupiah FX (Frankfurter ECB) + BI-Rate & REER (BIS SDMX): 09:05 WIB (02:05 UTC) & 18:10 WIB (11:10 UTC), Mon-Sat
+    schedule
+        .job(IngestSourceJob::fx_monetary_sync(2020))
+        .on_queue("ingest")
+        .cron("5 2 * * 1-6");
+    schedule
+        .job(IngestSourceJob::fx_monetary_sync(2020))
+        .on_queue("ingest")
+        .cron("10 11 * * 1-6");
+
+    // 4a4. Daily BMKG 9-kecamatan Mempawah weather forecast + Open-Meteo ERA5 rainfall + NOAA ENSO/ONI (07:15 WIB = 00:15 UTC)
+    schedule
+        .job(IngestSourceJob::climate_sync(2018))
+        .on_queue("ingest")
+        .cron("15 0 * * *");
+
+    // 4a5. Weekly World Bank Pink Sheet global commodities check (CPO, Aluminum, Brent, Rubber, Rice, Urea; Wednesdays 10:30 WIB = 03:30 UTC)
+    schedule
+        .job(IngestSourceJob::commodity_sync(2015))
+        .on_queue("ingest")
+        .cron("30 3 * * 3");
+
+    // 4a6. Monthly World Bank WDI ASEAN-5 macro peer benchmarks (day 5, 11:00 WIB = 04:00 UTC)
+    schedule
+        .job(IngestSourceJob::worldbank_asean_sync(2015))
+        .on_queue("ingest")
+        .cron("0 4 5 * *");
+
     // 4b. Daily deterministic 20-point Agent-Readiness Doctor audit after daily sync wave (03:00 UTC = 10:00 WIB)
     schedule.command("sin:doctor").daily_at("03:00");
 
@@ -505,6 +533,102 @@ async fn sin_sync_bps_national(
         report.observations_revised,
         report.observations_unchanged,
         report.run_id
+    ));
+    Ok(())
+}
+
+/// Run live FX (Frankfurter ECB) + BI-Rate & REER (BIS SDMX) sync.
+#[command("sin:sync-fx")]
+async fn sin_sync_fx(console: &mut Console, runtime: Inject<SinRuntime>) -> laravel::Result<()> {
+    let report = IngestSourceJob::fx_monetary_sync(2020)
+        .execute(&runtime)
+        .await?;
+    console.line(format!(
+        "FX/BI-Rate Sync selesai: parsed={}, inserted={}, revised={}, unchanged={} (run_id={:?})",
+        report.observations_parsed,
+        report.observations_inserted,
+        report.observations_revised,
+        report.observations_unchanged,
+        report.run_id
+    ));
+    Ok(())
+}
+
+/// Run live World Bank Pink Sheet global commodities sync (CPO, Aluminum, Brent, Rubber, Rice, Urea).
+#[command("sin:sync-commodities")]
+async fn sin_sync_commodities(
+    console: &mut Console,
+    runtime: Inject<SinRuntime>,
+) -> laravel::Result<()> {
+    let report = IngestSourceJob::commodity_sync(2015)
+        .execute(&runtime)
+        .await?;
+    console.line(format!(
+        "World Bank Commodities Sync selesai: parsed={}, inserted={}, revised={}, unchanged={} (run_id={:?})",
+        report.observations_parsed,
+        report.observations_inserted,
+        report.observations_revised,
+        report.observations_unchanged,
+        report.run_id
+    ));
+    Ok(())
+}
+
+/// Run live Climate sync (NOAA ENSO + Open-Meteo Mempawah + BMKG 9 Kecamatan).
+#[command("sin:sync-climate")]
+async fn sin_sync_climate(
+    console: &mut Console,
+    runtime: Inject<SinRuntime>,
+) -> laravel::Result<()> {
+    let report = IngestSourceJob::climate_sync(2018)
+        .execute(&runtime)
+        .await?;
+    console.line(format!(
+        "Climate (BMKG+NOAA+Open-Meteo) Sync selesai: parsed={}, inserted={}, revised={}, unchanged={} (run_id={:?})",
+        report.observations_parsed,
+        report.observations_inserted,
+        report.observations_revised,
+        report.observations_unchanged,
+        report.run_id
+    ));
+    Ok(())
+}
+
+/// Run live World Bank ASEAN-5 macro peer benchmarks sync.
+#[command("sin:sync-asean")]
+async fn sin_sync_asean(
+    console: &mut Console,
+    runtime: Inject<SinRuntime>,
+) -> laravel::Result<()> {
+    let report = IngestSourceJob::worldbank_asean_sync(2015)
+        .execute(&runtime)
+        .await?;
+    console.line(format!(
+        "World Bank ASEAN-5 Sync selesai: parsed={}, inserted={}, revised={}, unchanged={} (run_id={:?})",
+        report.observations_parsed,
+        report.observations_inserted,
+        report.observations_revised,
+        report.observations_unchanged,
+        report.run_id
+    ));
+    Ok(())
+}
+
+/// Run all 4 authoritative external macro/commodity/climate/ASEAN connectors in one command.
+#[command("sin:sync-external")]
+async fn sin_sync_external(
+    console: &mut Console,
+    runtime: Inject<SinRuntime>,
+) -> laravel::Result<()> {
+    let report = IngestSourceJob::external_all_sync()
+        .execute(&runtime)
+        .await?;
+    console.line(format!(
+        "External All Sync selesai: parsed={}, inserted={}, revised={}, unchanged={}",
+        report.observations_parsed,
+        report.observations_inserted,
+        report.observations_revised,
+        report.observations_unchanged
     ));
     Ok(())
 }

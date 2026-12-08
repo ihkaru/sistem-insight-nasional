@@ -165,7 +165,7 @@ const OPENAPI_RAW_JSON: &str = r#"{
     },
     "/ingest/dispatch": {
       "post": {
-        "summary": "Dispatch or run any ingestion/sync job (supports Idempotency-Key)",
+        "summary": "Dispatch or run any ingestion/sync job (supports Idempotency-Key; kinds: snapshot, docs, dssd, bps_sync, bps_national_sync, djpk_sync, ckan_sync, ckan_kalbar_sync, sp2kp_sync, fx_monetary_sync, commodity_sync, climate_sync, world_bank_asean_sync, external_all_sync, release_watch, youtube_transcript, file, api)",
         "security": [{ "bearerAuth": [] }, { "apiKeyHeader": [] }]
       }
     },

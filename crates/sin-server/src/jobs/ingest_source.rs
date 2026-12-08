@@ -12,8 +12,9 @@ use sin_core::sync::{
 };
 use sin_core::{
     ApiIngestRequest, DEFAULT_SP2KP_PASAR_ID, FileIngestRequest, GovernanceTier, IngestReport,
-    KalbarCkanSyncOptions, SourceFormat, sync_bps_national_live, sync_ckan_kalbar, sync_sp2kp_live,
-    watch_external_releases,
+    KalbarCkanSyncOptions, SourceFormat, sync_bps_national_live, sync_ckan_kalbar,
+    sync_climate_live, sync_commodities_live, sync_external_all_live, sync_fx_monetary_live,
+    sync_sp2kp_live, sync_worldbank_asean_live, watch_external_releases,
 };
 
 use crate::services::SinRuntime;
@@ -34,6 +35,11 @@ pub enum IngestKind {
     CkanSync,
     CkanKalbarSync,
     Sp2kpSync,
+    FxMonetarySync,
+    CommoditySync,
+    ClimateSync,
+    WorldBankAseanSync,
+    ExternalAllSync,
     ReleaseWatch,
     YoutubeTranscript,
     File,
@@ -265,6 +271,76 @@ impl IngestSourceJob {
         }
     }
 
+    pub fn fx_monetary_sync(from_year: i32) -> Self {
+        Self {
+            kind: IngestKind::FxMonetarySync,
+            source: from_year.to_string(),
+            format: Some(SourceFormat::ApiJson),
+            activity_id: sin_core::FX_MONETARY_ACTIVITY_ID.to_string(),
+            activity_name: "Auto-Sync Kurs USD/IDR & SGD/IDR (ECB) + BI-Rate & REER (BIS SDMX)".to_string(),
+            collector_entity_id: "nat-central-bank".to_string(),
+            tier: GovernanceTier::Nasional,
+            ref_area_code: "0000".to_string(),
+            ..Self::snapshot()
+        }
+    }
+
+    pub fn commodity_sync(from_year: i32) -> Self {
+        Self {
+            kind: IngestKind::CommoditySync,
+            source: from_year.to_string(),
+            format: Some(SourceFormat::Excel),
+            activity_id: sin_core::COMMODITY_ACTIVITY_ID.to_string(),
+            activity_name: "Auto-Sync Harga Komoditas Global (World Bank Pink Sheet)".to_string(),
+            collector_entity_id: "int-worldbank".to_string(),
+            tier: GovernanceTier::Nasional,
+            ref_area_code: "0000".to_string(),
+            ..Self::snapshot()
+        }
+    }
+
+    pub fn climate_sync(from_year: i32) -> Self {
+        Self {
+            kind: IngestKind::ClimateSync,
+            source: from_year.to_string(),
+            format: Some(SourceFormat::ApiJson),
+            activity_id: sin_core::CLIMATE_ACTIVITY_ID.to_string(),
+            activity_name: "Auto-Sync Iklim ENSO (NOAA), Hujan Mempawah (Open-Meteo), & BMKG 9 Kecamatan".to_string(),
+            collector_entity_id: "nat-bmkg".to_string(),
+            tier: GovernanceTier::Kabkot,
+            ref_area_code: "6104".to_string(),
+            ..Self::snapshot()
+        }
+    }
+
+    pub fn worldbank_asean_sync(from_year: i32) -> Self {
+        Self {
+            kind: IngestKind::WorldBankAseanSync,
+            source: from_year.to_string(),
+            format: Some(SourceFormat::ApiJson),
+            activity_id: sin_core::WB_ASEAN_ACTIVITY_ID.to_string(),
+            activity_name: "Auto-Sync Pembanding Makro ASEAN-5 (World Bank WDI v2)".to_string(),
+            collector_entity_id: "int-worldbank".to_string(),
+            tier: GovernanceTier::Nasional,
+            ref_area_code: "0000".to_string(),
+            ..Self::snapshot()
+        }
+    }
+
+    pub fn external_all_sync() -> Self {
+        Self {
+            kind: IngestKind::ExternalAllSync,
+            source: "all".to_string(),
+            format: Some(SourceFormat::ApiJson),
+            activity_id: "act-external-all-sync".to_string(),
+            activity_name: "Auto-Sync Semua Sumber Eksternal (FX/BI-Rate, Komoditas, Iklim, ASEAN-5)".to_string(),
+            collector_entity_id: "nat-central-bank".to_string(),
+            tier: GovernanceTier::Nasional,
+            ref_area_code: "0000".to_string(),
+            ..Self::snapshot()
+        }
+    }
+
     pub async fn execute(&self, runtime: &SinRuntime) -> laravel::Result<IngestReport> {
         let store = if self.dry_run {
             None
@@ -434,6 +510,33 @@ impl IngestSourceJob {
                     .map_err(map_sin_error)
             }
             IngestKind::ReleaseWatch => watch_external_releases(store, self.dry_run)
+                .await
+                .map_err(map_sin_error),
+            IngestKind::FxMonetarySync => {
+                let from_yr = self.source.trim().parse::<i32>().unwrap_or(2020);
+                sync_fx_monetary_live(store, &runtime.repo_root, from_yr, self.dry_run)
+                    .await
+                    .map_err(map_sin_error)
+            }
+            IngestKind::CommoditySync => {
+                let from_yr = self.source.trim().parse::<i32>().unwrap_or(2015);
+                sync_commodities_live(store, &runtime.repo_root, from_yr, self.dry_run)
+                    .await
+                    .map_err(map_sin_error)
+            }
+            IngestKind::ClimateSync => {
+                let from_yr = self.source.trim().parse::<i32>().unwrap_or(2018);
+                sync_climate_live(store, &runtime.repo_root, from_yr, self.dry_run)
+                    .await
+                    .map_err(map_sin_error)
+            }
+            IngestKind::WorldBankAseanSync => {
+                let from_yr = self.source.trim().parse::<i32>().unwrap_or(2015);
+                sync_worldbank_asean_live(store, &runtime.repo_root, from_yr, self.dry_run)
+                    .await
+                    .map_err(map_sin_error)
+            }
+            IngestKind::ExternalAllSync => sync_external_all_live(store, &runtime.repo_root, self.dry_run)
                 .await
                 .map_err(map_sin_error),
             IngestKind::YoutubeTranscript => {

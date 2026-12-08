@@ -113,6 +113,34 @@ export interface MempawahGrowthQuality {
   local_countermeasures: string[];
 }
 
+export interface ExternalSignalCard {
+  id: string;
+  category: string;
+  label: string;
+  value: string;
+  period: string;
+  tone: string;
+  relevance: string;
+  source: string;
+}
+
+export interface AseanTaxPeerRow {
+  country_iso3: string;
+  country_name: string;
+  year: string;
+  tax_ratio_pct: number;
+  gdp_growth_pct: number | null;
+  highlight: boolean;
+}
+
+export interface ExternalSignalsLive {
+  total_external_rows: number;
+  fx_monetary_cards: ExternalSignalCard[];
+  commodity_cards: ExternalSignalCard[];
+  climate_cards: ExternalSignalCard[];
+  asean_tax_peers: AseanTaxPeerRow[];
+}
+
 export interface GrowthQualityReport {
   schema_version: string;
   generated_date: string;
@@ -124,4 +152,5 @@ export interface GrowthQualityReport {
   two_channels: TransmissionChannelCard[];
   indonesia: IndonesiaGrowthQuality;
   mempawah: MempawahGrowthQuality;
+  external_signals?: ExternalSignalsLive;
 }

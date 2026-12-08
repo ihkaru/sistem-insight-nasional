@@ -32,7 +32,8 @@ use sin_core::{
     RawArtifactRecord, SearchResult, SinError, SinResult, SourceFormat, SourcesCheckReport,
     SourcesCompletenessReport, SourcesFreshnessReport, TimelineQuery, TimelineReport, TodoQuery,
     TodoReport, analyze_data_diversity, mask_items, query_calendar, query_timeline, query_todos,
-    sync_bps_national_live, sync_sp2kp_live, watch_external_releases,
+    sync_bps_national_live, sync_climate_live, sync_commodities_live, sync_external_all_live,
+    sync_fx_monetary_live, sync_sp2kp_live, sync_worldbank_asean_live, watch_external_releases,
 };
 
 use crate::config::{
@@ -874,6 +875,49 @@ enum SyncCommands {
         #[arg(long)]
         async_job: bool,
     },
+    /// Tarik kurs harian Rupiah (USD/IDR & SGD/IDR ECB/Frankfurter) + BI-Rate & REER resmi (BIS SDMX).
+    Fx {
+        #[arg(long, default_value_t = 2020)]
+        from_year: i32,
+        #[arg(long)]
+        dry_run: bool,
+        #[arg(long)]
+        async_job: bool,
+    },
+    /// Tarik harga komoditas global bulanan World Bank Pink Sheet (CPO, Aluminium, Brent, Karet, Beras, Urea, Batu Bara, Nikel, Emas).
+    Commodities {
+        #[arg(long, default_value_t = 2015)]
+        from_year: i32,
+        #[arg(long)]
+        dry_run: bool,
+        #[arg(long)]
+        async_job: bool,
+    },
+    /// Tarik indeks iklim El Nino/La Nina (NOAA ONI), curah hujan historis Mempawah (Open-Meteo), & prakiraan cuaca 9 kecamatan (BMKG).
+    Climate {
+        #[arg(long, default_value_t = 2018)]
+        from_year: i32,
+        #[arg(long)]
+        dry_run: bool,
+        #[arg(long)]
+        async_job: bool,
+    },
+    /// Tarik pembanding makro ASEAN-5 (Indonesia, Malaysia, Thailand, Vietnam, Filipina) dari World Bank WDI v2.
+    Asean {
+        #[arg(long, default_value_t = 2015)]
+        from_year: i32,
+        #[arg(long)]
+        dry_run: bool,
+        #[arg(long)]
+        async_job: bool,
+    },
+    /// Jalankan seluruh 4 konektor eksternal resmi sekaligus (FX/BI-Rate + Komoditas + Iklim/BMKG + Pembanding ASEAN-5).
+    External {
+        #[arg(long)]
+        dry_run: bool,
+        #[arg(long)]
+        async_job: bool,
+    },
 }
 
 #[tokio::main]
@@ -1312,7 +1356,12 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                 | SyncCommands::CkanKalbar { dry_run, .. }
                 | SyncCommands::Sp2kp { dry_run, .. }
                 | SyncCommands::BpsNational { dry_run, .. }
-                | SyncCommands::WatchReleases { dry_run, .. } => *dry_run,
+                | SyncCommands::WatchReleases { dry_run, .. }
+                | SyncCommands::Fx { dry_run, .. }
+                | SyncCommands::Commodities { dry_run, .. }
+                | SyncCommands::Climate { dry_run, .. }
+                | SyncCommands::Asean { dry_run, .. }
+                | SyncCommands::External { dry_run, .. } => *dry_run,
             };
             let current_year = chrono::Utc::now().year();
 
@@ -1409,6 +1458,55 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                         async_job,
                     } => json!({
                         "kind": "release_watch",
+                        "source": "all",
+                        "dry_run": dry_run,
+                        "async_mode": async_job,
+                    }),
+                    SyncCommands::Fx {
+                        from_year,
+                        dry_run,
+                        async_job,
+                    } => json!({
+                        "kind": "fx_monetary_sync",
+                        "source": from_year.to_string(),
+                        "dry_run": dry_run,
+                        "async_mode": async_job,
+                    }),
+                    SyncCommands::Commodities {
+                        from_year,
+                        dry_run,
+                        async_job,
+                    } => json!({
+                        "kind": "commodity_sync",
+                        "source": from_year.to_string(),
+                        "dry_run": dry_run,
+                        "async_mode": async_job,
+                    }),
+                    SyncCommands::Climate {
+                        from_year,
+                        dry_run,
+                        async_job,
+                    } => json!({
+                        "kind": "climate_sync",
+                        "source": from_year.to_string(),
+                        "dry_run": dry_run,
+                        "async_mode": async_job,
+                    }),
+                    SyncCommands::Asean {
+                        from_year,
+                        dry_run,
+                        async_job,
+                    } => json!({
+                        "kind": "world_bank_asean_sync",
+                        "source": from_year.to_string(),
+                        "dry_run": dry_run,
+                        "async_mode": async_job,
+                    }),
+                    SyncCommands::External {
+                        dry_run,
+                        async_job,
+                    } => json!({
+                        "kind": "external_all_sync",
                         "source": "all",
                         "dry_run": dry_run,
                         "async_mode": async_job,
@@ -1552,6 +1650,21 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                 }
                 SyncCommands::WatchReleases { dry_run, .. } => {
                     watch_external_releases(store.as_ref(), dry_run).await?
+                }
+                SyncCommands::Fx {
+                    from_year, dry_run, ..
+                } => sync_fx_monetary_live(store.as_ref(), &repo_root, from_year, dry_run).await?,
+                SyncCommands::Commodities {
+                    from_year, dry_run, ..
+                } => sync_commodities_live(store.as_ref(), &repo_root, from_year, dry_run).await?,
+                SyncCommands::Climate {
+                    from_year, dry_run, ..
+                } => sync_climate_live(store.as_ref(), &repo_root, from_year, dry_run).await?,
+                SyncCommands::Asean {
+                    from_year, dry_run, ..
+                } => sync_worldbank_asean_live(store.as_ref(), &repo_root, from_year, dry_run).await?,
+                SyncCommands::External { dry_run, .. } => {
+                    sync_external_all_live(store.as_ref(), &repo_root, dry_run).await?
                 }
             };
             emit_output(&report, json_mode, print_ingest_human)?;

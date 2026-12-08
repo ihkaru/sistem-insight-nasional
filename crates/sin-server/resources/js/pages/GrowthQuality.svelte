@@ -12,6 +12,7 @@
   import Badge from "@/components/ui/Badge.svelte";
   import GrowthQualityCharts from "@/components/growth/GrowthQualityCharts.svelte";
   import GrowthRulesAndLeaks from "@/components/growth/GrowthRulesAndLeaks.svelte";
+  import ExternalSignalsPanel from "@/components/growth/ExternalSignalsPanel.svelte";
   import type { GrowthQualityReport } from "@/lib/growth-quality-types";
 
   interface Props {
@@ -121,6 +122,10 @@
     </section>
 
     <GrowthQualityCharts {scope} indonesia={report.indonesia} mempawah={report.mempawah} />
+
+    {#if report.external_signals}
+      <ExternalSignalsPanel signals={report.external_signals} />
+    {/if}
 
     <GrowthRulesAndLeaks
       {scope}
