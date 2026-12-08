@@ -36,7 +36,7 @@ pub async fn mempawah_kec(runtime: Inject<SinRuntime>) -> Response {
 }
 
 /// GET /api/v1/geo/mempawah/sls?iddesa=6104101002 — O(1) on-demand Sub-SLS/RT polygons for one village.
-pub async fn mempawah_sls(runtime: Inject<SinRuntime>, query: SlsGeoQuery) -> Response {
+pub async fn mempawah_sls(runtime: Inject<SinRuntime>, Query(query): Query<SlsGeoQuery>) -> Response {
     let raw = query.iddesa.unwrap_or_default();
     let code = raw.trim();
     if code.len() != 10 || !code.chars().all(|c| c.is_ascii_digit()) || !code.starts_with("6104") {
