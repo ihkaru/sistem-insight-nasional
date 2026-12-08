@@ -18,7 +18,7 @@ pub const WB_API_V2_BASE: &str = "https://api.worldbank.org/v2";
 pub const ASEAN_COUNTRIES_QUERY: &str = "IDN;MYS;THA;VNM;PHL";
 
 #[derive(Debug, Clone, Copy)]
-struct WbIndicatorSpec {
+pub(crate) struct WbIndicatorSpec {
     wb_code: &'static str,
     indicator_id: &'static str,
     indicator_name: &'static str,

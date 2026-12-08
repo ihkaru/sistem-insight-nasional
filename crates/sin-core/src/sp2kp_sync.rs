@@ -77,8 +77,8 @@ pub fn infer_source_lifecycle(
         return ("live_daily", Some(5));
     }
 
-    if fam == "wb_pink_sheet" {
-        return ("live_periodic", Some(40));
+    if fam == "wb_pink_sheet" || fam == "dtsen_pemberdayaan" {
+        return ("live_periodic", Some(45));
     }
 
     if fam == "worldbank_wdi" {
@@ -805,6 +805,62 @@ pub async fn watch_external_releases(
                         findings.push(json!({"source": source_key, "latest_date": latest_date, "latest_title": latest_title, "changed": changed}));
                     }
                 }
+            }
+        }
+    }
+
+    // 3. Dashboard DTSEN Desil 1 Kemenko Pemberdayaan Masyarakat (`versi_data` timestamp sensor)
+    let dtsen_probe_url = format!("{}/api/download_count?kode_prov=61&kode_kab=6102", crate::DTSEN_BASE_URL);
+    if let Ok(resp) = client
+        .get(&dtsen_probe_url)
+        .header("Referer", format!("{}/", crate::DTSEN_BASE_URL))
+        .send()
+        .await
+    {
+        if let Ok(val) = resp.json::<Value>().await {
+            if let Some(vd) = val.get("versi_data").and_then(Value::as_str) {
+                let (ver, upd_rfc, ym) = crate::external_sync::dtsen::parse_dtsen_versi_data(vd);
+                let mut h = Sha256::new();
+                h.update(vd.as_bytes());
+                let sha = format!("{:x}", h.finalize());
+                let mut changed = true;
+                if let Some(st) = store {
+                    if let Ok(Some(prev)) = st.get_source_watermark("dtsen:pemberdayaan:versi").await {
+                        changed = prev.upstream_etag.as_deref() != Some(vd);
+                    }
+                    if !dry_run {
+                        let _ = st
+                            .upsert_source_watermark(&SourceWatermarkInput {
+                                source_key: "dtsen:pemberdayaan:versi".into(),
+                                source_family: "dtsen_pemberdayaan".into(),
+                                source_name: format!("Sensor Versi Dashboard DTSEN Desil 1 (Versi {ver})"),
+                                source_uri: dtsen_probe_url.clone(),
+                                collector_entity_id: "nat-kemenko-pm".into(),
+                                tier: GovernanceTier::Nasional,
+                                check_method: "dtsen_versi_data_timestamp".into(),
+                                upstream_last_modified: upd_rfc.clone(),
+                                upstream_etag: Some(vd.to_string()),
+                                content_sha256: Some(sha),
+                                latest_data_period: Some(ym.clone()),
+                                records_count: val.get("total_baris").and_then(Value::as_i64).unwrap_or(67),
+                                check_status: if changed { "updated" } else { "unchanged" }.into(),
+                                changed,
+                                ingested: false,
+                                last_error: None,
+                                metadata: json!({
+                                    "lifecycle_class": "live_periodic",
+                                    "max_stale_days": 45,
+                                    "versi_data": vd,
+                                    "updated_at": upd_rfc,
+                                }),
+                            })
+                            .await;
+                    }
+                }
+                if changed {
+                    updated_count += 1;
+                }
+                findings.push(json!({"source": "dtsen:pemberdayaan:versi", "versi_data": vd, "updated_at": upd_rfc, "changed": changed}));
             }
         }
     }

@@ -1,5 +1,6 @@
 pub mod climate;
 pub mod commodities;
+pub mod dtsen;
 pub mod fx_monetary;
 pub mod worldbank_asean;
 
@@ -20,6 +21,11 @@ use crate::store::CentralStore;
 
 pub use climate::{CLIMATE_ACTIVITY_ID, sync_climate_live};
 pub use commodities::{COMMODITY_ACTIVITY_ID, sync_commodities_live};
+pub use dtsen::{
+    DTSEN_ACTIVITY_ID, DTSEN_BASE_URL, DTSEN_WATERMARK_KEY, DtsenKecamatanRow,
+    DtsenMempawahLive, DtsenMetricHighlight, DtsenPriorityVillageRow, query_dtsen_mempawah_live,
+    sync_dtsen_live,
+};
 pub use fx_monetary::{FX_MONETARY_ACTIVITY_ID, sync_fx_monetary_live};
 pub use worldbank_asean::{WB_ASEAN_ACTIVITY_ID, sync_worldbank_asean_live};
 
@@ -215,11 +221,12 @@ pub async fn sync_external_all_live(
     let mut sample_ids = Vec::new();
     let mut hasher = Sha256::new();
 
-    let jobs: [(&str, SinResult<IngestReport>); 4] = [
+    let jobs: [(&str, SinResult<IngestReport>); 5] = [
         ("fx_monetary", sync_fx_monetary_live(store, repo_root, 2020, dry_run).await),
         ("commodities", sync_commodities_live(store, repo_root, 2015, dry_run).await),
         ("climate", sync_climate_live(store, repo_root, 2018, dry_run).await),
         ("worldbank_asean", sync_worldbank_asean_live(store, repo_root, 2015, dry_run).await),
+        ("dtsen_desil1", sync_dtsen_live(store, repo_root, false, dry_run).await),
     ];
 
     for (name, res) in jobs {

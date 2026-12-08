@@ -82,6 +82,12 @@ fn schedule(schedule: &mut Schedule) {
         .on_queue("ingest")
         .cron("0 4 5 * *");
 
+    // 4a7. Daily Kemenko PM Dashboard DTSEN Desil 1 auto-sensor (07:45 WIB = 00:45 UTC; skips zero-waste when versi_data unchanged!)
+    schedule
+        .job(IngestSourceJob::dtsen_sync(false))
+        .on_queue("ingest")
+        .cron("45 0 * * *");
+
     // 4b. Daily deterministic 20-point Agent-Readiness Doctor audit after daily sync wave (03:00 UTC = 10:00 WIB)
     schedule.command("sin:doctor").daily_at("03:00");
 
@@ -614,7 +620,27 @@ async fn sin_sync_asean(
     Ok(())
 }
 
-/// Run all 4 authoritative external macro/commodity/climate/ASEAN connectors in one command.
+/// Run Kemenko PM Dashboard DTSEN Desil 1 live sync (auto-skips if versi_data unchanged).
+#[command("sin:sync-dtsen")]
+async fn sin_sync_dtsen(
+    console: &mut Console,
+    runtime: Inject<SinRuntime>,
+) -> laravel::Result<()> {
+    let report = IngestSourceJob::dtsen_sync(false)
+        .execute(&runtime)
+        .await?;
+    console.line(format!(
+        "DTSEN Desil 1 Sync selesai: parsed={}, inserted={}, revised={}, unchanged={} (run_id={:?})",
+        report.observations_parsed,
+        report.observations_inserted,
+        report.observations_revised,
+        report.observations_unchanged,
+        report.run_id
+    ));
+    Ok(())
+}
+
+/// Run all 5 authoritative external connectors (FX/BI-Rate, Commodities, Climate/BMKG, ASEAN-5, & DTSEN Desil 1) in one command.
 #[command("sin:sync-external")]
 async fn sin_sync_external(
     console: &mut Console,

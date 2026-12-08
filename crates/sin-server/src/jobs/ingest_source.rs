@@ -13,8 +13,8 @@ use sin_core::sync::{
 use sin_core::{
     ApiIngestRequest, DEFAULT_SP2KP_PASAR_ID, FileIngestRequest, GovernanceTier, IngestReport,
     KalbarCkanSyncOptions, SourceFormat, sync_bps_national_live, sync_ckan_kalbar,
-    sync_climate_live, sync_commodities_live, sync_external_all_live, sync_fx_monetary_live,
-    sync_sp2kp_live, sync_worldbank_asean_live, watch_external_releases,
+    sync_climate_live, sync_commodities_live, sync_dtsen_live, sync_external_all_live,
+    sync_fx_monetary_live, sync_sp2kp_live, sync_worldbank_asean_live, watch_external_releases,
 };
 
 use crate::services::SinRuntime;
@@ -39,6 +39,7 @@ pub enum IngestKind {
     CommoditySync,
     ClimateSync,
     WorldBankAseanSync,
+    DtsenSync,
     ExternalAllSync,
     ReleaseWatch,
     YoutubeTranscript,
@@ -327,6 +328,20 @@ impl IngestSourceJob {
         }
     }
 
+    pub fn dtsen_sync(force: bool) -> Self {
+        Self {
+            kind: IngestKind::DtsenSync,
+            source: if force { "force" } else { "inc" }.to_string(),
+            format: Some(SourceFormat::Excel),
+            activity_id: sin_core::DTSEN_ACTIVITY_ID.to_string(),
+            activity_name: "Auto-Sync Dashboard DTSEN Desil 1 Kemenko PM (67 Desa Mempawah + Kalbar + Nasional)".to_string(),
+            collector_entity_id: "nat-kemenko-pm".to_string(),
+            tier: GovernanceTier::Nasional,
+            ref_area_code: "6104".to_string(),
+            ..Self::snapshot()
+        }
+    }
+
     pub fn external_all_sync() -> Self {
         Self {
             kind: IngestKind::ExternalAllSync,
@@ -533,6 +548,12 @@ impl IngestSourceJob {
             IngestKind::WorldBankAseanSync => {
                 let from_yr = self.source.trim().parse::<i32>().unwrap_or(2015);
                 sync_worldbank_asean_live(store, &runtime.repo_root, from_yr, self.dry_run)
+                    .await
+                    .map_err(map_sin_error)
+            }
+            IngestKind::DtsenSync => {
+                let force = self.source.trim().eq_ignore_ascii_case("force");
+                sync_dtsen_live(store, &runtime.repo_root, force, self.dry_run)
                     .await
                     .map_err(map_sin_error)
             }

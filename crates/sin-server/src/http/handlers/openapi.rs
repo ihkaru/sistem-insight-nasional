@@ -25,7 +25,7 @@ const OPENAPI_RAW_JSON: &str = r#"{
     "/taxonomy": { "get": { "summary": "Canonical portal taxonomies and governance roles" } },
     "/architecture": { "get": { "summary": "FINOS CALM architecture models and metadata" } },
     "/growth-quality": { "get": { "summary": "Live PostgreSQL Growth Quality report (Indonesia & Mempawah)" } },
-    "/welfare": { "get": { "summary": "Live PostgreSQL 5+1 Welfare Dashboard with SP2KP daily overlay" } },
+    "/welfare": { "get": { "summary": "Live PostgreSQL 5+1 Welfare Dashboard with SP2KP daily & DTSEN Desil 1 live overlay" } },
     "/policy-brief": { "get": { "summary": "Decision-first policy brief and 9-slide deck JSON" } },
     "/indicators": {
       "get": {
@@ -165,7 +165,7 @@ const OPENAPI_RAW_JSON: &str = r#"{
     },
     "/ingest/dispatch": {
       "post": {
-        "summary": "Dispatch or run any ingestion/sync job (supports Idempotency-Key; kinds: snapshot, docs, dssd, bps_sync, bps_national_sync, djpk_sync, ckan_sync, ckan_kalbar_sync, sp2kp_sync, fx_monetary_sync, commodity_sync, climate_sync, world_bank_asean_sync, external_all_sync, release_watch, youtube_transcript, file, api)",
+        "summary": "Dispatch or run any ingestion/sync job (supports Idempotency-Key; kinds: snapshot, docs, dssd, bps_sync, bps_national_sync, djpk_sync, ckan_sync, ckan_kalbar_sync, sp2kp_sync, fx_monetary_sync, commodity_sync, climate_sync, world_bank_asean_sync, dtsen_sync, external_all_sync, release_watch, youtube_transcript, file, api)",
         "security": [{ "bearerAuth": [] }, { "apiKeyHeader": [] }]
       }
     },

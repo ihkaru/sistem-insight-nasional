@@ -15,6 +15,7 @@
   import WelfareLongTrendGallery from "@/components/welfare/WelfareLongTrendGallery.svelte";
   import WelfareMeterGrid from "@/components/welfare/WelfareMeterGrid.svelte";
   import WelfareEnclavePanel from "@/components/welfare/WelfareEnclavePanel.svelte";
+  import DtsenDesil1Panel from "@/components/welfare/DtsenDesil1Panel.svelte";
   import WelfareTrapsAndGaps from "@/components/welfare/WelfareTrapsAndGaps.svelte";
   import type { WelfareDashboardReport } from "@/lib/welfare-types";
 
@@ -133,6 +134,9 @@
 
     {#if activeTab === "summary" || activeTab === "alert"}
       <WelfareMeterGrid meters={visibleMeters} />
+      {#if activeTab === "summary" && report.dtsen_live}
+        <DtsenDesil1Panel dtsen={report.dtsen_live} />
+      {/if}
     {/if}
 
     {#if activeTab === "all" || activeTab === "charts"}
@@ -156,6 +160,9 @@
 
     {#if activeTab === "all"}
       <WelfareMeterGrid meters={visibleMeters} />
+      {#if report.dtsen_live}
+        <DtsenDesil1Panel dtsen={report.dtsen_live} />
+      {/if}
     {/if}
 
     {#if activeTab === "all" || activeTab === "charts"}

@@ -43,6 +43,8 @@ pub struct WelfareDashboardReport {
     pub apbdes_mempawah: Option<ApbdesMempawahSummary>,
     pub apbdes_history: Vec<ApbdesYearPoint>,
     pub sp2kp_monthly_series: Vec<Sp2kpMonthlyPricePoint>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub dtsen_live: Option<crate::DtsenMempawahLive>,
     pub traps: Vec<WelfareMethodTrap>,
     pub roadmap_gaps: Vec<WelfareRoadmapGap>,
 }
@@ -1355,9 +1357,9 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
             id: "gap-dtsen".into(),
             meter_label: "Meteran 4".into(),
             indicator_title: "Laju naik-kelas desil keluarga (graduation rate Desil 1–3) berbasis DTSEN triwulanan".into(),
-            status_label: "Menunggu jalur agregat bebas BNBA".into(),
+            status_label: "Agregat DTSEN Desil 1 Versi 5 (67 desa/kel, 9 kec, 14 kab/kota Kalbar) aktif di PostgreSQL; laju naik-kelas panel triwulanan menyusul".into(),
             target_window: "Triwulan II 2027".into(),
-            source_plan: "Agregasi tertutup ruang aman data mikro (Inpres 4/2025, 0 data individu keluar).".into(),
+            source_plan: "Dashboard DTSEN Kemenko Pemberdayaan Masyarakat (otomatis via sensor versi_data) & agregasi tertutup ruang aman data mikro (Inpres 4/2025, 0 data individu keluar).".into(),
             action_url: "/peta-jalan".into(),
         },
         WelfareRoadmapGap {
@@ -1434,14 +1436,15 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
         apbdes_mempawah: m5.apbdes_mempawah_2024_2025.clone(),
         apbdes_history: m5.apbdes_history_2022_2025.clone(),
         sp2kp_monthly_series: m6.sp2kp_sebukit_rama_monthly_2024_2026.clone(),
+        dtsen_live: None,
         traps,
         roadmap_gaps,
     })
 }
 
 /// Live-PG-backed welfare dashboard loader: overlays fresh SP2KP Pasar Sebukit Rama prices &
-/// 36-month rolling series directly from PostgreSQL `observations` (gracefully falling back to
-/// the curated JSON snapshot when offline or empty).
+/// 36-month rolling series plus live Kemenko PM DTSEN Desil 1 aggregates directly from
+/// PostgreSQL `observations` (gracefully falling back to the curated JSON snapshot when offline).
 pub async fn load_welfare_dashboard_report_live(
     repo_root: &Path,
     store: Option<&crate::store::CentralStore>,
@@ -1450,48 +1453,75 @@ pub async fn load_welfare_dashboard_report_live(
     let Some(st) = store else {
         return Ok(report);
     };
-    let Ok(Some(live)) = crate::sp2kp_sync::query_sp2kp_live_summary(st).await else {
-        return Ok(report);
-    };
 
-    if !live.monthly_series.is_empty() {
-        report.sp2kp_monthly_series = live.monthly_series;
+    if let Ok(Some(live)) = crate::sp2kp_sync::query_sp2kp_live_summary(st).await {
+        if !live.monthly_series.is_empty() {
+            report.sp2kp_monthly_series = live.monthly_series;
+        }
+
+        if let Some(m6) = report.meters.iter_mut().find(|m| m.id == "meter-6") {
+            let bm = live.beras_medium_rp.unwrap_or(14_500);
+            let bp = live.beras_premium_rp.unwrap_or(16_500);
+            let cm = live.cabai_merah_keriting_rp.unwrap_or(70_000);
+            let cr = live.cabai_rawit_merah_rp.unwrap_or(65_000);
+            let gl = live.gula_curah_rp.unwrap_or(18_500);
+            let tl = live.telur_ayam_ras_rp.unwrap_or(31_000);
+            let sp = live.beras_sphp_rp.unwrap_or(12_000);
+            let mk = live.minyakita_rp.unwrap_or(15_700);
+
+            m6.status_label = format!(
+                "SP2KP Live PG s.d. {} · Beras & Cabai di Atas HET/HAP",
+                live.latest_date
+            );
+            if let Some(metric) = m6.metrics.first_mut() {
+                metric.value = format!(
+                    "Beras Med Rp{} · Prem Rp{} · Cabai Rp{}",
+                    fmt_int_id(bm),
+                    fmt_int_id(bp),
+                    fmt_int_id(cm),
+                );
+                metric.period = live.latest_date.clone();
+                metric.note = format!(
+                    "Live PostgreSQL ({} baris · {} hari pasar · {} komoditas harian otomatis): Cabai Rawit Rp{}, Gula Curah Rp{}, Telur Rp{}; Beras SPHP Rp{} & Minyakita Rp{}.",
+                    fmt_int_id(live.history_total_rows),
+                    fmt_int_id(live.history_market_days),
+                    live.total_commodities,
+                    fmt_int_id(cr),
+                    fmt_int_id(gl),
+                    fmt_int_id(tl),
+                    fmt_int_id(sp),
+                    fmt_int_id(mk),
+                );
+            }
+        }
     }
 
-    if let Some(m6) = report.meters.iter_mut().find(|m| m.id == "meter-6") {
-        let bm = live.beras_medium_rp.unwrap_or(14_500);
-        let bp = live.beras_premium_rp.unwrap_or(16_500);
-        let cm = live.cabai_merah_keriting_rp.unwrap_or(70_000);
-        let cr = live.cabai_rawit_merah_rp.unwrap_or(65_000);
-        let gl = live.gula_curah_rp.unwrap_or(18_500);
-        let tl = live.telur_ayam_ras_rp.unwrap_or(31_000);
-        let sp = live.beras_sphp_rp.unwrap_or(12_000);
-        let mk = live.minyakita_rp.unwrap_or(15_700);
-
-        m6.status_label = format!(
-            "SP2KP Live PG s.d. {} · Beras & Cabai di Atas HET/HAP",
-            live.latest_date
-        );
-        if let Some(metric) = m6.metrics.first_mut() {
-            metric.value = format!(
-                "Beras Med Rp{} · Prem Rp{} · Cabai Rp{}",
-                fmt_int_id(bm),
-                fmt_int_id(bp),
-                fmt_int_id(cm),
+    if let Ok(Some(dtsen)) = crate::query_dtsen_mempawah_live(st).await {
+        if let Some(m4) = report.meters.iter_mut().find(|m| m.id == "meter-4") {
+            m4.status_label = format!(
+                "P0/P1/P2 & DTSEN Desil 1 Live ({} Desa · {})",
+                dtsen.villages_covered, dtsen.updated_date
             );
-            metric.period = live.latest_date.clone();
-            metric.note = format!(
-                "Live PostgreSQL ({} baris · {} hari pasar · {} komoditas harian otomatis): Cabai Rawit Rp{}, Gula Curah Rp{}, Telur Rp{}; Beras SPHP Rp{} & Minyakita Rp{}.",
-                fmt_int_id(live.history_total_rows),
-                fmt_int_id(live.history_market_days),
-                live.total_commodities,
-                fmt_int_id(cr),
-                fmt_int_id(gl),
-                fmt_int_id(tl),
-                fmt_int_id(sp),
-                fmt_int_id(mk),
-            );
+            m4.metrics.push(WelfareMeterMetric {
+                label: "Keluarga & Penduduk Desil 1 (DTSEN Live)".into(),
+                value: format!(
+                    "{} KK · {} jiwa",
+                    fmt_int_id(dtsen.total_keluarga_mempawah),
+                    fmt_int_id(dtsen.total_penduduk_mempawah),
+                ),
+                period: dtsen.updated_date.clone(),
+                source_label: "Kemenko Pemberdayaan Masyarakat — Dashboard DTSEN Desil 1 (PostgreSQL Live)".into(),
+                scope_badge: format!("{} Desa · 9 Kecamatan", dtsen.villages_covered),
+                note: format!(
+                    "Agregat resmi bebas data individu (versi {}): {} lansia & {} penyandang disabilitas Desil 1 terpantau di {} desa/kelurahan Kab. Mempawah.",
+                    dtsen.versi_data,
+                    fmt_int_id(dtsen.total_lansia_mempawah),
+                    fmt_int_id(dtsen.total_disabilitas_mempawah),
+                    dtsen.villages_covered,
+                ),
+            });
         }
+        report.dtsen_live = Some(dtsen);
     }
 
     Ok(report)

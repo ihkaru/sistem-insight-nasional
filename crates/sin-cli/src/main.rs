@@ -32,8 +32,9 @@ use sin_core::{
     RawArtifactRecord, SearchResult, SinError, SinResult, SourceFormat, SourcesCheckReport,
     SourcesCompletenessReport, SourcesFreshnessReport, TimelineQuery, TimelineReport, TodoQuery,
     TodoReport, analyze_data_diversity, mask_items, query_calendar, query_timeline, query_todos,
-    sync_bps_national_live, sync_climate_live, sync_commodities_live, sync_external_all_live,
-    sync_fx_monetary_live, sync_sp2kp_live, sync_worldbank_asean_live, watch_external_releases,
+    sync_bps_national_live, sync_climate_live, sync_commodities_live, sync_dtsen_live,
+    sync_external_all_live, sync_fx_monetary_live, sync_sp2kp_live, sync_worldbank_asean_live,
+    watch_external_releases,
 };
 
 use crate::config::{
@@ -911,7 +912,17 @@ enum SyncCommands {
         #[arg(long)]
         async_job: bool,
     },
-    /// Jalankan seluruh 4 konektor eksternal resmi sekaligus (FX/BI-Rate + Komoditas + Iklim/BMKG + Pembanding ASEAN-5).
+    /// Tarik agregat publik Dashboard DTSEN Desil 1 Kemenko PM (67 desa Mempawah, 9 kec, 14 kab/kota Kalbar, Nasional; otomatis lewati jika `versi_data` belum berubah).
+    Dtsen {
+        /// Abaikan cache watermark `versi_data` dan tarik ulang seluruh indikator DTSEN.
+        #[arg(long)]
+        force: bool,
+        #[arg(long)]
+        dry_run: bool,
+        #[arg(long)]
+        async_job: bool,
+    },
+    /// Jalankan seluruh 5 konektor eksternal resmi sekaligus (FX/BI-Rate + Komoditas + Iklim/BMKG + ASEAN-5 + DTSEN Desil 1).
     External {
         #[arg(long)]
         dry_run: bool,
@@ -1361,6 +1372,7 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                 | SyncCommands::Commodities { dry_run, .. }
                 | SyncCommands::Climate { dry_run, .. }
                 | SyncCommands::Asean { dry_run, .. }
+                | SyncCommands::Dtsen { dry_run, .. }
                 | SyncCommands::External { dry_run, .. } => *dry_run,
             };
             let current_year = chrono::Utc::now().year();
@@ -1499,6 +1511,16 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                     } => json!({
                         "kind": "world_bank_asean_sync",
                         "source": from_year.to_string(),
+                        "dry_run": dry_run,
+                        "async_mode": async_job,
+                    }),
+                    SyncCommands::Dtsen {
+                        force,
+                        dry_run,
+                        async_job,
+                    } => json!({
+                        "kind": "dtsen_sync",
+                        "source": if force { "force" } else { "inc" },
                         "dry_run": dry_run,
                         "async_mode": async_job,
                     }),
@@ -1663,6 +1685,9 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                 SyncCommands::Asean {
                     from_year, dry_run, ..
                 } => sync_worldbank_asean_live(store.as_ref(), &repo_root, from_year, dry_run).await?,
+                SyncCommands::Dtsen { force, dry_run, .. } => {
+                    sync_dtsen_live(store.as_ref(), &repo_root, force, dry_run).await?
+                }
                 SyncCommands::External { dry_run, .. } => {
                     sync_external_all_live(store.as_ref(), &repo_root, dry_run).await?
                 }
