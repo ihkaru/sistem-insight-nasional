@@ -1499,7 +1499,24 @@ pub async fn load_welfare_dashboard_report_live(
         }
     }
 
-    if let Ok(Some(dtsen)) = crate::query_dtsen_mempawah_live(st).await {
+    if let Ok(Some(mut dtsen)) = crate::query_dtsen_mempawah_live(st).await {
+        let muatan_map = crate::load_mempawah_desa_muatan(repo_root);
+        let enrich = |v: &mut crate::DtsenPriorityVillageRow| {
+            if let Some(m) = muatan_map.get(&v.bps_code) {
+                v.wilkerstat_kk = m.wilkerstat_kk;
+                v.sls_count = m.sls_count;
+                if m.wilkerstat_kk > 0 {
+                    v.desil1_rate_pct =
+                        Some(((v.keluarga as f64 / m.wilkerstat_kk as f64) * 1000.0).round() / 10.0);
+                }
+            }
+        };
+        for v in &mut dtsen.all_villages {
+            enrich(v);
+        }
+        for v in &mut dtsen.priority_villages {
+            enrich(v);
+        }
         report.available_count += 3;
         if let Some(m4) = report.meters.iter_mut().find(|m| m.id == "meter-4") {
             let rank_txt = dtsen

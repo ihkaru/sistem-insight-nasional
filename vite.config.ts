@@ -20,6 +20,9 @@ export default defineConfig({
       "@": resolve(repoRoot, "crates/sin-server/resources/js"),
     },
   },
+  optimizeDeps: {
+    exclude: ["maplibre-gl"],
+  },
   build: {
     outDir: resolve(repoRoot, "crates/sin-server/public/build"),
     emptyOutDir: true,

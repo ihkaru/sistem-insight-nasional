@@ -128,6 +128,7 @@
           <th scope="col">Kecamatan</th>
           <th scope="col">Prioritas</th>
           <th scope="col">Keluarga</th>
+          <th scope="col">% dari KK</th>
           <th scope="col">0 Program</th>
           <th scope="col">RTLH</th>
           <th scope="col">Belum Pangan</th>
@@ -146,6 +147,7 @@
               </Badge>
             </td>
             <td class="mono">{fmtInt(v.keluarga)}</td>
+            <td class="mono">{v.desil1_rate_pct != null ? `${v.desil1_rate_pct.toFixed(1).replace(".", ",")}%` : "-"}</td>
             <td class="mono">{fmtInt(v.belum_program)}</td>
             <td class="mono">{fmtInt(v.rtlh)}</td>
             <td class="mono">{fmtInt(v.belum_pangan ?? 0)}</td>

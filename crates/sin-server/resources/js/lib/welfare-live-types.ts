@@ -46,6 +46,9 @@ export interface DtsenPriorityVillageRow {
   belum_pkh?: number;
   usia_produktif_nganggur?: number;
   memiliki_usaha?: number;
+  wilkerstat_kk?: number;
+  sls_count?: number;
+  desil1_rate_pct?: number | null;
 }
 
 export interface DtsenMempawahLive {

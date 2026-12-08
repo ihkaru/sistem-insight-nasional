@@ -26,6 +26,9 @@ const OPENAPI_RAW_JSON: &str = r#"{
     "/architecture": { "get": { "summary": "FINOS CALM architecture models and metadata" } },
     "/growth-quality": { "get": { "summary": "Live PostgreSQL Growth Quality report (Indonesia & Mempawah)" } },
     "/welfare": { "get": { "summary": "Live PostgreSQL 5+1 Welfare Dashboard with SP2KP daily, DTSEN Desil 1 (67 villages + 14 Kalbar kab/kota), & external cost-of-living/BMKG 9-kecamatan pressure overlays" } },
+    "/geo/mempawah/desa": { "get": { "summary": "Simplified Wilkerstat 2026_1 GeoJSON for all 67 Mempawah villages joined with KK & business muatan (cached 24h)" } },
+    "/geo/mempawah/kec": { "get": { "summary": "Simplified Wilkerstat 2026_1 GeoJSON for all 9 Mempawah sub-districts (cached 24h)" } },
+    "/geo/mempawah/sls": { "get": { "summary": "O(1) on-demand Wilkerstat 2026_1 Sub-SLS/RT polygons for one village (?iddesa=10digit, cached 24h)" } },
     "/policy-brief": { "get": { "summary": "Decision-first policy brief and 9-slide deck JSON" } },
     "/indicators": {
       "get": {

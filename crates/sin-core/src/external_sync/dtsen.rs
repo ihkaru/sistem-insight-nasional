@@ -1003,6 +1003,12 @@ pub struct DtsenPriorityVillageRow {
     pub usia_produktif_nganggur: i64,
     #[serde(default)]
     pub memiliki_usaha: i64,
+    #[serde(default)]
+    pub wilkerstat_kk: i64,
+    #[serde(default)]
+    pub sls_count: usize,
+    #[serde(default)]
+    pub desil1_rate_pct: Option<f64>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -1313,6 +1319,9 @@ pub async fn query_dtsen_mempawah_live(store: &CentralStore) -> SinResult<Option
             belum_pkh: r.try_get::<f64, _>("bpkh")?.round() as i64,
             usia_produktif_nganggur: r.try_get::<f64, _>("nganggur")?.round() as i64,
             memiliki_usaha: r.try_get::<f64, _>("usaha")?.round() as i64,
+            wilkerstat_kk: 0,
+            sls_count: 0,
+            desil1_rate_pct: None,
         });
     }
     let priority_villages: Vec<DtsenPriorityVillageRow> =

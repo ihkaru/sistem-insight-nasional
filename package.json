@@ -67,5 +67,8 @@
   },
   "peerDependencies": {
     "typescript": "^7"
+  },
+  "dependencies": {
+    "maplibre-gl": "^6.21.0"
   }
 }

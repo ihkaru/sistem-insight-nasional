@@ -6,6 +6,7 @@
   import Trophy from "lucide-svelte/icons/trophy";
   import Users from "lucide-svelte/icons/users";
   import Badge from "@/components/ui/Badge.svelte";
+  import DtsenChoroplethMap from "@/components/welfare/DtsenChoroplethMap.svelte";
   import DtsenVillageExplorer from "@/components/welfare/DtsenVillageExplorer.svelte";
   import type { DtsenMempawahLive } from "@/lib/welfare-types";
 
@@ -196,6 +197,7 @@
     </p>
   {/if}
 
+  <DtsenChoroplethMap {dtsen} />
   <DtsenVillageExplorer {dtsen} />
 </section>
 

@@ -1,7 +1,7 @@
 use laravel::prelude::*;
 use serde_json::json;
 
-use crate::http::handlers::{api, data_api, feedback, openapi};
+use crate::http::handlers::{api, data_api, feedback, geo_map, openapi};
 use crate::http::middleware::{enforce_rate_limit, require_api_key};
 
 pub fn routes(route: &mut Router) {
@@ -15,6 +15,10 @@ pub fn routes(route: &mut Router) {
         route.get("/growth-quality", api::growth_quality);
         route.get("/welfare", api::welfare);
         route.get("/policy-brief", api::policy_brief);
+        // Public cached Wilkerstat 2026_1 Mempawah GeoJSON endpoints (67 desa, 9 kec, O(1) SLS drill-down)
+        route.get("/geo/mempawah/desa", geo_map::mempawah_desa);
+        route.get("/geo/mempawah/kec", geo_map::mempawah_kec);
+        route.get("/geo/mempawah/sls", geo_map::mempawah_sls);
         // Public rate-limited & EA-02 PII-guarded human confirmation/feedback endpoint
         route.post("/public/feedback", feedback::store_public_feedback);
 
