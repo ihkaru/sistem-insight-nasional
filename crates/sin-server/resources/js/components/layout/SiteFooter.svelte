@@ -21,11 +21,9 @@
       <ul>
         <li><Link href="/peta-situs">Peta Situs &amp; Hierarki 4 Tingkat</Link></li>
         <li><Link href="/?peran=semua">Beranda Kab. Mempawah</Link></li>
-        <li><Link href="/kualitas-pertumbuhan">Kualitas Pertumbuhan (Nasional &amp; Mempawah)</Link></li>
-        <li><Link href="/kesejahteraan">Dashboard 5+1 Kesejahteraan</Link></li>
-        <li><Link href="/kebijakan">Aksi &amp; Kebijakan (5 Resep Prioritas)</Link></li>
-        <li><Link href="/kebijakan/paparan">Paparan Kebijakan 15 Menit (9 Slide)</Link></li>
-        <li><Link href="/insight/ringkasan-eksekutif-pimpinan?mode=paparan">Paparan Eksekutif Terpadu (Mode Slide)</Link></li>
+        <li><Link href="/kualitas-pertumbuhan">Kualitas Pertumbuhan (Halaman &amp; Paparan)</Link></li>
+        <li><Link href="/kesejahteraan">Dashboard 5+1 Kesejahteraan (Halaman &amp; Paparan)</Link></li>
+        <li><Link href="/kebijakan">Aksi &amp; Kebijakan · 5 Resep (Halaman &amp; Paparan)</Link></li>
       </ul>
     </div>
 

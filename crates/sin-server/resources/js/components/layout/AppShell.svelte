@@ -5,7 +5,6 @@
   import Moon from "lucide-svelte/icons/moon";
   import GanttChartSquare from "lucide-svelte/icons/gantt-chart-square";
   import ListChecks from "lucide-svelte/icons/list-checks";
-  import Presentation from "lucide-svelte/icons/presentation";
   import HeartPulse from "lucide-svelte/icons/heart-pulse";
   import Activity from "lucide-svelte/icons/activity";
   import Compass from "lucide-svelte/icons/compass";
@@ -88,10 +87,6 @@
       >
         <GanttChartSquare size={15} />
         <span>Timeline &amp; Jadwal</span>
-      </Link>
-      <Link href="/insight/ringkasan-eksekutif-pimpinan?mode=paparan" class="btn btn-quiet btn-compact">
-        <Presentation size={15} />
-        <span>Paparan</span>
       </Link>
       <Link
         href={withRoleHref("/peta-jalan", effectiveRole)}

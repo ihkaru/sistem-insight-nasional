@@ -102,11 +102,10 @@
         <h2 style="margin: 0 0 0.55rem; font-size: 1.05rem">A. Halaman Publik &amp; Analitik</h2>
         <ul class="sitemap-list">
           <li><Link href="/"><strong>/</strong> — Beranda Portal Berbasis Peran ({total_articles} bahan terkurasi)</Link></li>
-          <li><Link href="/kualitas-pertumbuhan"><strong>/kualitas-pertumbuhan</strong> — Pemantau Kualitas Pertumbuhan Ekonomi (Indonesia Nasional &amp; Kab. Mempawah)</Link></li>
-          <li><Link href="/kesejahteraan"><strong>/kesejahteraan</strong> — Dashboard 5+1 Kesejahteraan Warga &amp; 26 Grafik Visual</Link></li>
-          <li><Link href="/kebijakan"><strong>/kebijakan</strong> — 5 Resep Kebijakan Kesejahteraan (Bahasa Warga, PDIA, &amp; Filter Peran)</Link></li>
-          <li><Link href="/kebijakan/paparan"><strong>/kebijakan/paparan</strong> — Paparan Keputusan 15 Menit (9 Slide Swiss Editorial Live)</Link></li>
-          <li><Link href="/insight/ringkasan-eksekutif-pimpinan?mode=paparan"><strong>/insight/&#123;slug&#125;?mode=paparan</strong> — Mode Artikel ↔ Mode Paparan Terpadu (satu sumber UI)</Link></li>
+          <li><Link href="/kualitas-pertumbuhan"><strong>/kualitas-pertumbuhan</strong> — Pemantau Kualitas Pertumbuhan Ekonomi (tersedia Mode Paparan via <code>?mode=paparan</code>)</Link></li>
+          <li><Link href="/kesejahteraan"><strong>/kesejahteraan</strong> — Dashboard 5+1 Kesejahteraan Warga &amp; Peta Desil 1 (tersedia Mode Paparan via <code>?mode=paparan</code>)</Link></li>
+          <li><Link href="/kebijakan"><strong>/kebijakan</strong> — 5 Resep Kebijakan Kesejahteraan (tersedia Mode Paparan 9 Slide)</Link></li>
+          <li><Link href="/insight/ringkasan-eksekutif-pimpinan"><strong>/insight/&#123;slug&#125;</strong> — 22 Artikel Analitik (masing-masing mendukung <code>Mode Artikel ↔ Mode Paparan</code>)</Link></li>
           <li><Link href="/api-docs"><strong>/api-docs</strong> — Portal Dokumentasi OpenAPI 3.1 &amp; Registrasi Mandiri API Key</Link></li>
           <li><Link href="/peta-situs"><strong>/peta-situs</strong> — Peta Situs &amp; Hierarki Cakupan Nasional → Daerah</Link></li>
         </ul>

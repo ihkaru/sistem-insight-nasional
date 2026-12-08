@@ -11,10 +11,14 @@
   import Target from "lucide-svelte/icons/target";
   import AppShell from "@/components/layout/AppShell.svelte";
   import Badge from "@/components/ui/Badge.svelte";
+  import ViewModeToggle from "@/components/ui/ViewModeToggle.svelte";
+  import GrowthKpiGrid from "@/components/growth/GrowthKpiGrid.svelte";
   import GrowthQualityCharts from "@/components/growth/GrowthQualityCharts.svelte";
+  import GrowthQualityPresenter from "@/components/growth/GrowthQualityPresenter.svelte";
   import GrowthRulesAndLeaks from "@/components/growth/GrowthRulesAndLeaks.svelte";
   import ExternalSignalsPanel from "@/components/growth/ExternalSignalsPanel.svelte";
   import MacroTarget2030Panel from "@/components/growth/MacroTarget2030Panel.svelte";
+  import { withViewTransition } from "@/lib/presentation-motion";
   import type { GrowthQualityReport } from "@/lib/growth-quality-types";
 
   interface Props {
@@ -24,6 +28,43 @@
   let { report }: Props = $props();
   // Default Nasional (Indonesia) dulu, kemudian switcher ke Kab. Mempawah & Target Makro 2030
   let scope = $state<"indonesia" | "mempawah" | "target2030">("indonesia");
+  let mode = $state<"page" | "paparan">("page");
+  let currentSlide = $state(0);
+  let audienceOnly = $state(false);
+
+  const slideCount = $derived(
+    6 + (report.macro_targets_2030 ? 1 : 0) + (report.external_signals ? 1 : 0)
+  );
+
+  function syncUrl(nextMode: "page" | "paparan", slideIdx = currentSlide) {
+    if (typeof window === "undefined") return;
+    const url = new URL(window.location.href);
+    if (nextMode === "paparan") {
+      url.searchParams.set("mode", "paparan");
+      url.hash = `#slide-${slideIdx + 1}`;
+    } else {
+      url.searchParams.delete("mode");
+      url.searchParams.delete("audiens");
+      url.hash = "";
+    }
+    window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+  }
+
+  function enterPresentation() {
+    const startIdx = scope === "target2030" && report.macro_targets_2030 ? 5 : scope === "mempawah" ? 3 : 0;
+    withViewTransition(() => {
+      currentSlide = startIdx;
+      mode = "paparan";
+      syncUrl("paparan", startIdx);
+    });
+  }
+
+  function exitPresentation() {
+    withViewTransition(() => {
+      mode = "page";
+      syncUrl("page");
+    });
+  }
 
   onMount(() => {
     const params = new URLSearchParams(window.location.search);
@@ -34,6 +75,15 @@
     } else if (q === "mempawah" || q === "6104" || q === "6102") {
       scope = "mempawah";
     }
+    if (params.get("audiens") === "1") audienceOnly = true;
+    if (params.get("mode") === "paparan" || params.get("mode") === "deck") {
+      mode = "paparan";
+      const m = window.location.hash.match(/^#slide-(\d+)$/);
+      if (m) {
+        const parsed = Number.parseInt(m[1], 10) - 1;
+        if (parsed >= 0 && parsed < slideCount) currentSlide = parsed;
+      }
+    }
   });
 
   const activeScope = $derived<"indonesia" | "mempawah">(
@@ -42,6 +92,23 @@
   const active = $derived(activeScope === "indonesia" ? report.indonesia : report.mempawah);
 </script>
 
+<svelte:head>
+  <title>
+    {mode === "paparan"
+      ? "Paparan · Kualitas Pertumbuhan Ekonomi · Sistem Insight Nasional"
+      : "Kualitas Pertumbuhan Ekonomi · Indonesia & Kab. Mempawah · Sistem Insight Nasional"}
+  </title>
+</svelte:head>
+
+{#if mode === "paparan"}
+  <GrowthQualityPresenter
+    {report}
+    current={currentSlide}
+    {audienceOnly}
+    onChangeIndex={(idx) => { currentSlide = idx; syncUrl("paparan", idx); }}
+    onExit={exitPresentation}
+  />
+{:else}
 <AppShell
   title="Kualitas Pertumbuhan Ekonomi · Indonesia & Kab. Mempawah · Sistem Insight Nasional"
   activePath="/kualitas-pertumbuhan"
@@ -59,15 +126,23 @@
             {report.core_thesis.summary}
           </p>
         </div>
-        <div class="calm-meta-bar" style="margin-top: 0">
-          <Badge tone="ok"><Activity size={12} /> <span>Nasional → Kabupaten</span></Badge>
-          <Badge tone={report.data_source_mode === "postgresql_live" ? "ok" : "neutral"}>
-            <span>
-              {report.data_source_mode === "postgresql_live"
-                ? `PostgreSQL Live (${report.pg_rows_hydrated ?? 0} seri)`
-                : "Data BPS RI · Kemenkeu · DJPK"}
-            </span>
-          </Badge>
+        <div style="display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-end; flex-shrink: 0">
+          <ViewModeToggle
+            readLabel="Mode Halaman"
+            {slideCount}
+            activeMode="read"
+            onEnterPaparan={enterPresentation}
+          />
+          <div class="calm-meta-bar" style="margin-top: 0">
+            <Badge tone="ok"><Activity size={12} /> <span>Nasional → Kabupaten</span></Badge>
+            <Badge tone={report.data_source_mode === "postgresql_live" ? "ok" : "neutral"}>
+              <span>
+                {report.data_source_mode === "postgresql_live"
+                  ? `PostgreSQL Live (${report.pg_rows_hydrated ?? 0} seri)`
+                  : "Data BPS RI · Kemenkeu · DJPK"}
+              </span>
+            </Badge>
+          </div>
         </div>
       </div>
 
@@ -130,19 +205,7 @@
         </p>
       </section>
 
-      <section class="gq-kpi-grid" aria-label="Empat Sinyal Utama Kualitas Pertumbuhan">
-        {#each active.kpis as kpi (kpi.label)}
-          <article class="card gq-kpi-card">
-            <div style="display: flex; justify-content: space-between; gap: 0.4rem; align-items: center">
-              <span class="gq-kpi-label">{kpi.label}</span>
-              <Badge tone={kpi.tone === "alert" ? "warn" : "neutral"}>{kpi.period}</Badge>
-            </div>
-            <strong class="gq-kpi-val">{kpi.value}</strong>
-            <p class="gq-kpi-note">{kpi.note}</p>
-            <span class="gq-kpi-src">Sumber: {kpi.source}</span>
-          </article>
-        {/each}
-      </section>
+      <GrowthKpiGrid kpis={active.kpis} />
 
       <GrowthQualityCharts scope={activeScope} indonesia={report.indonesia} mempawah={report.mempawah} />
 
@@ -203,42 +266,9 @@
     {/if}
   </main>
 </AppShell>
+{/if}
 
 <style>
-  .gq-kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
-    gap: 0.85rem;
-    margin: 1rem 0 1.25rem;
-  }
-  .gq-kpi-card {
-    padding: 0.9rem 1rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-  }
-  .gq-kpi-label {
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--ink-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-  }
-  .gq-kpi-val {
-    font-size: 1.08rem;
-    color: var(--ink);
-  }
-  .gq-kpi-note {
-    margin: 0;
-    font-size: 0.84rem;
-    line-height: 1.45;
-    color: var(--ink-secondary);
-  }
-  .gq-kpi-src {
-    margin-top: auto;
-    font-size: 0.74rem;
-    color: var(--ink-muted);
-  }
   .gq-action-box {
     margin: 1.5rem 0 2rem;
     padding: 1.1rem 1.25rem;

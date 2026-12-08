@@ -3,13 +3,13 @@
   import { Link } from "@inertiajs/svelte";
   import { fly } from "svelte/transition";
   import ArrowLeft from "lucide-svelte/icons/arrow-left";
-  import BookOpen from "lucide-svelte/icons/book-open";
   import Check from "lucide-svelte/icons/check";
   import Copy from "lucide-svelte/icons/copy";
   import MessageSquarePlus from "lucide-svelte/icons/message-square-plus";
   import Presentation from "lucide-svelte/icons/presentation";
   import Printer from "lucide-svelte/icons/printer";
   import AppShell from "@/components/layout/AppShell.svelte";
+  import ViewModeToggle from "@/components/ui/ViewModeToggle.svelte";
   import ArticleBlockRenderer, {
     type UnifiedArticleSlide,
   } from "@/components/article/ArticleBlockRenderer.svelte";
@@ -199,14 +199,12 @@
           <ArticleBlockRenderer slide={unifiedSlides[0]} {article} {macro} presentationMode={false} />
 
           <div class="article-toolbar" style="margin-top: 0.9rem; margin-bottom: 1.15rem">
-            <div class="mode-segmented" role="group" aria-label="Pilih mode tampilan dokumen">
-              <button type="button" class="mode-seg-btn is-active" aria-pressed="true">
-                <BookOpen size={14} /><span>Mode Artikel</span>
-              </button>
-              <button type="button" class="mode-seg-btn" aria-pressed="false" onclick={() => enterPresentation(0)}>
-                <Presentation size={14} /><span>Mode Paparan ({unifiedSlides.length} Slide)</span>
-              </button>
-            </div>
+            <ViewModeToggle
+              readLabel="Mode Artikel"
+              slideCount={unifiedSlides.length}
+              activeMode="read"
+              onEnterPaparan={() => enterPresentation(0)}
+            />
             <a href="#konfirmasi" class="btn btn-teal">
               <MessageSquarePlus size={15} /><span>Beri Masukan</span>
             </a>
@@ -256,21 +254,6 @@
 {/if}
 
 <style>
-  .mode-segmented {
-    display: inline-flex;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-sm, 6px);
-    overflow: hidden;
-    background: var(--bg-sheet);
-  }
-  .mode-seg-btn {
-    display: inline-flex; align-items: center; gap: 0.38rem;
-    padding: 0.45rem 0.85rem; border: 0; background: transparent;
-    color: var(--ink-secondary); font-size: 0.85rem; font-weight: 600; cursor: pointer;
-  }
-  .mode-seg-btn.is-active {
-    background: var(--accent-clay); color: #fff;
-  }
   .toc-list li {
     display: flex; align-items: center; justify-content: space-between; gap: 0.3rem;
   }

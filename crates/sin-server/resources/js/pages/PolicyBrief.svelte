@@ -3,10 +3,10 @@
   import ArrowDownRight from "lucide-svelte/icons/arrow-down-right";
   import BarChart3 from "lucide-svelte/icons/bar-chart-3";
   import Compass from "lucide-svelte/icons/compass";
-  import Presentation from "lucide-svelte/icons/presentation";
   import Scale from "lucide-svelte/icons/scale";
   import AppShell from "@/components/layout/AppShell.svelte";
   import Badge from "@/components/ui/Badge.svelte";
+  import ViewModeToggle from "@/components/ui/ViewModeToggle.svelte";
   import PolicyPrescriptionCard from "@/components/policy/PolicyPrescriptionCard.svelte";
   import PolicyPlainGlossary from "@/components/policy/PolicyPlainGlossary.svelte";
   import type { PolicyBriefReport } from "@/lib/policy-types";
@@ -53,10 +53,12 @@
           </p>
         </div>
         <div style="display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-end; flex-shrink: 0">
-          <Link href="/kebijakan/paparan" class="btn btn-primary">
-            <Presentation size={15} />
-            <span>Mulai Paparan 15 Menit (9 Slide)</span>
-          </Link>
+          <ViewModeToggle
+            readLabel="Mode Halaman"
+            paparanLabel="Mode Paparan (9 Slide)"
+            activeMode="read"
+            paparanHref="/kebijakan/paparan"
+          />
           <Link href="/kesejahteraan?tampilan=grafik" class="btn btn-quiet btn-compact">
             <BarChart3 size={14} />
             <span>Lihat 24 Grafik Bukti</span>

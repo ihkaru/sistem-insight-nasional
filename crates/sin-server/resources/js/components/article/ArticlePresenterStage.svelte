@@ -1,28 +1,8 @@
 <script lang="ts">
-  import { onMount, tick } from "svelte";
-  import ArrowLeft from "lucide-svelte/icons/arrow-left";
-  import ArrowRight from "lucide-svelte/icons/arrow-right";
-  import BookOpen from "lucide-svelte/icons/book-open";
-  import ExternalLink from "lucide-svelte/icons/external-link";
-  import LayoutGrid from "lucide-svelte/icons/layout-grid";
-  import Maximize2 from "lucide-svelte/icons/maximize-2";
-  import Moon from "lucide-svelte/icons/moon";
-  import Pause from "lucide-svelte/icons/pause";
-  import Play from "lucide-svelte/icons/play";
-  import RotateCcw from "lucide-svelte/icons/rotate-ccw";
-  import Sparkles from "lucide-svelte/icons/sparkles";
-  import StickyNote from "lucide-svelte/icons/sticky-note";
-  import Sun from "lucide-svelte/icons/sun";
   import ArticleBlockRenderer, {
     type UnifiedArticleSlide,
   } from "@/components/article/ArticleBlockRenderer.svelte";
-  import DeckOverview from "@/components/deck/DeckOverview.svelte";
-  import {
-    createPresenterChannel,
-    playSlideEntrance,
-    withViewTransition,
-  } from "@/lib/presentation-motion";
-  import { toggleColorTheme } from "@/lib/roles";
+  import PresentationStageShell from "@/components/deck/PresentationStageShell.svelte";
   import type { CompiledArticle, LiveMacroStrip } from "@/lib/types";
 
   interface Props {
@@ -44,219 +24,20 @@
     onChangeIndex,
     onExitToArticle,
   }: Props = $props();
-
-  let showNotes = $state(false);
-  let showOverview = $state(false);
-  let lowPower = $state(false);
-  let theme = $state<"light" | "dark">("light");
-  let direction = $state<1 | -1>(1);
-  let elapsedSec = $state(0);
-  let timerRunning = $state(false);
-  let slideRoot = $state<HTMLElement | null>(null);
-  let touchX = 0;
-  let touchY = 0;
-  let syncApi: { broadcast: (idx: number) => void; close: () => void } | null = null;
-
-  const total = $derived(slides.length);
-  const activeSlide = $derived(slides[current] ?? slides[0]);
-  const progressPct = $derived(total > 0 ? (((current + 1) / total) * 100).toFixed(1) : "0");
-  const timerLabel = $derived(
-    `${String(Math.floor(elapsedSec / 60)).padStart(2, "0")}:${String(elapsedSec % 60).padStart(2, "0")}`
-  );
-  const overviewItems = $derived(
-    slides.map((s) => ({
-      index: s.index,
-      total: s.total,
-      kind: s.kind,
-      kicker: s.kicker,
-      title: s.title,
-      body_html: "",
-      speaker_note: s.speakerNote,
-    }))
-  );
-
-  onMount(() => {
-    theme = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
-    syncApi = createPresenterChannel(article.card.slug, (idx) => {
-      if (idx !== current && idx >= 0 && idx < total) {
-        direction = idx >= current ? 1 : -1;
-        onChangeIndex(idx);
-      }
-    });
-    const timer = window.setInterval(() => {
-      if (timerRunning) elapsedSec += 1;
-    }, 1000);
-    return () => {
-      window.clearInterval(timer);
-      syncApi?.close();
-    };
-  });
-
-  $effect(() => {
-    const slideKind = activeSlide?.kind ?? "section";
-    const dir = direction;
-    const lp = lowPower;
-    void current;
-    void tick().then(() => {
-      playSlideEntrance(slideRoot, slideKind, dir, lp);
-    });
-  });
-
-  function go(idx: number) {
-    const next = Math.max(0, Math.min(total - 1, idx));
-    if (next === current) return;
-    direction = next >= current ? 1 : -1;
-    withViewTransition(() => {
-      onChangeIndex(next);
-    }, lowPower);
-    syncApi?.broadcast(next);
-  }
-
-  function openAudienceWindow() {
-    const url = `/insight/${article.card.slug}?mode=paparan&audiens=1#slide-${current + 1}`;
-    window.open(url, `sin-audience-${article.card.slug}`, "noopener");
-  }
-
-  function toggleFullscreen() {
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen?.().catch(() => {});
-    } else {
-      document.exitFullscreen?.().catch(() => {});
-    }
-  }
-
-  function onKeydown(ev: KeyboardEvent) {
-    const tag = (ev.target instanceof HTMLElement ? ev.target.tagName : "").toLowerCase();
-    if (tag === "input" || tag === "textarea" || tag === "select") return;
-    if (ev.key === "ArrowRight" || ev.key === "PageDown" || ev.key === " ") {
-      ev.preventDefault();
-      go(current + 1);
-    } else if (ev.key === "ArrowLeft" || ev.key === "PageUp") {
-      ev.preventDefault();
-      go(current - 1);
-    } else if (ev.key === "Home") {
-      ev.preventDefault();
-      go(0);
-    } else if (ev.key === "End") {
-      ev.preventDefault();
-      go(total - 1);
-    } else if (ev.key === "Escape") {
-      showOverview = !showOverview;
-    } else if (!audienceOnly && ev.key.toLowerCase() === "p") {
-      showNotes = !showNotes;
-    } else if (ev.key.toLowerCase() === "b") {
-      lowPower = !lowPower;
-    } else if (ev.key.toLowerCase() === "f") {
-      toggleFullscreen();
-    }
-  }
-
-  function exitArticle() {
-    const secId = activeSlide?.kind === "section" ? activeSlide.section.id : undefined;
-    onExitToArticle(secId);
-  }
 </script>
 
-<svelte:window onkeydown={onKeydown} />
-
-<div class="deck-shell" class:is-low-power={lowPower}>
-  <div class="deck-progress" aria-hidden="true">
-    <div class="deck-progress-fill" style={`width: ${progressPct}%`}></div>
-  </div>
-
-  {#if !audienceOnly}
-    <header class="deck-topbar">
-      <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap">
-        <button type="button" class="btn btn-quiet btn-compact" onclick={exitArticle}>
-          <BookOpen size={14} /><span>Mode Artikel</span>
-        </button>
-        <strong style="font-family:var(--font-serif); font-size:0.98rem">{article.card.short_title}</strong>
-      </div>
-      <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap">
-        <button type="button" class="btn btn-quiet btn-compact" onclick={() => (showOverview = true)}>
-          <LayoutGrid size={14} /><span>Peta (ESC)</span>
-        </button>
-        <button type="button" class="btn btn-quiet btn-compact" class:is-active={showNotes} onclick={() => (showNotes = !showNotes)}>
-          <StickyNote size={14} /><span>Catatan (P)</span>
-        </button>
-        <button type="button" class="btn btn-quiet btn-compact" onclick={openAudienceWindow} title="Buka layar audiens tersinkronisasi">
-          <ExternalLink size={14} /><span>Audiens</span>
-        </button>
-        <button type="button" class="btn btn-quiet btn-compact" class:is-active={lowPower} onclick={() => (lowPower = !lowPower)} title="Hemat animasi (B)">
-          <Sparkles size={14} /><span>{lowPower ? "Statis" : "Animasi"}</span>
-        </button>
-        <button type="button" class="btn btn-quiet btn-compact" onclick={toggleFullscreen} aria-label="Layar Penuh">
-          <Maximize2 size={14} />
-        </button>
-        <button type="button" class="btn btn-quiet btn-compact" onclick={() => (theme = toggleColorTheme())} aria-label="Ganti Tema">
-          {#if theme === "dark"}<Sun size={14} />{:else}<Moon size={14} />{/if}
-        </button>
-      </div>
-    </header>
-  {/if}
-
-  <main
-    class="deck-stage"
-    aria-label="Paparan Terpadu Artikel"
-    ontouchstart={(ev) => { if (ev.touches.length === 1) { touchX = ev.touches[0].clientX; touchY = ev.touches[0].clientY; } }}
-    ontouchend={(ev) => {
-      if (ev.changedTouches.length !== 1) return;
-      const dx = ev.changedTouches[0].clientX - touchX;
-      const dy = ev.changedTouches[0].clientY - touchY;
-      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-        go(dx < 0 ? current + 1 : current - 1);
-      }
-    }}
-  >
-    {#if activeSlide}
-      {#key activeSlide.id}
-        <section class={`deck-slide kind-${activeSlide.kind}`} bind:this={slideRoot}>
-          <ArticleBlockRenderer slide={activeSlide} {article} {macro} presentationMode={true} />
-        </section>
-      {/key}
-    {/if}
-  </main>
-
-  {#if !audienceOnly && showNotes && activeSlide}
-    <aside class="deck-notes" aria-label="Catatan Pembicara dan Timer">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.35rem">
-        <span class="mono" style="font-size:0.74rem; color:var(--brand-teal); font-weight:700">
-          CATATAN PEMBICARA · SLIDE {current + 1}/{total}
-        </span>
-        <div style="display:flex; align-items:center; gap:0.35rem">
-          <span class="mono" style="font-size:0.8rem; font-weight:700">{timerLabel}</span>
-          <button type="button" class="btn btn-quiet btn-compact" onclick={() => (timerRunning = !timerRunning)}>
-            {#if timerRunning}<Pause size={12} />{:else}<Play size={12} />{/if}
-          </button>
-          <button type="button" class="btn btn-quiet btn-compact" onclick={() => { timerRunning = false; elapsedSec = 0; }}>
-            <RotateCcw size={12} />
-          </button>
-        </div>
-      </div>
-      <div>{activeSlide.speakerNote}</div>
-    </aside>
-  {/if}
-
-  {#if !audienceOnly}
-    <footer class="deck-footer">
-      <button type="button" class="btn btn-compact" disabled={current === 0} onclick={() => go(current - 1)}>
-        <ArrowLeft size={14} /><span>Sebelumnya</span>
-      </button>
-      <div class="deck-counter">
-        {String(current + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-        <span style="font-weight:400; color:var(--ink-muted); margin-left:0.5rem; font-size:0.74rem">← → · ESC peta · P catatan · B statis</span>
-      </div>
-      <button type="button" class="btn btn-primary btn-compact" disabled={current >= total - 1} onclick={() => go(current + 1)}>
-        <span>Berikutnya</span><ArrowRight size={14} />
-      </button>
-    </footer>
-  {/if}
-
-  <DeckOverview
-    open={showOverview}
-    slides={overviewItems}
-    currentIndex={current}
-    onJump={go}
-    onClose={() => (showOverview = false)}
-  />
-</div>
+<PresentationStageShell
+  channelId={article.card.slug}
+  deckTitle={article.card.short_title}
+  exitLabel="Mode Artikel"
+  audiencePath={`/insight/${article.card.slug}`}
+  {slides}
+  {current}
+  {audienceOnly}
+  {onChangeIndex}
+  onExit={(active) => onExitToArticle(active?.kind === "section" ? active.section.id : undefined)}
+>
+  {#snippet renderSlide(slide)}
+    <ArticleBlockRenderer {slide} {article} {macro} presentationMode={true} />
+  {/snippet}
+</PresentationStageShell>

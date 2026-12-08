@@ -28,9 +28,11 @@
 .deck-stage { flex: 1; position: relative; overflow: hidden; display: flex; align-items: stretch; justify-content: center; }
 .deck-slide {
   width: 100%; max-width: 1040px; height: 100%; overflow-y: auto;
-  padding: clamp(1.4rem, 4vw, 3rem) clamp(1.2rem, 4vw, 2.8rem);
-  display: flex; flex-direction: column; justify-content: center;
+  padding: clamp(1.2rem, 3.5vw, 2.6rem) clamp(1rem, 3.5vw, 2.4rem);
+  display: flex; flex-direction: column;
 }
+.deck-slide.is-wide { max-width: 1220px; }
+.deck-slide-inner { margin: auto 0; width: 100%; }
 .deck-kicker { font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-clay); font-weight: 700; margin-bottom: 0.65rem; }
 .deck-slide h1, .deck-slide h2 { font-family: var(--font-serif); line-height: 1.15; letter-spacing: -0.025em; margin: 0 0 1.15rem; }
 .deck-slide.kind-cover h1 { font-size: clamp(1.9rem, 4.2vw, 3.1rem); max-width: 24ch; }
