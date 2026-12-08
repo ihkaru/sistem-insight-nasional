@@ -13,6 +13,8 @@ import type {
 } from "./welfare-micro-types";
 
 export * from "./welfare-micro-types";
+export * from "./welfare-live-types";
+import type { DtsenMempawahLive, WelfareExternalPressureLive } from "./welfare-live-types";
 
 export interface WelfareHeadlineVerdict {
   status: string;
@@ -143,52 +145,6 @@ export interface Sp2kpMonthlyPricePoint {
   cabai_rawit_merah_ribu: number;
 }
 
-export interface DtsenMetricHighlight {
-  id: string;
-  label: string;
-  value: number;
-  unit: string;
-  share_pct: number | null;
-  category: string;
-}
-
-export interface DtsenKecamatanRow {
-  bps_code: string;
-  kecamatan: string;
-  keluarga: number;
-  penduduk: number;
-  belum_program: number;
-  rtlh: number;
-  tanpa_air_minum: number;
-}
-
-export interface DtsenPriorityVillageRow {
-  bps_code: string;
-  kecamatan: string;
-  desa: string;
-  prioritas: string;
-  keluarga: number;
-  penduduk: number;
-  belum_program: number;
-  rtlh: number;
-}
-
-export interface DtsenMempawahLive {
-  versi_data: string;
-  updated_date: string;
-  period: string;
-  total_keluarga_mempawah: number;
-  total_penduduk_mempawah: number;
-  total_lansia_mempawah: number;
-  total_disabilitas_mempawah: number;
-  total_keluarga_kalbar: number | null;
-  total_keluarga_nasional: number | null;
-  villages_covered: number;
-  vulnerability_highlights: DtsenMetricHighlight[];
-  kecamatan_rows: DtsenKecamatanRow[];
-  priority_villages: DtsenPriorityVillageRow[];
-}
-
 export interface WelfareMethodTrap {
   id: string;
   title: string;
@@ -242,6 +198,7 @@ export interface WelfareDashboardReport {
   apbdes_history: ApbdesYearPoint[];
   sp2kp_monthly_series: Sp2kpMonthlyPricePoint[];
   dtsen_live?: DtsenMempawahLive;
+  external_pressure_live?: WelfareExternalPressureLive;
   traps: WelfareMethodTrap[];
   roadmap_gaps: WelfareRoadmapGap[];
 }

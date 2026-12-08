@@ -7,6 +7,7 @@
   import Compass from "lucide-svelte/icons/compass";
   import HeartPulse from "lucide-svelte/icons/heart-pulse";
   import Database from "lucide-svelte/icons/database";
+  import MapPin from "lucide-svelte/icons/map-pin";
   import Presentation from "lucide-svelte/icons/presentation";
   import AppShell from "@/components/layout/AppShell.svelte";
   import Badge from "@/components/ui/Badge.svelte";
@@ -16,6 +17,7 @@
   import WelfareMeterGrid from "@/components/welfare/WelfareMeterGrid.svelte";
   import WelfareEnclavePanel from "@/components/welfare/WelfareEnclavePanel.svelte";
   import DtsenDesil1Panel from "@/components/welfare/DtsenDesil1Panel.svelte";
+  import WelfareExternalPressurePanel from "@/components/welfare/WelfareExternalPressurePanel.svelte";
   import WelfareTrapsAndGaps from "@/components/welfare/WelfareTrapsAndGaps.svelte";
   import type { WelfareDashboardReport } from "@/lib/welfare-types";
 
@@ -24,7 +26,7 @@
   }
 
   let { report }: Props = $props();
-  let activeTab = $state<"summary" | "charts" | "alert" | "all">("summary");
+  let activeTab = $state<"summary" | "dtsen" | "charts" | "alert" | "all">("summary");
   let chartTopic = $state<"semua" | "enklave" | "dompet" | "kerja" | "desa_umkm" | "lingkungan">("semua");
 
   const topicFilters: { id: typeof chartTopic; label: string }[] = [
@@ -41,6 +43,7 @@
     const t = params.get("tampilan");
     const tp = params.get("topik");
     if (t === "grafik" || t === "charts") activeTab = "charts";
+    else if (t === "dtsen" || t === "desil1") activeTab = "dtsen";
     else if (t === "lengkap" || t === "all") activeTab = "all";
     else if (t === "waspada" || t === "alert") activeTab = "alert";
     if (tp && topicFilters.some((f) => f.id === tp)) {
@@ -78,6 +81,12 @@
         <button type="button" class="calm-tab" class:is-active={activeTab === "summary"} onclick={() => (activeTab = "summary")}>
           <span>Ringkasan 6 Meteran</span>
         </button>
+        {#if report.dtsen_live}
+          <button type="button" class="calm-tab" class:is-active={activeTab === "dtsen"} onclick={() => (activeTab = "dtsen")}>
+            <MapPin size={14} />
+            <span>Peta Desil 1 ({report.dtsen_live.villages_covered} Desa)</span>
+          </button>
+        {/if}
         <button type="button" class="calm-tab" class:is-active={activeTab === "charts"} onclick={() => (activeTab = "charts")}>
           <BarChart3 size={14} />
           <span>Eksplorasi 26 Grafik</span>
@@ -134,14 +143,21 @@
 
     {#if activeTab === "summary" || activeTab === "alert"}
       <WelfareMeterGrid meters={visibleMeters} />
+      {#if report.external_pressure_live}
+        <WelfareExternalPressurePanel pressure={report.external_pressure_live} />
+      {/if}
       {#if activeTab === "summary" && report.dtsen_live}
         <DtsenDesil1Panel dtsen={report.dtsen_live} />
       {/if}
     {/if}
 
+    {#if activeTab === "dtsen" && report.dtsen_live}
+      <DtsenDesil1Panel dtsen={report.dtsen_live} />
+    {/if}
+
     {#if activeTab === "all" || activeTab === "charts"}
       <div class="welfare-topic-bar" role="group" aria-label="Saring grafik menurut topik">
-        <span class="welfare-topic-label">Saring 24 Grafik per Topik:</span>
+        <span class="welfare-topic-label">Saring 26 Grafik per Topik:</span>
         {#each topicFilters as f (f.id)}
           <button
             type="button"
@@ -160,6 +176,9 @@
 
     {#if activeTab === "all"}
       <WelfareMeterGrid meters={visibleMeters} />
+      {#if report.external_pressure_live}
+        <WelfareExternalPressurePanel pressure={report.external_pressure_live} />
+      {/if}
       {#if report.dtsen_live}
         <DtsenDesil1Panel dtsen={report.dtsen_live} />
       {/if}

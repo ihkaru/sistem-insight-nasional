@@ -2,6 +2,7 @@ pub mod climate;
 pub mod commodities;
 pub mod dtsen;
 pub mod fx_monetary;
+pub mod welfare_pressure;
 pub mod worldbank_asean;
 
 use std::path::Path;
@@ -22,11 +23,15 @@ use crate::store::CentralStore;
 pub use climate::{CLIMATE_ACTIVITY_ID, sync_climate_live};
 pub use commodities::{COMMODITY_ACTIVITY_ID, sync_commodities_live};
 pub use dtsen::{
-    DTSEN_ACTIVITY_ID, DTSEN_BASE_URL, DTSEN_WATERMARK_KEY, DtsenKecamatanRow,
-    DtsenMempawahLive, DtsenMetricHighlight, DtsenPriorityVillageRow, query_dtsen_mempawah_live,
-    sync_dtsen_live,
+    DTSEN_ACTIVITY_ID, DTSEN_BASE_URL, DTSEN_WATERMARK_KEY, DtsenConvergenceTier,
+    DtsenKalbarRankRow, DtsenKecamatanRow, DtsenMempawahLive, DtsenMetricHighlight,
+    DtsenPriorityVillageRow, query_dtsen_mempawah_live, sync_dtsen_live,
 };
 pub use fx_monetary::{FX_MONETARY_ACTIVITY_ID, sync_fx_monetary_live};
+pub use welfare_pressure::{
+    BmkgKecamatanForecastRow, WelfareExternalPressureLive, WelfarePressureCard,
+    query_welfare_external_pressure_live,
+};
 pub use worldbank_asean::{WB_ASEAN_ACTIVITY_ID, sync_worldbank_asean_live};
 
 pub(crate) fn build_external_client(user_agent: &str, timeout_secs: u64) -> SinResult<Client> {

@@ -45,6 +45,8 @@ pub struct WelfareDashboardReport {
     pub sp2kp_monthly_series: Vec<Sp2kpMonthlyPricePoint>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub dtsen_live: Option<crate::DtsenMempawahLive>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub external_pressure_live: Option<crate::WelfareExternalPressureLive>,
     pub traps: Vec<WelfareMethodTrap>,
     pub roadmap_gaps: Vec<WelfareRoadmapGap>,
 }
@@ -1437,6 +1439,7 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
         apbdes_history: m5.apbdes_history_2022_2025.clone(),
         sp2kp_monthly_series: m6.sp2kp_sebukit_rama_monthly_2024_2026.clone(),
         dtsen_live: None,
+        external_pressure_live: None,
         traps,
         roadmap_gaps,
     })
@@ -1497,7 +1500,17 @@ pub async fn load_welfare_dashboard_report_live(
     }
 
     if let Ok(Some(dtsen)) = crate::query_dtsen_mempawah_live(st).await {
+        report.available_count += 3;
         if let Some(m4) = report.meters.iter_mut().find(|m| m.id == "meter-4") {
+            let rank_txt = dtsen
+                .mempawah_kalbar_rank
+                .map(|r| format!("peringkat #{r}/{} Kab/Kota Kalbar", dtsen.kalbar_ranking.len()))
+                .unwrap_or_else(|| "se-Kalbar".into());
+            let prog0 = dtsen
+                .convergence_ladder
+                .first()
+                .map(|c| c.keluarga)
+                .unwrap_or(0);
             m4.status_label = format!(
                 "P0/P1/P2 & DTSEN Desil 1 Live ({} Desa · {})",
                 dtsen.villages_covered, dtsen.updated_date
@@ -1513,8 +1526,10 @@ pub async fn load_welfare_dashboard_report_live(
                 source_label: "Kemenko Pemberdayaan Masyarakat — Dashboard DTSEN Desil 1 (PostgreSQL Live)".into(),
                 scope_badge: format!("{} Desa · 9 Kecamatan", dtsen.villages_covered),
                 note: format!(
-                    "Agregat resmi bebas data individu (versi {}): {} lansia & {} penyandang disabilitas Desil 1 terpantau di {} desa/kelurahan Kab. Mempawah.",
+                    "Agregat bebas data individu (versi {}, {}): {} KK belum terima 1 pun program bantuan, {} lansia, & {} disabilitas di {} desa/kelurahan.",
                     dtsen.versi_data,
+                    rank_txt,
+                    fmt_int_id(prog0),
                     fmt_int_id(dtsen.total_lansia_mempawah),
                     fmt_int_id(dtsen.total_disabilitas_mempawah),
                     dtsen.villages_covered,
@@ -1522,6 +1537,43 @@ pub async fn load_welfare_dashboard_report_live(
             });
         }
         report.dtsen_live = Some(dtsen);
+    }
+
+    if let Ok(Some(ext)) = crate::query_welfare_external_pressure_live(st).await {
+        report.available_count += 4;
+        if let (Some(val), Some(per), Some(note)) = (
+            ext.meter2_summary_value.as_ref(),
+            ext.meter2_summary_period.as_ref(),
+            ext.meter2_summary_note.as_ref(),
+        ) {
+            if let Some(m2) = report.meters.iter_mut().find(|m| m.id == "meter-2") {
+                m2.metrics.push(WelfareMeterMetric {
+                    label: "Tekanan Biaya Hidup Eksternal (Kurs & Beras Dunia)".into(),
+                    value: val.clone(),
+                    period: per.clone(),
+                    source_label: "ECB/Frankfurter, World Bank Pink Sheet, & BIS SDMX (PostgreSQL Live)".into(),
+                    scope_badge: "Sinyal Global".into(),
+                    note: note.clone(),
+                });
+            }
+        }
+        if let (Some(val), Some(per), Some(note)) = (
+            ext.meter6_summary_value.as_ref(),
+            ext.meter6_summary_period.as_ref(),
+            ext.meter6_summary_note.as_ref(),
+        ) {
+            if let Some(m6) = report.meters.iter_mut().find(|m| m.id == "meter-6") {
+                m6.metrics.push(WelfareMeterMetric {
+                    label: "Peringatan Dini Iklim & Cuaca 9 Kecamatan".into(),
+                    value: val.clone(),
+                    period: per.clone(),
+                    source_label: "NOAA CPC (ENSO) & BMKG Prakiraan 9 Kecamatan (PostgreSQL Live)".into(),
+                    scope_badge: "9 Kecamatan Mempawah".into(),
+                    note: note.clone(),
+                });
+            }
+        }
+        report.external_pressure_live = Some(ext);
     }
 
     Ok(report)

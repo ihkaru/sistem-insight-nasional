@@ -23,6 +23,26 @@ pub const DTSEN_ACTIVITY_ID: &str = "act-external-dtsen-pemberdayaan-live";
 pub const DTSEN_BASE_URL: &str = "https://dashboard-dtsen.pemberdayaan.go.id";
 pub const DTSEN_WATERMARK_KEY: &str = "external:dtsen:pemberdayaan";
 
+pub fn kalbar_bps_to_name(bps_4: &str) -> &'static str {
+    match bps_4.trim() {
+        "6101" => "Kab. Sambas",
+        "6102" => "Kab. Bengkayang",
+        "6103" => "Kab. Landak",
+        "6104" => "Kab. Mempawah",
+        "6105" => "Kab. Sanggau",
+        "6106" => "Kab. Ketapang",
+        "6107" => "Kab. Sintang",
+        "6108" => "Kab. Kapuas Hulu",
+        "6109" => "Kab. Sekadau",
+        "6110" => "Kab. Melawi",
+        "6111" => "Kab. Kayong Utara",
+        "6112" => "Kab. Kubu Raya",
+        "6171" => "Kota Pontianak",
+        "6172" => "Kota Singkawang",
+        _ => "Kab/Kota Kalbar",
+    }
+}
+
 /// Official Kemendagri -> BPS 4-digit mapping for all 14 Kabupaten/Kota in Provinsi Kalimantan Barat (61).
 pub fn kalbar_kemendagri_to_bps(kemendagri_4: &str) -> Option<&'static str> {
     match kemendagri_4.trim() {
@@ -948,6 +968,24 @@ pub struct DtsenKecamatanRow {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct DtsenConvergenceTier {
+    pub id: String,
+    pub label: String,
+    pub keluarga: i64,
+    pub share_pct: f64,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct DtsenKalbarRankRow {
+    pub rank: usize,
+    pub bps_code: String,
+    pub nama_kabkot: String,
+    pub keluarga: i64,
+    pub penduduk: i64,
+    pub is_mempawah: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DtsenPriorityVillageRow {
     pub bps_code: String,
     pub kecamatan: String,
@@ -957,6 +995,14 @@ pub struct DtsenPriorityVillageRow {
     pub penduduk: i64,
     pub belum_program: i64,
     pub rtlh: i64,
+    #[serde(default)]
+    pub belum_pangan: i64,
+    #[serde(default)]
+    pub belum_pkh: i64,
+    #[serde(default)]
+    pub usia_produktif_nganggur: i64,
+    #[serde(default)]
+    pub memiliki_usaha: i64,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -968,12 +1014,26 @@ pub struct DtsenMempawahLive {
     pub total_penduduk_mempawah: i64,
     pub total_lansia_mempawah: i64,
     pub total_disabilitas_mempawah: i64,
+    #[serde(default)]
+    pub penduduk_desa: i64,
+    #[serde(default)]
+    pub penduduk_kelurahan: i64,
     pub total_keluarga_kalbar: Option<i64>,
     pub total_keluarga_nasional: Option<i64>,
+    #[serde(default)]
+    pub mempawah_kalbar_rank: Option<usize>,
     pub villages_covered: usize,
+    #[serde(default)]
+    pub convergence_ladder: Vec<DtsenConvergenceTier>,
+    #[serde(default)]
+    pub livelihood_highlights: Vec<DtsenMetricHighlight>,
     pub vulnerability_highlights: Vec<DtsenMetricHighlight>,
+    #[serde(default)]
+    pub kalbar_ranking: Vec<DtsenKalbarRankRow>,
     pub kecamatan_rows: Vec<DtsenKecamatanRow>,
     pub priority_villages: Vec<DtsenPriorityVillageRow>,
+    #[serde(default)]
+    pub all_villages: Vec<DtsenPriorityVillageRow>,
 }
 
 /// Live PostgreSQL query hydrating DTSEN Desil 1 panel on `/kesejahteraan` (`INV-PG-FIRST`, zero hardcoded numbers).
@@ -986,6 +1046,12 @@ pub async fn query_dtsen_mempawah_live(store: &CentralStore) -> SinResult<Option
                 MAX(obs_value) FILTER (WHERE ref_area_code = '6104' AND indicator_id = 'dtsen.desil1.penduduk') AS pdd_mpw,
                 MAX(obs_value) FILTER (WHERE ref_area_code = '6104' AND indicator_id = 'dtsen.desil1.lansia') AS lns_mpw,
                 MAX(obs_value) FILTER (WHERE ref_area_code = '6104' AND indicator_id = 'dtsen.desil1.disabilitas') AS dis_mpw,
+                MAX(obs_value) FILTER (WHERE ref_area_code = '6104' AND indicator_id = 'dtsen.desil1.penduduk_desa') AS pdd_desa,
+                MAX(obs_value) FILTER (WHERE ref_area_code = '6104' AND indicator_id = 'dtsen.desil1.penduduk_kelurahan') AS pdd_kel,
+                MAX(obs_value) FILTER (WHERE ref_area_code = '6104' AND indicator_id = 'dtsen.desil1.konvergensi_0_program') AS konv_0,
+                MAX(obs_value) FILTER (WHERE ref_area_code = '6104' AND indicator_id = 'dtsen.desil1.konvergensi_1_program') AS konv_1,
+                MAX(obs_value) FILTER (WHERE ref_area_code = '6104' AND indicator_id = 'dtsen.desil1.konvergensi_2_program') AS konv_2,
+                MAX(obs_value) FILTER (WHERE ref_area_code = '6104' AND indicator_id = 'dtsen.desil1.konvergensi_3_program') AS konv_3,
                 MAX(obs_value) FILTER (WHERE ref_area_code = '6100' AND indicator_id = 'dtsen.desil1.keluarga') AS kk_kalbar,
                 MAX(obs_value) FILTER (WHERE ref_area_code = '0000' AND indicator_id = 'dtsen.desil1.keluarga') AS kk_nas,
                 COUNT(DISTINCT ref_area_code) FILTER (WHERE ref_area_tier = 'desa' AND indicator_id = 'dtsen.desil1.keluarga') AS desa_cnt
@@ -1014,11 +1080,35 @@ pub async fn query_dtsen_mempawah_live(store: &CentralStore) -> SinResult<Option
     let total_pdd = h.try_get::<Option<f64>, _>("pdd_mpw")?.unwrap_or(0.0).round() as i64;
     let total_lns = h.try_get::<Option<f64>, _>("lns_mpw")?.unwrap_or(0.0).round() as i64;
     let total_dis = h.try_get::<Option<f64>, _>("dis_mpw")?.unwrap_or(0.0).round() as i64;
+    let penduduk_desa = h.try_get::<Option<f64>, _>("pdd_desa")?.unwrap_or(0.0).round() as i64;
+    let penduduk_kelurahan = h.try_get::<Option<f64>, _>("pdd_kel")?.unwrap_or(0.0).round() as i64;
     let kk_kalbar = h.try_get::<Option<f64>, _>("kk_kalbar")?.map(|v| v.round() as i64);
     let kk_nas = h.try_get::<Option<f64>, _>("kk_nas")?.map(|v| v.round() as i64);
     let desa_cnt = h.try_get::<i64, _>("desa_cnt").unwrap_or(0) as usize;
 
-    // 1. Key vulnerability & service-gap highlights for Mempawah (6104)
+    let pct_kk = |n: i64| -> f64 {
+        if total_kk > 0 {
+            ((n as f64 / total_kk as f64) * 1000.0).round() / 10.0
+        } else {
+            0.0
+        }
+    };
+    let convergence_ladder = vec![
+        ("prog-0", "Belum Terima Program (0 Program)", h.try_get::<Option<f64>, _>("konv_0")?.unwrap_or(0.0).round() as i64),
+        ("prog-1", "Baru 1 Program Bantuan", h.try_get::<Option<f64>, _>("konv_1")?.unwrap_or(0.0).round() as i64),
+        ("prog-2", "Menerima 2 Program Bantuan", h.try_get::<Option<f64>, _>("konv_2")?.unwrap_or(0.0).round() as i64),
+        ("prog-3", "Menerima 3+ Program Bantuan", h.try_get::<Option<f64>, _>("konv_3")?.unwrap_or(0.0).round() as i64),
+    ]
+    .into_iter()
+    .map(|(id, label, keluarga)| DtsenConvergenceTier {
+        id: id.into(),
+        label: label.into(),
+        keluarga,
+        share_pct: pct_kk(keluarga),
+    })
+    .collect();
+
+    // 1. Key vulnerability, service-gap, education & livelihood highlights for Mempawah (6104)
     let gap_rows = sqlx::query(
         "SELECT indicator_id, COALESCE(dimensions->>'kerentanan', '') AS kflag,
                 COALESCE(dimensions->>'kerentanan_label', '') AS klabel, obs_value, unit
@@ -1029,16 +1119,21 @@ pub async fn query_dtsen_mempawah_live(store: &CentralStore) -> SinResult<Option
            AND obs_value IS NOT NULL
            AND (
              indicator_id IN (
+               'dtsen.desil1.belum_bantuan_pendidikan',
                'dtsen.desil1.belum_bantuan_kesehatan',
                'dtsen.desil1.belum_bansos_bersyarat',
                'dtsen.desil1.belum_bantuan_pangan',
                'dtsen.desil1.rumah_kurang_layak',
                'dtsen.desil1.konvergensi_0_program',
                'dtsen.desil1.usia_produktif_tidak_bekerja',
-               'dtsen.desil1.memiliki_usaha'
+               'dtsen.desil1.memiliki_usaha',
+               'dtsen.desil1.tidak_memiliki_ternak'
              )
              OR (indicator_id = 'dtsen.desil1.kerentanan_keluarga'
-                 AND dimensions->>'kerentanan' IN ('air_minum','konvergensi','septic','bab','anak_tidak_sekolah','penerangan'))
+                 AND dimensions->>'kerentanan' IN (
+                   'air_minum','konvergensi','septic','bab','anak_tidak_sekolah','penerangan',
+                   'kerja_pertanian','kerja_jasa','kerja_perikanan'
+                 ))
            )",
     )
     .bind(&period)
@@ -1046,23 +1141,34 @@ pub async fn query_dtsen_mempawah_live(store: &CentralStore) -> SinResult<Option
     .await?;
 
     let mut highlights: Vec<DtsenMetricHighlight> = Vec::new();
+    let mut livelihood_highlights: Vec<DtsenMetricHighlight> = Vec::new();
     for r in gap_rows {
         let ind: String = r.try_get("indicator_id")?;
         let kflag: String = r.try_get("kflag")?;
         let klabel: String = r.try_get("klabel")?;
         let val = r.try_get::<f64, _>("obs_value")?.round() as i64;
         let unit: String = r.try_get("unit")?;
+        let is_livelihood = matches!(
+            (ind.as_str(), kflag.as_str()),
+            ("dtsen.desil1.usia_produktif_tidak_bekerja", _)
+                | ("dtsen.desil1.memiliki_usaha", _)
+                | ("dtsen.desil1.tidak_memiliki_ternak", _)
+                | ("dtsen.desil1.kerentanan_keluarga", "kerja_pertanian" | "kerja_jasa" | "kerja_perikanan")
+        );
         let (id, label, cat) = if ind == "dtsen.desil1.kerentanan_keluarga" {
-            (format!("filter-{kflag}"), klabel, "Kerentanan Dasar".into())
+            let cat = if is_livelihood { "Mata Pencaharian" } else { "Kerentanan Dasar" };
+            (format!("filter-{kflag}"), klabel, cat.to_string())
         } else {
             let (lbl, cat) = match ind.as_str() {
+                "dtsen.desil1.belum_bantuan_pendidikan" => ("Siswa Belum Terima Bantuan Pendidikan", "Beban Pengeluaran"),
                 "dtsen.desil1.belum_bantuan_kesehatan" => ("Belum Terima Bantuan Kesehatan Dasar", "Beban Pengeluaran"),
                 "dtsen.desil1.belum_bansos_bersyarat" => ("Memenuhi Syarat Belum Terima PKH", "Beban Pengeluaran"),
                 "dtsen.desil1.belum_bantuan_pangan" => ("Belum Terima Bantuan Pangan", "Beban Pengeluaran"),
                 "dtsen.desil1.rumah_kurang_layak" => ("Rumah Kurang Layak Huni (RTLH)", "Beban Pengeluaran"),
                 "dtsen.desil1.konvergensi_0_program" => ("Belum Menerima 1 Pun Program Bantuan", "Celah Bantuan"),
-                "dtsen.desil1.usia_produktif_tidak_bekerja" => ("Usia Produktif Tidak Bekerja/Sekolah", "Pendapatan"),
-                "dtsen.desil1.memiliki_usaha" => ("Keluarga Desil 1 Punya Usaha Mikro", "Pendapatan"),
+                "dtsen.desil1.usia_produktif_tidak_bekerja" => ("Usia Produktif Tidak Bekerja/Sekolah", "Ketenagakerjaan"),
+                "dtsen.desil1.memiliki_usaha" => ("Keluarga Desil 1 Punya Usaha Mikro", "Kewirausahaan"),
+                "dtsen.desil1.tidak_memiliki_ternak" => ("Keluarga Belum Memiliki Aset Ternak", "Aset Produktif"),
                 _ => (ind.as_str(), "DTSEN"),
             };
             (ind.replace('.', "-"), lbl.to_string(), cat.to_string())
@@ -1074,16 +1180,61 @@ pub async fn query_dtsen_mempawah_live(store: &CentralStore) -> SinResult<Option
         } else {
             None
         };
-        highlights.push(DtsenMetricHighlight {
+        let item = DtsenMetricHighlight {
             id,
             label,
             value: val,
             unit,
             share_pct,
             category: cat,
-        });
+        };
+        if is_livelihood {
+            livelihood_highlights.push(item);
+        } else {
+            highlights.push(item);
+        }
     }
     highlights.sort_by(|a, b| b.value.cmp(&a.value));
+    livelihood_highlights.sort_by(|a, b| b.value.cmp(&a.value));
+
+    // 1b. 14 Kab/Kota Kalbar ranking (Desil 1 Keluarga & Penduduk)
+    let kalbar_q = sqlx::query(
+        "SELECT ref_area_code,
+                COALESCE(MAX(obs_value) FILTER (WHERE indicator_id = 'dtsen.desil1.keluarga'), 0) AS kk,
+                COALESCE(MAX(obs_value) FILTER (WHERE indicator_id = 'dtsen.desil1.penduduk'), 0) AS pdd
+         FROM observations
+         WHERE is_current = TRUE
+           AND ref_area_tier = 'kabkot'
+           AND ref_area_code LIKE '61%'
+           AND time_period = $1
+           AND indicator_id IN ('dtsen.desil1.keluarga', 'dtsen.desil1.penduduk')
+         GROUP BY ref_area_code
+         ORDER BY kk DESC",
+    )
+    .bind(&period)
+    .fetch_all(store.pool())
+    .await
+    .unwrap_or_default();
+
+    let mut kalbar_ranking = Vec::new();
+    let mut mempawah_kalbar_rank = None;
+    for (idx, r) in kalbar_q.into_iter().enumerate() {
+        let code: String = r.try_get("ref_area_code")?;
+        let kk = r.try_get::<f64, _>("kk")?.round() as i64;
+        let pdd = r.try_get::<f64, _>("pdd")?.round() as i64;
+        let is_mpw = code == "6104";
+        if is_mpw {
+            mempawah_kalbar_rank = Some(idx + 1);
+        }
+        kalbar_ranking.push(DtsenKalbarRankRow {
+            rank: idx + 1,
+            nama_kabkot: kalbar_bps_to_name(&code).to_string(),
+            bps_code: code,
+            keluarga: kk,
+            penduduk: pdd,
+            is_mempawah: is_mpw,
+        });
+    }
 
     // 2. 9 Kecamatan Mempawah rollup
     let kec_q = sqlx::query(
@@ -1120,7 +1271,7 @@ pub async fn query_dtsen_mempawah_live(store: &CentralStore) -> SinResult<Option
         });
     }
 
-    // 3. Top priority villages (Prioritas 1 & 2, then highest Desil 1 keluarga)
+    // 3. All 67 villages ordered by Prioritas 1..4 then highest Desil 1 keluarga
     let desa_q = sqlx::query(
         "SELECT o.ref_area_code,
                 COALESCE(MAX(o.dimensions->>'kecamatan'), '') AS kec_name,
@@ -1130,23 +1281,26 @@ pub async fn query_dtsen_mempawah_live(store: &CentralStore) -> SinResult<Option
                 COALESCE(MAX(o.obs_value) FILTER (WHERE o.indicator_id = 'dtsen.desil1.keluarga'), 0) AS kk,
                 COALESCE(MAX(o.obs_value) FILTER (WHERE o.indicator_id = 'dtsen.desil1.penduduk'), 0) AS pdd,
                 COALESCE(MAX(o.obs_value) FILTER (WHERE o.indicator_id = 'dtsen.desil1.konvergensi_0_program'), 0) AS p0,
-                COALESCE(MAX(o.obs_value) FILTER (WHERE o.indicator_id = 'dtsen.desil1.rumah_kurang_layak'), 0) AS rtlh
+                COALESCE(MAX(o.obs_value) FILTER (WHERE o.indicator_id = 'dtsen.desil1.rumah_kurang_layak'), 0) AS rtlh,
+                COALESCE(MAX(o.obs_value) FILTER (WHERE o.indicator_id = 'dtsen.desil1.belum_bantuan_pangan'), 0) AS bpangan,
+                COALESCE(MAX(o.obs_value) FILTER (WHERE o.indicator_id = 'dtsen.desil1.belum_bansos_bersyarat'), 0) AS bpkh,
+                COALESCE(MAX(o.obs_value) FILTER (WHERE o.indicator_id = 'dtsen.desil1.usia_produktif_tidak_bekerja'), 0) AS nganggur,
+                COALESCE(MAX(o.obs_value) FILTER (WHERE o.indicator_id = 'dtsen.desil1.memiliki_usaha'), 0) AS usaha
          FROM observations o
          WHERE o.is_current = TRUE
            AND o.ref_area_tier = 'desa'
            AND o.time_period = $1
            AND o.indicator_id LIKE 'dtsen.desil1.%'
          GROUP BY o.ref_area_code
-         ORDER BY prio_num ASC, kk DESC
-         LIMIT 12",
+         ORDER BY prio_num ASC, kk DESC",
     )
     .bind(&period)
     .fetch_all(store.pool())
     .await?;
 
-    let mut priority_villages = Vec::new();
+    let mut all_villages = Vec::new();
     for r in desa_q {
-        priority_villages.push(DtsenPriorityVillageRow {
+        all_villages.push(DtsenPriorityVillageRow {
             bps_code: r.try_get("ref_area_code")?,
             kecamatan: r.try_get("kec_name")?,
             desa: r.try_get("desa_name")?,
@@ -1155,8 +1309,14 @@ pub async fn query_dtsen_mempawah_live(store: &CentralStore) -> SinResult<Option
             penduduk: r.try_get::<f64, _>("pdd")?.round() as i64,
             belum_program: r.try_get::<f64, _>("p0")?.round() as i64,
             rtlh: r.try_get::<f64, _>("rtlh")?.round() as i64,
+            belum_pangan: r.try_get::<f64, _>("bpangan")?.round() as i64,
+            belum_pkh: r.try_get::<f64, _>("bpkh")?.round() as i64,
+            usia_produktif_nganggur: r.try_get::<f64, _>("nganggur")?.round() as i64,
+            memiliki_usaha: r.try_get::<f64, _>("usaha")?.round() as i64,
         });
     }
+    let priority_villages: Vec<DtsenPriorityVillageRow> =
+        all_villages.iter().take(12).cloned().collect();
 
     Ok(Some(DtsenMempawahLive {
         versi_data,
@@ -1166,12 +1326,19 @@ pub async fn query_dtsen_mempawah_live(store: &CentralStore) -> SinResult<Option
         total_penduduk_mempawah: total_pdd,
         total_lansia_mempawah: total_lns,
         total_disabilitas_mempawah: total_dis,
+        penduduk_desa,
+        penduduk_kelurahan,
         total_keluarga_kalbar: kk_kalbar,
         total_keluarga_nasional: kk_nas,
+        mempawah_kalbar_rank,
         villages_covered: desa_cnt,
+        convergence_ladder,
+        livelihood_highlights,
         vulnerability_highlights: highlights,
+        kalbar_ranking,
         kecamatan_rows,
         priority_villages,
+        all_villages,
     }))
 }
 

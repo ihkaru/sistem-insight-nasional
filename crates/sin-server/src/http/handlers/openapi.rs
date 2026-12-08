@@ -25,7 +25,7 @@ const OPENAPI_RAW_JSON: &str = r#"{
     "/taxonomy": { "get": { "summary": "Canonical portal taxonomies and governance roles" } },
     "/architecture": { "get": { "summary": "FINOS CALM architecture models and metadata" } },
     "/growth-quality": { "get": { "summary": "Live PostgreSQL Growth Quality report (Indonesia & Mempawah)" } },
-    "/welfare": { "get": { "summary": "Live PostgreSQL 5+1 Welfare Dashboard with SP2KP daily & DTSEN Desil 1 live overlay" } },
+    "/welfare": { "get": { "summary": "Live PostgreSQL 5+1 Welfare Dashboard with SP2KP daily, DTSEN Desil 1 (67 villages + 14 Kalbar kab/kota), & external cost-of-living/BMKG 9-kecamatan pressure overlays" } },
     "/policy-brief": { "get": { "summary": "Decision-first policy brief and 9-slide deck JSON" } },
     "/indicators": {
       "get": {
