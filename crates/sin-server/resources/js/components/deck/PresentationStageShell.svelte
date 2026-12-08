@@ -59,6 +59,7 @@
   let slideRoot = $state<HTMLElement | null>(null);
   let touchX = 0;
   let touchY = 0;
+  let touchIgnored = false;
   let syncApi: { broadcast: (idx: number) => void; close: () => void } | null = null;
 
   const total = $derived(slides.length);
@@ -198,9 +199,16 @@
   <main
     class="deck-stage"
     aria-label={`Mode Paparan · ${deckTitle}`}
-    ontouchstart={(ev) => { if (ev.touches.length === 1) { touchX = ev.touches[0].clientX; touchY = ev.touches[0].clientY; } }}
+    ontouchstart={(ev) => {
+      const t = ev.target instanceof Element ? ev.target : null;
+      touchIgnored = Boolean(t?.closest('[data-interactive-chart], .map-stage'));
+      if (!touchIgnored && ev.touches.length === 1) {
+        touchX = ev.touches[0].clientX;
+        touchY = ev.touches[0].clientY;
+      }
+    }}
     ontouchend={(ev) => {
-      if (ev.changedTouches.length !== 1) return;
+      if (touchIgnored || ev.changedTouches.length !== 1) return;
       const dx = ev.changedTouches[0].clientX - touchX;
       const dy = ev.changedTouches[0].clientY - touchY;
       if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
