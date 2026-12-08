@@ -1,8 +1,10 @@
 pub mod anomalies;
+pub mod api_guard;
 pub mod bps_national_sync;
 pub mod calendar;
 pub mod calm;
 pub mod catalog;
+pub mod data_access;
 pub mod db_health;
 pub mod diversity;
 pub mod doctor;
@@ -75,7 +77,19 @@ pub use kalbar_ckan::{
     CKAN_KALBAR_BASE, CKAN_KALBAR_DEFAULT_QUERIES, KalbarCkanSyncOptions,
     normalize_kalbar_ckan_url, parse_ckan_datastore_records, sync_ckan_kalbar,
 };
+pub use api_guard::{
+    IdempotencyBegin, IdempotencyStore, RateLimitDecision, TieredRateLimiter, constant_time_eq,
+    sha256_hex,
+};
 pub use bps_national_sync::{BPS_NATIONAL_ACTIVITY_ID, sync_bps_national_live};
+pub use data_access::{
+    ActivityListResponse, ActorListResponse, ArtifactListResponse, CodelistCursor,
+    CodelistEntryItem, CodelistListResponse, DocumentCatalogItem, DocumentChunkItem,
+    DocumentDetailResponse, DocumentListFilter, DocumentListResponse, IdCursor,
+    IndicatorCatalogItem, IndicatorDetailResponse, IndicatorListFilter, IndicatorListResponse,
+    IngestionRunListItem, IngestionRunListResponse, ObsCursor, StatisticalActivityItem,
+    TimeIdCursor, decode_cursor, encode_cursor,
+};
 pub use sp2kp_sync::{
     DEFAULT_SP2KP_PASAR_ID, DISNAKERTRANS_UMK_API_URL, SP2KP_BASE_URL, Sp2kpLiveSummary,
     infer_source_lifecycle, query_sp2kp_live_summary, sync_sp2kp_live, watch_external_releases,

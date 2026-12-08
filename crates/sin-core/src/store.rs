@@ -2144,6 +2144,67 @@ impl CentralStore {
             _ => None,
         };
 
+        let eff_limit = filter.limit.clamp(1, 5000);
+        let fetch_limit = eff_limit + 1;
+
+        let cursor_opt: Option<crate::data_access::ObsCursor> = match filter
+            .cursor
+            .as_deref()
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+        {
+            Some(raw) => Some(crate::data_access::decode_cursor(raw)?),
+            None => None,
+        };
+        let cur_i = cursor_opt.as_ref().map(|c| c.i.clone());
+        let cur_p = cursor_opt.as_ref().map(|c| c.p.clone());
+        let cur_a = cursor_opt.as_ref().map(|c| c.a.clone());
+        let cur_r = cursor_opt.as_ref().map(|c| c.r);
+        let cur_o = cursor_opt.as_ref().map(|c| c.o.clone());
+
+        let prefix_like = filter
+            .indicator_prefix
+            .as_deref()
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(|s| format!("{s}%"));
+        let search_like = filter
+            .search_q
+            .as_deref()
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(|s| format!("%{s}%"));
+        let period_from = filter
+            .period_from
+            .as_deref()
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(ToOwned::to_owned);
+        let period_to = filter
+            .period_to
+            .as_deref()
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(ToOwned::to_owned);
+        let activity_id = filter
+            .activity_id
+            .as_deref()
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(ToOwned::to_owned);
+        let run_id_filter = filter
+            .run_id
+            .as_deref()
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(ToOwned::to_owned);
+        let obs_status = filter
+            .obs_status
+            .as_deref()
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(ToOwned::to_owned);
+
         let rows = sqlx::query(
             "SELECT o.obs_id, o.series_key, o.ingestion_run_id, o.indicator_id, o.indicator_name,
                     o.ref_area_code, o.ref_area_tier, o.time_period,
@@ -2168,7 +2229,23 @@ impl CentralStore {
                AND ($10::boolean = FALSE OR jsonb_array_length(COALESCE(o.attributes->'data_quality_flags', '[]'::jsonb)) = 0)
                AND ($11::text IS NULL OR COALESCE(o.attributes->'data_quality_flags', '[]'::jsonb) ? $11)
                AND ($12::jsonb IS NULL OR ((o.attributes ? 'facets') AND (o.attributes -> 'facets') @> $12::jsonb))
-             ORDER BY o.indicator_id ASC, o.time_period DESC, o.ref_area_code ASC, o.revision_no DESC
+               AND ($13::text IS NULL OR o.indicator_id LIKE $13)
+               AND ($14::text IS NULL OR o.indicator_id ILIKE $14 OR o.indicator_name ILIKE $14 OR COALESCE(o.obs_value_text, '') ILIKE $14)
+               AND ($15::text IS NULL OR o.time_period >= $15)
+               AND ($16::text IS NULL OR o.time_period <= $16)
+               AND ($17::jsonb IS NULL OR o.attributes @> $17::jsonb)
+               AND ($18::text IS NULL OR o.obs_status = $18)
+               AND ($19::text IS NULL OR a.activity_id = $19)
+               AND ($20::text IS NULL OR o.ingestion_run_id = $20)
+               AND (
+                   $21::text IS NULL
+                   OR o.indicator_id > $21
+                   OR (o.indicator_id = $21 AND o.time_period < $22)
+                   OR (o.indicator_id = $21 AND o.time_period = $22 AND o.ref_area_code > $23)
+                   OR (o.indicator_id = $21 AND o.time_period = $22 AND o.ref_area_code = $23 AND o.revision_no < $24)
+                   OR (o.indicator_id = $21 AND o.time_period = $22 AND o.ref_area_code = $23 AND o.revision_no = $24 AND o.obs_id > $25)
+               )
+             ORDER BY o.indicator_id ASC, o.time_period DESC, o.ref_area_code ASC, o.revision_no DESC, o.obs_id ASC
              LIMIT $9",
         )
         .bind(&filter.indicator_id)
@@ -2179,7 +2256,7 @@ impl CentralStore {
         .bind(&filter.dimension_filter)
         .bind(as_of_dt)
         .bind(filter.include_history)
-        .bind(filter.limit.clamp(1, 5000))
+        .bind(fetch_limit)
         .bind(filter.exclude_flagged)
         .bind(
             filter
@@ -2189,12 +2266,32 @@ impl CentralStore {
                 .filter(|s| !s.is_empty()),
         )
         .bind(&filter.facet_filter)
+        .bind(&prefix_like)
+        .bind(&search_like)
+        .bind(&period_from)
+        .bind(&period_to)
+        .bind(&filter.attribute_filter)
+        .bind(&obs_status)
+        .bind(&activity_id)
+        .bind(&run_id_filter)
+        .bind(&cur_i)
+        .bind(&cur_p)
+        .bind(&cur_a)
+        .bind(cur_r)
+        .bind(&cur_o)
         .fetch_all(&self.pool)
         .await?;
 
-        let mut observations = Vec::with_capacity(rows.len());
+        let has_more = rows.len() as i64 > eff_limit;
+        let page_rows = if has_more {
+            &rows[..eff_limit as usize]
+        } else {
+            &rows[..]
+        };
+
+        let mut observations = Vec::with_capacity(page_rows.len());
         let mut run_ids = Vec::new();
-        for r in rows {
+        for r in page_rows {
             let run_id: String = r.try_get("ingestion_run_id")?;
             if !run_ids.contains(&run_id) {
                 run_ids.push(run_id.clone());
@@ -2233,6 +2330,23 @@ impl CentralStore {
             });
         }
 
+        let next_cursor = if has_more {
+            observations
+                .last()
+                .map(|last| {
+                    crate::data_access::encode_cursor(&crate::data_access::ObsCursor {
+                        i: last.indicator_id.clone(),
+                        p: last.time_period.clone(),
+                        a: last.ref_area_code.clone(),
+                        r: last.revision_no,
+                        o: last.obs_id.clone(),
+                    })
+                })
+                .transpose()?
+        } else {
+            None
+        };
+
         let expert_contexts = if filter.with_context {
             self.load_contexts(
                 filter.indicator_id.as_deref(),
@@ -2243,12 +2357,11 @@ impl CentralStore {
             Vec::new()
         };
 
-        let mut validation_checks = Vec::new();
-        if filter.with_quality {
-            for rid in &run_ids {
-                validation_checks.extend(self.load_checks_for_run(rid).await?);
-            }
-        }
+        let validation_checks = if filter.with_quality && !run_ids.is_empty() {
+            self.load_checks_for_runs(&run_ids).await?
+        } else {
+            Vec::new()
+        };
 
         let mut next_actions = Vec::new();
         if let Some(first) = observations.first() {
@@ -2258,12 +2371,20 @@ impl CentralStore {
             ));
         } else {
             next_actions.push(
-                "Belum ada observasi yang cocok; jalankan `sin ingest snapshot` untuk memuat data publik Mempawah".into(),
+                "Belum ada observasi yang cocok; jalankan `sin indicators list` untuk menemukan indicator_id yang tersedia".into(),
             );
+        }
+        if let Some(ref cur) = next_cursor {
+            next_actions.push(format!(
+                "Lanjutkan ke halaman berikutnya: sin query --cursor {cur} --json"
+            ));
         }
 
         Ok(QueryResult {
             count: observations.len(),
+            has_more,
+            next_cursor,
+            next_page: None,
             observations,
             expert_contexts,
             validation_checks,
@@ -2754,12 +2875,22 @@ impl CentralStore {
     }
 
     async fn load_checks_for_run(&self, run_id: &str) -> SinResult<Vec<ValidationCheckRecord>> {
+        self.load_checks_for_runs(&[run_id.to_string()]).await
+    }
+
+    /// Constant-roundtrip batched check loader eliminating N+1 queries on multi-run observation pages.
+    async fn load_checks_for_runs(&self, run_ids: &[String]) -> SinResult<Vec<ValidationCheckRecord>> {
+        if run_ids.is_empty() {
+            return Ok(Vec::new());
+        }
         let rows = sqlx::query(
             "SELECT check_id, run_id, gsbpm_phase, epss_indicator_code, rule_name,
                     passed, rows_checked, rows_failed, error_rate, detail, checked_at
-             FROM validation_checks WHERE run_id = $1 ORDER BY checked_at ASC",
+             FROM validation_checks
+             WHERE run_id = ANY($1)
+             ORDER BY checked_at ASC",
         )
-        .bind(run_id)
+        .bind(run_ids)
         .fetch_all(&self.pool)
         .await?;
         let mut out = Vec::with_capacity(rows.len());

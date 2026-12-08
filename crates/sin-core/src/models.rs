@@ -429,12 +429,36 @@ pub struct GraphQueryResult {
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
 pub struct QueryFilter {
     pub indicator_id: Option<String>,
+    /// Optional prefix filter on `indicator_id` (e.g. `sp2kp.`, `nat.`, `bps.6104.`).
+    #[serde(default)]
+    pub indicator_prefix: Option<String>,
+    /// Optional case-insensitive free-text filter matching `indicator_id`, `indicator_name`, or `obs_value_text`.
+    #[serde(default)]
+    pub search_q: Option<String>,
     pub ref_area_code: Option<String>,
     pub ref_area_tier: Option<GovernanceTier>,
     pub time_period: Option<String>,
+    /// Optional inclusive lower bound on `time_period` (e.g. `2024-01-01` or `2020`).
+    #[serde(default)]
+    pub period_from: Option<String>,
+    /// Optional inclusive upper bound on `time_period` (e.g. `2026-12-31` or `2026`).
+    #[serde(default)]
+    pub period_to: Option<String>,
     pub collector_entity_id: Option<String>,
+    /// Optional filter by `raw_artifacts.activity_id`.
+    #[serde(default)]
+    pub activity_id: Option<String>,
+    /// Optional filter by `observations.ingestion_run_id`.
+    #[serde(default)]
+    pub run_id: Option<String>,
+    /// Optional filter by `observations.obs_status` (e.g. `final`, `provisional`, `unavailable_zero`).
+    #[serde(default)]
+    pub obs_status: Option<String>,
     /// Flexible PostgreSQL JSONB containment filter (`dimensions @> $filter::jsonb`).
     pub dimension_filter: Option<Value>,
+    /// Flexible PostgreSQL JSONB containment filter (`attributes @> $attr::jsonb`).
+    #[serde(default)]
+    pub attribute_filter: Option<Value>,
     /// Canonical SDMX 3.0 semantic facet filter (`attributes->'facets' @> $facet::jsonb`),
     /// e.g. `{"price_basis":"ADHK","frequency":"quarterly"}`.
     #[serde(default)]
@@ -449,6 +473,9 @@ pub struct QueryFilter {
     /// Optional filter to return only rows carrying a specific `attributes.data_quality_flags` tag.
     #[serde(default)]
     pub quality_flag: Option<String>,
+    /// Opaque base64url keyset cursor returned by a previous page (`next_cursor`).
+    #[serde(default)]
+    pub cursor: Option<String>,
     pub limit: i64,
     pub with_context: bool,
     pub with_quality: bool,
@@ -458,16 +485,25 @@ impl Default for QueryFilter {
     fn default() -> Self {
         Self {
             indicator_id: None,
+            indicator_prefix: None,
+            search_q: None,
             ref_area_code: None,
             ref_area_tier: None,
             time_period: None,
+            period_from: None,
+            period_to: None,
             collector_entity_id: None,
+            activity_id: None,
+            run_id: None,
+            obs_status: None,
             dimension_filter: None,
+            attribute_filter: None,
             facet_filter: None,
             as_of: None,
             include_history: false,
             exclude_flagged: false,
             quality_flag: None,
+            cursor: None,
             limit: 100,
             with_context: true,
             with_quality: true,
@@ -478,6 +514,12 @@ impl Default for QueryFilter {
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
 pub struct QueryResult {
     pub count: usize,
+    #[serde(default)]
+    pub has_more: bool,
+    #[serde(default)]
+    pub next_cursor: Option<String>,
+    #[serde(default)]
+    pub next_page: Option<String>,
     pub observations: Vec<ObservationRecord>,
     pub expert_contexts: Vec<ExpertContextRecord>,
     pub validation_checks: Vec<ValidationCheckRecord>,

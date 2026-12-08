@@ -2,8 +2,9 @@ use laravel::config::Section;
 use laravel::http::{Next, Request, Response, middleware};
 use laravel::prelude::*;
 use serde_json::json;
+use sin_core::constant_time_eq;
 
-/// Configuration section for API key authentication (`SIN_API_KEY` and comma-separated `SIN_API_KEYS`).
+/// Configuration section for API key authentication (`SIN_API_KEY`, `SIN_API_KEYS`, and `SIN_REVOKED_API_KEYS` killswitch).
 /// Automatically read from environment variables (or test overrides via `.with_envs(...)`).
 #[derive(Clone, Debug, Section)]
 pub struct SinAuthConfig {
@@ -12,6 +13,10 @@ pub struct SinAuthConfig {
 
     #[env("SIN_API_KEYS", separator = ",")]
     pub api_keys: Vec<String>,
+
+    /// Emergency per-consumer killswitch (comma-separated keys revoked immediately without redeploying other keys).
+    #[env("SIN_REVOKED_API_KEYS", separator = ",")]
+    pub revoked_keys: Vec<String>,
 }
 
 impl SinAuthConfig {
@@ -32,24 +37,21 @@ impl SinAuthConfig {
         keys
     }
 
+    pub fn is_revoked(&self, candidate: &str) -> bool {
+        self.revoked_keys
+            .iter()
+            .map(|k| k.trim())
+            .filter(|k| !k.is_empty())
+            .any(|revoked| constant_time_eq(candidate.as_bytes(), revoked.as_bytes()))
+    }
+
     pub fn is_enabled(&self) -> bool {
         !self.allowed_keys().is_empty()
     }
 }
 
-/// Constant-time byte comparison to prevent timing side-channel leaks on API keys.
-fn constant_time_eq(a: &[u8], b: &[u8]) -> bool {
-    if a.len() != b.len() {
-        return false;
-    }
-    let mut diff = 0u8;
-    for (x, y) in a.iter().zip(b.iter()) {
-        diff |= x ^ y;
-    }
-    diff == 0
-}
-
 /// Protect `/api/v1/*` endpoints with `Authorization: Bearer <SIN_API_KEY>` or `X-API-Key: <SIN_API_KEY>`.
+/// Supports per-key emergency revocation (`SIN_REVOKED_API_KEYS`).
 /// When neither `SIN_API_KEY` nor `SIN_API_KEYS` is configured (local dev/testing), requests pass through.
 #[middleware]
 pub async fn require_api_key(
@@ -72,6 +74,20 @@ pub async fn require_api_key(
                 .map(str::trim)
                 .filter(|s| !s.is_empty())
         });
+
+    if let Some(candidate) = provided
+        && auth.is_revoked(candidate)
+    {
+        return (
+            StatusCode::FORBIDDEN,
+            Json(json!({
+                "error": true,
+                "error_code": "REVOKED_API_KEY",
+                "message": "API key telah dicabut oleh administrator; gunakan kunci baru yang aktif.",
+            })),
+        )
+            .into_response();
+    }
 
     let authorized = provided
         .map(|candidate| {

@@ -1,4 +1,5 @@
 mod config;
+mod data_cmds;
 mod remote;
 
 use std::io::IsTerminal;
@@ -19,15 +20,19 @@ use sin_core::sync::{
     sync_ckan_with_options, sync_djpk_all_years, sync_djpk_live,
 };
 use sin_core::{
-    AnomalyTriageReport, ApiIngestRequest, CalendarQuery, CalendarReport, CentralStore,
-    DbHealthReport, DbSanityReport, DbTablesPreviewReport, DiversityFocus, DiversityReport,
-    DoctorFixReport, DoctorReport, EXIT_OK, EntityLinkInput, ExecutorFilter, FileIngestRequest,
-    GeoUnitRecord, GovernanceTier, GraphQueryResult, IngestReport, InsightFeedbackFilter,
+    ActivityListResponse, ActorListResponse, AnomalyTriageReport, ApiIngestRequest,
+    ArtifactListResponse, CalendarQuery, CalendarReport, CentralStore, CodelistListResponse,
+    DEFAULT_SP2KP_PASAR_ID, DbHealthReport, DbSanityReport, DbTablesPreviewReport, DiversityFocus,
+    DiversityReport, DoctorFixReport, DoctorReport, DocumentDetailResponse, DocumentListFilter,
+    DocumentListResponse, EXIT_OK, EntityLinkInput, ExecutorFilter, FileIngestRequest,
+    GeoUnitRecord, GovernanceTier, GraphQueryResult, IndicatorDetailResponse, IndicatorListFilter,
+    IndicatorListResponse, IngestReport, IngestionRunListResponse, InsightFeedbackFilter,
     InsightFeedbackInput, InsightFeedbackListResponse, InsightFeedbackRecord,
     InsightFeedbackResolveInput, ProvenanceTrace, QualityReport, QueryFilter, QueryResult,
-    SearchResult, SinError, SinResult, SourceFormat, SourcesCheckReport,
+    RawArtifactRecord, SearchResult, SinError, SinResult, SourceFormat, SourcesCheckReport,
     SourcesCompletenessReport, SourcesFreshnessReport, TimelineQuery, TimelineReport, TodoQuery,
     TodoReport, analyze_data_diversity, mask_items, query_calendar, query_timeline, query_todos,
+    sync_bps_national_live, sync_sp2kp_live, watch_external_releases,
 };
 
 use crate::config::{
@@ -177,24 +182,51 @@ enum Commands {
         action: SourcesCommands,
     },
 
-    /// Query observasi SDMX+ wajib berpasangan konteks pakar & status validasi.
+    /// Query observasi SDMX+ universal lintas seluruh data ter-ingest (prefix, rentang periode, JSONB dimensions/attributes/facets, keyset pagination, & ekspor CSV/NDJSON).
     Query {
         #[arg(long)]
         indicator: Option<String>,
+        /// Filter awalan `indicator_id` (mis. `--prefix sp2kp.`, `--prefix nat.`, `--prefix bps.6104.`).
+        #[arg(long)]
+        prefix: Option<String>,
+        /// Pencarian bebas tidak peka huruf besar/kecil pada `indicator_id`, `indicator_name`, atau nilai teks.
+        #[arg(long)]
+        q: Option<String>,
         #[arg(long)]
         area: Option<String>,
         #[arg(long)]
         tier: Option<String>,
         #[arg(long)]
         period: Option<String>,
+        /// Batas awal inklusif periode waktu (mis. `--period-from 2024-01-01` atau `--period-from 2020`).
+        #[arg(long)]
+        period_from: Option<String>,
+        /// Batas akhir inklusif periode waktu (mis. `--period-to 2026-12-31` atau `--period-to 2026`).
+        #[arg(long)]
+        period_to: Option<String>,
         #[arg(long)]
         collector: Option<String>,
+        /// Filter observasi berdasarkan `activity_id` sumber ingest.
+        #[arg(long)]
+        activity: Option<String>,
+        /// Filter observasi berdasarkan `ingestion_run_id`.
+        #[arg(long)]
+        run_id: Option<String>,
+        /// Filter status observasi (mis. `final`, `provisional`, `unavailable_zero`).
+        #[arg(long)]
+        status: Option<String>,
         /// Filter dimensi fleksibel PostgreSQL JSONB (`key=value`, bisa diulang, mis. `--dim komoditas=Padi`).
         #[arg(long = "dim")]
         dims: Vec<String>,
         /// Filter dimensi fleksibel berbentuk JSON mentah (`--dim-json '{"komoditas":"Padi"}'`).
         #[arg(long)]
         dim_json: Option<String>,
+        /// Filter atribut fleksibel PostgreSQL JSONB (`key=value`, bisa diulang, mis. `--attr pasar_nama="Pasar Sebukit Rama"`).
+        #[arg(long = "attr")]
+        attrs: Vec<String>,
+        /// Filter atribut fleksibel berbentuk JSON mentah (`--attr-json '{"scope":"indonesia"}'`).
+        #[arg(long)]
+        attr_json: Option<String>,
         /// Filter faset semantik kanonis SDMX (`key=value`, bisa diulang, mis. `--facet price_basis=ADHK --facet frequency=quarterly`).
         #[arg(long = "facet")]
         facets: Vec<String>,
@@ -213,12 +245,96 @@ enum Commands {
         /// Tampilkan hanya baris yang membawa flag kualitas tertentu (mis. `cross_source_concept_discrepancy`, `upstream_temporal_outlier_mad`).
         #[arg(long)]
         flag: Option<String>,
+        /// Opaque keyset cursor dari `next_cursor` halaman sebelumnya.
+        #[arg(long)]
+        cursor: Option<String>,
+        /// Tarik seluruh halaman berurutan secara otomatis mengikuti `next_cursor` (dibatasi `--max-pages`).
+        #[arg(long)]
+        all_pages: bool,
+        /// Batas halaman maksimum saat memakai `--all-pages` (default 20, maks 200).
+        #[arg(long, default_value_t = 20)]
+        max_pages: usize,
+        /// Format keluaran: auto | json | ndjson | csv | table.
+        #[arg(long, default_value = "auto")]
+        format: String,
         #[arg(long, default_value_t = 50)]
         limit: i64,
         #[arg(long)]
         no_context: bool,
         #[arg(long)]
         no_quality: bool,
+    },
+
+    /// Temukan & inspeksi seluruh katalog indikator ter-ingest di PostgreSQL (4.500+ indikator lintas BPS, SP2KP, DJPK, CKAN, DSSD).
+    Indicators {
+        #[command(subcommand)]
+        action: IndicatorsCommands,
+    },
+
+    /// Telusuri & baca dokumen regulasi, publikasi, dan transkrip ter-ingest beserta chunks FTS-nya.
+    Documents {
+        #[command(subcommand)]
+        action: DocumentsCommands,
+    },
+
+    /// Daftar kamus kode resmi (`codelists`: KBKI, COICOP, Wilkerstat, EPSS) dari PostgreSQL.
+    Codelists {
+        #[arg(long)]
+        codelist: Option<String>,
+        #[arg(long)]
+        q: Option<String>,
+        #[arg(long, default_value_t = 100)]
+        limit: i64,
+        #[arg(long)]
+        cursor: Option<String>,
+    },
+
+    /// Daftar seluruh aktivitas statistik terdaftar (`statistical_activities`) dan jumlah artefak Bronze.
+    Activities {
+        #[arg(long)]
+        tier: Option<String>,
+        #[arg(long)]
+        collector: Option<String>,
+        #[arg(long)]
+        q: Option<String>,
+        #[arg(long, default_value_t = 100)]
+        limit: i64,
+        #[arg(long)]
+        cursor: Option<String>,
+    },
+
+    /// Daftar aktor/instansi pengumpul data (`actors`) lintas 6 tingkatan pemerintahan.
+    Actors {
+        #[arg(long)]
+        tier: Option<String>,
+        #[arg(long)]
+        role: Option<String>,
+        #[arg(long)]
+        q: Option<String>,
+        #[arg(long, default_value_t = 100)]
+        limit: i64,
+        #[arg(long)]
+        cursor: Option<String>,
+    },
+
+    /// Daftar riwayat eksekusi ingest (`ingestion_runs`) terbaru beserta status dan jumlah baris.
+    Runs {
+        #[arg(long)]
+        status: Option<String>,
+        #[arg(long)]
+        collector: Option<String>,
+        #[arg(long)]
+        activity: Option<String>,
+        #[arg(long, default_value_t = 50)]
+        limit: i64,
+        #[arg(long)]
+        cursor: Option<String>,
+    },
+
+    /// Telusuri & inspeksi artefak mentah Bronze (`raw_artifacts`) beserta SHA-256 dan sumber URI.
+    Artifacts {
+        #[command(subcommand)]
+        action: ArtifactsCommands,
     },
 
     /// Telusur rantai provenance penuh (W3C PROV-O) dari satu obs_id sampai pengumpul data.
@@ -305,6 +421,91 @@ enum Commands {
     /// Introspeksi JSON Schema offline untuk agen AI (todo | ingest | query | trace | quality | diversity | db | doctor | anomalies | sources | search | graph | geo).
     Schema {
         target: String,
+    },
+}
+
+#[derive(Subcommand)]
+enum IndicatorsCommands {
+    /// Cari & telusuri daftar indikator di PostgreSQL (`--q`, `--prefix`, `--area`, `--tier`, `--with-stats`).
+    List {
+        #[arg(long)]
+        q: Option<String>,
+        #[arg(long)]
+        prefix: Option<String>,
+        #[arg(long)]
+        area: Option<String>,
+        #[arg(long)]
+        tier: Option<String>,
+        #[arg(long)]
+        collector: Option<String>,
+        #[arg(long)]
+        unit: Option<String>,
+        /// Sertakan statistik cakupan (`current_rows`, `min_period`, `max_period`, `areas_count`).
+        #[arg(long)]
+        with_stats: bool,
+        #[arg(long, default_value_t = 50)]
+        limit: i64,
+        #[arg(long)]
+        cursor: Option<String>,
+    },
+    /// Inspeksi detail satu indikator: cakupan waktu, wilayah, kunci JSONB `dimensions`/`attributes`, & contoh data.
+    Show {
+        indicator_id: String,
+        /// Sertakan hingga 10 baris contoh observasi aktif terbaru.
+        #[arg(long)]
+        with_sample: bool,
+    },
+}
+
+#[derive(Subcommand)]
+enum DocumentsCommands {
+    /// Daftar dokumen regulasi, publikasi, dan transkrip ter-ingest di PostgreSQL.
+    List {
+        #[arg(long)]
+        q: Option<String>,
+        #[arg(long)]
+        doc_type: Option<String>,
+        #[arg(long)]
+        tier: Option<String>,
+        #[arg(long)]
+        area: Option<String>,
+        #[arg(long)]
+        collector: Option<String>,
+        #[arg(long, default_value_t = 50)]
+        limit: i64,
+        #[arg(long)]
+        cursor: Option<String>,
+    },
+    /// Lihat metadata satu dokumen dan opsional baca potongan teks penuh (`--with-chunks`).
+    Show {
+        doc_id: String,
+        #[arg(long)]
+        with_chunks: bool,
+        #[arg(long, default_value_t = 50)]
+        chunk_limit: i64,
+        #[arg(long)]
+        chunk_cursor: Option<String>,
+    },
+}
+
+#[derive(Subcommand)]
+enum ArtifactsCommands {
+    /// Daftar artefak mentah Bronze terbaru di PostgreSQL.
+    List {
+        #[arg(long)]
+        activity: Option<String>,
+        #[arg(long)]
+        collector: Option<String>,
+        #[arg(long)]
+        format: Option<String>,
+        #[arg(long, default_value_t = 50)]
+        limit: i64,
+        #[arg(long)]
+        cursor: Option<String>,
+    },
+    /// Inspeksi detail satu artefak Bronze berdasarkan `artifact_id`.
+    Show {
+        artifact_id: String,
     },
 }
 
@@ -639,6 +840,35 @@ enum SyncCommands {
         /// Abaikan cache watermark `last_modified` dan tarik ulang resource.
         #[arg(long)]
         force: bool,
+        #[arg(long)]
+        dry_run: bool,
+        #[arg(long)]
+        async_job: bool,
+    },
+    /// Tarik harga harian SP2KP Kemendag (Pasar Sebukit Rama `pasar_id=517`, bebas PII, bitemporal).
+    Sp2kp {
+        #[arg(long, default_value_t = DEFAULT_SP2KP_PASAR_ID)]
+        pasar_id: u32,
+        #[arg(long, default_value_t = 7)]
+        lookback_days: i64,
+        #[arg(long)]
+        dry_run: bool,
+        #[arg(long)]
+        async_job: bool,
+    },
+    /// Tarik indikator makro & kesejahteraan nasional BPS RI (`domain=0000`) untuk `/kualitas-pertumbuhan`.
+    BpsNational {
+        #[arg(long, default_value_t = 2020)]
+        from_year: i32,
+        #[arg(long)]
+        to_year: Option<i32>,
+        #[arg(long)]
+        dry_run: bool,
+        #[arg(long)]
+        async_job: bool,
+    },
+    /// Jalankan sensor rilis ringan Disnakertrans Kalbar (UMK) & BRS BPS (`0000`, `6104`, `6100`).
+    WatchReleases {
         #[arg(long)]
         dry_run: bool,
         #[arg(long)]
@@ -1079,7 +1309,10 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                 SyncCommands::Bps { dry_run, .. }
                 | SyncCommands::Djpk { dry_run, .. }
                 | SyncCommands::Ckan { dry_run, .. }
-                | SyncCommands::CkanKalbar { dry_run, .. } => *dry_run,
+                | SyncCommands::CkanKalbar { dry_run, .. }
+                | SyncCommands::Sp2kp { dry_run, .. }
+                | SyncCommands::BpsNational { dry_run, .. }
+                | SyncCommands::WatchReleases { dry_run, .. } => *dry_run,
             };
             let current_year = chrono::Utc::now().year();
 
@@ -1146,6 +1379,37 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                             if force { "force" } else { "inc" },
                             query.unwrap_or_default()
                         ),
+                        "dry_run": dry_run,
+                        "async_mode": async_job,
+                    }),
+                    SyncCommands::Sp2kp {
+                        pasar_id,
+                        lookback_days,
+                        dry_run,
+                        async_job,
+                    } => json!({
+                        "kind": "sp2kp_sync",
+                        "source": format!("{pasar_id}:{lookback_days}"),
+                        "dry_run": dry_run,
+                        "async_mode": async_job,
+                    }),
+                    SyncCommands::BpsNational {
+                        from_year,
+                        to_year,
+                        dry_run,
+                        async_job,
+                    } => json!({
+                        "kind": "bps_national_sync",
+                        "source": format!("{from_year}:{}", to_year.unwrap_or(current_year)),
+                        "dry_run": dry_run,
+                        "async_mode": async_job,
+                    }),
+                    SyncCommands::WatchReleases {
+                        dry_run,
+                        async_job,
+                    } => json!({
+                        "kind": "release_watch",
+                        "source": "all",
                         "dry_run": dry_run,
                         "async_mode": async_job,
                     }),
@@ -1263,6 +1527,32 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                     )
                     .await?
                 }
+                SyncCommands::Sp2kp {
+                    pasar_id,
+                    lookback_days,
+                    dry_run,
+                    ..
+                } => sync_sp2kp_live(store.as_ref(), pasar_id, lookback_days, dry_run).await?,
+                SyncCommands::BpsNational {
+                    from_year,
+                    to_year,
+                    dry_run,
+                    ..
+                } => {
+                    let api_key = std::env::var("BPS_WEBAPI_KEY").unwrap_or_default();
+                    sync_bps_national_live(
+                        store.as_ref(),
+                        &repo_root,
+                        &api_key,
+                        from_year,
+                        to_year.unwrap_or(current_year),
+                        dry_run,
+                    )
+                    .await?
+                }
+                SyncCommands::WatchReleases { dry_run, .. } => {
+                    watch_external_releases(store.as_ref(), dry_run).await?
+                }
             };
             emit_output(&report, json_mode, print_ingest_human)?;
         }
@@ -1314,18 +1604,31 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
 
         Commands::Query {
             indicator,
+            prefix,
+            q,
             area,
             tier,
             period,
+            period_from,
+            period_to,
             collector,
+            activity,
+            run_id,
+            status,
             dims,
             dim_json,
+            attrs,
+            attr_json,
             facets,
             facet_json,
             as_of,
             include_history,
             exclude_flagged,
             flag,
+            cursor,
+            all_pages,
+            max_pages,
+            format,
             limit,
             no_context,
             no_quality,
@@ -1335,32 +1638,283 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                 None => None,
             };
             let dimension_filter = build_dimension_filter(&dims, dim_json.as_deref())?;
+            let attribute_filter = build_dimension_filter(&attrs, attr_json.as_deref())?;
             let facet_filter = build_dimension_filter(&facets, facet_json.as_deref())?;
             let filter = QueryFilter {
                 indicator_id: indicator,
+                indicator_prefix: prefix,
+                search_q: q,
                 ref_area_code: area,
                 ref_area_tier: parsed_tier,
                 time_period: period,
+                period_from,
+                period_to,
                 collector_entity_id: collector,
+                activity_id: activity,
+                run_id,
+                obs_status: status,
                 dimension_filter,
+                attribute_filter,
                 facet_filter,
                 as_of,
                 include_history,
                 exclude_flagged,
                 quality_flag: flag,
+                cursor,
                 limit,
                 with_context: !no_context,
                 with_quality: !no_quality,
             };
+            let res = data_cmds::run_query_with_pagination(
+                remote.as_ref(),
+                &eff.raw_database_url,
+                filter,
+                all_pages,
+                max_pages,
+            )
+            .await?;
+            data_cmds::emit_query_format(&res, &format, json_mode)?;
+        }
+
+        Commands::Indicators { action } => match action {
+            IndicatorsCommands::List {
+                q,
+                prefix,
+                area,
+                tier,
+                collector,
+                unit,
+                with_stats,
+                limit,
+                cursor,
+            } => {
+                let parsed_tier = match tier {
+                    Some(t) => Some(GovernanceTier::parse(&t)?),
+                    None => None,
+                };
+                let filter = IndicatorListFilter {
+                    q,
+                    prefix,
+                    area,
+                    tier: parsed_tier,
+                    collector,
+                    unit,
+                    include_stats: with_stats,
+                    limit,
+                    cursor,
+                };
+                let res = match &remote {
+                    Some(client) => client.list_indicators(&filter).await?,
+                    None => {
+                        let store = CentralStore::connect(&eff.raw_database_url).await?;
+                        store.list_indicators(&filter).await?
+                    }
+                };
+                emit_output(&res, json_mode, data_cmds::print_indicators_human)?;
+            }
+            IndicatorsCommands::Show {
+                indicator_id,
+                with_sample,
+            } => {
+                let res = match &remote {
+                    Some(client) => client.show_indicator(&indicator_id, with_sample).await?,
+                    None => {
+                        let store = CentralStore::connect(&eff.raw_database_url).await?;
+                        store.get_indicator_detail(&indicator_id, with_sample).await?
+                    }
+                };
+                emit_output(&res, json_mode, data_cmds::print_indicator_detail_human)?;
+            }
+        },
+
+        Commands::Documents { action } => match action {
+            DocumentsCommands::List {
+                q,
+                doc_type,
+                tier,
+                area,
+                collector,
+                limit,
+                cursor,
+            } => {
+                let parsed_tier = match tier {
+                    Some(t) => Some(GovernanceTier::parse(&t)?),
+                    None => None,
+                };
+                let filter = DocumentListFilter {
+                    q,
+                    doc_type,
+                    tier: parsed_tier,
+                    area,
+                    collector,
+                    limit,
+                    cursor,
+                };
+                let res = match &remote {
+                    Some(client) => client.list_documents(&filter).await?,
+                    None => {
+                        let store = CentralStore::connect(&eff.raw_database_url).await?;
+                        store.list_documents(&filter).await?
+                    }
+                };
+                emit_output(&res, json_mode, data_cmds::print_documents_human)?;
+            }
+            DocumentsCommands::Show {
+                doc_id,
+                with_chunks,
+                chunk_limit,
+                chunk_cursor,
+            } => {
+                let res = match &remote {
+                    Some(client) => {
+                        client
+                            .show_document(&doc_id, with_chunks, chunk_limit, chunk_cursor.as_deref())
+                            .await?
+                    }
+                    None => {
+                        let store = CentralStore::connect(&eff.raw_database_url).await?;
+                        store
+                            .get_document_detail(&doc_id, with_chunks, chunk_limit, chunk_cursor.as_deref())
+                            .await?
+                    }
+                };
+                emit_output(&res, json_mode, data_cmds::print_document_detail_human)?;
+            }
+        },
+
+        Commands::Codelists {
+            codelist,
+            q,
+            limit,
+            cursor,
+        } => {
             let res = match &remote {
-                Some(client) => client.query_observations(&filter).await?,
+                Some(client) => {
+                    client
+                        .list_codelists(codelist.as_deref(), q.as_deref(), limit, cursor.as_deref())
+                        .await?
+                }
                 None => {
                     let store = CentralStore::connect(&eff.raw_database_url).await?;
-                    store.query_observations(&filter).await?
+                    store
+                        .list_codelists(codelist.as_deref(), q.as_deref(), limit, cursor.as_deref())
+                        .await?
                 }
             };
-            emit_output(&res, json_mode, print_query_human)?;
+            emit_output(&res, json_mode, data_cmds::print_codelists_human)?;
         }
+
+        Commands::Activities {
+            tier,
+            collector,
+            q,
+            limit,
+            cursor,
+        } => {
+            let parsed_tier = match tier {
+                Some(t) => Some(GovernanceTier::parse(&t)?),
+                None => None,
+            };
+            let res = match &remote {
+                Some(client) => {
+                    client
+                        .list_activities(parsed_tier, collector.as_deref(), q.as_deref(), limit, cursor.as_deref())
+                        .await?
+                }
+                None => {
+                    let store = CentralStore::connect(&eff.raw_database_url).await?;
+                    store
+                        .list_activities(parsed_tier, collector.as_deref(), q.as_deref(), limit, cursor.as_deref())
+                        .await?
+                }
+            };
+            emit_output(&res, json_mode, data_cmds::print_activities_human)?;
+        }
+
+        Commands::Actors {
+            tier,
+            role,
+            q,
+            limit,
+            cursor,
+        } => {
+            let parsed_tier = match tier {
+                Some(t) => Some(GovernanceTier::parse(&t)?),
+                None => None,
+            };
+            let res = match &remote {
+                Some(client) => {
+                    client
+                        .list_actors(parsed_tier, role.as_deref(), q.as_deref(), limit, cursor.as_deref())
+                        .await?
+                }
+                None => {
+                    let store = CentralStore::connect(&eff.raw_database_url).await?;
+                    store
+                        .list_actors(parsed_tier, role.as_deref(), q.as_deref(), limit, cursor.as_deref())
+                        .await?
+                }
+            };
+            emit_output(&res, json_mode, data_cmds::print_actors_human)?;
+        }
+
+        Commands::Runs {
+            status,
+            collector,
+            activity,
+            limit,
+            cursor,
+        } => {
+            let res = match &remote {
+                Some(client) => {
+                    client
+                        .list_runs(status.as_deref(), collector.as_deref(), activity.as_deref(), limit, cursor.as_deref())
+                        .await?
+                }
+                None => {
+                    let store = CentralStore::connect(&eff.raw_database_url).await?;
+                    store
+                        .list_runs(status.as_deref(), collector.as_deref(), activity.as_deref(), limit, cursor.as_deref())
+                        .await?
+                }
+            };
+            emit_output(&res, json_mode, data_cmds::print_runs_human)?;
+        }
+
+        Commands::Artifacts { action } => match action {
+            ArtifactsCommands::List {
+                activity,
+                collector,
+                format,
+                limit,
+                cursor,
+            } => {
+                let res = match &remote {
+                    Some(client) => {
+                        client
+                            .list_artifacts(activity.as_deref(), collector.as_deref(), format.as_deref(), limit, cursor.as_deref())
+                            .await?
+                    }
+                    None => {
+                        let store = CentralStore::connect(&eff.raw_database_url).await?;
+                        store
+                            .list_artifacts(activity.as_deref(), collector.as_deref(), format.as_deref(), limit, cursor.as_deref())
+                            .await?
+                    }
+                };
+                emit_output(&res, json_mode, data_cmds::print_artifacts_human)?;
+            }
+            ArtifactsCommands::Show { artifact_id } => {
+                let res = match &remote {
+                    Some(client) => client.show_artifact(&artifact_id).await?,
+                    None => {
+                        let store = CentralStore::connect(&eff.raw_database_url).await?;
+                        store.get_artifact_detail(&artifact_id).await?
+                    }
+                };
+                emit_output(&res, json_mode, data_cmds::print_artifact_detail_human)?;
+            }
+        },
 
         Commands::Trace { obs_id } => {
             let trace = match &remote {
@@ -1744,9 +2298,19 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                 "search" => serde_json::to_value(schema_for!(SearchResult))?,
                 "graph" => serde_json::to_value(schema_for!(GraphQueryResult))?,
                 "geo" => serde_json::to_value(schema_for!(GeoUnitRecord))?,
+                "indicators" => serde_json::to_value(schema_for!(IndicatorListResponse))?,
+                "indicator-detail" => serde_json::to_value(schema_for!(IndicatorDetailResponse))?,
+                "documents" => serde_json::to_value(schema_for!(DocumentListResponse))?,
+                "document-detail" => serde_json::to_value(schema_for!(DocumentDetailResponse))?,
+                "codelists" => serde_json::to_value(schema_for!(CodelistListResponse))?,
+                "activities" => serde_json::to_value(schema_for!(ActivityListResponse))?,
+                "actors" => serde_json::to_value(schema_for!(ActorListResponse))?,
+                "runs" => serde_json::to_value(schema_for!(IngestionRunListResponse))?,
+                "artifacts" => serde_json::to_value(schema_for!(ArtifactListResponse))?,
+                "artifact-detail" => serde_json::to_value(schema_for!(RawArtifactRecord))?,
                 other => {
                     return Err(SinError::Validation(format!(
-                        "schema `{other}` tidak dikenal (pilih: todo, ingest, query, trace, quality, diversity, doctor, doctor-fix, db, sources, search, graph, geo)"
+                        "schema `{other}` tidak dikenal (pilih: todo, ingest, query, trace, quality, diversity, doctor, doctor-fix, db, sources, search, graph, geo, indicators, indicator-detail, documents, document-detail, codelists, activities, actors, runs, artifacts, artifact-detail)"
                     )));
                 }
             };
@@ -2054,28 +2618,6 @@ fn split_typed_node(raw: &str, flag: &str) -> SinResult<(String, String)> {
         )));
     }
     Ok((t.to_string(), id.to_string()))
-}
-
-fn print_query_human(r: &QueryResult) {
-    println!(
-        "Observasi: {} | Konteks pakar: {} | Cek validasi: {}",
-        r.count,
-        r.expert_contexts.len(),
-        r.validation_checks.len()
-    );
-    for obs in r.observations.iter().take(15) {
-        println!(
-            "- {} | {} [{}] {} = {:?} {} (pengumpul: {} | sumber: {})",
-            obs.obs_id,
-            obs.indicator_id,
-            obs.ref_area_code,
-            obs.time_period,
-            obs.obs_value,
-            obs.unit,
-            obs.collector_entity_id,
-            obs.source_uri
-        );
-    }
 }
 
 fn print_trace_human(t: &ProvenanceTrace) {

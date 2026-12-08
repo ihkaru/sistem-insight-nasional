@@ -11,7 +11,8 @@ use sin_core::{
     query_timeline, query_todos,
 };
 
-use crate::http::middleware::SinAuthConfig;
+use crate::http::handlers::data_api::build_next_page_url;
+use crate::http::middleware::{SinAuthConfig, run_idempotent};
 use crate::jobs::{IngestKind, IngestSourceJob};
 use crate::services::SinRuntime;
 
@@ -73,11 +74,19 @@ pub struct TimelineQueryParams {
 #[laravel::query]
 pub struct ObservationQueryParams {
     pub indicator: Option<String>,
+    pub prefix: Option<String>,
+    pub q: Option<String>,
     pub area: Option<String>,
     pub tier: Option<String>,
     pub period: Option<String>,
+    pub period_from: Option<String>,
+    pub period_to: Option<String>,
     pub collector: Option<String>,
+    pub activity: Option<String>,
+    pub run_id: Option<String>,
+    pub status: Option<String>,
     pub dim_json: Option<String>,
+    pub attr_json: Option<String>,
     pub facet_json: Option<String>,
     pub as_of: Option<String>,
     #[default]
@@ -85,6 +94,7 @@ pub struct ObservationQueryParams {
     #[default]
     pub exclude_flagged: bool,
     pub flag: Option<String>,
+    pub cursor: Option<String>,
     #[default = 100]
     pub limit: i64,
     #[default = true]
@@ -191,8 +201,13 @@ pub async fn health(
             "fulltext-tsvector",
             "entity-graph",
             "w3c-prov-o",
-            "agent-ready-doctor"
+            "agent-ready-doctor",
+            "universal-keyset-pagination",
+            "tiered-rate-limiting",
+            "idempotency-key",
+            "openapi-3.1"
         ],
+        "openapi_url": "/api/v1/openapi.json",
         "auth_required": auth.is_enabled(),
         "privacy_zone": "zona-2-agregat-tanpa-bnba",
     }))
@@ -310,6 +325,7 @@ pub async fn timeline(
 pub async fn observations(
     runtime: Inject<SinRuntime>,
     Query(params): Query<ObservationQueryParams>,
+    request: Request,
 ) -> ApiResponse {
     let tier = match params.tier.as_deref() {
         Some(raw) if !raw.trim().is_empty() => match GovernanceTier::parse(raw) {
@@ -336,6 +352,23 @@ pub async fn observations(
         _ => None,
     };
 
+    let attribute_filter = match params.attr_json.as_deref() {
+        Some(raw) if !raw.trim().is_empty() => match serde_json::from_str::<Value>(raw) {
+            Ok(v) if v.is_object() => Some(v),
+            Ok(_) => {
+                return sin_error_response(SinError::Validation(
+                    "parameter `attr_json` harus berupa objek JSON".into(),
+                ));
+            }
+            Err(e) => {
+                return sin_error_response(SinError::Validation(format!(
+                    "parameter `attr_json` bukan JSON valid: {e}"
+                )));
+            }
+        },
+        _ => None,
+    };
+
     let facet_filter = match params.facet_json.as_deref() {
         Some(raw) if !raw.trim().is_empty() => match serde_json::from_str::<Value>(raw) {
             Ok(v) if v.is_object() => Some(v),
@@ -355,16 +388,25 @@ pub async fn observations(
 
     let filter = QueryFilter {
         indicator_id: params.indicator,
+        indicator_prefix: params.prefix,
+        search_q: params.q,
         ref_area_code: params.area,
         ref_area_tier: tier,
         time_period: params.period,
+        period_from: params.period_from,
+        period_to: params.period_to,
         collector_entity_id: params.collector,
+        activity_id: params.activity,
+        run_id: params.run_id,
+        obs_status: params.status,
         dimension_filter,
+        attribute_filter,
         facet_filter,
         as_of: params.as_of,
         include_history: params.include_history,
         exclude_flagged: params.exclude_flagged,
         quality_flag: params.flag,
+        cursor: params.cursor,
         limit: params.limit.clamp(1, 500),
         with_context: params.with_context,
         with_quality: params.with_quality,
@@ -375,7 +417,12 @@ pub async fn observations(
         Err(err) => return sin_error_response(err),
     };
     match store.query_observations(&filter).await {
-        Ok(result) => (StatusCode::OK, Json(json!(result))),
+        Ok(mut result) => {
+            if let Some(ref cur) = result.next_cursor {
+                result.next_page = Some(build_next_page_url(&request, cur));
+            }
+            (StatusCode::OK, Json(json!(result)))
+        }
         Err(err) => sin_error_response(err),
     }
 }
@@ -410,82 +457,85 @@ pub async fn quality(
     }
 }
 
-/// POST /api/v1/ingest/dispatch
-pub async fn dispatch_ingest(runtime: Inject<SinRuntime>, request: Request) -> ApiResponse {
-    let raw = match request.content() {
-        Some(text) => text,
-        None => {
-            return sin_error_response(SinError::Validation(
-                "body JSON wajib dikirim untuk /api/v1/ingest/dispatch".into(),
-            ));
-        }
-    };
-    let payload: DispatchIngestPayload = match serde_json::from_slice(raw) {
-        Ok(val) => val,
-        Err(e) => {
-            return sin_error_response(SinError::Validation(format!(
-                "payload JSON tidak valid: {e}"
-            )));
-        }
-    };
+/// POST /api/v1/ingest/dispatch (supports optional `Idempotency-Key` header)
+pub async fn dispatch_ingest(runtime: Inject<SinRuntime>, request: Request) -> laravel::http::Response {
+    run_idempotent(&request, "ingest_dispatch", || async {
+        let raw = match request.content() {
+            Some(text) => text,
+            None => {
+                return sin_error_response(SinError::Validation(
+                    "body JSON wajib dikirim untuk /api/v1/ingest/dispatch".into(),
+                ));
+            }
+        };
+        let payload: DispatchIngestPayload = match serde_json::from_slice(raw) {
+            Ok(val) => val,
+            Err(e) => {
+                return sin_error_response(SinError::Validation(format!(
+                    "payload JSON tidak valid: {e}"
+                )));
+            }
+        };
 
-    let tier = match payload.tier.as_deref() {
-        Some(raw_tier) if !raw_tier.trim().is_empty() => match GovernanceTier::parse(raw_tier) {
-            Ok(t) => t,
-            Err(e) => return sin_error_response(e),
-        },
-        _ => GovernanceTier::Kabkot,
-    };
+        let tier = match payload.tier.as_deref() {
+            Some(raw_tier) if !raw_tier.trim().is_empty() => match GovernanceTier::parse(raw_tier) {
+                Ok(t) => t,
+                Err(e) => return sin_error_response(e),
+            },
+            _ => GovernanceTier::Kabkot,
+        };
 
-    let base = IngestSourceJob::snapshot();
-    let job = IngestSourceJob {
-        kind: payload.kind,
-        source: payload.source,
-        format: payload.format,
-        activity_id: payload.activity_id.unwrap_or(base.activity_id),
-        activity_name: payload.activity_name.unwrap_or(base.activity_name),
-        collector_entity_id: payload
-            .collector_entity_id
-            .unwrap_or(base.collector_entity_id),
-        tier,
-        ref_area_code: payload.ref_area_code.unwrap_or(base.ref_area_code),
-        indicator_id: payload.indicator_id.unwrap_or(base.indicator_id),
-        indicator_name: payload.indicator_name.unwrap_or(base.indicator_name),
-        unit: payload.unit.unwrap_or(base.unit),
-        executor_mode: payload.executor_mode.unwrap_or_else(|| "api_hybrid".into()),
-        dry_run: payload.dry_run,
-    };
+        let base = IngestSourceJob::snapshot();
+        let job = IngestSourceJob {
+            kind: payload.kind,
+            source: payload.source,
+            format: payload.format,
+            activity_id: payload.activity_id.unwrap_or(base.activity_id),
+            activity_name: payload.activity_name.unwrap_or(base.activity_name),
+            collector_entity_id: payload
+                .collector_entity_id
+                .unwrap_or(base.collector_entity_id),
+            tier,
+            ref_area_code: payload.ref_area_code.unwrap_or(base.ref_area_code),
+            indicator_id: payload.indicator_id.unwrap_or(base.indicator_id),
+            indicator_name: payload.indicator_name.unwrap_or(base.indicator_name),
+            unit: payload.unit.unwrap_or(base.unit),
+            executor_mode: payload.executor_mode.unwrap_or_else(|| "api_hybrid".into()),
+            dry_run: payload.dry_run,
+        };
 
-    if payload.async_mode {
-        match job.dispatch().await {
-            Ok(job_id) => (
-                StatusCode::ACCEPTED,
-                Json(json!({
-                    "queued": true,
-                    "queue": "ingest",
-                    "job_id": job_id.to_string(),
-                })),
-            ),
-            Err(err) => (
-                StatusCode::INTERNAL_SERVER_ERROR,
-                Json(json!({
-                    "error": true,
-                    "message": format!("gagal mendorong job ke antrean: {err}"),
-                })),
-            ),
+        if payload.async_mode {
+            match job.dispatch().await {
+                Ok(job_id) => (
+                    StatusCode::ACCEPTED,
+                    Json(json!({
+                        "queued": true,
+                        "queue": "ingest",
+                        "job_id": job_id.to_string(),
+                    })),
+                ),
+                Err(err) => (
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    Json(json!({
+                        "error": true,
+                        "message": format!("gagal mendorong job ke antrean: {err}"),
+                    })),
+                ),
+            }
+        } else {
+            match job.execute(&runtime).await {
+                Ok(report) => (StatusCode::OK, Json(json!(report))),
+                Err(err) => (
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    Json(json!({
+                        "error": true,
+                        "message": err.to_string(),
+                    })),
+                ),
+            }
         }
-    } else {
-        match job.execute(&runtime).await {
-            Ok(report) => (StatusCode::OK, Json(json!(report))),
-            Err(err) => (
-                StatusCode::INTERNAL_SERVER_ERROR,
-                Json(json!({
-                    "error": true,
-                    "message": err.to_string(),
-                })),
-            ),
-        }
-    }
+    })
+    .await
 }
 
 /// GET /api/v1/deck/reactions
@@ -506,33 +556,39 @@ pub async fn list_deck_reactions(runtime: Inject<SinRuntime>) -> ApiResponse {
     }
 }
 
-/// POST /api/v1/deck/reactions
-pub async fn store_deck_reaction(runtime: Inject<SinRuntime>, request: Request) -> ApiResponse {
-    let raw = match request.content() {
-        Some(text) => text,
-        None => {
-            return sin_error_response(SinError::Validation(
-                "body JSON wajib dikirim untuk /api/v1/deck/reactions".into(),
-            ));
-        }
-    };
-    let input: DeckReactionInput = match serde_json::from_slice(raw) {
-        Ok(val) => val,
-        Err(e) => {
-            return sin_error_response(SinError::Validation(format!(
-                "payload reaksi deck tidak valid: {e}"
-            )));
-        }
-    };
+/// POST /api/v1/deck/reactions (supports optional `Idempotency-Key` header)
+pub async fn store_deck_reaction(
+    runtime: Inject<SinRuntime>,
+    request: Request,
+) -> laravel::http::Response {
+    run_idempotent(&request, "deck_reactions", || async {
+        let raw = match request.content() {
+            Some(text) => text,
+            None => {
+                return sin_error_response(SinError::Validation(
+                    "body JSON wajib dikirim untuk /api/v1/deck/reactions".into(),
+                ));
+            }
+        };
+        let input: DeckReactionInput = match serde_json::from_slice(raw) {
+            Ok(val) => val,
+            Err(e) => {
+                return sin_error_response(SinError::Validation(format!(
+                    "payload reaksi deck tidak valid: {e}"
+                )));
+            }
+        };
 
-    let store = match runtime.store().await {
-        Ok(s) => s,
-        Err(err) => return sin_error_response(err),
-    };
-    match store.record_deck_reaction(&input).await {
-        Ok(saved) => (StatusCode::CREATED, Json(json!(saved))),
-        Err(err) => sin_error_response(err),
-    }
+        let store = match runtime.store().await {
+            Ok(s) => s,
+            Err(err) => return sin_error_response(err),
+        };
+        match store.record_deck_reaction(&input).await {
+            Ok(saved) => (StatusCode::CREATED, Json(json!(saved))),
+            Err(err) => sin_error_response(err),
+        }
+    })
+    .await
 }
 
 /// GET /api/v1/search?q=...
@@ -584,32 +640,38 @@ pub async fn graph_query(
     }
 }
 
-/// POST /api/v1/graph/links
-pub async fn graph_link_store(runtime: Inject<SinRuntime>, request: Request) -> ApiResponse {
-    let raw = match request.content() {
-        Some(text) => text,
-        None => {
-            return sin_error_response(SinError::Validation(
-                "body JSON wajib dikirim untuk /api/v1/graph/links".into(),
-            ));
+/// POST /api/v1/graph/links (supports optional `Idempotency-Key` header)
+pub async fn graph_link_store(
+    runtime: Inject<SinRuntime>,
+    request: Request,
+) -> laravel::http::Response {
+    run_idempotent(&request, "graph_links", || async {
+        let raw = match request.content() {
+            Some(text) => text,
+            None => {
+                return sin_error_response(SinError::Validation(
+                    "body JSON wajib dikirim untuk /api/v1/graph/links".into(),
+                ));
+            }
+        };
+        let input: EntityLinkInput = match serde_json::from_slice(raw) {
+            Ok(val) => val,
+            Err(e) => {
+                return sin_error_response(SinError::Validation(format!(
+                    "payload entity link tidak valid: {e}"
+                )));
+            }
+        };
+        let store = match runtime.store().await {
+            Ok(s) => s,
+            Err(err) => return sin_error_response(err),
+        };
+        match store.upsert_entity_link(&input).await {
+            Ok(saved) => (StatusCode::CREATED, Json(json!(saved))),
+            Err(err) => sin_error_response(err),
         }
-    };
-    let input: EntityLinkInput = match serde_json::from_slice(raw) {
-        Ok(val) => val,
-        Err(e) => {
-            return sin_error_response(SinError::Validation(format!(
-                "payload entity link tidak valid: {e}"
-            )));
-        }
-    };
-    let store = match runtime.store().await {
-        Ok(s) => s,
-        Err(err) => return sin_error_response(err),
-    };
-    match store.upsert_entity_link(&input).await {
-        Ok(saved) => (StatusCode::CREATED, Json(json!(saved))),
-        Err(err) => sin_error_response(err),
-    }
+    })
+    .await
 }
 
 /// GET /api/v1/geo?parent=...&tier=...

@@ -2,12 +2,15 @@ use reqwest::{Client, RequestBuilder, StatusCode};
 use serde::de::DeserializeOwned;
 use serde_json::{Value, json};
 use sin_core::{
-    AnomalyTriageReport, CalendarQuery, CalendarReport, DbHealthReport, DbSanityReport,
+    ActivityListResponse, ActorListResponse, AnomalyTriageReport, ArtifactListResponse,
+    CalendarQuery, CalendarReport, CodelistListResponse, DbHealthReport, DbSanityReport,
     DbTablesPreviewReport, DiversityFocus, DiversityReport, DoctorFixReport, DoctorReport,
-    EntityLinkInput, EntityLinkRecord, GeoUnitRecord, GovernanceTier, GraphQueryResult,
-    InsightFeedbackFilter, InsightFeedbackInput, InsightFeedbackListResponse,
-    InsightFeedbackRecord, InsightFeedbackResolveInput, ProvenanceTrace, QualityReport,
-    QueryFilter, QueryResult, SearchResult, SinError, SinResult, SourcesCheckReport,
+    DocumentDetailResponse, DocumentListFilter, DocumentListResponse, EntityLinkInput,
+    EntityLinkRecord, GeoUnitRecord, GovernanceTier, GraphQueryResult, IndicatorDetailResponse,
+    IndicatorListFilter, IndicatorListResponse, IngestionRunListResponse, InsightFeedbackFilter,
+    InsightFeedbackInput, InsightFeedbackListResponse, InsightFeedbackRecord,
+    InsightFeedbackResolveInput, ProvenanceTrace, QualityReport, QueryFilter, QueryResult,
+    RawArtifactRecord, SearchResult, SinError, SinResult, SourcesCheckReport,
     SourcesCompletenessReport, SourcesFreshnessReport, TimelineQuery, TimelineReport, TodoQuery,
     TodoReport,
 };
@@ -23,6 +26,7 @@ pub struct RemoteClient {
 impl RemoteClient {
     pub fn new(base_url: &str, api_key: Option<&str>) -> SinResult<Self> {
         let http = Client::builder()
+            .user_agent("sin-cli/1.1")
             .timeout(std::time::Duration::from_secs(180))
             .build()
             .map_err(|e| SinError::Http(format!("gagal inisialisasi HTTP client: {e}")))?;
@@ -170,6 +174,12 @@ impl RemoteClient {
         if let Some(v) = &filter.indicator_id {
             params.push(("indicator", v.clone()));
         }
+        if let Some(v) = &filter.indicator_prefix {
+            params.push(("prefix", v.clone()));
+        }
+        if let Some(v) = &filter.search_q {
+            params.push(("q", v.clone()));
+        }
         if let Some(v) = &filter.ref_area_code {
             params.push(("area", v.clone()));
         }
@@ -179,11 +189,29 @@ impl RemoteClient {
         if let Some(v) = &filter.time_period {
             params.push(("period", v.clone()));
         }
+        if let Some(v) = &filter.period_from {
+            params.push(("period_from", v.clone()));
+        }
+        if let Some(v) = &filter.period_to {
+            params.push(("period_to", v.clone()));
+        }
         if let Some(v) = &filter.collector_entity_id {
             params.push(("collector", v.clone()));
         }
+        if let Some(v) = &filter.activity_id {
+            params.push(("activity", v.clone()));
+        }
+        if let Some(v) = &filter.run_id {
+            params.push(("run_id", v.clone()));
+        }
+        if let Some(v) = &filter.obs_status {
+            params.push(("status", v.clone()));
+        }
         if let Some(v) = &filter.dimension_filter {
             params.push(("dim_json", serde_json::to_string(v)?));
+        }
+        if let Some(v) = &filter.attribute_filter {
+            params.push(("attr_json", serde_json::to_string(v)?));
         }
         if let Some(v) = &filter.facet_filter {
             params.push(("facet_json", serde_json::to_string(v)?));
@@ -200,7 +228,227 @@ impl RemoteClient {
         if let Some(v) = &filter.quality_flag {
             params.push(("flag", v.clone()));
         }
+        if let Some(v) = &filter.cursor {
+            params.push(("cursor", v.clone()));
+        }
         self.send_json(self.http.get(&url).query(&params)).await
+    }
+
+    pub async fn list_indicators(
+        &self,
+        filter: &IndicatorListFilter,
+    ) -> SinResult<IndicatorListResponse> {
+        let url = format!("{}/api/v1/indicators", self.base_url);
+        let mut params: Vec<(&str, String)> = vec![("limit", filter.limit.to_string())];
+        if let Some(v) = &filter.q {
+            params.push(("q", v.clone()));
+        }
+        if let Some(v) = &filter.prefix {
+            params.push(("prefix", v.clone()));
+        }
+        if let Some(v) = &filter.area {
+            params.push(("area", v.clone()));
+        }
+        if let Some(t) = filter.tier {
+            params.push(("tier", t.as_str().to_string()));
+        }
+        if let Some(v) = &filter.collector {
+            params.push(("collector", v.clone()));
+        }
+        if let Some(v) = &filter.unit {
+            params.push(("unit", v.clone()));
+        }
+        if filter.include_stats {
+            params.push(("include", "stats".to_string()));
+        }
+        if let Some(v) = &filter.cursor {
+            params.push(("cursor", v.clone()));
+        }
+        self.send_json(self.http.get(&url).query(&params)).await
+    }
+
+    pub async fn show_indicator(
+        &self,
+        indicator_id: &str,
+        include_sample: bool,
+    ) -> SinResult<IndicatorDetailResponse> {
+        let url = format!("{}/api/v1/indicators/{indicator_id}", self.base_url);
+        let mut req = self.http.get(&url);
+        if include_sample {
+            req = req.query(&[("include", "sample")]);
+        }
+        self.send_json(req).await
+    }
+
+    pub async fn list_documents(
+        &self,
+        filter: &DocumentListFilter,
+    ) -> SinResult<DocumentListResponse> {
+        let url = format!("{}/api/v1/documents", self.base_url);
+        let mut params: Vec<(&str, String)> = vec![("limit", filter.limit.to_string())];
+        if let Some(v) = &filter.q {
+            params.push(("q", v.clone()));
+        }
+        if let Some(v) = &filter.doc_type {
+            params.push(("doc_type", v.clone()));
+        }
+        if let Some(t) = filter.tier {
+            params.push(("tier", t.as_str().to_string()));
+        }
+        if let Some(v) = &filter.area {
+            params.push(("area", v.clone()));
+        }
+        if let Some(v) = &filter.collector {
+            params.push(("collector", v.clone()));
+        }
+        if let Some(v) = &filter.cursor {
+            params.push(("cursor", v.clone()));
+        }
+        self.send_json(self.http.get(&url).query(&params)).await
+    }
+
+    pub async fn show_document(
+        &self,
+        doc_id: &str,
+        include_chunks: bool,
+        chunk_limit: i64,
+        chunk_cursor: Option<&str>,
+    ) -> SinResult<DocumentDetailResponse> {
+        let url = format!("{}/api/v1/documents/{doc_id}", self.base_url);
+        let mut params: Vec<(&str, String)> = vec![("chunk_limit", chunk_limit.to_string())];
+        if include_chunks {
+            params.push(("include", "chunks".to_string()));
+        }
+        if let Some(c) = chunk_cursor {
+            params.push(("chunk_cursor", c.to_string()));
+        }
+        self.send_json(self.http.get(&url).query(&params)).await
+    }
+
+    pub async fn list_codelists(
+        &self,
+        codelist: Option<&str>,
+        q: Option<&str>,
+        limit: i64,
+        cursor: Option<&str>,
+    ) -> SinResult<CodelistListResponse> {
+        let url = format!("{}/api/v1/codelists", self.base_url);
+        let mut params = vec![("limit", limit.to_string())];
+        if let Some(v) = codelist {
+            params.push(("codelist", v.to_string()));
+        }
+        if let Some(v) = q {
+            params.push(("q", v.to_string()));
+        }
+        if let Some(v) = cursor {
+            params.push(("cursor", v.to_string()));
+        }
+        self.send_json(self.http.get(&url).query(&params)).await
+    }
+
+    pub async fn list_activities(
+        &self,
+        tier: Option<GovernanceTier>,
+        collector: Option<&str>,
+        q: Option<&str>,
+        limit: i64,
+        cursor: Option<&str>,
+    ) -> SinResult<ActivityListResponse> {
+        let url = format!("{}/api/v1/activities", self.base_url);
+        let mut params = vec![("limit", limit.to_string())];
+        if let Some(t) = tier {
+            params.push(("tier", t.as_str().to_string()));
+        }
+        if let Some(v) = collector {
+            params.push(("collector", v.to_string()));
+        }
+        if let Some(v) = q {
+            params.push(("q", v.to_string()));
+        }
+        if let Some(v) = cursor {
+            params.push(("cursor", v.to_string()));
+        }
+        self.send_json(self.http.get(&url).query(&params)).await
+    }
+
+    pub async fn list_actors(
+        &self,
+        tier: Option<GovernanceTier>,
+        role: Option<&str>,
+        q: Option<&str>,
+        limit: i64,
+        cursor: Option<&str>,
+    ) -> SinResult<ActorListResponse> {
+        let url = format!("{}/api/v1/actors", self.base_url);
+        let mut params = vec![("limit", limit.to_string())];
+        if let Some(t) = tier {
+            params.push(("tier", t.as_str().to_string()));
+        }
+        if let Some(v) = role {
+            params.push(("role", v.to_string()));
+        }
+        if let Some(v) = q {
+            params.push(("q", v.to_string()));
+        }
+        if let Some(v) = cursor {
+            params.push(("cursor", v.to_string()));
+        }
+        self.send_json(self.http.get(&url).query(&params)).await
+    }
+
+    pub async fn list_runs(
+        &self,
+        status: Option<&str>,
+        collector: Option<&str>,
+        activity: Option<&str>,
+        limit: i64,
+        cursor: Option<&str>,
+    ) -> SinResult<IngestionRunListResponse> {
+        let url = format!("{}/api/v1/runs", self.base_url);
+        let mut params = vec![("limit", limit.to_string())];
+        if let Some(v) = status {
+            params.push(("status", v.to_string()));
+        }
+        if let Some(v) = collector {
+            params.push(("collector", v.to_string()));
+        }
+        if let Some(v) = activity {
+            params.push(("activity", v.to_string()));
+        }
+        if let Some(v) = cursor {
+            params.push(("cursor", v.to_string()));
+        }
+        self.send_json(self.http.get(&url).query(&params)).await
+    }
+
+    pub async fn list_artifacts(
+        &self,
+        activity: Option<&str>,
+        collector: Option<&str>,
+        format: Option<&str>,
+        limit: i64,
+        cursor: Option<&str>,
+    ) -> SinResult<ArtifactListResponse> {
+        let url = format!("{}/api/v1/artifacts", self.base_url);
+        let mut params = vec![("limit", limit.to_string())];
+        if let Some(v) = activity {
+            params.push(("activity", v.to_string()));
+        }
+        if let Some(v) = collector {
+            params.push(("collector", v.to_string()));
+        }
+        if let Some(v) = format {
+            params.push(("format", v.to_string()));
+        }
+        if let Some(v) = cursor {
+            params.push(("cursor", v.to_string()));
+        }
+        self.send_json(self.http.get(&url).query(&params)).await
+    }
+
+    pub async fn show_artifact(&self, artifact_id: &str) -> SinResult<RawArtifactRecord> {
+        let url = format!("{}/api/v1/artifacts/{artifact_id}", self.base_url);
+        self.send_json(self.http.get(&url)).await
     }
 
     pub async fn trace_observation(&self, obs_id: &str) -> SinResult<ProvenanceTrace> {
