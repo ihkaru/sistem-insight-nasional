@@ -73,10 +73,10 @@
       Disarikan dari <strong>{macro.total_observations} catatan data resmi terverifikasi</strong> untuk mendukung rapat Pimpinan Daerah, pembinaan 23 OPD, Walidata Diskominfo, TPID, dan 4 Desa Cantik menjelang batas tahun anggaran <strong>31 Desember 2026</strong>.
     </p>
     <div class="masthead-actions">
-      <a href="/deck/indikator-strategis" class="btn btn-primary">
+      <Link href="/insight/ringkasan-eksekutif-pimpinan?mode=paparan" class="btn btn-primary">
         <Presentation size={15} />
-        <span>Buka Paparan Utama (14 Slide)</span>
-      </a>
+        <span>Buka Paparan Eksekutif Terpadu</span>
+      </Link>
       <Link href="/timeline" class="btn btn-teal">
         <GanttChartSquare size={15} />
         <span>Timeline &amp; {totalEvents} Jadwal Resmi</span>
@@ -93,13 +93,16 @@
     <KpiStrip items={kpis} />
   </section>
 
-  <section class="spotlight" aria-label="Deck Paparan Utama">
+  <section class="spotlight" aria-label="Paparan Terpadu Artikel & Slide">
     <div>
-      <Badge tone="warn">Paparan Utama · 15–20 Menit</Badge>
-      <h2>Paparan Indikator Strategis Kabupaten Mempawah (14 Slide)</h2>
-      <p>Paparan layar penuh siap proyektor untuk Kepala BPS, Bapperida, dan Forum Satu Data Indonesia — lengkap dengan catatan pembicara dan lintasan RPJMD 2025–2029.</p>
+      <Badge tone="warn">Artikel &amp; Paparan Satu Sumber · Tanpa Duplikasi</Badge>
+      <h2>Ringkasan Eksekutif Pimpinan — Bisa Dibaca Utuh &amp; Langsung Dipaparkan</h2>
+      <p>Gunakan komponen artikel dan grafik resmi yang sama persis untuk rapat pimpinan — cukup alihkan tombol <strong>Mode Artikel ↔ Mode Paparan</strong> lengkap dengan transisi halus, catatan pembicara, dan layar audiens.</p>
     </div>
-    <a href="/deck/indikator-strategis" class="btn btn-primary">Mulai Paparan Penuh</a>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap; flex-shrink:0">
+      <Link href="/insight/ringkasan-eksekutif-pimpinan?mode=paparan" class="btn btn-primary">Mulai Mode Paparan</Link>
+      <Link href="/insight/ringkasan-eksekutif-pimpinan" class="btn btn-quiet">Baca Artikel</Link>
+    </div>
   </section>
 
   {#if overviewCharts.length > 0}

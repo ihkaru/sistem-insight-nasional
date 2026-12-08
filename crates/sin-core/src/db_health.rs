@@ -11,6 +11,7 @@ use crate::store::CentralStore;
 
 pub const EXPECTED_V2_TABLES: &[&str] = &[
     "actors",
+    "api_keys",
     "authority_jurisdictions",
     "codelists",
     "deck_reactions",
@@ -38,6 +39,7 @@ pub const REQUIRED_V2_INDEXES: &[&str] = &[
     "idx_doc_chunks_tsv_gin",
     "idx_source_watermarks_family_status",
     "idx_auth_jurisdictions_area",
+    "idx_api_keys_prefix_status",
 ];
 
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
@@ -115,6 +117,7 @@ pub struct DbTablesPreviewReport {
 fn table_role(name: &str) -> &'static str {
     match name {
         "actors" => "Registri pemeran kanonis (W3C PROV-O Agent)",
+        "api_keys" => "Registri API key ter-hash SHA-256 (registrasi mandiri & audit akses Open Data)",
         "authority_jurisdictions" => "Pemetaan bitemporal many-to-many Satker (DATA_PROVIDER) <-> Wilayah (REF_AREA) untuk pemekaran/DOB",
         "geo_units" => "Hierarki wilayah temporal 10-digit + aliases JSONB",
         "statistical_activities" => "Registri kegiatan statistik (GSBPM/ROMANTIK/ARC)",

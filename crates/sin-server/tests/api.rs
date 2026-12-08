@@ -222,10 +222,15 @@ async fn editorial_web_portal_article_one_click_deck_and_assets_render_ok(app: A
     let deck = app.get("/insight/simulasi-t1-pdrb-q1-2026/deck").await;
     deck.assert_ok();
     let deck_html = deck.text();
-    assert!(deck_html.contains("Deck"));
+    assert!(deck_html.contains("Article"));
+    assert!(deck_html.contains("paparan"));
     assert!(deck_html.contains("speaker_note"));
 
     app.get("/deck/indikator-strategis").await.assert_ok();
+    app.get("/api-docs").await.assert_ok();
+    app.get("/api-docs/scalar").await.assert_ok();
+    app.get("/api/v1/macro-targets").await.assert_ok();
+    app.get("/api/v1/articles").await.assert_ok();
     app.get("/insight/slug-tidak-ada").await.assert_status(404);
 
     // Role-first query route, SSoT Calendar, Unified Jira Timeline, and SSoT Roadmap Control Room

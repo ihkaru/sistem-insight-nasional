@@ -14,6 +14,8 @@ pub fn routes(route: &mut Router) {
     route.get("/peta-jalan", web::peta_jalan);
     route.get("/arsitektur", web::architecture);
     route.get("/arsitektur/diagram/{model}", web::architecture_diagram);
+    route.get("/api-docs", web::api_docs);
+    route.get("/api-docs/scalar", web::api_docs_scalar);
     route.get("/insight/{slug}", web::article);
     route.get("/insight/{slug}/deck", web::deck);
     route.get("/deck/indikator-strategis", web::flagship_deck);

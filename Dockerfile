@@ -118,7 +118,6 @@ COPY --chown=sin:sin docs/references/03-kabupaten-kota/61.02-mempawah/walidata-k
 COPY --chown=sin:sin docs/references/03-kabupaten-kota/61.02-mempawah/pakar-lapangan/peta-sponsor-menurut-peran.md /app/docs/references/03-kabupaten-kota/61.02-mempawah/pakar-lapangan/peta-sponsor-menurut-peran.md
 COPY --chown=sin:sin docs/references/03-kabupaten-kota/61.02-mempawah/kegiatan-rutin/contoh-lembar-bahan-tpid-2026-12-04.md /app/docs/references/03-kabupaten-kota/61.02-mempawah/kegiatan-rutin/contoh-lembar-bahan-tpid-2026-12-04.md
 COPY --chown=sin:sin docs/references/04-desa-kelurahan/61.02-mempawah/paket-insight-4-desa-cantik-mempawah.md /app/docs/references/04-desa-kelurahan/61.02-mempawah/paket-insight-4-desa-cantik-mempawah.md
-COPY --chown=sin:sin prototype/deck-indikator-strategis/index.html /app/prototype/deck-indikator-strategis/index.html
 
 USER sin
 

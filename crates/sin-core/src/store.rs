@@ -295,6 +295,25 @@ const POSTGRES_DDL: &[&str] = &[
         resolved_at TEXT,
         created_at TEXT NOT NULL
     )"#,
+    // 19. Self-service & scoped API key registry (stores ONLY SHA-256 hash + non-secret lookup prefix, never plaintext)
+    r#"CREATE TABLE IF NOT EXISTS api_keys (
+        key_id TEXT PRIMARY KEY,
+        key_prefix TEXT NOT NULL,
+        key_hash TEXT NOT NULL UNIQUE,
+        app_name TEXT NOT NULL,
+        organization TEXT NOT NULL,
+        purpose TEXT NOT NULL,
+        contact_email TEXT,
+        scopes JSONB NOT NULL DEFAULT '["read:all"]'::jsonb,
+        rate_limit_per_min INTEGER NOT NULL DEFAULT 120,
+        status TEXT NOT NULL DEFAULT 'active',
+        request_count BIGINT NOT NULL DEFAULT 0,
+        last_used_at TEXT,
+        expires_at TEXT,
+        revoked_at TEXT,
+        revoke_reason TEXT,
+        created_at TEXT NOT NULL
+    )"#,
     // Safe idempotent upgrades if an existing v1 database connects to v2
     r#"ALTER TABLE observations ADD COLUMN IF NOT EXISTS series_key TEXT NOT NULL DEFAULT ''"#,
     r#"ALTER TABLE observations ADD COLUMN IF NOT EXISTS obs_status TEXT NOT NULL DEFAULT 'final'"#,
@@ -341,6 +360,7 @@ const POSTGRES_DDL: &[&str] = &[
     r#"CREATE INDEX IF NOT EXISTS idx_source_watermarks_family_status ON source_watermarks (source_family, check_status, last_checked_at DESC)"#,
     r#"CREATE INDEX IF NOT EXISTS idx_auth_jurisdictions_area ON authority_jurisdictions (ref_area_code, satker_entity_id, valid_from)"#,
     r#"CREATE INDEX IF NOT EXISTS idx_insight_feedback_slug_status ON insight_feedback (article_slug, status, created_at DESC)"#,
+    r#"CREATE INDEX IF NOT EXISTS idx_api_keys_prefix_status ON api_keys (key_prefix, status)"#,
     // Invarian Provenans 100%: tolak string kosong, NULL (entity_links/legal_basis), atau placeholder generik di layer database persisten
     r#"DO $$
     BEGIN

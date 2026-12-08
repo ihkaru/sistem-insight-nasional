@@ -11,6 +11,7 @@
   import Compass from "lucide-svelte/icons/compass";
   import Layers from "lucide-svelte/icons/layers";
   import Home from "lucide-svelte/icons/home";
+  import KeyRound from "lucide-svelte/icons/key-round";
   import ScopeRibbon from "@/components/layout/ScopeRibbon.svelte";
   import SiteFooter from "@/components/layout/SiteFooter.svelte";
   import { loadSavedRole, toggleColorTheme, withRoleHref } from "@/lib/roles";
@@ -88,16 +89,23 @@
         <GanttChartSquare size={15} />
         <span>Timeline &amp; Jadwal</span>
       </Link>
-      <a href="/deck/indikator-strategis" class="btn btn-quiet btn-compact">
+      <Link href="/insight/ringkasan-eksekutif-pimpinan?mode=paparan" class="btn btn-quiet btn-compact">
         <Presentation size={15} />
         <span>Paparan</span>
-      </a>
+      </Link>
       <Link
         href={withRoleHref("/peta-jalan", effectiveRole)}
         class="btn btn-quiet btn-compact {activePath === '/peta-jalan' ? 'is-active' : ''}"
       >
         <ListChecks size={15} />
         <span>Peta Jalan</span>
+      </Link>
+      <Link
+        href="/api-docs"
+        class="btn btn-quiet btn-compact {activePath === '/api-docs' ? 'is-active' : ''}"
+      >
+        <KeyRound size={15} />
+        <span>API &amp; Kunci</span>
       </Link>
       <Link
         href="/arsitektur"

@@ -36,8 +36,8 @@ jobs:
       - name: Check indicator dossiers are fresh
         run: bun run dossier:check
 
-      - name: Check deck model and presentation are fresh
-        run: bun run deck:check && bun run deck:html-check
+      - name: Check deck model is fresh
+        run: bun run deck:check
 
       - name: Run FINOS CALM (As-Is + To-Be L1/L2 + Timeline) and anti-drift checks
         run: bun run calm:validate:all && bun run check:all

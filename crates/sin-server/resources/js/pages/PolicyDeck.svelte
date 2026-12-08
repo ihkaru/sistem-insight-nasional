@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount } from "svelte";
+  import { onMount, tick } from "svelte";
   import { Link } from "@inertiajs/svelte";
   import ArrowLeft from "lucide-svelte/icons/arrow-left";
   import ArrowRight from "lucide-svelte/icons/arrow-right";
@@ -7,8 +7,10 @@
   import StickyNote from "lucide-svelte/icons/sticky-note";
   import Maximize2 from "lucide-svelte/icons/maximize-2";
   import Moon from "lucide-svelte/icons/moon";
+  import Sparkles from "lucide-svelte/icons/sparkles";
   import Sun from "lucide-svelte/icons/sun";
   import Badge from "@/components/ui/Badge.svelte";
+  import { playSlideEntrance, withViewTransition } from "@/lib/presentation-motion";
   import { toggleColorTheme } from "@/lib/roles";
   import type { PolicyBriefReport } from "@/lib/policy-types";
 
@@ -18,9 +20,12 @@
 
   let { brief }: Props = $props();
   let current = $state(0);
+  let direction = $state<1 | -1>(1);
   let showNotes = $state(false);
   let showOverview = $state(false);
+  let lowPower = $state(false);
   let theme = $state<"light" | "dark">("light");
+  let stageRoot = $state<HTMLElement | null>(null);
   let touchX = 0;
 
   const total = $derived(brief.slides.length);
@@ -36,9 +41,23 @@
     }
   });
 
+  $effect(() => {
+    const dir = direction;
+    const lp = lowPower;
+    void current;
+    void tick().then(() => {
+      playSlideEntrance(stageRoot, "policy", dir, lp);
+    });
+  });
+
   function go(idx: number) {
-    current = Math.max(0, Math.min(total - 1, idx));
-    window.history.replaceState(null, "", `#slide-${current + 1}`);
+    const next = Math.max(0, Math.min(total - 1, idx));
+    if (next === current) return;
+    direction = next >= current ? 1 : -1;
+    withViewTransition(() => {
+      current = next;
+    }, lowPower);
+    window.history.replaceState(null, "", `#slide-${next + 1}`);
   }
 
   function toggleFullscreen() {
@@ -62,6 +81,8 @@
       showOverview = !showOverview;
     } else if (ev.key.toLowerCase() === "p") {
       showNotes = !showNotes;
+    } else if (ev.key.toLowerCase() === "b") {
+      lowPower = !lowPower;
     } else if (ev.key.toLowerCase() === "f") {
       toggleFullscreen();
     }
@@ -76,6 +97,7 @@
 
 <div
   class="deck-shell"
+  class:is-low-power={lowPower}
   role="region"
   aria-label="Paparan 15 Menit Kebijakan Kesejahteraan"
   ontouchstart={(e) => (touchX = e.touches[0]?.clientX ?? 0)}
@@ -105,6 +127,9 @@
       </button>
       <button type="button" class="btn btn-quiet btn-compact" onclick={() => (showNotes = !showNotes)}>
         <StickyNote size={14} /><span>Catatan Pembicara (P)</span>
+      </button>
+      <button type="button" class="btn btn-quiet btn-compact" class:is-active={lowPower} onclick={() => (lowPower = !lowPower)}>
+        <Sparkles size={14} /><span>{lowPower ? "Statis" : "Animasi"}</span>
       </button>
       <button type="button" class="btn btn-quiet btn-compact" onclick={toggleFullscreen}>
         <Maximize2 size={14} /><span>Layar Penuh</span>
@@ -141,7 +166,8 @@
         </div>
       </section>
     {:else if slide}
-      <article class="policy-deck-stage">
+      {#key slide.id}
+      <article class="policy-deck-stage" bind:this={stageRoot}>
         <div class="policy-deck-metric">
           <div style="display: flex; gap: 0.4rem; flex-wrap: wrap">
             <Badge tone="neutral">{slide.section}</Badge>
@@ -174,6 +200,7 @@
           </footer>
         </div>
       </article>
+      {/key}
 
       {#if showNotes}
         <aside class="welfare-panel" style="max-width: 1080px; width: 100%; margin: 0.85rem auto 0">

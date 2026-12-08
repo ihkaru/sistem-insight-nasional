@@ -26,10 +26,10 @@ pub fn portal_roles_catalog() -> Vec<PortalRoleMeta> {
             id: "pimpinan".into(),
             label: "Pimpinan Daerah & Bapperida".into(),
             short_label: "Pimpinan & Bapperida".into(),
-            tagline: "Ringkasan makro, pertumbuhan PDRB, capaian RPJMD, dan paparan 14 slide siap rapat.".into(),
+            tagline: "Ringkasan makro, pertumbuhan PDRB, capaian RPJMD, dan paparan terpadu siap rapat.".into(),
             audience_hint: "Bupati, Sekda, Bapperida, DPRD, TAPD".into(),
-            primary_cta_label: "Mulai Paparan 14 Slide".into(),
-            primary_cta_href: "/deck/indikator-strategis".into(),
+            primary_cta_label: "Mulai Paparan Pimpinan".into(),
+            primary_cta_href: "/insight/ringkasan-eksekutif-pimpinan?mode=paparan".into(),
         },
         PortalRoleMeta {
             id: "walidata".into(),

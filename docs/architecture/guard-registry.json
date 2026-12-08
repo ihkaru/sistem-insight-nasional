@@ -251,17 +251,6 @@
       "typical_ms": 150
     },
     {
-      "id": "deck-html-freshness",
-      "what": "Berkas presentasi sama dengan hasil render dari model dan templat",
-      "tier": "pre-commit",
-      "command": "script:deck:html-check",
-      "network": false,
-      "clock": false,
-      "rationale": "Murni fungsi isi repo. Presentasi yang tayang ke publik tidak boleh berbeda dari model yang diaudit.",
-      "conditional": "prototype/ atau slice insight-deck staged",
-      "typical_ms": 300
-    },
-    {
       "id": "vsa-boundary-linter",
       "what": "Larang impor langsung lintas-slice di bawah src/features/ (VSA PH-0024)",
       "tier": "pre-commit",

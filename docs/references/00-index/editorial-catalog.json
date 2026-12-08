@@ -26,8 +26,8 @@
   ],
   "flagship_links": [
     {
-      "url": "/deck/indikator-strategis",
-      "label": "Buka Paparan 14 Slide",
+      "url": "/insight/ringkasan-eksekutif-pimpinan?mode=paparan",
+      "label": "Buka Paparan Eksekutif Terpadu",
       "roadmap_refs": ["PH-0019V", "PH-0019X"]
     },
     {

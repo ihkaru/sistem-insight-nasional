@@ -4,17 +4,18 @@ use laravel::prelude::*;
 use serde::Deserialize;
 use serde_json::{Value, json};
 use sin_core::{
-    CalendarQuery, DeckReactionInput, DiversityFocus, EntityLinkInput, ExecutorFilter,
-    GovernanceTier, QueryFilter, SinError, SourceFormat, TimelineQuery, TodoQuery,
+    CalendarQuery, CentralStore, DeckReactionInput, DiversityFocus, EntityLinkInput,
+    ExecutorFilter, GovernanceTier, QueryFilter, SinError, SourceFormat, TimelineQuery, TodoQuery,
     analyze_data_diversity, load_calm_portal_report, load_growth_quality_report_live,
-    load_policy_brief_report_live, load_welfare_dashboard_report_live, query_calendar,
-    query_timeline, query_todos,
+    load_mempawah_macro_targets_live, load_policy_brief_report_live,
+    load_welfare_dashboard_report_live, query_calendar, query_timeline, query_todos,
 };
 
 use crate::http::handlers::data_api::build_next_page_url;
 use crate::http::middleware::{SinAuthConfig, run_idempotent};
 use crate::jobs::{IngestKind, IngestSourceJob};
 use crate::services::SinRuntime;
+use crate::services::editorial::{build_catalog_cards, load_compiled_article};
 
 type ApiResponse = (StatusCode, Json<Value>);
 
@@ -101,6 +102,23 @@ pub struct ObservationQueryParams {
     pub with_context: bool,
     #[default = true]
     pub with_quality: bool,
+    /// Set `format=csv` (or `Accept: text/csv`) to download RFC 4180 CSV directly
+    pub format: Option<String>,
+}
+
+#[laravel::query]
+pub struct ContextQueryParams {
+    pub indicator: Option<String>,
+    pub area: Option<String>,
+    #[default = 100]
+    pub limit: i64,
+}
+
+#[laravel::query]
+pub struct JurisdictionQueryParams {
+    pub area: Option<String>,
+    #[default = 100]
+    pub limit: i64,
 }
 
 #[laravel::query]
@@ -253,6 +271,85 @@ pub async fn policy_brief(runtime: Inject<SinRuntime>) -> ApiResponse {
     }
 }
 
+/// GET /api/v1/macro-targets — Mempawah 6-Indicator Macro Target Trajectory (2015–2030, PostgreSQL-First)
+pub async fn macro_targets(runtime: Inject<SinRuntime>) -> ApiResponse {
+    let store = runtime.store().await.ok();
+    match load_mempawah_macro_targets_live(&runtime.repo_root, store).await {
+        Ok(report) => (StatusCode::OK, Json(json!(report))),
+        Err(err) => sin_error_response(err),
+    }
+}
+
+/// GET /api/v1/articles — Full Catalog of Curated Statistical Articles & Presentation Decks
+pub async fn articles_list(runtime: Inject<SinRuntime>) -> ApiResponse {
+    let counts = match runtime.store().await {
+        Ok(st) => st.feedback_counts_by_slug().await.unwrap_or_default(),
+        Err(_) => std::collections::HashMap::new(),
+    };
+    let items = build_catalog_cards(&runtime.repo_root, &counts);
+    (
+        StatusCode::OK,
+        Json(json!({
+            "count": items.len(),
+            "items": items,
+        })),
+    )
+}
+
+/// GET /api/v1/articles/{slug} — Compiled Article with Charts, ToC, Structured Sections & Slides
+pub async fn article_show(
+    runtime: Inject<SinRuntime>,
+    Params(slug): Params<String>,
+) -> ApiResponse {
+    let counts = match runtime.store().await {
+        Ok(st) => st.feedback_counts_by_slug().await.unwrap_or_default(),
+        Err(_) => std::collections::HashMap::new(),
+    };
+    let count = *counts.get(&slug).unwrap_or(&0);
+    match load_compiled_article(&runtime.repo_root, &slug, count) {
+        Some(compiled) => (StatusCode::OK, Json(json!(compiled))),
+        None => sin_error_response(SinError::NotFound(format!(
+            "artikel `{slug}` tidak ditemukan di katalog editorial"
+        ))),
+    }
+}
+
+/// GET /api/v1/contexts — EA-04 Qualitative Expert Contexts paired with statistical series
+pub async fn contexts_list(
+    runtime: Inject<SinRuntime>,
+    Query(params): Query<ContextQueryParams>,
+) -> ApiResponse {
+    let store = match runtime.store().await {
+        Ok(s) => s,
+        Err(err) => return sin_error_response(err),
+    };
+    match store
+        .list_expert_contexts(params.indicator.as_deref(), params.area.as_deref(), params.limit)
+        .await
+    {
+        Ok(items) => (StatusCode::OK, Json(json!({ "count": items.len(), "items": items }))),
+        Err(err) => sin_error_response(err),
+    }
+}
+
+/// GET /api/v1/jurisdictions — Bitemporal Satker <-> Wilayah Authority Jurisdictions
+pub async fn jurisdictions_list(
+    runtime: Inject<SinRuntime>,
+    Query(params): Query<JurisdictionQueryParams>,
+) -> ApiResponse {
+    let store = match runtime.store().await {
+        Ok(s) => s,
+        Err(err) => return sin_error_response(err),
+    };
+    match store
+        .list_authority_jurisdictions(params.area.as_deref(), params.limit)
+        .await
+    {
+        Ok(items) => (StatusCode::OK, Json(json!({ "count": items.len(), "items": items }))),
+        Err(err) => sin_error_response(err),
+    }
+}
+
 /// GET /api/v1/todos
 pub async fn todos(
     runtime: Inject<SinRuntime>,
@@ -321,16 +418,24 @@ pub async fn timeline(
     }
 }
 
-/// GET /api/v1/observations
+/// GET /api/v1/observations — Supports JSON (default) and RFC 4180 CSV (`?format=csv` or `Accept: text/csv`)
 pub async fn observations(
     runtime: Inject<SinRuntime>,
     Query(params): Query<ObservationQueryParams>,
     request: Request,
-) -> ApiResponse {
+) -> laravel::http::Response {
+    let wants_csv = params
+        .format
+        .as_deref()
+        .is_some_and(|f| f.eq_ignore_ascii_case("csv"))
+        || request
+            .header("accept")
+            .is_some_and(|a| a.to_ascii_lowercase().contains("text/csv"));
+
     let tier = match params.tier.as_deref() {
         Some(raw) if !raw.trim().is_empty() => match GovernanceTier::parse(raw) {
             Ok(t) => Some(t),
-            Err(e) => return sin_error_response(e),
+            Err(e) => return sin_error_response(e).into_response(),
         },
         _ => None,
     };
@@ -341,12 +446,14 @@ pub async fn observations(
             Ok(_) => {
                 return sin_error_response(SinError::Validation(
                     "parameter `dim_json` harus berupa objek JSON (mis. {\"komoditas\":\"Padi\"})".into(),
-                ));
+                ))
+                .into_response();
             }
             Err(e) => {
                 return sin_error_response(SinError::Validation(format!(
                     "parameter `dim_json` bukan JSON valid: {e}"
-                )));
+                )))
+                .into_response();
             }
         },
         _ => None,
@@ -358,12 +465,14 @@ pub async fn observations(
             Ok(_) => {
                 return sin_error_response(SinError::Validation(
                     "parameter `attr_json` harus berupa objek JSON".into(),
-                ));
+                ))
+                .into_response();
             }
             Err(e) => {
                 return sin_error_response(SinError::Validation(format!(
                     "parameter `attr_json` bukan JSON valid: {e}"
-                )));
+                )))
+                .into_response();
             }
         },
         _ => None,
@@ -375,12 +484,14 @@ pub async fn observations(
             Ok(_) => {
                 return sin_error_response(SinError::Validation(
                     "parameter `facet_json` harus berupa objek JSON".into(),
-                ));
+                ))
+                .into_response();
             }
             Err(e) => {
                 return sin_error_response(SinError::Validation(format!(
                     "parameter `facet_json` bukan JSON valid: {e}"
-                )));
+                )))
+                .into_response();
             }
         },
         _ => None,
@@ -414,16 +525,33 @@ pub async fn observations(
 
     let store = match runtime.store().await {
         Ok(s) => s,
-        Err(err) => return sin_error_response(err),
+        Err(err) => return sin_error_response(err).into_response(),
     };
     match store.query_observations(&filter).await {
         Ok(mut result) => {
+            if wants_csv {
+                match CentralStore::format_observations_csv(&result.observations) {
+                    Ok(csv_body) => {
+                        let mut resp = laravel::http::Response::new((StatusCode::OK, csv_body))
+                            .with_header("content-type", "text/csv; charset=utf-8")
+                            .with_header(
+                                "content-disposition",
+                                "attachment; filename=\"sin-observations.csv\"",
+                            );
+                        if let Some(ref cur) = result.next_cursor {
+                            resp = resp.with_header("x-next-cursor", cur.clone());
+                        }
+                        return resp;
+                    }
+                    Err(err) => return sin_error_response(err).into_response(),
+                }
+            }
             if let Some(ref cur) = result.next_cursor {
                 result.next_page = Some(build_next_page_url(&request, cur));
             }
-            (StatusCode::OK, Json(json!(result)))
+            (StatusCode::OK, Json(json!(result))).into_response()
         }
-        Err(err) => sin_error_response(err),
+        Err(err) => sin_error_response(err).into_response(),
     }
 }
 

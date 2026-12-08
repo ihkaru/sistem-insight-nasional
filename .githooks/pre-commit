@@ -55,7 +55,6 @@ DECK_PREFIXES = (
     "docs/references/00-index/kalender-tenggat.json",
     "src/features/insight-deck/",
     "src/shared/",
-    "prototype/",
 )
 GUARD_SCRIPT_PREFIXES = (".agents/skills/repo-governance/scripts/", ".claude/skills/repo-governance/scripts/")
 UI_MODULARITY_PREFIXES = ("crates/sin-server/resources/", "crates/sin-server/public/", "scripts/check-ui-file-limits.ts")
@@ -164,10 +163,9 @@ def main() -> int:
             return rc
 
     if need_deck:
-        for script in ("deck:check", "deck:html-check"):
-            rc = subprocess.run(["bun", "run", script], cwd=ROOT, check=False).returncode
-            if rc != 0:
-                return rc
+        rc = subprocess.run(["bun", "run", "deck:check"], cwd=ROOT, check=False).returncode
+        if rc != 0:
+            return rc
 
     if need_ui_size:
         rc = subprocess.run(["bun", "run", "check:ui-size"], cwd=ROOT, check=False).returncode

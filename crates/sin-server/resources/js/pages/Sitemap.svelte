@@ -79,7 +79,7 @@
         <div class="sitemap-tier-links">
           <Link href="/?peran=semua">Beranda Peran Mempawah <ArrowUpRight size={13} /></Link>
           <Link href="/kesejahteraan">Dashboard 5+1 ({welfare_gaps_count} celah terbuka) <ArrowUpRight size={13} /></Link>
-          <a href="/deck/indikator-strategis">Paparan 14 Slide <ArrowUpRight size={13} /></a>
+          <Link href="/insight/ringkasan-eksekutif-pimpinan?mode=paparan">Paparan Terpadu <ArrowUpRight size={13} /></Link>
         </div>
       </article>
 
@@ -106,7 +106,8 @@
           <li><Link href="/kesejahteraan"><strong>/kesejahteraan</strong> — Dashboard 5+1 Kesejahteraan Warga &amp; 26 Grafik Visual</Link></li>
           <li><Link href="/kebijakan"><strong>/kebijakan</strong> — 5 Resep Kebijakan Kesejahteraan (Bahasa Warga, PDIA, &amp; Filter Peran)</Link></li>
           <li><Link href="/kebijakan/paparan"><strong>/kebijakan/paparan</strong> — Paparan Keputusan 15 Menit (9 Slide Swiss Editorial Live)</Link></li>
-          <li><a href="/deck/indikator-strategis"><strong>/deck/indikator-strategis</strong> — Paparan Eksekutif 14 Slide Siap Proyektor</a></li>
+          <li><Link href="/insight/ringkasan-eksekutif-pimpinan?mode=paparan"><strong>/insight/&#123;slug&#125;?mode=paparan</strong> — Mode Artikel ↔ Mode Paparan Terpadu (satu sumber UI)</Link></li>
+          <li><Link href="/api-docs"><strong>/api-docs</strong> — Portal Dokumentasi OpenAPI 3.1 &amp; Registrasi Mandiri API Key</Link></li>
           <li><Link href="/peta-situs"><strong>/peta-situs</strong> — Peta Situs &amp; Hierarki Cakupan Nasional → Daerah</Link></li>
         </ul>
       </div>

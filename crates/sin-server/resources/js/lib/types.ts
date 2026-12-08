@@ -172,12 +172,22 @@ export interface PortalTaxonomies {
   feedback_reviewer_roles: LabeledOption[];
 }
 
+export interface ArticleSectionBlock {
+  id: string;
+  index: number;
+  title: string;
+  body_html: string;
+  speaker_note: string;
+}
+
 export interface CompiledArticle {
   card: EditorialCard;
   source_path?: string;
+  intro_html?: string;
   body_html: string;
   toc: TocItem[];
   charts: ChartFigureData[];
+  sections?: ArticleSectionBlock[];
   slides: DeckSlide[];
   word_count: number;
 }

@@ -1,5 +1,6 @@
 pub mod anomalies;
 pub mod api_guard;
+pub mod api_keys;
 pub mod bps_national_sync;
 pub mod calendar;
 pub mod calm;
@@ -84,6 +85,11 @@ pub use kalbar_ckan::{
 pub use api_guard::{
     IdempotencyBegin, IdempotencyStore, RateLimitDecision, TieredRateLimiter, constant_time_eq,
     sha256_hex,
+};
+pub use api_keys::{
+    ALLOWED_SELF_SERVICE_SCOPES, API_KEY_PREFIX, ApiKeyIssuedResponse, ApiKeyMetadata,
+    ApiKeyRegisterInput, ApiKeyVerification, generate_prefixed_api_key,
+    normalize_self_service_scopes, validate_registration_input,
 };
 pub use bps_national_sync::{BPS_NATIONAL_ACTIVITY_ID, sync_bps_national_live};
 pub use external_sync::{

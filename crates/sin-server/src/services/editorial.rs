@@ -48,13 +48,24 @@ pub struct DeckSlideView {
 }
 
 #[derive(Debug, Clone, Serialize)]
+pub struct ArticleSectionBlock {
+    pub id: String,
+    pub index: usize,
+    pub title: String,
+    pub body_html: String,
+    pub speaker_note: String,
+}
+
+#[derive(Debug, Clone, Serialize)]
 pub struct CompiledArticle {
     pub card: EditorialCardView,
     #[serde(skip)]
     pub source_path: String,
+    pub intro_html: String,
     pub body_html: String,
     pub toc: Vec<TocItem>,
     pub charts: Vec<ChartFigure>,
+    pub sections: Vec<ArticleSectionBlock>,
     pub slides: Vec<DeckSlideView>,
     pub word_count: usize,
 }
@@ -131,10 +142,15 @@ pub fn compile_markdown_article(
     let word_count = cleaned_md.split_whitespace().count();
     let reading_minutes = (word_count / 180).max(1);
 
-    let (body_md, toc, sections) = parse_sections_and_strip_h1(&cleaned_md);
+    let (intro_md, body_md, toc, raw_sections) = parse_sections_and_strip_h1(&cleaned_md);
+    let intro_html = if intro_md.trim().is_empty() {
+        String::new()
+    } else {
+        render_safe_markdown_html(&intro_md)
+    };
     let body_html = render_safe_markdown_html(&body_md);
 
-    let total_slides = 1 + charts.len() + sections.len() + 1; // Cover + Charts + N sections + Confirmation slide
+    let total_slides = 1 + charts.len() + raw_sections.len() + 1; // Cover + Charts + N sections + Confirmation slide
     let mut slides = Vec::with_capacity(total_slides);
     slides.push(DeckSlideView {
         index: 1,
@@ -179,10 +195,18 @@ pub fn compile_markdown_article(
         });
     }
 
-    for (idx, (sec_title, sec_md)) in sections.into_iter().enumerate() {
+    let mut section_blocks = Vec::with_capacity(raw_sections.len());
+    for (idx, (anchor, sec_title, sec_md)) in raw_sections.into_iter().enumerate() {
         let slide_no = 2 + charts.len() + idx;
         let rendered = render_safe_markdown_html(&sec_md);
         let note = extract_speaker_note(&sec_title, &sec_md);
+        section_blocks.push(ArticleSectionBlock {
+            id: anchor,
+            index: idx + 1,
+            title: sec_title.clone(),
+            body_html: rendered.clone(),
+            speaker_note: note.clone(),
+        });
         slides.push(DeckSlideView {
             index: slide_no,
             total: total_slides,
@@ -224,9 +248,11 @@ pub fn compile_markdown_article(
             reading_minutes,
         },
         source_path: entry.relative_path.to_string(),
+        intro_html,
         body_html,
         toc,
         charts,
+        sections: section_blocks,
         slides,
         word_count,
     }
@@ -518,11 +544,12 @@ pub fn sanitize_public_editorial_markdown(raw_md: &str) -> String {
     cleaned_lines.join("\n")
 }
 
-fn parse_sections_and_strip_h1(raw_md: &str) -> (String, Vec<TocItem>, Vec<(String, String)>) {
+fn parse_sections_and_strip_h1(raw_md: &str) -> (String, String, Vec<TocItem>, Vec<(String, String, String)>) {
+    let mut intro_lines = Vec::new();
     let mut body_lines = Vec::new();
     let mut toc = Vec::new();
-    let mut sections: Vec<(String, String)> = Vec::new();
-    let mut current_title: Option<String> = None;
+    let mut sections: Vec<(String, String, String)> = Vec::new();
+    let mut current_section: Option<(String, String)> = None;
     let mut current_buf: Vec<String> = Vec::new();
     let mut skipped_first_h1 = false;
 
@@ -532,8 +559,8 @@ fn parse_sections_and_strip_h1(raw_md: &str) -> (String, Vec<TocItem>, Vec<(Stri
             continue;
         }
         if let Some(heading) = line.strip_prefix("## ") {
-            if let Some(prev_title) = current_title.take() {
-                sections.push((prev_title, current_buf.join("\n")));
+            if let Some((prev_anchor, prev_title)) = current_section.take() {
+                sections.push((prev_anchor, prev_title, current_buf.join("\n")));
                 current_buf.clear();
             }
             let clean = heading.trim().to_string();
@@ -542,27 +569,34 @@ fn parse_sections_and_strip_h1(raw_md: &str) -> (String, Vec<TocItem>, Vec<(Stri
                 id: anchor.clone(),
                 title: clean.clone(),
             });
-            current_title = Some(clean);
+            current_section = Some((anchor.clone(), clean));
             body_lines.push(format!("<a id=\"{anchor}\" class=\"sec-anchor\"></a>"));
             body_lines.push(line.to_string());
             continue;
         }
 
         body_lines.push(line.to_string());
-        if current_title.is_some() {
+        if current_section.is_some() {
             current_buf.push(line.to_string());
+        } else {
+            intro_lines.push(line.to_string());
         }
     }
 
-    if let Some(prev_title) = current_title {
-        sections.push((prev_title, current_buf.join("\n")));
+    if let Some((prev_anchor, prev_title)) = current_section {
+        sections.push((prev_anchor, prev_title, current_buf.join("\n")));
     }
 
     if sections.is_empty() {
-        sections.push(("Ringkasan Dokumen".to_string(), body_lines.join("\n")));
+        sections.push((
+            "ringkasan-dokumen".to_string(),
+            "Ringkasan Dokumen".to_string(),
+            body_lines.join("\n"),
+        ));
+        intro_lines.clear();
     }
 
-    (body_lines.join("\n"), toc, sections)
+    (intro_lines.join("\n"), body_lines.join("\n"), toc, sections)
 }
 
 fn render_safe_markdown_html(md: &str) -> String {

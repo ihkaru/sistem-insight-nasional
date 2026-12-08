@@ -1,5 +1,4 @@
 use std::collections::HashMap;
-use std::fs;
 
 use laravel::container::Inject;
 use laravel::inertia::{self, Page};
@@ -144,11 +143,13 @@ struct ArticleProps {
     article: CompiledArticle,
     #[serde(rename = "macro")]
     macro_strip: LiveMacroStrip,
+    initial_mode: String,
 }
 
 #[derive(Serialize)]
-struct DeckProps {
-    article: CompiledArticle,
+struct ApiDocsProps {
+    total_tables: usize,
+    allowed_scopes: Vec<&'static str>,
 }
 
 async fn fetch_feedback_counts(runtime: &SinRuntime) -> HashMap<String, i64> {
@@ -515,8 +516,40 @@ pub async fn peta_jalan(
     )
 }
 
-/// GET /insight/{slug} — Editorial Article Reader + Confirmation Card
-pub async fn article(runtime: Inject<SinRuntime>, Params(slug): Params<String>) -> Response {
+#[laravel::query]
+pub struct ArticleQueryParams {
+    pub mode: Option<String>,
+}
+
+/// GET /insight/{slug} — Unified Single-Source Article <-> Presentation Reader
+pub async fn article(
+    runtime: Inject<SinRuntime>,
+    Params(slug): Params<String>,
+    Query(params): Query<ArticleQueryParams>,
+) -> Response {
+    let counts = fetch_feedback_counts(&runtime).await;
+    let count = *counts.get(&slug).unwrap_or(&0);
+    let Some(compiled) = load_compiled_article(&runtime.repo_root, &slug, count) else {
+        return not_found_page(&slug);
+    };
+    let macro_strip = load_live_macro_strip_live(&runtime).await;
+    let initial_mode = match params.mode.as_deref() {
+        Some("paparan") | Some("deck") => "paparan".to_string(),
+        _ => "article".to_string(),
+    };
+    inertia::render(
+        "Article",
+        ArticleProps {
+            article: compiled,
+            macro_strip,
+            initial_mode,
+        },
+    )
+    .into_response()
+}
+
+/// GET /insight/{slug}/deck — Unified Article UI opened directly in Presentation Mode
+pub async fn deck(runtime: Inject<SinRuntime>, Params(slug): Params<String>) -> Response {
     let counts = fetch_feedback_counts(&runtime).await;
     let count = *counts.get(&slug).unwrap_or(&0);
     let Some(compiled) = load_compiled_article(&runtime.repo_root, &slug, count) else {
@@ -528,19 +561,10 @@ pub async fn article(runtime: Inject<SinRuntime>, Params(slug): Params<String>) 
         ArticleProps {
             article: compiled,
             macro_strip,
+            initial_mode: "paparan".to_string(),
         },
     )
     .into_response()
-}
-
-/// GET /insight/{slug}/deck — 1-Click Horizontal Swipe Presentation Deck Mode
-pub async fn deck(runtime: Inject<SinRuntime>, Params(slug): Params<String>) -> Response {
-    let counts = fetch_feedback_counts(&runtime).await;
-    let count = *counts.get(&slug).unwrap_or(&0);
-    let Some(compiled) = load_compiled_article(&runtime.repo_root, &slug, count) else {
-        return not_found_page(&slug);
-    };
-    inertia::render("Deck", DeckProps { article: compiled }).into_response()
 }
 
 #[derive(Serialize)]
@@ -700,15 +724,65 @@ pub async fn sitemap(runtime: Inject<SinRuntime>) -> Response {
     .into_response()
 }
 
-/// GET /deck/indikator-strategis — Serves the flagship 14-slide prototype HTML deck directly
+/// GET /deck/indikator-strategis — Legacy route unified onto Article Presentation Mode (Guizang HTML removed)
 pub async fn flagship_deck(runtime: Inject<SinRuntime>) -> Response {
-    let path = runtime
-        .repo_root
-        .join("prototype/deck-indikator-strategis/index.html");
-    match fs::read_to_string(&path) {
-        Ok(html) => Html::raw(html).into_response(),
-        Err(_) => not_found_page("deck/indikator-strategis"),
+    let slug = "ringkasan-eksekutif-pimpinan";
+    let counts = fetch_feedback_counts(&runtime).await;
+    let count = *counts.get(slug).unwrap_or(&0);
+    let Some(compiled) = load_compiled_article(&runtime.repo_root, slug, count) else {
+        return not_found_page("deck/indikator-strategis");
+    };
+    let macro_strip = load_live_macro_strip_live(&runtime).await;
+    inertia::render(
+        "Article",
+        ArticleProps {
+            article: compiled,
+            macro_strip,
+            initial_mode: "paparan".to_string(),
+        },
+    )
+    .into_response()
+}
+
+/// GET /api-docs — Interactive OpenAPI 3.1 Developer Portal & Self-Service API Key Registry
+pub async fn api_docs() -> Response {
+    inertia::render(
+        "ApiDocs",
+        ApiDocsProps {
+            total_tables: sin_core::EXPECTED_V2_TABLES.len(),
+            allowed_scopes: sin_core::ALLOWED_SELF_SERVICE_SCOPES.to_vec(),
+        },
+    )
+    .into_response()
+}
+
+/// GET /api-docs/scalar — Official MIT-licensed Scalar OpenAPI 3.1 Interactive Reference
+pub async fn api_docs_scalar() -> Response {
+    const HTML: &str = r#"<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Scalar OpenAPI 3.1 · Sistem Insight Nasional</title>
+</head>
+<body>
+  <div id="app"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference"></script>
+  <script>
+    if (window.Scalar && typeof window.Scalar.createApiReference === 'function') {
+      window.Scalar.createApiReference('#app', {
+        url: '/api/v1/openapi.json',
+        theme: 'default',
+        hideDownloadButton: false,
+        defaultHttpClient: { targetKey: 'shell', clientKey: 'curl' }
+      });
+    } else {
+      document.getElementById('app').innerHTML = '<main style="font-family:system-ui,sans-serif;max-width:44rem;margin:2rem auto;padding:1rem"><h1>Sistem Insight Nasional · OpenAPI 3.1</h1><p>Gunakan <a href="/api-docs">Portal Dokumentasi API &amp; Registrasi Kunci</a> atau unduh spesifikasi mentah di <a href="/api/v1/openapi.json">/api/v1/openapi.json</a>.</p></main>';
     }
+  </script>
+</body>
+</html>"#;
+    Html::raw(HTML).into_response()
 }
 
 fn not_found_page(slug: &str) -> Response {
