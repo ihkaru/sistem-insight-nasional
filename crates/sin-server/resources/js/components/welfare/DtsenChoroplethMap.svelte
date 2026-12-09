@@ -115,13 +115,15 @@
     {villages}
     {activeMetric}
     {selectedDesaCode}
+    selectedSlsId={selectedSls?.idsubsls ?? null}
     {showSlsLayer}
     {resetTrigger}
-    onSelectVillage={(code) => {
-      selectedDesaCode = code;
-      selectedSls = null;
+    onPickFeature={(code, sls) => {
+      if (code !== selectedDesaCode) {
+        selectedDesaCode = code;
+      }
+      selectedSls = sls;
     }}
-    onSelectSls={(s) => (selectedSls = s)}
     onSlsSummary={(sum) => (slsSummary = sum)}
   />
 
@@ -197,16 +199,19 @@
 </article>
 
 <style>
-  .dtsen-map-card { padding: 1rem 1.05rem; margin: 0.95rem 0 1.05rem; display: flex; flex-direction: column; gap: 0.72rem; }
-  .dm-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap; }
-  .dm-title-row { display: flex; align-items: center; gap: 0.45rem; }
-  .dm-title-row h3 { margin: 0; font-size: 1.04rem; }
+  .dtsen-map-card { padding: 1rem 1.05rem; margin: 0.95rem 0 1.05rem; display: flex; flex-direction: column; gap: 0.72rem; min-width: 0; overflow-x: clip; }
+  .dm-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap; min-width: 0; }
+  .dm-head > div { min-width: 0; max-width: 100%; }
+  .dm-title-row { display: flex; align-items: flex-start; gap: 0.45rem; }
+  .dm-title-row :global(svg) { flex-shrink: 0; margin-top: 2px; }
+  .dm-title-row h3 { margin: 0; font-size: 1.04rem; min-width: 0; overflow-wrap: anywhere; }
   .dm-sub { margin: 0.22rem 0 0; font-size: 0.82rem; color: var(--ink-muted); max-width: 72ch; }
-  .dm-actions { display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; }
+  .dm-actions { display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; min-width: 0; max-width: 100%; }
   .dm-select {
     min-height: 44px; padding: 0.4rem 0.65rem; border-radius: 9px; font-size: 0.82rem;
-    border: 1px solid var(--border-strong);
-    background: var(--bg-sheet); color: var(--ink-primary); max-width: 100%;
+    border: 1px solid var(--border-strong); min-width: 0; width: min(100%, 320px); max-width: 100%;
+    text-overflow: ellipsis; overflow: hidden;
+    background: var(--bg-sheet); color: var(--ink-primary);
   }
   .dm-btn {
     min-height: 44px; padding: 0.42rem 0.75rem; border-radius: 9px; font-size: 0.8rem; font-weight: 600;
@@ -237,7 +242,7 @@
   .dm-insp-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
   .dm-insp-kec { font-size: 0.83rem; color: var(--ink-muted); }
   .dm-insp-badges { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-  .dm-insp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.55rem; }
+  .dm-insp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr)); gap: 0.55rem; }
   .dm-insp-grid > div { display: flex; flex-direction: column; gap: 0.1rem; font-size: 0.8rem; }
   .dm-insp-grid span { color: var(--ink-muted); font-size: 0.74rem; }
   .dm-insp-grid .is-sls-box { padding: 0.35rem 0.55rem; border-radius: 7px; background: rgba(2, 132, 199, 0.1); }

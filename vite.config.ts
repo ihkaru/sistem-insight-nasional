@@ -23,6 +23,9 @@ export default defineConfig({
   optimizeDeps: {
     exclude: ["maplibre-gl"],
   },
+  worker: {
+    format: "es",
+  },
   build: {
     outDir: resolve(repoRoot, "crates/sin-server/public/build"),
     emptyOutDir: true,

@@ -32,30 +32,47 @@ export interface LegendBin {
 }
 
 export const MEMPAWAH_BOUNDS: [[number, number], [number, number]] = [
-  [108.58, -0.01],
-  [109.39, 0.71],
+  [108.59, -0.01],
+  [109.39, 0.7],
 ];
 
 export const MEMPAWAH_MAX_BOUNDS: [[number, number], [number, number]] = [
-  [108.1, -0.45],
-  [109.85, 1.15],
+  [108.05, -0.55],
+  [109.9, 1.25],
 ];
 
 export const OPENFREEMAP_POSITRON_STYLE =
   "https://tiles.openfreemap.org/styles/positron";
 
-export const OFFLINE_BLANK_STYLE = {
-  version: 8 as const,
-  name: "Mempawah Offline Vector Base",
-  sources: {},
-  layers: [
-    {
-      id: "offline-bg",
-      type: "background" as const,
-      paint: { "background-color": "#eef2f5" },
-    },
-  ],
-};
+export function getOfflineBaseStyle(dark = false) {
+  return {
+    version: 8 as const,
+    name: "Mempawah Offline Vector Base",
+    sources: {},
+    layers: [
+      {
+        id: "offline-bg",
+        type: "background" as const,
+        paint: { "background-color": dark ? "#0f172a" : "#eef2f5" },
+      },
+    ],
+  };
+}
+
+export const OFFLINE_BLANK_STYLE = getOfflineBaseStyle(false);
+
+export function isWebGL2Supported(): boolean {
+  if (typeof document === "undefined") return false;
+  try {
+    const canvas = document.createElement("canvas");
+    const gl = canvas.getContext("webgl2", { failIfMajorPerformanceCaveat: false });
+    if (!gl) return false;
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 export const MAPLIBRE_LOCALE_ID: Record<string, string> = {
   "CooperativeGesturesHandler.WindowsHelpText":
@@ -188,16 +205,23 @@ export function computeColorScale(
     .sort((a, b) => a - b);
 
   if (vals.length === 0) {
-    return { stops: [[0, SEQ_COLORS[0]]], legend: [] };
+    return {
+      stops: [
+        [0, SEQ_COLORS[0]],
+        [1, SEQ_COLORS[1]],
+      ],
+      legend: [],
+    };
   }
   const q = (p: number) => vals[Math.min(vals.length - 1, Math.floor(p * (vals.length - 1)))];
   const rawBreaks = [q(0.05), q(0.3), q(0.55), q(0.8), q(0.96)];
+  const step = metric === "rate_pct" ? 0.1 : 1;
   const stops: [number, string][] = [];
   for (let i = 0; i < rawBreaks.length; i++) {
-    const val = i > 0 && rawBreaks[i] <= stops[stops.length - 1][0]
-      ? stops[stops.length - 1][0] + (metric === "rate_pct" ? 0.1 : 1)
-      : rawBreaks[i];
-    stops.push([Number(val.toFixed(2)), SEQ_COLORS[i]]);
+    const prev = stops.length > 0 ? stops[stops.length - 1][0] : Number.NEGATIVE_INFINITY;
+    const raw = Number(rawBreaks[i].toFixed(2));
+    const val = raw <= prev ? Number((prev + step).toFixed(2)) : raw;
+    stops.push([val, SEQ_COLORS[i]]);
   }
   const fmt = (n: number) =>
     metric === "rate_pct" ? `${n.toFixed(1).replace(".", ",")}%` : Math.round(n).toLocaleString("id-ID");
@@ -214,10 +238,25 @@ export function computeColorScale(
   return { stops, legend };
 }
 
+export function resolveColorForValue(
+  val: number | null,
+  metric: DtsenMapMetricId,
+  stops: [number, string][]
+): string {
+  if (val === null || !Number.isFinite(val)) return "#dce3ea";
+  if (metric === "prioritas") return PRIO_COLORS[Math.round(val)] ?? "#dce3ea";
+  if (stops.length === 0) return SEQ_COLORS[0];
+  for (let i = stops.length - 1; i >= 0; i--) {
+    if (val >= stops[i][0]) return stops[i][1];
+  }
+  return stops[0][1];
+}
+
 export function buildFillExpression(
   metric: DtsenMapMetricId,
   stops: [number, string][]
 ): unknown[] {
+  const numVal = ["to-number", ["feature-state", "metricVal"], -1];
   if (metric === "prioritas") {
     return [
       "case",
@@ -225,7 +264,7 @@ export function buildFillExpression(
       "#dce3ea",
       [
         "match",
-        ["feature-state", "metricVal"],
+        numVal,
         1,
         PRIO_COLORS[1],
         2,
@@ -238,8 +277,15 @@ export function buildFillExpression(
       ],
     ];
   }
-  const interp: unknown[] = ["interpolate", ["linear"], ["feature-state", "metricVal"]];
-  for (const [val, color] of stops) {
+  const safeStops: [number, string][] =
+    stops.length >= 2
+      ? stops
+      : [
+          [stops[0]?.[0] ?? 0, stops[0]?.[1] ?? SEQ_COLORS[0]],
+          [(stops[0]?.[0] ?? 0) + 1, SEQ_COLORS[1]],
+        ];
+  const interp: unknown[] = ["interpolate", ["linear"], numVal];
+  for (const [val, color] of safeStops) {
     interp.push(val, color);
   }
   return ["case", ["==", ["feature-state", "metricVal"], null], "#dce3ea", interp];
