@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "schema_version": "1.0.0",
-  "last_verified": "2026-12-04",
+  "last_verified": "2026-12-10",
   "governance_principles": {
     "immutable_ids": "entity_id tidak boleh diubah meskipun nomenklatur instansi, kode wilayah, atau payung hukum (mis. RUU Statistik) mengalami revisi.",
     "temporal_validity": "Setiap entri mendukung valid_from, valid_to, status (active|proposed|superseded|merged|split), dan supersedes/replaced_by.",
@@ -16,7 +16,7 @@
       "short_name": "BPS",
       "status": "active",
       "valid_from": "1997-05-19",
-      "legal_basis": ["UU No. 16 Tahun 1997", "Perpres No. 39 Tahun 2019"],
+      "legal_basis": ["UU No. 16 Tahun 1997", "UU No. 28 Tahun 2026 tentang Satu Data Indonesia (Ps. 40, 44-45)"],
       "aliases": ["Biro Pusat Statistik (pre-1997)"],
       "future_evolution_watch": {
         "watch_item": "RUU tentang Statistik (Prolegnas Prioritas 2025-2026)",
@@ -32,7 +32,7 @@
       "short_name": "Bappenas",
       "status": "active",
       "valid_from": "2019-06-12",
-      "legal_basis": ["Perpres No. 39 Tahun 2019", "Permen PPN No. 17 Tahun 2020", "Permen PPN No. 18 Tahun 2020"],
+      "legal_basis": ["UU No. 28 Tahun 2026 tentang Satu Data Indonesia (Ps. 7, 137)", "Permen PPN No. 17 Tahun 2020", "Permen PPN No. 18 Tahun 2020"],
       "systems": ["data.go.id"]
     },
     {
@@ -54,7 +54,7 @@
       "short_name": "BIG",
       "status": "active",
       "valid_from": "2011-04-21",
-      "legal_basis": ["UU No. 4 Tahun 2011 tentang Informasi Geospasial", "Perpres No. 39 Tahun 2019"],
+      "legal_basis": ["UU No. 4 Tahun 2011 tentang Informasi Geospasial", "UU No. 28 Tahun 2026 tentang Satu Data Indonesia (Ps. 40, 42)"],
       "systems": ["tanahair.indonesia.go.id"]
     },
     {
@@ -65,7 +65,7 @@
       "short_name": "Kemenkeu",
       "status": "active",
       "valid_from": "2019-06-12",
-      "legal_basis": ["Perpres No. 39 Tahun 2019"],
+      "legal_basis": ["UU No. 28 Tahun 2026 tentang Satu Data Indonesia (Ps. 40)"],
       "systems": ["djpk.kemenkeu.go.id"]
     },
     {
@@ -159,7 +159,7 @@
       "role_in_sdi": "Walidata Tingkat Kabupaten Mempawah",
       "current_name": "Dinas Komunikasi dan Informatika Kabupaten Mempawah",
       "status": "active",
-      "legal_basis": ["Perbup Mempawah No. 70 Tahun 2020", "Perbup Mempawah No. 71 Tahun 2020"],
+      "legal_basis": ["UU No. 28 Tahun 2026 tentang Satu Data Indonesia (Ps. 33-35, 47-48)", "Perbup Mempawah No. 70 Tahun 2020", "Perbup Mempawah No. 71 Tahun 2020", "SK Bupati Mempawah No. 500.14.1/353/DISKOMINFO/2025"],
       "systems": ["satudata.mempawahkab.go.id"]
     },
     {
@@ -171,7 +171,7 @@
       "short_name": "Bapperida (eks-Bappeda)",
       "status": "active",
       "aliases": ["Badan Perencanaan Pembangunan Daerah (slug CKAN: badan-perencanaan-pembangunan-daerah)"],
-      "legal_basis": ["Perbup Mempawah No. 70 Tahun 2020"]
+      "legal_basis": ["UU No. 28 Tahun 2026 tentang Satu Data Indonesia", "Permendagri No. 86 Tahun 2017", "Permendagri No. 14 Tahun 2026", "Perbup Mempawah No. 70 Tahun 2020", "SK Bupati Mempawah No. 500.14.1/353/DISKOMINFO/2025"]
     },
     {
       "entity_id": "kab-6102-sekda-hukum",
@@ -268,7 +268,7 @@
       "role_in_sdi": "Ujung Tombak Produsen Data Akar Rumput & Agen Statistik Desa Cantik",
       "current_name": "Pemerintah Desa (60 Desa) & Kelurahan (7 Kelurahan) di 9 Kecamatan Kab. Mempawah",
       "status": "active",
-      "legal_basis": ["UU No. 6 Tahun 2014 tentang Desa", "Kepka BPS tentang Program Desa Cantik"]
+      "legal_basis": ["UU No. 6 Tahun 2014 tentang Desa", "UU No. 28 Tahun 2026 tentang Satu Data Indonesia (Ps. 36-38, 46-47)", "Kepka BPS tentang Program Desa Cantik"]
     },
     {
       "entity_id": "prov-61-gubernur",

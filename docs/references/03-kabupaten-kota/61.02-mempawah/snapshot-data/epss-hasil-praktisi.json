@@ -1,7 +1,13 @@
 {
-  "description": "Hasil EPSS Pemda Mempawah menurut pernyataan arsitek (klaim praktisi, belum ada dokumen resmi yang diarsipkan). cycleYear adalah tahun siklus penilaian EPSS (EPSS 2024 dan EPSS 2026 final yang nilainya sudah keluar); persiapan EPSS 2028 memakai bukti dukung tahun 2026 dan 2027. Dipakai oleh deck prototipe. Ganti dengan dokumen resmi bila sudah ada (PH-0019T).",
-  "verification": "praktisi",
-  "source": "Pernyataan arsitek sistem BPS Mempawah, 2026-12-05",
+  "description": "Hasil resmi EPSS 2026 Pemkab Mempawah berdasarkan Surat Kepala BPS RI Nomor B-365/03000/ES/2026 (10 November 2026) yang telah diarsipkan lokal di docs/references/03-kabupaten-kota/61.02-mempawah/pakar-lapangan/raw/B-365-Hasil-EPSS-2026-Mempawah.pdf. Catatan peringkat Kalbar (peringkat 1 pada 2024 dan peringkat 8 pada 2026) tetap ditandai sebagai informasi praktisi hingga tabel pembanding 14 kab/kota Kalbar resmi diarsipkan. Persiapan EPSS 2028 memakai bukti dukung tahun 2026 dan 2027.",
+  "verification": "dokumen-resmi",
+  "officialDocument": {
+    "letterNumber": "B-365/03000/ES/2026",
+    "date": "2026-11-10",
+    "issuer": "Kepala Badan Pusat Statistik Republik Indonesia",
+    "archivePath": "docs/references/03-kabupaten-kota/61.02-mempawah/pakar-lapangan/raw/B-365-Hasil-EPSS-2026-Mempawah.pdf"
+  },
+  "source": "Surat Kepala BPS RI No. B-365/03000/ES/2026 (10 Nov 2026); catatan peringkat Kalbar dari praktisi BPS Mempawah (2026-12-05)",
   "assessments": [
     {
       "cycleYear": 2024,
@@ -11,8 +17,32 @@
     {
       "cycleYear": 2026,
       "ips": 2.9,
+      "predicate": "Baik",
+      "expectedValue": 2.83,
+      "nationalAvg": 2.73,
+      "districtNationalAvg": 2.6,
       "rankKalbar": 8
     }
+  ],
+  "domainScores2026": {
+    "prinsipSdi": 3.0,
+    "kualitasData": 2.79,
+    "prosesBisnis": 2.9,
+    "kelembagaan": 2.91,
+    "statistikNasional": 2.89
+  },
+  "indicatorDistribution2026": {
+    "level1": 1,
+    "level2": 3,
+    "level3": 34,
+    "level4": 0,
+    "level5": 0
+  },
+  "gapIndicators2026": [
+    { "code": "20502", "name": "Konsistensi Statistik", "score": 1, "object": "kegiatan_statistik" },
+    { "code": "30302", "name": "Analisis Data", "score": 2, "object": "kegiatan_statistik" },
+    { "code": "40302", "name": "Penyelenggaraan Forum Satu Data Indonesia", "score": 2, "object": "penyelenggara" },
+    { "code": "50301", "name": "Perencanaan Pembangunan Statistik", "score": 2, "object": "penyelenggara" }
   ],
   "archiveStageIps": 2.558,
   "targetIps2028": 3.97

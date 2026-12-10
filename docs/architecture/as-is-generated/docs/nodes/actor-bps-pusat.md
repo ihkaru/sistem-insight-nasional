@@ -22,7 +22,7 @@ title: "BPS RI (nat-stat-authority)"
         </tr>
         <tr>
             <th>Description</th>
-            <td>Penyelenggara Statistik Dasar, Pembina Data Statistik nasional, dan pengelola DTSEN (UU 16/1997, Perpres 39/2019, Inpres 4/2025, dalam proses revisi RUU Statistik).</td>
+            <td>Penyelenggara Statistik Dasar, Pembina Data Statistik nasional, dan pengelola DTSEN (UU 16/1997, UU No. 28/2026 tentang SDI Ps. 40 &amp; 44-45, Inpres 4/2025, dalam proses revisi RUU Statistik).</td>
         </tr>
         <tr>
             <th>Node Type</th>

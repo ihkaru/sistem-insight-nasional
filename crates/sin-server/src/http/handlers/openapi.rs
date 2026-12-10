@@ -142,6 +142,13 @@ const OPENAPI_RAW_JSON: &str = r#"{
         "responses": { "200": { "description": "Laporan model CALM" } }
       }
     },
+    "/governance": {
+      "get": {
+        "tags": ["Dokumen, Kamus, & Graf"],
+        "summary": "Governance-as-Code NIST OSCAL 1.1.3: 38 Indikator EPSS (B-365 = 2,90) x UU 28/2026 SDI x Gerbang Anggaran & 23 OPD",
+        "responses": { "200": { "description": "Laporan evaluasi tata kelola EPSS-UU 28/2026" } }
+      }
+    },
     "/growth-quality": {
       "get": {
         "tags": ["Dashboard Analitik & Target 2030"],

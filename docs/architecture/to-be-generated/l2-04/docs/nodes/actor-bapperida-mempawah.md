@@ -22,7 +22,7 @@ title: "Bapperida Mempawah (kab-6102-koordinator-daerah)"
         </tr>
         <tr>
             <th>Description</th>
-            <td>Pengampu Renja, RKPD, dan Forum Satu Data Indonesia.</td>
+            <td>Koordinator &amp; Sekretariat Forum SDI (SK 353/2025) serta pengampu verifikasi Renja-PD, RKPD (Permendagri 86/2017 &amp; 14/2026), dan Renaksi SDI.</td>
         </tr>
         <tr>
             <th>Node Type</th>

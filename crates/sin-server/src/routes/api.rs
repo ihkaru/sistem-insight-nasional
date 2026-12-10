@@ -12,6 +12,7 @@ pub fn routes(route: &mut Router) {
         route.get("/openapi.json", openapi::openapi_spec);
         route.get("/taxonomy", api::taxonomy);
         route.get("/architecture", api::architecture);
+        route.get("/governance", api::governance);
         route.get("/growth-quality", api::growth_quality);
         route.get("/welfare", api::welfare);
         route.get("/macro-targets", api::macro_targets);

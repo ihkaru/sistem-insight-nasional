@@ -22,7 +22,7 @@ title: "SIMBATIK / Sistem EPSS BPS (epss.bps.go.id)"
         </tr>
         <tr>
             <th>Description</th>
-            <td>Sistem evaluasi maturitas statistik sektoral (5 Domain, 19 Aspek, 38 Indikator -&gt; skor IPS; skor arsip Mempawah 2026 &#x3D; 2,558 dan hasil terbaru menurut praktisi 2,90).</td>
+            <td>Sistem evaluasi maturitas statistik sektoral (5 Domain, 19 Aspek, 38 Indikator -&gt; skor IPS resmi B-365 Mempawah 2026 &#x3D; 2,90 Baik: 34xL3 + 4 gap; naik dari skor pra-perbaikan pleno 2,558).</td>
         </tr>
         <tr>
             <th>Node Type</th>

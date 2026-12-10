@@ -3,10 +3,10 @@ architecture: ../../../../../../architecture/to-be/subsystems/l2-04-delivery-hil
 url-to-local-file-mapping: ../../../../../../architecture/url-mapping.json
 node-id: data-deck-presentasi-1klik
 id: "data-deck-presentasi-1klik"
-title: "Prototipe Deck Presentasi 1-Klik"
+title: "Mode Paparan Terpadu 1-Klik"
 ---
 
-# Prototipe Deck Presentasi 1-Klik
+# Mode Paparan Terpadu 1-Klik
 
 ## Details
 <div class="table-container">
@@ -18,11 +18,11 @@ title: "Prototipe Deck Presentasi 1-Klik"
         </tr>
         <tr>
             <th>Name</th>
-            <td>Prototipe Deck Presentasi 1-Klik</td>
+            <td>Mode Paparan Terpadu 1-Klik</td>
         </tr>
         <tr>
             <th>Description</th>
-            <td>Berkas presentasi interaktif (/deck/indikator-strategis dan /insight/{slug}/deck) berbasis deck-model.json serta katalog editorial untuk Kepala BPS narasumber dan forum pimpinan.</td>
+            <td>Mode paparan terpadu pada komponen UI yang sama (Kualitas Pertumbuhan, Kesejahteraan, Kebijakan, Tata Kelola EPSS-UU 28/2026, &amp; artikel) untuk forum pimpinan dan koordinasi lintas OPD.</td>
         </tr>
         <tr>
             <th>Node Type</th>

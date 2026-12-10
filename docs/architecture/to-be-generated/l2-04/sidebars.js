@@ -14,6 +14,7 @@ module.exports = {
                 'nodes/actor-bapperida-mempawah',
                 'nodes/actor-tpid-mempawah',
                 'nodes/actor-opd-mempawah',
+                'nodes/actor-inspektorat-mempawah',
                 'nodes/web-portal-publik-mempawah',
                 'nodes/data-deck-presentasi-1klik',
                 'nodes/data-dosier-indikator-12jam',
@@ -30,14 +31,16 @@ module.exports = {
                 'relationships/rel-l2-04-dprd-reviews-dosier',
                 'relationships/rel-l2-04-bapperida-uses-dosier-epss',
                 'relationships/rel-l2-04-tpid-uses-lembar',
-                'relationships/rel-l2-04-opd-uses-gate-epss'
+                'relationships/rel-l2-04-opd-uses-gate-epss',
+                'relationships/rel-l2-04-inspektorat-audits-lppd-epss'
             ],
         },
         {
             type: 'category',
             label: 'Flows',
             items: [
-                'flows/flow-l2-04-role-portal-and-feedback'
+                'flows/flow-l2-04-role-portal-and-feedback',
+                'flows/flow-l2-04-governance-budget-gate'
             ],
         },
     ],

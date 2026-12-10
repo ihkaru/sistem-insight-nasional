@@ -43,6 +43,8 @@
         <li><a href="/api-docs/scalar">Referensi Interaktif OpenAPI 3.1 (Scalar)</a></li>
         <li><a href="/api/v1/openapi.json">Spesifikasi Mesin OpenAPI 3.1 JSON</a></li>
         <li><Link href="/arsitektur">Arsitektur FINOS CALM (L1/L2)</Link></li>
+        <li><Link href="/tata-kelola">Tata Kelola EPSS × UU 28/2026 (OSCAL)</Link></li>
+        <li><a href="/api/v1/governance">JSON API Tata Kelola &amp; Gerbang Anggaran</a></li>
         <li><a href="/api/v1/growth-quality">JSON API Kualitas Pertumbuhan (RI &amp; Mempawah)</a></li>
         <li><a href="/api/v1/welfare">JSON API Kesejahteraan 5+1</a></li>
         <li><a href="/api/v1/macro-targets">JSON API Target Makro 2015–2030</a></li>

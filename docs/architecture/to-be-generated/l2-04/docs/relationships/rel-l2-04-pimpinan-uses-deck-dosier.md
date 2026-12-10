@@ -18,7 +18,7 @@ title: "Rel L2 04 Pimpinan Uses Deck Dosier"
         </tr>
         <tr>
             <th>Description</th>
-            <td>Pimpinan daerah memakai portal web lintas peran, deck presentasi, dan dosier 12 jam saat rapat strategis dan LKPJ</td>
+            <td>Pimpinan daerah &amp; Sekda (TAPD) memakai portal web, paparan terpadu, dan dosier 12 jam untuk penyelarasan RKA-SKPD (PP 12/2019 Ps. 101) dan LKPJ</td>
         </tr>
         </tbody>
     </table>

@@ -2501,7 +2501,7 @@
       "phase_file": "docs/roadmap/phases/0101-0120-evolusi-hukum-sdi-ruu-statistik-dan-institusionalisasi.md",
       "executor": "human_only",
       "executor_label": "HUMAN - Pemantauan Hukum",
-      "status": "todo",
+      "status": "done",
       "on_demand": false,
       "priority_tier": "P4-horizon",
       "human_roles": [
@@ -2512,10 +2512,10 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Arsipkan naskah resmi Undang-Undang Satu Data Indonesia (yang telah disahkan Paripurna DPR",
-      "description": "Arsipkan naskah resmi Undang-Undang Satu Data Indonesia (yang telah disahkan Paripurna DPR 6 Oktober 2026) begitu Lembaran Negara tersedia di JDIH Setneg/BPK -> memicu `PH-0102` `[AGENT]` pembaruan tabel pasal di `kerangka-hukum-ssn-sdi.md`.",
+      "title": "Arsipkan naskah resmi UU Nomor 28 Tahun 2026 tentang Satu Data Indonesia (LNRI 2026/183)",
+      "description": "Arsipkan naskah resmi UU Nomor 28 Tahun 2026 tentang Satu Data Indonesia (LNRI 2026 No. 183 / TLNRI No. 7223, berlaku 3 November 2026) -> memicu PH-0102 pembaruan kerangka-hukum-ssn-sdi.md, FINOS CALM, dan katalog NIST OSCAL 38 indikator EPSS (selesai 2026-12-10).",
       "next_actions": [
-        "Eksekusi PH-0101 sesuai spesifikasi pada docs/roadmap/phases/0101-0120-evolusi-hukum-sdi-ruu-statistik-dan-institusionalisasi.md"
+        "Pantau terbitnya PP/Perpres pelaksana UU 28/2026 sebelum batas 3 November 2027 (PH-0103)"
       ]
     },
     {

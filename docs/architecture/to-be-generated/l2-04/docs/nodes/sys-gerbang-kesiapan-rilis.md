@@ -3,10 +3,10 @@ architecture: ../../../../../../architecture/to-be/subsystems/l2-04-delivery-hil
 url-to-local-file-mapping: ../../../../../../architecture/url-mapping.json
 node-id: sys-gerbang-kesiapan-rilis
 id: "sys-gerbang-kesiapan-rilis"
-title: "Gerbang Kesiapan Rilis Data OPD"
+title: "Gerbang Kesiapan Rilis dan Policy Gate EPSS"
 ---
 
-# Gerbang Kesiapan Rilis Data OPD
+# Gerbang Kesiapan Rilis dan Policy Gate EPSS
 
 ## Details
 <div class="table-container">
@@ -18,11 +18,11 @@ title: "Gerbang Kesiapan Rilis Data OPD"
         </tr>
         <tr>
             <th>Name</th>
-            <td>Gerbang Kesiapan Rilis Data OPD</td>
+            <td>Gerbang Kesiapan Rilis dan Policy Gate EPSS</td>
         </tr>
         <tr>
             <th>Description</th>
-            <td>Kartu data, label keandalan A/B/C, daftar pertanyaan sulit beserta jawabannya, dan kebijakan revisi untuk mengatasi kecemasan rilis (P3).</td>
+            <td>Mesin evaluator deterministik berbasis katalog NIST OSCAL 1.1.3 (38 indikator EPSS B-365 &#x3D; 2,90), kartu data A/B/C, serta cek kesiapan gerbang Renja/RKA/LPPD.</td>
         </tr>
         <tr>
             <th>Node Type</th>

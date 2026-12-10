@@ -22,7 +22,7 @@ title: "Alur As-Is Pembinaan Statistik Sektoral (SPESIAL) &amp; Penilaian EPSS"
         </tr>
         <tr>
             <th>Description</th>
-            <td>Alur berjalan pembinaan oleh BPS Mempawah (TPSS -&gt; SPESIAL) dan evaluasi kematangan OPD di SIMBATIK EPSS (skor arsip IPS 2026 &#x3D; 2,558 dan hasil terbaru menurut praktisi 2,90).</td>
+            <td>Alur berjalan pembinaan oleh BPS Mempawah (TPSS -&gt; SPESIAL 14 kegiatan, 2 prioritas BPKAD &amp; DPMPTSPKUKM) dan evaluasi kematangan OPD di SIMBATIK EPSS (skor resmi B-365 IPS 2026 &#x3D; 2,90 Baik).</td>
         </tr>
         </tbody>
     </table>

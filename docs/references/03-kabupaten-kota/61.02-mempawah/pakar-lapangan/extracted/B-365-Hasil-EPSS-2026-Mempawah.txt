@@ -1,0 +1,1409 @@
+KEPALA BADAN PUSAT STATISTIK
+REPUBLIK INDONESIA
+Nomor
+: B-365/03000/ES/2026
+Jakarta, 10 November 2026
+Sifat
+: Biasa
+Lampiran : 1 (satu) set
+Hal
+: Hasil Evaluasi Penyelenggaraan Statistik Sektoral (EPSS)
+Yth. Bupati Mempawah
+di Tempat
+Sesuai dengan amanat Undang-Undang Nomor 16 Tahun 1997 tentang Statistik
+untuk mengembangkan Sistem Statistik Nasional yang andal, efektif, dan efisien, Badan
+Pusat Statistik (BPS) telah melakukan evaluasi atas penyelenggaraan statistik sektoral
+pada Pemerintah Kabupaten Mempawah tahun 2026. Pelaksanaan evaluasi berpedoman
+pada Peraturan Badan Pusat Statistik Nomor 3 Tahun 2022 tentang Evaluasi
+Penyelenggaraan Statistik Sektoral.
+Tujuan Evaluasi Penyelenggaraan Statistik Sektoral (EPSS) untuk mengukur capaian
+kemajuan penyelenggaraan statistik sektoral, meningkatkan kualitas penyelenggaraan
+statistik sektoral, dan meningkatkan kualitas pelayanan publik di bidang statistik pada
+instansi pusat dan pemerintahan daerah. Selain itu, evaluasi ini juga bertujuan untuk
+memberikan saran perbaikan dan rekomendasi dalam penyelenggaraan statistik sektoral
+di lingkungan Pemerintah Kabupaten Mempawah.
+Berdasarkan hasil EPSS, nilai Indeks Pembangunan Statistik (IPS) Pemerintah
+Kabupaten Mempawah tahun 2026 adalah 2,90 dengan predikat “Baik”. Rincian hasil
+evaluasi dan rekomendasi untuk perbaikan penyelenggaraan kegiatan statistik sektoral
+disampaikan pada Lampiran.
+Demikian laporan hasil pelaksanaan EPSS tahun 2026 di lingkungan Pemerintah
+Kabupaten Mempawah. Kami menghargai upaya Saudara beserta seluruh jajaran dalam
+penyelenggaraan statistik sektoral dan pengembangan Sistem Statistik Nasional.
+Selanjutnya, diharapkan agar hasil EPSS ini digunakan sebagai dasar dalam peningkatan
+kualitas penyelenggaraan statistik sektoral secara berkelanjutan di lingkungan Pemerintah
+Kabupaten Mempawah.
+Atas perhatian dan kerja samanya, kami sampaikan terima kasih.
+
+Kepala Badan Pusat Statistik RI,
+
+Amalia Adininggar Widyasanti
+Tembusan:
+1. Menteri Perencanaan Pembangunan Nasional/Kepala Bappenas;
+2. Menteri Pendayagunaan Aparatur Negara dan Reformasi Birokrasi; dan
+3. Menteri Dalam Negeri.
+
+* Dokumen ini telah ditandatangani secara elektronik menggunakan sertifikat elektronik yang diterbitkan oleh Balai Sertifikasi Elektronik (BSrE), BSSN
+* Pindai kode QR di samping untuk menampilkan file asli
+
+Pemerintah Kabupaten Mempawah
+
+Laporan Hasil
+Evaluasi Penyelenggaraan Statistik Sektoral 2026
+* Dokumen ini telah ditandatangani secara elektronik menggunakan sertifikat elektronik yang diterbitkan oleh Balai Sertifikasi Elektronik (BSrE), BSSN
+* Pindai kode QR di samping untuk menampilkan file asli
+
+1
+
+LAMPIRAN
+
+Laporan Hasil
+Evaluasi Penyelenggaraan Statistik Sektoral 2026
+* Dokumen ini telah ditandatangani secara elektronik menggunakan sertifikat elektronik yang diterbitkan oleh Balai Sertifikasi Elektronik (BSrE), BSSN
+* Pindai kode QR di samping untuk menampilkan file asli
+
+2
+
+Evaluasi Penyelenggaraan Statistik Sektoral
+
+DASAR HUKUM
+
+a. Undang-Undang Nomor 16 Tahun 1997 tentang Statistik.
+b. Peraturan Pemerintah Nomor 51 Tahun 1999 tentang Penyelenggaraan Statistik.
+c. Peraturan Presiden Nomor 12 Tahun 2025 tentang Rencana Pembangunan Jangka
+Menengah Nasional Tahun 2025-2029.
+d. Peraturan Badan Pusat Statistik Nomor 3 Tahun 2022 tentang Evaluasi
+Penyelenggaraan Statistik Sektoral.
+
+PENJELASAN UMUM
+
+Statistik memiliki arti penting dalam penyusunan kebijakan pembangunan nasional.
+Kegiatan statistik dituntut untuk menghasilkan statistik yang berkualitas, cepat, dan
+beragam sesuai kebutuhan pengguna. Oleh karena itu, diperlukan pelaksanaan Evaluasi
+Penyelenggaraan Statistik Sektoral (EPSS) untuk mengukur tingkat kematangan
+penyelenggaraan statistik pada instansi pemerintah.
+
+EPSS adalah suatu proses penilaian yang dilakukan Badan Pusat Statistik (BPS)
+secara sistematis melalui verifikasi dan validasi informasi terhadap hasil penilaian mandiri
+untuk mengukur tingkat kematangan penyelenggaraan statistik sektoral. Secara detail,
+penyelenggaraan EPSS bertujuan untuk:
+a. mengukur capaian kemajuan penyelenggaraan statistik sektoral pada instansi pusat
+dan pemerintahan daerah;
+b. meningkatkan kualitas penyelenggaraan statistik sektoral pada instansi pusat dan
+pemerintahan daerah; dan
+c. meningkatkan kualitas pelayanan publik di bidang statistik pada instansi pusat dan
+pemerintahan daerah.
+
+Keluaran EPSS adalah Indeks Pembangunan Statistik (IPS), yaitu suatu indikator yang
+menggambarkan tingkat kematangan penyelenggaraan statistik sektoral di masing-masing
+instansi pemerintah penyelenggara kegiatan statistik sektoral. Indeks ini, selain disajikan
+secara umum, juga disajikan menurut domain dan aspek. IPS merupakan salah satu
+indikator penilaian Reformasi Birokrasi (RB) General dan Pemerintahan Digital untuk
+seluruh instansi pemerintah. Selain itu, IPS juga dapat menjadi ukuran dalam
+penyelenggaraan urusan statistik di tingkat pemerintahan daerah.
+
+METODOLOGI
+
+EPSS dilaksanakan pada seluruh instansi pusat, pemerintah provinsi, dan pemerintah
+kabupaten/kota yang menyelenggarakan kegiatan statistik sektoral. Penilaian EPSS di
+lakukan melalui berbagai tahapan, mencakup tahapan penilaian mandiri, penilaian
+dokumen, dan penilaian interviu, serta penilaian visitasi jika diperlukan.
+EPSS mengukur tingkat kematangan penyelenggaraan statistik sektoral pada instansi
+pemerintah yang terdiri atas 5 (lima) tingkat kematangan sebagaimana dijelaskan pada
+Tabel 1.
+
+Laporan Hasil
+Evaluasi Penyelenggaraan Statistik Sektoral 2026
+* Dokumen ini telah ditandatangani secara elektronik menggunakan sertifikat elektronik yang diterbitkan oleh Balai Sertifikasi Elektronik (BSrE), BSSN
+* Pindai kode QR di samping untuk menampilkan file asli
+
+3
+
+Evaluasi Penyelenggaraan Statistik Sektoral
+
+Tabel 1
+Tingkat Kematangan dan Kriteria dalam EPSS
+Tingkat Kematangan
+(1)
+
+Kriteria
+(2)
+
+Level 1 Rintisan
+
+Proses penyelenggaraan statistik sektoral belum dilakukan oleh
+seluruh unit kerja.
+
+Level 2 Terkelola
+
+Proses penyelenggaraan statistik sektoral telah dilakukan oleh
+seluruh unit kerja, namun masih menggunakan standar yang
+hanya berlaku di unit kerja itu sendiri.
+
+Level 3 Terdefinisi
+
+Proses penyelenggaraan statistik sektoral telah diharmonisasi
+dan kemudian ditetapkan sebuah standar/pedoman oleh unit
+yang melaksanakan fungsi manajemen dan berlaku untuk
+seluruh unit kerja dalam organisasi.
+
+Level 4 Terpadu dan Terukur
+
+Proses penyelenggaraan statistik sektoral telah dilakukan
+secara terpadu dan telah berkontribusi pada kinerja organisasi.
+Kinerja penyelenggaraan statistik sektoral dapat diukur melalui
+kegiatan reviu dan evaluasi pada setiap proses
+
+Level 5 Optimum
+
+Proses penyelenggaraan statistik sektoral telah dilakukan
+peningkatan kualitas secara berkesinambungan berdasarkan
+hasil reviu dan evaluasi.
+
+EPSS menghasilkan Indeks Pembangunan Statistik dengan predikat yang disajikan dalam
+Tabel 2.
+Tabel 2
+Predikat Indeks Hasil EPSS
+Nilai
+
+Predikat
+
+4,2 – 5,0
+
+Memuaskan
+
+3,5 – <4,2
+
+Sangat Baik
+
+2,6 – <3,5
+
+Baik
+
+1,8 – <2,6
+
+Cukup
+
+< 1,8
+
+Kurang
+
+(1)
+
+(2)
+
+Laporan Hasil
+Evaluasi Penyelenggaraan Statistik Sektoral 2026
+* Dokumen ini telah ditandatangani secara elektronik menggunakan sertifikat elektronik yang diterbitkan oleh Balai Sertifikasi Elektronik (BSrE), BSSN
+* Pindai kode QR di samping untuk menampilkan file asli
+
+4
+
+Evaluasi Penyelenggaraan Statistik Sektoral
+
+Adapun cakupan yang dinilai dari EPSS meliputi 5 domain, 19 aspek, dan 38 indikator.
+
+Catatan:
+Domain
+
+Aspek
+
+Indikator
+
+INDEKS PEMBANGUNAN STATISTIK NASIONAL
+
+Tabel 3
+Nilai Indeks Hasil EPSS 2026 menurut Domain dan Jenis Instansi Pemerintah
+
+Indeks
+
+Nasional
+
+(1)
+
+Jenis Instansi Pemerintah
+Kementerian
+
+LPNK
+
+(2)
+
+(3)
+
+(4)
+
+IPS
+
+2,73
+
+3,08
+
+Domain
+Prinsip SDI
+
+2,82
+
+Domain
+Kualitas Data
+
+Instansi
+Pemprov
+Lain
+
+Pemkab Pemkota
+
+(5)
+
+(6)
+
+(7)
+
+(8)
+
+3,10
+
+2,78
+
+2,90
+
+2,60
+
+2,93
+
+3,19
+
+3,13
+
+2,86
+
+2,98
+
+2,68
+
+3,07
+
+2,65
+
+3,02
+
+3,05
+
+2,70
+
+2,78
+
+2,53
+
+2,84
+
+Domain Proses
+Bisnis Statistik
+
+2,78
+
+3,07
+
+3,18
+
+2,77
+
+2,90
+
+2,67
+
+2,97
+
+Domain
+Kelembagaan
+
+2,72
+
+3,10
+
+3,07
+
+2,88
+
+2,95
+
+2,58
+
+2,89
+
+Domain Statistik
+Nasional
+
+2,62
+
+2,90
+
+3,03
+
+2,62
+
+2,91
+
+2,50
+
+2,80
+
+Laporan Hasil
+Evaluasi Penyelenggaraan Statistik Sektoral 2026
+* Dokumen ini telah ditandatangani secara elektronik menggunakan sertifikat elektronik yang diterbitkan oleh Balai Sertifikasi Elektronik (BSrE), BSSN
+* Pindai kode QR di samping untuk menampilkan file asli
+
+5
+
+Evaluasi Penyelenggaraan Statistik Sektoral
+
+LAMPIRAN
+
+Laporan Hasil
+Evaluasi Penyelenggaraan Statistik Sektoral 2026
+* Dokumen ini telah ditandatangani secara elektronik menggunakan sertifikat elektronik yang diterbitkan oleh Balai Sertifikasi Elektronik (BSrE), BSSN
+* Pindai kode QR di samping untuk menampilkan file asli
+
+6
+
+Hasil Evaluasi Penyelenggaraan Statistik
+Sektoral 2026
+
+KEGIATAN STATISTIK SEKTORAL
+
+Kegiatan statistik sektoral yang dinilai pada Pemerintah Kabupaten Mempawah
+adalah:
+
+a. Kompilasi Produk Administrasi Data Pencari Kerja dan Penempatan Tenaga Kerja
+Kabupaten Mempawah, Tahun 2024
+b. Kompilasi Produk Data Profil Kesehatan Kabupaten Mempawah, Tahun 2024
+
+HASIL PENILAIAN
+
+Hasil penilaian dapat dilihat secara rinci pada Tabel 4 dan Tabel 5.
+Tabel 4
+Nilai Indeks Pembangunan Statistik dan Nilai Indeks Domain
+Domain
+
+Bobot
+
+(1)
+
+(2)
+
+Nilai
+Harapan
+
+Nilai
+Nasional
+
+Nilai Hasil
+Penilaian
+
+(3)
+
+(4)
+
+(5)
+
+Domain Prinsip SDI
+
+28%
+
+2,83
+
+2,82
+
+3,00
+
+Domain Kualitas Data
+
+24%
+
+2,83
+
+2,65
+
+2,79
+
+Domain Proses Bisnis Statistik
+
+19%
+
+2,83
+
+2,78
+
+2,90
+
+Domain Kelembagaan
+
+17%
+
+2,83
+
+2,72
+
+2,91
+
+Domain Statistik Nasional
+
+12%
+
+2,83
+
+2,62
+
+2,89
+
+Indeks Pembangunan Statistik
+
+100%
+
+2,83
+
+2,73
+
+2,90
+
+Laporan Hasil
+Evaluasi Penyelenggaraan Statistik Sektoral 2026
+* Dokumen ini telah ditandatangani secara elektronik menggunakan sertifikat elektronik yang diterbitkan oleh Balai Sertifikasi Elektronik (BSrE), BSSN
+* Pindai kode QR di samping untuk menampilkan file asli
+
+7
+
+Hasil Evaluasi Penyelenggaraan Statistik
+Sektoral 2026
+
+Tabel 5
+Nilai Indeks Aspek
+Domain/Aspek
+
+Bobot1
+
+Nilai Indeks
+
+Standar Data Statistik
+
+25%
+
+3,00
+
+Metadata Statistik
+
+25%
+
+3,00
+
+Interoperabilitas Data
+
+25%
+
+3,00
+
+Kode Referensi dan/atau Data Induk
+
+25%
+
+3,00
+
+Relevansi
+
+21%
+
+3,00
+
+Akurasi
+
+16%
+
+3,00
+
+Aktualitas & Ketepatan Waktu
+
+21%
+
+3,00
+
+Aksesibilitas
+
+21%
+
+3,00
+
+Keterbandingan & Konsistensi
+
+21%
+
+2,00
+
+Perencanaan Data
+
+32%
+
+3,00
+
+Pengumpulan Data
+
+26%
+
+3,00
+
+Pemeriksaan Data
+
+21%
+
+2,50
+
+Penyebarluasan Data
+
+21%
+
+3,00
+
+Profesionalitas
+
+35%
+
+3,00
+
+SDM yang Memadai dan Kapabel
+
+30%
+
+3,00
+
+Pengorganisasian Statistik
+
+35%
+
+2,75
+
+Pemanfaatan Data Statistik
+
+34%
+
+3,00
+
+Pengelolaan Kegiatan Statistik
+
+33%
+
+3,00
+
+Penguatan SSN Berkelanjutan
+
+33%
+
+2,67
+
+(1)
+
+(2)
+
+Domain Prinsip SDI
+
+(3)
+
+Domain Kualitas Data
+
+Domain Proses Bisnis Statistik
+
+Domain Kelembagaan
+
+Domain Statistik Nasional
+
+Catatan: 1 Bobot aspek pembentuk indeks domain
+
+Laporan Hasil
+Evaluasi Penyelenggaraan Statistik Sektoral 2026
+* Dokumen ini telah ditandatangani secara elektronik menggunakan sertifikat elektronik yang diterbitkan oleh Balai Sertifikasi Elektronik (BSrE), BSSN
+* Pindai kode QR di samping untuk menampilkan file asli
+
+8
+
+Hasil Evaluasi Penyelenggaraan Statistik
+Sektoral 2026
+
+KEUNGGULAN, KEKURANGAN, DAN REKOMENDASI
+1. Domain Prinsip Satu Data Indonesia
+Keunggulan:
+·
+
+Penerapan Prinsip Satu Data Indonesia (SDI) di Pemerintah Kabupaten
+Mempawah sudah mencapai predikat baik. Sudah ada kebijakan SDI yang
+mengatur tata kelola data di Pemerintah Kabupaten Mempawah, yang mencakup
+antara lain Aspek Standar Data Statistik, Metadata Statistik, Interoperabilitas Data,
+dan Kode Referensi dan/atau Data Induk.
+
+·
+
+Penerapan Aspek Standar Data Statistik, Metadata Statistik, dan Kode Referensi
+dan/atau Data Induk sudah dilakukan oleh seluruh produsen data sesuai dengan
+Peraturan Bupati Mempawah 71 Tahun 2020 tentang Tata Kelola
+Penyelenggaraan Satu Data Indonesia Tingkat Kabupaten Mempawah. Juga
+terdapat Buku Pedoman Penyelenggaraan Statistik Sektoral Kabupaten
+Mempawah di Lingkungan Pemerintah Kabupaten Mempawah.
+
+·
+
+Variabel dan indikator yang dihasilkan dari kegiatan statistik di Pemerintah
+Kabupaten Mempawah sudah menerapkan Standar Data Statistik Nasional.
+Kegiatan statistik yang dilakukan telah dilengkapi dengan metadata statistik sesuai
+dengan struktur dan format baku yang ditetapkan oleh pembina data statistik.
+Statistik yang dihasilkan juga sudah menggunakan kode referensi kewilayahan
+dengan menerapkan bridging antara kode wilayah kerja statistik BPS dengan kode
+wilayah administrasi Kementerian Dalam Negeri.
+
+Kekurangan:
+·
+
+Pemerintah Kabupaten Mempawah telah mencapai predikat baik pada Domain
+Prinsip Satu Data Indonesia namun belum mencapai predikat sangat baik. Seluruh
+aspek pada domain ini belum dilakukan evaluasi dan reviu secara berkala.
+
+Rekomendasi:
+·
+
+Penerapan Prinsip Satu Data Indonesia harus dilakukan oleh seluruh
+penyelenggara kegiatan statistik sektoral sesuai dengan kebijakan maupun
+pedoman yang telah disusun. Pemerintah Kabupaten Mempawah perlu membuat
+reviu dan evaluasi secara berkala terhadap penerapan prinsip SDI mencakup
+Aspek Penerapan Standar Data Statistik, Metadata Statistik, Interoperabilitas
+Data, dan Kode Referensi dan/atau Data Induk, serta melakukan tindak lanjut dari
+hasil evaluasi untuk meningkatkan kualitas secara berkesinambungan.
+
+2. Domain Kualitas Data
+Keunggulan:
+
+Laporan Hasil
+Evaluasi Penyelenggaraan Statistik Sektoral 2026
+* Dokumen ini telah ditandatangani secara elektronik menggunakan sertifikat elektronik yang diterbitkan oleh Balai Sertifikasi Elektronik (BSrE), BSSN
+* Pindai kode QR di samping untuk menampilkan file asli
+
+9
+
+Hasil Evaluasi Penyelenggaraan Statistik
+Sektoral 2026
+
+·
+
+Penerapan Kualitas Data di Pemerintah Kabupaten Mempawah sudah mencapai
+predikat baik. Pada Aspek Relevansi, Akurasi, Aktualitas dan Ketepatan Waktu,
+serta Aksesibilitas telah dilakukan dengan baik oleh seluruh produsen data dan
+didukung dengan kebijakan dan prosedur baku.
+
+·
+
+Penerapan Aspek Relevansi, Akurasi, Aktualitas dan Ketepatan Waktu, serta
+Aksesibilitas sudah dilakukan oleh seluruh produsen data sesuai dengan
+Pedoman Penyelenggaraan Statistik Sektoral di Lingkungan Pemerintah
+Kabupaten Mempawah.
+
+·
+
+Kegiatan statistik yang dilaksanakan telah mencakup aktivitas penyelarasan data
+yang dibutuhkan oleh pengguna dengan data yang dihasilkan. Kemudian juga
+telah dilakukan pemeriksaan data sesuai petunjuk teknis untuk memastikan
+akurasi data. Selain itu juga telah dilakukan penjaminan aktualitas data serta
+pemantauan ketepatan waktu dengan memastikan jeda waktu tidak terlalu lama
+dari data tersebut dikumpulkan hingga dirilis, serta menginformasikan jadwal rilis
+tersebut kepada pengguna. Selain itu, juga telah tersedia data dalam berbagai
+format pada media yang dapat diakses publik.
+
+Kekurangan:
+·
+
+Pemerintah Kabupaten Mempawah telah mencapai predikat baik pada Domain
+Kualitas Data. Namun, belum seluruh aspek pada domain ini telah mencapai
+predikat baik yaitu pada Aspek Keterbandingan dan Konsistensi.
+
+·
+
+Penerapan Aspek Keterbandingan dan Konsistensi khususnya pada Indikator
+Konsistensi Statistik masih berada pada tingkat rintisan. Belum ditemukan bukti
+dukung yang relevan pada seluruh penyelenggara kegiatan statistik sektoral.
+
+Rekomendasi:
+·
+
+Pemerintah Kabupaten Mempawah melalui produsen datanya perlu melakukan
+dokumentasi proses Konsistensi Statistik sebagai bagian dari tahapan dalam
+Keterbandingan dan Konsistensi pada Kualitas Data.
+
+·
+
+Pemerintah Kabupaten Mempawah perlu membuat reviu dan evaluasi secara
+berkala terhadap Kualitas Data serta melakukan tindak lanjut dari hasil evaluasi
+untuk meningkatkan kualitas secara berkesinambungan.
+
+3. Domain Proses Bisnis Statistik
+Keunggulan:
+·
+
+Penerapan Proses Bisnis Statistik di Pemerintah Kabupaten Mempawah sudah
+mencapai predikat baik. Pada Aspek Perencanaan Data, Pengumpulan Data, dan
+Laporan Hasil
+Evaluasi Penyelenggaraan Statistik Sektoral 2026
+
+* Dokumen ini telah ditandatangani secara elektronik menggunakan sertifikat elektronik yang diterbitkan oleh Balai Sertifikasi Elektronik (BSrE), BSSN
+* Pindai kode QR di samping untuk menampilkan file asli
+
+10
+
+Hasil Evaluasi Penyelenggaraan Statistik
+Sektoral 2026
+
+Penyebarluasan Data telah dilakukan dengan baik oleh seluruh produsen data
+dan didukung dengan kebijakan dan prosedur baku.
+·
+
+Penerapan Aspek Perencanaan Data, Pengumpulan Data, dan Penyebarluasan
+Data sudah dilakukan oleh seluruh produsen data sesuai Peraturan Bupati
+Mempawah 71 Tahun 2020 tentang Tata Kelola Penyelenggaraan Satu Data
+Indonesia Tingkat Kabupaten Mempawah. Terdapat juga Buku Pedoman
+Penyelenggaraan Statistik Sektoral di Lingkup Pemerintah Kabupaten
+Mempawah.
+
+·
+
+Kegiatan statistik yang dilakukan pada tahapan tersebut sudah menerapkan Bisnis
+Proses Penyelenggaraan Kegiatan Statistik yang terstandar (GSBPM). Selain itu,
+proses bisnis statistik yang dilakukan juga telah mengacu pada Kerangka Acuan
+Kerja (KAK) yang telah disusun.
+
+Kekurangan:
+·
+
+Pemerintah Kabupaten Mempawah telah mencapai predikat baik pada Domain
+Proses Bisnis Statistik. Namun, belum seluruh aspek pada domain ini telah
+mencapai predikat baik khususnya pada Aspek Pemeriksaan Data.
+
+·
+
+Penerapan Aspek Pemeriksaan Data khususnya pada Indikator Analisis Data
+masih berada pada tingkat terkelola. Belum ditemukan bukti dukung yang
+menunjukkan adanya proses analisis data pada setiap produsen data sesuai
+dengan prosedur baku yang ditetapkan.
+
+Rekomendasi:
+·
+
+Pemerintah Kabupaten Mempawah perlu membuat reviu dan evaluasi secara
+berkala terhadap Proses Bisnis Statistik serta melakukan tindak lanjut dari hasil
+evaluasi untuk meningkatkan kualitas secara berkesinambungan.
+
+·
+
+Pemerintah Kabupaten Mempawah perlu melakukan dokumentasi Analisis Data
+pada seluruh penyelenggara kegiatan statistik sektoral sebagai bagian dari
+tahapan dalam Pemeriksaan Data pada Proses Bisnis Statistik sesuai dengan
+prosedur baku yang ditetapkan
+
+4. Domain Kelembagaan
+Keunggulan:
+·
+
+Penerapan Kelembagaan di Pemerintah Kabupaten Mempawah sudah mencapai
+predikat baik. Pada Aspek Profesionalitas, SDM yang Memadai dan Kapabel,
+serta Pengorganisasian Statistik telah dilaksanakan dengan baik dan terkoordinasi
+antar instansi penyelenggara kegiatan statistik sektoral.
+
+Laporan Hasil
+Evaluasi Penyelenggaraan Statistik Sektoral 2026
+* Dokumen ini telah ditandatangani secara elektronik menggunakan sertifikat elektronik yang diterbitkan oleh Balai Sertifikasi Elektronik (BSrE), BSSN
+* Pindai kode QR di samping untuk menampilkan file asli
+
+11
+
+Hasil Evaluasi Penyelenggaraan Statistik
+Sektoral 2026
+
+·
+
+Penerapan Aspek Profesionalitas dan Aspek SDM yang Memadai dan Kapabel
+sudah dilakukan oleh seluruh produsen data sesuai Perbup No. 71/2020 dan Buku
+Pedoman Statistik Sektoral.
+
+·
+
+Penerapan Aspek Pengorganisasian Statistik di Pemerintah Daerah Kabupaten
+Mempawah sudah mencapai predikat baik. Hal tersebut ditunjukkan dengan
+adanya Kolaborasi Penyelenggaraan Kegiatan Statistik, Kolaborasi dengan
+Pembina Data Statistik, dan Penyelenggaraan Pelaksanaan Tugas Walidata.
+
+Kekurangan:
+·
+
+Pemerintah Kabupaten Mempawah telah mencapai predikat baik pada Domain
+Kelembagaan. Namun, belum seluruh indikator pada domain ini telah mencapai
+tingkat kematangan terdefinisi, khususnya pada Indikator Penyelenggaraan Forum
+Satu Data (Aspek Pengorganisasian Statistik).
+
+·
+
+Penerapan Aspek Pengorganisasian Statistik khususnya pada Indikator
+Penyelenggaraan Forum Satu Data masih berada pada tingkat terkelola. Dokumen
+Rencana Aksi (Renaksi) Satu Data Indonesia Kabupaten Mempawah belum
+ditetapkan secara definitif yang berlaku untuk seluruh produsen data.
+
+Rekomendasi:
+·
+
+Pemerintah Kabupaten Mempawah perlu mengoptimalkan penyelenggaraan
+Forum Satu Data Indonesia tingkat daerah secara periodik dan terencana guna
+menyepakati Dokumen Rencana Aksi SDI, Daftar Data, dan Data Prioritas Daerah.
+
+·
+
+Pemerintah Kabupaten Mempawah perlu membuat reviu dan evaluasi secara
+berkala terhadap penerapan Aspek Profesionalitas, pemenuhan SDM yang
+Memadai dan Kapabel, serta Pengorganisasian Statistik, dan melakukan tindak
+lanjut dari hasil evaluasi untuk meningkatkan kualitas secara berkesinambungan.
+
+·
+
+Pemerintah Kabupaten Mempawah perlu terus menyelenggarakan program
+pembinaan dan pengembangan kompetensi SDM di bidang statistik sektoral dan
+manajemen data secara berkelanjutan bekerja sama dengan BPS Kabupaten
+Mempawah, serta melakukan evaluasi berkala terhadap pemenuhan kompetensi
+SDM.
+
+·
+
+Sekretariat Forum SDI Kabupaten Mempawah bersama Walidata (Diskominfo)
+dan Pembina Data (BPS) perlu mengoptimalkan penyelenggaraan Forum Satu
+Data untuk menyusun dan menetapkan Dokumen Rencana Aksi (Renaksi) yang
+berlaku untuk seluruh produsen data. Rencana aksi yang telah ditetapkan perlu
+dilaksanakan oleh Walidata/Walidata pendukung.
+
+5. Domain Statistik Nasional
+Keunggulan:
+Laporan Hasil
+Evaluasi Penyelenggaraan Statistik Sektoral 2026
+* Dokumen ini telah ditandatangani secara elektronik menggunakan sertifikat elektronik yang diterbitkan oleh Balai Sertifikasi Elektronik (BSrE), BSSN
+* Pindai kode QR di samping untuk menampilkan file asli
+
+12
+
+Hasil Evaluasi Penyelenggaraan Statistik
+Sektoral 2026
+
+·
+
+Penerapan Statistik Nasional di Pemerintah Kabupaten Mempawah sudah
+mencapai predikat baik. Pada Aspek Pemanfaatan Data Statistik dan Aspek
+Pengelolaan Kegiatan Statistik telah dilakukan dengan baik oleh seluruh produsen
+data bersama Walidata dan Pembina Data Statistik.
+
+·
+
+Penerapan Aspek Pemanfaatan Data Statistik dan Aspek Pengelolaan Kegiatan
+Statistik sudah dilakukan dengan baik oleh seluruh produsen data bersama
+Walidata sesuai Perbup No. 71/2020 dan Pedoman Statistik Sektoral.
+
+·
+
+Penerapan Aspek Penguatan SSN Berkelanjutan di Pemerintah Daerah
+Kabupaten Mempawah sudah mencapai predikat baik. Hal tersebut ditunjukkan
+dengan adanya Penyebarluasan Data dan Pemanfaatan Big Data.
+
+Kekurangan:
+·
+
+Pemerintah Kabupaten Mempawah telah mencapai predikat baik pada Domain
+Statistik Nasional. Namun, belum seluruh indikator pada domain ini telah mencapai
+tingkat kematangan terdefinisi, khususnya pada Indikator Perencanaan
+Pembangunan Statistik (Aspek Penguatan SSN Berkelanjutan).
+
+·
+
+Penerapan Aspek Penguatan SSN Berkelanjutan khususnya pada Indikator
+Perencanaan Pembangunan Statistik masih berada pada tingkat terkelola.
+Dokumen Perencanaan Pembangunan Statistik Kabupaten Mempawah belum
+ditetapkan secara definitif yang berlaku untuk seluruh produsen data.
+
+Rekomendasi:
+·
+
+Pemerintah Kabupaten Mempawah perlu membuat reviu dan evaluasi secara
+berkala terhadap Sistem Statistik Nasional serta melakukan tindak lanjut dari hasil
+evaluasi untuk meningkatkan kualitas secara berkesinambungan.
+
+·
+
+Pemerintah Kabupaten Mempawah perlu membuat reviu dan evaluasi secara
+berkala terhadap penerapan Aspek Pemanfaatan Data Statistik dan Aspek
+Pengelolaan Kegiatan Statistik serta melakukan tindak lanjut dari hasil evaluasi
+untuk meningkatkan kualitas secara berkesinambungan.
+
+·
+
+Pemerintah Kabupaten Mempawah (Bappeda bersama Diskominfo dan
+didampingi BPS) perlu menyusun dan mengesahkan Dokumen Perencanaan
+Pembangunan Statistik. Dokumen tersebut perlu dilaksanakan oleh Pemerintah
+Daerah Kabupaten Mempawah.
+
+Laporan Hasil
+Evaluasi Penyelenggaraan Statistik Sektoral 2026
+* Dokumen ini telah ditandatangani secara elektronik menggunakan sertifikat elektronik yang diterbitkan oleh Balai Sertifikasi Elektronik (BSrE), BSSN
+* Pindai kode QR di samping untuk menampilkan file asli
+
+13
+
+Hasil Evaluasi Penyelenggaraan Statistik
+Sektoral 2026
+
+LAMPIRAN
+
+Laporan Hasil
+Evaluasi Penyelenggaraan Statistik Sektoral 2026
+* Dokumen ini telah ditandatangani secara elektronik menggunakan sertifikat elektronik yang diterbitkan oleh Balai Sertifikasi Elektronik (BSrE), BSSN
+* Pindai kode QR di samping untuk menampilkan file asli
+
+14
+
+Tingkat Kematangan per Indikator
+
+Tabel 6
+Nilai Bobot dan Tingkat Kematangan per Indikator
+Domain
+
+Aspek
+
+Indikator
+
+Bobot1
+
+(1)
+
+(2)
+
+(3)
+
+(4)
+
+Prinsip Satu
+Data
+Indonesia
+
+(5)
+
+Standar Data
+Statistik
+
+Tingkat Kematangan Penerapan
+Standar Data Statistik (SDS)
+
+100%
+
+3,00
+
+Metadata Statistik
+
+Tingkat Kematangan Penerapan
+Metadata Statistik
+
+100%
+
+3,00
+
+Interoperabilitas
+Data
+
+Tingkat Kematangan Penerapan
+Interoperabilitas Data
+
+100%
+
+3,00
+
+Kode Referensi
+dan/atau Data
+Induk
+
+Tingkat Kematangan Penerapan Kode
+Referensi
+
+100%
+
+3,00
+
+Tingkat Kematangan Relevansi Data
+terhadap Pengguna
+
+60%
+
+3,00
+
+Tingkat Kematangan Proses
+Identifikasi Kebutuhan Data
+
+40%
+
+3,00
+
+Tingkat Kematangan Penilaian Akurasi
+Data
+
+100%
+
+3,00
+
+Tingkat Kematangan Penjaminan
+Aktualitas Data
+
+50%
+
+3,00
+
+Tingkat Kematangan Pemantauan
+Ketepatan Waktu Diseminasi
+
+50%
+
+3,00
+
+Tingkat Kematangan Ketersediaan
+Data untuk Pengguna Data
+
+34%
+
+3,00
+
+Tingkat Kematangan Akses Media
+Penyebarluasan Data
+
+33%
+
+3,00
+
+Tingkat Kematangan Penyediaan
+Format Data
+
+33%
+
+3,00
+
+Tingkat Kematangan Keterbandingan
+Data
+
+50%
+
+3,00
+
+Tingkat Kematangan Konsistensi
+Statistik
+
+50%
+
+1,00
+
+Tingkat Kematangan Pendefinisian
+Kebutuhan Statistik
+
+33%
+
+3,00
+
+Tingkat Kematangan Desain Statistik
+
+33%
+
+3,00
+
+Tingkat Kematangan Penyiapan
+Instrumen
+
+34%
+
+3,00
+
+Relevansi
+
+Akurasi
+Aktualitas &
+Ketepatan Waktu
+Kualitas Data
+
+Aksesibilitas
+
+Keterbandingan &
+Konsistensi
+
+Proses Bisnis
+Statistik
+
+Tingkat
+Kematangan
+
+Perencanaan
+Data
+
+Laporan Hasil
+Evaluasi Penyelenggaraan Statistik Sektoral 2026
+* Dokumen ini telah ditandatangani secara elektronik menggunakan sertifikat elektronik yang diterbitkan oleh Balai Sertifikasi Elektronik (BSrE), BSSN
+* Pindai kode QR di samping untuk menampilkan file asli
+
+15
+
+Tingkat Kematangan per Indikator
+
+Domain
+
+Aspek
+
+Indikator
+
+Bobot1
+
+(1)
+
+(2)
+
+(3)
+
+(4)
+
+Proses Bisnis
+Statistik
+
+Tingkat Kematangan Proses
+Pengumpulan Data/Akuisisi Data
+
+100%
+
+3,00
+
+Pemeriksaan
+Data
+
+Tingkat Kematangan Pengolahan Data
+
+50%
+
+3,00
+
+Tingkat Kematangan Analisis Data
+
+50%
+
+2,00
+
+Tingkat Kematangan Diseminasi Data
+
+100%
+
+3,00
+
+Tingkat Kematangan Penjaminan
+Transparansi Informasi Statistik
+
+25%
+
+3,00
+
+Tingkat Kematangan Penjaminan
+Netralitas dan Objektivitas terhadap
+Penggunaan Sumber Data Metodologi
+
+25%
+
+3,00
+
+Tingkat Kematangan Penjaminan
+Kualitas Data
+
+25%
+
+3,00
+
+Tingkat Kematangan Penjaminan
+Konfidensialitas Data
+
+25%
+
+3,00
+
+Tingkat Kematangan Penerapan
+Kompetensi Sumber Daya Manusia
+Bidang Statistik
+
+50%
+
+3,00
+
+Tingkat Kematangan Penerapan
+Kompetensi Sumber Daya Manusia
+Bidang Manajemen Data
+
+50%
+
+3,00
+
+Tingkat Kematangan Kolaborasi
+Penyelenggaraan Kegiatan Statistik
+
+25%
+
+3,00
+
+Tingkat Kematangan
+Penyelenggaraan Forum Satu Data
+Indonesia
+
+25%
+
+2,00
+
+Tingkat Kematangan Kolaborasi
+dengan Pembina Data Statistik
+
+25%
+
+3,00
+
+Tingkat Kematangan
+Penyelenggaraan Pelaksanaan Tugas
+Sebagai Walidata
+
+25%
+
+3,00
+
+Tingkat Kematangan Penggunaan
+Data Statistik Dasar untuk
+Perencanaan, Monitoring, dan
+Evaluasi, dan/atau Penyusunan
+Kebijakan
+
+34%
+
+3,00
+
+Profesionalitas
+
+SDM yang
+Memadai dan
+Kapabel
+
+Pengorganisasian
+Statistik
+
+Statistik
+Nasional
+
+(5)
+
+Pengumpulan
+Data
+
+Penyebarluasan
+Data
+
+Kelembagaan
+
+Tingkat
+Kematangan
+
+Pemanfaatan
+Data Statistik
+
+Laporan Hasil
+Evaluasi Penyelenggaraan Statistik Sektoral 2026
+* Dokumen ini telah ditandatangani secara elektronik menggunakan sertifikat elektronik yang diterbitkan oleh Balai Sertifikasi Elektronik (BSrE), BSSN
+* Pindai kode QR di samping untuk menampilkan file asli
+
+16
+
+Tingkat Kematangan per Indikator
+
+Domain
+
+Aspek
+
+Indikator
+
+Bobot1
+
+(1)
+
+(2)
+
+(3)
+
+(4)
+
+Pemanfaatan
+Data Statistik
+
+Statistik
+Nasional
+
+Pengelolaan
+Kegiatan Statistik
+
+Penguatan SSN
+Berkelanjutan
+
+Tingkat
+Kematangan
+(5)
+
+Tingkat Kematangan Penggunaan
+Data Statistik Sektoral untuk
+Perencanaan, Monitoring, dan
+Evaluasi, dan/atau Penyusunan
+Kebijakan
+
+33%
+
+3,00
+
+Tingkat Kematangan Sosialisasi dan
+Literasi Data Statistik
+
+33%
+
+3,00
+
+Tingkat Kematangan Pelaksanaan
+Rekomendasi Kegiatan Statistik
+
+100%
+
+3,00
+
+Tingkat Kematangan Perencanaan
+Pembangunan Statistik
+
+33%
+
+2,00
+
+Tingkat Kematangan Penyebarluasan
+Data
+
+33%
+
+3,00
+
+Tingkat Kematangan Pemanfaatan Big
+Data
+
+34%
+
+3,00
+
+Catatan: 1 Bobot indikator pembentuk indeks aspek
+
+Laporan Hasil
+Evaluasi Penyelenggaraan Statistik Sektoral 2026
+* Dokumen ini telah ditandatangani secara elektronik menggunakan sertifikat elektronik yang diterbitkan oleh Balai Sertifikasi Elektronik (BSrE), BSSN
+* Pindai kode QR di samping untuk menampilkan file asli
+
+17
+
+* Dokumen ini telah ditandatangani secara elektronik menggunakan sertifikat elektronik yang diterbitkan oleh Balai Sertifikasi Elektronik (BSrE), BSSN
+* Pindai kode QR di samping untuk menampilkan file asli
+
+

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Satu Data Indonesia Compliance & Guardrail Requirement",
-  "description": "Persyaratan tata kelola data, keamanan kredensial, dan kepatuhan regulasi SSN/SDI.",
+  "description": "Persyaratan tata kelola data, keamanan kredensial, gerbang perencanaan/penganggaran, dan kepatuhan regulasi SSN/SDI (UU No. 28 Tahun 2026).",
   "type": "object",
   "properties": {
     "legalBasis": { "type": "string" },
@@ -12,6 +12,11 @@
     "enforcementStatus": {
       "type": "string",
       "enum": ["enforced", "partial-as-is", "planned-to-be"]
+    },
+    "oscalCatalogRef": { "type": "string" },
+    "budgetGateBasis": {
+      "type": "array",
+      "items": { "type": "string" }
     }
   },
   "required": ["legalBasis", "principles", "enforcementStatus"]

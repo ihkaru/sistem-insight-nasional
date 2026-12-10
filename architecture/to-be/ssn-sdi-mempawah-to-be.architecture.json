@@ -6,7 +6,7 @@
   "metadata": [
     {
       "version": "1.1.0",
-      "verified-date": "2026-12-07",
+      "verified-date": "2026-12-10",
       "implementation-status": "portal-and-hub-foundation-live",
       "layer": "L1-Context",
       "region-code-kemendagri": "61.02",
@@ -386,7 +386,7 @@
             "legalBasis": [
               "UU No. 16 Tahun 1997 tentang Statistik",
               "UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi",
-              "Perpres No. 39 Tahun 2019 tentang Satu Data Indonesia"
+              "UU No. 28 Tahun 2026 tentang Satu Data Indonesia (LNRI 2026/183, Ps. 24, 63-64, 88-93)"
             ],
             "enforcementGates": [
               "DOC-04 (sin doctor privacy_ea02)",
@@ -409,6 +409,31 @@
               "Setiap berkas sumber UI Inertia Svelte/CSS/TS wajib <= 300 baris (check:ui-size)",
               "Taksonomi dan katalog artikel bersumber tunggal dari editorial-catalog.json dan sin-core::taxonomy",
               "Visualisasi arsitektur docs dan portal web berasal langsung dari calm docify --export-diagrams svg dan model JSON"
+            ],
+            "enforcementStatus": "enforced"
+          }
+        }
+      ]
+    },
+    "uu28-oscal-governance-budget-gate": {
+      "description": "Governance-as-Code 3-lapis (FINOS CALM + Katalog Kontrol NIST OSCAL 1.1.3 38 Indikator EPSS + Evaluator Gerbang Renja/RKA/LPPD) menyelaraskan UU No. 28/2026 (tenggat 3 Nov 2027), Permendagri 86/2017, PP 12/2019, dan Permendagri 14/2026 secara kolaboratif.",
+      "requirements": [
+        {
+          "requirement-url": "https://sistem-insight-nasional.local/standards/sdi-compliance-requirement.json",
+          "config": {
+            "legalBasis": "UU No. 28/2026 (LNRI 2026/183), Permendagri 86/2017 (Ps. 129-139), PP 12/2019 (Ps. 101-103), Permendagri 14/2026 (Lamp. hlm. 72-73), PP 13/2019, & Perban BPS 3/2022 (B-365 IPS 2,90)",
+            "oscalCatalogRef": "architecture/governance/epss-uu28-oscal-catalog.json",
+            "budgetGateBasis": [
+              "Verifikasi Renja-PD oleh Bapperida (Permendagri 86/2017 Ps. 129-139)",
+              "Indikator IPS & Subkegiatan SIPD 2.20.02.2.01.0019/.0023 RKPD 2027 (Permendagri 14/2026)",
+              "Verifikasi RKA-SKPD oleh TAPD / Sekda (PP 12/2019 Ps. 101-103)",
+              "Validasi LPPD oleh Inspektorat & Laporan Akuntabilitas SDI (PP 13/2019 & UU 28/2026 Ps. 106)"
+            ],
+            "principles": [
+              "Pemisahan objektif 16 indikator Penyelenggara vs 22 indikator Kegiatan Statistik EPSS",
+              "Pemetaan jujur cakupan SIPD e-Walidata (tertutup penuh vs parsial vs perlu peran Walidata/Forum SDI)",
+              "Bagi-pakai data lintas OPD tanpa MoU/PKS (UU 28/2026 Ps. 18 & Ps. 135-136)",
+              "Tenggat 1 tahun penyesuaian data perangkat daerah & Desa/Kelurahan pada 3 November 2027 (Ps. 137-138)"
             ],
             "enforcementStatus": "enforced"
           }

@@ -22,7 +22,7 @@ title: "Bupati dan Pimpinan Daerah (kab-6102-kepala-daerah)"
         </tr>
         <tr>
             <th>Description</th>
-            <td>Pengambil keputusan kebijakan daerah yang menggunakan deck narasumber dan jawaban cepat 12 jam.</td>
+            <td>Pengambil keputusan kebijakan daerah (bersama Sekda selaku Ketua TAPD/Penanggung Jawab Forum SDI) yang memakai deck narasumber, jawaban 12 jam, dan verifikasi RKA-SKPD.</td>
         </tr>
         <tr>
             <th>Node Type</th>

@@ -9,6 +9,7 @@
   import Activity from "lucide-svelte/icons/activity";
   import Compass from "lucide-svelte/icons/compass";
   import Layers from "lucide-svelte/icons/layers";
+  import Scale from "lucide-svelte/icons/scale";
   import Home from "lucide-svelte/icons/home";
   import KeyRound from "lucide-svelte/icons/key-round";
   import ScopeRibbon from "@/components/layout/ScopeRibbon.svelte";
@@ -108,6 +109,13 @@
       >
         <Layers size={15} />
         <span>Arsitektur</span>
+      </Link>
+      <Link
+        href="/tata-kelola"
+        class="btn btn-quiet btn-compact {activePath === '/tata-kelola' ? 'is-active' : ''}"
+      >
+        <Scale size={15} />
+        <span>Tata Kelola</span>
       </Link>
       <button type="button" class="btn btn-quiet btn-compact" onclick={onToggleTheme} aria-label="Ganti Tema">
         {#if theme === "dark"}

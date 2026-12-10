@@ -22,7 +22,7 @@ title: "OPD Mempawah (23 OPD) Lokus BPKAD dan DPMPTSP-UKM (kab-6102-opd-produsen
         </tr>
         <tr>
             <th>Description</th>
-            <td>Penerima manfaat Spoke yang mendapatkan paket bukti EPSS 2026-2027 dan gerbang kesiapan rilis tanpa beban aplikasi baru.</td>
+            <td>Produsen Data Spoke yang menerima pendampingan paket bukti EPSS 2026-2027 (BPKAD &amp; DPMPTSPKUKM) dan gerbang kesiapan rilis tanpa beban aplikasi baru.</td>
         </tr>
         <tr>
             <th>Node Type</th>

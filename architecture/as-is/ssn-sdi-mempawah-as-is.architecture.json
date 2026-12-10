@@ -6,7 +6,7 @@
   "metadata": [
     {
       "version": "0.5.0-as-is-sekali-dayung",
-      "verified-date": "2026-12-04",
+      "verified-date": "2026-12-10",
       "case-study": "Kabupaten Mempawah (Kemendagri 61.02 / BPS 6104)",
       "actor-registry": "docs/references/00-index/actor-registry.json",
       "ea-principles": "docs/architecture/01-enterprise-architecture-principles.md",
@@ -15,14 +15,15 @@
   ],
   "controls": {
     "sdi-four-pillars": {
-      "description": "Kepatuhan 4 prinsip Satu Data Indonesia (Standar Data, Metadata, Interoperabilitas, Kode Referensi) sesuai UU SDI (Okt 2026), Perpres 39/2019, Permendagri 5/2024, dan Perbup Mempawah 70-71/2020.",
+      "description": "Kepatuhan 4 prinsip Satu Data Indonesia (Standar Data, Metadata, Interoperabilitas, Kode Referensi) sesuai UU No. 28 Tahun 2026 tentang SDI (LNRI 2026/183, mencabut Perpres 39/2019 Ps. 139), Permendagri 5/2024, dan Perbup Mempawah 70-71/2020.",
       "requirements": [
         {
           "requirement-url": "https://sistem-insight-nasional.local/standards/sdi-compliance-requirement.json",
           "config": {
-            "legalBasis": "UU SDI (Okt 2026), Perpres No. 39/2019, Permendagri No. 5/2024, & Perbup Mempawah No. 70-71/2020",
-            "principles": ["Standar Data Statistik", "Metadata MS-Keg/Var/Ind", "Interoperabilitas", "Kode Referensi Kemendagri/BPS"],
-            "enforcementStatus": "partial-as-is"
+            "legalBasis": "UU No. 28 Tahun 2026 tentang SDI (berlaku 3 Nov 2026, mencabut Perpres 39/2019 Ps. 139), Permendagri No. 5/2024, & Perbup Mempawah No. 70-71/2020",
+            "principles": ["Standar Data Statistik", "Metadata MS-Keg/Var/Ind", "Interoperabilitas tanpa sentralisasi fisik", "Kode Referensi Kemendagri/BPS"],
+            "enforcementStatus": "partial-as-is",
+            "oscalCatalogRef": "architecture/governance/epss-uu28-oscal-catalog.json"
           }
         }
       ]
@@ -98,7 +99,7 @@
       "unique-id": "actor-bps-pusat",
       "node-type": "actor",
       "name": "BPS RI (nat-stat-authority)",
-      "description": "Penyelenggara Statistik Dasar, Pembina Data Statistik nasional, dan pengelola DTSEN (UU 16/1997, Perpres 39/2019, Inpres 4/2025, dalam proses revisi RUU Statistik)."
+      "description": "Penyelenggara Statistik Dasar, Pembina Data Statistik nasional, dan pengelola DTSEN (UU 16/1997, UU No. 28/2026 tentang SDI Ps. 40 & 44-45, Inpres 4/2025, dalam proses revisi RUU Statistik)."
     },
     {
       "unique-id": "actor-bappenas-sdi",
@@ -290,7 +291,7 @@
       "unique-id": "sys-epss-bps",
       "node-type": "system",
       "name": "SIMBATIK / Sistem EPSS BPS (epss.bps.go.id)",
-      "description": "Sistem evaluasi maturitas statistik sektoral (5 Domain, 19 Aspek, 38 Indikator -> skor IPS; skor arsip Mempawah 2026 = 2,558 dan hasil terbaru menurut praktisi 2,90).",
+      "description": "Sistem evaluasi maturitas statistik sektoral (5 Domain, 19 Aspek, 38 Indikator -> skor IPS resmi B-365 Mempawah 2026 = 2,90 Baik: 34xL3 + 4 gap; naik dari skor pra-perbaikan pleno 2,558).",
       "interfaces": [
         {
           "unique-id": "if-epss-portal",
@@ -1446,7 +1447,7 @@
     {
       "unique-id": "flow-as-is-pembinaan-epss-spesial",
       "name": "Alur As-Is Pembinaan Statistik Sektoral (SPESIAL) & Penilaian EPSS",
-      "description": "Alur berjalan pembinaan oleh BPS Mempawah (TPSS -> SPESIAL) dan evaluasi kematangan OPD di SIMBATIK EPSS (skor arsip IPS 2026 = 2,558 dan hasil terbaru menurut praktisi 2,90).",
+      "description": "Alur berjalan pembinaan oleh BPS Mempawah (TPSS -> SPESIAL 14 kegiatan, 2 prioritas BPKAD & DPMPTSPKUKM) dan evaluasi kematangan OPD di SIMBATIK EPSS (skor resmi B-365 IPS 2026 = 2,90 Baik).",
       "transitions": [
         {
           "relationship-unique-id": "rel-bps-kalbar-coordinates-mempawah",

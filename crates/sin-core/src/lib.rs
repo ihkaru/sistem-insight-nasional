@@ -17,6 +17,7 @@ pub mod facets;
 pub mod feedback;
 pub mod forensics;
 pub mod geo_spatial;
+pub mod governance;
 pub mod growth_quality;
 pub mod ingest;
 pub mod ingest_guard;
@@ -123,6 +124,10 @@ pub use macro_targets::{
 };
 pub use geo_spatial::{
     DesaWilkerstatMuatan, MempawahSpatialIndex, load_mempawah_desa_muatan, mempawah_spatial_index,
+};
+pub use governance::{
+    EpssGovernanceReport, GovernanceBudgetGate, GovernanceControlRow, GovernanceDomainSummary,
+    OpdBudgetGateEvaluation, load_epss_governance_report,
 };
 pub use growth_quality::{
     GROWTH_QUALITY_SNAPSHOT_REL, GrowthQualityReport, load_growth_quality_report,

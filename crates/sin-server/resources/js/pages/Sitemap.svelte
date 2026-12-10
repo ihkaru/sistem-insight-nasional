@@ -118,6 +118,7 @@
           <li><Link href="/timeline?sumber=calendar&tampilan=agenda"><strong>/timeline?sumber=calendar</strong> — Agenda Jadwal Resmi ({total_events} peristiwa · alias 301 dari <code>/kalender</code>)</Link></li>
           <li><Link href="/peta-jalan"><strong>/peta-jalan</strong> — Ruang Kendali Peta Jalan ({roadmap_done}/{roadmap_total} selesai)</Link></li>
           <li><Link href="/arsitektur"><strong>/arsitektur</strong> — Visualisasi Arsitektur FINOS CALM ({calm_models} model + SVG)</Link></li>
+          <li><Link href="/tata-kelola"><strong>/tata-kelola</strong> — Governance-as-Code NIST OSCAL: 38 Indikator EPSS × UU 28/2026 × Gerbang Anggaran</Link></li>
         </ul>
       </div>
 

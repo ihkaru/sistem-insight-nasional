@@ -1,0 +1,4051 @@
+{
+  "catalog": {
+    "uuid": "7d92facb-2099-515d-af42-a82bb9e6cf32",
+    "metadata": {
+      "title": "Katalog Kontrol Tata Kelola EPSS (38 Indikator) x UU No. 28/2026 SDI x Gerbang Anggaran Daerah — Kabupaten Mempawah",
+      "last-modified": "2026-12-10T16:30:00Z",
+      "version": "2026.12.10",
+      "oscal-version": "1.1.3",
+      "props": [
+        {
+          "name": "jurisdiction-code-kemendagri",
+          "value": "61.02"
+        },
+        {
+          "name": "jurisdiction-code-bps",
+          "value": "6104"
+        },
+        {
+          "name": "baseline-letter",
+          "value": "B-365/03000/ES/2026"
+        },
+        {
+          "name": "baseline-letter-date",
+          "value": "2026-11-10"
+        },
+        {
+          "name": "baseline-ips-2026",
+          "value": "2.90"
+        },
+        {
+          "name": "baseline-predicate-2026",
+          "value": "Baik"
+        },
+        {
+          "name": "uu28-effective-date",
+          "value": "2026-11-03"
+        },
+        {
+          "name": "uu28-transition-deadline",
+          "value": "2027-11-03"
+        },
+        {
+          "name": "calm-parent-architecture",
+          "value": "architecture/to-be/ssn-sdi-mempawah-to-be.architecture.json"
+        },
+        {
+          "name": "framing-status",
+          "value": "bahan-diskusi-kolaboratif"
+        }
+      ],
+      "remarks": "Katalog mesin-terbaca berpola NIST OSCAL 1.1.3 sebagai sumber tunggal pemetaan aturan main resmi (UU 28/2026, Permendagri 86/2017 & 14/2026, PP 12/2019, PP 13/2019, Perban BPS 3/2022, SK Bupati 353 & 354/2025) untuk diskusi kolaboratif lintas peran di Kabupaten Mempawah."
+    },
+    "groups": [
+      {
+        "id": "d1",
+        "class": "epss-domain",
+        "title": "1. Prinsip Satu Data Indonesia",
+        "props": [
+          {
+            "name": "domain-weight",
+            "value": "0.28"
+          },
+          {
+            "name": "baseline-domain-index-2026",
+            "value": "3.00"
+          }
+        ],
+        "controls": [
+          {
+            "id": "epss-10101",
+            "class": "kegiatan_statistik",
+            "title": "Penerapan Standar Data Statistik (SDS)",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "10101"
+              },
+              {
+                "name": "aspect",
+                "value": "Standar Data Statistik"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.2500"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "1.0000"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.070000"
+              },
+              {
+                "name": "assessment-object",
+                "value": "kegiatan_statistik"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "3"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "false"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 35(1) & Ps. 52 (5 unsur Standar Data)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "parsial"
+              },
+              {
+                "name": "budget-gates",
+                "value": "renja_bapperida,rkpd_permendagri14"
+              },
+              {
+                "name": "lead-role",
+                "value": "Diskominfo (Walidata) & OPD Lokus"
+              },
+              {
+                "name": "support-roles",
+                "value": "BPS (Pembina); 4 OPD Pelengkap LK-01"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-walidata,kab-6102-opd-produsen-data,kab-6102-bps"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 35(1) & Ps. 52 (5 unsur Standar Data)"
+              },
+              {
+                "href": "#0828a309-f896-5d1f-84c4-cf2001e6b2cc",
+                "rel": "reference",
+                "text": "PERBAN_BPS_4_2019"
+              },
+              {
+                "href": "#6da9a534-d106-5910-b516-34d3ff233b0b",
+                "rel": "reference",
+                "text": "PERBUP_70_71_2020"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-10101_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "e-Walidata memuat kode/satuan DSSD, tetapi 5 komponen LK-01 SDS (konsep, definisi, klasifikasi, ukuran, satuan) diverifikasi bersama Walidata & BPS."
+              },
+              {
+                "id": "epss-10101_evidence",
+                "name": "shared-evidence",
+                "prose": "LK-01 Kamus SDS 23/23 OPD + Berita Acara Reviu Semesteran SDS (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-10101_guidance",
+                "name": "guidance",
+                "prose": "Pendampingan LK-01 bagi 4 OPD pelengkap (Dinsos, Setda, Dispusip, Bapperida) serta reviu berkala semesteran menuju Level 4."
+              }
+            ]
+          },
+          {
+            "id": "epss-10201",
+            "class": "kegiatan_statistik",
+            "title": "Penerapan Metadata Statistik",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "10201"
+              },
+              {
+                "name": "aspect",
+                "value": "Metadata Statistik"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.2500"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "1.0000"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.070000"
+              },
+              {
+                "name": "assessment-object",
+                "value": "kegiatan_statistik"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "3"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "false"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 35(1) & Ps. 53 (8 unsur Metadata machine-readable)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "parsial"
+              },
+              {
+                "name": "budget-gates",
+                "value": "renja_bapperida,lppd_inspektorat"
+              },
+              {
+                "name": "lead-role",
+                "value": "OPD Lokus (BPKAD & DPMPTSPKUKM) & Diskominfo"
+              },
+              {
+                "name": "support-roles",
+                "value": "BPS (Pembina INDAH)"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-opd-produsen-data,kab-6102-walidata,kab-6102-bps"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 35(1) & Ps. 53 (8 unsur Metadata machine-readable)"
+              },
+              {
+                "href": "#9ae71250-5bad-5fdd-bb65-e8d4316ec081",
+                "rel": "reference",
+                "text": "PERBAN_BPS_3_2022"
+              },
+              {
+                "href": "#6da9a534-d106-5910-b516-34d3ff233b0b",
+                "rel": "reference",
+                "text": "PERBUP_70_71_2020"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-10201_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "e-Walidata hanya memuat metadata ringkas indikator; MS-Kegiatan, MS-Variabel, & MS-Indikator lengkap wajib disetujui di INDAH BPS."
+              },
+              {
+                "id": "epss-10201_evidence",
+                "name": "shared-evidence",
+                "prose": "Tangkapan & Ekspor MS-Keg/Var/Ind berstatus Disetujui di INDAH + Laporan Reviu Metadata (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-10201_guidance",
+                "name": "guidance",
+                "prose": "Finalisasi MS-Keg/Var/Ind BPKAD & DPMPTSPKUKM pada portal INDAH disertai reviu berkala semesteran."
+              }
+            ]
+          },
+          {
+            "id": "epss-10301",
+            "class": "kegiatan_statistik",
+            "title": "Penerapan Interoperabilitas Data",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "10301"
+              },
+              {
+                "name": "aspect",
+                "value": "Interoperabilitas Data"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.2500"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "1.0000"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.070000"
+              },
+              {
+                "name": "assessment-object",
+                "value": "kegiatan_statistik"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "3"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "false"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 66-73 (Interoperabilitas waktu nyata tanpa sentralisasi fisik) & Ps. 135-136 (tanpa MoU/PKS)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "parsial"
+              },
+              {
+                "name": "budget-gates",
+                "value": "rkpd_permendagri14,rb_ips_menpanrb"
+              },
+              {
+                "name": "lead-role",
+                "value": "Diskominfo (Prakom & Statistisi)"
+              },
+              {
+                "name": "support-roles",
+                "value": "Bapperida (e-Walidata); 23 OPD"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-walidata,kab-6102-koordinator-daerah,kab-6102-opd-produsen-data"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 66-73 (Interoperabilitas waktu nyata tanpa sentralisasi fisik) & Ps. 135-136 (tanpa MoU/PKS)"
+              },
+              {
+                "href": "#2588fa68-bdd8-5c17-86e6-214b3d01d293",
+                "rel": "reference",
+                "text": "PERMENDAGRI_5_2024"
+              },
+              {
+                "href": "#6da9a534-d106-5910-b516-34d3ff233b0b",
+                "rel": "reference",
+                "text": "PERBUP_70_71_2020"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-10301_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "SIPD e-Walidata menyediakan API DSSD, namun keterbukaan format CSV datar & sinkronisasi dengan Bank Oneda memerlukan peran teknis Prakom Diskominfo."
+              },
+              {
+                "id": "epss-10301_evidence",
+                "name": "shared-evidence",
+                "prose": "Log Uji API Bank Oneda <-> SIPD e-Walidata + Bukti Format CSV Terbuka RFC-4180 (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-10301_guidance",
+                "name": "guidance",
+                "prose": "Perapian berkas lawas .xls & CSV semikolon pada Bank Oneda serta pedoman bagi-pakai lintas OPD tanpa MoU/PKS."
+              }
+            ]
+          },
+          {
+            "id": "epss-10401",
+            "class": "kegiatan_statistik",
+            "title": "Penerapan Kode Referensi",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "10401"
+              },
+              {
+                "name": "aspect",
+                "value": "Kode Referensi & Data Induk"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.2500"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "1.0000"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.070000"
+              },
+              {
+                "name": "assessment-object",
+                "value": "kegiatan_statistik"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "3"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "false"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 56-58 (Kode Referensi, Data Induk, & Katalog Data Nasional)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "tertutup_penuh"
+              },
+              {
+                "name": "budget-gates",
+                "value": "renja_bapperida,lppd_inspektorat"
+              },
+              {
+                "name": "lead-role",
+                "value": "Diskominfo (Walidata) & OPD Lokus"
+              },
+              {
+                "name": "support-roles",
+                "value": "BPS (Wilkerstat 2026_1); 9 Kecamatan"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-walidata,kab-6102-bps,kab-6102-walidata-pendukung-kecamatan"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 56-58 (Kode Referensi, Data Induk, & Katalog Data Nasional)"
+              },
+              {
+                "href": "#2588fa68-bdd8-5c17-86e6-214b3d01d293",
+                "rel": "reference",
+                "text": "PERMENDAGRI_5_2024"
+              },
+              {
+                "href": "#6da9a534-d106-5910-b516-34d3ff233b0b",
+                "rel": "reference",
+                "text": "PERBUP_70_71_2020"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-10401_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "SIPD e-Walidata sudah memakai kode wilayah Kemendagri, tinggal diselaraskan lintas Bank Oneda (crosswalk 10-digit 67 desa & Jongkat/Siantan)."
+              },
+              {
+                "id": "epss-10401_evidence",
+                "name": "shared-evidence",
+                "prose": "Tabel Crosswalk Kode Wilayah 10-Digit (67 Desa/Kel) & Reviu Kepatuhan Kode Referensi (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-10401_guidance",
+                "name": "guidance",
+                "prose": "Penerapan kode 10-digit seragam dan rekening/KBLI baku pada tabel BPKAD & DPMPTSPKUKM disertai reviu semesteran."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "d2",
+        "class": "epss-domain",
+        "title": "2. Kualitas Data",
+        "props": [
+          {
+            "name": "domain-weight",
+            "value": "0.24"
+          },
+          {
+            "name": "baseline-domain-index-2026",
+            "value": "2.79"
+          }
+        ],
+        "controls": [
+          {
+            "id": "epss-20101",
+            "class": "kegiatan_statistik",
+            "title": "Relevansi Data terhadap Pengguna",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "20101"
+              },
+              {
+                "name": "aspect",
+                "value": "Relevansi"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.2100"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "0.6000"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.030240"
+              },
+              {
+                "name": "assessment-object",
+                "value": "kegiatan_statistik"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "3"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "false"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 11 & Ps. 107-108 (Kebutuhan & partisipasi pengguna data)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "belum_tertutup"
+              },
+              {
+                "name": "budget-gates",
+                "value": "renja_bapperida,lppd_inspektorat"
+              },
+              {
+                "name": "lead-role",
+                "value": "OPD Lokus & Diskominfo (Walidata)"
+              },
+              {
+                "name": "support-roles",
+                "value": "Bapperida (Forum PD/Musrenbang)"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-opd-produsen-data,kab-6102-walidata,kab-6102-koordinator-daerah"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 11 & Ps. 107-108 (Kebutuhan & partisipasi pengguna data)"
+              },
+              {
+                "href": "#f1aa6b96-e695-58ce-8dc6-5ff7b9a7b917",
+                "rel": "reference",
+                "text": "PERMENDAGRI_86_2017"
+              },
+              {
+                "href": "#9ae71250-5bad-5fdd-bb65-e8d4316ec081",
+                "rel": "reference",
+                "text": "PERBAN_BPS_3_2022"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-20101_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "e-Walidata tidak merekam survei kepuasan maupun log konsultasi pengguna data; perlu dokumentasi umpan balik OPD/publik."
+              },
+              {
+                "id": "epss-20101_evidence",
+                "name": "shared-evidence",
+                "prose": "Rekap Survei Kepuasan / Konsultasi Pengguna Data & Log Pemanfaatan di Forum PD (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-20101_guidance",
+                "name": "guidance",
+                "prose": "Penyisipan 3 butir kepuasan data pada form layanan publik OPD/Bank Oneda tanpa survei terpisah."
+              }
+            ]
+          },
+          {
+            "id": "epss-20102",
+            "class": "kegiatan_statistik",
+            "title": "Proses Identifikasi Kebutuhan Data",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "20102"
+              },
+              {
+                "name": "aspect",
+                "value": "Relevansi"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.2100"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "0.4000"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.020160"
+              },
+              {
+                "name": "assessment-object",
+                "value": "kegiatan_statistik"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "3"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "false"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 11, Ps. 19, & Ps. 33 (Daftar Data & Data Prioritas Daerah)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "parsial"
+              },
+              {
+                "name": "budget-gates",
+                "value": "renja_bapperida,rkpd_permendagri14,rka_tapd_sekda"
+              },
+              {
+                "name": "lead-role",
+                "value": "Bapperida (Forum SDI) & Diskominfo"
+              },
+              {
+                "name": "support-roles",
+                "value": "BPS; 23 OPD"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-koordinator-daerah,kab-6102-walidata,kab-6102-bps"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 11, Ps. 19, & Ps. 33 (Daftar Data & Data Prioritas Daerah)"
+              },
+              {
+                "href": "#f1aa6b96-e695-58ce-8dc6-5ff7b9a7b917",
+                "rel": "reference",
+                "text": "PERMENDAGRI_86_2017"
+              },
+              {
+                "href": "#11b42601-b9e2-56c5-b144-fe43a0195e55",
+                "rel": "reference",
+                "text": "SURAT_FORUM_SDI_2026"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-20102_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "Daftar DSSD ditetapkan di e-Walidata, namun proses identifikasi kebutuhan lintas RPJMD/OPD harus terdokumentasi lewat Berita Acara Forum SDI."
+              },
+              {
+                "id": "epss-20102_evidence",
+                "name": "shared-evidence",
+                "prose": "Berita Acara Forum SDI Penetapan Daftar Data & Data Prioritas Tahunan (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-20102_guidance",
+                "name": "guidance",
+                "prose": "Pengamanan salinan BA Daftar Data 9 Sep 2026 & penetapan Daftar Data 2028 pada Forum SDI Sep 2027."
+              }
+            ]
+          },
+          {
+            "id": "epss-20201",
+            "class": "kegiatan_statistik",
+            "title": "Penilaian Akurasi Data",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "20201"
+              },
+              {
+                "name": "aspect",
+                "value": "Akurasi"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.1600"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "1.0000"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.038400"
+              },
+              {
+                "name": "assessment-object",
+                "value": "kegiatan_statistik"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "3"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "false"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 13 & Ps. 62 (Verifikasi/validasi kualitas & manajemen risiko ketidakakuratan)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "belum_tertutup"
+              },
+              {
+                "name": "budget-gates",
+                "value": "lppd_inspektorat,rb_ips_menpanrb"
+              },
+              {
+                "name": "lead-role",
+                "value": "Diskominfo (Walidata) & OPD Lokus"
+              },
+              {
+                "name": "support-roles",
+                "value": "BPS (Pembina)"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-walidata,kab-6102-opd-produsen-data,kab-6102-bps"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 13 & Ps. 62 (Verifikasi/validasi kualitas & manajemen risiko ketidakakuratan)"
+              },
+              {
+                "href": "#0828a309-f896-5d1f-84c4-cf2001e6b2cc",
+                "rel": "reference",
+                "text": "PERBAN_BPS_4_2019"
+              },
+              {
+                "href": "#6da9a534-d106-5910-b516-34d3ff233b0b",
+                "rel": "reference",
+                "text": "PERBUP_70_71_2020"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-20201_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "e-Walidata menerima angka agregat namun tidak menyimpan bukti log pemeriksaan kelengkapan, duplikasi, outlier, dan cleaning data."
+              },
+              {
+                "id": "epss-20201_evidence",
+                "name": "shared-evidence",
+                "prose": "Laporan Pemeriksaan Akurasi 4 Tahap & Lembar Verifikasi Mutu Walidata (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-20201_guidance",
+                "name": "guidance",
+                "prose": "Pemeliharaan bukti pemeriksaan akurasi (validasi rentang, duplikasi, outlier) disertai reviu berkala semesteran."
+              }
+            ]
+          },
+          {
+            "id": "epss-20301",
+            "class": "kegiatan_statistik",
+            "title": "Penjaminan Aktualitas Data",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "20301"
+              },
+              {
+                "name": "aspect",
+                "value": "Aktualitas & Ketepatan Waktu"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.2100"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "0.5000"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.025200"
+              },
+              {
+                "name": "assessment-object",
+                "value": "kegiatan_statistik"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "3"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "false"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 2 & Ps. 35(2) (Asas kemutakhiran & penyediaan berkala/dinamis)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "parsial"
+              },
+              {
+                "name": "budget-gates",
+                "value": "renja_bapperida,rka_tapd_sekda"
+              },
+              {
+                "name": "lead-role",
+                "value": "OPD Lokus (Kasubbag Perencanaan) & Diskominfo"
+              },
+              {
+                "name": "support-roles",
+                "value": "Bapperida"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-opd-produsen-data,kab-6102-walidata,kab-6102-koordinator-daerah"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 2 & Ps. 35(2) (Asas kemutakhiran & penyediaan berkala/dinamis)"
+              },
+              {
+                "href": "#f1aa6b96-e695-58ce-8dc6-5ff7b9a7b917",
+                "rel": "reference",
+                "text": "PERMENDAGRI_86_2017"
+              },
+              {
+                "href": "#9ae71250-5bad-5fdd-bb65-e8d4316ec081",
+                "rel": "reference",
+                "text": "PERBAN_BPS_3_2022"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-20301_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "e-Walidata menandai tahun terisi namun tidak menjamin klausul batas jeda waktu (time-lag) di KAK kegiatan OPD."
+              },
+              {
+                "id": "epss-20301_evidence",
+                "name": "shared-evidence",
+                "prose": "KAK Kegiatan 2027 Bermuatan Klausul Batas Aktualitas + Evaluasi Time-Lag Rilis (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-20301_guidance",
+                "name": "guidance",
+                "prose": "Penutupan jeda rilis 2024-2026 BPKAD di Bank Oneda & penyisipan 1 paragraf klausul aktualitas di KAK 2027."
+              }
+            ]
+          },
+          {
+            "id": "epss-20302",
+            "class": "kegiatan_statistik",
+            "title": "Pemantauan Ketepatan Waktu Diseminasi",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "20302"
+              },
+              {
+                "name": "aspect",
+                "value": "Aktualitas & Ketepatan Waktu"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.2100"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "0.5000"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.025200"
+              },
+              {
+                "name": "assessment-object",
+                "value": "kegiatan_statistik"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "3"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "false"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 53 huruf h (Jadwal pemutakhiran data dalam Metadata)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "belum_tertutup"
+              },
+              {
+                "name": "budget-gates",
+                "value": "rb_ips_menpanrb,lppd_inspektorat"
+              },
+              {
+                "name": "lead-role",
+                "value": "Diskominfo (Walidata) & OPD Lokus"
+              },
+              {
+                "name": "support-roles",
+                "value": "BPS"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-walidata,kab-6102-opd-produsen-data"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 53 huruf h (Jadwal pemutakhiran data dalam Metadata)"
+              },
+              {
+                "href": "#9ae71250-5bad-5fdd-bb65-e8d4316ec081",
+                "rel": "reference",
+                "text": "PERBAN_BPS_3_2022"
+              },
+              {
+                "href": "#6da9a534-d106-5910-b516-34d3ff233b0b",
+                "rel": "reference",
+                "text": "PERBUP_70_71_2020"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-20302_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "e-Walidata tidak menyediakan Advance Release Calendar (ARC) publik maupun pemantauan realisasi tanggal rilis vs jadwal."
+              },
+              {
+                "id": "epss-20302_evidence",
+                "name": "shared-evidence",
+                "prose": "Tabel Advance Release Calendar (ARC) 2027 & Log Monitoring Realisasi Ketepatan Rilis (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-20302_guidance",
+                "name": "guidance",
+                "prose": "Publikasi jadwal ARC 2027 sejak awal tahun di Bank Oneda beserta reviu ketepatan rilis semesteran."
+              }
+            ]
+          },
+          {
+            "id": "epss-20401",
+            "class": "kegiatan_statistik",
+            "title": "Ketersediaan Data untuk Pengguna Data",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "20401"
+              },
+              {
+                "name": "aspect",
+                "value": "Aksesibilitas"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.2100"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "0.3400"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.017136"
+              },
+              {
+                "name": "assessment-object",
+                "value": "kegiatan_statistik"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "3"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "false"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 16, Ps. 24, & Ps. 76-78 (Klasifikasi Terbuka/Terbatas/Tertutup & akses nondiskriminatif)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "parsial"
+              },
+              {
+                "name": "budget-gates",
+                "value": "rb_ips_menpanrb"
+              },
+              {
+                "name": "lead-role",
+                "value": "Diskominfo (Walidata & PPID) & 23 OPD"
+              },
+              {
+                "name": "support-roles",
+                "value": "Bapperida"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-walidata,kab-6102-opd-produsen-data"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 16, Ps. 24, & Ps. 76-78 (Klasifikasi Terbuka/Terbatas/Tertutup & akses nondiskriminatif)"
+              },
+              {
+                "href": "#2df55877-05dd-5214-972a-bbd7ae440024",
+                "rel": "reference",
+                "text": "UU_14_2008"
+              },
+              {
+                "href": "#6da9a534-d106-5910-b516-34d3ff233b0b",
+                "rel": "reference",
+                "text": "PERBUP_70_71_2020"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-20401_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "DSSD e-Walidata terbuka secara agregat, tetapi klasifikasi keterbukaan lintas 23 OPD & portal Bank Oneda tetap dikelola Walidata & PPID."
+              },
+              {
+                "id": "epss-20401_evidence",
+                "name": "shared-evidence",
+                "prose": "Matriks Klasifikasi Data 23 OPD (UU 28/2026 Ps. 24) & Daftar Ketersediaan Dataset Publik (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-20401_guidance",
+                "name": "guidance",
+                "prose": "Pemetaan klasifikasi Terbuka/Terbatas/Tertutup 23 OPD sebelum tenggat 3 November 2027 (Ps. 138 ayat 3)."
+              }
+            ]
+          },
+          {
+            "id": "epss-20402",
+            "class": "kegiatan_statistik",
+            "title": "Akses Media Penyebarluasan Data",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "20402"
+              },
+              {
+                "name": "aspect",
+                "value": "Aksesibilitas"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.2100"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "0.3300"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.016632"
+              },
+              {
+                "name": "assessment-object",
+                "value": "kegiatan_statistik"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "3"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "false"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 73 & Ps. 108 (Portal informasi publik & Katalog Data Nasional)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "parsial"
+              },
+              {
+                "name": "budget-gates",
+                "value": "rb_ips_menpanrb"
+              },
+              {
+                "name": "lead-role",
+                "value": "Diskominfo (Walidata & IKP) & OPD Lokus"
+              },
+              {
+                "name": "support-roles",
+                "value": "PPID OPD"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-walidata,kab-6102-opd-produsen-data"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 73 & Ps. 108 (Portal informasi publik & Katalog Data Nasional)"
+              },
+              {
+                "href": "#2df55877-05dd-5214-972a-bbd7ae440024",
+                "rel": "reference",
+                "text": "UU_14_2008"
+              },
+              {
+                "href": "#6da9a534-d106-5910-b516-34d3ff233b0b",
+                "rel": "reference",
+                "text": "PERBUP_70_71_2020"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-20402_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "SIPD e-Walidata bersifat teknis perencanaan; penyebarluasan ramah warga tetap membutuhkan Bank Oneda, web OPD, dan kanal publik."
+              },
+              {
+                "id": "epss-20402_evidence",
+                "name": "shared-evidence",
+                "prose": "Bukti Aksesibilitas Tautan Bank Oneda/Web OPD & Laporan Reviu Media Penyebarluasan (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-20402_guidance",
+                "name": "guidance",
+                "prose": "Pengecekan berkala tautan aktif dataset & publikasi BPKAD/DPMPTSPKUKM disertai reviu semesteran."
+              }
+            ]
+          },
+          {
+            "id": "epss-20403",
+            "class": "kegiatan_statistik",
+            "title": "Penyediaan Format Data",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "20403"
+              },
+              {
+                "name": "aspect",
+                "value": "Aksesibilitas"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.2100"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "0.3300"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.016632"
+              },
+              {
+                "name": "assessment-object",
+                "value": "kegiatan_statistik"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "3"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "false"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 52 & Ps. 53 (Format Data & Metadata terbaca mesin / machine-readable)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "parsial"
+              },
+              {
+                "name": "budget-gates",
+                "value": "rb_ips_menpanrb"
+              },
+              {
+                "name": "lead-role",
+                "value": "Diskominfo (Prakom) & OPD Lokus"
+              },
+              {
+                "name": "support-roles",
+                "value": "23 Operator SK 354"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-walidata,kab-6102-opd-produsen-data"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 52 & Ps. 53 (Format Data & Metadata terbaca mesin / machine-readable)"
+              },
+              {
+                "href": "#2588fa68-bdd8-5c17-86e6-214b3d01d293",
+                "rel": "reference",
+                "text": "PERMENDAGRI_5_2024"
+              },
+              {
+                "href": "#6da9a534-d106-5910-b516-34d3ff233b0b",
+                "rel": "reference",
+                "text": "PERBUP_70_71_2020"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-20403_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "e-Walidata hanya mengekspor tabel DSSD standar; format CSV/XLSX/JSON/PDF publik pada Bank Oneda masih beragam dan perlu penyeragaman."
+              },
+              {
+                "id": "epss-20403_evidence",
+                "name": "shared-evidence",
+                "prose": "Laporan Profil Format Berkas Bank Oneda (CSV RFC-4180 + XLSX + PDF + API JSON) (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-20403_guidance",
+                "name": "guidance",
+                "prose": "Peremajaan berkas lawas .xls dan penataan tabel wide DPMPTSPKUKM menjadi tidy long format."
+              }
+            ]
+          },
+          {
+            "id": "epss-20501",
+            "class": "kegiatan_statistik",
+            "title": "Keterbandingan Data",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "20501"
+              },
+              {
+                "name": "aspect",
+                "value": "Keterbandingan & Konsistensi"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.2100"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "0.5000"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.025200"
+              },
+              {
+                "name": "assessment-object",
+                "value": "kegiatan_statistik"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "3"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "false"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 52 & Ps. 56 (Keseragaman definisi, klasifikasi, & kode referensi antarwaktu/antarwilayah)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "parsial"
+              },
+              {
+                "name": "budget-gates",
+                "value": "renja_bapperida,lppd_inspektorat"
+              },
+              {
+                "name": "lead-role",
+                "value": "OPD Lokus & Diskominfo"
+              },
+              {
+                "name": "support-roles",
+                "value": "BPS (Pembina)"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-opd-produsen-data,kab-6102-walidata,kab-6102-bps"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 52 & Ps. 56 (Keseragaman definisi, klasifikasi, & kode referensi antarwaktu/antarwilayah)"
+              },
+              {
+                "href": "#0828a309-f896-5d1f-84c4-cf2001e6b2cc",
+                "rel": "reference",
+                "text": "PERBAN_BPS_4_2019"
+              },
+              {
+                "href": "#9ae71250-5bad-5fdd-bb65-e8d4316ec081",
+                "rel": "reference",
+                "text": "PERBAN_BPS_3_2022"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-20501_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "e-Walidata menyimpan seri tahunan tingkat kabupaten, namun perbandingan antarkecamatan/antarwilayah dengan catatan break-in-series belum otomatis tersedia."
+              },
+              {
+                "id": "epss-20501_evidence",
+                "name": "shared-evidence",
+                "prose": "Tabel & Publikasi Seri 3-5 Tahun serta Perbandingan 9 Kecamatan + Catatan Metodologi (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-20501_guidance",
+                "name": "guidance",
+                "prose": "Penyajian seri multi-tahun & perbandingan 9 kecamatan disertai catatan perubahan definisi/nomenklatur."
+              }
+            ]
+          },
+          {
+            "id": "epss-20502",
+            "class": "kegiatan_statistik",
+            "title": "Konsistensi Statistik",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "20502"
+              },
+              {
+                "name": "aspect",
+                "value": "Keterbandingan & Konsistensi"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.2100"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "0.5000"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.025200"
+              },
+              {
+                "name": "assessment-object",
+                "value": "kegiatan_statistik"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "1"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "true"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 13 & Ps. 62 (Pemeriksaan kualitas & pengendalian risiko ketidakkonsistenan data)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "belum_tertutup"
+              },
+              {
+                "name": "budget-gates",
+                "value": "lppd_inspektorat,rka_tapd_sekda,rb_ips_menpanrb"
+              },
+              {
+                "name": "lead-role",
+                "value": "Diskominfo (Walidata) + BPKAD & DPMPTSPKUKM"
+              },
+              {
+                "name": "support-roles",
+                "value": "BPS (Pendampingan Teknis)"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-walidata,kab-6102-opd-produsen-data,kab-6102-bps"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 13 & Ps. 62 (Pemeriksaan kualitas & pengendalian risiko ketidakkonsistenan data)"
+              },
+              {
+                "href": "#9ae71250-5bad-5fdd-bb65-e8d4316ec081",
+                "rel": "reference",
+                "text": "PERBAN_BPS_3_2022"
+              },
+              {
+                "href": "#cb8640bc-a4f6-5a9e-9efb-7117b3195e8d",
+                "rel": "reference",
+                "text": "B_365_2026"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-20502_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "GAP UTAMA B-365 (Level 1 — Rintisan): e-Walidata sama sekali tidak menyediakan SOP maupun Berita Acara uji konsistensi lintas sumber (vs DJPK/BPK/OSS/BPS)."
+              },
+              {
+                "id": "epss-20502_evidence",
+                "name": "shared-evidence",
+                "prose": "Adendum SOP Uji Konsistensi Lintas Sumber ttd + BA Uji Silang BPKAD (vs DJPK/BPK) & DPMPTSP (vs OSS/BPS) (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-20502_guidance",
+                "name": "guidance",
+                "prose": "Prioritas #1 penutup gap B-365: pengesahan Adendum SOP 20502 & pelaksanaan uji konsistensi lintas sumber real-time 2027 (bobot 2,52% IPS)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "d3",
+        "class": "epss-domain",
+        "title": "3. Proses Bisnis Statistik",
+        "props": [
+          {
+            "name": "domain-weight",
+            "value": "0.19"
+          },
+          {
+            "name": "baseline-domain-index-2026",
+            "value": "2.90"
+          }
+        ],
+        "controls": [
+          {
+            "id": "epss-30101",
+            "class": "kegiatan_statistik",
+            "title": "Pendefinisian Kebutuhan Statistik",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "30101"
+              },
+              {
+                "name": "aspect",
+                "value": "Perencanaan Data"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.3200"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "0.3300"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.020064"
+              },
+              {
+                "name": "assessment-object",
+                "value": "kegiatan_statistik"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "3"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "false"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 11 (Tahapan Perencanaan Siklus SDI)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "belum_tertutup"
+              },
+              {
+                "name": "budget-gates",
+                "value": "renja_bapperida,rka_tapd_sekda"
+              },
+              {
+                "name": "lead-role",
+                "value": "OPD Lokus (Kasubbag Perencanaan)"
+              },
+              {
+                "name": "support-roles",
+                "value": "Bapperida; BPS"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-opd-produsen-data,kab-6102-koordinator-daerah"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 11 (Tahapan Perencanaan Siklus SDI)"
+              },
+              {
+                "href": "#f1aa6b96-e695-58ce-8dc6-5ff7b9a7b917",
+                "rel": "reference",
+                "text": "PERMENDAGRI_86_2017"
+              },
+              {
+                "href": "#0828a309-f896-5d1f-84c4-cf2001e6b2cc",
+                "rel": "reference",
+                "text": "PERBAN_BPS_4_2019"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-30101_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "e-Walidata hanya memuat daftar keluaran indikator, bukan KAK/TOR pendefinisian kebutuhan statistik GSBPM Fase 1."
+              },
+              {
+                "id": "epss-30101_evidence",
+                "name": "shared-evidence",
+                "prose": "KAK/TOR Kegiatan Statistik Sektoral 2027 (BPKAD & DPMPTSPKUKM) + Notulensi Identifikasi (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-30101_guidance",
+                "name": "guidance",
+                "prose": "Penyelarasan KAK kegiatan 2027 dengan kebutuhan RPJMD/Renja & reviu berkala semesteran."
+              }
+            ]
+          },
+          {
+            "id": "epss-30102",
+            "class": "kegiatan_statistik",
+            "title": "Desain Statistik",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "30102"
+              },
+              {
+                "name": "aspect",
+                "value": "Perencanaan Data"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.3200"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "0.3300"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.020064"
+              },
+              {
+                "name": "assessment-object",
+                "value": "kegiatan_statistik"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "3"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "false"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 11-12 & Ps. 52 (Desain metode pengumpulan, pengolahan, & keluaran)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "belum_tertutup"
+              },
+              {
+                "name": "budget-gates",
+                "value": "renja_bapperida"
+              },
+              {
+                "name": "lead-role",
+                "value": "OPD Lokus & BPS (Pembina)"
+              },
+              {
+                "name": "support-roles",
+                "value": "Diskominfo"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-opd-produsen-data,kab-6102-bps,kab-6102-walidata"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 11-12 & Ps. 52 (Desain metode pengumpulan, pengolahan, & keluaran)"
+              },
+              {
+                "href": "#0828a309-f896-5d1f-84c4-cf2001e6b2cc",
+                "rel": "reference",
+                "text": "PERBAN_BPS_4_2019"
+              },
+              {
+                "href": "#9ae71250-5bad-5fdd-bb65-e8d4316ec081",
+                "rel": "reference",
+                "text": "PERBAN_BPS_3_2022"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-30102_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "e-Walidata tidak mendokumentasikan rancangan metodologi/desain tabel kompromin (GSBPM Fase 2)."
+              },
+              {
+                "id": "epss-30102_evidence",
+                "name": "shared-evidence",
+                "prose": "Dokumen Desain Kegiatan Kompromin & Rancangan Tabel Datar (digabung sesi ROMANTIK v3) (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-30102_guidance",
+                "name": "guidance",
+                "prose": "Penggabungan reviu desain statistik bersama sesi asistensi ROMANTIK v3 BPS untuk efisiensi waktu."
+              }
+            ]
+          },
+          {
+            "id": "epss-30103",
+            "class": "kegiatan_statistik",
+            "title": "Penyiapan Instrumen",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "30103"
+              },
+              {
+                "name": "aspect",
+                "value": "Perencanaan Data"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.3200"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "0.3400"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.020672"
+              },
+              {
+                "name": "assessment-object",
+                "value": "kegiatan_statistik"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "3"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "false"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 12 & Ps. 52 (Standar instrumen & format pengumpulan data)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "belum_tertutup"
+              },
+              {
+                "name": "budget-gates",
+                "value": "renja_bapperida"
+              },
+              {
+                "name": "lead-role",
+                "value": "OPD Lokus & Diskominfo"
+              },
+              {
+                "name": "support-roles",
+                "value": "BPS (Pembina)"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-opd-produsen-data,kab-6102-walidata,kab-6102-bps"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 12 & Ps. 52 (Standar instrumen & format pengumpulan data)"
+              },
+              {
+                "href": "#0828a309-f896-5d1f-84c4-cf2001e6b2cc",
+                "rel": "reference",
+                "text": "PERBAN_BPS_4_2019"
+              },
+              {
+                "href": "#9ae71250-5bad-5fdd-bb65-e8d4316ec081",
+                "rel": "reference",
+                "text": "PERBAN_BPS_3_2022"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-30103_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "e-Walidata tidak menyimpan kuesioner/lembar kompromin maupun hasil uji coba instrumen (GSBPM Fase 3)."
+              },
+              {
+                "id": "epss-30103_evidence",
+                "name": "shared-evidence",
+                "prose": "Templat Instrumen Kompromin Baku (Tidy Table) & Berita Acara Uji Instrumen (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-30103_guidance",
+                "name": "guidance",
+                "prose": "Penyusunan templat instrumen datar anti-header-ganda bagi BPKAD & DPMPTSPKUKM."
+              }
+            ]
+          },
+          {
+            "id": "epss-30201",
+            "class": "kegiatan_statistik",
+            "title": "Proses Pengumpulan Data/Akuisisi Data",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "30201"
+              },
+              {
+                "name": "aspect",
+                "value": "Pengumpulan Data"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.2600"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "1.0000"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.049400"
+              },
+              {
+                "name": "assessment-object",
+                "value": "kegiatan_statistik"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "3"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "false"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 12 & Ps. 41 (Produksi & pengumpulan data sesuai standar)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "parsial"
+              },
+              {
+                "name": "budget-gates",
+                "value": "lppd_inspektorat,rb_ips_menpanrb"
+              },
+              {
+                "name": "lead-role",
+                "value": "OPD Lokus (BPKAD & DPMPTSPKUKM)"
+              },
+              {
+                "name": "support-roles",
+                "value": "Diskominfo (Walidata)"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-opd-produsen-data,kab-6102-walidata"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 12 & Ps. 41 (Produksi & pengumpulan data sesuai standar)"
+              },
+              {
+                "href": "#2588fa68-bdd8-5c17-86e6-214b3d01d293",
+                "rel": "reference",
+                "text": "PERMENDAGRI_5_2024"
+              },
+              {
+                "href": "#0828a309-f896-5d1f-84c4-cf2001e6b2cc",
+                "rel": "reference",
+                "text": "PERBAN_BPS_4_2019"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-30201_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "Pengisian DSSD e-Walidata mencatat unggahan akhir, namun bukti alur pengumpulan dari unit sumber (SKPD/OSS) tetap perlu log akuisisi OPD."
+              },
+              {
+                "id": "epss-30201_evidence",
+                "name": "shared-evidence",
+                "prose": "Log Akuisisi & Verifikasi Pengumpulan Data Kompromin 2026-2027 + Evaluasi Kendala (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-30201_guidance",
+                "name": "guidance",
+                "prose": "Bobot besar (4,94% IPS): dokumentasi evaluasi berkala kelengkapan pengumpulan kompromin untuk peluang Level 4."
+              }
+            ]
+          },
+          {
+            "id": "epss-30301",
+            "class": "kegiatan_statistik",
+            "title": "Pengolahan Data",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "30301"
+              },
+              {
+                "name": "aspect",
+                "value": "Pemeriksaan Data"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.2100"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "0.5000"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.019950"
+              },
+              {
+                "name": "assessment-object",
+                "value": "kegiatan_statistik"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "3"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "false"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 13-14 (Pemeriksaan, validasi, & penghimpunan/pengolahan data)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "belum_tertutup"
+              },
+              {
+                "name": "budget-gates",
+                "value": "lppd_inspektorat"
+              },
+              {
+                "name": "lead-role",
+                "value": "OPD Lokus & Diskominfo (Prakom/Statistisi)"
+              },
+              {
+                "name": "support-roles",
+                "value": "BPS"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-opd-produsen-data,kab-6102-walidata"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 13-14 (Pemeriksaan, validasi, & penghimpunan/pengolahan data)"
+              },
+              {
+                "href": "#0828a309-f896-5d1f-84c4-cf2001e6b2cc",
+                "rel": "reference",
+                "text": "PERBAN_BPS_4_2019"
+              },
+              {
+                "href": "#6da9a534-d106-5910-b516-34d3ff233b0b",
+                "rel": "reference",
+                "text": "PERBUP_70_71_2020"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-30301_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "e-Walidata tidak menyimpan dokumentasi proses coding, editing, imputasi, & cleaning (GSBPM Fase 5)."
+              },
+              {
+                "id": "epss-30301_evidence",
+                "name": "shared-evidence",
+                "prose": "SOP & Log Pengolahan/Pembersihan Data (deduplikasi, format angka, kode wilayah) (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-30301_guidance",
+                "name": "guidance",
+                "prose": "Pendokumentasian log pengolahan & pemeriksaan berkala untuk kesiapan Level 4."
+              }
+            ]
+          },
+          {
+            "id": "epss-30302",
+            "class": "kegiatan_statistik",
+            "title": "Analisis Data",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "30302"
+              },
+              {
+                "name": "aspect",
+                "value": "Pemeriksaan Data"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.2100"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "0.5000"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.019950"
+              },
+              {
+                "name": "assessment-object",
+                "value": "kegiatan_statistik"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "2"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "true"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 17 & Ps. 64 (Pemanfaatan/analisis data & verifikasi pengawasan manusia)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "belum_tertutup"
+              },
+              {
+                "name": "budget-gates",
+                "value": "renja_bapperida,lppd_inspektorat,rb_ips_menpanrb"
+              },
+              {
+                "name": "lead-role",
+                "value": "Diskominfo + BPKAD & DPMPTSPKUKM"
+              },
+              {
+                "name": "support-roles",
+                "value": "BPS (Asistensi Analisis)"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-walidata,kab-6102-opd-produsen-data,kab-6102-bps"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 17 & Ps. 64 (Pemanfaatan/analisis data & verifikasi pengawasan manusia)"
+              },
+              {
+                "href": "#9ae71250-5bad-5fdd-bb65-e8d4316ec081",
+                "rel": "reference",
+                "text": "PERBAN_BPS_3_2022"
+              },
+              {
+                "href": "#cb8640bc-a4f6-5a9e-9efb-7117b3195e8d",
+                "rel": "reference",
+                "text": "B_365_2026"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-30302_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "GAP UTAMA B-365 (Level 2 — Terkelola): e-Walidata hanya memuat tabel angka tanpa laporan analisis 5 tahap GSBPM, disclosure control, & pra-rilis."
+              },
+              {
+                "id": "epss-30302_evidence",
+                "name": "shared-evidence",
+                "prose": "Adendum SOP Analisis 5 Tahap GSBPM ttd + Laporan Analisis Deskriptif Lokus & Notulensi Pra-Rilis (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-30302_guidance",
+                "name": "guidance",
+                "prose": "Prioritas #2 penutup gap B-365: pengesahan Adendum SOP 30302 & asistensi penyusunan laporan analisis deskriptif BPKAD & DPMPTSPKUKM (bobot 1,995% IPS)."
+              }
+            ]
+          },
+          {
+            "id": "epss-30401",
+            "class": "kegiatan_statistik",
+            "title": "Diseminasi Data",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "30401"
+              },
+              {
+                "name": "aspect",
+                "value": "Penyebarluasan Data"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.2100"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "1.0000"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.039900"
+              },
+              {
+                "name": "assessment-object",
+                "value": "kegiatan_statistik"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "3"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "false"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 16 & Ps. 108 (Penyebarluasan melalui portal publik & interoperabilitas)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "parsial"
+              },
+              {
+                "name": "budget-gates",
+                "value": "rb_ips_menpanrb"
+              },
+              {
+                "name": "lead-role",
+                "value": "Diskominfo (Walidata & IKP) & OPD Lokus"
+              },
+              {
+                "name": "support-roles",
+                "value": "PPID OPD"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-walidata,kab-6102-opd-produsen-data"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 16 & Ps. 108 (Penyebarluasan melalui portal publik & interoperabilitas)"
+              },
+              {
+                "href": "#2df55877-05dd-5214-972a-bbd7ae440024",
+                "rel": "reference",
+                "text": "UU_14_2008"
+              },
+              {
+                "href": "#6da9a534-d106-5910-b516-34d3ff233b0b",
+                "rel": "reference",
+                "text": "PERBUP_70_71_2020"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-30401_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "e-Walidata mempublikasikan tabel DSSD internal/publik terbatas; 5 komponen diseminasi penuh (grafik/infografis, rilis ARC, promosi, FAQ) bertumpu pada Bank Oneda & OPD."
+              },
+              {
+                "id": "epss-30401_evidence",
+                "name": "shared-evidence",
+                "prose": "Paket Diseminasi Lengkap (Publikasi, Infografis, Tautan Bank Oneda, Promosi, & Reviu 5 Komponen) (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-30401_guidance",
+                "name": "guidance",
+                "prose": "Bobot besar (3,99% IPS): reviu berkala 5 komponen diseminasi semesteran membuka lompatan Level 4."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "d4",
+        "class": "epss-domain",
+        "title": "4. Kelembagaan",
+        "props": [
+          {
+            "name": "domain-weight",
+            "value": "0.17"
+          },
+          {
+            "name": "baseline-domain-index-2026",
+            "value": "2.91"
+          }
+        ],
+        "controls": [
+          {
+            "id": "epss-40101",
+            "class": "penyelenggara",
+            "title": "Penjaminan Transparansi Informasi Statistik",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "40101"
+              },
+              {
+                "name": "aspect",
+                "value": "Profesionalitas"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.3500"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "0.2500"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.014875"
+              },
+              {
+                "name": "assessment-object",
+                "value": "penyelenggara"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "3"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "false"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 2, Ps. 53, & Ps. 108 (Asas akuntabilitas, keterbukaan metadata, & layanan pengaduan)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "belum_tertutup"
+              },
+              {
+                "name": "budget-gates",
+                "value": "rb_ips_menpanrb"
+              },
+              {
+                "name": "lead-role",
+                "value": "Diskominfo (Walidata & PPID)"
+              },
+              {
+                "name": "support-roles",
+                "value": "23 OPD"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-walidata,kab-6102-opd-produsen-data"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 2, Ps. 53, & Ps. 108 (Asas akuntabilitas, keterbukaan metadata, & layanan pengaduan)"
+              },
+              {
+                "href": "#2df55877-05dd-5214-972a-bbd7ae440024",
+                "rel": "reference",
+                "text": "UU_14_2008"
+              },
+              {
+                "href": "#6da9a534-d106-5910-b516-34d3ff233b0b",
+                "rel": "reference",
+                "text": "PERBUP_70_71_2020"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-40101_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "Objek PENYELENGGARA: transparansi metodologi, kebijakan revisi, & informasi akses publik dikelola di tingkat Walidata + PPID Pemda, bukan e-Walidata."
+              },
+              {
+                "id": "epss-40101_evidence",
+                "name": "shared-evidence",
+                "prose": "Daftar Periksa 5 Poin Evaluasi Transparansi & Kebijakan Revisi pada Bank Oneda (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-40101_guidance",
+                "name": "guidance",
+                "prose": "Pelaksanaan evaluasi transparansi 1x/semester di tingkat Walidata + PPID tanpa membebani 23 OPD."
+              }
+            ]
+          },
+          {
+            "id": "epss-40102",
+            "class": "penyelenggara",
+            "title": "Penjaminan Netralitas & Objektivitas Sumber Data/Metodologi",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "40102"
+              },
+              {
+                "name": "aspect",
+                "value": "Profesionalitas"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.3500"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "0.2500"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.014875"
+              },
+              {
+                "name": "assessment-object",
+                "value": "penyelenggara"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "3"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "false"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 2 & Ps. 54(2) (Asas keterandalan & larangan monopoli/intervensi kewenangan Produsen Data)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "belum_tertutup"
+              },
+              {
+                "name": "budget-gates",
+                "value": "rb_ips_menpanrb"
+              },
+              {
+                "name": "lead-role",
+                "value": "Sekda & Diskominfo (Walidata)"
+              },
+              {
+                "name": "support-roles",
+                "value": "23 Kepala OPD; BPS"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-kepala-daerah,kab-6102-walidata,kab-6102-opd-produsen-data"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 2 & Ps. 54(2) (Asas keterandalan & larangan monopoli/intervensi kewenangan Produsen Data)"
+              },
+              {
+                "href": "#70b41430-57ef-5a4e-a581-c1c59d9ef576",
+                "rel": "reference",
+                "text": "UU_16_1997"
+              },
+              {
+                "href": "#0828a309-f896-5d1f-84c4-cf2001e6b2cc",
+                "rel": "reference",
+                "text": "PERBAN_BPS_4_2019"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-40102_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "Objek PENYELENGGARA: e-Walidata tidak mengatur pakta netralitas & objektivitas metodologi lintas OPD."
+              },
+              {
+                "id": "epss-40102_evidence",
+                "name": "shared-evidence",
+                "prose": "Pakta Netralitas & Objektivitas Metodologi ttd Lintas OPD + Evaluasi Penerapan (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-40102_guidance",
+                "name": "guidance",
+                "prose": "Penandatanganan bersama Pakta Netralitas pada Forum SDI/RKPD sekaligus reviu berkala tahunan."
+              }
+            ]
+          },
+          {
+            "id": "epss-40103",
+            "class": "penyelenggara",
+            "title": "Penjaminan Kualitas Data",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "40103"
+              },
+              {
+                "name": "aspect",
+                "value": "Profesionalitas"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.3500"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "0.2500"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.014875"
+              },
+              {
+                "name": "assessment-object",
+                "value": "penyelenggara"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "3"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "false"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 13, Ps. 48, & Ps. 102 (Pemeriksaan kualitas oleh Walidata & pengawasan internal berkala)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "parsial"
+              },
+              {
+                "name": "budget-gates",
+                "value": "lppd_inspektorat,rb_ips_menpanrb"
+              },
+              {
+                "name": "lead-role",
+                "value": "Diskominfo (Walidata)"
+              },
+              {
+                "name": "support-roles",
+                "value": "Inspektorat; BPS"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-walidata,kab-6102-inspektorat,kab-6102-bps"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 13, Ps. 48, & Ps. 102 (Pemeriksaan kualitas oleh Walidata & pengawasan internal berkala)"
+              },
+              {
+                "href": "#2588fa68-bdd8-5c17-86e6-214b3d01d293",
+                "rel": "reference",
+                "text": "PERMENDAGRI_5_2024"
+              },
+              {
+                "href": "#6da9a534-d106-5910-b516-34d3ff233b0b",
+                "rel": "reference",
+                "text": "PERBUP_70_71_2020"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-40103_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "Objek PENYELENGGARA: e-Walidata punya status verifikasi klik, tetapi bukti SOP Quality Gate Walidata & laporan mutu berkala lintas 23 OPD dikelola Diskominfo."
+              },
+              {
+                "id": "epss-40103_evidence",
+                "name": "shared-evidence",
+                "prose": "SOP Quality Gate Walidata ttd Kadis Kominfo + Rekap Evaluasi Mutu Berkala 23 OPD (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-40103_guidance",
+                "name": "guidance",
+                "prose": "Pengesahan SOP Quality Gate 5 prinsip mutu & rekap evaluasi mutu otomatis berbasis Bank Oneda/e-Walidata."
+              }
+            ]
+          },
+          {
+            "id": "epss-40104",
+            "class": "penyelenggara",
+            "title": "Penjaminan Konfidensialitas Data",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "40104"
+              },
+              {
+                "name": "aspect",
+                "value": "Profesionalitas"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.3500"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "0.2500"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.014875"
+              },
+              {
+                "name": "assessment-object",
+                "value": "penyelenggara"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "3"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "false"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 88-93 (Security by design/default, standar BSSN, audit berkala, lapor insiden <= 24 jam) & Ps. 128-133"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "belum_tertutup"
+              },
+              {
+                "name": "budget-gates",
+                "value": "rb_ips_menpanrb,lppd_inspektorat"
+              },
+              {
+                "name": "lead-role",
+                "value": "Diskominfo (Statistik & Persandian)"
+              },
+              {
+                "name": "support-roles",
+                "value": "PPID 23 OPD; Inspektorat"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-walidata,kab-6102-inspektorat"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 88-93 (Security by design/default, standar BSSN, audit berkala, lapor insiden <= 24 jam) & Ps. 128-133"
+              },
+              {
+                "href": "#80b805a2-ded2-5fb6-a7da-438679cc9aa7",
+                "rel": "reference",
+                "text": "UU_27_2022"
+              },
+              {
+                "href": "#70b41430-57ef-5a4e-a581-c1c59d9ef576",
+                "rel": "reference",
+                "text": "UU_16_1997"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-40104_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "Objek PENYELENGGARA: audit bebas PII/BNBA, pengamanan data terbatas/tertutup, & kepatuhan UU PDP + UU 28/2026 Ps. 91-93 dikelola Bidang Statistik & Persandian Diskominfo."
+              },
+              {
+                "id": "epss-40104_evidence",
+                "name": "shared-evidence",
+                "prose": "Laporan Audit Keamanan & Bebas PII/BNBA Semesteran + Prosedur Tanggap Insiden <= 24 Jam (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-40104_guidance",
+                "name": "guidance",
+                "prose": "Sinergi pemeriksaan bebas PII Bank Oneda dengan subkegiatan rutin Bidang Persandian Diskominfo (Rp0 tambahan)."
+              }
+            ]
+          },
+          {
+            "id": "epss-40201",
+            "class": "penyelenggara",
+            "title": "Penerapan Kompetensi SDM Bidang Statistik",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "40201"
+              },
+              {
+                "name": "aspect",
+                "value": "SDM Memadai & Kapabel"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.3000"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "0.5000"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.025500"
+              },
+              {
+                "name": "assessment-object",
+                "value": "penyelenggara"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "3"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "false"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 101 (Pembinaan & penguatan kapasitas SDM statistik instansi daerah dan desa)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "belum_tertutup"
+              },
+              {
+                "name": "budget-gates",
+                "value": "renja_bapperida,rb_ips_menpanrb"
+              },
+              {
+                "name": "lead-role",
+                "value": "Diskominfo + BKPSDM + BPS"
+              },
+              {
+                "name": "support-roles",
+                "value": "23 OPD (Operator SK 354)"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-walidata,kab-6102-bps,kab-6102-opd-produsen-data"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 101 (Pembinaan & penguatan kapasitas SDM statistik instansi daerah dan desa)"
+              },
+              {
+                "href": "#0828a309-f896-5d1f-84c4-cf2001e6b2cc",
+                "rel": "reference",
+                "text": "PERBAN_BPS_4_2019"
+              },
+              {
+                "href": "#6da9a534-d106-5910-b516-34d3ff233b0b",
+                "rel": "reference",
+                "text": "PERBUP_70_71_2020"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-40201_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "Objek PENYELENGGARA: pemetaan kompetensi & pelatihan statistik (pre/post-test) ditangani kolaboratif Diskominfo, BKPSDM, & BPS."
+              },
+              {
+                "id": "epss-40201_evidence",
+                "name": "shared-evidence",
+                "prose": "Rekap Pembinaan Statistik Sektoral & Evaluasi Kompetensi (Pre/Post-Test) Semesteran (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-40201_guidance",
+                "name": "guidance",
+                "prose": "Penggabungan evaluasi kompetensi (pre/post-test) pada klinik daring berkala Diskominfo–BPS."
+              }
+            ]
+          },
+          {
+            "id": "epss-40202",
+            "class": "penyelenggara",
+            "title": "Penerapan Kompetensi SDM Bidang Manajemen Data",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "40202"
+              },
+              {
+                "name": "aspect",
+                "value": "SDM Memadai & Kapabel"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.3000"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "0.5000"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.025500"
+              },
+              {
+                "name": "assessment-object",
+                "value": "penyelenggara"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "3"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "false"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 9 & Ps. 101 (Manajemen SDI & peningkatan kapasitas pengelola data)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "belum_tertutup"
+              },
+              {
+                "name": "budget-gates",
+                "value": "renja_bapperida,rb_ips_menpanrb"
+              },
+              {
+                "name": "lead-role",
+                "value": "Diskominfo + BKPSDM"
+              },
+              {
+                "name": "support-roles",
+                "value": "23 Operator SK 354; BPS"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-walidata,kab-6102-opd-produsen-data"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 9 & Ps. 101 (Manajemen SDI & peningkatan kapasitas pengelola data)"
+              },
+              {
+                "href": "#2588fa68-bdd8-5c17-86e6-214b3d01d293",
+                "rel": "reference",
+                "text": "PERMENDAGRI_5_2024"
+              },
+              {
+                "href": "#6da9a534-d106-5910-b516-34d3ff233b0b",
+                "rel": "reference",
+                "text": "PERBUP_70_71_2020"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-40202_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "Objek PENYELENGGARA: kompetensi manajemen data (Bank Oneda, metadata INDAH, e-Walidata, keamanan data) dibina Diskominfo + BKPSDM."
+              },
+              {
+                "id": "epss-40202_evidence",
+                "name": "shared-evidence",
+                "prose": "Dokumentasi Klinik Manajemen Data & Rekap Skor Kualitas Unggahan 23 Operator SK 354 (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-40202_guidance",
+                "name": "guidance",
+                "prose": "Pemantauan berkala peningkatan kualitas unggahan 23 operator SK 354 melalui klinik daring 2 jam/semester."
+              }
+            ]
+          },
+          {
+            "id": "epss-40301",
+            "class": "penyelenggara",
+            "title": "Kolaborasi Penyelenggaraan Kegiatan Statistik",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "40301"
+              },
+              {
+                "name": "aspect",
+                "value": "Pengorganisasian Statistik"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.3500"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "0.2500"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.014875"
+              },
+              {
+                "name": "assessment-object",
+                "value": "penyelenggara"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "3"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "false"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 27-28 & Ps. 33-38 (Struktur penyelenggara SDI daerah hingga Kecamatan & Desa/Kelurahan)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "belum_tertutup"
+              },
+              {
+                "name": "budget-gates",
+                "value": "renja_bapperida,rkpd_permendagri14"
+              },
+              {
+                "name": "lead-role",
+                "value": "Bapperida (Sekretariat Forum SDI) & Diskominfo"
+              },
+              {
+                "name": "support-roles",
+                "value": "Sekda; BPS; 9 Kecamatan; Dinsos-PMD"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-koordinator-daerah,kab-6102-walidata,kab-6102-bps,kab-6102-walidata-pendukung-kecamatan"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 27-28 & Ps. 33-38 (Struktur penyelenggara SDI daerah hingga Kecamatan & Desa/Kelurahan)"
+              },
+              {
+                "href": "#6da9a534-d106-5910-b516-34d3ff233b0b",
+                "rel": "reference",
+                "text": "PERBUP_70_71_2020"
+              },
+              {
+                "href": "#11b42601-b9e2-56c5-b144-fe43a0195e55",
+                "rel": "reference",
+                "text": "SURAT_FORUM_SDI_2026"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-40301_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "Objek PENYELENGGARA: kelembagaan kolaborasi lintas OPD, Kecamatan, & Desa bertumpu pada SK Bupati 353 & 354/2025 serta UU 28/2026."
+              },
+              {
+                "id": "epss-40301_evidence",
+                "name": "shared-evidence",
+                "prose": "SK Bupati 353 & 354/2025 + Usulan Adendum 1 Hlm (masuk BPS, DPUPR, Camat, Desa) (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-40301_guidance",
+                "name": "guidance",
+                "prose": "Penyelarasan Adendum 1 halaman SK 353/2025 agar mencakup BPS, DPUPR Geospasial, 9 Camat, & Wali Data Desa."
+              }
+            ]
+          },
+          {
+            "id": "epss-40302",
+            "class": "penyelenggara",
+            "title": "Penyelenggaraan Forum Satu Data Indonesia",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "40302"
+              },
+              {
+                "name": "aspect",
+                "value": "Pengorganisasian Statistik"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.3500"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "0.2500"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.014875"
+              },
+              {
+                "name": "assessment-object",
+                "value": "penyelenggara"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "2"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "true"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 6-7, Ps. 33, & Ps. 104-106 (Tata kelola, Forum SDI, & evaluasi akuntabilitas)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "belum_tertutup"
+              },
+              {
+                "name": "budget-gates",
+                "value": "renja_bapperida,rkpd_permendagri14,rka_tapd_sekda,rb_ips_menpanrb"
+              },
+              {
+                "name": "lead-role",
+                "value": "Bapperida (Koordinator & Kabid PPEPD) + Sekda"
+              },
+              {
+                "name": "support-roles",
+                "value": "Diskominfo; BPS; 23 Kepala OPD"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-koordinator-daerah,kab-6102-kepala-daerah,kab-6102-walidata,kab-6102-bps"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 6-7, Ps. 33, & Ps. 104-106 (Tata kelola, Forum SDI, & evaluasi akuntabilitas)"
+              },
+              {
+                "href": "#af2e9198-7ea5-530f-b066-2b93d6ed53ad",
+                "rel": "reference",
+                "text": "PERMENDAGRI_14_2026"
+              },
+              {
+                "href": "#11b42601-b9e2-56c5-b144-fe43a0195e55",
+                "rel": "reference",
+                "text": "SURAT_FORUM_SDI_2026"
+              },
+              {
+                "href": "#cb8640bc-a4f6-5a9e-9efb-7117b3195e8d",
+                "rel": "reference",
+                "text": "B_365_2026"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-40302_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "GAP UTAMA B-365 (Level 2 — Terkelola, Objek PENYELENGGARA): Forum SDI telah bersidang (preseden 9 Sep 2026), tetapi Dokumen Renaksi SDI belum ditetapkan definitif."
+              },
+              {
+                "id": "epss-40302_evidence",
+                "name": "shared-evidence",
+                "prose": "Salinan BA Daftar Data 9 Sep 2026 ttd + Dokumen Definitif Renaksi SDI 2027-2029 ttd Forum SDI (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-40302_guidance",
+                "name": "guidance",
+                "prose": "Prioritas #3 penutup gap B-365: penetapan 1 Dokumen Terpadu Renaksi SDI & Perencanaan Statistik pada jadwal Forum Perangkat Daerah/RKPD atau Forum SDI Tahunan."
+              }
+            ]
+          },
+          {
+            "id": "epss-40303",
+            "class": "penyelenggara",
+            "title": "Kolaborasi dengan Pembina Data Statistik",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "40303"
+              },
+              {
+                "name": "aspect",
+                "value": "Pengorganisasian Statistik"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.3500"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "0.2500"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.014875"
+              },
+              {
+                "name": "assessment-object",
+                "value": "penyelenggara"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "3"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "false"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 40, Ps. 44-45, & Ps. 101 (Sinergi Pemda dengan BPS sebagai Pembina Data Statistik)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "belum_tertutup"
+              },
+              {
+                "name": "budget-gates",
+                "value": "rkpd_permendagri14,rb_ips_menpanrb"
+              },
+              {
+                "name": "lead-role",
+                "value": "BPS Mempawah & Diskominfo"
+              },
+              {
+                "name": "support-roles",
+                "value": "Bapperida; Dinsos-PMD; Desa Cantik"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-bps,kab-6102-walidata,desa-6102-pemdes"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 40, Ps. 44-45, & Ps. 101 (Sinergi Pemda dengan BPS sebagai Pembina Data Statistik)"
+              },
+              {
+                "href": "#70b41430-57ef-5a4e-a581-c1c59d9ef576",
+                "rel": "reference",
+                "text": "UU_16_1997"
+              },
+              {
+                "href": "#6da9a534-d106-5910-b516-34d3ff233b0b",
+                "rel": "reference",
+                "text": "PERBUP_70_71_2020"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-40303_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "Objek PENYELENGGARA: kolaborasi pembinaan PSS, Desa Cantik, & asistensi teknis berjalan langsung bersama BPS Kabupaten Mempawah."
+              },
+              {
+                "id": "epss-40303_evidence",
+                "name": "shared-evidence",
+                "prose": "Notulensi, Daftar Hadir, & Laporan Pembinaan Statistik Sektoral + Desa Cantik 2026-2027 (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-40303_guidance",
+                "name": "guidance",
+                "prose": "Pendokumentasian rutin kolaborasi BPS–Diskominfo–Bapperida beserta perluasan pembinaan Wali Data Desa Cantik."
+              }
+            ]
+          },
+          {
+            "id": "epss-40304",
+            "class": "penyelenggara",
+            "title": "Penyelenggaraan Pelaksanaan Tugas Sebagai Walidata",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "40304"
+              },
+              {
+                "name": "aspect",
+                "value": "Pengorganisasian Statistik"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.3500"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "0.2500"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.014875"
+              },
+              {
+                "name": "assessment-object",
+                "value": "penyelenggara"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "3"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "false"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 47-48 & Ps. 86 (Kewenangan & tugas Walidata Daerah dan Walidata Pendukung)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "parsial"
+              },
+              {
+                "name": "budget-gates",
+                "value": "rkpd_permendagri14,lppd_inspektorat"
+              },
+              {
+                "name": "lead-role",
+                "value": "Diskominfo (Walidata Daerah)"
+              },
+              {
+                "name": "support-roles",
+                "value": "9 Kecamatan (Walidata Pendukung); Bapperida"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-walidata,kab-6102-walidata-pendukung-kecamatan"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 47-48 & Ps. 86 (Kewenangan & tugas Walidata Daerah dan Walidata Pendukung)"
+              },
+              {
+                "href": "#2588fa68-bdd8-5c17-86e6-214b3d01d293",
+                "rel": "reference",
+                "text": "PERMENDAGRI_5_2024"
+              },
+              {
+                "href": "#6da9a534-d106-5910-b516-34d3ff233b0b",
+                "rel": "reference",
+                "text": "PERBUP_70_71_2020"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-40304_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "Objek PENYELENGGARA: pengelolaan e-Walidata hanya 1 dari 4 tugas Walidata; pengelolaan Bank Oneda, verifikasi mutu, & pembinaan Walidata Pendukung Kecamatan tetap di Diskominfo."
+              },
+              {
+                "id": "epss-40304_evidence",
+                "name": "shared-evidence",
+                "prose": "Laporan Pelaksanaan Tugas Walidata Semesteran & Pembinaan 9 Kecamatan (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-40304_guidance",
+                "name": "guidance",
+                "prose": "Penguatan laporan berkala pelaksanaan tugas Walidata (Bank Oneda, e-Walidata, verifikasi mutu, & 9 kecamatan)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "d5",
+        "class": "epss-domain",
+        "title": "5. Statistik Nasional",
+        "props": [
+          {
+            "name": "domain-weight",
+            "value": "0.12"
+          },
+          {
+            "name": "baseline-domain-index-2026",
+            "value": "2.89"
+          }
+        ],
+        "controls": [
+          {
+            "id": "epss-50101",
+            "class": "penyelenggara",
+            "title": "Penggunaan Data Statistik Dasar",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "50101"
+              },
+              {
+                "name": "aspect",
+                "value": "Pemanfaatan Data Statistik"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.3400"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "0.3400"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.013872"
+              },
+              {
+                "name": "assessment-object",
+                "value": "penyelenggara"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "3"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "false"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 21-23 (Kewajiban pemanfaatan Data Dasar Nasional untuk perencanaan, fiskal, bansos, & layanan)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "parsial"
+              },
+              {
+                "name": "budget-gates",
+                "value": "renja_bapperida,rkpd_permendagri14,rka_tapd_sekda,lppd_inspektorat"
+              },
+              {
+                "name": "lead-role",
+                "value": "Bapperida & Sekda (TAPD)"
+              },
+              {
+                "name": "support-roles",
+                "value": "BPS; TPID; 23 OPD"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-koordinator-daerah,kab-6102-kepala-daerah,kab-6102-tpid"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 21-23 (Kewajiban pemanfaatan Data Dasar Nasional untuk perencanaan, fiskal, bansos, & layanan)"
+              },
+              {
+                "href": "#f1aa6b96-e695-58ce-8dc6-5ff7b9a7b917",
+                "rel": "reference",
+                "text": "PERMENDAGRI_86_2017"
+              },
+              {
+                "href": "#74d4d624-d962-5854-9503-de6fee9a7fb7",
+                "rel": "reference",
+                "text": "PP_12_2019"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-50101_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "Objek PENYELENGGARA: indikator makro BPS tercantum pada RPJMD/RKPD/KUA-PPAS & evaluasi TPID, bukan hanya di modul e-Walidata."
+              },
+              {
+                "id": "epss-50101_evidence",
+                "name": "shared-evidence",
+                "prose": "Cuplikan Bab Evaluasi RKPD/RPJMD & Notulensi TPID yang Memanfaatkan Statistik Dasar BPS (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-50101_guidance",
+                "name": "guidance",
+                "prose": "Pemanfaatan langsung tabel evaluasi RKPD 2026/2027 & notulensi TPID sebagai bukti evaluasi berkala Level 4 (biaya Rp0)."
+              }
+            ]
+          },
+          {
+            "id": "epss-50102",
+            "class": "penyelenggara",
+            "title": "Penggunaan Data Statistik Sektoral",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "50102"
+              },
+              {
+                "name": "aspect",
+                "value": "Pemanfaatan Data Statistik"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.3400"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "0.3300"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.013464"
+              },
+              {
+                "name": "assessment-object",
+                "value": "penyelenggara"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "3"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "false"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 17 & Ps. 21 (Pemanfaatan data sektoral untuk perencanaan & evaluasi kebijakan daerah)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "tertutup_penuh"
+              },
+              {
+                "name": "budget-gates",
+                "value": "renja_bapperida,rkpd_permendagri14,rka_tapd_sekda,lppd_inspektorat"
+              },
+              {
+                "name": "lead-role",
+                "value": "Bapperida & 23 OPD"
+              },
+              {
+                "name": "support-roles",
+                "value": "Inspektorat; Diskominfo"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-koordinator-daerah,kab-6102-opd-produsen-data,kab-6102-inspektorat"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 17 & Ps. 21 (Pemanfaatan data sektoral untuk perencanaan & evaluasi kebijakan daerah)"
+              },
+              {
+                "href": "#f1aa6b96-e695-58ce-8dc6-5ff7b9a7b917",
+                "rel": "reference",
+                "text": "PERMENDAGRI_86_2017"
+              },
+              {
+                "href": "#5b2f4033-da12-5760-afbe-4c70599bc108",
+                "rel": "reference",
+                "text": "PP_13_2019"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-50102_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "Objek PENYELENGGARA: DSSD e-Walidata langsung dipakai sebagai lampiran kinerja Renja, RKPD, dan LPPD — tinggal dilengkapi bukti reviu berkala."
+              },
+              {
+                "id": "epss-50102_evidence",
+                "name": "shared-evidence",
+                "prose": "Rekap Pemanfaatan Data Sektoral (DSSD & Bank Oneda) dalam Renja, RKPD, & LPPD (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-50102_guidance",
+                "name": "guidance",
+                "prose": "Pendokumentasian keterkaitan data sektoral pada dokumen RKPD/LPPD disertai reviu pemanfaatan semesteran."
+              }
+            ]
+          },
+          {
+            "id": "epss-50103",
+            "class": "penyelenggara",
+            "title": "Sosialisasi dan Literasi Data Statistik",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "50103"
+              },
+              {
+                "name": "aspect",
+                "value": "Pemanfaatan Data Statistik"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.3400"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "0.3300"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.013464"
+              },
+              {
+                "name": "assessment-object",
+                "value": "penyelenggara"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "3"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "false"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 107-111 (Partisipasi masyarakat, literasi data publik, & forum partisipasi)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "belum_tertutup"
+              },
+              {
+                "name": "budget-gates",
+                "value": "rb_ips_menpanrb"
+              },
+              {
+                "name": "lead-role",
+                "value": "Diskominfo (IKP & Statistik) + BPS"
+              },
+              {
+                "name": "support-roles",
+                "value": "Bapperida (Musrenbang); Desa Cantik"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-walidata,kab-6102-bps,desa-6102-pemdes"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 107-111 (Partisipasi masyarakat, literasi data publik, & forum partisipasi)"
+              },
+              {
+                "href": "#70b41430-57ef-5a4e-a581-c1c59d9ef576",
+                "rel": "reference",
+                "text": "UU_16_1997"
+              },
+              {
+                "href": "#9ae71250-5bad-5fdd-bb65-e8d4316ec081",
+                "rel": "reference",
+                "text": "PERBAN_BPS_3_2022"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-50103_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "Objek PENYELENGGARA: literasi data bagi OPD, desa, & masyarakat dilaksanakan melalui kanal komunikasi Pemda/BPS, tidak tercakup e-Walidata."
+              },
+              {
+                "id": "epss-50103_evidence",
+                "name": "shared-evidence",
+                "prose": "Dokumentasi Sesi Literasi Data (Musrenbang, Desa Cantik, & Publikasi Medsos Resmi) (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-50103_guidance",
+                "name": "guidance",
+                "prose": "Penyisipan 5 menit paparan literasi data pada Musrenbang & Desa Cantik tanpa acara terpisah."
+              }
+            ]
+          },
+          {
+            "id": "epss-50201",
+            "class": "kegiatan_statistik",
+            "title": "Pelaksanaan Rekomendasi Kegiatan Statistik",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "50201"
+              },
+              {
+                "name": "aspect",
+                "value": "Pengelolaan Kegiatan Statistik"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.3300"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "1.0000"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.039600"
+              },
+              {
+                "name": "assessment-object",
+                "value": "kegiatan_statistik"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "3"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "false"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 40 & Ps. 44-45 (Rekomendasi perencanaan pengumpulan data statistik oleh BPS)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "belum_tertutup"
+              },
+              {
+                "name": "budget-gates",
+                "value": "renja_bapperida,rb_ips_menpanrb"
+              },
+              {
+                "name": "lead-role",
+                "value": "BPS (Pembina) + OPD Lokus (BPKAD & DPMPTSPKUKM)"
+              },
+              {
+                "name": "support-roles",
+                "value": "Diskominfo; 12 OPD SPESIAL"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-bps,kab-6102-opd-produsen-data,kab-6102-walidata"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 40 & Ps. 44-45 (Rekomendasi perencanaan pengumpulan data statistik oleh BPS)"
+              },
+              {
+                "href": "#70b41430-57ef-5a4e-a581-c1c59d9ef576",
+                "rel": "reference",
+                "text": "UU_16_1997"
+              },
+              {
+                "href": "#0828a309-f896-5d1f-84c4-cf2001e6b2cc",
+                "rel": "reference",
+                "text": "PERBAN_BPS_4_2019"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-50201_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "Objek KEGIATAN STATISTIK (bobot 3,96% IPS): rekomendasi statistik dikelola melalui aplikasi ROMANTIK v3 BPS sebelum pengumpulan data, terpisah dari e-Walidata."
+              },
+              {
+                "id": "epss-50201_evidence",
+                "name": "shared-evidence",
+                "prose": "Surat Rekomendasi ROMANTIK v3 2027 (BPKAD & DPMPTSPKUKM) + Rekap 14 Kegiatan SPESIAL (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-50201_guidance",
+                "name": "guidance",
+                "prose": "Bobot besar (3,96% IPS): opsi Klinik Pengajuan ROMANTIK Bersama sebelum pengumpulan data 2027 + reviu kepatuhan 14 kegiatan SPESIAL."
+              }
+            ]
+          },
+          {
+            "id": "epss-50301",
+            "class": "penyelenggara",
+            "title": "Perencanaan Pembangunan Statistik",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "50301"
+              },
+              {
+                "name": "aspect",
+                "value": "Penguatan SSN Berkelanjutan"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.3300"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "0.3300"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.013068"
+              },
+              {
+                "name": "assessment-object",
+                "value": "penyelenggara"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "2"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "true"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 6-7, Ps. 33, & Ps. 95-98 (Rencana Induk/Daerah SDI, pendanaan APBD/APBDes, & insentif)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "belum_tertutup"
+              },
+              {
+                "name": "budget-gates",
+                "value": "renja_bapperida,rkpd_permendagri14,rka_tapd_sekda,rb_ips_menpanrb"
+              },
+              {
+                "name": "lead-role",
+                "value": "Bapperida + Diskominfo + BPS + Sekda"
+              },
+              {
+                "name": "support-roles",
+                "value": "23 Kepala OPD"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-koordinator-daerah,kab-6102-walidata,kab-6102-bps,kab-6102-kepala-daerah"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 6-7, Ps. 33, & Ps. 95-98 (Rencana Induk/Daerah SDI, pendanaan APBD/APBDes, & insentif)"
+              },
+              {
+                "href": "#af2e9198-7ea5-530f-b066-2b93d6ed53ad",
+                "rel": "reference",
+                "text": "PERMENDAGRI_14_2026"
+              },
+              {
+                "href": "#f1aa6b96-e695-58ce-8dc6-5ff7b9a7b917",
+                "rel": "reference",
+                "text": "PERMENDAGRI_86_2017"
+              },
+              {
+                "href": "#cb8640bc-a4f6-5a9e-9efb-7117b3195e8d",
+                "rel": "reference",
+                "text": "B_365_2026"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-50301_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "GAP UTAMA B-365 (Level 2 — Terkelola, Objek PENYELENGGARA): Dokumen Perencanaan Pembangunan Statistik definitif belum ditetapkan; Permendagri 14/2026 hlm. 72-73 sudah memberi subkegiatan SIPD IPS resmi."
+              },
+              {
+                "id": "epss-50301_evidence",
+                "name": "shared-evidence",
+                "prose": "1 Dokumen Terpadu Renaksi SDI & Perencanaan Pembangunan Statistik 2027-2029 + Subkeg. IPS RKPD (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-50301_guidance",
+                "name": "guidance",
+                "prose": "Prioritas #4 penutup gap B-365: penyatuan dalam 1 dokumen definitif bersama 40302 selaras subkegiatan SIPD 2.20.02.2.01.0019 & .0023."
+              }
+            ]
+          },
+          {
+            "id": "epss-50302",
+            "class": "penyelenggara",
+            "title": "Penyebarluasan Data",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "50302"
+              },
+              {
+                "name": "aspect",
+                "value": "Penguatan SSN Berkelanjutan"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.3300"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "0.3300"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.013068"
+              },
+              {
+                "name": "assessment-object",
+                "value": "penyelenggara"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "3"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "false"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 16, Ps. 73, & Ps. 108 (Portal SDI Daerah terintegrasi Katalog Data Nasional)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "parsial"
+              },
+              {
+                "name": "budget-gates",
+                "value": "rb_ips_menpanrb"
+              },
+              {
+                "name": "lead-role",
+                "value": "Diskominfo (Walidata)"
+              },
+              {
+                "name": "support-roles",
+                "value": "23 OPD; Bapperida"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-walidata,kab-6102-opd-produsen-data"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 16, Ps. 73, & Ps. 108 (Portal SDI Daerah terintegrasi Katalog Data Nasional)"
+              },
+              {
+                "href": "#2588fa68-bdd8-5c17-86e6-214b3d01d293",
+                "rel": "reference",
+                "text": "PERMENDAGRI_5_2024"
+              },
+              {
+                "href": "#6da9a534-d106-5910-b516-34d3ff233b0b",
+                "rel": "reference",
+                "text": "PERBUP_70_71_2020"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-50302_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "Objek PENYELENGGARA: pemutakhiran Portal Bank Oneda terhubung ke Portal SDI Nasional (data.go.id) & e-Walidata dikelola Diskominfo."
+              },
+              {
+                "id": "epss-50302_evidence",
+                "name": "shared-evidence",
+                "prose": "Laporan Kinerja Portal Bank Oneda & Integrasi Katalog Data Nasional Semesteran (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-50302_guidance",
+                "name": "guidance",
+                "prose": "Pemeliharaan sinkronisasi katalog Bank Oneda <-> Portal SDI & reviu berkala semesteran."
+              }
+            ]
+          },
+          {
+            "id": "epss-50303",
+            "class": "penyelenggara",
+            "title": "Pemanfaatan Big Data",
+            "props": [
+              {
+                "name": "epss-code",
+                "value": "50303"
+              },
+              {
+                "name": "aspect",
+                "value": "Penguatan SSN Berkelanjutan"
+              },
+              {
+                "name": "aspect-weight",
+                "value": "0.3300"
+              },
+              {
+                "name": "indicator-weight",
+                "value": "0.3400"
+              },
+              {
+                "name": "ips-weight",
+                "value": "0.013464"
+              },
+              {
+                "name": "assessment-object",
+                "value": "penyelenggara"
+              },
+              {
+                "name": "baseline-score-2026",
+                "value": "3"
+              },
+              {
+                "name": "is-gap-below-l3",
+                "value": "false"
+              },
+              {
+                "name": "uu28-2026-articles",
+                "value": "Ps. 63-64 (Teknologi mutakhir, penilaian risiko/BSSN, & pengawasan manusia untuk AI)"
+              },
+              {
+                "name": "ewalidata-coverage",
+                "value": "belum_tertutup"
+              },
+              {
+                "name": "budget-gates",
+                "value": "rb_ips_menpanrb"
+              },
+              {
+                "name": "lead-role",
+                "value": "Diskominfo (MCC/Statistik) & Disperindagnaker"
+              },
+              {
+                "name": "support-roles",
+                "value": "BPS; DPMPTSPKUKM"
+              },
+              {
+                "name": "actor-entity-ids",
+                "value": "kab-6102-walidata,kab-6102-opd-produsen-data,kab-6102-bps"
+              }
+            ],
+            "links": [
+              {
+                "href": "#8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+                "rel": "reference",
+                "text": "UU 28/2026 Ps. 63-64 (Teknologi mutakhir, penilaian risiko/BSSN, & pengawasan manusia untuk AI)"
+              },
+              {
+                "href": "#80b805a2-ded2-5fb6-a7da-438679cc9aa7",
+                "rel": "reference",
+                "text": "UU_27_2022"
+              },
+              {
+                "href": "#cb8640bc-a4f6-5a9e-9efb-7117b3195e8d",
+                "rel": "reference",
+                "text": "B_365_2026"
+              }
+            ],
+            "parts": [
+              {
+                "id": "epss-50303_ewalidata",
+                "name": "ewalidata-scope",
+                "prose": "Objek PENYELENGGARA: pemanfaatan data cepat/real-time resmi (SP2KP, BMKG, MCC, OSS-RBA) dengan tata kelola risiko & human oversight AI."
+              },
+              {
+                "id": "epss-50303_evidence",
+                "name": "shared-evidence",
+                "prose": "Pedoman Singkat Data Cepat & AI (UU 28/2026 Ps. 63-64) + Laporan Pemanfaatan SP2KP/BMKG/MCC/OSS (PDF <= 3 MB)"
+              },
+              {
+                "id": "epss-50303_guidance",
+                "name": "guidance",
+                "prose": "Mempertahankan keunggulan Level 3 dengan dokumentasi pemanfaatan aliran data cepat resmi yang sudah berjalan (Rp0 tambahan)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "back-matter": {
+      "resources": [
+        {
+          "uuid": "8ed2a3d8-1a25-56c4-8c46-6fbb7136d077",
+          "title": "UU No. 28 Tahun 2026 tentang Satu Data Indonesia (LNRI 2026/183, berlaku 3 Nov 2026; mencabut Perpres 39/2019, 82/2023, 83/2025)",
+          "props": [
+            {
+              "name": "doc-code",
+              "value": "UU_28_2026"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "docs/references/01-nasional/regulasi/raw/UU-28-2026-Satu-Data-Indonesia.pdf"
+            }
+          ]
+        },
+        {
+          "uuid": "70b41430-57ef-5a4e-a581-c1c59d9ef576",
+          "title": "UU No. 16 Tahun 1997 tentang Statistik",
+          "props": [
+            {
+              "name": "doc-code",
+              "value": "UU_16_1997"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "docs/references/01-nasional/regulasi/raw/UU-16-1997-Statistik.pdf"
+            }
+          ]
+        },
+        {
+          "uuid": "80b805a2-ded2-5fb6-a7da-438679cc9aa7",
+          "title": "UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi",
+          "props": [
+            {
+              "name": "doc-code",
+              "value": "UU_27_2022"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "docs/references/01-nasional/regulasi/raw/UU-27-2022-PDP.pdf"
+            }
+          ]
+        },
+        {
+          "uuid": "2df55877-05dd-5214-972a-bbd7ae440024",
+          "title": "UU No. 14 Tahun 2008 tentang Keterbukaan Informasi Publik",
+          "props": [
+            {
+              "name": "doc-code",
+              "value": "UU_14_2008"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "docs/references/01-nasional/regulasi/raw/UU-14-2008-KIP.pdf"
+            }
+          ]
+        },
+        {
+          "uuid": "74d4d624-d962-5854-9503-de6fee9a7fb7",
+          "title": "PP No. 12 Tahun 2019 tentang Pengelolaan Keuangan Daerah (Verifikasi RKA-SKPD TAPD Ps. 101-103)",
+          "props": [
+            {
+              "name": "doc-code",
+              "value": "PP_12_2019"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "docs/references/01-nasional/regulasi/raw/PP-12-2019-Pengelolaan-Keuangan-Daerah.pdf"
+            }
+          ]
+        },
+        {
+          "uuid": "5b2f4033-da12-5760-afbe-4c70599bc108",
+          "title": "PP No. 13 Tahun 2019 tentang Laporan dan Evaluasi Penyelenggaraan Pemerintahan Daerah (LPPD/LKPJ)",
+          "props": [
+            {
+              "name": "doc-code",
+              "value": "PP_13_2019"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "docs/references/01-nasional/regulasi/raw/PP-13-2019-Laporan-dan-Evaluasi-Penyelenggaraan-Pemda.pdf"
+            }
+          ]
+        },
+        {
+          "uuid": "f1aa6b96-e695-58ce-8dc6-5ff7b9a7b917",
+          "title": "Permendagri No. 86 Tahun 2017 tentang Perencanaan, Pengendalian & Evaluasi Pembangunan Daerah (Verifikasi Renja-PD Ps. 129-139)",
+          "props": [
+            {
+              "name": "doc-code",
+              "value": "PERMENDAGRI_86_2017"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "docs/references/01-nasional/regulasi/raw/Permendagri-86-2017-Perencanaan-Pembangunan-Daerah.pdf"
+            }
+          ]
+        },
+        {
+          "uuid": "2588fa68-bdd8-5c17-86e6-214b3d01d293",
+          "title": "Permendagri No. 5 Tahun 2024 tentang Satu Data Pemerintahan Dalam Negeri (SDPDN / SIPD e-Walidata)",
+          "props": [
+            {
+              "name": "doc-code",
+              "value": "PERMENDAGRI_5_2024"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "docs/references/01-nasional/regulasi/raw/Permendagri-5-2024-SDPDN.pdf"
+            }
+          ]
+        },
+        {
+          "uuid": "af2e9198-7ea5-530f-b066-2b93d6ed53ad",
+          "title": "Permendagri No. 14 Tahun 2026 tentang Pedoman Penyusunan RKPD 2027 (IPS & Subkegiatan SIPD 2.20.02.2.01.0019/.0023)",
+          "props": [
+            {
+              "name": "doc-code",
+              "value": "PERMENDAGRI_14_2026"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "docs/references/01-nasional/regulasi/raw/Permendagri-14-2026-Pedoman-RKPD-2027.pdf"
+            }
+          ]
+        },
+        {
+          "uuid": "9ae71250-5bad-5fdd-bb65-e8d4316ec081",
+          "title": "Peraturan BPS No. 3 Tahun 2022 tentang Evaluasi Penyelenggaraan Statistik Sektoral (EPSS)",
+          "props": [
+            {
+              "name": "doc-code",
+              "value": "PERBAN_BPS_3_2022"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "docs/references/01-nasional/regulasi/raw/Perban-BPS-3-2022-EPSS.pdf"
+            }
+          ]
+        },
+        {
+          "uuid": "0828a309-f896-5d1f-84c4-cf2001e6b2cc",
+          "title": "Peraturan BPS No. 4 Tahun 2019 tentang NSPK Penyelenggaraan Statistik Sektoral Pemda",
+          "props": [
+            {
+              "name": "doc-code",
+              "value": "PERBAN_BPS_4_2019"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "docs/references/01-nasional/regulasi/raw/Perban-BPS-4-2019-NSPK-Statistik-Sektoral-Pemda.pdf"
+            }
+          ]
+        },
+        {
+          "uuid": "6da9a534-d106-5910-b516-34d3ff233b0b",
+          "title": "Perbup Mempawah No. 70 & 71 Tahun 2020 tentang Penyelenggara & Tata Kelola SDI Kabupaten Mempawah",
+          "props": [
+            {
+              "name": "doc-code",
+              "value": "PERBUP_70_71_2020"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/raw/Perbup-Mempawah-71-2020-Tata-Kelola-SDI.pdf"
+            }
+          ]
+        },
+        {
+          "uuid": "cb8640bc-a4f6-5a9e-9efb-7117b3195e8d",
+          "title": "Surat Kepala BPS RI No. B-365/03000/ES/2026 (10 Nov 2026): Hasil Resmi EPSS 2026 Pemkab Mempawah (IPS = 2,90 Baik)",
+          "props": [
+            {
+              "name": "doc-code",
+              "value": "B_365_2026"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "docs/references/03-kabupaten-kota/61.02-mempawah/pakar-lapangan/raw/B-365-Hasil-EPSS-2026-Mempawah.pdf"
+            }
+          ]
+        },
+        {
+          "uuid": "11b42601-b9e2-56c5-b144-fe43a0195e55",
+          "title": "Surat Sekda Mempawah No. 500.12.16.2/5971/BAPPERIDA-B (3 Sep 2026): Undangan Rapat Forum SDI & Daftar Data",
+          "props": [
+            {
+              "name": "doc-code",
+              "value": "SURAT_FORUM_SDI_2026"
+            }
+          ],
+          "rlinks": [
+            {
+              "href": "docs/references/03-kabupaten-kota/61.02-mempawah/regulasi/raw/Surat-Undangan-Forum-SDI-Mempawah-2026-09-03.pdf"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

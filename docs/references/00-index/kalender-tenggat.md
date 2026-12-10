@@ -2,7 +2,7 @@
 
 # Kalender Tenggat dan Tanggal Penting
 
-Terakhir diverifikasi: `2026-12-04` | Sumber kebenaran: [`kalender-tenggat.json`](kalender-tenggat.json) | Jumlah peristiwa: `41`
+Terakhir diverifikasi: `2026-12-04` | Sumber kebenaran: [`kalender-tenggat.json`](kalender-tenggat.json) | Jumlah peristiwa: `42`
 
 Tujuan: satu tempat untuk tenggat dan tanggal penting yang menentukan **kapan** Sistem Insight Nasional harus menyiapkan bahan (prinsip *Sekali Dayung*, `EA-09`). Peta kegiatan dan skornya ada di [`peta-kegiatan-rutin-tunggangan.md`](../03-kabupaten-kota/61.02-mempawah/kegiatan-rutin/peta-kegiatan-rutin-tunggangan.md).
 
@@ -47,6 +47,8 @@ Tujuan: satu tempat untuk tenggat dan tanggal penting yang menentukan **kapan** 
 | `2027-08-07` | batas paling lambat | Rancangan perubahan KUA-PPAS (APBD Perubahan) disampaikan kepada DPRD | `kab-6102-kepala-daerah`, `kab-6102-dprd` | teks diarsipkan | [PP-12-2019-Pengelolaan-Keuangan-Daerah.txt](../01-nasional/regulasi/extracted/PP-12-2019-Pengelolaan-Keuangan-Daerah.txt) | PH-0056B |
 | `2027-08-14` | batas paling lambat | Kesepakatan KUA-PPAS ditandatangani Kepala Daerah dan pimpinan DPRD | `kab-6102-kepala-daerah`, `kab-6102-dprd` | teks diarsipkan | [PP-12-2019-Pengelolaan-Keuangan-Daerah.txt](../01-nasional/regulasi/extracted/PP-12-2019-Pengelolaan-Keuangan-Daerah.txt) | PH-0056B |
 | `2027-09-30` | batas paling lambat | Penetapan RKP Desa | `desa-6102-pemdes` | teks diarsipkan | [Permendesa-PDTT-21-2020-Pedoman-Umum-Pembangunan-Desa.txt](../01-nasional/regulasi/extracted/Permendesa-PDTT-21-2020-Pedoman-Umum-Pembangunan-Desa.txt) | PH-0019F |
+| `2027-11-03` | tanggal tetap | Batas 1 tahun penetapan Peraturan Pelaksana & pembentukan Penyelenggara UU No. 28/2026 | `nat-sdi-coordinator` | teks diarsipkan | [UU-28-2026-Satu-Data-Indonesia.txt](../01-nasional/regulasi/extracted/UU-28-2026-Satu-Data-Indonesia.txt) | PH-0103 |
+| `2027-11-03` | tanggal tetap | Tenggat 1 tahun pemutakhiran data perangkat daerah sesuai klaster & klasifikasi UU No. 28/2026 | `kab-6102-walidata`, `kab-6102-koordinator-daerah`, `kab-6102-opd-produsen-data` | teks diarsipkan | [UU-28-2026-Satu-Data-Indonesia.txt](../01-nasional/regulasi/extracted/UU-28-2026-Satu-Data-Indonesia.txt) | PH-0104 |
 | `2027-11-30` | batas paling lambat | Persetujuan bersama Raperda APBD (1 bulan sebelum tahun anggaran) | `kab-6102-kepala-daerah`, `kab-6102-dprd` | teks diarsipkan | [PP-12-2019-Pengelolaan-Keuangan-Daerah.txt](../01-nasional/regulasi/extracted/PP-12-2019-Pengelolaan-Keuangan-Daerah.txt) | PH-0056B |
 | `2027-12-31` | batas paling lambat | Pemutakhiran kode dan data wilayah kecamatan, desa, dan kelurahan | - | teks diarsipkan | [Perbup-Mempawah-53-2020-Kode-Wilayah.txt](../03-kabupaten-kota/61.02-mempawah/regulasi/extracted/Perbup-Mempawah-53-2020-Kode-Wilayah.txt) | PH-0015 |
 | `2027-12-31` | batas paling lambat | Kepala Desa menyampaikan daftar usulan RKP Desa kepada bupati melalui camat | `desa-6102-pemdes`, `kab-6102-walidata-pendukung-kecamatan`, `kab-6102-koordinator-daerah` | teks diarsipkan | [Permendesa-PDTT-21-2020-Pedoman-Umum-Pembangunan-Desa.txt](../01-nasional/regulasi/extracted/Permendesa-PDTT-21-2020-Pedoman-Umum-Pembangunan-Desa.txt) | PH-0019F |
@@ -1426,7 +1428,6 @@ Tujuan: satu tempat untuk tenggat dan tanggal penting yang menentukan **kapan** 
 | Rilis profil kemiskinan BPS (data Maret sekitar Juli, data September sekitar Januari) | Dua kali setahun dari Susenas Maret dan September. | hipotesis | [sumber](https://www.bps.go.id/id/arc) | Ketersediaan angka tingkat kabupaten Mempawah perlu dikonfirmasi ke BPS Mempawah. |
 | Rilis ketenagakerjaan Sakernas BPS (TPT, pola Mei dan November) | Hasil Sakernas Februari dirilis sekitar Mei, hasil Agustus sekitar November. | hipotesis | [sumber](https://www.bps.go.id/id/arc) | Ketersediaan TPT tingkat kabupaten perlu dikonfirmasi ke BPS Mempawah. |
 | Mekanisme ROMANTIK v3: pengajuan 30 hari kerja sebelum pengumpulan data, auto-tolak 90 hari kalender, unggah hasil maksimal 30 hari | Durasi relatif terhadap kegiatan statistik OPD, bukan tanggal kalender. | dokumen lokal | [2026-bps-romantik-v3-kurasi.md](../01-nasional/materi-pelatihan/2026-bps-romantik-v3-kurasi.md) | - |
-| PP pelaksana UU Satu Data Indonesia | belum ada tanggal | hipotesis | - | Belum ada tanggal. Pantau JDIH Setneg. |
 | Pengesahan RUU perubahan UU Statistik | belum ada tanggal | hipotesis | - | Belum ada tanggal. Draf I Baleg sudah diarsipkan. |
 | Penyerahan data untuk status SRN paling lama 2 bulan setelah rilis (hanya jika RUU berlaku) | 2 bulan setelah rilis hasil penyelenggaraan statistik. Berlaku hanya setelah RUU disahkan. | teks diarsipkan | [RUU-Statistik-Draft-I-Baleg-2025.txt](../01-nasional/regulasi/extracted/RUU-Statistik-Draft-I-Baleg-2025.txt) | Status: rancangan, belum mengikat. |
 
@@ -1439,5 +1440,4 @@ Tujuan: satu tempat untuk tenggat dan tanggal penting yang menentukan **kapan** 
 | `CAL-BPS-PDB-TRIWULAN` | hipotesis | Pola dari ringkasan web sekunder. Verifikasi ke ARC BPS. |
 | `CAL-BPS-KEMISKINAN` | hipotesis | Ketersediaan angka tingkat kabupaten Mempawah perlu dikonfirmasi ke BPS Mempawah. |
 | `CAL-BPS-SAKERNAS-TPT` | hipotesis | Ketersediaan TPT tingkat kabupaten perlu dikonfirmasi ke BPS Mempawah. |
-| `CAL-PP-PELAKSANA-UU-SDI` | hipotesis | Belum ada tanggal. Pantau JDIH Setneg. |
 | `CAL-RUU-STATISTIK` | hipotesis | Belum ada tanggal. Draf I Baleg sudah diarsipkan. |

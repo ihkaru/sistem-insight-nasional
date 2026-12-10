@@ -1,13 +1,13 @@
 {
   "$schema": "https://calm.finos.org/release/1.3/meta/calm.json",
   "unique-id": "l2-04-delivery-hilir-epss",
-  "name": "Subsistem L2-04 Delivery Hilir dan Bukti EPSS 2028",
-  "description": "Zoom-in Level 2 untuk Zona 3 keluaran siap pakai yang menempel pada kegiatan rutin terjadwal (prinsip Sekali Dayung) bagi pimpinan, TPID, Bapperida, dan 23 OPD.",
+  "name": "Subsistem L2-04 Delivery Hilir, Gerbang Anggaran, dan Bukti EPSS 2028",
+  "description": "Zoom-in Level 2 untuk Zona 3 keluaran siap pakai yang menempel pada kegiatan rutin terjadwal (prinsip Sekali Dayung) serta alur tata kelola UU 28/2026, verifikasi Renja/RKA, dan audit LPPD-EPSS bagi pimpinan, TPID, Bapperida, Inspektorat, dan 23 OPD.",
   "metadata": [
     {
-      "version": "1.1.0",
-      "verified-date": "2026-12-07",
-      "implementation-status": "web-portal-and-deck-live",
+      "version": "1.2.0",
+      "verified-date": "2026-12-10",
+      "implementation-status": "web-portal-governance-and-deck-live",
       "layer": "L2-Subsystem",
       "parent-architecture": "ssn-sdi-mempawah-to-be-l1",
       "cognitive-budget-max-nodes": 12
@@ -18,7 +18,7 @@
       "unique-id": "actor-kepala-daerah-mempawah",
       "node-type": "actor",
       "name": "Bupati dan Pimpinan Daerah (kab-6102-kepala-daerah)",
-      "description": "Pengambil keputusan kebijakan daerah yang menggunakan deck narasumber dan jawaban cepat 12 jam."
+      "description": "Pengambil keputusan kebijakan daerah (bersama Sekda selaku Ketua TAPD/Penanggung Jawab Forum SDI) yang memakai deck narasumber, jawaban 12 jam, dan verifikasi RKA-SKPD."
     },
     {
       "unique-id": "actor-dprd-mempawah",
@@ -30,7 +30,7 @@
       "unique-id": "actor-bapperida-mempawah",
       "node-type": "actor",
       "name": "Bapperida Mempawah (kab-6102-koordinator-daerah)",
-      "description": "Pengampu Renja, RKPD, dan Forum Satu Data Indonesia."
+      "description": "Koordinator & Sekretariat Forum SDI (SK 353/2025) serta pengampu verifikasi Renja-PD, RKPD (Permendagri 86/2017 & 14/2026), dan Renaksi SDI."
     },
     {
       "unique-id": "actor-tpid-mempawah",
@@ -42,19 +42,25 @@
       "unique-id": "actor-opd-mempawah",
       "node-type": "actor",
       "name": "OPD Mempawah (23 OPD) Lokus BPKAD dan DPMPTSP-UKM (kab-6102-opd-produsen-data)",
-      "description": "Penerima manfaat Spoke yang mendapatkan paket bukti EPSS 2026-2027 dan gerbang kesiapan rilis tanpa beban aplikasi baru."
+      "description": "Produsen Data Spoke yang menerima pendampingan paket bukti EPSS 2026-2027 (BPKAD & DPMPTSPKUKM) dan gerbang kesiapan rilis tanpa beban aplikasi baru."
+    },
+    {
+      "unique-id": "actor-inspektorat-mempawah",
+      "node-type": "actor",
+      "name": "Inspektorat Daerah Mempawah (kab-6102-inspektorat)",
+      "description": "Verifikator/validator data LPPD (PP 13/2019) serta mitra reviu akuntabilitas penyelenggaraan SDI dan TPI EPSS."
     },
     {
       "unique-id": "web-portal-publik-mempawah",
       "node-type": "webclient",
-      "name": "Portal Web Publik Lintas Peran dan Timeline Jira",
-      "description": "Portal live https://sin.dvlpid.my.id (Inertia + Svelte 5) menyajikan beranda 6 peran, Jira Timeline (/timeline), Kalender, Peta Jalan, Arsitektur CALM (/arsitektur), artikel analitik SVG dinamis, dan formulir umpan balik EA-02 bebas PII."
+      "name": "Portal Web Publik Lintas Peran dan Tata Kelola",
+      "description": "Portal live https://sin.dvlpid.my.id (Inertia + Svelte 5) menyajikan beranda 6 peran, Tata Kelola EPSS-UU 28/2026 (/tata-kelola), Timeline (/timeline), Peta Jalan, Arsitektur CALM (/arsitektur), artikel analitik, dan masukan publik EA-02 bebas PII."
     },
     {
       "unique-id": "data-deck-presentasi-1klik",
       "node-type": "webclient",
-      "name": "Prototipe Deck Presentasi 1-Klik",
-      "description": "Berkas presentasi interaktif (/deck/indikator-strategis dan /insight/{slug}/deck) berbasis deck-model.json serta katalog editorial untuk Kepala BPS narasumber dan forum pimpinan."
+      "name": "Mode Paparan Terpadu 1-Klik",
+      "description": "Mode paparan terpadu pada komponen UI yang sama (Kualitas Pertumbuhan, Kesejahteraan, Kebijakan, Tata Kelola EPSS-UU 28/2026, & artikel) untuk forum pimpinan dan koordinasi lintas OPD."
     },
     {
       "unique-id": "data-dosier-indikator-12jam",
@@ -71,20 +77,20 @@
     {
       "unique-id": "sys-gerbang-kesiapan-rilis",
       "node-type": "service",
-      "name": "Gerbang Kesiapan Rilis Data OPD",
-      "description": "Kartu data, label keandalan A/B/C, daftar pertanyaan sulit beserta jawabannya, dan kebijakan revisi untuk mengatasi kecemasan rilis (P3)."
+      "name": "Gerbang Kesiapan Rilis dan Policy Gate EPSS",
+      "description": "Mesin evaluator deterministik berbasis katalog NIST OSCAL 1.1.3 (38 indikator EPSS B-365 = 2,90), kartu data A/B/C, serta cek kesiapan gerbang Renja/RKA/LPPD."
     },
     {
       "unique-id": "data-paket-bukti-epss-2026-2027",
       "node-type": "data-asset",
-      "name": "Paket Bukti Dukung EPSS 2026-2027",
-      "description": "Draf siap koreksi Rencana Aksi SDI 2027-2029, KAK, ARC, Pakta Netralitas, SOP Quality Gate Walidata, dan eviden Lokus Emas BPKAD serta DPMPTSP-UKM."
+      "name": "Paket Bukti Dukung EPSS 2026-2027 & Draf Kebijakan",
+      "description": "Draf kolaboratif Dokumen Terpadu Renaksi SDI & Perencanaan Statistik 2027-2029 (40302/50301), Adendum SOP 20502/30302/Reviu L4, Adendum SK 353/2025, KAK, ARC, Pakta Netralitas, & SOP Quality Gate Walidata."
     }
   ],
   "relationships": [
     {
       "unique-id": "rel-l2-04-pimpinan-uses-deck-dosier",
-      "description": "Pimpinan daerah memakai portal web lintas peran, deck presentasi, dan dosier 12 jam saat rapat strategis dan LKPJ",
+      "description": "Pimpinan daerah & Sekda (TAPD) memakai portal web, paparan terpadu, dan dosier 12 jam untuk penyelarasan RKA-SKPD (PP 12/2019 Ps. 101) dan LKPJ",
       "relationship-type": {
         "interacts": {
           "actor": "actor-kepala-daerah-mempawah",
@@ -104,11 +110,11 @@
     },
     {
       "unique-id": "rel-l2-04-bapperida-uses-dosier-epss",
-      "description": "Bapperida memakai portal timeline, dosier, dan draf Rencana Aksi SDI pada siklus Renja, RKPD, dan Forum SDI",
+      "description": "Bapperida (Koordinator/Sekretariat Forum SDI) memakai portal tata kelola, gerbang kesiapan, dan draf Renaksi SDI pada verifikasi Renja-PD, RKPD (Permendagri 86/2017 & 14/2026), dan Forum SDI",
       "relationship-type": {
         "interacts": {
           "actor": "actor-bapperida-mempawah",
-          "nodes": ["web-portal-publik-mempawah", "data-dosier-indikator-12jam", "data-paket-bukti-epss-2026-2027"]
+          "nodes": ["web-portal-publik-mempawah", "data-dosier-indikator-12jam", "sys-gerbang-kesiapan-rilis", "data-paket-bukti-epss-2026-2027"]
         }
       }
     },
@@ -124,11 +130,21 @@
     },
     {
       "unique-id": "rel-l2-04-opd-uses-gate-epss",
-      "description": "23 OPD memakai Portal Web peran OPD, Gerbang Kesiapan Rilis, dan Paket Bukti EPSS dalam pembinaan statistik sektoral",
+      "description": "23 OPD memakai Portal Web peran OPD, Gerbang Kesiapan Rilis & Policy Gate, serta Paket Bukti EPSS dalam pembinaan statistik sektoral",
       "relationship-type": {
         "interacts": {
           "actor": "actor-opd-mempawah",
           "nodes": ["web-portal-publik-mempawah", "sys-gerbang-kesiapan-rilis", "data-paket-bukti-epss-2026-2027"]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-l2-04-inspektorat-audits-lppd-epss",
+      "description": "Inspektorat Daerah memvalidasi data LPPD (PP 13/2019), menelaah keterpenuhan Policy Gate, dan mendampingi reviu akuntabilitas SDI (UU 28/2026 Ps. 106)",
+      "relationship-type": {
+        "interacts": {
+          "actor": "actor-inspektorat-mempawah",
+          "nodes": ["sys-gerbang-kesiapan-rilis", "data-paket-bukti-epss-2026-2027"]
         }
       }
     }
@@ -137,7 +153,7 @@
     {
       "unique-id": "flow-l2-04-role-portal-and-feedback",
       "name": "Alur Konsumsi Portal Lintas Peran dan Umpan Balik Publik",
-      "description": "Pemeran daerah mengakses insight, timeline Jira, dan gerbang kesiapan rilis sesuai peran tanpa login rumit serta mengirim koreksi EA-02.",
+      "description": "Pemeran daerah mengakses insight, timeline, dan gerbang kesiapan rilis sesuai peran tanpa login rumit serta mengirim koreksi EA-02.",
       "transitions": [
         {
           "relationship-unique-id": "rel-l2-04-pimpinan-uses-deck-dosier",
@@ -147,7 +163,7 @@
         {
           "relationship-unique-id": "rel-l2-04-bapperida-uses-dosier-epss",
           "sequence-number": 2,
-          "description": "Bapperida memantau tenggat Renja/RKPD lewat Timeline Jira dan menyelaraskan Rencana Aksi SDI"
+          "description": "Bapperida memantau tenggat Renja/RKPD lewat Timeline dan menyelaraskan Rencana Aksi SDI"
         },
         {
           "relationship-unique-id": "rel-l2-04-opd-uses-gate-epss",
@@ -155,6 +171,64 @@
           "description": "23 OPD mengecek gerbang kesiapan rilis serta mengonfirmasi jadwal dan indikator lewat form publik EA-02"
         }
       ]
+    },
+    {
+      "unique-id": "flow-l2-04-governance-budget-gate",
+      "name": "Alur Tata Kelola UU 28/2026, Verifikasi Renja/RKA, dan Audit LPPD-EPSS",
+      "description": "Alur resmi 5 langkah menghubungkan kesiapan data OPD dengan gerbang verifikasi Renja Bapperida (Permendagri 86/2017), RKA TAPD/Sekda (PP 12/2019), validasi LPPD Inspektorat (PP 13/2019), dan akuntabilitas EPSS/UU 28/2026.",
+      "transitions": [
+        {
+          "relationship-unique-id": "rel-l2-04-opd-uses-gate-epss",
+          "sequence-number": 1,
+          "description": "OPD Produsen Data memvalidasi data & paket bukti dukung melalui Gerbang Kesiapan Rilis bersama Walidata Diskominfo & Pembina BPS"
+        },
+        {
+          "relationship-unique-id": "rel-l2-04-bapperida-uses-dosier-epss",
+          "sequence-number": 2,
+          "description": "Bapperida (Sekretariat Forum SDI) menyelaraskan bukti data & subkegiatan IPS (Permendagri 14/2026) dalam verifikasi Renja-PD/RKPD (Permendagri 86/2017 Ps. 129)"
+        },
+        {
+          "relationship-unique-id": "rel-l2-04-pimpinan-uses-deck-dosier",
+          "sequence-number": 3,
+          "description": "Pimpinan Daerah & Sekda (Ketua TAPD) memverifikasi kesesuaian RKA-SKPD terhadap RKPD dan target RPJMD berbasis bukti (PP 12/2019 Ps. 101)"
+        },
+        {
+          "relationship-unique-id": "rel-l2-04-inspektorat-audits-lppd-epss",
+          "sequence-number": 4,
+          "description": "Inspektorat Daerah memvalidasi data LPPD (PP 13/2019) & reviu berkala akuntabilitas SDI (UU 28/2026 Ps. 106) sebagai dasar peningkatan Level 4-5 EPSS"
+        },
+        {
+          "relationship-unique-id": "rel-l2-04-dprd-reviews-dosier",
+          "sequence-number": 5,
+          "description": "DPRD menelaah LKPJ & capaian indikator RPJMD yang bersumber dari data tervalidasi bebas PII"
+        }
+      ]
     }
-  ]
+  ],
+  "controls": {
+    "oscal-epss-38-budget-gate-control": {
+      "description": "Pemetaan deterministik 38 indikator EPSS (B-365 = 2,90) terhadap pasal UU No. 28/2026, cakupan SIPD e-Walidata, dan 4 gerbang perencanaan/penganggaran daerah melalui katalog NIST OSCAL 1.1.3.",
+      "requirements": [
+        {
+          "requirement-url": "https://sistem-insight-nasional.local/standards/sdi-compliance-requirement.json",
+          "config": {
+            "legalBasis": "UU No. 28/2026 (LNRI 2026/183), Perban BPS 3/2022, Permendagri 86/2017, PP 12/2019, PP 13/2019, & Permendagri 14/2026",
+            "oscalCatalogRef": "architecture/governance/epss-uu28-oscal-catalog.json",
+            "budgetGateBasis": [
+              "Renja-PD Bapperida (Permendagri 86/2017 Ps. 129-139)",
+              "RKPD 2027 IPS & Subkegiatan SIPD (Permendagri 14/2026 hlm. 72-73)",
+              "RKA-SKPD TAPD/Sekda (PP 12/2019 Ps. 101-103)",
+              "Validasi LPPD Inspektorat (PP 13/2019)"
+            ],
+            "principles": [
+              "Satu pintu bukti dukung bersama untuk EPSS, e-Walidata, Renja/RKPD, dan LPPD",
+              "Pemisahan tegas 16 indikator Penyelenggara vs 22 indikator Kegiatan Statistik",
+              "Kepatuhan tenggat transisi UU 28/2026 pada 3 November 2027"
+            ],
+            "enforcementStatus": "enforced"
+          }
+        }
+      ]
+    }
+  }
 }

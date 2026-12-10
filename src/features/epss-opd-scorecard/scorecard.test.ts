@@ -51,4 +51,17 @@ describe("epss-opd-scorecard (PH-0036 + PH-0051 + PH-0052)", () => {
     expect(map.totalIndicatorsMapped).toBe(38);
     expect(map.siapCount).toBeGreaterThanOrEqual(30);
   });
+
+  test("evaluates NIST OSCAL 1.1.3 UU 28/2026 governance catalog and 23 OPD budget gates", async () => {
+    const { evaluateGovernancePolicyGates } = await import("./governance-gate.ts");
+    const gate = evaluateGovernancePolicyGates(REPO_ROOT);
+    expect(gate.oscalVersion).toBe("1.1.3");
+    expect(gate.officialLetter).toBe("B-365/03000/ES/2026");
+    expect(gate.baselineIps2026).toBe(2.9);
+    expect(gate.totalControls).toBe(38);
+    expect(gate.penyelenggaraCount).toBe(16);
+    expect(gate.kegiatanCount).toBe(22);
+    expect(gate.gapCodes).toEqual(["20502", "30302", "40302", "50301"]);
+    expect(gate.opdGates.length).toBe(23);
+  });
 });

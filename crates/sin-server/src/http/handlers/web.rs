@@ -6,10 +6,10 @@ use laravel::prelude::*;
 use laravel::view::Html;
 use serde::Serialize;
 use sin_core::{
-    CalendarQuery, CalmPortalReport, ExecutorFilter, ExecutorKind, GrowthQualityReport,
-    PolicyBriefReport, PortalRoleMeta, TimelineItem, TimelineQuery, TodoQuery,
-    WelfareDashboardReport, load_calm_portal_report, load_growth_quality_report_live,
-    load_policy_brief_report_live, load_welfare_dashboard_report,
+    CalendarQuery, CalmPortalReport, EpssGovernanceReport, ExecutorFilter, ExecutorKind,
+    GrowthQualityReport, PolicyBriefReport, PortalRoleMeta, TimelineItem, TimelineQuery, TodoQuery,
+    WelfareDashboardReport, load_calm_portal_report, load_epss_governance_report,
+    load_growth_quality_report_live, load_policy_brief_report_live, load_welfare_dashboard_report,
     load_welfare_dashboard_report_live, normalize_role_id, portal_roles_catalog, query_calendar,
     query_timeline, query_todos, resolve_calm_diagram_svg, role_display_label,
 };
@@ -667,6 +667,19 @@ pub async fn policy_deck(runtime: Inject<SinRuntime>) -> Response {
     match load_policy_brief_report_live(&runtime.repo_root, store).await {
         Ok(brief) => inertia::render("PolicyDeck", PolicyBriefProps { brief }).into_response(),
         Err(_) => not_found_page("kebijakan-paparan"),
+    }
+}
+
+#[derive(Serialize)]
+struct GovernanceProps {
+    report: EpssGovernanceReport,
+}
+
+/// GET /tata-kelola — Governance-as-Code (38 Indikator EPSS B-365 x UU 28/2026 x Gerbang Renja/RKA/LPPD)
+pub async fn governance(runtime: Inject<SinRuntime>) -> Response {
+    match load_epss_governance_report(&runtime.repo_root) {
+        Ok(report) => inertia::render("Governance", GovernanceProps { report }).into_response(),
+        Err(_) => not_found_page("tata-kelola"),
     }
 }
 

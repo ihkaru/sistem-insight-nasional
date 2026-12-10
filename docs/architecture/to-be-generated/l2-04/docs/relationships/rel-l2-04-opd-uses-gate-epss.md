@@ -18,7 +18,7 @@ title: "Rel L2 04 Opd Uses Gate Epss"
         </tr>
         <tr>
             <th>Description</th>
-            <td>23 OPD memakai Portal Web peran OPD, Gerbang Kesiapan Rilis, dan Paket Bukti EPSS dalam pembinaan statistik sektoral</td>
+            <td>23 OPD memakai Portal Web peran OPD, Gerbang Kesiapan Rilis &amp; Policy Gate, serta Paket Bukti EPSS dalam pembinaan statistik sektoral</td>
         </tr>
         </tbody>
     </table>

@@ -3,10 +3,10 @@ architecture: ../../../../../../architecture/to-be/subsystems/l2-04-delivery-hil
 url-to-local-file-mapping: ../../../../../../architecture/url-mapping.json
 node-id: web-portal-publik-mempawah
 id: "web-portal-publik-mempawah"
-title: "Portal Web Publik Lintas Peran dan Timeline Jira"
+title: "Portal Web Publik Lintas Peran dan Tata Kelola"
 ---
 
-# Portal Web Publik Lintas Peran dan Timeline Jira
+# Portal Web Publik Lintas Peran dan Tata Kelola
 
 ## Details
 <div class="table-container">
@@ -18,11 +18,11 @@ title: "Portal Web Publik Lintas Peran dan Timeline Jira"
         </tr>
         <tr>
             <th>Name</th>
-            <td>Portal Web Publik Lintas Peran dan Timeline Jira</td>
+            <td>Portal Web Publik Lintas Peran dan Tata Kelola</td>
         </tr>
         <tr>
             <th>Description</th>
-            <td>Portal live https://sin.dvlpid.my.id (Inertia + Svelte 5) menyajikan beranda 6 peran, Jira Timeline (/timeline), Kalender, Peta Jalan, Arsitektur CALM (/arsitektur), artikel analitik SVG dinamis, dan formulir umpan balik EA-02 bebas PII.</td>
+            <td>Portal live https://sin.dvlpid.my.id (Inertia + Svelte 5) menyajikan beranda 6 peran, Tata Kelola EPSS-UU 28/2026 (/tata-kelola), Timeline (/timeline), Peta Jalan, Arsitektur CALM (/arsitektur), artikel analitik, dan masukan publik EA-02 bebas PII.</td>
         </tr>
         <tr>
             <th>Node Type</th>

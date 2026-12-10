@@ -7,7 +7,7 @@ Gelombang ini dirancang khusus untuk pekerjaan jangka panjang yang **bergantung 
 
 ## Wave 6: Horizon Regulasi Baru & Transformasi Tata Kelola Data Nasional
 
-- [ ] **`PH-0101` `[HUMAN - Pemantauan Hukum]`** Arsipkan naskah resmi **Undang-Undang Satu Data Indonesia** (yang telah disahkan Paripurna DPR 6 Oktober 2026) begitu Lembaran Negara tersedia di JDIH Setneg/BPK -> memicu **`PH-0102` `[AGENT]`** pembaruan tabel pasal di `kerangka-hukum-ssn-sdi.md`.
+- [x] **`PH-0101` `[HUMAN - Pemantauan Hukum]`** Arsipkan naskah resmi **UU Nomor 28 Tahun 2026 tentang Satu Data Indonesia** (`LNRI 2026 No. 183 / TLNRI No. 7223`, berlaku 3 November 2026; mencabut Perpres 39/2019, 82/2023, 83/2025 per Ps. 139) -> memicu **`PH-0102` `[AGENT]`** pembaruan tabel pasal di `kerangka-hukum-ssn-sdi.md`, FINOS CALM, dan katalog NIST OSCAL 38 indikator EPSS. *(selesai `2026-12-10`)*
 - [ ] **`PH-0103` `[HUMAN - Menunggu Regulasi]`** Kumpulkan **Peraturan Pemerintah / Peraturan Pelaksana UU SDI** (khususnya ketentuan operasional **Data Dasar Nasional [DDN]**, struktur lembaga penyelenggara SDI yang baru, serta mekanisme akses data **Terbuka / Terbatas / Tertutup**).
 - [x] **`PH-0104` `[AGENT - Cepat]`** Perbarui **FINOS CALM Controls & Security Classification Engine** pada `architecture/to-be/` agar setiap dataset dan *insight output* diberi label akses deterministik (`TERBUKA`, `TERBATAS`, `TERTUTUP`) sesuai UU SDI & UU PDP 27/2022. *(selesai `2026-12-06`)*
 - [ ] **`PH-0105` `[HUMAN - Menunggu Legislasi]`** Pantau pembahasan & pengesahan **RUU Perubahan atas UU No. 16 Tahun 1997 tentang Statistik** di DPR RI (revisi dari Draft I Baleg 2025 terkait perubahan BPS -> **BDSN**, pembentukan **DDSN**, **SISNAS**, dan status **Statistik Resmi Negara [SRN]**).

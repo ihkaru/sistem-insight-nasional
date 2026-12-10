@@ -3,10 +3,10 @@ architecture: ../../../../../../architecture/to-be/subsystems/l2-04-delivery-hil
 url-to-local-file-mapping: ../../../../../../architecture/url-mapping.json
 node-id: data-paket-bukti-epss-2026-2027
 id: "data-paket-bukti-epss-2026-2027"
-title: "Paket Bukti Dukung EPSS 2026-2027"
+title: "Paket Bukti Dukung EPSS 2026-2027 &amp; Draf Kebijakan"
 ---
 
-# Paket Bukti Dukung EPSS 2026-2027
+# Paket Bukti Dukung EPSS 2026-2027 &amp; Draf Kebijakan
 
 ## Details
 <div class="table-container">
@@ -18,11 +18,11 @@ title: "Paket Bukti Dukung EPSS 2026-2027"
         </tr>
         <tr>
             <th>Name</th>
-            <td>Paket Bukti Dukung EPSS 2026-2027</td>
+            <td>Paket Bukti Dukung EPSS 2026-2027 &amp; Draf Kebijakan</td>
         </tr>
         <tr>
             <th>Description</th>
-            <td>Draf siap koreksi Rencana Aksi SDI 2027-2029, KAK, ARC, Pakta Netralitas, SOP Quality Gate Walidata, dan eviden Lokus Emas BPKAD serta DPMPTSP-UKM.</td>
+            <td>Draf kolaboratif Dokumen Terpadu Renaksi SDI &amp; Perencanaan Statistik 2027-2029 (40302/50301), Adendum SOP 20502/30302/Reviu L4, Adendum SK 353/2025, KAK, ARC, Pakta Netralitas, &amp; SOP Quality Gate Walidata.</td>
         </tr>
         <tr>
             <th>Node Type</th>

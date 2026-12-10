@@ -6,9 +6,10 @@ use serde_json::{Value, json};
 use sin_core::{
     CalendarQuery, CentralStore, DeckReactionInput, DiversityFocus, EntityLinkInput,
     ExecutorFilter, GovernanceTier, QueryFilter, SinError, SourceFormat, TimelineQuery, TodoQuery,
-    analyze_data_diversity, load_calm_portal_report, load_growth_quality_report_live,
-    load_mempawah_macro_targets_live, load_policy_brief_report_live,
-    load_welfare_dashboard_report_live, query_calendar, query_timeline, query_todos,
+    analyze_data_diversity, load_calm_portal_report, load_epss_governance_report,
+    load_growth_quality_report_live, load_mempawah_macro_targets_live,
+    load_policy_brief_report_live, load_welfare_dashboard_report_live, query_calendar,
+    query_timeline, query_todos,
 };
 
 use crate::http::handlers::data_api::build_next_page_url;
@@ -239,6 +240,14 @@ pub async fn taxonomy() -> Json<Value> {
 /// GET /api/v1/architecture — Public FINOS CALM SSoT models, flows, controls, and diagram URLs
 pub async fn architecture(runtime: Inject<SinRuntime>) -> ApiResponse {
     match load_calm_portal_report(&runtime.repo_root) {
+        Ok(report) => (StatusCode::OK, Json(json!(report))),
+        Err(err) => sin_error_response(err),
+    }
+}
+
+/// GET /api/v1/governance — NIST OSCAL 1.1.3 38-Indicator EPSS x UU 28/2026 x Budget Gate Evaluator
+pub async fn governance(runtime: Inject<SinRuntime>) -> ApiResponse {
+    match load_epss_governance_report(&runtime.repo_root) {
         Ok(report) => (StatusCode::OK, Json(json!(report))),
         Err(err) => sin_error_response(err),
     }

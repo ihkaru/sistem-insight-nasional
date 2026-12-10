@@ -22,7 +22,7 @@ title: "Alur Konsumsi Portal Lintas Peran dan Umpan Balik Publik"
         </tr>
         <tr>
             <th>Description</th>
-            <td>Pemeran daerah mengakses insight, timeline Jira, dan gerbang kesiapan rilis sesuai peran tanpa login rumit serta mengirim koreksi EA-02.</td>
+            <td>Pemeran daerah mengakses insight, timeline, dan gerbang kesiapan rilis sesuai peran tanpa login rumit serta mengirim koreksi EA-02.</td>
         </tr>
         </tbody>
     </table>

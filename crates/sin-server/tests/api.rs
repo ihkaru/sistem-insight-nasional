@@ -305,6 +305,19 @@ async fn editorial_web_portal_article_one_click_deck_and_assets_render_ok(app: A
     let sm = app.get("/peta-situs").await;
     sm.assert_ok();
     assert!(sm.text().contains("Sitemap"));
+
+    let gov = app.get("/tata-kelola").await;
+    gov.assert_ok();
+    assert!(gov.text().contains("Governance"));
+    assert!(gov.text().contains("B-365/03000/ES/2026"));
+
+    let gov_api = app.get("/api/v1/governance").await;
+    gov_api.assert_ok();
+    let gov_json: Value = gov_api.json();
+    assert_eq!(gov_json["total_controls"].as_u64(), Some(38));
+    assert_eq!(gov_json["penyelenggara_count"].as_u64(), Some(16));
+    assert_eq!(gov_json["kegiatan_count"].as_u64(), Some(22));
+    assert_eq!(gov_json["gap_count"].as_u64(), Some(4));
 }
 
 #[laravel::test]

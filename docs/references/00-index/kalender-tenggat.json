@@ -730,46 +730,78 @@
         "PH-0056B"
       ],
       "ride": 3,
-      "notes": "Skor arsip tahap pleno 2026 sebesar 2,558, hasil terbaru menurut penyusun 2,90 (belum diarsipkan). Tanggal pleno dan interviu 2028 belum diketahui."
+      "notes": "Skor resmi final EPSS 2026 berdasarkan Surat Kepala BPS RI B-365/03000/ES/2026 (10 Nov 2026) adalah 2,90 (Baik): 34 indikator Level 3, 3 indikator Level 2 (30302, 40302, 50301), 1 indikator Level 1 (20502), 0 indikator Level 4-5 (naik dari 2,558 pada tahap pra-perbaikan pleno). Tanggal pleno dan interviu 2028 mengikuti jadwal resmi BPS RI."
     },
     {
       "id": "CAL-UU-SDI-DISAHKAN",
-      "title": "UU Satu Data Indonesia disahkan paripurna DPR",
+      "title": "UU No. 28 Tahun 2026 tentang Satu Data Indonesia disahkan & mulai berlaku (mencabut Perpres 39/2019)",
       "category": "hukum-horizon",
       "kind": "one-off",
-      "date": "2026-10-06",
+      "date": "2026-11-03",
       "owners": [
         "nat-sdi-coordinator"
       ],
       "legal_basis": [
-        "UU Satu Data Indonesia (belum diarsipkan)"
+        "UU No. 28 Tahun 2026 tentang Satu Data Indonesia (LNRI 2026/183)"
       ],
-      "verification": "dokumen-lokal",
+      "verification": "teks-diarsipkan",
       "evidence": {
-        "file": "docs/references/00-index/context-source-catalog.md",
-        "snippet": "Disahkan DPR 6 Okt 2026"
+        "file": "docs/references/01-nasional/regulasi/extracted/UU-28-2026-Satu-Data-Indonesia.txt",
+        "snippet": "pada tanggal 3 November 2026"
       },
       "roadmap": [
         "PH-0101"
       ],
       "ride": null,
-      "notes": "Lembaran Negara belum tersedia di BPK atau Setneg saat pengecekan terakhir."
+      "notes": "Naskah resmi LNRI 2026 No. 183 / TLNRI No. 7223 (86 hlm, 20 Bab, 141 Pasal) telah diarsipkan lokal; Ps. 139 mencabut Perpres 39/2019, Perpres 82/2023, dan Perpres 83/2025."
     },
     {
       "id": "CAL-PP-PELAKSANA-UU-SDI",
-      "title": "PP pelaksana UU Satu Data Indonesia",
+      "title": "Batas 1 tahun penetapan Peraturan Pelaksana & pembentukan Penyelenggara UU No. 28/2026",
       "category": "hukum-horizon",
-      "kind": "pending",
+      "kind": "one-off",
+      "date": "2027-11-03",
       "owners": [
         "nat-sdi-coordinator"
       ],
-      "legal_basis": [],
-      "verification": "hipotesis",
+      "legal_basis": [
+        "UU No. 28 Tahun 2026 Pasal 137 & Pasal 140"
+      ],
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/UU-28-2026-Satu-Data-Indonesia.txt",
+        "snippet": "ditetapkan paling lama 1 (satu) tahun terhitung sejak"
+      },
       "roadmap": [
         "PH-0103"
       ],
       "ride": null,
-      "notes": "Belum ada tanggal. Pantau JDIH Setneg."
+      "notes": "Ps. 137 & Ps. 140 mengamanatkan pembentukan Penyelenggara SDI dan penetapan PP/Perpres pelaksana paling lama 1 tahun sejak 3 November 2026 (3 November 2027)."
+    },
+    {
+      "id": "CAL-UU28-PEMUTAKHIRAN-DAERAH-2027",
+      "title": "Tenggat 1 tahun pemutakhiran data perangkat daerah sesuai klaster & klasifikasi UU No. 28/2026",
+      "category": "hukum-horizon",
+      "kind": "one-off",
+      "date": "2027-11-03",
+      "owners": [
+        "kab-6102-walidata",
+        "kab-6102-koordinator-daerah",
+        "kab-6102-opd-produsen-data"
+      ],
+      "legal_basis": [
+        "UU No. 28 Tahun 2026 Pasal 138 ayat (3)"
+      ],
+      "verification": "teks-diarsipkan",
+      "evidence": {
+        "file": "docs/references/01-nasional/regulasi/extracted/UU-28-2026-Satu-Data-Indonesia.txt",
+        "snippet": "memutakhirkan Data sesuai dengan klaster, klasifikasi,"
+      },
+      "roadmap": [
+        "PH-0104"
+      ],
+      "ride": 4,
+      "notes": "Produsen Data pada K/L dan perangkat daerah wajib memutakhirkan Data sesuai klaster, klasifikasi (Terbuka/Terbatas/Tertutup), dan jenis Data paling lama 1 tahun sejak 3 Nov 2026 (3 Nov 2027)."
     },
     {
       "id": "CAL-RUU-STATISTIK",

@@ -18,7 +18,7 @@ title: "Rel L2 04 Bapperida Uses Dosier Epss"
         </tr>
         <tr>
             <th>Description</th>
-            <td>Bapperida memakai portal timeline, dosier, dan draf Rencana Aksi SDI pada siklus Renja, RKPD, dan Forum SDI</td>
+            <td>Bapperida (Koordinator/Sekretariat Forum SDI) memakai portal tata kelola, gerbang kesiapan, dan draf Renaksi SDI pada verifikasi Renja-PD, RKPD (Permendagri 86/2017 &amp; 14/2026), dan Forum SDI</td>
         </tr>
         </tbody>
     </table>
