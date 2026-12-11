@@ -38,6 +38,58 @@ export interface InsightSynthesizerInput {
   filledDossierCount: number;
 }
 
+export interface ProcessContextBinding {
+  workflowIds: string[];
+  decisionWindow: string;
+  decisionForum: string;
+  contextGapNote: string;
+}
+
+export const AUDIENCE_PROCESS_BINDINGS: Record<InsightAudience, ProcessContextBinding> = {
+  pimpinan: {
+    workflowIds: ["BP-01", "BP-04"],
+    decisionWindow: "Triwulan II–IV & Rapat Pleno Forum SDI / KUA-PPAS",
+    decisionForum: "Forum SDI Daerah & Pembahasan KUA-PPAS bersama TAPD/DPRD",
+    contextGapNote:
+      "Diskresi realokasi subkegiatan OPD dipengaruhi efisiensi transfer pusat dan aturan bagi hasil HKPD (PPh Badan/PPN masuk pusat).",
+  },
+  bpkad: {
+    workflowIds: ["BP-01", "BP-04"],
+    decisionWindow: "Juni–November (Asistensi RKA-SKPD & KUA-PPAS)",
+    decisionForum: "Verifikasi TAPD / KUA-PPAS & Klinis Teknis Statistik OPD",
+    contextGapNote:
+      "Pemetaan alokasi anggaran hingga kode subkegiatan SIPD & batas kewenangan DBH pusat masih memerlukan penelusuran DPA rinci.",
+  },
+  dpmptsp: {
+    workflowIds: ["BP-04", "BP-02"],
+    decisionWindow: "Triwulanan & Pembinaan Statistik Sektoral (Feb–Sep)",
+    decisionForum: "Evaluasi IKU RPJMD & Kelas Klinis Operator OPD",
+    contextGapNote:
+      "Serapan tenaga kerja formal subkontraktor kawasan industri/pelabuhan belum terlapor rutin tiap triwulan di seri daerah.",
+  },
+  dinkes: {
+    workflowIds: ["BP-02"],
+    decisionWindow: "Bulanan (Klinis Konsistensi) & Triwulan II–III (SIMBATIK)",
+    decisionForum: "Kelas Klinis Diskominfo-BPS & Penilaian Mandiri TPI",
+    contextGapNote:
+      "Perbedaan jadwal tutup buku pencatatan program kesehatan di puskesmas/RSUD dapat memengaruhi jeda rilis tabel tahun berjalan.",
+  },
+  "naker-sosial": {
+    workflowIds: ["BP-05", "BP-02"],
+    decisionWindow: "Triwulan I & III (Musyawarah Data Desa) + Kunjungan TKPK",
+    decisionForum: "Musyawarah Data Desa/Kelurahan & Forum Konvergensi TKPK",
+    contextGapNote:
+      "Pemadanan non-duplikasi penerima manfaat lintas aplikasi & kesiapan Wali Data Desa UU 28/2026 masih dalam masa peralihan s.d. 3 Nov 2027.",
+  },
+  "infrastruktur-pangan": {
+    workflowIds: ["BP-03", "BP-05"],
+    decisionWindow: "Mingguan (Rapat Inflasi TPID) & Triwulan II–IV (Konvergensi)",
+    decisionForum: "Rapat Mingguan TPID & Forum Konvergensi Program Desa Prioritas",
+    contextGapNote:
+      "Margin rantai distributor grosir serta kecepatan pencairan BTT/subsidi ongkos angkut operasi pasar belum tertangkap otomatis di seri harga harian.",
+  },
+};
+
 export interface ActionableInsightPackage {
   schemaVersion: "1.0.0";
   phaseId: "PH-0035";
@@ -49,6 +101,7 @@ export interface ActionableInsightPackage {
   recommendedActions: string[];
   caveatsAndGuardrails: string[];
   epssAppendix: string[];
+  processBinding: ProcessContextBinding;
 }
 
 export function synthesizeInsightPackage(input: InsightSynthesizerInput): ActionableInsightPackage {
@@ -142,6 +195,8 @@ export function synthesizeInsightPackage(input: InsightSynthesizerInput): Action
     "30302 (Analisis Data): Menyajikan narasi tren, posisi terhadap target RPJMD 2025-2029, dan implikasi aksi operasional (bukan tabel buta).",
   ];
 
+  const processBinding = AUDIENCE_PROCESS_BINDINGS[input.audience];
+
   return {
     schemaVersion: "1.0.0",
     phaseId: "PH-0035",
@@ -153,6 +208,7 @@ export function synthesizeInsightPackage(input: InsightSynthesizerInput): Action
     recommendedActions,
     caveatsAndGuardrails,
     epssAppendix,
+    processBinding,
   };
 }
 
@@ -177,6 +233,12 @@ export function renderInsightPackageMarkdown(pkg: ActionableInsightPackage): str
     "## 4. Lampiran Otomatis Bukti Dukung EPSS / GSBPM",
     "",
     ...pkg.epssAppendix.map((e) => `- ${e}`),
+    "",
+    "## 5. Penyelarasan Proses Bisnis & Celah Konteks",
+    "",
+    `- Alur Proses Terkait: \`${pkg.processBinding.workflowIds.join(", ")}\``,
+    `- Jendela & Forum Keputusan: ${pkg.processBinding.decisionWindow} (${pkg.processBinding.decisionForum})`,
+    `- Celah Konteks Terbuka: ${pkg.processBinding.contextGapNote}`,
     "",
   ];
   return lines.join("\n");

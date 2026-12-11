@@ -9,6 +9,7 @@
   import GovernanceKpiAndGates from "@/components/governance/GovernanceKpiAndGates.svelte";
   import GovernanceOscalTable from "@/components/governance/GovernanceOscalTable.svelte";
   import GovernancePresenter from "@/components/governance/GovernancePresenter.svelte";
+  import GovernanceProcessWorkflows from "@/components/governance/GovernanceProcessWorkflows.svelte";
   import { withViewTransition } from "@/lib/presentation-motion";
   import type { EpssGovernanceReport } from "@/lib/governance-types";
 
@@ -57,7 +58,7 @@
       const m = window.location.hash.match(/^#slide-(\d+)$/);
       if (m) {
         const parsed = Number.parseInt(m[1], 10) - 1;
-        if (parsed >= 0 && parsed < 5) currentSlide = parsed;
+        if (parsed >= 0 && parsed < 6) currentSlide = parsed;
       }
     }
   });
@@ -127,6 +128,7 @@
       </section>
 
       <GovernanceKpiAndGates {report} />
+      <GovernanceProcessWorkflows {report} />
       <GovernanceOscalTable {report} />
     </main>
   </AppShell>

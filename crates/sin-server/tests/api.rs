@@ -318,6 +318,12 @@ async fn editorial_web_portal_article_one_click_deck_and_assets_render_ok(app: A
     assert_eq!(gov_json["penyelenggara_count"].as_u64(), Some(16));
     assert_eq!(gov_json["kegiatan_count"].as_u64(), Some(22));
     assert_eq!(gov_json["gap_count"].as_u64(), Some(4));
+    assert_eq!(
+        gov_json["business_processes"]
+            .as_array()
+            .map(|items| items.len()),
+        Some(5)
+    );
 }
 
 #[laravel::test]

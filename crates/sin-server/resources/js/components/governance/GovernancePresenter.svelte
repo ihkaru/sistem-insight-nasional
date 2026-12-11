@@ -2,6 +2,7 @@
   import PresentationStageShell from "@/components/deck/PresentationStageShell.svelte";
   import GovernanceKpiAndGates from "@/components/governance/GovernanceKpiAndGates.svelte";
   import GovernanceOscalTable from "@/components/governance/GovernanceOscalTable.svelte";
+  import GovernanceProcessWorkflows from "@/components/governance/GovernanceProcessWorkflows.svelte";
   import Badge from "@/components/ui/Badge.svelte";
   import type { EpssGovernanceReport } from "@/lib/governance-types";
 
@@ -33,6 +34,12 @@
       kicker: "Aturan Main Resmi · Permendagri 86/2017, PP 12/2019, & Permendagri 14/2026",
       title: "Mengaitkan Satu Pintu Bukti ke 4 Gerbang Resmi Daerah",
       speakerNote: "Tunjukkan bagaimana 1 bukti dukung bersama melayani Renja Bapperida, RKPD IPS, RKA TAPD, dan LPPD Inspektorat sekaligus.",
+    },
+    {
+      id: "processes",
+      kicker: "Proses Bisnis as Code (BP-01–BP-05) · Hulu ke Hilir",
+      title: "Dari Input Hulu ke Titik Keputusan & Celah Konteks Lapangan",
+      speakerNote: "Jelaskan bahwa insight terikat ke jendela keputusan resmi (Forum SDI, Klinis Bulanan, TPID, KUA-PPAS, Musyawarah Desa) sekaligus mencatat celah konteks secara jujur.",
     },
     {
       id: "oscal",
@@ -86,6 +93,8 @@
       </div>
     {:else if activeSlide.id === "gates"}
       <GovernanceKpiAndGates {report} compact={false} />
+    {:else if activeSlide.id === "processes"}
+      <GovernanceProcessWorkflows {report} compact={true} />
     {:else if activeSlide.id === "oscal"}
       <GovernanceOscalTable {report} showOpdGates={false} />
     {:else}

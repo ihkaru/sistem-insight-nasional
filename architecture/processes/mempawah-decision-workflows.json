@@ -1,0 +1,382 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "catalog_id": "mempawah-decision-workflows-v1",
+  "title": "Peta Proses Bisnis Hulu-Hilir (Bird's-Eye View) Pengambilan Keputusan Kebijakan & Satu Data Kab. Mempawah",
+  "version": "1.0.0",
+  "scope": "kab-6102",
+  "last_verified_date": "2026-12-10",
+  "statutory_anchors": [
+    "UU No. 28 Tahun 2026 tentang Satu Data Indonesia (LNRI 2026 No. 183)",
+    "UU No. 1 Tahun 2022 tentang Hubungan Keuangan Antara Pemerintah Pusat dan Pemerintahan Daerah (HKPD)",
+    "Permen PPN/Bappenas & Perpres/Peraturan BPS tentang Evaluasi Penyelenggaraan Statistik Sektoral (EPSS)",
+    "Perda Kab. Mempawah No. 3 Tahun 2025 tentang RPJMD Kabupaten Mempawah",
+    "Surat Kepala BPS RI No. B-365/03000/ES/2026 tanggal 10 November 2026 tentang Hasil EPSS 2026 Kab. Mempawah",
+    "Surat Undangan Forum SDI Kab. Mempawah No. 500.12.16.2/5971/BAPPERIDA-B tanggal 3 September 2026"
+  ],
+  "workflows": [
+    {
+      "id": "BP-01",
+      "title": "Siklus Forum SDI, Penetapan Daftar Data Daerah, & Asistensi RKPD/KUA-PPAS",
+      "category": "Tata Kelola Data & Anggaran Daerah",
+      "cycle": "Tahunan (Triwulan I s.d. Penetapan APBD)",
+      "upstream_inputs": [
+        "Usulan Daftar Data Statistik Sektoral Daerah (DSSD) & Data Prioritas OPD di SIPD e-Walidata",
+        "Standar Data & Struktur Metadata SDI sesuai UU No. 28 Tahun 2026",
+        "Baseline skor EPSS 2026 & rekomendasi tindak lanjut Forum SDI / Renaksi SDI"
+      ],
+      "decision_points": [
+        {
+          "id": "DP-01-A",
+          "title": "Pra-Forum SDI & Kurasi Teknis Daftar Data Daerah",
+          "window": "Januari - Maret",
+          "forum": "Klinis Teknis Pembinaan Statistik & Verifikasi Walidata",
+          "decision_owner_entity_id": "kab-6102-walidata",
+          "supporting_entity_ids": [
+            "kab-6102-koordinator-daerah",
+            "kab-6102-bps",
+            "kab-6102-opd-produsen-data"
+          ],
+          "actionable_levers": [
+            "Menghimpun kelengkapan metadata dan konsistensi definisi indikator per OPD sebelum Forum SDI resmi",
+            "Menandai minimal 1 kegiatan statistik baru dan kegiatan prioritas pembinaan untuk siklus EPSS berikutnya"
+          ],
+          "required_evidence": [
+            "Matriks Daftar Data Prioritas & DSSD hasil kurasi Walidata",
+            "Notula klinis teknis dan daftar hadir operator entri OPD"
+          ]
+        },
+        {
+          "id": "DP-01-B",
+          "title": "Penetapan Berita Acara Forum SDI & Renaksi SDI Definitif",
+          "window": "April - September",
+          "forum": "Rapat Pleno Forum SDI Tingkat Kabupaten Mempawah",
+          "decision_owner_entity_id": "kab-6102-koordinator-daerah",
+          "supporting_entity_ids": [
+            "kab-6102-sekda-hukum",
+            "kab-6102-walidata",
+            "kab-6102-bps",
+            "kab-6102-opd-produsen-data"
+          ],
+          "actionable_levers": [
+            "Menetapkan Berita Acara Daftar Data Daerah lintas 23+ OPD yang mengikat secara administratif",
+            "Menetapkan dokumen Rencana Aksi (Renaksi) SDI definitif guna menutup gap indikator 40302 & 50301"
+          ],
+          "required_evidence": [
+            "Berita Acara Kesepakatan Forum SDI bertandatangan Kepala Perangkat Daerah",
+            "Dokumen Renaksi SDI 2027-2029 yang telah disahkan"
+          ]
+        },
+        {
+          "id": "DP-01-C",
+          "title": "Gerbang Asistensi RKPD/RKA & Penelaahan Kepatuhan Data",
+          "window": "Juni - November (Penyusunan KUA-PPAS & RAPBD)",
+          "forum": "Asistensi TAPD / Verifikasi Bapperida & Reviu Inspektorat",
+          "decision_owner_entity_id": "kab-6102-koordinator-daerah",
+          "supporting_entity_ids": [
+            "kab-6102-inspektorat",
+            "kab-6102-kepala-daerah",
+            "kab-6102-dprd",
+            "kab-6102-walidata"
+          ],
+          "actionable_levers": [
+            "Mensyaratkan pemenuhan indikator baseline Daftar Data OPD pada dokumen usulan program/subkegiatan RKA",
+            "Mengaktifkan mekanisme reviu kepatuhan tanpa membebani staf teknis dengan duplikasi pelaporan manual"
+          ],
+          "required_evidence": [
+            "Lembar kendali kepatuhan data pada asistensi RKPD/RKA-OPD",
+            "Catatan reviu Inspektorat terhadap tata kelola bukti dukung"
+          ]
+        }
+      ],
+      "legal_basis": [
+        "UU No. 28 Tahun 2026 Pasal 18, 36-38, 137-139 (Bagi-pakai tanpa MoU, Pembina Data, tenggat peralihan 3 Nov 2027)",
+        "Surat Undangan Forum SDI Kab. Mempawah No. 500.12.16.2/5971/BAPPERIDA-B"
+      ],
+      "linked_epss_codes": ["40302", "50301"],
+      "linked_routes": ["/tata-kelola", "/timeline", "/kebijakan"],
+      "known_context_gaps": [
+        "Batas diskresi pergeseran anggaran subkegiatan OPD sangat dipengaruhi efisiensi transfer pusat dan program prioritas nasional (seperti KDMP/MBG) yang tidak terpotret di API APBD agregat.",
+        "Keterbatasan SDM perencana di Bapperida (misalnya staf merangkap geospasial dan SDI) memengaruhi kapasitas koordinasi lapangan di luar teks SK resmi.",
+        "Peraturan pelaksana (PP/Perpres) turunan UU No. 28 Tahun 2026 serta Perbup teknis insentif/sanksi kepatuhan OPD masih berada dalam masa peralihan s.d. 3 November 2027."
+      ]
+    },
+    {
+      "id": "BP-02",
+      "title": "Siklus Penyelenggaraan Statistik Sektoral (GSBPM) & Penjaminan Mutu EPSS-TPI",
+      "category": "Pembinaan Statistik & Penilaian Mandiri",
+      "cycle": "Tahunan / Bulanan Berkelanjutan menuju Siklus EPSS 2028",
+      "upstream_inputs": [
+        "Daftar 14+ kegiatan kompromin statistik sektoral OPD pada sistem TPSS/Simbatik",
+        "Jadwal pembinaan bulanan Diskominfo-BPS bersama operator entri perangkat daerah",
+        "Laporan B-365/03000/ES/2026 hasil resmi EPSS 2026 (IPS 2,90 dengan 4 gap di bawah Level 3)"
+      ],
+      "decision_points": [
+        {
+          "id": "DP-02-A",
+          "title": "Penetapan Kegiatan Statistik Prioritas Pembinaan Tahunan",
+          "window": "Februari - April",
+          "forum": "Rapat Koordinasi Pembinaan Statistik Sektoral Daerah",
+          "decision_owner_entity_id": "kab-6102-walidata",
+          "supporting_entity_ids": [
+            "kab-6102-bps",
+            "kab-6102-opd-produsen-data",
+            "kab-6102-koordinator-daerah"
+          ],
+          "actionable_levers": [
+            "Memilih minimal 2 kegiatan prioritas pembinaan (termasuk >=1 kegiatan baru karena IPS 2026 >= 2,6)",
+            "Mengamankan pengajuan rekomendasi & metadata statistik pada sistem Romantik/MS-Keg sejak fase perencanaan"
+          ],
+          "required_evidence": [
+            "Daftar kegiatan prioritas pembinaan di aplikasi TPSS",
+            "Surat Rekomendasi Statistik & isian MS-Keg/MS-Ind/MS-Var"
+          ]
+        },
+        {
+          "id": "DP-02-B",
+          "title": "Rapat Klinis Bulanan Konsistensi & Analisis Data OPD",
+          "window": "Bulanan (Januari - Desember)",
+          "forum": "Kelas Klinis Operator & Walidata Diskominfo-BPS",
+          "decision_owner_entity_id": "kab-6102-walidata",
+          "supporting_entity_ids": [
+            "kab-6102-bps",
+            "kab-6102-opd-produsen-data"
+          ],
+          "actionable_levers": [
+            "Melakukan rekonsiliasi konsistensi antar-tabel dan antar-periode (menutup gap 20502 Konsistensi Statistik skor 1,00)",
+            "Menambahkan interpretasi deskriptif dan naskah analisis ringkas sebelum rilis publik (menutup gap 30302 skor 2,00)"
+          ],
+          "required_evidence": [
+            "Berita acara pemeriksaan konsistensi & seri waktu tabel OPD",
+            "Dokumen ringkas analisis data dan notula evaluasi berkala (syarat menuju Level 4)"
+          ]
+        },
+        {
+          "id": "DP-02-C",
+          "title": "Verifikasi Penilaian Mandiri TPI & Reviu Internal",
+          "window": "Triwulan II - III Tahun Penilaian",
+          "forum": "Penilaian Mandiri SIMBATIK TPI & Pengendalian Mutu",
+          "decision_owner_entity_id": "kab-6102-inspektorat",
+          "supporting_entity_ids": [
+            "kab-6102-walidata",
+            "kab-6102-opd-produsen-data",
+            "kab-6102-bps"
+          ],
+          "actionable_levers": [
+            "Mengunggah bukti dukung terstruktur (PDF <= 3 MB sesuai kaidah SIMBATIK) sebelum tenggat penguncian Supervisor",
+            "Mengaitkan hasil evaluasi EPSS ke pelaporan kinerja kelembagaan daerah"
+          ],
+          "required_evidence": [
+            "Matriks bukti dukung 38 indikator pada aplikasi SIMBATIK",
+            "Catatan verifikasi TPI sebelum submit akhir ke BPS RI"
+          ]
+        }
+      ],
+      "legal_basis": [
+        "Surat Kepala BPS RI No. B-365/03000/ES/2026 tentang Laporan Hasil EPSS 2026 Kab. Mempawah",
+        "Pedoman Teknis Penilaian EPSS & Panduan Aplikasi SIMBATIK TPI"
+      ],
+      "linked_epss_codes": ["20502", "30302"],
+      "linked_routes": ["/tata-kelola", "/timeline", "/api-docs"],
+      "known_context_gaps": [
+        "Perbedaan siklus tutup buku/cut-off kompromin antar-OPD (seperti kesehatan, sosial, keuangan) belum diseragamkan secara otomatis.",
+        "Rotasi pegawai/operator entri di OPD tanpa mekanisme serah terima terstandar dapat memutus kontinuitas pengetahuan bukti dukung.",
+        "Pencapaian Level 4 EPSS membutuhkan bukti pelaksanaan reviu/evaluasi berkala yang sebelumnya belum terdokumentasi di siklus 2026."
+      ]
+    },
+    {
+      "id": "BP-03",
+      "title": "Siklus Pemantauan Harga Pangan & Intervensi Pasar (TPID Mempawah)",
+      "category": "Stabilisasi Harga & Daya Beli",
+      "cycle": "Mingguan / Bulanan Responsif Gejolak",
+      "upstream_inputs": [
+        "Catatan harga pasar harian komoditas bapokting (Pasar Sebukit Rama, Sungai Pinyuh, Jungkat)",
+        "Sinyal eksternal komoditas global (beras Thai 5%, CPO, BBM), kurs USD/IDR, ENSO & prakiraan curah hujan BMKG",
+        "Indeks Perkembangan Harga (IPH) mingguan dan rilis inflasi IHK acuan Kalbar"
+      ],
+      "decision_points": [
+        {
+          "id": "DP-03-A",
+          "title": "Deteksi Dini Lonjakan IPH & Evaluasi Pasokan Mingguan",
+          "window": "Mingguan (Senin - Selasa Rapat Inflasi)",
+          "forum": "Rapat Koordinasi Mingguan TPID Kab. Mempawah",
+          "decision_owner_entity_id": "kab-6102-tpid",
+          "supporting_entity_ids": [
+            "kab-6102-enumerator-pasar",
+            "kab-6102-pelaku-usaha-bapokting",
+            "kab-6102-bps",
+            "kab-6102-opd-produsen-data"
+          ],
+          "actionable_levers": [
+            "Memilah gejolak harga akibat faktor cuaca/hilir laut vs kendala distribusi pedagang grosir",
+            "Menentukan komoditas pemicu utama untuk sasaran operasi pasar spesifik kecamatan"
+          ],
+          "required_evidence": [
+            "Seri harga komoditas pasar harian & posisi IPH mingguan",
+            "Laporan stok pedagang grosir & gangguan distribusi cuaca"
+          ]
+        },
+        {
+          "id": "DP-03-B",
+          "title": "Aktivasi Gerakan Pangan Murah & Koordinasi Pasokan Lintas Wilayah",
+          "window": "Kondisional / Pasca-Eskalasi TPID (maks. 7 hari pasca-pemicu)",
+          "forum": "Eksekusi Operasi Pasar & Koordinasi Lintas Provinsi/Bapanas",
+          "decision_owner_entity_id": "kab-6102-kepala-daerah",
+          "supporting_entity_ids": [
+            "kab-6102-tpid",
+            "kab-6102-opd-produsen-data",
+            "prov-61-disperindag-esdm",
+            "nat-food-agency"
+          ],
+          "actionable_levers": [
+            "Mengalokasikan subsidi ongkos angkut atau pasar murah terarah di kecamatan terdampak lonjakan harga",
+            "Berkoordinasi dengan Bulog/Bapanas dan provinsi untuk penyeimbangan stok beras dan cabai"
+          ],
+          "required_evidence": [
+            "Rekap volume penyaluran GPM/operasi pasar dan penurunan harga pasca-intervensi",
+            "Surat permintaan pasokan atau aktivasi fasilitasi distribusi"
+          ]
+        }
+      ],
+      "legal_basis": [
+        "Kerangka pengendalian inflasi daerah TPID & pelaporan IPH mingguan Kemendagri-BPS",
+        "UU No. 28 Tahun 2026 Pasal 67-68 (Pertukaran data pangan & distribusi tanpa hambatan birokrasi MoU)"
+      ],
+      "linked_epss_codes": ["20502", "30302"],
+      "linked_routes": ["/kesejahteraan", "/kualitas-pertumbuhan", "/kebijakan"],
+      "known_context_gaps": [
+        "Pencatatan harga pasar eceran belum sepenuhnya menangkap margin rantai distributor atau jeda sandar kapal logistik secara real-time.",
+        "Ketersediaan serta kecepatan pencairan anggaran Belanja Tidak Terduga (BTT) / subsidi distribusi tidak tersedia melalui API publik."
+      ]
+    },
+    {
+      "id": "BP-04",
+      "title": "Siklus Penyelarasan Pertumbuhan Ekonomi, Struktur Fiskal HKPD, & Target RPJMD 2030",
+      "category": "Evaluasi Makro & Kualitas Pertumbuhan",
+      "cycle": "Triwulanan & Semesteran (Evaluasi RKPD/RPJMD)",
+      "upstream_inputs": [
+        "Rilis PDRB Lapangan Usaha & Pengeluaran (BPS Kab. Mempawah & BPS RI)",
+        "Data ketenagakerjaan Sakernas (TPT, pekerja formal/informal) & kemiskinan Susenas",
+        "Realisasi APBD (SIKD Kemenkeu) beserta sinyal makro eksternal (kurs, BI-Rate, harga aluminium/CPO)"
+      ],
+      "decision_points": [
+        {
+          "id": "DP-04-A",
+          "title": "Evaluasi Kualitas Transmisi PDRB ke Pendapatan Warga & Kerja Formal",
+          "window": "Triwulan II & Triwulan IV (Pasca-rilis PDRB/Sakernas)",
+          "forum": "Evaluasi Capaian IKU RPJMD & Forum Ekonomi Daerah",
+          "decision_owner_entity_id": "kab-6102-koordinator-daerah",
+          "supporting_entity_ids": [
+            "kab-6102-bps",
+            "kab-6102-opd-produsen-data",
+            "kab-6102-kepala-daerah"
+          ],
+          "actionable_levers": [
+            "Mengukur jarak lintasan aktual terhadap target 2026-2030 agar fokus intervensi bergeser dari sekadar PDRB agregat ke serapan tenaga kerja formal & rantai pasok UMKM lokal",
+            "Mengidentifikasi program vokasi/pelatihan kerja yang tertaut pada sektor penggerak Pelabuhan Kijing & industri pengolahan"
+          ],
+          "required_evidence": [
+            "Laporan evaluasi kesenjangan lintasan target RPJMD 2026-2030",
+            "Daftar skema kemitraan rantai pasok UMKM lokal & penyerapan tenaga kerja daerah"
+          ]
+        },
+        {
+          "id": "DP-04-B",
+          "title": "Penyesuaian Alokasi Belanja Produktif Daerah dalam Batasan UU HKPD",
+          "window": "Juli - November (Pembahasan KUA-PPAS & Perubahan/RAPBD)",
+          "forum": "Pembahasan Anggaran Pemerintah Daerah & DPRD",
+          "decision_owner_entity_id": "kab-6102-kepala-daerah",
+          "supporting_entity_ids": [
+            "kab-6102-dprd",
+            "kab-6102-koordinator-daerah",
+            "nat-fiscal-authority"
+          ],
+          "actionable_levers": [
+            "Mengoptimalkan pendapatan daerah yang menjadi wewenang kabupaten (PBB-P2, BPHTB, PBJT, retribusi) serta kepatuhan setoran PPh 21 lokal alih-alih bergantung pada PPh Badan pusat",
+            "Menjaga porsi belanja modal produktif (jalan produksi, irigasi, pasar rakyat) di tengah tekanan belanja pegawai"
+          ],
+          "required_evidence": [
+            "Proyeksi pajak daerah & struktur KUA-PPAS per urusan wajib/pilihan",
+            "Persetujuan bersama KUA-PPAS antara Kepala Daerah dan DPRD"
+          ]
+        }
+      ],
+      "legal_basis": [
+        "UU No. 1 Tahun 2022 tentang HKPD (Pembagian kewenangan pajak pusat vs kabupaten/kota)",
+        "UU No. 17 Tahun 2003 tentang Keuangan Negara (Batas defisit 3% & utang 60% PDB)",
+        "Perda Kab. Mempawah No. 3 Tahun 2025 tentang RPJMD Kab. Mempawah"
+      ],
+      "linked_epss_codes": ["30302", "50301"],
+      "linked_routes": ["/kualitas-pertumbuhan", "/kesejahteraan", "/kebijakan"],
+      "known_context_gaps": [
+        "PPh Badan dan PPN dari proyek strategis nasional/smelter masuk 100% ke APBN pusat sesuai UU HKPD, sehingga kebijakan kenaikan DBH berada di kewenangan pemerintah pusat, bukan kabupaten.",
+        "Serapan tenaga kerja lokal menurut status formal/subkontraktor di kawasan industri belum dilaporkan secara rutin per triwulan ke instansi statistik daerah.",
+        "Pemetaan persentase belanja 5+1 program hingga level kode subkegiatan SIPD memerlukan penelusuran DPA/RKA terperinci lintas OPD."
+      ]
+    },
+    {
+      "id": "BP-05",
+      "title": "Siklus Pemutakhiran DTSEN & Konvergensi Penanganan Kemiskinan Desa-Kelurahan",
+      "category": "Penanggulangan Kemiskinan & Pemberdayaan Desa",
+      "cycle": "Semesteran & Tahunan (Sinkron dengan Musyawarah Desa & APBDes)",
+      "upstream_inputs": [
+        "Data agregat DTSEN Desil 1 per kecamatan/desa (atribut penerangan, air minum, sanitasi/BAB, pekerjaan pertanian/perikanan/jasa, usaha, disabilitas, anak tidak sekolah)",
+        "Batas wilayah administrasi desa/kelurahan dan rekap prioritas wilayah kemiskinan ekstrem",
+        "Hasil pencatatan & verifikasi sosial ekonomi tingkat desa"
+      ],
+      "decision_points": [
+        {
+          "id": "DP-05-A",
+          "title": "Musyawarah Data Desa/Kelurahan & Verifikasi Atribut Kerentanan",
+          "window": "Triwulan I & III",
+          "forum": "Musyawarah Data Desa/Kelurahan & Verifikasi Kecamatan",
+          "decision_owner_entity_id": "desa-6102-pemdes",
+          "supporting_entity_ids": [
+            "kab-6102-walidata-pendukung-kecamatan",
+            "kab-6102-opd-produsen-data",
+            "kab-6102-walidata"
+          ],
+          "actionable_levers": [
+            "Menetapkan wali data tingkat desa/kelurahan dan memvalidasi kelompok rumah tangga Desil 1 secara partisipatif",
+            "Mengklasifikasikan kebutuhan intervensi berdasarkan dimensi (sanitasi/air/RTLH vs pemberdayaan usaha tani/nelayan)"
+          ],
+          "required_evidence": [
+            "Berita Acara Musyawarah Data Desa/Kelurahan (amanat Pasal 46-47 UU No. 28 Tahun 2026)",
+            "Daftar rekap rumah tangga rentan tervalidasi non-duplikasi"
+          ]
+        },
+        {
+          "id": "DP-05-B",
+          "title": "Konvergensi Program Pengurangan Beban & Peningkatan Pendapatan Lintas OPD",
+          "window": "Triwulan II - IV (Sinkronisasi APBD & APBDes/Dana Desa)",
+          "forum": "Tim Koordinasi Penanggulangan Kemiskinan (TKPK) & Forum Konvergensi Daerah",
+          "decision_owner_entity_id": "kab-6102-koordinator-daerah",
+          "supporting_entity_ids": [
+            "kab-6102-kepala-daerah",
+            "kab-6102-opd-produsen-data",
+            "desa-6102-pemdes",
+            "nat-village-ministry"
+          ],
+          "actionable_levers": [
+            "Menyerasikan lokus intervensi RTLH, sanitasi, air minum, bansos, dan pengembalian anak tidak sekolah ke desa prioritas tertinggi",
+            "Mengarahkan belanja pemberdayaan ekonomi sektor perikanan, pertanian, dan jasa mikro bagi keluarga Desil 1 usia produktif"
+          ],
+          "required_evidence": [
+            "Peta lokus konvergensi intervensi per kecamatan/desa",
+            "Laporan pemutakhiran capaian konvergensi program lintas OPD dan APBDes"
+          ]
+        }
+      ],
+      "legal_basis": [
+        "UU No. 28 Tahun 2026 Pasal 40 & 46-47 (Pengakuan Desa/Kelurahan sebagai Produsen Data, Wali Data Desa, & Musyawarah Data Desa)",
+        "Permendesa PDT tentang Prioritas Penggunaan Dana Desa (Permendesa PDT No. 11/2026)"
+      ],
+      "linked_epss_codes": ["20502", "40302"],
+      "linked_routes": ["/kesejahteraan", "/kebijakan", "/tata-kelola"],
+      "known_context_gaps": [
+        "Skema pembinaan teknis Wali Data Desa/Kelurahan sesuai UU No. 28 Tahun 2026 masih menunggu peraturan pelaksana nasional s.d. 3 November 2027.",
+        "Integrasi daftar penerima manfaat antar-OPD (RTLH, PBI, bantuan usaha, pendidikan) belum sepenuhnya tersambung secara waktu-nyata tanpa duplikasi aplikasi.",
+        "Kesiapan perangkat, tenaga operator desa, dan stabilitas jaringan di wilayah terpencil bervariasi antar-67 desa/kelurahan."
+      ]
+    }
+  ]
+}

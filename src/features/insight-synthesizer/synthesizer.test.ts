@@ -1,5 +1,8 @@
 import { describe, expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import {
+  AUDIENCE_PROCESS_BINDINGS,
   type InsightAudience,
   renderInsightPackageMarkdown,
   synthesizeInsightPackage,
@@ -72,9 +75,25 @@ describe("insight-synthesizer (PH-0035)", () => {
       expect(pkg.recommendedActions.length).toBeGreaterThanOrEqual(2);
       expect(pkg.caveatsAndGuardrails.length).toBeGreaterThanOrEqual(2);
       expect(pkg.epssAppendix).toHaveLength(4);
+      expect(pkg.processBinding.workflowIds.length).toBeGreaterThanOrEqual(1);
       const md = renderInsightPackageMarkdown(pkg);
       expect(md).toContain("Batasan Metodologi & Pagar Kejujuran");
       expect(md).toContain("Lampiran Otomatis Bukti Dukung EPSS");
+      expect(md).toContain("Penyelarasan Proses Bisnis & Celah Konteks");
+    }
+  });
+
+  test("binds all audiences cleanly to verified mempawah-decision-workflows IDs", () => {
+    const raw = readFileSync(
+      resolve(process.cwd(), "architecture/processes/mempawah-decision-workflows.json"),
+      "utf8",
+    );
+    const json = JSON.parse(raw) as { workflows: Array<{ id: string }> };
+    const validIds = new Set(json.workflows.map((w) => w.id));
+    for (const binding of Object.values(AUDIENCE_PROCESS_BINDINGS)) {
+      for (const wfId of binding.workflowIds) {
+        expect(validIds.has(wfId)).toBe(true);
+      }
     }
   });
 });

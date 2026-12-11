@@ -52,6 +52,30 @@ export interface OpdBudgetGateEvaluation {
   priority_actions: string[];
 }
 
+export interface BusinessProcessDecisionPoint {
+  id: string;
+  title: string;
+  window: string;
+  forum: string;
+  decision_owner_entity_id: string;
+  supporting_entity_ids: string[];
+  actionable_levers: string[];
+  required_evidence: string[];
+}
+
+export interface BusinessProcessWorkflow {
+  id: string;
+  title: string;
+  category: string;
+  cycle: string;
+  upstream_inputs: string[];
+  decision_points: BusinessProcessDecisionPoint[];
+  legal_basis: string[];
+  linked_epss_codes: string[];
+  linked_routes: string[];
+  known_context_gaps: string[];
+}
+
 export interface EpssGovernanceReport {
   oscal_version: string;
   catalog_title: string;
@@ -72,4 +96,5 @@ export interface EpssGovernanceReport {
   budget_gates: GovernanceBudgetGate[];
   controls: GovernanceControlRow[];
   opd_evaluations: OpdBudgetGateEvaluation[];
+  business_processes: BusinessProcessWorkflow[];
 }

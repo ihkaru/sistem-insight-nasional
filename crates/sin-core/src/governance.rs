@@ -1,9 +1,16 @@
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::path::Path;
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
+
+#[path = "process_workflows.rs"]
+pub mod process_workflows;
+pub use process_workflows::{
+    load_business_processes, validate_workflow_actors, BusinessProcessDecisionPoint,
+    BusinessProcessWorkflow,
+};
 
 use crate::error::{SinError, SinResult};
 
@@ -90,6 +97,7 @@ pub struct EpssGovernanceReport {
     pub budget_gates: Vec<GovernanceBudgetGate>,
     pub controls: Vec<GovernanceControlRow>,
     pub opd_evaluations: Vec<OpdBudgetGateEvaluation>,
+    pub business_processes: Vec<BusinessProcessWorkflow>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -313,6 +321,8 @@ pub fn load_epss_governance_report(repo_root: &Path) -> SinResult<EpssGovernance
         .collect();
 
     let opd_evaluations = evaluate_opds_against_gates(repo_root);
+    let valid_codes: HashSet<String> = controls.iter().map(|c| c.code.clone()).collect();
+    let business_processes = load_business_processes(repo_root, &valid_codes)?;
 
     Ok(EpssGovernanceReport {
         oscal_version: meta["oscal-version"]
@@ -355,6 +365,7 @@ pub fn load_epss_governance_report(repo_root: &Path) -> SinResult<EpssGovernance
         budget_gates,
         controls,
         opd_evaluations,
+        business_processes,
     })
 }
 
@@ -470,6 +481,11 @@ mod tests {
         assert_eq!(report.domains.len(), 5);
         assert_eq!(report.budget_gates.len(), 4);
         assert_eq!(report.opd_evaluations.len(), 23);
+        assert_eq!(report.business_processes.len(), 5);
+        assert!(
+            validate_workflow_actors(&repo_root(), &report.business_processes)
+                .expect("actor registry check")
+        );
 
         let gap_codes: Vec<&str> = report
             .controls
