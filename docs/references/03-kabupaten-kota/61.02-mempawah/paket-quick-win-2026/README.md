@@ -18,6 +18,7 @@ Berdasarkan hasil resmi **`B-365/03000/ES/2026`** (10 November 2026), **34 dari 
 | 5 | `40103` | [`05-draf-sop-quality-gate-walidata-diskominfo.md`](05-draf-sop-quality-gate-walidata-diskominfo.md) | Kepala Diskominfo / Kepala Bidang Pengelola Walidata Daerah |
 | 6 | `20502`, `30302`, `L4–L5` | [`06-draf-adendum-sop-konsistensi-analisis-reviu-l4.md`](06-draf-adendum-sop-konsistensi-analisis-reviu-l4.md) | **Adendum SOP 3-in-1** (Uji Konsistensi, Analisis 5 Tahap GSBPM, & Reviu Berkala Semesteran L4–L5) — Diskominfo, BPS, Bapperida |
 | 7 | `40301`, `40302`, `UU 28/2026` | [`07-draf-adendum-lampiran-sk-353-forum-sdi.md`](07-draf-adendum-lampiran-sk-353-forum-sdi.md) | **Adendum 1 Halaman Lampiran SK Bupati 353/2025** (penegasan BPS, DPUPR, 9 Camat, & Wali Data Desa) — Bagian Hukum Setda, Bapperida, Diskominfo |
+| 8 | `10201`, `40103`, `UU 28/2026` | [`08-draf-pembaruan-sk-354-tenaga-entri-sdi.md`](08-draf-pembaruan-sk-354-tenaga-entri-sdi.md) | **Pembaruan Pola 2 Lapis SK Bupati 354/2025** (Kasubbag Perencanaan selaku Koordinator Data OPD + PIC Bidang + Tenaga Entri Portal) — Sekretariat Forum SDI Bapperida, Bagian Hukum Setda, Diskominfo |
 
 ## Cara Pakai Cepat (`<= 1` Jam Review Bersama)
 1. Pilih dokumen yang relevan dengan agenda Forum SDI atau klinik pendampingan terdekat.
