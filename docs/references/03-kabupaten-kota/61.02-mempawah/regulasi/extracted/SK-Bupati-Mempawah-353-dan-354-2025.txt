@@ -1,0 +1,67 @@
+SUMBER: Arsip Bukti Dukung EPSS Pemkab Mempawah (Google Drive 1AXmW26LP_1jdF9BKdHwrL8em0QBUseMb)
+CATATAN PRIVASI: Transkripsi ringkas terverifikasi bebas PII (tanpa NIP/identitas pribadi personel SK 354/2025 sesuai UU 27/2022 PDP). Salinan PDF penuh tersimpan di arsip privat BPS.
+
+================================================================================
+1. KEPUTUSAN BUPATI MEMPAWAH NOMOR 500.14.1/353/DISKOMINFO/2025
+TENTANG FORUM SATU DATA INDONESIA TINGKAT KABUPATEN MEMPAWAH
+Ditetapkan di Mempawah pada tanggal 30-12-2025 (BUPATI MEMPAWAH, ttd. ERLINA)
+================================================================================
+
+DIKTUM:
+- KESATU: Menetapkan Forum Satu Data Indonesia Tingkat Kabupaten Mempawah (Lampiran).
+- KEDUA: Tugas masing-masing unsur Forum SDI:
+  b. Penanggung Jawab (Sekda): memastikan terlaksananya penyelenggaraan SDI sesuai arahan.
+  c. Koordinator Forum SDI (Kepala Bapperida): mengoordinasikan Forum SDI, menyusun agenda/rencana kegiatan & jadwal berkala, serta mengoordinasikan pengawasan dan penelitian Forum SDI.
+  d. Pembina Data: memberi rekomendasi perencanaan pengumpulan data dan pembinaan SDI daerah.
+  e. Walidata Daerah (Kadis Kominfo): memeriksa kesesuaian data dengan prinsip SDI, menyebarluaskan Data dan Metadata di Portal Satu Data, dan membantu Pembina Data membina Produsen Data.
+  f. Sekretariat Forum SDI (Kabid PPEPD Bapperida): membantu tugas Koordinator Forum SDI.
+  g. Pelaksana Teknis Walidata Daerah (Kabid Statistik & Persandian Diskominfo): membantu tugas Walidata Daerah.
+  h. Produsen Data Daerah: memberi masukan standar/metadata/interoperabilitas, menghasilkan Data sesuai prinsip SDI, dan menyampaikan Data serta Metadata kepada Walidata Daerah.
+- KETIGA: Mencabut Keputusan Bupati Mempawah Nomor 391 Tahun 2019 tentang Forum Satu Data Kabupaten Mempawah.
+- KEEMPAT: Berlaku pada tanggal ditetapkan (30-12-2025).
+
+SUSUNAN KEANGGOTAAN LAMPIRAN (27 JABATAN POKOK):
+1. Bupati Mempawah -> Pengarah
+2. Sekretaris Daerah -> Penanggung Jawab
+3. Kepala Bapperida -> Koordinator Forum SDI Tingkat Daerah
+4. Kepala Dinas Komunikasi dan Informatika -> Walidata Daerah
+5. Kabid PPEPD Bapperida -> Sekretariat Forum SDI Tingkat Daerah
+6. Kabid Statistik dan Persandian Diskominfo -> Pelaksana Teknis Walidata Daerah
+7-27. Produsen Data pada OPD: Asisten Administrasi & Umum Setda, Sekwan DPRD, Inspektur Daerah, Kadis Dikporapar, Kadis Kesehatan-PPKB, Kadis Sosial-PPPAPMD, Kadis Dukcapil, Kadis PMPTSPKUKM, Kadis Perindagnaker, Kadis PUPR, Kadis Perkimtan, Kadis Pertanian-KPKP, Kadis Perhubungan-LH, Kadis Perpustakaan & Kearsipan, Kasatpol PP, Kepala BKPSDM, Kepala BPKAD, Kepala BPPRD, Kalaksa BPBD, Kepala Bakesbangpol, Direktur RSUD dr. Rubini Mempawah.
+
+================================================================================
+2. KEPUTUSAN BUPATI MEMPAWAH NOMOR 500.14.1/354/DISKOMINFO/2025
+TENTANG TENAGA ENTRI DATA SATU DATA INDONESIA TINGKAT KABUPATEN MEMPAWAH
+Ditetapkan di Mempawah pada tanggal 30-12-2025 (BUPATI MEMPAWAH, ttd. ERLINA)
+================================================================================
+
+DIKTUM KEDUA (TUGAS TENAGA ENTRI DATA):
+a. Melakukan input Data dari berbagai sumber (dokumen fisik, digital, atau bentuk lain) secara akurat dan sesuai format ke dalam Portal Satu Data Mempawah sesuai Urusan Pemerintah yang menjadi tanggung jawab Produsen Data;
+b. Memeriksa kembali data yang sudah di-input untuk memastikan tidak ada kesalahan ketik, kesalahan format, atau Data yang terlewat;
+c. Mengelola Data agar tetap rapi, mudah diakses, dan memperbarui informasi secara berkala sesuai kebutuhan;
+d. Melakukan pencadangan data secara rutin untuk mencegah kehilangan data.
+
+LAMPIRAN (23 OPD - 1 ORANG PER OPD, JABATAN POKOK SAJA):
+1. Sekretariat Daerah: Pranata Komputer Ahli Pertama
+2. Sekretariat DPRD: Penata Layanan Operasional
+3. Inspektorat Daerah: Penata Layanan Operasional
+4. Dinas Dikporapar: Pengelola Bantuan Operasional
+5. Dinas Kesehatan, PPKB: Analis Data dan Informasi
+6. Dinas Sosial, PPPAPMD: Ahli Pertama Penggerak Swadaya Masyarakat
+7. Dinas Dukcapil: Ahli Pertama Administrator Database Kependudukan
+8. DPMPTSPKUKM: Pranata Komputer
+9. Disperindagnaker: Analis Data Sertifikasi Industri Pangan
+10. Dinas PUPR: Penyusun Program Anggaran dan Pelaporan
+11. Dinas Perkimtan: Analis Penataan Kawasan
+12. Dinas Pertanian, KPKP: Analis Lahan Pertanian
+13. Dinas Perhubungan dan LH: Kepala Sub Bagian Umum dan Aparatur
+14. Dinas Perpustakaan dan Kearsipan: Pustakawan Terampil
+15. Dinas Komunikasi dan Informatika: Perancang Grafis
+16. Satuan Polisi Pamong Praja: Penata Layanan Operasional
+17. Bapperida: Perencana Ahli Muda
+18. BKPSDM: Pranata Komputer Ahli Pertama
+19. BPKAD: Pengadministrasi Perkantoran
+20. BPPRD: Pengelola Pelaporan dan Pendataan
+21. BPBD: Pemadam Kebakaran Pemula
+22. Bakesbangpol: Penata Layanan Operasional
+23. RSUD dr. Rubini Mempawah: Kepala Seksi Informasi dan Pengaduan Masyarakat

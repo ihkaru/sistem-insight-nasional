@@ -41,10 +41,12 @@ Terakhir diverifikasi: `2026-12-04` (sumber PDF resmi diunduh dari JDIH BPK RI d
 
 ---
 
-## 3. Keputusan & Surat Operasional Tahun 2026 (Terverifikasi dari Arsip Internal)
+## 3. Keputusan & Surat Operasional Tahun 2025–2026 (Terverifikasi dari Arsip Internal & Drive Bukti Dukung)
 
 | Dokumen | Nomor & Tanggal | Ringkasan Substansi |
 |---|---|---|
+| **SK Forum SDI Kab. Mempawah** (`raw/` + `extracted/`) | Keputusan Bupati Mempawah No. `500.14.1/353/DISKOMINFO/2025` (30 Desember 2025) | Mencabut SK 391/2019; menetapkan Sekda (Penanggung Jawab), Kepala Bapperida (Koordinator Forum), Kabid PPEPD Bapperida (Sekretariat Forum), Kadis Kominfo (Walidata), Kabid Statistik (Pelaksana Teknis Walidata), dan 21 Kepala OPD/Asisten/Direktur sebagai Produsen Data. *Celah:* belum mencantumkan BPS, DPUPR Geospasial, 9 Camat (`Perbup 70/2020 Ps. 7`), & Desa (`UU 28/2026`). PDF: [`SK-Bupati-Mempawah-353-2025-Forum-SDI.pdf`](raw/SK-Bupati-Mempawah-353-2025-Forum-SDI.pdf), [`Lampiran`](raw/SK-Bupati-Mempawah-353-2025-Lampiran.pdf). |
+| **SK Tenaga Entri Data SDI Kab. Mempawah** (`extracted/` bebas PII) | Keputusan Bupati Mempawah No. `500.14.1/354/DISKOMINFO/2025` (30 Desember 2025) | Menetapkan 1 orang per OPD (`23` OPD) dengan mandat Diktum `KEDUA` terbatas pada input Portal Satu Data, pemeriksaan salah ketik/format, kelola berkala, dan backup. Sebaran jabatan banyak dari teknis sempit/pelaksana tanpa mandat lintas bidang (lihat ringkasan bebas NIP di [`extracted/SK-Bupati-Mempawah-353-dan-354-2025.txt`](extracted/SK-Bupati-Mempawah-353-dan-354-2025.txt)). |
 | **SK TPI EPSS Kab. Mempawah 2026** | Keputusan Bupati Mempawah No. `500.14.1/133/DISKOMINFO/2026` (13 Mei 2026) | Menetapkan Tim Penilai Internal (TPI) EPSS: Koordinator (Sekda), Ketua (Kadis Kominfo), Anggota (Bidang Statistik Diskominfo, Bapperida, Disperindagnaker, Dinkes-PPKB). |
 | **Surat Pelaksanaan Pembinaan Statistik Sektoral 2026** | Surat Sekda Kab. Mempawah No. `500.14.1/7358/DISKOMINFO-C` | Menetapkan penyelenggaraan 4 sesi pembinaan statistik sektoral bagi 23 operator OPD & Walidata Diskominfo bersama Tim Pembina BPS Mempawah di Mempawah Command Center (MCC). |
 

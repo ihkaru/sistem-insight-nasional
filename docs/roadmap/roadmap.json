@@ -1384,7 +1384,7 @@
       ],
       "gate": null,
       "title": "Review Hukum & Tata Kelola To-Be",
-      "description": "Review Hukum & Tata Kelola To-Be: Arsitek Sistem (BPS Mempawah) memvalidasi desain CALM To-Be terhadap UU 16/1997, Perpres 39/2019, UU PDP 27/2022, kesiapan transisi UU SDI & RUU Statistik, serta batas kewenangan BPS vs Walidata.",
+      "description": "Review Hukum & Tata Kelola To-Be: Arsitek Sistem (BPS Mempawah) memvalidasi desain CALM To-Be terhadap UU 16/1997, UU No. 28/2026 (yang mencabut Perpres 39/2019 per Ps. 139), UU PDP 27/2022, Perbup 70–71/2020, SK 353–354/2025, kesiapan RUU Statistik, serta batas kewenangan BPS vs Walidata.",
       "next_actions": [
         "Tinjau model CALM To-Be L1/L2 terhadap UU 16/1997, UU PDP 27/2022, dan batas kewenangan BPS vs Walidata"
       ]
@@ -2640,8 +2640,8 @@
       "goals": [],
       "pain_points": [],
       "gate": "Gerbang A1–A3 (bahan terbukti dipakai di rapat nyata)",
-      "title": "Integrasi Penuh Ekosistem DTSEN & GovTech (Perpres 82/2023)",
-      "description": "Integrasi Penuh Ekosistem DTSEN & GovTech (Perpres 82/2023): Sinkronkan jalur data agregat/de-identifikasi DTSEN (Inpres 4/2025) & portal layanan digital pemerintah nasional untuk analitik lintas kemiskinan dan perlindungan sosial tanpa pernah mengekspos data mikro mentah ke LLM publik.",
+      "title": "Integrasi Penuh Ekosistem DTSEN & GovTech (Pasca-UU 28/2026; eks Perpres 82/2023)",
+      "description": "Integrasi Penuh Ekosistem DTSEN & GovTech (Pasca-UU 28/2026; eks Perpres 82/2023): Sinkronkan jalur data agregat/de-identifikasi DTSEN (Inpres 4/2025) & portal layanan digital pemerintah nasional sesuai UU No. 28 Tahun 2026 (yang mencabut Perpres 82/2023 per Ps. 139) untuk analitik lintas kemiskinan dan perlindungan sosial tanpa pernah mengekspos data mikro mentah ke LLM publik.",
       "next_actions": [
         "Eksekusi PH-0108 sesuai spesifikasi pada docs/roadmap/phases/0101-0120-evolusi-hukum-sdi-ruu-statistik-dan-institusionalisasi.md"
       ]

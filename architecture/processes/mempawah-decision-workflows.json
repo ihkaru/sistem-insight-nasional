@@ -38,7 +38,8 @@
           ],
           "actionable_levers": [
             "Menghimpun kelengkapan metadata dan konsistensi definisi indikator per OPD sebelum Forum SDI resmi",
-            "Menandai minimal 1 kegiatan statistik baru dan kegiatan prioritas pembinaan untuk siklus EPSS berikutnya"
+            "Menandai minimal 1 kegiatan statistik baru dan kegiatan prioritas pembinaan untuk siklus EPSS berikutnya",
+            "Memperbarui SK 354/2025 dari pola 1 Tenaga Entri menjadi 2 lapis (Lapis 1 Kasubbag Perencanaan/Sekretaris OPD + Lapis 2 PIC Bidang & Tenaga Entri) melalui Draf #8 tanpa tambahan anggaran"
           ],
           "required_evidence": [
             "Matriks Daftar Data Prioritas & DSSD hasil kurasi Walidata",
@@ -96,8 +97,9 @@
       "linked_routes": ["/tata-kelola", "/timeline", "/kebijakan"],
       "known_context_gaps": [
         "Batas diskresi pergeseran anggaran subkegiatan OPD sangat dipengaruhi efisiensi transfer pusat dan program prioritas nasional (seperti KDMP/MBG) yang tidak terpotret di API APBD agregat.",
+        "Audit naskah utuh SK 354/2025 menunjukkan 23 OPD hanya menunjuk 1 orang dengan mandat sebatas Tenaga Entri Portal (banyak dari jabatan teknis sempit/pelaksana), sehingga penagihan data dan metadata lintas bidang tersendat.",
         "Keterbatasan SDM perencana di Bapperida (misalnya staf merangkap geospasial dan SDI) memengaruhi kapasitas koordinasi lapangan di luar teks SK resmi.",
-        "Peraturan pelaksana (PP/Perpres) turunan UU No. 28 Tahun 2026 serta Perbup teknis insentif/sanksi kepatuhan OPD masih berada dalam masa peralihan s.d. 3 November 2027."
+        "Peraturan pelaksana (PP/Perpres) turunan UU No. 28 Tahun 2026 serta penyesuaian SK 353/354 & Perbup 70-71/2020 masih berada dalam masa peralihan s.d. 3 November 2027."
       ]
     },
     {

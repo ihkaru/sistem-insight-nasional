@@ -2727,7 +2727,7 @@
               {
                 "id": "epss-40202_evidence",
                 "name": "shared-evidence",
-                "prose": "Dokumentasi Klinik Manajemen Data & Rekap Skor Kualitas Unggahan 23 Operator SK 354 (PDF <= 3 MB)"
+                "prose": "Dokumentasi Klinik Manajemen Data & Rekap Skor Kualitas Unggahan 23 OPD SK 354 (transisi pola 2 lapis Draf #8) (PDF <= 3 MB)"
               },
               {
                 "id": "epss-40202_guidance",
@@ -2824,12 +2824,12 @@
               {
                 "id": "epss-40301_evidence",
                 "name": "shared-evidence",
-                "prose": "SK Bupati 353 & 354/2025 + Usulan Adendum 1 Hlm (masuk BPS, DPUPR, Camat, Desa) (PDF <= 3 MB)"
+                "prose": "SK Bupati 353 & 354/2025 + Adendum SK 353 (Draf #7) & Pembaruan Pola 2 Lapis SK 354 (Draf #8) (PDF <= 3 MB)"
               },
               {
                 "id": "epss-40301_guidance",
                 "name": "guidance",
-                "prose": "Penyelarasan Adendum 1 halaman SK 353/2025 agar mencakup BPS, DPUPR Geospasial, 9 Camat, & Wali Data Desa."
+                "prose": "Penyelarasan Adendum 1 halaman SK 353/2025 (BPS, DPUPR Geospasial, 9 Camat, Wali Data Desa) serta Pembaruan Pola 2 Lapis SK 354/2025 (Kasubbag Perencanaan sebagai Lapis 1 + PIC Bidang/Tenaga Entri)."
               }
             ]
           },

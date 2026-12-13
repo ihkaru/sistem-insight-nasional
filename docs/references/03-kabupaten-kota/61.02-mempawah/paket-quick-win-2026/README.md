@@ -5,9 +5,9 @@
 > **Pemakai target:** Walidata (Diskominfo), Koordinator & Sekretariat Forum SDI (Bapperida / Kabid PPEPD), Pembina Data Statistik (BPS), Sekretaris Daerah, serta 23 Perangkat Daerah (dengan prioritas pendampingan 2 lokus SPESIAL **BPKAD** dan **DPMPTSPKUKM**)  
 > **Prinsip `EA-09` (*Sekali Dayung*):** Menempel pada jalur Forum SDI dan evaluasi RKPD yang sudah terjadwal tanpa rapat/aplikasi baru; target waktu review manusia `<= 1` jam per dokumen.
 
-## Mengapa Tujuh Dokumen Draf Ini Disiapkan?
+## Mengapa Delapan Dokumen Draf Ini Disiapkan?
 
-Berdasarkan hasil resmi **`B-365/03000/ES/2026`** (10 November 2026), **34 dari 38 indikator EPSS Mempawah sudah mencapai Level 3 (`3,00`)** dengan skor IPS **`2,90` (Baik)**. Tersisa tepat **4 indikator di bawah Level 3** (`20502` Konsistensi `1,00`, `30302` Analisis `2,00`, `40302` Forum SDI `2,00`, dan `50301` Perencanaan Pembangunan Statistik `2,00`), ditambah kebutuhan **reviu berkala semesteran (Level 4–5)** serta penyesuaian **UU No. 28/2026** sebelum **3 November 2027**. Ketujuh draf kolaboratif berikut disiapkan agar unsur daerah dapat langsung menelaah dan menyesuaikan tanpa menyusun dari nol:
+Berdasarkan hasil resmi **`B-365/03000/ES/2026`** (10 November 2026), **34 dari 38 indikator EPSS Mempawah sudah mencapai Level 3 (`3,00`)** dengan skor IPS **`2,90` (Baik)**. Tersisa tepat **4 indikator di bawah Level 3** (`20502` Konsistensi `1,00`, `30302` Analisis `2,00`, `40302` Forum SDI `2,00`, dan `50301` Perencanaan Pembangunan Statistik `2,00`), ditambah kebutuhan **reviu berkala semesteran (Level 4–5)** serta penyesuaian **UU No. 28/2026** sebelum **3 November 2027**. Kedelapan draf kolaboratif berikut disiapkan agar unsur daerah dapat langsung menelaah dan menyesuaikan tanpa menyusun dari nol:
 
 | # | Kode EPSS | Berkas Bahan Diskusi & Draf Awal | Unsur Pengesahan / Penyelarasan Usulan |
 |---:|---|---|---|
