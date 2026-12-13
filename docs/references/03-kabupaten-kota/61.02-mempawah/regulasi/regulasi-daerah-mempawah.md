@@ -52,7 +52,21 @@ Terakhir diverifikasi: `2026-12-04` (sumber PDF resmi diunduh dari JDIH BPK RI d
 
 ---
 
-## 4. Catatan Portal JDIH Mempawah (`https://jdih.mempawahkab.go.id`)
+## 4. Buku Pedoman, 6 SOP Teknis Diskominfo (2023), & Risalah Forum SDI (2023–2024)
+
+| Dokumen | Tanggal & Penetapan | Ringkasan Substansi & Catatan Audit Teknis |
+|---|---|---|
+| **Buku Pedoman Penyelenggaraan Statistik Sektoral Kab. Mempawah** (`51 hlm`) | `5 September 2023` (ttd. Kadis Kominfo) | Pedoman induk memuat 18 bab teknis termasuk Standar Data, Metadata, Kode Referensi, **Keterbandingan & Konsistensi (`hlm. 20`)**, serta **Pengolahan & Analisis Data (`hlm. 36–42`)** — menjadi pijakan Adendum 3-in-1 (Draf #6) tanpa menyusun buku baru. [`PDF`](raw/Buku-Pedoman-Penyelenggaraan-Statistik-Sektoral-Mempawah-2023.pdf) \| [`TXT`](extracted/Buku-Pedoman-Penyelenggaraan-Statistik-Sektoral-Mempawah-2023.txt) |
+| **SOP Pengajuan Standar Data** & **SOP Pelaporan Metadata Statistik** | Pembuatan `03 Jul 2023`, Efektif `24 Jul 2023` (ttd. `25 Jul 2023`) | Alur Langkah 6–9 menegaskan SDS & Metadata (Ms-Keg/Var/Ind) **diajukan/dilaporkan Produsen Data**, diperiksa Walidata, lalu direviu Pembina Data (BPS) via INDAH. *Catatan:* kolom Nomor SOP masih kosong. [`SOP SDS`](raw/SOP-Diskominfo-Mempawah-Pengajuan-Standar-Data-2023.pdf) \| [`SOP Metadata`](raw/SOP-Diskominfo-Mempawah-Pelaporan-Metadata-2023.pdf) |
+| **SOP Sensus/Survei** & **SOP Kompilasi Produk Administrasi** | Efektif `24 Jul 2023` (ttd. Kadis Kominfo) | Prosedur baku pelaksanaan sensus/survei dan kompromin OPD; perlu pemutakhiran dasar hukum `UU 28/2026` & nomor SOP. [`SOP Sensus`](raw/SOP-Diskominfo-Mempawah-Kegiatan-Sensus-Survei-2023.pdf) \| [`SOP Kompromin`](raw/SOP-Diskominfo-Mempawah-Kompilasi-Produk-Administrasi-2023.pdf) |
+| **SOP Data Sensitif (`40102`)** & **SOP Netralitas/Obyektivitas (`40102`)** | `September 2023` (Efektif: `-`) | *Catatan audit:* kolom *Keterkaitan* masih memuat teks salin-tempel Disdukcapil (NIK/KK/KIA), nomor/tanggal efektif belum terisi, dan dasar hukum masih `Perpres 39/2019` & `SK 391/2019` (perlu pembaruan saat sinkronisasi 2027). [`SOP Sensitif`](raw/SOP-Diskominfo-Mempawah-Penjaminan-Data-Sensitif-2023.pdf) \| [`SOP Netralitas`](raw/SOP-Diskominfo-Mempawah-Netralitas-Obyektivitas-2023.pdf) |
+| **KAK Pengumpulan Data Statistik Sektoral TA 2023** (`6 hlm`) | TA `2023` | Kerangka acuan pengumpulan data statistik sektoral dari perangkat daerah oleh Diskominfo. [`PDF`](raw/KAK-Pengumpulan-Data-Statistik-Sektoral-Mempawah-2023.pdf) |
+| **SK KaDis `500.14.2.4/32/DISKOMINFO/2023`** & **BA Renaksi SDI 2023** | `20 Jul 2023` & `24 Feb 2023` | Tim Efektif pengumpulan statistik sektoral Diskominfo & kesepakatan awal 4 pekerjaan konkret Forum SDI antara Bappeda, BPS, dan Diskominfo (ringkasan bebas NIP di [`TXT`](extracted/SK-KaDis-32-2023-dan-BA-Renaksi-SDI-2023.txt)). |
+| **Surat Undangan Forum SDI `500.12.16.2/9895/BAPPEDA-D`** & **Notulensi Rapat** | `9 Des 2024` & `11 Des 2024` | Undangan Pj. Sekda untuk Kepala OPD + tenaga entri (`23` instansi termasuk BPS No. 23) & notulensi rapat Aula Bappeda terkait penentuan Daftar Data Kabupaten. [`Surat`](raw/Surat-Undangan-Forum-SDI-Mempawah-2024-12-09.pdf) \| [`Notulensi`](raw/Notulensi-Forum-SDI-Mempawah-2024-12-11.pdf) |
+
+---
+
+## 5. Catatan Portal JDIH Mempawah (`https://jdih.mempawahkab.go.id`)
 
 - **Pengelola:** Bagian Hukum Setda Kabupaten Mempawah (`kab-6102-sekda-hukum`).
 - **Status Akses Teknis (2026-12-04):** Halaman HTML publik terlindungi tantangan peramban (`aaPanel` WAF) saat diakses oleh klien non-browser, dan endpoint `/api/jdihn` / `/api/peraturan` tidak terbuka (`HTTP 404`).

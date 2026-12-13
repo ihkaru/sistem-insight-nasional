@@ -1,0 +1,40 @@
+SUMBER: Arsip Bukti Dukung EPSS Pemkab Mempawah (Google Drive 1AXmW26LP_1jdF9BKdHwrL8em0QBUseMb)
+CATATAN PRIVASI: Transkripsi ringkas bebas NIP pegawai untuk repositori publik sesuai UU 27/2022 PDP. Salinan PDF asli tersimpan di arsip privat BPS.
+
+================================================================================
+1. KEPUTUSAN KEPALA DINAS KOMUNIKASI DAN INFORMATIKA KABUPATEN MEMPAWAH
+   NOMOR 500.14.2.4/32/DISKOMINFO/2023
+   TENTANG TIM EFEKTIF PENGUMPULAN DATA STATISTIK SEKTORAL
+   Ditetapkan di Mempawah pada tanggal 20-07-2023 (KEPALA DISKOMINFO, ttd. RUDI)
+================================================================================
+
+SUSUNAN PERAN (LAMPIRAN):
+1. Kepala Seksi Statistik (Bidang Statistik dan Persandian) -> Pemimpin Proyek Perubahan
+2. Tim Kerja Inti: Statistisi Ahli Muda Seksi Statistik (Koordinator) & Tenaga Administrasi (Anggota)
+   Tugas: menyiapkan rapat komitmen internal, menyiapkan jenis data pengumpulan per OPD, koordinasi dataset/spreadsheet, uji coba sistem, koordinasi Tim Pendukung, laporan/rekomendasi aksi perubahan.
+3. Tim Kerja Pendukung: Perancang Grafis (Bidang Komunikasi, Aplikasi dan Informatika) selaku Koordinator & Tenaga Ahli Teknologi Informasi selaku Anggota
+   Tugas: koordinasi kepada Tenaga Entry Data OPD, pembantuan entry Data Statistik Sektoral ke Tenaga Entry OPD bila dibutuhkan, koordinasi dengan Tim Kerja Inti.
+
+================================================================================
+2. BERITA ACARA RENCANA AKSI SATU DATA INDONESIA TINGKAT KABUPATEN MEMPAWAH 2023
+   Tanggal: Jumat, 24 Februari 2023 | Tempat: Aula Rapat Bappeda Kab. Mempawah
+================================================================================
+
+PIHAK PENANDATANGAN:
+1. Perencana Ahli Madya Bappeda Kab. Mempawah (mewakili Bappeda selaku Koordinator Forum SDI Tingkat Kab. Mempawah)
+2. Kepala BPS Kabupaten Mempawah selaku Pembina Data Daerah
+3. Kepala Seksi Statistik Diskominfo Kab. Mempawah (mewakili Diskominfo selaku Walidata Daerah)
+
+KESEPAKATAN PENYELARASAN PROGRAM RENCANA AKSI SDI:
+1. Implementasi standar penyelenggaraan dan penguatan prinsip Satu Data Indonesia;
+2. Perluasan kolaborasi dan implementasi kebijakan;
+3. Mendukung terwujudnya infrastruktur data, portal, dan platform analitika;
+4. Penguatan SDM dan partisipasi publik;
+5. Stimulasi dan dorongan percepatan SDI;
+6. Pemanfaatan data dalam mendukung agenda strategis nasional.
+
+RENCANA PEKERJAAN KONKRET YANG DISEPAKATI:
+1. Menyusun dan melaporkan metadata oleh Perangkat Daerah/Produsen Data ke BPS (melalui aplikasi khusus);
+2. Pengajuan rekomendasi kegiatan statistik oleh Perangkat Daerah/Produsen Data ke BPS (melalui aplikasi khusus);
+3. Pertemuan berkala antara Koordinator Forum SDI, Pembina Data, Walidata, dan Produsen Data;
+4. Penyediaan data statistik sektoral untuk kepentingan Portal Satu Data.

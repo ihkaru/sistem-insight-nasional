@@ -1,0 +1,95 @@
+DINAS KOMUNIKASI DAN INFORMATIKA KABUPATEN MEMPAWAH
+       BIDANG BIDANG STATISTIK DAN PERSANDIAN
+
+
+
+
+        PROSEDUR BAKU PELAKSANAAN KEGIATAN
+        STANDARD OPERATIONAL PROCEDURE (SOP)
+
+
+
+
+        PENJAMINAN DATA YANG BERSIFAT SENSITIF
+                                                                             Nomor SOP               500.14.1/         /DISKOMINFO-C
+                                                                             Tanggal                      September 2023
+                     PEMERINTAH KABUPATEN MEMPAWAH                           Pembuatan
+                    DINAS KOMUNIKASI DAN INFORMATIKA                         Tanggal Revisi          -
+                      BIDANG STATISTIK DAN PERSANDIAN                        Tanggal Efektif         -
+                                     (WALIDATA)                                                      Kepala Dinas Komunikasi dan Informatika
+                                                                             Disahkan Oleh
+                                                                                                     Kabupaten Mempawah
+                                                                             Nama SOP                Penjaminan Data yang bersifat Sensitif
+DASAR HUKUM                                                                  KUALIFIKASI PELAKSANA
+1. Peraturan Presiden Nomor 39 Tahun 2019 tentang Satu Data Indonesia;     1.    Mampu mengoperasikan komputer;
+2. Peraturan Bupati Mempawah 70 Tahun 2020 tentang Penyelenggara Satu Data 2.    Mampu menggunakan browser internet;
+   Indonesia Tingkat Kabupaten Mempawah;
+                                                                           3.    Mampu menggunakan aplikasi Spreadsheet;
+3. Peraturan Bupati Mempawah 71 Tahun 2020 tentang Tata Kelola
+                                                                           4.    Memahami ilmu dasar Statistik;
+    Penyelenggaraan Satu Data Indonesia Tingkat Kabupaten Mempawah;
+4. Keputusan Bupati Nomor 391 Tahun 2019 tentang Forum Satu Data Kabupaten
+   Mempawah.
+
+KETERKAITAN                                                                  PERALATAN / PERLENGKAPAN
+- SOP Pelayanan Perubahan Database Pelayanan Penerbitan NIK,KK               -   ATK, PC (Komputer)
+  Untuk Percepata Alahiran                                                   -   Aplikasi Spreadsheet
+SOP Penerbitan KIA                                                           -   Jaringan internet
+                                                                             -   Regulasi.
+PERINGATAN                                                                   PENCATATAN DAN PENDATAAN
+Jika SOP tidak terlaksana, berdampak kepada kurang terjaminnya perlindungan Sumber Data Perangkat Daerah/Produsen Data
+Data Sektoral yang bersifat sensitif.
+                                              PELAKSANA                                      MUTU BAKU
+NO      URAIAN PROSEDUR          Produsen   Pembina                             PERSYARATAN /                                    KET
+                                                          Walidata                              WAKTU            OUTPUT
+                                   Data       Data                              KELENGKAPAN
+1    Mulai                                                                      Unit PC       5 menit          PC telah hidup
+                                                                                                               dan siap
+                                                                                                               digunakan
+
+2    Tentukan Data                                                              Data Sektoral        1 Pekan   Data Sektoral
+                                                                                                               yang sudah
+                                                                                                               ditentukan
+
+
+3    Menilai Sensitifitas Data                                                  Data Sektoral yang   1 Pekan   Data Sektoral
+                                                                                sudah ditentukan               yang bersifat
+                                                                                                               Sensitif
+
+
+
+4    Validasi dan Verifikasi                                                    Data Sektoral yang   1 Pekan   Data Sektoral
+     Sensitifitas Data                                                          bersifat Sensitif              yang bersifat
+                                                     Ya       Data
+                                                              Apakaj
+
+
+
+
+                                                            Sensitif?
+                                                                                                               Sensitif
+                                                                                                               tervalidasi dan
+                                                                                                               terverifikasi
+5    Pemisahan Data Sensitif                                                    Data Sektoral yang   1 Pekan   Data Sektoral
+                                                                        Tidak
+                                                                                bersifat Sensitif              yang terbuka
+                                                                                tervalidasi dan
+                                                                                terverifikasi
+
+6    Publikasi Data                                                             Data Sektoral yang   1 Hari    Data yang
+                                                                                terbuka                        dapat
+                                                                                                               dipublikasikan
+7   Selesai
+
+
+
+
+                      Mempawah,    September 2023
+              KEPALA DINAS KOMUNIKASI DAN INFORMATIKA
+                        KABUPATEN MEMPAWAH,
+
+
+
+                          RUDI, S.S.T.P., M.A.
+                         NIP.197909071998101001
+

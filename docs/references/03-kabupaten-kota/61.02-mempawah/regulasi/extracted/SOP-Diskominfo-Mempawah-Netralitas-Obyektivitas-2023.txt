@@ -1,0 +1,93 @@
+DINAS KOMUNIKASI DAN INFORMATIKA KABUPATEN MEMPAWAH
+       BIDANG BIDANG STATISTIK DAN PERSANDIAN
+
+
+
+
+        PROSEDUR BAKU PELAKSANAAN KEGIATAN
+        STANDARD OPERATIONAL PROCEDURE (SOP)
+
+
+
+
+   PENJAMINAN NETRALITAS DAN OBYEKTIVITAS TERHADAP
+        PENGGUNAAN SUMBER DATA METODOLOGI
+                                                                                Nomor SOP               500.14.1/        /DISKOMINFO-C
+                                                                                Tanggal                      September 2023
+                                                                                Pembuatan
+                     PEMERINTAH KABUPATEN MEMPAWAH
+                                                                                Tanggal Revisi          -
+                    DINAS KOMUNIKASI DAN INFORMATIKA
+                                                                                Tanggal Efektif         -
+                      BIDANG STATISTIK DAN PERSANDIAN
+                                      (WALIDATA)                                Disahkan Oleh           Kepala Dinas Komunikasi dan Informatika
+                                                                                                        Kabupaten Mempawah
+                                                                                Nama SOP                Penjaminan Netralitas dan Obyektivitas terhadap
+                                                                                                        penggunaan Sumber Data Metodologi
+DASAR HUKUM                                                                     KUALIFIKASI PELAKSANA
+1. Peraturan Presiden Nomor 39 Tahun 2019 tentang Satu Data Indonesia;     1.       Mampu mengoperasikan komputer;
+2. Peraturan Bupati Mempawah 70 Tahun 2020 tentang Penyelenggara Satu Data 2.       Mampu menggunakan browser internet;
+   Indonesia Tingkat Kabupaten Mempawah;
+                                                                           3.       Mampu menggunakan aplikasi Spreadsheet;
+3. Peraturan Bupati Mempawah 71 Tahun 2020 tentang Tata Kelola
+                                                                           4.       Memahami ilmu dasar Statistik;
+   Penyelenggaraan Satu Data Indonesia Tingkat Kabupaten Mempawah;
+4. Keputusan Bupati Nomor 391 Tahun 2019 tentang Forum Satu Data Kabupaten
+   Mempawah.
+
+KETERKAITAN                                                                     PERALATAN / PERLENGKAPAN
+- SOP Pelayanan Perubahan Database Pelayanan Penerbitan NIK,KK                  -   ATK, PC (Komputer)
+  Untuk Percepata Alahiran                                                      -   Aplikasi Spreadsheet
+SOP Penerbitan KIA                                                              -   Jaringan internet
+                                                                                -   Regulasi.
+PERINGATAN                                                                      PENCATATAN DAN PENDATAAN
+Jika SOP tidak terlaksana, berdampak kepada kurang terjaminnya netralitas dan   Sumber Data Perangkat Daerah/Produsen Data
+objektvitas Data.
+                                               PELAKSANA                              MUTU BAKU
+NO      URAIAN PROSEDUR         Produsen     Pembina                     PERSYARATAN /                                     KET
+                                                              Walidata                   WAKTU             OUTPUT
+                                  Data         Data                      KELENGKAPAN
+1    Mulai                                                               Unit PC       5 menit           PC telah hidup
+                                                                                                         dan siap
+                                                                                                         digunakan
+
+2    Tentukan Sumber Data dan                                            Sumber Data dan       1 Pekan   Sumber Data
+     Metodologi                                                          Metodologi                      dan
+                                                                                                         Metodologi
+                                                                                                         yang sudah
+                                                                                                         ditentukan
+3    Menilai Kualitas Sumber                                             Sumber Data dan       1 Pekan   Sumber Data
+     Data dan Metologi                                                   Metodologi                      dan
+                                                                                                         Metodologi
+                                                                                                         yang
+                                                                                                         berkualitas
+4    Validasi dan Verifikasi                                             Sumber Data dan       1 Pekan   Sumber Data
+     Sumber Data dan                                                     Metodologi yang                 dan
+     Metodologi                      Tidak     Sesuai
+                                                Apakaj
+                                                                         berkualitas                     Metodologi
+                                              Standar?
+                                                                                                         tervalidasi dan
+                                                         Ya                                              terverifikasi
+5    Penggunaan Sumber Data                                              Sumber Data dan       1 Pekan   Sumber Data
+     dan Metodologi                                                      Metodologi                      dan
+                                                                         tervalidasi dan                 Metodologi
+                                                                         terverifikasi                   yang netral
+                                                                                                         dan objektif
+6    Publikasi Data                                                      Sumber Data dan       1 Hari    Data yang
+                                                                         Metodologi yang                 netral dan
+                                                                         netral dan objektif             objektif
+7   Selesai
+
+
+
+
+                      Mempawah,    September 2023
+              KEPALA DINAS KOMUNIKASI DAN INFORMATIKA
+                        KABUPATEN MEMPAWAH,
+
+
+
+                          RUDI, S.S.T.P., M.A.
+                         NIP.197909071998101001
+
