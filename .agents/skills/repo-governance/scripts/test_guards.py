@@ -21,6 +21,7 @@ from lib.calm_diagram_safety import audit_calm_diagram_safety
 from lib.evidence_audit import audit_evidence_files
 from lib.facts_audit import audit_facts
 from lib.guard_registry import BEGIN, END, audit_guard_registry, render_table, sync_policy_doc
+from lib.markdown_hygiene import audit_markdown_hygiene, check_markdown_text
 from lib.skill_mirror import audit_agent_skills_spec, audit_skill_mirror, sync_skill_mirror
 from test_check_repo_drift import _seed_minimal_valid_repo, seed_calendar
 
@@ -433,6 +434,54 @@ class DiagramJudgeTest(unittest.TestCase):
         problems = check_diagrams.judge(bad, {"a", "b"}, {"a"})
         self.assertEqual(len(problems), 3)
         self.assertTrue(check_diagrams.judge(check_diagrams.parse_docify_output(""), set(), set()))
+
+
+class MarkdownHygieneTest(unittest.TestCase):
+    def test_clean_markdown_passes_with_sic_verbatim_quote(self) -> None:
+        doc = (
+            "---\ntitle: Sample\n---\n\n"
+            "# Judul Bersih\n\n"
+            "| Kolom | Nilai |\n|---|---|\n| Pembangungan `[sic]` | 1 |\n"
+        )
+        errs, warns = check_markdown_text(doc, "sample.md")
+        self.assertEqual(errs, [])
+        self.assertEqual(warns, [])
+
+    def test_detects_pdf_artifacts_broken_table_and_typos(self) -> None:
+        bad = (
+            "#### [Page 1]\n"
+            "| A | B |\n"
+            "tanpa penutup\n"
+            "| bar | baris terpotong\n"
+            "1.\n2.\n"
+            "Kegiatan sekotal ini berjalan\n"
+            "baris satu tidak selesai\n"
+            "dilanjutkan huruf kecil\n"
+            "satu baris lagi tanpa tanda baca\n"
+            "lanjut lagi\n"
+            "baris ketiga terpotong\n"
+            "lanjut ketiga\n"
+            "baris keempat terpotong\n"
+            "lanjut keempat\n"
+        )
+        errs, _ = check_markdown_text(bad, "bad.md")
+        joined = "\n".join(errs)
+        self.assertIn("broken Markdown table row", joined)
+        self.assertIn("stray empty list marker", joined)
+        self.assertIn("raw PDF page marker", joined)
+        self.assertIn("forced PDF hard line-wraps", joined)
+        self.assertIn("typo/non-baku", joined)
+
+    def test_audit_scans_repo_directory_cleanly(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "docs").mkdir()
+            (root / "docs" / "ok.md").write_text("# Valid\n\nKalimat utuh satu baris.\n", encoding="utf-8")
+            (root / "docs" / "crlf.md").write_bytes(b"# CRLF\r\n\r\nBad line ending.\r\n")
+            res = audit_markdown_hygiene(root)
+            self.assertEqual(res["files_checked"], 2)
+            self.assertEqual(len(res["errors"]), 1)
+            self.assertIn("CR/CRLF", res["errors"][0])
 
 
 if __name__ == "__main__":

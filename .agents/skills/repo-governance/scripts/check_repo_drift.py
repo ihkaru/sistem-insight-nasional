@@ -17,6 +17,7 @@ from lib.calm_diagram_safety import audit_calm_diagram_safety
 from lib.evidence_audit import audit_evidence_files
 from lib.facts_audit import audit_facts
 from lib.guard_registry import audit_guard_registry
+from lib.markdown_hygiene import audit_markdown_hygiene
 from lib.markdown_links import audit_markdown_links
 from lib.pg_first_audit import audit_pg_first
 from lib.portability_and_calm import audit_calm_sync, audit_portability_and_secrets
@@ -52,6 +53,7 @@ def run_all_checks(root: Path, with_calm: bool = False, check_anchors: bool = Tr
         "skill_mirror": audit_skill_mirror(root, validate_spec=True),
         "attribution": audit_attribution(root),
         "pg_first": audit_pg_first(root),
+        "markdown_hygiene": audit_markdown_hygiene(root),
     }
     errors: list[str] = []
     warnings: list[str] = []
@@ -114,6 +116,8 @@ def main() -> int:
             f"- PG-First Analytics: {pg['handlers_checked']} live handlers, "
             f"{pg['svelte_files_checked']} Svelte files verified (0 static hardcodes)"
         )
+        mh = report["sections"]["markdown_hygiene"]
+        print(f"- Markdown hygiene: {mh['files_checked']} Markdown files checked ({len(mh['errors'])} error(s))")
         print(f"- Summary: {report['error_count']} error(s), {report['warning_count']} warning(s)")
         for err in report["errors"]:
             print(f"  ERROR: {err}")
