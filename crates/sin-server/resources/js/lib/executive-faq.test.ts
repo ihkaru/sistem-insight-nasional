@@ -85,13 +85,13 @@ function makeMockReport(): WelfareDashboardReport {
     distribusi_2026: [],
     sakernas_trend: [],
     jam_kerja_2024: {
-      year: "2024",
-      bekerja_total: 163058,
-      kurang_35_jam_orang: 61310,
-      kurang_35_jam_pct: 37.6,
-      minimal_35_jam_orang: 101748,
-      minimal_35_jam_pct: 62.4,
-      source: "BPS",
+      penuh_35plus_pct: 62.39,
+      kurang_35_pct: 37.6,
+      jam_15_34_pct: 28.29,
+      jam_1_14_pct: 8.45,
+      jam_sementara_0_pct: 0.86,
+      pekerja_penuh_orang: 101704,
+      pekerja_kurang_35_orang: 61310,
     },
     podes_2025: null,
     hunian_2026: null,
@@ -136,5 +136,17 @@ describe("executive-faq builder", () => {
     for (const item of items) {
       expect(item.source.trim().length).toBeGreaterThan(5);
     }
+    const informalFaq = items.find((i) => i.id === "faq-tpt-informal");
+    expect(informalFaq?.bullets.join(" ")).toContain("37,60%");
+  });
+
+  it("never throws when optional fields are null or missing", () => {
+    const partial = makeMockReport();
+    partial.jam_kerja_2024 = null;
+    partial.dtsen_live = undefined;
+    partial.poverty_series = [];
+    partial.quarterly_2026 = [];
+    const items = buildExecutiveFaqItems(partial);
+    expect(items.length).toBe(5);
   });
 });

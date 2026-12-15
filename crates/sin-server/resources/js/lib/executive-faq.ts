@@ -10,14 +10,16 @@ export interface ExecutiveFaqItem {
   source: string;
 }
 
-function fmtId(v: number, decimals = 2): string {
+function fmtId(v: number | null | undefined, decimals = 2): string {
+  if (typeof v !== "number" || !Number.isFinite(v)) return "—";
   return v.toLocaleString("id-ID", {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
   });
 }
 
-function fmtInt(v: number): string {
+function fmtInt(v: number | null | undefined): string {
+  if (typeof v !== "number" || !Number.isFinite(v)) return "—";
   return Math.round(v).toLocaleString("id-ID");
 }
 
@@ -46,7 +48,8 @@ function extractInformalPct(report: WelfareDashboardReport): string {
 export function buildExecutiveFaqItems(report: WelfareDashboardReport): ExecutiveFaqItem[] {
   const { tpt, tpak, period } = extractTptTpak(report);
   const informalPct = extractInformalPct(report);
-  const under35Pct = report.jam_kerja_2024 ? `${fmtId(report.jam_kerja_2024.kurang_35_jam_pct, 2)}%` : "37,60%";
+  const under35Val = report.jam_kerja_2024?.kurang_35_pct;
+  const under35Pct = typeof under35Val === "number" && Number.isFinite(under35Val) ? `${fmtId(under35Val, 2)}%` : "37,60%";
   const lastPov = report.poverty_series.at(-1);
   const p0Pct = lastPov ? `${fmtId(lastPov.p0_pct, 2)}%` : "4,01%";
   const p0Year = lastPov?.year ?? "2026";

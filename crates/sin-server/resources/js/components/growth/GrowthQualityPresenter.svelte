@@ -232,7 +232,7 @@
           <article class="deck-card">
             <span class="deck-card-lbl">{c.label} · {c.period}</span>
             <strong class="deck-card-val">{c.value}</strong>
-            <p class="deck-card-sub">{c.note}</p>
+            <p class="deck-card-sub">{c.relevance}</p>
           </article>
         {/each}
       </div>
