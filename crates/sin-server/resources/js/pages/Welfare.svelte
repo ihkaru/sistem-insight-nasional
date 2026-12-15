@@ -1,18 +1,21 @@
 <script lang="ts">
-  import { onMount } from "svelte";
+  import { onMount, tick } from "svelte";
   import { Link } from "@inertiajs/svelte";
   import AlertTriangle from "lucide-svelte/icons/alert-triangle";
   import ArrowRight from "lucide-svelte/icons/arrow-right";
   import BarChart3 from "lucide-svelte/icons/bar-chart-3";
   import Compass from "lucide-svelte/icons/compass";
-  import HeartPulse from "lucide-svelte/icons/heart-pulse";
   import Database from "lucide-svelte/icons/database";
+  import HeartPulse from "lucide-svelte/icons/heart-pulse";
+  import HelpCircle from "lucide-svelte/icons/help-circle";
   import MapPin from "lucide-svelte/icons/map-pin";
+  import Presentation from "lucide-svelte/icons/presentation";
   import Target from "lucide-svelte/icons/target";
   import AppShell from "@/components/layout/AppShell.svelte";
   import Badge from "@/components/ui/Badge.svelte";
   import ViewModeToggle from "@/components/ui/ViewModeToggle.svelte";
   import MacroTarget2030Panel from "@/components/growth/MacroTarget2030Panel.svelte";
+  import ExecutiveFaqStrip from "@/components/welfare/ExecutiveFaqStrip.svelte";
   import WelfareVisualGallery from "@/components/welfare/WelfareVisualGallery.svelte";
   import WelfareMicroPubGallery from "@/components/welfare/WelfareMicroPubGallery.svelte";
   import WelfareLongTrendGallery from "@/components/welfare/WelfareLongTrendGallery.svelte";
@@ -30,14 +33,18 @@
   }
 
   let { report }: Props = $props();
-  let activeTab = $state<"summary" | "target2030" | "dtsen" | "charts" | "alert" | "all">("summary");
   let chartTopic = $state<"semua" | "enklave" | "dompet" | "kerja" | "desa_umkm" | "lingkungan">("semua");
+  let chartsOpen = $state(false);
+  let onlyAlertMeters = $state(false);
   let mode = $state<"page" | "paparan">("page");
   let currentSlide = $state(0);
   let audienceOnly = $state(false);
 
   const slideCount = $derived(
-    4 + (report.macro_targets_2030 ? 1 : 0) + (report.dtsen_live ? 1 : 0) + (report.external_pressure_live ? 1 : 0)
+    6 +
+      (report.macro_targets_2030 ? 1 : 0) +
+      (report.dtsen_live ? 2 : 0) +
+      (report.external_pressure_live ? 1 : 0)
   );
 
   function syncUrl(nextMode: "page" | "paparan", slideIdx = currentSlide) {
@@ -54,14 +61,12 @@
     window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
   }
 
-  function enterPresentation() {
-    let startIdx = 0;
-    if (activeTab === "target2030" && report.macro_targets_2030) startIdx = 2;
-    else if (activeTab === "dtsen" && report.dtsen_live) startIdx = report.macro_targets_2030 ? 3 : 2;
+  function enterPresentation(startIdx = 0) {
+    const safeIdx = Math.max(0, Math.min(slideCount - 1, startIdx));
     withViewTransition(() => {
-      currentSlide = startIdx;
+      currentSlide = safeIdx;
       mode = "paparan";
-      syncUrl("paparan", startIdx);
+      syncUrl("paparan", safeIdx);
     });
   }
 
@@ -85,14 +90,14 @@
     const params = new URLSearchParams(window.location.search);
     const t = params.get("tampilan");
     const tp = params.get("topik");
-    if (t === "grafik" || t === "charts") activeTab = "charts";
-    else if (t === "target2030" || t === "target") activeTab = "target2030";
-    else if (t === "dtsen" || t === "desil1") activeTab = "dtsen";
-    else if (t === "lengkap" || t === "all") activeTab = "all";
-    else if (t === "waspada" || t === "alert") activeTab = "alert";
+    if (t === "grafik" || t === "charts" || t === "lengkap" || t === "all") {
+      chartsOpen = true;
+    } else if (t === "waspada" || t === "alert") {
+      onlyAlertMeters = true;
+    }
     if (tp && topicFilters.some((f) => f.id === tp)) {
       chartTopic = tp as typeof chartTopic;
-      if (!t) activeTab = "charts";
+      chartsOpen = true;
     }
     if (params.get("audiens") === "1") audienceOnly = true;
     if (params.get("mode") === "paparan" || params.get("mode") === "deck") {
@@ -102,19 +107,33 @@
         const parsed = Number.parseInt(m[1], 10) - 1;
         if (parsed >= 0 && parsed < slideCount) currentSlide = parsed;
       }
+      return;
+    }
+    const targetAnchor =
+      t === "dtsen" || t === "desil1"
+        ? "peta-dtsen"
+        : t === "target2030" || t === "target"
+          ? "target-2030"
+          : t === "grafik" || t === "charts" || tp
+            ? "grafik-lengkap"
+            : null;
+    if (targetAnchor) {
+      void tick().then(() => {
+        document.getElementById(targetAnchor)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
     }
   });
 
   const visibleMeters = $derived(
-    activeTab === "alert" ? report.meters.filter((m) => m.status === "alert") : report.meters
+    onlyAlertMeters ? report.meters.filter((m) => m.status === "alert") : report.meters
   );
 </script>
 
 <svelte:head>
   <title>
     {mode === "paparan"
-      ? "Paparan · Dashboard 5+1 Kesejahteraan Warga · Sistem Insight Nasional"
-      : "Dashboard 5+1 Kesejahteraan Warga · Sistem Insight Nasional"}
+      ? "Paparan · Dashboard 5+1 Kesejahteraan & DTSEN · Sistem Insight Nasional"
+      : "Dashboard 5+1 Kesejahteraan & DTSEN · Sistem Insight Nasional"}
   </title>
 </svelte:head>
 
@@ -127,83 +146,51 @@
     onExit={exitPresentation}
   />
 {:else}
-<AppShell title="Dashboard 5+1 Kesejahteraan Warga · Sistem Insight Nasional" activePath="/kesejahteraan" wide={true}>
+<AppShell title="Dashboard 5+1 Kesejahteraan & DTSEN · Sistem Insight Nasional" activePath="/kesejahteraan" wide={true}>
   <main class="container" style="max-width: 1240px">
-    <section class="calm-hero" style="margin-bottom: 1rem">
+    <section class="calm-hero" style="margin-bottom: 0.85rem">
       <div class="calm-item-head">
         <div>
-          <span class="kicker">Evaluasi Kesejahteraan Warga &amp; Pemerataan Ekonomi · {report.ref_area_name}</span>
-          <h1 style="margin: 0.25rem 0 0.35rem; font-size: 1.65rem">
-            Dashboard 5+1: Mengukur Isi Dompet Warga, Bukan Sekadar Output PDRB
+          <span class="kicker">Alur Gulir Esensial · {report.ref_area_name}</span>
+          <h1 style="margin: 0.2rem 0 0.35rem; font-size: 1.62rem">
+            Kesejahteraan Warga, Peta DTSEN Desil 1, &amp; Jawaban Rapat Pimpinan
           </h1>
           <p style="margin: 0; max-width: 78ch; color: var(--ink-muted)">
-            {report.provenance_note}
+            Tinggal gulir ke bawah untuk alur lengkap (Jawaban TPAK &amp; DTSEN → Peta Desil 1 → Target 2030 → 6 Meteran), atau klik <strong>Mode Paparan</strong> untuk slide horizontal penuh di layar rapat.
           </p>
         </div>
         <div style="display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-end; flex-shrink: 0">
           <ViewModeToggle
-            readLabel="Mode Halaman"
+            readLabel="Gulir Halaman"
             {slideCount}
             activeMode="read"
-            onEnterPaparan={enterPresentation}
+            onEnterPaparan={() => enterPresentation(0)}
           />
           <div class="calm-meta-bar" style="margin-top: 0">
             <Badge tone="ok"><HeartPulse size={12} /> <span>{report.available_count} Data Resmi Aktif</span></Badge>
-            <Badge tone="neutral"><BarChart3 size={12} /> <span>26 Grafik Visual</span></Badge>
             <Badge tone="warn"><Database size={12} /> <span>{report.gap_count} Celah Peta Jalan</span></Badge>
           </div>
         </div>
       </div>
-
-      <div class="calm-tabs" role="tablist" aria-label="Pilih Tampilan Dashboard 5+1">
-        <button type="button" class="calm-tab" class:is-active={activeTab === "summary"} onclick={() => (activeTab = "summary")}>
-          <span>Ringkasan 6 Meteran</span>
-        </button>
-        {#if report.macro_targets_2030}
-          <button type="button" class="calm-tab" class:is-active={activeTab === "target2030"} onclick={() => (activeTab = "target2030")}>
-            <Target size={14} />
-            <span>Target Makro 2030 (6)</span>
-          </button>
-        {/if}
-        {#if report.dtsen_live}
-          <button type="button" class="calm-tab" class:is-active={activeTab === "dtsen"} onclick={() => (activeTab = "dtsen")}>
-            <MapPin size={14} />
-            <span>Peta Desil 1 ({report.dtsen_live.villages_covered} Desa)</span>
-          </button>
-        {/if}
-        <button type="button" class="calm-tab" class:is-active={activeTab === "charts"} onclick={() => (activeTab = "charts")}>
-          <BarChart3 size={14} />
-          <span>Eksplorasi 26 Grafik</span>
-        </button>
-        <button type="button" class="calm-tab" class:is-active={activeTab === "alert"} onclick={() => (activeTab = "alert")}>
-          <AlertTriangle size={14} />
-          <span>Sinyal Waspada</span>
-        </button>
-        <button type="button" class="calm-tab" class:is-active={activeTab === "all"} onclick={() => (activeTab = "all")}>
-          <span>Semua Sekaligus</span>
-        </button>
-        <Link href="/kebijakan" class="calm-tab">
-          <Compass size={14} />
-          <span>5 Resep Kebijakan</span>
-        </Link>
-      </div>
     </section>
 
-    <section class="policy-bridge-banner" aria-label="Jembatan ke Ringkasan Kebijakan">
-      <div>
-        <strong>Terlalu banyak angka untuk rapat? Mulai dari keputusan, bukan dari 26 grafik.</strong>
-        <p style="margin: 0.2rem 0 0; font-size: 0.88rem; color: var(--ink-secondary)">
-          Kami sudah menyaring {report.available_count} seri data ini menjadi 5 resep kebijakan berbahasa warga — lengkap dengan penanggung jawab OPD, langkah cepat 90 hari, dan mode paparan 15 menit.
-        </p>
-      </div>
-      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; flex-shrink: 0">
-        <Link href="/kebijakan" class="btn btn-primary btn-compact">
-          <Compass size={14} />
-          <span>Buka 5 Resep Kebijakan</span>
-          <ArrowRight size={14} />
-        </Link>
-      </div>
-    </section>
+    <nav class="quick-jump-bar" aria-label="Lompat cepat bagian halaman">
+      <a href="#tanya-jawab-rapat" class="quick-jump-link"><HelpCircle size={13} /><span>TPAK &amp; DTSEN</span></a>
+      {#if report.dtsen_live}
+        <a href="#peta-dtsen" class="quick-jump-link"><MapPin size={13} /><span>Peta Desil 1 ({report.dtsen_live.villages_covered} Desa)</span></a>
+      {/if}
+      {#if report.macro_targets_2030}
+        <a href="#target-2030" class="quick-jump-link"><Target size={13} /><span>Target 2030</span></a>
+      {/if}
+      <a href="#enam-meteran" class="quick-jump-link"><HeartPulse size={13} /><span>6 Meteran</span></a>
+      <a href="#grafik-lengkap" class="quick-jump-link" onclick={() => (chartsOpen = true)}>
+        <BarChart3 size={13} /><span>26 Grafik</span>
+      </a>
+      <Link href="/kebijakan" class="quick-jump-link"><Compass size={13} /><span>5 Resep Kebijakan</span></Link>
+      <button type="button" class="quick-jump-link is-primary" onclick={() => enterPresentation(0)}>
+        <Presentation size={13} /><span>Paparan ({slideCount})</span>
+      </button>
+    </nav>
 
     <section class="welfare-verdict" aria-label="Vonis Keterkaitan PDRB dan Kesejahteraan">
       <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem; flex-wrap: wrap">
@@ -213,71 +200,84 @@
         </Badge>
         <h2 style="margin: 0; font-size: 1.16rem">{report.headline_verdict.title}</h2>
       </div>
-      <p style="margin: 0; line-height: 1.52; color: var(--ink-primary)">
-        {report.headline_verdict.summary}
-      </p>
-      <div class="welfare-verdict-rule">
-        <strong>{report.headline_verdict.decision_rule}</strong>
-      </div>
+      <p style="margin: 0; line-height: 1.52; color: var(--ink-primary)">{report.headline_verdict.summary}</p>
+      <div class="welfare-verdict-rule"><strong>{report.headline_verdict.decision_rule}</strong></div>
     </section>
 
-    {#if activeTab === "summary" || activeTab === "alert"}
-      <WelfareMeterGrid meters={visibleMeters} />
-      {#if report.external_pressure_live}
-        <WelfareExternalPressurePanel pressure={report.external_pressure_live} />
-      {/if}
-      {#if activeTab === "summary" && report.dtsen_live}
+    <ExecutiveFaqStrip {report} onOpenFaqSlide={(idx) => enterPresentation(idx)} />
+
+    {#if report.dtsen_live}
+      <div id="peta-dtsen" class="scroll-anchor">
         <DtsenDesil1Panel dtsen={report.dtsen_live} />
-      {/if}
-    {/if}
-
-    {#if activeTab === "target2030" && report.macro_targets_2030}
-      <MacroTarget2030Panel tracker={report.macro_targets_2030} />
-    {/if}
-
-    {#if activeTab === "dtsen" && report.dtsen_live}
-      <DtsenDesil1Panel dtsen={report.dtsen_live} />
-    {/if}
-
-    {#if activeTab === "all" || activeTab === "charts"}
-      <div class="welfare-topic-bar" role="group" aria-label="Saring grafik menurut topik">
-        <span class="welfare-topic-label">Saring 26 Grafik per Topik:</span>
-        {#each topicFilters as f (f.id)}
-          <button
-            type="button"
-            class="calm-tab"
-            class:is-active={chartTopic === f.id}
-            onclick={() => (chartTopic = f.id)}
-          >
-            <span>{f.label}</span>
-          </button>
-        {/each}
       </div>
-      <WelfareVisualGallery {report} topic={chartTopic} />
-      <WelfareMicroPubGallery {report} topic={chartTopic} />
-      <WelfareLongTrendGallery {report} topic={chartTopic} />
     {/if}
 
-    {#if activeTab === "all"}
-      {#if report.macro_targets_2030}
+    {#if report.macro_targets_2030}
+      <div id="target-2030" class="scroll-anchor">
         <MacroTarget2030Panel tracker={report.macro_targets_2030} />
-      {/if}
-      <WelfareMeterGrid meters={visibleMeters} />
-      {#if report.external_pressure_live}
-        <WelfareExternalPressurePanel pressure={report.external_pressure_live} />
-      {/if}
-      {#if report.dtsen_live}
-        <DtsenDesil1Panel dtsen={report.dtsen_live} />
-      {/if}
+      </div>
     {/if}
 
-    {#if activeTab === "all" || activeTab === "charts"}
-      <WelfareEnclavePanel
-        enclaveSeries={report.enclave_series}
-        villageDisparity={report.village_disparity}
-        pbjtComparison={report.pbjt_comparison}
-      />
+    <section id="enam-meteran" class="scroll-anchor" style="margin-top: 1.35rem" aria-label="Enam Meteran Kesejahteraan">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap">
+        <div>
+          <span class="kicker">6 Meteran Kesejahteraan Warga</span>
+          <h2 style="margin: 0.15rem 0 0; font-size: 1.2rem">Ringkasan 5+1 Indikator Langsung di Dompet Warga</h2>
+        </div>
+        <div style="display: flex; gap: 0.4rem; flex-wrap: wrap">
+          <button type="button" class="calm-tab" class:is-active={!onlyAlertMeters} onclick={() => (onlyAlertMeters = false)}>
+            <span>Semua 6 Meteran</span>
+          </button>
+          <button type="button" class="calm-tab" class:is-active={onlyAlertMeters} onclick={() => (onlyAlertMeters = true)}>
+            <AlertTriangle size={13} /><span>Hanya Sinyal Waspada</span>
+          </button>
+        </div>
+      </div>
+      <WelfareMeterGrid meters={visibleMeters} />
+    </section>
+
+    {#if report.external_pressure_live}
+      <WelfareExternalPressurePanel pressure={report.external_pressure_live} />
     {/if}
+
+    <details id="grafik-lengkap" class="team-drawer scroll-anchor" bind:open={chartsOpen}>
+      <summary>
+        <span>
+          <strong>Eksplorasi 26 Grafik Historis Lengkap &amp; Analisis Mendalam</strong> — dibuka bila peserta rapat ingin memeriksa seri 15–18 tahun
+        </span>
+        <Badge tone="neutral"><BarChart3 size={12} /> <span>{chartsOpen ? "Tutup" : "Buka 26 Grafik"}</span></Badge>
+      </summary>
+      <div class="team-drawer-body">
+        <div class="welfare-topic-bar" role="group" aria-label="Saring grafik menurut topik">
+          <span class="welfare-topic-label">Saring Topik:</span>
+          {#each topicFilters as f (f.id)}
+            <button type="button" class="calm-tab" class:is-active={chartTopic === f.id} onclick={() => (chartTopic = f.id)}>
+              <span>{f.label}</span>
+            </button>
+          {/each}
+        </div>
+        <WelfareVisualGallery {report} topic={chartTopic} />
+        <WelfareMicroPubGallery {report} topic={chartTopic} />
+        <WelfareLongTrendGallery {report} topic={chartTopic} />
+        <WelfareEnclavePanel
+          enclaveSeries={report.enclave_series}
+          villageDisparity={report.village_disparity}
+          pbjtComparison={report.pbjt_comparison}
+        />
+      </div>
+    </details>
+
+    <section class="policy-bridge-banner" style="margin-top: 1.25rem" aria-label="Lanjut ke 5 Resep Kebijakan">
+      <div>
+        <strong>Siap masuk ke keputusan anggaran dan langkah 90 hari lintas OPD?</strong>
+        <p style="margin: 0.2rem 0 0; font-size: 0.88rem; color: var(--ink-secondary)">
+          Seluruh bukti di atas sudah diringkas menjadi 5 resep kebijakan berbahasa warga lengkap dengan OPD pengampu dan paparan 15 menit.
+        </p>
+      </div>
+      <Link href="/kebijakan" class="btn btn-primary btn-compact" style="flex-shrink: 0">
+        <Compass size={14} /><span>Buka 5 Resep Kebijakan</span><ArrowRight size={14} />
+      </Link>
+    </section>
 
     <WelfareTrapsAndGaps traps={report.traps} gaps={report.roadmap_gaps} />
   </main>

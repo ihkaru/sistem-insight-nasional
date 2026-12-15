@@ -105,8 +105,8 @@
           </div>
           <div style="display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-end; flex-shrink: 0">
             <ViewModeToggle
-              readLabel="Mode Halaman"
-              slideCount={5}
+              readLabel="Gulir Halaman"
+              slideCount={6}
               activeMode="read"
               onEnterPaparan={enterPresentation}
             />

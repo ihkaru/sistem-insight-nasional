@@ -10,6 +10,12 @@
   import Sparkles from "lucide-svelte/icons/sparkles";
   import Sun from "lucide-svelte/icons/sun";
   import Badge from "@/components/ui/Badge.svelte";
+  import {
+    createDeckWheelHandler,
+    lockPresentationViewport,
+    resolveDeckKeyAction,
+    resolveDeckSwipeAction,
+  } from "@/lib/deck-navigation";
   import { playSlideEntrance, withViewTransition } from "@/lib/presentation-motion";
   import { toggleColorTheme } from "@/lib/roles";
   import type { PolicyBriefReport } from "@/lib/policy-types";
@@ -26,7 +32,9 @@
   let lowPower = $state(false);
   let theme = $state<"light" | "dark">("light");
   let stageRoot = $state<HTMLElement | null>(null);
+  let mainEl = $state<HTMLElement | null>(null);
   let touchX = 0;
+  let touchY = 0;
 
   const total = $derived(brief.slides.length);
   const slide = $derived(brief.slides[current] ?? brief.slides[0]);
@@ -35,10 +43,27 @@
 
   onMount(() => {
     theme = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    const unlockViewport = lockPresentationViewport();
+    const onWheel = createDeckWheelHandler({
+      isBlocked: () => showOverview,
+      onNext: () => go(current + 1),
+      onPrev: () => go(current - 1),
+    });
+    const el = mainEl;
+    const onTouchMove = (ev: TouchEvent) => {
+      if (!showOverview) ev.preventDefault();
+    };
+    el?.addEventListener("wheel", onWheel, { passive: false });
+    el?.addEventListener("touchmove", onTouchMove, { passive: false });
     const hashIdx = Number.parseInt(window.location.hash.replace("#slide-", ""), 10);
     if (!Number.isNaN(hashIdx) && hashIdx >= 1 && hashIdx <= total) {
       current = hashIdx - 1;
     }
+    return () => {
+      el?.removeEventListener("wheel", onWheel);
+      el?.removeEventListener("touchmove", onTouchMove);
+      unlockViewport();
+    };
   });
 
   $effect(() => {
@@ -71,21 +96,17 @@
   function onKeydown(ev: KeyboardEvent) {
     const tag = (ev.target instanceof HTMLElement ? ev.target.tagName : "").toLowerCase();
     if (tag === "input" || tag === "textarea" || tag === "select") return;
-    if (ev.key === "ArrowRight" || ev.key === "PageDown" || ev.key === " ") {
-      ev.preventDefault();
-      go(current + 1);
-    } else if (ev.key === "ArrowLeft" || ev.key === "PageUp") {
-      ev.preventDefault();
-      go(current - 1);
-    } else if (ev.key === "Escape") {
-      showOverview = !showOverview;
-    } else if (ev.key.toLowerCase() === "p") {
-      showNotes = !showNotes;
-    } else if (ev.key.toLowerCase() === "b") {
-      lowPower = !lowPower;
-    } else if (ev.key.toLowerCase() === "f") {
-      toggleFullscreen();
-    }
+    const act = resolveDeckKeyAction(ev.key, false);
+    if (!act) return;
+    if (act === "block") { ev.preventDefault(); return; }
+    if (act === "next") { ev.preventDefault(); go(current + 1); }
+    else if (act === "prev") { ev.preventDefault(); go(current - 1); }
+    else if (act === "first") { ev.preventDefault(); go(0); }
+    else if (act === "last") { ev.preventDefault(); go(total - 1); }
+    else if (act === "overview") showOverview = !showOverview;
+    else if (act === "notes") showNotes = !showNotes;
+    else if (act === "low_power") lowPower = !lowPower;
+    else if (act === "fullscreen") toggleFullscreen();
   }
 </script>
 
@@ -100,11 +121,16 @@
   class:is-low-power={lowPower}
   role="region"
   aria-label="Paparan 15 Menit Kebijakan Kesejahteraan"
-  ontouchstart={(e) => (touchX = e.touches[0]?.clientX ?? 0)}
+  ontouchstart={(e) => {
+    touchX = e.touches[0]?.clientX ?? 0;
+    touchY = e.touches[0]?.clientY ?? 0;
+  }}
   ontouchend={(e) => {
     const dx = (e.changedTouches[0]?.clientX ?? 0) - touchX;
-    if (dx < -48) go(current + 1);
-    if (dx > 48) go(current - 1);
+    const dy = (e.changedTouches[0]?.clientY ?? 0) - touchY;
+    const act = resolveDeckSwipeAction(dx, dy);
+    if (act === "next") go(current + 1);
+    else if (act === "prev") go(current - 1);
   }}
 >
   <div class="deck-progress" aria-hidden="true">
@@ -140,7 +166,7 @@
     </div>
   </header>
 
-  <main style="flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 1.25rem">
+  <main bind:this={mainEl} class="deck-stage" style="padding: 1rem">
     {#if showOverview}
       <section class="container" style="max-width: 1080px">
         <h2 style="margin: 0 0 0.85rem; font-family: var(--font-serif)">Peta {total} Slide Paparan Keputusan</h2>

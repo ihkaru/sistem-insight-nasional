@@ -4,10 +4,8 @@
   import Badge from "@/components/ui/Badge.svelte";
   import PresentationStageShell from "@/components/deck/PresentationStageShell.svelte";
   import GrowthKpiGrid from "@/components/growth/GrowthKpiGrid.svelte";
-  import GrowthQualityCharts from "@/components/growth/GrowthQualityCharts.svelte";
-  import GrowthRulesAndLeaks from "@/components/growth/GrowthRulesAndLeaks.svelte";
-  import ExternalSignalsPanel from "@/components/growth/ExternalSignalsPanel.svelte";
-  import MacroTarget2030Panel from "@/components/growth/MacroTarget2030Panel.svelte";
+  import WelfareLineChart from "@/components/welfare/WelfareLineChart.svelte";
+  import { findProvisionalIndices } from "@/lib/line-chart-geometry";
   import type { GrowthQualityReport } from "@/lib/growth-quality-types";
 
   export interface GrowthSlideItem {
@@ -28,6 +26,11 @@
 
   let { report, current, audienceOnly = false, onChangeIndex, onExit }: Props = $props();
 
+  const mpGdpLabels = $derived(report.mempawah.growth_vs_consumption.map((p) => p.period));
+  const mpApbdLabels = $derived(report.mempawah.apbd_structure_series.map((p) => p.year));
+  const idGdpLabels = $derived(report.indonesia.growth_vs_consumption.map((p) => p.period));
+  const idFiscLabels = $derived(report.indonesia.fiscal_space_series.map((p) => p.year));
+
   const slides = $derived.by((): GrowthSlideItem[] => {
     const items: GrowthSlideItem[] = [
       {
@@ -35,61 +38,63 @@
         kind: "cover",
         kicker: report.core_thesis.kicker,
         title: report.core_thesis.title,
-        speakerNote: `Mulai paparan dengan menegaskan tesis inti: ${report.core_thesis.key_principle}`,
-      },
-      {
-        id: "id-summary",
-        kind: "section",
-        kicker: "Bagian 01 · Skala Nasional (Indonesia)",
-        title: report.indonesia.verdict_title,
-        speakerNote: `Soroti 4 sinyal kunci Indonesia: PDB stabil ~5,1%–5,5%, tetapi informalitas tetap tinggi dan belanja pajak + bunga utang menyempitkan ruang APBN.`,
-      },
-      {
-        id: "id-charts",
-        kind: "chart",
-        kicker: "Visualisasi 01 · Tren Makro & Fiskal Nasional",
-        title: "PDB vs Konsumsi Warga, Tax Ratio, & Titik Bocor APBN",
-        speakerNote: "Tunjukkan perbandingan laju PDB dengan konsumsi rumah tangga (PK-RT), tax ratio vs ASEAN, dan lonjakan belanja perpajakan serta bunga utang.",
+        speakerNote: `Mulai paparan dari tesis inti: ${report.core_thesis.key_principle}`,
       },
       {
         id: "mpw-summary",
         kind: "section",
-        kicker: "Bagian 02 · Studi Kasus Kab. Mempawah",
+        kicker: "Bagian 01 · Studi Kasus Kab. Mempawah",
         title: report.mempawah.verdict_title,
-        speakerNote: "Alihkan fokus ke Kabupaten Mempawah sebagai bukti empiris daerah proyek strategis besar: PDRB melesat, tetapi PAD dan belanja modal masih terbatas.",
+        speakerNote: "Soroti realitas Mempawah: PDRB melesat (+8,24% di 2025 & +7,67% sementara Q3 2026), tetapi APBD menyusut, modal 7,91%, dan informalitas 57,39%.",
       },
       {
         id: "mpw-charts",
         kind: "chart",
-        kicker: "Visualisasi 02 · PDRB, Struktur APBD, & Tenaga Kerja Mempawah",
-        title: "PDRB 2011–2026, Kemandirian APBD, & Struktur Kerja Formal/Informal",
-        speakerNote: "Jelaskan mengapa lonjakan PDRB proyek besar tidak otomatis masuk ke PAD atau langsung memformalkan mayoritas tenaga kerja lokal.",
+        kicker: "Visualisasi 01 · PDRB Mempawah vs APBD Daerah",
+        title: "PDRB 2011–2026 Q3* vs Ketergantungan TKDD/PAD",
+        speakerNote: "Tegaskan titik 2026 Q3 masih sementara (tahunan rilis Feb–Mar 2027) dan pajak korporasi besar masuk ke pusat lewat UU 1/2022 HKPD.",
       },
     ];
     if (report.macro_targets_2030) {
       items.push({
         id: "target-2030",
         kind: "chart",
-        kicker: "Visualisasi 03 · Peta Jalan 2015–2030",
-        title: "Lintasan 6 Indikator Makro Mempawah Menuju Target 2030",
-        speakerNote: "Gunakan 6 grafik lintasan ini untuk memantau indikator mana yang sudah melampaui target 2030 dan mana yang butuh percepatan segera.",
+        kicker: "Visualisasi 02 · Peta Jalan 2015–2030",
+        title: "Posisi 6 Indikator Makro Mempawah Terhadap Target 2030",
+        speakerNote: "Tunjukkan 2 indikator sudah lampaui 2030, 2 di atas target (termasuk LPE TW III 2026 sementara), dan 2 perlu percepatan.",
       });
     }
+    items.push(
+      {
+        id: "id-summary",
+        kind: "section",
+        kicker: "Bagian 02 · Konteks Nasional (Indonesia)",
+        title: report.indonesia.verdict_title,
+        speakerNote: "Tunjukkan pola yang sama di tingkat nasional: PDB stabil 5%+, tetapi pekerja informal 57,93% dan ruang fiskal terjepit belanja kaku.",
+      },
+      {
+        id: "id-charts",
+        kind: "chart",
+        kicker: "Visualisasi 03 · Tren Makro & Ruang Fiskal Nasional",
+        title: "PDB vs Konsumsi Warga (PK-RT) & Tax Ratio vs Defisit",
+        speakerNote: "Bandingkan kestabilan PDB terhadap konsumsi warga dan stagnasi tax ratio di ~10% PDB.",
+      }
+    );
     if (report.external_signals) {
       items.push({
         id: "external",
-        kind: "chart",
-        kicker: "Visualisasi 04 · Tekanan Eksternal Makro & Iklim",
-        title: "Nilai Tukar Rupiah, BI Rate, Komoditas, & Anomali Iklim",
-        speakerNote: "Tunjukkan faktor eksternal jangka panjang (kurs, suku bunga, CPO/pangan, ENSO, curah hujan) yang ikut memengaruhi daya beli warga Mempawah.",
+        kind: "section",
+        kicker: "Visualisasi 04 · Sinyal Cepat Eksternal",
+        title: "Nilai Tukar Rupiah, BI-Rate, Komoditas Global, & Iklim",
+        speakerNote: "Soroti faktor eksternal yang memengaruhi ongkos pangan, harga sawit/karet, dan operasional logistik.",
       });
     }
     items.push({
       id: "rules-action",
       kind: "section",
-      kicker: "Penutup · Aturan Main Fiskal & Langkah Koreksi Mempawah",
-      title: "4 Titik Kebocoran Fiskal & Langkah Nyata Agar Pertumbuhan Terasa Warga",
-      speakerNote: "Tutup paparan dengan langkah konkret di tingkat kabupaten agar pertumbuhan ekonomi lebih cepat mengalir lewat jalur pasar & tenaga kerja lokal.",
+      kicker: "Penutup · 4 Titik Bocor & Langkah Koreksi Mempawah",
+      title: "Bagaimana Pertumbuhan Besar Lebih Cepat Terasa di Warga",
+      speakerNote: "Tutup dengan 4 langkah konkret yang berada dalam kendali penuh Pemda Kabupaten Mempawah.",
     });
     return items;
   });
@@ -97,8 +102,8 @@
 
 <PresentationStageShell
   channelId="kualitas-pertumbuhan"
-  deckTitle="Kualitas Pertumbuhan Ekonomi"
-  exitLabel="Mode Halaman"
+  deckTitle="Paparan Kualitas Pertumbuhan"
+  exitLabel="Gulir Halaman"
   audiencePath="/kualitas-pertumbuhan"
   {slides}
   {current}
@@ -112,57 +117,153 @@
       <div class="deck-kicker">{slide.kicker}</div>
       <h1>{slide.title}</h1>
       <p class="deck-lead">{report.core_thesis.summary}</p>
-      <div class="welfare-verdict-rule" style="margin-top: 1.1rem">
+      <div class="deck-highlight-bar" style="margin-top:0.85rem">
         <strong>Prinsip baca:</strong> {report.core_thesis.key_principle}
       </div>
       <div class="deck-meta-row">
-        <span>Cakupan: <strong>Nasional (RI) → Kab. Mempawah</strong></span>
+        <span>Cakupan: <strong>Kab. Mempawah → Nasional (RI)</strong></span>
         <span>Sumber Live: <strong>{report.pg_rows_hydrated ?? 0} seri PostgreSQL</strong></span>
-        <span>Slide: <strong>{slides.length} bagian interaktif</strong></span>
+        <span>Navigasi: <strong>Kiri / Kanan saja ({slides.length} slide)</strong></span>
       </div>
-    {:else if slide.id === "id-summary" || slide.id === "mpw-summary"}
-      {@const active = slide.id === "id-summary" ? report.indonesia : report.mempawah}
+
+    {:else if slide.id === "mpw-summary" || slide.id === "id-summary"}
+      {@const active = slide.id === "mpw-summary" ? report.mempawah : report.indonesia}
       <div class="deck-kicker">{slide.kicker}</div>
       <h2>{active.verdict_title}</h2>
-      <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.65rem; flex-wrap:wrap">
+      <div style="display:flex; align-items:center; gap:0.45rem; margin-bottom:0.55rem; flex-wrap:wrap">
         <Badge tone="warn"><ShieldAlert size={12} /> <span>{active.verdict_badge}</span></Badge>
         <Badge tone="neutral"><Activity size={12} /> <span>{active.scope_name}</span></Badge>
       </div>
-      <p class="deck-body" style="margin:0 0 1rem">{active.verdict_summary}</p>
+      <p class="deck-body" style="margin:0 0 0.7rem">{active.verdict_summary}</p>
       <GrowthKpiGrid kpis={active.kpis} compact={true} />
-    {:else if slide.id === "id-charts"}
-      <div class="deck-kicker">{slide.kicker}</div>
-      <h2>{slide.title}</h2>
-      <GrowthQualityCharts scope="indonesia" indonesia={report.indonesia} mempawah={report.mempawah} />
+
     {:else if slide.id === "mpw-charts"}
       <div class="deck-kicker">{slide.kicker}</div>
       <h2>{slide.title}</h2>
-      <GrowthQualityCharts scope="mempawah" indonesia={report.indonesia} mempawah={report.mempawah} />
+      <div class="deck-grid-2">
+        <WelfareLineChart
+          title="PDRB vs Belanja Warga (2011–2026 Q3*)"
+          subtitle="Tahunan 2026 belum rilis (terbit Feb–Mar 2027); titik Q3 sementara +7,67% vs PK-RT +4,65%."
+          scope="Kab. Mempawah"
+          source="BPS Kab. Mempawah (PDRB Pengeluaran 2011–2026 Q3)"
+          decimals={2} unit="%"
+          labels={mpGdpLabels}
+          provisionalIndices={findProvisionalIndices(mpGdpLabels)}
+          series={[
+            { name: "PDRB (%)", color: "var(--brand-teal)", values: report.mempawah.growth_vs_consumption.map((p) => p.gdp_growth_pct) },
+            { name: "PK-RT (%)", color: "var(--accent-clay)", dashed: true, values: report.mempawah.growth_vs_consumption.map((p) => p.pkrt_growth_pct) },
+          ]}
+        />
+        <WelfareLineChart
+          title="Struktur APBD: TKDD Pusat vs PAD (2020–2026*)"
+          subtitle="PPh Badan & PPN masuk 100% APBN (UU 1/2022 HKPD); 2026* realisasi berjalan DJPK."
+          scope="APBD Mempawah"
+          source="DJPK Kemenkeu SIKD Kab. Mempawah (2020–2026*)"
+          decimals={2} unit="%"
+          labels={mpApbdLabels}
+          provisionalIndices={findProvisionalIndices(mpApbdLabels)}
+          series={[
+            { name: "TKDD (%)", color: "var(--accent-clay)", values: report.mempawah.apbd_structure_series.map((p) => p.tkdd_share_pct) },
+            { name: "PAD (%)", color: "var(--brand-teal)", dashed: true, values: report.mempawah.apbd_structure_series.map((p) => p.pad_share_pct) },
+          ]}
+        />
+      </div>
+
     {:else if slide.id === "target-2030" && report.macro_targets_2030}
+      {@const tr = report.macro_targets_2030}
       <div class="deck-kicker">{slide.kicker}</div>
       <h2>{slide.title}</h2>
-      <MacroTarget2030Panel tracker={report.macro_targets_2030} />
+      <div class="deck-grid-3">
+        {#each tr.indicators as ind (ind.id)}
+          <article class="deck-card" class:is-ok={ind.tone === "ok"} class:is-alert={ind.tone !== "ok"}>
+            <div style="display:flex; justify-content:space-between; gap:0.3rem; flex-wrap:wrap">
+              <span class="deck-card-lbl">{ind.short_name}</span>
+              <Badge tone={ind.tone === "ok" ? "ok" : "warn"}>{ind.status_label}</Badge>
+            </div>
+            <strong class="deck-card-val">
+              {ind.latest_actual.toLocaleString("id-ID", { minimumFractionDigits: ind.decimals, maximumFractionDigits: ind.decimals })}{ind.unit}
+            </strong>
+            <p class="deck-card-sub">Aktual {ind.latest_period} · Target 2026: {ind.target_2026_label} · 2030: {ind.target_2030_label}</p>
+          </article>
+        {/each}
+      </div>
+      <footer class="data-source-footer" style="margin-top:0.65rem">
+        <strong>Sumber:</strong> {tr.source_actual} · {tr.source_target}
+      </footer>
+
+    {:else if slide.id === "id-charts"}
+      <div class="deck-kicker">{slide.kicker}</div>
+      <h2>{slide.title}</h2>
+      <div class="deck-grid-2">
+        <WelfareLineChart
+          title="PDB vs Belanja Warga Indonesia (2020–2026 Q3*)"
+          subtitle="Titik 2026 Q3 (+5,47% YoY) sementara; tahunan 2026 rilis Feb 2027."
+          scope="Indonesia · Nasional"
+          source="BPS RI — Pertumbuhan Ekonomi 2020–2026 Q3"
+          decimals={2} unit="%"
+          labels={idGdpLabels}
+          provisionalIndices={findProvisionalIndices(idGdpLabels)}
+          series={[
+            { name: "PDB (%)", color: "var(--brand-teal)", values: report.indonesia.growth_vs_consumption.map((p) => p.gdp_growth_pct) },
+            { name: "PK-RT (%)", color: "var(--accent-clay)", dashed: true, values: report.indonesia.growth_vs_consumption.map((p) => p.pkrt_growth_pct) },
+          ]}
+        />
+        <WelfareLineChart
+          title="Ruang Fiskal Nasional: Tax Ratio vs Defisit (% PDB)"
+          subtitle="UU 17/2003 mengunci defisit <3% PDB, sementara tax ratio bertahan ~10% PDB."
+          scope="Indonesia · APBN"
+          source="Kemenkeu RI — LKPP & Nota Keuangan APBN 2020–2025"
+          decimals={2} unit="%"
+          referenceLines={[{ value: 3, label: "Batas UU 3%", color: "var(--accent-clay)" }]}
+          labels={idFiscLabels}
+          series={[
+            { name: "Tax Ratio (%)", color: "var(--brand-teal)", values: report.indonesia.fiscal_space_series.map((p) => p.tax_ratio_pct) },
+            { name: "Defisit (%)", color: "var(--accent-clay)", dashed: true, values: report.indonesia.fiscal_space_series.map((p) => p.deficit_pct_gdp) },
+          ]}
+        />
+      </div>
+
     {:else if slide.id === "external" && report.external_signals}
+      {@const ext = report.external_signals}
       <div class="deck-kicker">{slide.kicker}</div>
       <h2>{slide.title}</h2>
-      <ExternalSignalsPanel signals={report.external_signals} />
+      <div class="deck-grid-3">
+        {#each [...ext.fx_monetary_cards.slice(0, 2), ...ext.commodity_cards.slice(0, 2), ...ext.climate_cards.slice(0, 2)] as c (c.id)}
+          <article class="deck-card">
+            <span class="deck-card-lbl">{c.label} · {c.period}</span>
+            <strong class="deck-card-val">{c.value}</strong>
+            <p class="deck-card-sub">{c.note}</p>
+          </article>
+        {/each}
+      </div>
+      <footer class="data-source-footer" style="margin-top:0.65rem">
+        <strong>Sumber:</strong> PostgreSQL Live (ECB/Frankfurter, BIS SDMX, World Bank Pink Sheet, NOAA, Open-Meteo, BMKG)
+      </footer>
+
     {:else}
       <div class="deck-kicker">{slide.kicker}</div>
       <h2>{slide.title}</h2>
-      <section class="card" style="padding:1rem 1.15rem; margin-bottom:1rem">
-        <strong style="display:block; margin-bottom:0.45rem">Langkah Koreksi Lokal Kabupaten Mempawah</strong>
-        <ol style="margin:0; padding-left:1.25rem; display:flex; flex-direction:column; gap:0.4rem; font-size:0.9rem">
-          {#each report.mempawah.local_countermeasures as item (item)}
-            <li>{item}</li>
-          {/each}
-        </ol>
-      </section>
-      <GrowthRulesAndLeaks
-        scope="mempawah"
-        rules={report.four_structural_rules}
-        leaks={report.four_fiscal_leaks}
-        channels={report.two_channels}
-      />
+      <div class="deck-grid-2">
+        <article class="deck-card is-alert">
+          <span class="deck-card-lbl">4 Titik Kebocoran Fiskal</span>
+          <ul class="deck-bullets">
+            {#each report.four_fiscal_leaks as leak (leak.stage)}
+              <li><strong>{leak.stage}:</strong> {leak.mempawah_evidence}</li>
+            {/each}
+          </ul>
+        </article>
+        <article class="deck-card is-ok">
+          <span class="deck-card-lbl">Langkah Koreksi Lokal Mempawah</span>
+          <ol class="deck-bullets">
+            {#each report.mempawah.local_countermeasures.slice(0, 5) as step (step)}
+              <li>{step}</li>
+            {/each}
+          </ol>
+        </article>
+      </div>
+      <footer class="data-source-footer" style="margin-top:0.65rem">
+        <strong>Sumber:</strong> UU No. 1/2022 HKPD, DJPK SIKD Kemenkeu, &amp; BPS Kab. Mempawah
+      </footer>
     {/if}
   {/snippet}
 </PresentationStageShell>

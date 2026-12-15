@@ -42,17 +42,24 @@
     upcoming_events,
   }: Props = $props();
 
-  let currentRole = $state("");
+  let currentRole = $state("semua");
+  let showGateway = $state(false);
 
   $effect(() => {
     const serverRole = normalizeRole(active_role);
     if (serverRole) {
       currentRole = serverRole;
+      showGateway = false;
       persistRole(serverRole, false);
     }
   });
 
   onMount(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("peran") === "pilih") {
+      showGateway = true;
+      return;
+    }
     if (!normalizeRole(active_role)) {
       const saved = loadSavedRole();
       if (saved) currentRole = saved;
@@ -62,21 +69,21 @@
   const activeRoleMeta = $derived(roles.find((r) => r.id === currentRole) ?? null);
 
   function selectRole(roleId: string) {
-    currentRole = normalizeRole(roleId);
+    currentRole = normalizeRole(roleId) || "semua";
+    showGateway = false;
     persistRole(currentRole, true);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function openGateway() {
-    currentRole = "";
-    persistRole("", true);
+    showGateway = true;
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 </script>
 
 <AppShell title="Portal Insight & Paparan Kebijakan · Kabupaten Mempawah" activePath="/" activeRole={currentRole}>
   <main class="container">
-    {#if currentRole}
+    {#if !showGateway && currentRole !== "semua"}
       <ActiveRoleBar
         activeRole={currentRole}
         onChangeRole={openGateway}
@@ -84,7 +91,7 @@
       />
     {/if}
 
-    {#if !currentRole}
+    {#if showGateway}
       <RoleGateway
         {macro}
         {roles}

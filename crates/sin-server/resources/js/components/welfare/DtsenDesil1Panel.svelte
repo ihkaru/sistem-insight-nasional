@@ -55,9 +55,19 @@
       {#if dtsen.mempawah_kalbar_rank}
         <Badge tone="neutral"><Trophy size={12} /> <span>#{dtsen.mempawah_kalbar_rank}/{kalbarRank.length} Kalbar</span></Badge>
       {/if}
-      <Badge tone="warn"><span>Pembaruan {dtsen.updated_date}</span></Badge>
+      <Badge tone="warn"><span>Cut-off {dtsen.updated_date}</span></Badge>
     </div>
   </div>
+
+  <details class="dtsen-update-note">
+    <summary>
+      <strong>Mengapa input desa/Dinsos di SIKS-NG tidak langsung mengubah angka DTSEN hari ini?</strong>
+      <span class="dtsen-update-pill">Inpres 4/2025 · Siklus Triwulan</span>
+    </summary>
+    <p>
+      Sesuai <strong>Inpres No. 4/2025</strong>, input SIKS-NG &amp; <em>ground check</em> pendamping PKH adalah tahap usulan lapangan. Setiap perubahan wajib melalui padupadan NIK SIAK <strong>Dukcapil</strong>, verifikasi <strong>Kemensos</strong>, lalu <strong>pemeringkatan ulang Desil 1–10 berkala per triwulan (3 bulan sekali) oleh BPS</strong>. Data yang tampil saat ini adalah rilis resmi <strong>Versi {dtsen.versi_data} (cut-off {dtsen.updated_date})</strong>; usulan setelah tanggal tersebut masuk antrean pemeringkatan triwulan berikutnya.
+    </p>
+  </details>
 
   <div class="dtsen-kpi-row">
     <article class="card dtsen-kpi">
@@ -229,5 +239,19 @@
   .dtsen-card-val { font-size: 1.08rem; color: var(--ink-primary); }
   .dtsen-card-lbl { margin: 0; font-size: 0.82rem; line-height: 1.38; color: var(--ink-secondary); }
   .dtsen-src { margin: 0.6rem 0 0; font-size: 0.74rem; color: var(--ink-muted); }
+  .dtsen-update-note {
+    margin: 0 0 0.85rem; padding: 0.6rem 0.85rem; border-radius: var(--radius-sm);
+    border: 1px solid var(--border-rule); border-left: 3px solid var(--status-warn);
+    background: var(--bg-clay-soft); font-size: 0.83rem; line-height: 1.48;
+  }
+  .dtsen-update-note summary {
+    cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+    gap: 0.5rem; flex-wrap: wrap; color: var(--ink-primary);
+  }
+  .dtsen-update-note p { margin: 0.5rem 0 0; color: var(--ink-secondary); }
+  .dtsen-update-pill {
+    font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+    color: var(--status-warn);
+  }
   .mono { font-family: var(--font-mono); }
 </style>

@@ -585,6 +585,16 @@ fn build_glossary(f: &ExtractedFacts) -> Vec<PlainGlossaryItem> {
             ),
         },
         PlainGlossaryItem {
+            term: "TPAK (Tingkat Partisipasi Angkatan Kerja)".into(),
+            plain_meaning: "Persentase penduduk usia kerja (15 tahun ke atas) yang aktif bekerja atau sedang mencari kerja. Sisanya berstatus Bukan Angkatan Kerja (sekolah, mengurus rumah tangga, pensiunan, atau berhenti melamar).".into(),
+            mempawah_example: "TPAK Mempawah 2026 tercatat 69,03% (melandai dari 73,07% di 2024 dan 71,26% di 2025). Karena itu penurunan TPT (4,30%) wajib dibaca bersama TPAK dan porsi pekerja informal (57,39%).".into(),
+        },
+        PlainGlossaryItem {
+            term: "DTSEN & Siklus Pemutakhiran Triwulanan (Inpres 4/2025)".into(),
+            plain_meaning: "Basis data tunggal sosial-ekonomi nasional (menggabungkan Regsosek, DTKS, P3KE, dan Dukcapil) dengan pemeringkatan Desil 1–10. Input desa/Dinsos di SIKS-NG diverifikasi berlapis dan diperingkat ulang secara berkala per triwulan oleh BPS, bukan berubah seketika di hari input.".into(),
+            mempawah_example: "DTSEN Desil 1 Mempawah dipakai untuk menyasar keluarga rentan hingga tingkat desa/SLS, sementara angka Kemiskinan BPS (Susenas P0 4,01%) dipakai untuk evaluasi makro RPJMD/RKPD.".into(),
+        },
+        PlainGlossaryItem {
             term: "RSE (Relative Standard Error)".into(),
             plain_meaning: "Ukuran keandalan hasil survei sampel. Di bawah 25% berarti angka layak dipakai sebagai dasar kebijakan publik.".into(),
             mempawah_example: "Distribusi pengeluaran 40%-40%-20% Susenas 2026 Mempawah memiliki RSE 1,14%–2,84% (sangat andal).".into(),

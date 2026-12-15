@@ -15,6 +15,12 @@
   import Sun from "lucide-svelte/icons/sun";
   import DeckOverview from "@/components/deck/DeckOverview.svelte";
   import {
+    createDeckWheelHandler,
+    lockPresentationViewport,
+    resolveDeckKeyAction,
+    resolveDeckSwipeAction,
+  } from "@/lib/deck-navigation";
+  import {
     createPresenterChannel,
     playSlideEntrance,
     withViewTransition,
@@ -57,6 +63,7 @@
   let elapsedSec = $state(0);
   let timerRunning = $state(false);
   let slideRoot = $state<HTMLElement | null>(null);
+  let stageEl = $state<HTMLElement | null>(null);
   let touchX = 0;
   let touchY = 0;
   let touchIgnored = false;
@@ -82,6 +89,21 @@
 
   onMount(() => {
     theme = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    const unlockViewport = lockPresentationViewport();
+    const onWheel = createDeckWheelHandler({
+      isBlocked: () => showOverview,
+      onNext: () => go(current + 1),
+      onPrev: () => go(current - 1),
+    });
+    const el = stageEl;
+    const onTouchMove = (ev: TouchEvent) => {
+      if (showOverview) return;
+      const t = ev.target instanceof Element ? ev.target : null;
+      if (t?.closest("[data-interactive-chart], .map-stage, .maplibregl-canvas-container")) return;
+      ev.preventDefault();
+    };
+    el?.addEventListener("wheel", onWheel, { passive: false });
+    el?.addEventListener("touchmove", onTouchMove, { passive: false });
     syncApi = createPresenterChannel(channelId, (idx) => {
       if (idx !== current && idx >= 0 && idx < total) {
         direction = idx >= current ? 1 : -1;
@@ -92,6 +114,9 @@
       if (timerRunning) elapsedSec += 1;
     }, 1000);
     return () => {
+      el?.removeEventListener("wheel", onWheel);
+      el?.removeEventListener("touchmove", onTouchMove);
+      unlockViewport();
       window.clearInterval(timer);
       syncApi?.close();
     };
@@ -134,27 +159,17 @@
   function onKeydown(ev: KeyboardEvent) {
     const tag = (ev.target instanceof HTMLElement ? ev.target.tagName : "").toLowerCase();
     if (tag === "input" || tag === "textarea" || tag === "select") return;
-    if (ev.key === "ArrowRight" || ev.key === "PageDown" || ev.key === " ") {
-      ev.preventDefault();
-      go(current + 1);
-    } else if (ev.key === "ArrowLeft" || ev.key === "PageUp") {
-      ev.preventDefault();
-      go(current - 1);
-    } else if (ev.key === "Home") {
-      ev.preventDefault();
-      go(0);
-    } else if (ev.key === "End") {
-      ev.preventDefault();
-      go(total - 1);
-    } else if (ev.key === "Escape") {
-      showOverview = !showOverview;
-    } else if (!audienceOnly && ev.key.toLowerCase() === "p") {
-      showNotes = !showNotes;
-    } else if (ev.key.toLowerCase() === "b") {
-      lowPower = !lowPower;
-    } else if (ev.key.toLowerCase() === "f") {
-      toggleFullscreen();
-    }
+    const act = resolveDeckKeyAction(ev.key, audienceOnly);
+    if (!act) return;
+    if (act === "block") { ev.preventDefault(); return; }
+    if (act === "next") { ev.preventDefault(); go(current + 1); }
+    else if (act === "prev") { ev.preventDefault(); go(current - 1); }
+    else if (act === "first") { ev.preventDefault(); go(0); }
+    else if (act === "last") { ev.preventDefault(); go(total - 1); }
+    else if (act === "overview") showOverview = !showOverview;
+    else if (act === "notes") showNotes = !showNotes;
+    else if (act === "low_power") lowPower = !lowPower;
+    else if (act === "fullscreen") toggleFullscreen();
   }
 </script>
 
@@ -197,11 +212,12 @@
   {/if}
 
   <main
+    bind:this={stageEl}
     class="deck-stage"
     aria-label={`Mode Paparan · ${deckTitle}`}
     ontouchstart={(ev) => {
       const t = ev.target instanceof Element ? ev.target : null;
-      touchIgnored = Boolean(t?.closest('[data-interactive-chart], .map-stage'));
+      touchIgnored = Boolean(t?.closest("[data-interactive-chart], .map-stage, .maplibregl-canvas-container"));
       if (!touchIgnored && ev.touches.length === 1) {
         touchX = ev.touches[0].clientX;
         touchY = ev.touches[0].clientY;
@@ -211,9 +227,9 @@
       if (touchIgnored || ev.changedTouches.length !== 1) return;
       const dx = ev.changedTouches[0].clientX - touchX;
       const dy = ev.changedTouches[0].clientY - touchY;
-      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-        go(dx < 0 ? current + 1 : current - 1);
-      }
+      const act = resolveDeckSwipeAction(dx, dy);
+      if (act === "next") go(current + 1);
+      else if (act === "prev") go(current - 1);
     }}
   >
     {#if activeSlide}
@@ -254,7 +270,7 @@
       </button>
       <div class="deck-counter">
         {String(current + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-        <span style="font-weight:400; color:var(--ink-muted); margin-left:0.5rem; font-size:0.74rem">← → · ESC peta · P catatan · B statis</span>
+        <span style="font-weight:400; color:var(--ink-muted); margin-left:0.5rem; font-size:0.74rem">← → / geser kiri-kanan · ESC peta · P catatan</span>
       </div>
       <button type="button" class="btn btn-primary btn-compact" disabled={current >= total - 1} onclick={() => go(current + 1)}>
         <span>Berikutnya</span><ArrowRight size={14} />

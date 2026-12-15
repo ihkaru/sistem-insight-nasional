@@ -2,9 +2,8 @@
   import { Link } from "@inertiajs/svelte";
   import { fly } from "svelte/transition";
   import Activity from "lucide-svelte/icons/activity";
-  import GanttChartSquare from "lucide-svelte/icons/gantt-chart-square";
-  import ListChecks from "lucide-svelte/icons/list-checks";
-  import HeartPulse from "lucide-svelte/icons/heart-pulse";
+  import HelpCircle from "lucide-svelte/icons/help-circle";
+  import Presentation from "lucide-svelte/icons/presentation";
   import Badge from "@/components/ui/Badge.svelte";
   import KpiStrip from "@/components/ui/KpiStrip.svelte";
   import ChartFigure from "@/components/ui/ChartFigure.svelte";
@@ -73,21 +72,21 @@
       Disarikan dari <strong>{macro.total_observations} catatan data resmi terverifikasi</strong> untuk mendukung rapat Pimpinan Daerah, pembinaan 23 OPD, Walidata Diskominfo, TPID, dan 4 Desa Cantik menjelang batas tahun anggaran <strong>31 Desember 2026</strong>.
     </p>
     <div class="masthead-actions">
-      <Link href="/kualitas-pertumbuhan" class="btn btn-primary">
+      <Link href="/kesejahteraan?mode=paparan" class="btn btn-primary">
+        <Presentation size={15} />
+        <span>1-Klik Paparan Kesejahteraan &amp; DTSEN</span>
+      </Link>
+      <Link href="/kesejahteraan#tanya-jawab-rapat" class="btn btn-teal">
+        <HelpCircle size={15} />
+        <span>Tanya Jawab TPAK &amp; DTSEN</span>
+      </Link>
+      <Link href="/kebijakan/paparan" class="btn btn-quiet">
+        <Presentation size={15} />
+        <span>Paparan 5 Kebijakan (15 Mnt)</span>
+      </Link>
+      <Link href="/kualitas-pertumbuhan" class="btn btn-quiet">
         <Activity size={15} />
         <span>Kualitas Pertumbuhan</span>
-      </Link>
-      <Link href="/kesejahteraan" class="btn btn-teal">
-        <HeartPulse size={15} />
-        <span>Dashboard 5+1 Kesejahteraan</span>
-      </Link>
-      <Link href="/timeline" class="btn btn-quiet">
-        <GanttChartSquare size={15} />
-        <span>Timeline &amp; {totalEvents} Jadwal Resmi</span>
-      </Link>
-      <Link href="/peta-jalan" class="btn btn-quiet">
-        <ListChecks size={15} />
-        <span>Peta Jalan ({roadmapDone}/{roadmapTotal} · {roadmapP0} Kritis)</span>
       </Link>
     </div>
     <KpiStrip items={kpis} />

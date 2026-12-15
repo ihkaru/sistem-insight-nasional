@@ -7,6 +7,7 @@
   import Compass from "lucide-svelte/icons/compass";
   import Globe2 from "lucide-svelte/icons/globe-2";
   import HeartPulse from "lucide-svelte/icons/heart-pulse";
+  import Presentation from "lucide-svelte/icons/presentation";
   import ShieldAlert from "lucide-svelte/icons/shield-alert";
   import Target from "lucide-svelte/icons/target";
   import AppShell from "@/components/layout/AppShell.svelte";
@@ -26,8 +27,8 @@
   }
 
   let { report }: Props = $props();
-  // Default Nasional (Indonesia) dulu, kemudian switcher ke Kab. Mempawah & Target Makro 2030
-  let scope = $state<"indonesia" | "mempawah" | "target2030">("indonesia");
+  // Default langsung Kab. Mempawah agar rapat daerah 0 klik tambahan; 1 klik pindah ke Nasional
+  let scope = $state<"mempawah" | "indonesia">("mempawah");
   let mode = $state<"page" | "paparan">("page");
   let currentSlide = $state(0);
   let audienceOnly = $state(false);
@@ -50,12 +51,12 @@
     window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
   }
 
-  function enterPresentation() {
-    const startIdx = scope === "target2030" && report.macro_targets_2030 ? 5 : scope === "mempawah" ? 3 : 0;
+  function enterPresentation(startIdx?: number) {
+    const resolvedIdx = startIdx ?? (scope === "mempawah" ? 1 : 0);
     withViewTransition(() => {
-      currentSlide = startIdx;
+      currentSlide = resolvedIdx;
       mode = "paparan";
-      syncUrl("paparan", startIdx);
+      syncUrl("paparan", resolvedIdx);
     });
   }
 
@@ -70,9 +71,9 @@
     const params = new URLSearchParams(window.location.search);
     const q = params.get("lokus") ?? params.get("wilayah");
     const t = params.get("tampilan");
-    if (t === "target2030" || q === "target2030") {
-      scope = "target2030";
-    } else if (q === "mempawah" || q === "6104" || q === "6102") {
+    if (q === "indonesia" || q === "nasional" || q === "0000") {
+      scope = "indonesia";
+    } else if (q === "mempawah" || q === "6104" || q === "6102" || t === "target2030") {
       scope = "mempawah";
     }
     if (params.get("audiens") === "1") audienceOnly = true;
@@ -83,12 +84,16 @@
         const parsed = Number.parseInt(m[1], 10) - 1;
         if (parsed >= 0 && parsed < slideCount) currentSlide = parsed;
       }
+      return;
+    }
+    if (t === "target2030" || q === "target2030") {
+      window.setTimeout(() => {
+        document.getElementById("gq-target-2030")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 80);
     }
   });
 
-  const activeScope = $derived<"indonesia" | "mempawah">(
-    scope === "indonesia" ? "indonesia" : "mempawah"
-  );
+  const activeScope = $derived<"indonesia" | "mempawah">(scope);
   const active = $derived(activeScope === "indonesia" ? report.indonesia : report.mempawah);
 </script>
 
@@ -128,10 +133,10 @@
         </div>
         <div style="display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-end; flex-shrink: 0">
           <ViewModeToggle
-            readLabel="Mode Halaman"
+            readLabel="Gulir Halaman"
             {slideCount}
             activeMode="read"
-            onEnterPaparan={enterPresentation}
+            onEnterPaparan={() => enterPresentation()}
           />
           <div class="calm-meta-bar" style="margin-top: 0">
             <Badge tone="ok"><Activity size={12} /> <span>Nasional → Kabupaten</span></Badge>
@@ -150,47 +155,40 @@
         <button
           type="button"
           class="calm-tab"
-          class:is-active={scope === "indonesia"}
-          onclick={() => (scope = "indonesia")}
-        >
-          <Globe2 size={14} />
-          <span>1. Seluruh Indonesia (Nasional)</span>
-        </button>
-        <button
-          type="button"
-          class="calm-tab"
           class:is-active={scope === "mempawah"}
           onclick={() => (scope = "mempawah")}
         >
           <Building2 size={14} />
-          <span>2. Kab. Mempawah (Kasus Proyek Besar)</span>
+          <span>1. Kab. Mempawah (Langsung)</span>
         </button>
-        {#if report.macro_targets_2030}
-          <button
-            type="button"
-            class="calm-tab"
-            class:is-active={scope === "target2030"}
-            onclick={() => (scope = "target2030")}
-          >
-            <Target size={14} />
-            <span>3. Target Makro Mempawah 2030</span>
-          </button>
-        {/if}
-        <Link href="/kesejahteraan" class="calm-tab">
-          <HeartPulse size={14} />
-          <span>Dashboard 5+1</span>
-        </Link>
-        <Link href="/kebijakan" class="calm-tab">
-          <Compass size={14} />
-          <span>5 Resep Kebijakan</span>
-        </Link>
+        <button
+          type="button"
+          class="calm-tab"
+          class:is-active={scope === "indonesia"}
+          onclick={() => (scope = "indonesia")}
+        >
+          <Globe2 size={14} />
+          <span>2. Seluruh Indonesia (Nasional)</span>
+        </button>
       </div>
     </section>
 
-    {#if scope === "target2030" && report.macro_targets_2030}
-      <MacroTarget2030Panel tracker={report.macro_targets_2030} />
-    {:else}
-      <section class="welfare-verdict" aria-label="Ringkasan Kualitas Pertumbuhan Wilayah">
+    <nav class="quick-jump-bar" aria-label="Lompat cepat kualitas pertumbuhan">
+      <a href="#gq-ringkasan" class="quick-jump-link"><span>Ringkasan</span></a>
+      <a href="#gq-grafik" class="quick-jump-link"><span>Grafik Utama</span></a>
+      {#if activeScope === "mempawah" && report.macro_targets_2030}
+        <a href="#gq-target-2030" class="quick-jump-link"><Target size={13} /><span>Target 2030</span></a>
+      {/if}
+      {#if report.external_signals}
+        <a href="#gq-eksternal" class="quick-jump-link"><span>Kurs &amp; Komoditas</span></a>
+      {/if}
+      <a href="#gq-fiskal" class="quick-jump-link"><span>4 Titik Bocor</span></a>
+      <button type="button" class="quick-jump-link is-primary" onclick={() => enterPresentation()}>
+        <Presentation size={13} /><span>Paparan ({slideCount})</span>
+      </button>
+    </nav>
+
+    <section id="gq-ringkasan" class="welfare-verdict scroll-anchor" aria-label="Ringkasan Kualitas Pertumbuhan Wilayah">
         <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem; flex-wrap: wrap">
           <Badge tone="warn">
             <ShieldAlert size={12} />
@@ -207,23 +205,30 @@
 
       <GrowthKpiGrid kpis={active.kpis} />
 
-      <GrowthQualityCharts scope={activeScope} indonesia={report.indonesia} mempawah={report.mempawah} />
+      <div id="gq-grafik" class="scroll-anchor">
+        <GrowthQualityCharts scope={activeScope} indonesia={report.indonesia} mempawah={report.mempawah} />
+      </div>
 
       {#if activeScope === "mempawah" && report.macro_targets_2030}
-        <MacroTarget2030Panel tracker={report.macro_targets_2030} />
+        <div id="gq-target-2030" class="scroll-anchor">
+          <MacroTarget2030Panel tracker={report.macro_targets_2030} />
+        </div>
       {/if}
 
       {#if report.external_signals}
-        <ExternalSignalsPanel signals={report.external_signals} />
+        <div id="gq-eksternal" class="scroll-anchor">
+          <ExternalSignalsPanel signals={report.external_signals} />
+        </div>
       {/if}
 
-      <GrowthRulesAndLeaks
-        scope={activeScope}
-        rules={report.four_structural_rules}
-        leaks={report.four_fiscal_leaks}
-        channels={report.two_channels}
-      />
-    {/if}
+      <div id="gq-fiskal" class="scroll-anchor">
+        <GrowthRulesAndLeaks
+          scope={activeScope}
+          rules={report.four_structural_rules}
+          leaks={report.four_fiscal_leaks}
+          channels={report.two_channels}
+        />
+      </div>
 
     {#if activeScope === "mempawah"}
       <section class="card gq-action-box" aria-label="Langkah Koreksi Lokal Mempawah">
