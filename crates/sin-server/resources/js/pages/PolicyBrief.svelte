@@ -54,14 +54,14 @@
         </div>
         <div style="display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-end; flex-shrink: 0">
           <ViewModeToggle
-            readLabel="Mode Halaman"
+            readLabel="Gulir Halaman"
             paparanLabel="Mode Paparan (9 Slide)"
             activeMode="read"
             paparanHref="/kebijakan/paparan"
           />
           <Link href="/kesejahteraan?tampilan=grafik" class="btn btn-quiet btn-compact">
             <BarChart3 size={14} />
-            <span>Lihat 24 Grafik Bukti</span>
+            <span>Lihat 26 Grafik Bukti</span>
           </Link>
         </div>
       </div>

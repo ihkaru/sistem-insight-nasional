@@ -184,7 +184,7 @@
             </div>
             <strong class="deck-card-val">{m.metrics[0]?.value ?? "—"}</strong>
             <p class="deck-card-sub"><strong>{m.metrics[0]?.label}:</strong> {m.status_label}</p>
-            <p class="deck-card-sub">{m.takeaway}</p>
+            <p class="deck-card-sub deck-card-extra">{m.takeaway}</p>
           </article>
         {/each}
       </div>
@@ -207,7 +207,7 @@
               {ind.latest_actual.toLocaleString("id-ID", { minimumFractionDigits: ind.decimals, maximumFractionDigits: ind.decimals })}{ind.unit}
             </strong>
             <p class="deck-card-sub">Aktual {ind.latest_period} · Target 2026: <strong>{ind.target_2026_label}</strong> · 2030: <strong>{ind.target_2030_label}</strong></p>
-            <p class="deck-card-sub">{ind.gap_summary}</p>
+            <p class="deck-card-sub deck-card-extra">{ind.gap_summary}</p>
           </article>
         {/each}
       </div>

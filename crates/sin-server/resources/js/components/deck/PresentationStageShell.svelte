@@ -15,6 +15,7 @@
   import Sun from "lucide-svelte/icons/sun";
   import DeckOverview from "@/components/deck/DeckOverview.svelte";
   import {
+    attachSlideAutoFit,
     createDeckWheelHandler,
     lockPresentationViewport,
     resolveDeckKeyAction,
@@ -24,6 +25,7 @@
     createPresenterChannel,
     playSlideEntrance,
     withViewTransition,
+    type SlideMotionKind,
   } from "@/lib/presentation-motion";
   import { toggleColorTheme } from "@/lib/roles";
 
@@ -63,6 +65,8 @@
   let elapsedSec = $state(0);
   let timerRunning = $state(false);
   let slideRoot = $state<HTMLElement | null>(null);
+  let fitBox = $state<HTMLElement | null>(null);
+  let innerEl = $state<HTMLElement | null>(null);
   let stageEl = $state<HTMLElement | null>(null);
   let touchX = 0;
   let touchY = 0;
@@ -123,13 +127,20 @@
   });
 
   $effect(() => {
-    const slideKind = activeSlide?.kind ?? "section";
+    const slideKind = (activeSlide?.kind ?? "section") as SlideMotionKind;
     const dir = direction;
     const lp = lowPower;
     void current;
-    void tick().then(() => {
-      playSlideEntrance(slideRoot, slideKind, dir, lp);
-    });
+    void tick().then(() => playSlideEntrance(slideRoot, slideKind, dir, lp));
+  });
+
+  $effect(() => {
+    void current;
+    void activeSlide?.id;
+    void showNotes;
+    void audienceOnly;
+    if (!slideRoot || !fitBox || !innerEl) return;
+    return attachSlideAutoFit(slideRoot, fitBox, innerEl);
   });
 
   function go(idx: number) {
@@ -182,28 +193,26 @@
 
   {#if !audienceOnly}
     <header class="deck-topbar">
-      <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap">
+      <div style="display:flex; align-items:center; gap:0.45rem; min-width:0">
         <button type="button" class="btn btn-quiet btn-compact" onclick={() => onExit(activeSlide)}>
           <BookOpen size={14} /><span>{exitLabel}</span>
         </button>
-        <strong style="font-family:var(--font-serif); font-size:0.98rem">{deckTitle}</strong>
+        <strong class="deck-desktop-only" style="font-family:var(--font-serif); font-size:0.98rem">{deckTitle}</strong>
       </div>
-      <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap">
+      <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:nowrap">
         <button type="button" class="btn btn-quiet btn-compact" onclick={() => (showOverview = true)}>
-          <LayoutGrid size={14} /><span>Peta (ESC)</span>
+          <LayoutGrid size={14} /><span>Peta</span>
         </button>
         <button type="button" class="btn btn-quiet btn-compact" class:is-active={showNotes} onclick={() => (showNotes = !showNotes)}>
-          <StickyNote size={14} /><span>Catatan (P)</span>
+          <StickyNote size={14} /><span>Catatan</span>
         </button>
-        <button type="button" class="btn btn-quiet btn-compact" onclick={openAudienceWindow} title="Buka layar audiens tersinkronisasi">
+        <button type="button" class="btn btn-quiet btn-compact deck-desktop-only" onclick={openAudienceWindow} title="Buka layar audiens tersinkronisasi">
           <ExternalLink size={14} /><span>Audiens</span>
         </button>
-        <button type="button" class="btn btn-quiet btn-compact" class:is-active={lowPower} onclick={() => (lowPower = !lowPower)} title="Hemat animasi (B)">
+        <button type="button" class="btn btn-quiet btn-compact deck-desktop-only" class:is-active={lowPower} onclick={() => (lowPower = !lowPower)} title="Hemat animasi (B)">
           <Sparkles size={14} /><span>{lowPower ? "Statis" : "Animasi"}</span>
         </button>
-        <button type="button" class="btn btn-quiet btn-compact" onclick={toggleFullscreen} aria-label="Layar Penuh">
-          <Maximize2 size={14} />
-        </button>
+        <button type="button" class="btn btn-quiet btn-compact deck-desktop-only" onclick={toggleFullscreen} aria-label="Layar Penuh"><Maximize2 size={14} /></button>
         <button type="button" class="btn btn-quiet btn-compact" onclick={() => (theme = toggleColorTheme())} aria-label="Ganti Tema">
           {#if theme === "dark"}<Sun size={14} />{:else}<Moon size={14} />{/if}
         </button>
@@ -235,8 +244,10 @@
     {#if activeSlide}
       {#key activeSlide.id}
         <section class={`deck-slide kind-${activeSlide.kind}`} class:is-wide={wideStage} bind:this={slideRoot}>
-          <div class="deck-slide-inner">
-            {@render renderSlide(activeSlide)}
+          <div class="deck-fit-box" bind:this={fitBox}>
+            <div class="deck-slide-inner" bind:this={innerEl}>
+              {@render renderSlide(activeSlide)}
+            </div>
           </div>
         </section>
       {/key}
@@ -270,7 +281,7 @@
       </button>
       <div class="deck-counter">
         {String(current + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-        <span style="font-weight:400; color:var(--ink-muted); margin-left:0.5rem; font-size:0.74rem">← → / geser kiri-kanan · ESC peta · P catatan</span>
+        <span class="deck-desktop-only" style="font-weight:400; color:var(--ink-muted); margin-left:0.5rem; font-size:0.74rem">← → / geser kiri-kanan · ESC peta · P catatan</span>
       </div>
       <button type="button" class="btn btn-primary btn-compact" disabled={current >= total - 1} onclick={() => go(current + 1)}>
         <span>Berikutnya</span><ArrowRight size={14} />
