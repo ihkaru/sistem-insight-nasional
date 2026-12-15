@@ -397,6 +397,8 @@ struct SectoralRowRaw {
     sector_name: String,
     lpe_2026_q1_yoy_pct: f64,
     lpe_2026_q2_yoy_pct: f64,
+    #[serde(default)]
+    lpe_2026_q3_yoy_pct: Option<f64>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -1001,17 +1003,29 @@ pub fn load_welfare_dashboard_report(repo_root: &Path) -> SinResult<WelfareDashb
                     note: "PDRB per kapita ADHB 2025 Rp".to_string() + &fmt_dec(pdrb_kap_25, 2) + " jt mudah terangkat oleh lonjakan satu sektor industri besar.",
                 },
                 WelfareMeterMetric {
-                    label: "Industri vs Pertanian (Q2 y-on-y)".into(),
+                    label: "Industri vs Pertanian (Q3 y-on-y)".into(),
                     value: format!(
                         "+{}% vs {}%",
-                        fmt_dec(ind_row.map(|r| r.lpe_2026_q2_yoy_pct).unwrap_or(0.0), 2),
-                        fmt_dec(agri_row.map(|r| r.lpe_2026_q2_yoy_pct).unwrap_or(0.0), 2),
+                        fmt_dec(
+                            ind_row
+                                .and_then(|r| r.lpe_2026_q3_yoy_pct)
+                                .unwrap_or_else(|| ind_row.map(|r| r.lpe_2026_q2_yoy_pct).unwrap_or(0.0)),
+                            2,
+                        ),
+                        fmt_dec(
+                            agri_row
+                                .and_then(|r| r.lpe_2026_q3_yoy_pct)
+                                .unwrap_or_else(|| agri_row.map(|r| r.lpe_2026_q2_yoy_pct).unwrap_or(0.0)),
+                            2,
+                        ),
                     ),
-                    period: "2026 Q2".into(),
-                    source_label: "BPS Kab. Mempawah".into(),
+                    period: "2026 Q3".into(),
+                    source_label: "BPS Kab. Mempawah (PDRB 17 Lapangan Usaha 2026 Q3)".into(),
                     scope_badge: "Kab. Mempawah".into(),
                     note: format!(
-                        "Pada Q1 2026: Industri +{}%, Pertanian +{}%, Konstruksi terkontraksi.",
+                        "Pada Q2 2026: Industri +{}%, Pertanian {}%; pada Q1 2026: Industri +{}%, Pertanian +{}%.",
+                        fmt_dec(ind_row.map(|r| r.lpe_2026_q2_yoy_pct).unwrap_or(0.0), 2),
+                        fmt_dec(agri_row.map(|r| r.lpe_2026_q2_yoy_pct).unwrap_or(0.0), 2),
                         fmt_dec(ind_row.map(|r| r.lpe_2026_q1_yoy_pct).unwrap_or(0.0), 2),
                         fmt_dec(agri_row.map(|r| r.lpe_2026_q1_yoy_pct).unwrap_or(0.0), 2),
                     ),

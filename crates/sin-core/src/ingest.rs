@@ -827,7 +827,7 @@ pub async fn ingest_mempawah_snapshot(
                         }
                     }
                 }
-                // Quarterly PDRB LPE Mempawah (2024 Q1 - 2026 Q2)
+                // Quarterly PDRB LPE Mempawah (2024 Q1 - 2026 Q3)
                 if let Some(qrows) = b_json
                     .get("pdrb_quarterly_mempawah_2024_2026")
                     .and_then(Value::as_array)

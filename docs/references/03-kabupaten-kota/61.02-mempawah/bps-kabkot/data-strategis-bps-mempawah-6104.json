@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "phase_id": "PH-0019W-BPS2026",
-  "retrieved_date": "2026-12-05",
+  "retrieved_date": "2026-12-15",
   "ref_area": {
     "bps_code": "6104",
     "kemendagri_code": "61.02",
@@ -26,8 +26,8 @@
       "rpjmd.26"
     ],
     "indicators_with_2026_data": 16,
-    "indicators_with_2025_data": 8,
-    "indicators_older_than_2025": 2
+    "indicators_with_2025_data": 9,
+    "indicators_older_than_2025": 1
   },
   "indicators": [
     {
@@ -514,7 +514,7 @@
         "2024": 0.31,
         "2025": 0.316
       },
-      "methodology_note": "Menutup celah 2025 dari [6104:288] yang berhenti di 2024. Mempawah 2025 = 0,257 (naik tipis dari 0,254 pada 2024; masih di atas target RPJMD 2025 sebesar 0,2471). Rilis kabupaten 2026 belum tersedia (provinsi Kalbar Maret 2026 = 0,311)."
+      "methodology_note": "Menutup celah 2025 dari [6104:288] yang berhenti di 2024. Mempawah 2025 = 0,257 (naik tipis dari 0,254 pada 2024; masih di atas target RPJMD 2025 sebesar 0,2471). Rilis kabupaten 2026 pada [6100:41] belum tersedia per 15 Des 2026 (pola rilis tahunan BPS Kalbar tiap bulan Mei, last_update 2026-05-08); sementara level Provinsi Kalbar Maret 2026 sudah rilis di 0,311 ([6100:121], turun dari 0,316 pada Maret 2025) dan Nasional Maret 2026 sebesar 0,368 ([0000:98])."
     },
     {
       "indicator_id": "bps.miskin_persen",
@@ -876,29 +876,31 @@
         "provider": "BPS RI WebAPI v1",
         "domain": "6100",
         "collector_entity_id": "prov-61-bps",
-        "var_id": 370,
-        "var_title": "Persentase Rumah Tangga yang Memiliki Akses Terhadap Layanan Sumber Air Minum Layak menurut Kabupaten/ Kota",
-        "last_update": "2025-08-27 09:32:46",
+        "var_id": 371,
+        "var_title": "Persentase Rumah Tangga yang Memiliki Sumber Air Minum Bersih dan Air Minum Layak Menurut Kabupaten/Kota",
+        "last_update": "2026-04-27 04:02:39",
         "derived_formula": null
       },
-      "latest_year": 2024,
-      "latest_value": 90.19,
-      "kalbar_at_latest_year": 82.13,
+      "latest_year": 2025,
+      "latest_value": 91.0,
+      "kalbar_at_latest_year": 84.32,
       "mempawah_6104": {
-        "2020": 90.75,
+        "2020": 79.09,
         "2021": 88.86,
         "2022": 85.21,
         "2023": 87.16,
-        "2024": 90.19
+        "2024": 90.19,
+        "2025": 91.0
       },
       "kalbar_6100": {
-        "2020": 78.83,
+        "2020": 54.05,
         "2021": 78.76,
         "2022": 80.43,
         "2023": 82.08,
-        "2024": 82.13
+        "2024": 82.13,
+        "2025": 84.32
       },
-      "methodology_note": "Susenas [6100:370] hingga 2024 (Mempawah 90,19% vs Kalbar 82,13%)."
+      "methodology_note": "Susenas [6100:371] turvar=418 (Air Minum Layak) hingga 2025: Mempawah naik ke 91,00% (vs Kalbar 84,32%). Pada indikator lebih ketat Air Minum Bersih (turvar=417), Mempawah 2025 = 31,04% vs Kalbar 44,52%."
     },
     {
       "indicator_id": "bps.luas_panen_padi",
@@ -1118,6 +1120,16 @@
       "lpe_ctc_pct": 8.2,
       "pdrb_adhb_miliar_rp": 3750.5,
       "pdrb_adhk_miliar_rp": 1819.57
+    },
+    {
+      "period": "2026-Q3",
+      "year": 2026,
+      "quarter": "Q3",
+      "lpe_yoy_pct": 7.67,
+      "lpe_qoq_pct": 3.29,
+      "lpe_ctc_pct": 8.02,
+      "pdrb_adhb_miliar_rp": 3901.82,
+      "pdrb_adhk_miliar_rp": 1879.35
     }
   ],
   "pdrb_sectoral_lpe_mempawah_2023_2026": [
@@ -1128,7 +1140,8 @@
       "lpe_2024_pct": 1.37,
       "lpe_2025_pct": -4.05,
       "lpe_2026_q1_yoy_pct": 13.2,
-      "lpe_2026_q2_yoy_pct": -5.52
+      "lpe_2026_q2_yoy_pct": -5.52,
+      "lpe_2026_q3_yoy_pct": -0.23
     },
     {
       "sector_no": 2,
@@ -1137,7 +1150,8 @@
       "lpe_2024_pct": 2.52,
       "lpe_2025_pct": 4.13,
       "lpe_2026_q1_yoy_pct": -1.91,
-      "lpe_2026_q2_yoy_pct": -3.56
+      "lpe_2026_q2_yoy_pct": -3.56,
+      "lpe_2026_q3_yoy_pct": -2.93
     },
     {
       "sector_no": 3,
@@ -1146,7 +1160,8 @@
       "lpe_2024_pct": 19.46,
       "lpe_2025_pct": 44.05,
       "lpe_2026_q1_yoy_pct": 41.08,
-      "lpe_2026_q2_yoy_pct": 58.19
+      "lpe_2026_q2_yoy_pct": 58.19,
+      "lpe_2026_q3_yoy_pct": 47.74
     },
     {
       "sector_no": 4,
@@ -1155,7 +1170,8 @@
       "lpe_2024_pct": 7.98,
       "lpe_2025_pct": 3.85,
       "lpe_2026_q1_yoy_pct": 10.92,
-      "lpe_2026_q2_yoy_pct": 13.78
+      "lpe_2026_q2_yoy_pct": 13.78,
+      "lpe_2026_q3_yoy_pct": 17.13
     },
     {
       "sector_no": 5,
@@ -1164,7 +1180,8 @@
       "lpe_2024_pct": 0.16,
       "lpe_2025_pct": 6.08,
       "lpe_2026_q1_yoy_pct": 12.98,
-      "lpe_2026_q2_yoy_pct": 9.46
+      "lpe_2026_q2_yoy_pct": 9.46,
+      "lpe_2026_q3_yoy_pct": 3.3
     },
     {
       "sector_no": 6,
@@ -1173,7 +1190,8 @@
       "lpe_2024_pct": 3.25,
       "lpe_2025_pct": -7.68,
       "lpe_2026_q1_yoy_pct": -56.08,
-      "lpe_2026_q2_yoy_pct": -45.98
+      "lpe_2026_q2_yoy_pct": -45.98,
+      "lpe_2026_q3_yoy_pct": -59.29
     },
     {
       "sector_no": 7,
@@ -1182,7 +1200,8 @@
       "lpe_2024_pct": 7.28,
       "lpe_2025_pct": 6.4,
       "lpe_2026_q1_yoy_pct": 4.28,
-      "lpe_2026_q2_yoy_pct": 5.7
+      "lpe_2026_q2_yoy_pct": 5.7,
+      "lpe_2026_q3_yoy_pct": 8.85
     },
     {
       "sector_no": 8,
@@ -1191,7 +1210,8 @@
       "lpe_2024_pct": 8.61,
       "lpe_2025_pct": 4.3,
       "lpe_2026_q1_yoy_pct": 14.23,
-      "lpe_2026_q2_yoy_pct": 14.19
+      "lpe_2026_q2_yoy_pct": 14.19,
+      "lpe_2026_q3_yoy_pct": 15.75
     },
     {
       "sector_no": 9,
@@ -1200,7 +1220,8 @@
       "lpe_2024_pct": 5.23,
       "lpe_2025_pct": 4.95,
       "lpe_2026_q1_yoy_pct": 9.37,
-      "lpe_2026_q2_yoy_pct": 7.19
+      "lpe_2026_q2_yoy_pct": 7.19,
+      "lpe_2026_q3_yoy_pct": 6.45
     },
     {
       "sector_no": 10,
@@ -1209,7 +1230,8 @@
       "lpe_2024_pct": 5.05,
       "lpe_2025_pct": 5.98,
       "lpe_2026_q1_yoy_pct": 2.97,
-      "lpe_2026_q2_yoy_pct": -0.22
+      "lpe_2026_q2_yoy_pct": -0.22,
+      "lpe_2026_q3_yoy_pct": 0.12
     },
     {
       "sector_no": 11,
@@ -1218,7 +1240,8 @@
       "lpe_2024_pct": 3.9,
       "lpe_2025_pct": 3.66,
       "lpe_2026_q1_yoy_pct": 2.63,
-      "lpe_2026_q2_yoy_pct": 1.78
+      "lpe_2026_q2_yoy_pct": 1.78,
+      "lpe_2026_q3_yoy_pct": 3.13
     },
     {
       "sector_no": 12,
@@ -1227,7 +1250,8 @@
       "lpe_2024_pct": 6.89,
       "lpe_2025_pct": 4.7,
       "lpe_2026_q1_yoy_pct": 3.14,
-      "lpe_2026_q2_yoy_pct": 5.1
+      "lpe_2026_q2_yoy_pct": 5.1,
+      "lpe_2026_q3_yoy_pct": 8.88
     },
     {
       "sector_no": 13,
@@ -1236,7 +1260,8 @@
       "lpe_2024_pct": 3.07,
       "lpe_2025_pct": 2.14,
       "lpe_2026_q1_yoy_pct": 2.51,
-      "lpe_2026_q2_yoy_pct": 1.35
+      "lpe_2026_q2_yoy_pct": 1.35,
+      "lpe_2026_q3_yoy_pct": -1.95
     },
     {
       "sector_no": 14,
@@ -1245,7 +1270,8 @@
       "lpe_2024_pct": 4.22,
       "lpe_2025_pct": 2.39,
       "lpe_2026_q1_yoy_pct": 0.17,
-      "lpe_2026_q2_yoy_pct": -3.33
+      "lpe_2026_q2_yoy_pct": -3.33,
+      "lpe_2026_q3_yoy_pct": -7.56
     },
     {
       "sector_no": 15,
@@ -1254,7 +1280,8 @@
       "lpe_2024_pct": 7.93,
       "lpe_2025_pct": 0.55,
       "lpe_2026_q1_yoy_pct": 7.36,
-      "lpe_2026_q2_yoy_pct": 2.62
+      "lpe_2026_q2_yoy_pct": 2.62,
+      "lpe_2026_q3_yoy_pct": 0.27
     },
     {
       "sector_no": 16,
@@ -1263,7 +1290,8 @@
       "lpe_2024_pct": 3.2,
       "lpe_2025_pct": 1.69,
       "lpe_2026_q1_yoy_pct": -4.69,
-      "lpe_2026_q2_yoy_pct": -7.41
+      "lpe_2026_q2_yoy_pct": -7.41,
+      "lpe_2026_q3_yoy_pct": 0.12
     },
     {
       "sector_no": 17,
@@ -1272,7 +1300,8 @@
       "lpe_2024_pct": 10.01,
       "lpe_2025_pct": 1.04,
       "lpe_2026_q1_yoy_pct": 4.34,
-      "lpe_2026_q2_yoy_pct": 10.71
+      "lpe_2026_q2_yoy_pct": 10.71,
+      "lpe_2026_q3_yoy_pct": 10.61
     },
     {
       "sector_no": 18,
@@ -1281,7 +1310,8 @@
       "lpe_2024_pct": 6.62,
       "lpe_2025_pct": 8.24,
       "lpe_2026_q1_yoy_pct": 8.25,
-      "lpe_2026_q2_yoy_pct": 8.16
+      "lpe_2026_q2_yoy_pct": 8.16,
+      "lpe_2026_q3_yoy_pct": 7.67
     }
   ],
   "inflasi_yoy_kalbar_2024_2026": [

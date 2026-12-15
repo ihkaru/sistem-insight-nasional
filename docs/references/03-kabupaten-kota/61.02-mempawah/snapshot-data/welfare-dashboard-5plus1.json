@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_date": "2026-12-07",
+  "generated_date": "2026-12-15",
   "ref_area_code": "6104",
   "ref_area_kemendagri": "61.02",
   "ref_area_name": "Kabupaten Mempawah",
@@ -142,7 +142,8 @@
         "lpe_2024_pct": 1.37,
         "lpe_2025_pct": -4.05,
         "lpe_2026_q1_yoy_pct": 13.2,
-        "lpe_2026_q2_yoy_pct": -5.52
+        "lpe_2026_q2_yoy_pct": -5.52,
+        "lpe_2026_q3_yoy_pct": -0.23
       },
       {
         "sector_no": 3,
@@ -151,7 +152,8 @@
         "lpe_2024_pct": 19.46,
         "lpe_2025_pct": 44.05,
         "lpe_2026_q1_yoy_pct": 41.08,
-        "lpe_2026_q2_yoy_pct": 58.19
+        "lpe_2026_q2_yoy_pct": 58.19,
+        "lpe_2026_q3_yoy_pct": 47.74
       },
       {
         "sector_no": 6,
@@ -160,7 +162,8 @@
         "lpe_2024_pct": 3.25,
         "lpe_2025_pct": -7.68,
         "lpe_2026_q1_yoy_pct": -56.08,
-        "lpe_2026_q2_yoy_pct": -45.98
+        "lpe_2026_q2_yoy_pct": -45.98,
+        "lpe_2026_q3_yoy_pct": -59.29
       },
       {
         "sector_no": 7,
@@ -169,7 +172,8 @@
         "lpe_2024_pct": 7.28,
         "lpe_2025_pct": 6.4,
         "lpe_2026_q1_yoy_pct": 4.28,
-        "lpe_2026_q2_yoy_pct": 5.7
+        "lpe_2026_q2_yoy_pct": 5.7,
+        "lpe_2026_q3_yoy_pct": 8.85
       },
       {
         "sector_no": 8,
@@ -178,7 +182,8 @@
         "lpe_2024_pct": 8.61,
         "lpe_2025_pct": 4.3,
         "lpe_2026_q1_yoy_pct": 14.23,
-        "lpe_2026_q2_yoy_pct": 14.19
+        "lpe_2026_q2_yoy_pct": 14.19,
+        "lpe_2026_q3_yoy_pct": 15.75
       }
     ],
     "divergence_pp_2025": 3.4,

@@ -353,7 +353,7 @@ fn build_prescriptions(f: &ExtractedFacts) -> Vec<PolicyPrescription> {
                 fmt_dec(f.kurang_35_pct, 2),
             ),
             root_cause: format!(
-                "Lonjakan output Industri Pengolahan (+58,19% di Q2 2026) belum otomatis mengalir ke upah dan pesanan 14.478 UMKM lokal; porsi kerja formal justru turun lagi ke {}% (2025) meski UMK 2026 sudah naik ke Rp{} jt.",
+                "Lonjakan output Industri Pengolahan (+58,19% di Q2 & +47,74% di Q3 2026) belum otomatis mengalir ke upah dan pesanan 14.478 UMKM lokal; porsi kerja formal justru turun lagi ke {}% (2025) meski UMK 2026 sudah naik ke Rp{} jt.",
                 fmt_dec(f.formal_25, 2),
                 fmt_dec(f.umk_26_jt, 2),
             ),

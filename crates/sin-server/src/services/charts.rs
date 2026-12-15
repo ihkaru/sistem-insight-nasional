@@ -148,9 +148,20 @@ fn chart_pdrb_kalbar_q1_2026(repo_root: &Path) -> Option<ChartFigure> {
     let mean_val = data.iter().map(|d| d.value).sum::<f64>() / (total_kab.max(1) as f64);
     let ref_label = format!("Rata-rata {total_kab} Kab/Kota (+{}%)", fmt_id(mean_val));
 
+    let period_raw = rows
+        .first()
+        .and_then(|r| r["period"].as_str())
+        .unwrap_or("2026 Triwulan III");
+    let tw_short = period_raw
+        .replace("Triwulan III", "TW III")
+        .replace("Triwulan II", "TW II")
+        .replace("Triwulan I", "TW I")
+        .replace("Triwulan IV", "TW IV");
+    let chart_heading = format!("Peringkat Laju Pertumbuhan PDRB {total_kab} Kabupaten/Kota Kalimantan Barat {period_raw}");
+
     let svg_html = render_horizontal_bar_svg(
         "chart-pdrb-kalbar",
-        "Peringkat Laju Pertumbuhan PDRB 14 Kabupaten/Kota Kalimantan Barat Triwulan I 2026",
+        &chart_heading,
         &data,
         Some((mean_val, &ref_label)),
         "%",
@@ -159,7 +170,7 @@ fn chart_pdrb_kalbar_q1_2026(repo_root: &Path) -> Option<ChartFigure> {
     let sign = if mpw_val >= 0.0 { "+" } else { "" };
     Some(ChartFigure {
         id: "chart-pdrb-kalbar".into(),
-        title: "Peringkat Pertumbuhan Ekonomi Se-Kalimantan Barat (2026 TW I)".into(),
+        title: format!("Peringkat Pertumbuhan Ekonomi Se-Kalimantan Barat ({tw_short})"),
         subtitle: format!(
             "Laju y-on-y (%), ADHK 2010 · Mempawah #{mpw_rank} ({sign}{}%) di atas rata-rata {total_kab} kab/kota (+{}%)",
             fmt_id(mpw_val),
@@ -181,15 +192,24 @@ fn chart_pdrb_sectoral_q1_2026(repo_root: &Path) -> Option<ChartFigure> {
     let val: Value = serde_json::from_str(&raw).ok()?;
     let rows = val["pdrb_sectoral_lpe_mempawah_2023_2026"].as_array()?;
 
+    let has_q3 = rows
+        .iter()
+        .any(|r| r["lpe_2026_q3_yoy_pct"].as_f64().is_some());
+    let (quarter_key, quarter_label) = if has_q3 {
+        ("lpe_2026_q3_yoy_pct", "2026 TW III")
+    } else {
+        ("lpe_2026_q1_yoy_pct", "2026 TW I")
+    };
+
     let mut all: Vec<BarDatum> = rows
         .iter()
         .filter_map(|r| {
             let name = r["sector_name"].as_str()?;
-            let q1 = r["lpe_2026_q1_yoy_pct"].as_f64()?;
+            let val = r[quarter_key].as_f64()?;
             Some(BarDatum {
                 label: shorten_sector(name),
-                value: q1,
-                highlight: q1 < 0.0,
+                value: val,
+                highlight: val < 0.0,
             })
         })
         .collect();
@@ -210,9 +230,10 @@ fn chart_pdrb_sectoral_q1_2026(repo_root: &Path) -> Option<ChartFigure> {
     }
     selected.sort_by(|a, b| b.value.total_cmp(&a.value));
 
+    let heading = format!("Pertumbuhan Sektoral PDRB Kabupaten Mempawah {quarter_label} (y-on-y)");
     let svg_html = render_diverging_bar_svg(
         "chart-pdrb-sektoral",
-        "Pertumbuhan Sektoral PDRB Kabupaten Mempawah 2026 TW I (y-on-y)",
+        &heading,
         &selected,
         "%",
     );
@@ -228,7 +249,7 @@ fn chart_pdrb_sectoral_q1_2026(repo_root: &Path) -> Option<ChartFigure> {
 
     Some(ChartFigure {
         id: "chart-pdrb-sektoral".into(),
-        title: "Pendorong Utama vs Sektor Terkontraksi (PDRB Mempawah 2026 TW I)".into(),
+        title: format!("Pendorong Utama vs Sektor Terkontraksi (PDRB Mempawah {quarter_label})"),
         subtitle: format!("Pertumbuhan y-on-y (%) per Lapangan Usaha ADHK 2010 · {top_sec} vs {bot_sec}"),
         svg_html,
         source_citation: "Sumber: BPS Kabupaten Mempawah (PDRB Lapangan Usaha ADHK 2010)".into(),
