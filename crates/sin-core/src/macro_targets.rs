@@ -42,6 +42,8 @@ pub struct MacroTargetIndicator {
     pub policy_note: String,
     pub source_actual: String,
     pub source_target: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub provisional_note: Option<String>,
     pub points: Vec<MacroTargetPoint>,
 }
 
@@ -159,9 +161,9 @@ const MEMPAWAH_TARGET_SPECS: &[TargetSpec] = &[
             (2029, 7.10, 8.00),
             (2030, 7.25, 8.25),
         ],
-        source_actual: "BPS Kab. Mempawah — LPE PDRB ADHK 2010 (2015–2025) & Triwulan III 2026 YoY (7,67%)",
+        source_actual: "BPS Kab. Mempawah — LPE PDRB ADHK 2010 Tahunan (2015–2025) & Sinyal Berjalan TW III 2026 YoY (7,67%; tahunan rilis Feb–Mar 2027)",
         source_target: TARGET_SOURCE_RPJMD_RKPD,
-        policy_note: "Laju PDRB 2025 (+8,24%) & 2026 Q3 (+7,67%) melampaui rentang target 2026 (6,70%–7,08%) didorong industri pengolahan, namun belanja warga (PK-RT +4,65%) perlu dikejar.",
+        policy_note: "PDRB tahunan 2026 belum rilis (masih TW IV 2026; final Feb–Mar 2027). Titik 2026* (+7,67% YoY TW III; kumulatif TW I–III c-to-c +8,02%) masih sementara di atas target (6,70%–7,08%), namun belanja warga (PK-RT +4,65%) perlu dikejar.",
     },
     TargetSpec {
         id: "rasio_gini",
@@ -414,12 +416,17 @@ pub async fn load_mempawah_macro_targets_live(
             latest_val <= t26_hi
         };
 
+        let is_provisional_2026 = spec.id == "pertumbuhan_ekonomi" && latest_yr == 2026;
         let (status, status_label, tone) = if beats_2030 {
             count_melampaui_2030 += 1;
             ("melampaui_2030", "Sudah Lampaui 2030", "ok")
         } else if beats_2026 {
             count_di_atas_target += 1;
-            ("di_atas_target", "Di Atas Jalur Target", "ok")
+            if is_provisional_2026 {
+                ("di_atas_target", "Sementara Di Atas Target", "ok")
+            } else {
+                ("di_atas_target", "Di Atas Jalur Target", "ok")
+            }
         } else {
             count_perlu_percepatan += 1;
             ("perlu_percepatan", "Perlu Percepatan", "warn")
@@ -441,6 +448,11 @@ pub async fn load_mempawah_macro_targets_live(
                 "Lebih baik {} dibanding target 2030 ({target_2030_label})",
                 fmt_id(diff_2030.abs(), spec.decimals) + spec.unit
             )
+        } else if beats_2026 && is_provisional_2026 {
+            format!(
+                "Sementara berdasar TW III YoY (tahunan 2026 rilis Feb–Mar 2027): di atas target 2026 ({target_2026_label}); jarak ke 2030 tinggal {}",
+                fmt_id(diff_2030.abs(), spec.decimals) + spec.unit
+            )
         } else if beats_2026 {
             format!(
                 "Melampaui target 2026 ({target_2026_label}); jarak ke 2030 tinggal {}",
@@ -454,10 +466,18 @@ pub async fn load_mempawah_macro_targets_live(
             )
         };
 
-        let latest_period = if spec.id == "pertumbuhan_ekonomi" && latest_yr == 2026 {
-            "2026 Q3 (YoY)".to_string()
+        let latest_period = if is_provisional_2026 {
+            "TW III 2026 (sementara)".to_string()
         } else {
             latest_yr.to_string()
+        };
+        let provisional_note = if is_provisional_2026 {
+            Some(
+                "Titik 2026* (+7,67% YoY TW III 2026) masih sementara karena tahun berjalan masih di TW IV 2026; PDRB tahunan 2026 penuh baru dirilis BPS pada Feb–Mar 2027 (laju kumulatif TW I–III c-to-c: +8,02% dari TW I +8,25%, TW II +8,16%, TW III +7,67%)."
+                    .to_string(),
+            )
+        } else {
+            None
         };
 
         indicators.push(MacroTargetIndicator {
@@ -482,6 +502,7 @@ pub async fn load_mempawah_macro_targets_live(
             policy_note: spec.policy_note.to_string(),
             source_actual: spec.source_actual.to_string(),
             source_target: spec.source_target.to_string(),
+            provisional_note,
             points,
         });
     }
@@ -539,6 +560,9 @@ mod tests {
             .expect("lpe present");
         assert_eq!(lpe.target_2026_label, "6,70–7,08%");
         assert_eq!(lpe.target_2030_label, "7,25–8,25%");
+        assert_eq!(lpe.status_label, "Sementara Di Atas Target");
+        assert_eq!(lpe.latest_period, "TW III 2026 (sementara)");
+        assert!(lpe.provisional_note.as_deref().unwrap_or("").contains("Feb–Mar 2027"));
         let pt_2030 = lpe.points.last().unwrap();
         assert_eq!(pt_2030.target_low, Some(7.25));
         assert_eq!(pt_2030.target_high, Some(8.25));

@@ -74,8 +74,10 @@ pub struct CompiledArticle {
 pub struct LiveMacroStrip {
     pub pdrb_q1_yoy: String,
     pub pdrb_q1_adhb: String,
+    pub pdrb_quarter_label: String,
     pub tpt_2026: String,
     pub kemiskinan_2025: String,
+    pub kemiskinan_year: String,
     pub ipm_2026: String,
     pub doctor_badge: String,
     pub total_observations: String,
@@ -280,8 +282,10 @@ pub fn load_live_macro_strip(repo_root: &Path) -> LiveMacroStrip {
     let fallback = LiveMacroStrip {
         pdrb_q1_yoy: "—".into(),
         pdrb_q1_adhb: "—".into(),
+        pdrb_quarter_label: "TW III 2026*".into(),
         tpt_2026: "—".into(),
         kemiskinan_2025: "—".into(),
+        kemiskinan_year: "2026".into(),
         ipm_2026: "—".into(),
         doctor_badge: "Verifikasi Berjalan".into(),
         total_observations: "0".into(),
@@ -302,6 +306,13 @@ pub fn load_live_macro_strip(repo_root: &Path) -> LiveMacroStrip {
 
     let mut pdrb_yoy = fallback.pdrb_q1_yoy;
     let mut pdrb_adhb = fallback.pdrb_q1_adhb;
+    let pdrb_quarter_label = match val["pdrbLatestQuarter"]["period"].as_str() {
+        Some(p) if p.contains("Triwulan III") => "TW III 2026*".into(),
+        Some(p) if p.contains("Triwulan II") => "TW II 2026*".into(),
+        Some(p) if p.contains("Triwulan I") => "TW I 2026*".into(),
+        Some(p) if !p.trim().is_empty() => format!("{}*", p.trim()),
+        _ => fallback.pdrb_quarter_label,
+    };
     if let Some(rows) = val["pdrbLatestQuarter"]["rows"].as_array() {
         if let Some(mpw) = rows
             .iter()
@@ -319,13 +330,19 @@ pub fn load_live_macro_strip(repo_root: &Path) -> LiveMacroStrip {
     let mut ipm = fallback.ipm_2026;
     let mut tpt = fallback.tpt_2026;
     let mut miskin = fallback.kemiskinan_2025;
+    let mut miskin_yr = fallback.kemiskinan_year;
     if let Some(reals) = val["rpjmdRealizations"].as_array() {
         for r in reals {
             let id = r["rpjmdId"].as_str().unwrap_or("");
             if let Some(v) = r["latestValue"].as_f64() {
                 match id {
                     "rpjmd.08" => ipm = format!("{:.2}", v).replace('.', ","),
-                    "rpjmd.25" => miskin = format!("{:.2}%", v).replace('.', ","),
+                    "rpjmd.25" => {
+                        miskin = format!("{:.2}%", v).replace('.', ",");
+                        if let Some(p) = r["latestPeriod"].as_str() {
+                            miskin_yr = p.to_string();
+                        }
+                    }
                     "rpjmd.26" => tpt = format!("{:.2}%", v).replace('.', ","),
                     _ => {}
                 }
@@ -336,8 +353,10 @@ pub fn load_live_macro_strip(repo_root: &Path) -> LiveMacroStrip {
     LiveMacroStrip {
         pdrb_q1_yoy: pdrb_yoy,
         pdrb_q1_adhb: pdrb_adhb,
+        pdrb_quarter_label,
         tpt_2026: tpt,
         kemiskinan_2025: miskin,
+        kemiskinan_year: miskin_yr,
         ipm_2026: ipm,
         doctor_badge: format!("{passed}/{total} Pemeriksaan Kualitas Lulus"),
         total_observations: format_id_int(obs),

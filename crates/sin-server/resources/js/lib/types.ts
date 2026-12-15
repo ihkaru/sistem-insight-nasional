@@ -1,8 +1,10 @@
 export interface LiveMacroStrip {
   pdrb_q1_yoy: string;
   pdrb_q1_adhb: string;
+  pdrb_quarter_label?: string;
   tpt_2026: string;
   kemiskinan_2025: string;
+  kemiskinan_year?: string;
   ipm_2026: string;
   doctor_badge: string;
   total_observations: string;

@@ -24,6 +24,7 @@ export interface MacroTargetIndicator {
   policy_note: string;
   source_actual: string;
   source_target: string;
+  provisional_note?: string;
   points: MacroTargetPoint[];
 }
 

@@ -36,9 +36,9 @@
   }: Props = $props();
 
   const kpis = $derived([
-    { label: "Ekonomi TW I 2026", value: macro.pdrb_q1_yoy, note: `Peringkat #2 Kalbar · ${macro.pdrb_q1_adhb}` },
+    { label: `Ekonomi ${macro.pdrb_quarter_label ?? "TW III 2026*"}`, value: macro.pdrb_q1_yoy, note: `Sementara (tahunan 2026 blm rilis) · #2 Kalbar · ${macro.pdrb_q1_adhb}` },
     { label: "Pengangguran (2026)", value: macro.tpt_2026, note: "Target RPJMD 2026: 6,42% · rilis parsial" },
-    { label: "Kemiskinan (2025)", value: macro.kemiskinan_2025, note: "Target RPJMD 2025: 4,80%" },
+    { label: `Kemiskinan (${macro.kemiskinan_year ?? "2026"})`, value: macro.kemiskinan_2025, note: "Target RPJMD 2026: 4,77%" },
     { label: "IPM Mempawah (2026)", value: macro.ipm_2026, note: `Harapan hidup 75,13 th · ${macro.doctor_badge}` },
   ]);
 

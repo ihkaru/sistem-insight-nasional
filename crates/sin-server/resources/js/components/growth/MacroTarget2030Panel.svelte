@@ -7,6 +7,7 @@
   import Badge from "@/components/ui/Badge.svelte";
   import DataTableFigure from "@/components/ui/DataTableFigure.svelte";
   import WelfareLineChart from "@/components/welfare/WelfareLineChart.svelte";
+  import { findProvisionalIndices } from "@/lib/line-chart-geometry";
   import type {
     MacroTargetIndicator,
     MacroTargetTrackerReport,
@@ -69,7 +70,7 @@
         Posisi Realisasi BPS (2015–2026) vs Target Resmi 2026–2030
       </h2>
       <p style="margin: 0; font-size: 0.85rem; color: var(--ink-muted)">
-        Seluruh 6 indikator makro utama LPPD/RKPD dibandingkan langsung antara data realisasi BPS di PostgreSQL dengan lintasan target resmi hingga 2030.
+        Seluruh 6 indikator makro utama LPPD/RKPD dibandingkan langsung antara realisasi BPS di PostgreSQL dan lintasan target 2030. Titik bertanda bintang (<strong>*</strong>) dan garis putus menandakan angka sementara (PDRB tahunan 2026 belum rilis).
       </p>
     </div>
     <div class="mt2030-badges">
@@ -128,6 +129,8 @@
             unit={ind.unit}
             labels={ind.points.map((p) => p.year)}
             band={rangeBandFor(ind)}
+            provisionalIndices={findProvisionalIndices(ind.points.map((p) => p.year))}
+            provisionalNote={ind.provisional_note}
             series={[
               {
                 name: "Realisasi BPS",
@@ -138,6 +141,7 @@
                 name: "Target Resmi 2025–2030",
                 color: "var(--accent-clay)",
                 dashed: true,
+                provisional: false,
                 values: ind.points.map((p) => p.target),
               },
             ]}

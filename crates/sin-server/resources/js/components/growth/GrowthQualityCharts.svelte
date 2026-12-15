@@ -1,5 +1,6 @@
 <script lang="ts">
   import WelfareLineChart from "@/components/welfare/WelfareLineChart.svelte";
+  import { findProvisionalIndices } from "@/lib/line-chart-geometry";
   import type {
     IndonesiaGrowthQuality,
     MempawahGrowthQuality,
@@ -58,12 +59,14 @@
     {#if scope === "indonesia"}
       <WelfareLineChart
         title="1. Pertumbuhan PDB vs Belanja Warga (PK-RT) Indonesia (2020–2026 Q3)"
-        subtitle="PDB stabil di atas 5% (2025: +5,11%; 2026 Q3: +5,47%), namun PK-RT tertinggal tipis (+4,98% / +5,04%) dengan porsi menyusut ke 51,97%."
+        subtitle="PDB tahunan 2025 (+5,11%) & berjalan 2026 Q3 (+5,47% YoY), namun PK-RT tertinggal tipis (+4,98% / +5,04%) dengan porsi menyusut ke 51,97%."
         scope="Indonesia · Nasional"
         source="BPS RI — Pertumbuhan Ekonomi Indonesia Menurut Pengeluaran (2020–2026 Triwulan III)"
         decimals={2}
         unit="%"
         labels={idGdpLabels}
+        provisionalIndices={findProvisionalIndices(idGdpLabels)}
+        provisionalNote="Titik 2026 Q3 (+5,47% YoY) adalah pertumbuhan berjalan triwulan III; angka PDB tahunan 2026 penuh baru dirilis BPS pada Feb 2027."
         series={[
           { name: "Pertumbuhan PDB (%)", color: "var(--brand-teal)", values: idGdpVals },
           { name: "Konsumsi Rumah Tangga / PK-RT (%)", color: "var(--accent-clay)", dashed: true, values: idPkrtVals },
@@ -93,6 +96,8 @@
         decimals={1}
         unit=" T"
         labels={idLeakLabels}
+        provisionalIndices={findProvisionalIndices(idLeakLabels)}
+        provisionalNote="Titik 2026* menggunakan proyeksi BKF & APBN KiTa 2026 (bukan LKPP final tahun penuh)."
         series={[
           { name: "Belanja Perpajakan (Rp T)", color: "var(--accent-clay)", values: idTaxExpVals },
           { name: "Pembayaran Bunga Utang (Rp T)", color: "var(--brand-teal)", dashed: true, values: idDebtIntVals },
@@ -115,12 +120,14 @@
     {:else}
       <WelfareLineChart
         title={`1. Ekonomi Mempawah vs Belanja Warga (${mpGdpSpan}, ${mpGdpLabels.length} Titik)`}
-        subtitle="Seri panjang 16 tahun: sejak 2024 PDRB melesat (+6,62% → +8,24% → +7,67% Q3), tetapi belanja warga (PK-RT) tertahan di 4,65%–5,49% (porsi turun dari 62,2% ke 52,74%)."
+        subtitle="Seri panjang 16 tahun: PDRB tahunan 2024–2025 (+6,62% → +8,24%) & berjalan TW III 2026 (+7,67% YoY), tetapi belanja warga (PK-RT) tertahan di 4,65%–5,49% (porsi turun dari 62,2% ke 52,74%)."
         scope={`Kab. Mempawah · ${mpGdpSpan}`}
-        source="BPS Kab. Mempawah — PDRB Pengeluaran ADHK 2010 & Triwulanan (2011–2026 Q3, PostgreSQL Live)"
+        source="BPS Kab. Mempawah — PDRB Pengeluaran ADHK 2010 Tahunan & Triwulanan (2011–2026 Q3, PostgreSQL Live)"
         decimals={2}
         unit="%"
         labels={mpGdpLabels}
+        provisionalIndices={findProvisionalIndices(mpGdpLabels)}
+        provisionalNote="PDRB tahunan 2026 Kab. Mempawah belum rilis (masih berjalan di TW IV 2026; terbit Feb–Mar 2027). Titik 2026 Q3 (+7,67% YoY; kumulatif TW I–III c-to-c +8,02%) bersifat sementara."
         series={[
           { name: "Pertumbuhan PDRB (%)", color: "var(--brand-teal)", values: mpGdpVals },
           { name: "Konsumsi Rumah Tangga / PK-RT (%)", color: "var(--accent-clay)", dashed: true, values: mpPkrtVals },
@@ -135,6 +142,8 @@
         decimals={2}
         unit="%"
         labels={mpApbdLabels}
+        provisionalIndices={findProvisionalIndices(mpApbdLabels)}
+        provisionalNote="Titik 2026* adalah realisasi berjalan APBD DJPK selama tahun anggaran 2026 (belum realisasi final tahun penuh)."
         series={[
           { name: "Ketergantungan TKDD (%)", color: "var(--accent-clay)", values: mpTkddVals },
           { name: "Kemandirian PAD (%)", color: "var(--brand-teal)", dashed: true, values: mpPadVals },
@@ -149,6 +158,8 @@
         decimals={2}
         unit="%"
         labels={mpApbdLabels}
+        provisionalIndices={findProvisionalIndices(mpApbdLabels)}
+        provisionalNote="Titik 2026* adalah realisasi berjalan APBD DJPK selama tahun anggaran 2026 (belum realisasi final tahun penuh)."
         series={[
           { name: "Belanja Pegawai (%)", color: "var(--accent-clay)", values: mpPegawaiVals },
           { name: "Belanja Modal (%)", color: "var(--status-ok)", dashed: true, values: mpModalVals },

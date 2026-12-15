@@ -2,7 +2,13 @@ export interface LineSeries {
   name: string;
   color: string;
   dashed?: boolean;
+  provisional?: boolean;
   values: (number | null)[];
+}
+
+export interface SplitLinePaths {
+  solidPath: string;
+  provisionalPath: string;
 }
 
 export interface ChartReferenceLine {
@@ -65,6 +71,55 @@ export function buildLinePath(
     started = true;
   });
   return d.trim();
+}
+
+export function splitLinePathByProvisional(
+  values: (number | null)[],
+  provisionalIndices: number[] | ReadonlySet<number> | undefined,
+  xAt: (i: number) => number,
+  yAt: (v: number) => number,
+): SplitLinePaths {
+  const provSet = provisionalIndices instanceof Set ? provisionalIndices : new Set(provisionalIndices ?? []);
+  if (provSet.size === 0) return { solidPath: buildLinePath(values, xAt, yAt), provisionalPath: "" };
+
+  let solid = "";
+  let prov = "";
+  let prev: { idx: number; val: number } | null = null;
+  let lastSolidIdx = -1;
+  let lastProvIdx = -1;
+
+  for (let i = 0; i < values.length; i += 1) {
+    const v = values[i];
+    if (v === null || !Number.isFinite(v)) {
+      prev = null;
+      continue;
+    }
+    if (prev !== null) {
+      const seg = `M${xAt(prev.idx).toFixed(1)},${yAt(prev.val).toFixed(1)} L${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`;
+      if (provSet.has(i) || provSet.has(prev.idx)) {
+        prov += (lastProvIdx === prev.idx ? `L${xAt(i).toFixed(1)},${yAt(v).toFixed(1)} ` : `${seg} `);
+        lastProvIdx = i;
+      } else {
+        solid += (lastSolidIdx === prev.idx ? `L${xAt(i).toFixed(1)},${yAt(v).toFixed(1)} ` : `${seg} `);
+        lastSolidIdx = i;
+      }
+    }
+    prev = { idx: i, val: v };
+  }
+  return { solidPath: solid.trim(), provisionalPath: prov.trim() };
+}
+
+export function findProvisionalIndices(labels: string[]): number[] {
+  const isPureQuarterly = labels.length >= 2 && labels.slice(0, -1).every((l) => / Q[1-4]/.test(l));
+  const indices: number[] = [];
+  labels.forEach((lbl, idx) => {
+    if (lbl.endsWith("*")) {
+      indices.push(idx);
+    } else if (!isPureQuarterly && / Q[1-4]/.test(lbl) && idx === labels.length - 1) {
+      indices.push(idx);
+    }
+  });
+  return indices;
 }
 
 export function buildRangePolygon(

@@ -12,6 +12,7 @@
     computeXTickIndices,
     formatAxisNum,
     formatChartNum,
+    splitLinePathByProvisional,
     type ChartRangeBand,
     type ChartReferenceLine,
     type LineSeries,
@@ -31,6 +32,8 @@
     decimals?: number;
     referenceLines?: ChartReferenceLine[];
     band?: ChartRangeBand;
+    provisionalIndices?: number[];
+    provisionalNote?: string;
   }
 
   let {
@@ -45,6 +48,8 @@
     decimals = 2,
     referenceLines = [],
     band,
+    provisionalIndices = [],
+    provisionalNote,
   }: Props = $props();
 
   let activeIdx = $state<number | null>(null);
@@ -73,6 +78,12 @@
     return labels.length > 0 ? labels.length - 1 : null;
   });
   const displayIdx = $derived(activeIdx ?? latestValidIdx);
+  const provSet = $derived(new Set(provisionalIndices));
+  const displayIsProv = $derived(
+    displayIdx !== null &&
+      provSet.has(displayIdx) &&
+      series.some((s) => s.provisional !== false && s.values[displayIdx] !== null),
+  );
 
   const scrubber: ChartScrubberController = createChartScrubber(
     () => ({ viewWidth: W, padLeft: PAD_L, innerWidth: innerW, count: labels.length }),
@@ -143,19 +154,22 @@
         <span>{band.label}</span>
       </span>
     {/if}
+    {#if provSet.size > 0}
+      <span class="welfare-legend-item">
+        <span class="welfare-legend-ring"></span>
+        <span>Titik/garis putus = Sementara</span>
+      </span>
+    {/if}
   </div>
 
   <!-- Zero-CLS fixed readout strip: shows active crosshair values or latest snapshot -->
-  <div
-    class="welfare-readout-bar"
-    class:is-active={activeIdx !== null}
-    aria-live="polite"
-  >
+  <div class="welfare-readout-bar" class:is-active={activeIdx !== null} aria-live="polite">
     {#if displayIdx !== null && labels[displayIdx]}
       <div class="welfare-readout-values">
         <span class="welfare-readout-period">
           {activeIdx !== null ? labels[displayIdx] : `Terkini · ${labels[displayIdx]}`}
         </span>
+        {#if displayIsProv}<span class="welfare-readout-tag">Sementara</span>{/if}
         {#each series as s (s.name)}
           {#if s.values[displayIdx] !== null && s.values[displayIdx] !== undefined}
             <span class="welfare-readout-item">
@@ -168,14 +182,8 @@
     {/if}
     <div class="welfare-readout-hint">
       {#if isPinned && activeIdx !== null}
-        <button
-          type="button"
-          class="welfare-readout-clear"
-          onclick={() => scrubber.clear()}
-          aria-label="Tutup garis bantu grafik"
-        >
-          <X size={12} />
-          <span>Tutup</span>
+        <button type="button" class="welfare-readout-clear" onclick={() => scrubber.clear()} aria-label="Tutup garis bantu grafik">
+          <X size={12} /><span>Tutup</span>
         </button>
       {:else}
         <span>Tahan/geser grafik</span>
@@ -229,60 +237,45 @@
         {@const cx = xAt(activeIdx)}
         {@const pw = pillWidth(labels[activeIdx])}
         {@const pillX = clampedPillX(activeIdx, pw)}
-        <line
-          x1={cx}
-          x2={cx}
-          y1={PAD_T - 4}
-          y2={H - PAD_B}
-          class="welfare-crosshair-line"
-        />
-        <rect
-          x={pillX - pw / 2}
-          y={4}
-          width={pw}
-          height="17"
-          rx="4"
-          class="welfare-crosshair-pill"
-        />
-        <text x={pillX} y={15.5} text-anchor="middle" class="welfare-crosshair-txt">
-          {labels[activeIdx]}
-        </text>
+        <line x1={cx} x2={cx} y1={PAD_T - 4} y2={H - PAD_B} class="welfare-crosshair-line" />
+        <rect x={pillX - pw / 2} y={4} width={pw} height="17" rx="4" class="welfare-crosshair-pill" />
+        <text x={pillX} y={15.5} text-anchor="middle" class="welfare-crosshair-txt">{labels[activeIdx]}</text>
       {/if}
 
       {#each series as s, sIdx (s.name)}
         {@const pivots = computePivotIndices(s.values, labels.length)}
-        <path
-          d={buildLinePath(s.values, xAt, yAt)}
-          fill="none"
-          stroke={s.color}
-          stroke-width={isDense ? "1.9" : labels.length > 10 ? "2.2" : "2.6"}
-          stroke-dasharray={s.dashed ? "5 4" : undefined}
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
+        {@const strokeW = isDense ? "1.9" : labels.length > 10 ? "2.2" : "2.6"}
+        {@const paths =
+          !s.dashed && s.provisional !== false && provSet.size > 0
+            ? splitLinePathByProvisional(s.values, provSet, xAt, yAt)
+            : { solidPath: buildLinePath(s.values, xAt, yAt), provisionalPath: "" }}
+        {#if paths.solidPath}
+          <path d={paths.solidPath} fill="none" stroke={s.color} stroke-width={strokeW}
+            stroke-dasharray={s.dashed ? "5 4" : undefined} stroke-linecap="round" stroke-linejoin="round" />
+        {/if}
+        {#if paths.provisionalPath}
+          <path d={paths.provisionalPath} fill="none" stroke={s.color} stroke-width={strokeW}
+            stroke-dasharray="4 3" opacity="0.88" stroke-linecap="round" stroke-linejoin="round" />
+        {/if}
         {#each s.values as val, i (i)}
           {#if val !== null && (!isDense || activeIdx === i || pivots.has(i))}
+            {@const isProvPt = s.provisional !== false && provSet.has(i)}
             {#if activeIdx === i}
               <circle cx={xAt(i)} cy={yAt(val)} r="8.5" fill={s.color} opacity="0.2" />
             {/if}
             <circle
-              cx={xAt(i)}
-              cy={yAt(val)}
-              r={activeIdx === i ? "5" : isDense ? "2.8" : labels.length > 10 ? "3.2" : "4"}
-              fill={s.color}
-              stroke="var(--bg-sheet)"
-              stroke-width={activeIdx === i ? "2" : "1.4"}
+              cx={xAt(i)} cy={yAt(val)}
+              r={activeIdx === i ? "5" : isProvPt ? "4.2" : isDense ? "2.8" : labels.length > 10 ? "3.2" : "4"}
+              fill={isProvPt ? "var(--bg-sheet)" : s.color}
+              stroke={isProvPt ? s.color : "var(--bg-sheet)"}
+              stroke-width={isProvPt ? "2.2" : activeIdx === i ? "2" : "1.4"}
             >
-              <title>{labels[i]} · {s.name}: {fmt(val)}</title>
+              <title>{labels[i]}{isProvPt ? " (Sementara)" : ""} · {s.name}: {fmt(val)}</title>
             </circle>
             {#if showAllPointLabels || (activeIdx === null && pivots.has(i) && series.length <= 2)}
-              <text
-                x={xAt(i)}
-                y={yAt(val) + (sIdx % 2 === 0 ? -8 : 14)}
+              <text x={xAt(i)} y={yAt(val) + (sIdx % 2 === 0 ? -8 : 14)}
                 text-anchor={i === 0 ? "start" : i === labels.length - 1 ? "end" : "middle"}
-                class="welfare-val-txt"
-                fill={s.color}
-              >
+                class="welfare-val-txt" fill={s.color}>
                 {fmt(val)}
               </text>
             {/if}
@@ -291,6 +284,10 @@
       {/each}
     </svg>
   </div>
+
+  {#if provisionalNote}
+    <p class="welfare-provisional-note"><strong>Catatan sementara:</strong> {provisionalNote}</p>
+  {/if}
 
   <footer class="data-source-footer">
     <strong>Sumber:</strong> {source}

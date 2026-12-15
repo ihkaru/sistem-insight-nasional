@@ -1,5 +1,6 @@
 <script lang="ts">
   import WelfareLineChart from "@/components/welfare/WelfareLineChart.svelte";
+  import { findProvisionalIndices } from "@/lib/line-chart-geometry";
   import type { WelfareDashboardReport } from "@/lib/welfare-types";
 
   interface Props {
@@ -103,6 +104,8 @@
         decimals={2}
         unit=" M"
         labels={apbdesLabels}
+        provisionalIndices={findProvisionalIndices(apbdesLabels)}
+        provisionalNote="Titik 2025* adalah angka APBDesa Anggaran (belum realisasi final seperti 2022–2024)."
         series={[
           { name: "Total Pendapatan (Rp M)", color: "var(--brand-teal)", values: apbdesPendapatan },
           { name: "Total Belanja (Rp M)", color: "var(--accent-clay)", dashed: true, values: apbdesBelanja },

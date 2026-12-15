@@ -65,6 +65,16 @@
   flex-shrink: 0;
 }
 
+.welfare-legend-ring {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: 2px solid var(--status-warn);
+  background: var(--bg-sheet);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
 .welfare-svg-wrap {
   width: 100%;
   touch-action: pan-y;
@@ -192,6 +202,28 @@
   font-size: 10px;
   font-weight: 700;
   font-family: var(--font-mono);
+}
+
+.welfare-readout-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+  background: var(--bg-clay-soft);
+  color: var(--status-warn);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.welfare-provisional-note {
+  margin: 0;
+  padding: 0.42rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--status-warn);
+  background: var(--bg-clay-soft);
+  color: var(--ink-secondary);
+  font-size: 0.76rem;
+  line-height: 1.44;
 }
 
 .welfare-hbar-list {

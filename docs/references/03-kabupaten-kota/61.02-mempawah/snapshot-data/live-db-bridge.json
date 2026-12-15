@@ -210,13 +210,13 @@
     },
     {
       "rpjmdId": "rpjmd.25",
-      "indicatorId": "bps.miskin",
-      "indicatorName": "miskin",
-      "latestYear": 2025,
-      "latestPeriod": "2025",
-      "latestValue": 4.49,
+      "indicatorId": "bps.miskin_persen",
+      "indicatorName": "Tingkat Kemiskinan (P0)",
+      "latestYear": 2026,
+      "latestPeriod": "2026",
+      "latestValue": 4.01,
       "unit": "%",
-      "sourceLabel": "BPS WebAPI (bps.miskin) via sin live DB",
+      "sourceLabel": "BPS WebAPI (bps.miskin_persen) via sin live DB",
       "dataQualityFlags": [],
       "facets": {
         "frequency": "annual",
@@ -242,7 +242,7 @@
     }
   ],
   "pdrbLatestQuarter": {
-    "period": "2026 Triwulan I",
+    "period": "2026 Triwulan III",
     "rows": [
       {
         "refAreaCode": "6101",

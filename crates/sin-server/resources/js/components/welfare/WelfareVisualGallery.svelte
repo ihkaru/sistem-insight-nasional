@@ -102,6 +102,7 @@
       source="BPS Kab. Mempawah — WebAPI PDRB Pengeluaran Triwulanan Seri 2010 (2023 Q1–2026 Q3)"
       unit="%"
       labels={qLabels}
+      provisionalNote="PDRB tahunan 2026 penuh Kab. Mempawah belum rilis (terbit Feb–Mar 2027); grafik ini memantau laju masing-masing triwulan (y-on-y; kumulatif TW I–III 2026 c-to-c +8,02%)."
       series={[
         { name: "PDRB y-on-y", color: "var(--accent-clay)", values: report.quarterly_series.map((q) => q.pdrb_yoy_pct) },
         { name: "PK-RT y-on-y", color: "var(--brand-teal)", values: report.quarterly_series.map((q) => q.pkrt_yoy_pct) },
