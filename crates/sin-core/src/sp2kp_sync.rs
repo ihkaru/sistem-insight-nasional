@@ -266,7 +266,7 @@ fn sanitize_sp2kp_row(
     let indicator_id = format!("sp2kp.harga_harian.{slug}");
     let indicator_name = format!("Harga Harian {var_name} {pasar_nama}");
     let sumber_pub = format!(
-        "SP2KP Kemendag RI — {pasar_nama} (pasar_id={pasar_id}, api-sp2kp.kemendag.go.id/trx/harga-harian)"
+        "SP2KP Kemendag RI · {pasar_nama} (pasar_id={pasar_id}, api-sp2kp.kemendag.go.id/trx/harga-harian)"
     );
     let no_tabel = if pid.is_empty() {
         format!("SP2KP-{pasar_id}-V{vid}")
@@ -596,7 +596,7 @@ pub async fn sync_sp2kp_live(
         .upsert_source_watermark(&SourceWatermarkInput {
             source_key: format!("sp2kp:pasar:{pasar_id}"),
             source_family: "sp2kp_kemendag".into(),
-            source_name: format!("SP2KP Kemendag — {pasar_nama} (Harian)"),
+            source_name: format!("SP2KP Kemendag · {pasar_nama} (Harian)"),
             source_uri: trx_url.clone(),
             collector_entity_id: "kab-6102-disperindagnaker".into(),
             tier: GovernanceTier::Kabkot,
@@ -690,7 +690,7 @@ pub async fn watch_external_releases(
                             .upsert_source_watermark(&SourceWatermarkInput {
                                 source_key: "umk:kalbar:disnakertrans".into(),
                                 source_family: "disnakertrans_umk".into(),
-                                source_name: "Disnakertrans Prov. Kalbar — SK UMK/UMP 14 Kab/Kota".into(),
+                                source_name: "Disnakertrans Prov. Kalbar · SK UMK/UMP 14 Kab/Kota".into(),
                                 source_uri: DISNAKERTRANS_UMK_API_URL.into(),
                                 collector_entity_id: "prov-61-pemprov".into(),
                                 tier: GovernanceTier::Provinsi,
@@ -767,7 +767,7 @@ pub async fn watch_external_releases(
                                     .upsert_source_watermark(&SourceWatermarkInput {
                                         source_key: source_key.clone(),
                                         source_family: "bps_releases".into(),
-                                        source_name: format!("{label} — Sensor BRS & Publikasi Baru"),
+                                        source_name: format!("{label} · Sensor BRS & Publikasi Baru"),
                                         source_uri: safe_uri,
                                         collector_entity_id: match domain {
                                             "0000" => "nat-bps-ri".into(),

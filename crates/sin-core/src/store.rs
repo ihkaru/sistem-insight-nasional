@@ -3350,7 +3350,7 @@ impl CentralStore {
                 family: "bps_webapi_6100",
                 wm_family: "bps_webapi",
                 wm_key_sql: "source_key LIKE 'bps:6100:%'",
-                display: "BPS WebAPI v1 Prov. Kalbar (6100 — Pembanding 14 Kab/Kota)",
+                display: "BPS WebAPI v1 Prov. Kalbar (6100 · Pembanding 14 Kab/Kota)",
                 expected: bps_6100_expected,
                 all_years_policy: "Semua tahun tersedia per variabel 6100 via BPS list/model/th (chunk <=3 thn)",
                 mechanism: "bps_th_list_and_last_update",
@@ -3600,7 +3600,7 @@ impl CentralStore {
             let kb_with_ts: i64 = kb_row.try_get("with_ts")?;
             families.push(SourceCompletenessFamilyRow {
                 source_family: "ckan_kalbar_prov".into(),
-                display_name: "Portal Satu Data Prov. Kalbar (data.kalbarprov.go.id — 14 Kab/Kota)".into(),
+                display_name: "Portal Satu Data Prov. Kalbar (data.kalbarprov.go.id · 14 Kab/Kota)".into(),
                 expected_sources: kb_complete.max(1),
                 tracked_sources: kalbar_cnt,
                 complete_sources: kb_complete,

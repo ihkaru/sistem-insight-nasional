@@ -102,10 +102,10 @@ pub fn canonical_taxonomies() -> PortalTaxonomies {
             opt("done", "Sudah Selesai", ""),
         ],
         roadmap_tiers: vec![
-            opt("p0", "P0 — Kritis Sebelum 31 Des 2026", ""),
-            opt("p1", "P1 — Segera (Q1 2027)", ""),
-            opt("p2", "P2 — Terjadwal 2027", ""),
-            opt("horizon", "P3–P4 — On-Demand / Horizon", ""),
+            opt("p0", "P0 · Kritis Sebelum 31 Des 2026", ""),
+            opt("p1", "P1 · Segera (Q1 2027)", ""),
+            opt("p2", "P2 · Terjadwal 2027", ""),
+            opt("horizon", "P3–P4 · On-Demand / Horizon", ""),
         ],
         timeline_sources: vec![
             opt("calendar", "Jadwal Resmi Kalender", "kalender-tenggat"),

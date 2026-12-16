@@ -384,7 +384,7 @@ pub async fn sync_bps_national_live(
         .upsert_source_watermark(&SourceWatermarkInput {
             source_key: "bps:0000:macro".into(),
             source_family: "bps_webapi".into(),
-            source_name: "BPS RI (0000) — Makro PDB, PK-RT, Kemiskinan, TPT & Gini Nasional".into(),
+            source_name: "BPS RI (0000) · Makro PDB, PK-RT, Kemiskinan, TPT & Gini Nasional".into(),
             source_uri: safe_uri.clone(),
             collector_entity_id: "nat-bps-ri".into(),
             tier: GovernanceTier::Nasional,

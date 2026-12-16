@@ -14,7 +14,7 @@
   }
 
   let {
-    readLabel = "Mode Halaman",
+    readLabel = "Gulir Halaman",
     slideCount,
     paparanLabel,
     activeMode = "read",
@@ -67,46 +67,39 @@
   .vmt-segmented {
     display: inline-flex;
     align-items: stretch;
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--border-control);
     border-radius: var(--radius-sm, 6px);
     overflow: hidden;
     background: var(--bg-sheet);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
     flex-shrink: 0;
   }
-  .vmt-btn {
+  .vmt-segmented :global(.vmt-btn) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.4rem;
-    padding: 0.48rem 0.85rem;
-    min-height: 38px;
+    padding: 0.48rem 0.88rem;
+    min-height: 44px;
     border: 0;
     background: transparent;
     color: var(--ink-secondary);
-    font-size: 0.84rem;
+    font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
     text-decoration: none;
     white-space: nowrap;
     transition: background-color 140ms ease, color 140ms ease;
   }
-  .vmt-btn:hover:not(.is-active) {
-    background: var(--bg-subtle, rgba(0, 0, 0, 0.04));
+  .vmt-segmented :global(.vmt-btn:hover:not(.is-active)) {
+    background: var(--bg-subtle);
     color: var(--ink-primary);
   }
-  .vmt-btn:focus-visible {
+  .vmt-segmented :global(.vmt-btn:focus-visible) {
     outline: 2px solid var(--brand-teal);
     outline-offset: -2px;
   }
-  .vmt-btn.is-active {
+  .vmt-segmented :global(.vmt-btn.is-active) {
     background: var(--accent-fill);
     color: var(--on-accent-fill);
-  }
-  @media (pointer: coarse) {
-    .vmt-btn {
-      min-height: 44px;
-      padding: 0.52rem 0.9rem;
-    }
   }
 </style>

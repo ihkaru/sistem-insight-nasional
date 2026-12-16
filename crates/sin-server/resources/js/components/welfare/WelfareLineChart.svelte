@@ -1,7 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import X from "lucide-svelte/icons/x";
-  import Badge from "@/components/ui/Badge.svelte";
   import { createChartScrubber, type ChartScrubberController } from "@/lib/chart-scrubber";
   import {
     buildLinePath,
@@ -133,7 +132,7 @@
 <figure class="welfare-chart-card">
   <figcaption class="welfare-chart-head">
     <div class="welfare-chart-eyebrow">
-      <Badge tone={scope.includes("Provinsi") ? "warn" : "neutral"}>{scope}</Badge>
+      <span class="chart-scope-label" class:is-proxy={scope.includes("Kalbar") || scope.includes("Provinsi")}>{scope}</span>
     </div>
     <div class="welfare-chart-title-wrap">
       <h3 style="margin: 0; font-size: 0.98rem; line-height: 1.32">{title}</h3>

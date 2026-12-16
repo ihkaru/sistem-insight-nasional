@@ -5,12 +5,7 @@
   import Moon from "lucide-svelte/icons/moon";
   import GanttChartSquare from "lucide-svelte/icons/gantt-chart-square";
   import ListChecks from "lucide-svelte/icons/list-checks";
-  import HeartPulse from "lucide-svelte/icons/heart-pulse";
-  import Activity from "lucide-svelte/icons/activity";
-  import Compass from "lucide-svelte/icons/compass";
   import Layers from "lucide-svelte/icons/layers";
-  import Scale from "lucide-svelte/icons/scale";
-  import Home from "lucide-svelte/icons/home";
   import KeyRound from "lucide-svelte/icons/key-round";
   import ChevronDown from "lucide-svelte/icons/chevron-down";
   import ScopeRibbon from "@/components/layout/ScopeRibbon.svelte";
@@ -61,79 +56,80 @@
     </Link>
 
     <nav class="masthead-actions" aria-label="Navigasi Utama">
-      <Link href="/" class="btn btn-quiet btn-compact {activePath === '/' ? 'is-active' : ''}">
-        <Home size={15} />
-        <span>Beranda</span>
+      <Link href="/" class="nav-link {activePath === '/' ? 'is-active' : ''}">
+        Beranda
       </Link>
       <Link
         href="/kesejahteraan"
-        class="btn btn-quiet btn-compact {activePath === '/kesejahteraan' ? 'is-active' : ''}"
+        class="nav-link {activePath === '/kesejahteraan' ? 'is-active' : ''}"
       >
-        <HeartPulse size={15} />
-        <span>Kesejahteraan &amp; DTSEN</span>
+        Kesejahteraan &amp; DTSEN
       </Link>
       <Link
         href="/kualitas-pertumbuhan"
-        class="btn btn-quiet btn-compact {activePath === '/kualitas-pertumbuhan' ? 'is-active' : ''}"
+        class="nav-link {activePath === '/kualitas-pertumbuhan' ? 'is-active' : ''}"
       >
-        <Activity size={15} />
-        <span>Kualitas Pertumbuhan</span>
+        Kualitas Pertumbuhan
       </Link>
       <Link
         href="/kebijakan"
-        class="btn btn-quiet btn-compact {activePath === '/kebijakan' ? 'is-active' : ''}"
+        class="nav-link {activePath === '/kebijakan' ? 'is-active' : ''}"
       >
-        <Compass size={15} />
-        <span>Kebijakan</span>
+        Kebijakan
       </Link>
       <Link
         href="/tata-kelola"
-        class="btn btn-quiet btn-compact {activePath === '/tata-kelola' ? 'is-active' : ''}"
+        class="nav-link {activePath === '/tata-kelola' ? 'is-active' : ''}"
       >
-        <Scale size={15} />
-        <span>Tata Kelola</span>
+        Tata Kelola
       </Link>
       <details class="nav-more">
-        <summary class="btn btn-quiet btn-compact {secondaryActive ? 'is-active' : ''}">
+        <summary class="nav-link {secondaryActive ? 'is-active' : ''}" style="gap: 0.28rem">
           <span>Lainnya</span>
-          <ChevronDown size={14} />
+          <ChevronDown size={14} aria-hidden="true" />
         </summary>
         <div class="nav-more-menu" role="menu">
           <Link
             href={withRoleHref("/timeline", effectiveRole)}
             class="btn btn-quiet btn-compact {activePath === '/timeline' ? 'is-active' : ''}"
           >
-            <GanttChartSquare size={15} />
+            <GanttChartSquare size={15} aria-hidden="true" />
             <span>Timeline &amp; Jadwal</span>
           </Link>
           <Link
             href={withRoleHref("/peta-jalan", effectiveRole)}
             class="btn btn-quiet btn-compact {activePath === '/peta-jalan' ? 'is-active' : ''}"
           >
-            <ListChecks size={15} />
+            <ListChecks size={15} aria-hidden="true" />
             <span>Peta Jalan</span>
           </Link>
           <Link
             href="/api-docs"
             class="btn btn-quiet btn-compact {activePath === '/api-docs' ? 'is-active' : ''}"
           >
-            <KeyRound size={15} />
+            <KeyRound size={15} aria-hidden="true" />
             <span>API &amp; Kunci</span>
           </Link>
           <Link
             href="/arsitektur"
             class="btn btn-quiet btn-compact {activePath === '/arsitektur' ? 'is-active' : ''}"
           >
-            <Layers size={15} />
+            <Layers size={15} aria-hidden="true" />
             <span>Arsitektur</span>
           </Link>
         </div>
       </details>
-      <button type="button" class="btn btn-quiet btn-compact" onclick={onToggleTheme} aria-label="Ganti Tema">
+      <button
+        type="button"
+        class="btn btn-quiet btn-compact"
+        style="min-width: 44px; padding-inline: 0.65rem"
+        onclick={onToggleTheme}
+        aria-label="Ganti Tema"
+      >
         {#if theme === "dark"}
-          <Sun size={15} />
+          <Sun size={15} aria-hidden="true" />
         {:else}
-          <Moon size={15} />
+          <Moon size={15} aria-hidden="true" />
         {/if}
       </button>
     </nav>

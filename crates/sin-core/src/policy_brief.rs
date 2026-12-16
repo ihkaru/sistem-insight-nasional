@@ -398,7 +398,7 @@ fn build_prescriptions(f: &ExtractedFacts) -> Vec<PolicyPrescription> {
             urgency_label: "Prioritas 3 · Rem Pengaman".into(),
             title: "Pulihkan Produksi Beras Lokal & Kunci Lahan Pangan + Baku Mutu Lingkungan".into(),
             plain_problem: format!(
-                "Produksi beras lokal anjlok {}% hanya dalam 2 tahun terakhir menjadi {} ton (2026) — turun hampir separuh dari {} ton pada 2018 — sementara kualitas lingkungan (IKLH) melandai ke {} poin.",
+                "Produksi beras lokal anjlok {}% hanya dalam 2 tahun terakhir menjadi {} ton (2026) · turun hampir separuh dari {} ton pada 2018 · sementara kualitas lingkungan (IKLH) melandai ke {} poin.",
                 fmt_dec(f.beras_drop_24_pct.abs(), 1),
                 fmt_int(f.beras_26_ton),
                 fmt_int(f.beras_18_ton),
@@ -618,7 +618,7 @@ fn build_slides(f: &ExtractedFacts, policies: &[PolicyPrescription]) -> Vec<Poli
                 "Paparan ini menyaring 35 seri data & 26 grafik menjadi 5 keputusan kebijakan konkret.".into(),
             ],
             owner_line: "Audiens: Bupati, Bapperida, Kepala OPD, TPID, & Camat/Pemdes".into(),
-            source_citation: "BPS Kab. Mempawah — PDRB Pengeluaran 2011–2026 Q3 & Statistik Kesra 2026".into(),
+            source_citation: "BPS Kab. Mempawah · PDRB Pengeluaran 2011–2026 Q3 & Statistik Kesra 2026".into(),
             speaker_notes: vec![
                 "Mulai langsung dari paradoks utama tanpa berputar-putar di definisi teknis.".into(),
                 "Tegaskan bahwa angka makro (+8,24%) bukan salah, tetapi tidak cukup jika isi dompet warga tertekan pangan.".into(),
@@ -704,7 +704,7 @@ fn build_slides(f: &ExtractedFacts, policies: &[PolicyPrescription]) -> Vec<Poli
         owner_line: "Pengawal Fiskal: Bupati, Bapperida, BPKAD, & DPRD (RKPD / APBD)".into(),
         source_citation: "DJPK SIKD Kemenkeu (APBD Mempawah 2020–2026) & Kontrak Pengukuran Dampak Portal".into(),
         speaker_notes: vec![
-            "Akui sejak awal bahwa APBD sedang ketat — ini justru membuat rekomendasi kita kredibel di mata BPKAD & Bupati.".into(),
+            "Akui sejak awal bahwa APBD sedang ketat · ini justru membuat rekomendasi kita kredibel di mata BPKAD & Bupati.".into(),
             "Tunjukkan bahwa 4 dari 5 resep prioritas berbiaya rendah-sedang karena berbasis regulasi, kemitraan, dan realokasi.".into(),
         ],
         duration_min: 1,
@@ -763,7 +763,7 @@ fn build_policy_brief_from_welfare(w: &WelfareDashboardReport) -> PolicyBriefRep
             figure: format!("{}% Pangan 40% Terbawah · {} kkal", fmt_dec(f.b40_engel, 1), fmt_dec(f.b40_kalori, 0)),
             technical_basis: format!("Porsi makanan rata-rata melonjak ke {}%; kalori B40 kurang ~481 kkal dari AKG 2.100.", fmt_dec(f.engel_26, 2)),
             linked_policy_id: "POL-01".into(),
-            source_citation: "BPS Mempawah — Statistik Kesra 2026 Tabel 7.1–7.2 (RSE 1,67%)".into(),
+            source_citation: "BPS Mempawah · Statistik Kesra 2026 Tabel 7.1–7.2 (RSE 1,67%)".into(),
         },
         HumanSignalCard {
             id: "sig-kerja".into(),
@@ -771,7 +771,7 @@ fn build_policy_brief_from_welfare(w: &WelfareDashboardReport) -> PolicyBriefRep
             figure: format!("{}% Informal · {}% <35 jam", fmt_dec(f.informal_25, 1), fmt_dec(f.kurang_35_pct, 1)),
             technical_basis: format!("Saat PDRB tumbuh +{}% (2025), belanja harian warga hanya +{}% dan porsi formal turun ke {}%.", fmt_dec(f.pdrb_25, 2), fmt_dec(f.pkrt_25, 2), fmt_dec(f.formal_25, 2)),
             linked_policy_id: "POL-02".into(),
-            source_citation: "BPS Mempawah & Kalbar — PDRB 2025 & Sakernas Ags 2025 Tabel 3.18.1".into(),
+            source_citation: "BPS Mempawah & Kalbar · PDRB 2025 & Sakernas Ags 2025 Tabel 3.18.1".into(),
         },
         HumanSignalCard {
             id: "sig-beras".into(),
@@ -839,7 +839,7 @@ fn build_policy_brief_from_welfare(w: &WelfareDashboardReport) -> PolicyBriefRep
         decision_roles,
         headline_signals,
         prescriptions,
-        fiscal_reality_note: "Realitas Anggaran APBD 2026 & Payung Baru Dana Desa TA 2027: Pagu Belanja Modal APBD kabupaten menyempit tajam (23,05% -> 5,12%) dan transfer pusat tertekan. Hadirnya Permendesa PDT No. 11 Tahun 2026 (ditetapkan 13 Nov 2026, mencabut Permendesa PDTT 7/2023) memberi tuas hukum baru bagi 60 desa untuk menanggung iuran JKK/JKM pekerja informal Desil 1–4 DTSEN, tower/jaringan internet desa, insentif operator SID, lumbung pangan, serta sanitasi & rumah layak huni Rp10–15 jt melalui penajaman APBDesa Rp146,76 M — sehingga intervensi tidak membebani APBD kabupaten.".into(),
+        fiscal_reality_note: "Realitas Anggaran APBD 2026 & Payung Baru Dana Desa TA 2027: Pagu Belanja Modal APBD kabupaten menyempit tajam (23,05% -> 5,12%) dan transfer pusat tertekan. Hadirnya Permendesa PDT No. 11 Tahun 2026 (ditetapkan 13 Nov 2026, mencabut Permendesa PDTT 7/2023) memberi tuas hukum baru bagi 60 desa untuk menanggung iuran JKK/JKM pekerja informal Desil 1–4 DTSEN, tower/jaringan internet desa, insentif operator SID, lumbung pangan, serta sanitasi & rumah layak huni Rp10–15 jt melalui penajaman APBDesa Rp146,76 M · sehingga intervensi tidak membebani APBD kabupaten.".into(),
         plain_glossary,
         slides,
     }

@@ -52,7 +52,7 @@
         kind: "section",
         kicker: "Jawaban Rapat #2 · Tata Kelola Inpres No. 4/2025",
         title: faqDtsen.question,
-        speakerNote: "Tegaskan bahwa input SIKS-NG & ground check PKH tidak hilang — wajib melewati validasi Dukcapil-Kemensos dan pemeringkatan ulang Desil per triwulan oleh BPS.",
+        speakerNote: "Tegaskan bahwa input SIKS-NG & ground check PKH tidak hilang · wajib melewati validasi Dukcapil-Kemensos dan pemeringkatan ulang Desil per triwulan oleh BPS.",
       },
       {
         id: "faq-susenas",
@@ -66,7 +66,7 @@
         kind: "section",
         kicker: "Ringkasan 6 Meteran Kesejahteraan",
         title: "Potret 5+1 Indikator Langsung di Dompet Warga Mempawah",
-        speakerNote: "Pindai 6 meteran utama sekaligus tanpa perlu menggulir — soroti kotak bergaris merah/terakota yang butuh intervensi segera.",
+        speakerNote: "Pindai 6 meteran utama sekaligus tanpa perlu menggulir · soroti kotak bergaris merah/terakota yang butuh intervensi segera.",
       },
     ];
     if (report.macro_targets_2030) {
@@ -182,7 +182,7 @@
             <div style="display:flex; justify-content:space-between; gap:0.35rem; align-items:center">
               <span class="deck-card-lbl">{m.code} · {m.title}</span>
             </div>
-            <strong class="deck-card-val">{m.metrics[0]?.value ?? "—"}</strong>
+            <strong class="deck-card-val">{m.metrics[0]?.value ?? "-"}</strong>
             <p class="deck-card-sub"><strong>{m.metrics[0]?.label}:</strong> {m.status_label}</p>
             <p class="deck-card-sub deck-card-extra">{m.takeaway}</p>
           </article>
@@ -250,7 +250,7 @@
         </article>
       </div>
       <footer class="data-source-footer" style="margin-top:0.65rem">
-        <strong>Sumber:</strong> Kemenko PM — Dashboard DTSEN Desil 1 (Versi {d.versi_data}, cut-off {d.updated_date})
+        <strong>Sumber:</strong> Kemenko PM · Dashboard DTSEN Desil 1 (Versi {d.versi_data}, cut-off {d.updated_date})
       </footer>
 
     {:else if slide.id === "external" && report.external_pressure_live}

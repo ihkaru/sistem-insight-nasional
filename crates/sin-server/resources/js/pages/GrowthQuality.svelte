@@ -1,17 +1,11 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { Link } from "@inertiajs/svelte";
-  import Activity from "lucide-svelte/icons/activity";
-  import ArrowRight from "lucide-svelte/icons/arrow-right";
   import Building2 from "lucide-svelte/icons/building-2";
   import Compass from "lucide-svelte/icons/compass";
   import Globe2 from "lucide-svelte/icons/globe-2";
   import HeartPulse from "lucide-svelte/icons/heart-pulse";
-  import Presentation from "lucide-svelte/icons/presentation";
-  import ShieldAlert from "lucide-svelte/icons/shield-alert";
-  import Target from "lucide-svelte/icons/target";
   import AppShell from "@/components/layout/AppShell.svelte";
-  import Badge from "@/components/ui/Badge.svelte";
   import ViewModeToggle from "@/components/ui/ViewModeToggle.svelte";
   import GrowthKpiGrid from "@/components/growth/GrowthKpiGrid.svelte";
   import GrowthQualityCharts from "@/components/growth/GrowthQualityCharts.svelte";
@@ -138,15 +132,14 @@
             activeMode="read"
             onEnterPaparan={() => enterPresentation()}
           />
-          <div class="calm-meta-bar" style="margin-top: 0">
-            <Badge tone="ok"><Activity size={12} /> <span>Nasional → Kabupaten</span></Badge>
-            <Badge tone={report.data_source_mode === "postgresql_live" ? "ok" : "neutral"}>
-              <span>
-                {report.data_source_mode === "postgresql_live"
-                  ? `PostgreSQL Live (${report.pg_rows_hydrated ?? 0} seri)`
-                  : "Data BPS RI · Kemenkeu · DJPK"}
-              </span>
-            </Badge>
+          <div class="editorial-meta-line">
+            <span>Nasional &amp; Kabupaten</span>
+            <span aria-hidden="true">·</span>
+            <span>
+              {report.data_source_mode === "postgresql_live"
+                ? `PostgreSQL Live (${report.pg_rows_hydrated ?? 0} seri)`
+                : "Data BPS RI, Kemenkeu, & DJPK"}
+            </span>
           </div>
         </div>
       </div>
@@ -174,27 +167,22 @@
     </section>
 
     <nav class="quick-jump-bar" aria-label="Lompat cepat kualitas pertumbuhan">
-      <a href="#gq-ringkasan" class="quick-jump-link"><span>Ringkasan</span></a>
-      <a href="#gq-grafik" class="quick-jump-link"><span>Grafik Utama</span></a>
+      <a href="#gq-ringkasan" class="quick-jump-link">Ringkasan</a>
+      <a href="#gq-grafik" class="quick-jump-link">Grafik Utama</a>
       {#if activeScope === "mempawah" && report.macro_targets_2030}
-        <a href="#gq-target-2030" class="quick-jump-link"><Target size={13} /><span>Target 2030</span></a>
+        <a href="#gq-target-2030" class="quick-jump-link">Target 2030</a>
       {/if}
       {#if report.external_signals}
-        <a href="#gq-eksternal" class="quick-jump-link"><span>Kurs &amp; Komoditas</span></a>
+        <a href="#gq-eksternal" class="quick-jump-link">Kurs &amp; Komoditas</a>
       {/if}
-      <a href="#gq-fiskal" class="quick-jump-link"><span>4 Titik Bocor</span></a>
-      <button type="button" class="quick-jump-link is-primary" onclick={() => enterPresentation()}>
-        <Presentation size={13} /><span>Paparan ({slideCount})</span>
-      </button>
+      <a href="#gq-fiskal" class="quick-jump-link">4 Titik Bocor</a>
     </nav>
 
     <section id="gq-ringkasan" class="welfare-verdict scroll-anchor" aria-label="Ringkasan Kualitas Pertumbuhan Wilayah">
-        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem; flex-wrap: wrap">
-          <Badge tone="warn">
-            <ShieldAlert size={12} />
-            <span>{active.verdict_badge}</span>
-          </Badge>
-          <span style="font-size: 0.82rem; color: var(--ink-muted)">{active.scope_name}</span>
+        <div class="editorial-meta-line" style="margin-bottom: 0.28rem">
+          <span style="color: var(--accent-clay); font-weight: 700">{active.verdict_badge}</span>
+          <span aria-hidden="true">·</span>
+          <span>{active.scope_name}</span>
         </div>
         <h2 style="margin: 0 0 0.35rem; font-size: 1.22rem">{active.verdict_title}</h2>
         <p style="margin: 0 0 0.55rem; color: var(--ink-secondary)">{active.verdict_summary}</p>
@@ -242,9 +230,8 @@
         </ol>
         <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.75rem">
           <Link href="/kebijakan" class="btn btn-primary btn-compact">
-            <Compass size={14} />
+            <Compass size={14} aria-hidden="true" />
             <span>Buka 5 Resep Kebijakan 90 Hari</span>
-            <ArrowRight size={14} />
           </Link>
           <Link href="/kesejahteraan" class="btn btn-quiet btn-compact">
             <HeartPulse size={14} />
@@ -262,9 +249,8 @@
             </p>
           </div>
           <button type="button" class="btn btn-primary btn-compact" onclick={() => (scope = "mempawah")}>
-            <Building2 size={14} />
+            <Building2 size={14} aria-hidden="true" />
             <span>Buka Versi Kab. Mempawah</span>
-            <ArrowRight size={14} />
           </button>
         </div>
       </section>

@@ -3,7 +3,6 @@
   import Coins from "lucide-svelte/icons/coins";
   import Globe2 from "lucide-svelte/icons/globe-2";
   import Package from "lucide-svelte/icons/package";
-  import Badge from "@/components/ui/Badge.svelte";
   import ExternalSignalsCharts from "@/components/growth/ExternalSignalsCharts.svelte";
   import type { ExternalSignalsLive } from "@/lib/growth-quality-types";
 
@@ -38,7 +37,7 @@
         <article class="card ext-card">
           <div class="ext-top">
             <span class="ext-lbl">{c.label}</span>
-            <Badge tone={c.tone === "alert" || c.tone === "warn" ? "warn" : "neutral"}>{c.period}</Badge>
+            <span class="mono" style="font-size: 0.72rem; color: {c.tone === 'alert' || c.tone === 'warn' ? 'var(--accent-clay)' : 'var(--ink-muted)'}; font-weight: 600">{c.period}</span>
           </div>
           <strong class="ext-val">{c.value}</strong>
           <p class="ext-rel">{c.relevance}</p>
@@ -55,7 +54,7 @@
         <article class="card ext-card">
           <div class="ext-top">
             <span class="ext-lbl">{c.label}</span>
-            <Badge tone={c.tone === "alert" ? "warn" : "neutral"}>{c.period}</Badge>
+            <span class="mono" style="font-size: 0.72rem; color: {c.tone === 'alert' ? 'var(--accent-clay)' : 'var(--ink-muted)'}; font-weight: 600">{c.period}</span>
           </div>
           <strong class="ext-val">{c.value}</strong>
           <p class="ext-rel">{c.relevance}</p>
@@ -72,7 +71,7 @@
         <article class="card ext-card">
           <div class="ext-top">
             <span class="ext-lbl">{c.label}</span>
-            <Badge tone={c.tone === "alert" || c.tone === "warn" ? "warn" : "neutral"}>{c.period}</Badge>
+            <span class="mono" style="font-size: 0.72rem; color: {c.tone === 'alert' || c.tone === 'warn' ? 'var(--accent-clay)' : 'var(--ink-muted)'}; font-weight: 600">{c.period}</span>
           </div>
           <strong class="ext-val">{c.value}</strong>
           <p class="ext-rel">{c.relevance}</p>
@@ -113,7 +112,7 @@
         {/each}
       </div>
       <span class="ext-src" style="margin-top: 0.65rem; display: block">
-        Sumber: World Bank Open Data WDI (GC.TAX.TOTL.GD.ZS &amp; NY.GDP.MKTP.KD.ZG) &amp; Kemenkeu RI LKPP (Indonesia) — PostgreSQL Live
+        Sumber: World Bank Open Data WDI (GC.TAX.TOTL.GD.ZS &amp; NY.GDP.MKTP.KD.ZG) &amp; Kemenkeu RI LKPP (Indonesia) · PostgreSQL Live
       </span>
     </div>
   {/if}
@@ -150,7 +149,7 @@
   .ext-peer-meta { display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; font-size: 0.84rem; margin-bottom: 0.2rem; }
   .ext-peer-row.is-idn strong { color: var(--accent-clay); }
   .ext-peer-num { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-secondary); }
-  .ext-bar-track { height: 8px; background: var(--bg-subtle); border-radius: 999px; overflow: hidden; }
-  .ext-bar-fill { height: 100%; background: var(--brand-teal); border-radius: 999px; }
+  .ext-bar-track { height: 8px; background: var(--bg-subtle); border-radius: 3px; overflow: hidden; }
+  .ext-bar-fill { height: 100%; background: var(--brand-teal); border-radius: 3px; }
   .ext-bar-fill.is-idn { background: var(--accent-clay); }
 </style>

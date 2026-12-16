@@ -2452,7 +2452,7 @@ fn parse_pdf_bytes(
         let preview: String = extracted.chars().take(2000).collect();
         observations.push(ObservationInput {
             indicator_id: format!("{}.pdf_page", req.indicator_prefix),
-            indicator_name: format!("{} — Halaman {pnum}", req.activity_name),
+            indicator_name: format!("{} · Halaman {pnum}", req.activity_name),
             ref_area_code: req.ref_area_code.clone(),
             ref_area_tier: req.tier,
             time_period: year_now.clone(),
@@ -2552,7 +2552,7 @@ fn parse_text_doc_bytes(
             chunk_idx += 1;
             observations.push(ObservationInput {
                 indicator_id: format!("{}.doc_chunk", req.indicator_prefix),
-                indicator_name: format!("{} — Bagian {chunk_idx}", req.activity_name),
+                indicator_name: format!("{} · Bagian {chunk_idx}", req.activity_name),
                 ref_area_code: req.ref_area_code.clone(),
                 ref_area_tier: req.tier,
                 time_period: year_now.clone(),
@@ -2579,7 +2579,7 @@ fn parse_text_doc_bytes(
         chunk_idx += 1;
         observations.push(ObservationInput {
             indicator_id: format!("{}.doc_chunk", req.indicator_prefix),
-            indicator_name: format!("{} — Bagian {chunk_idx}", req.activity_name),
+            indicator_name: format!("{} · Bagian {chunk_idx}", req.activity_name),
             ref_area_code: req.ref_area_code.clone(),
             ref_area_tier: req.tier,
             time_period: year_now,
@@ -2895,7 +2895,7 @@ pub fn parse_djpk_spreadsheetml(
 
         observations.push(ObservationInput {
             indicator_id: format!("{}.{}", indicator_prefix, slug_simple(account)),
-            indicator_name: format!("{indicator_name} — {account}"),
+            indicator_name: format!("{indicator_name} · {account}"),
             ref_area_code: ref_area_code.to_string(),
             ref_area_tier: tier,
             time_period: year.clone(),
@@ -3386,7 +3386,7 @@ pub fn is_year_column(h: &str) -> Option<String> {
 
 /// Match column headers carrying kabupaten/kota or provinsi names (handles spaces/slashes like
 /// `"Kabupaten / Kota"`, `"KABUPATEN/KOTA"`, `"nama_kabupaten_kota"`, `"wilayah"`).
-/// Always resolved via strict `resolve_exact_unambiguous_geo_label` — never confuses Kemendagri
+/// Always resolved via strict `resolve_exact_unambiguous_geo_label` · never confuses Kemendagri
 /// `61.02` (Mempawah) with BPS `6102` (Bengkayang).
 pub fn is_kabkot_name_column(col_name: &str) -> bool {
     let compact: String = col_name

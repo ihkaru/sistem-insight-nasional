@@ -61,7 +61,7 @@
         title="1. Pertumbuhan PDB vs Belanja Warga (PK-RT) Indonesia (2020–2026 Q3)"
         subtitle="PDB tahunan 2025 (+5,11%) & berjalan 2026 Q3 (+5,47% YoY), namun PK-RT tertinggal tipis (+4,98% / +5,04%) dengan porsi menyusut ke 51,97%."
         scope="Indonesia · Nasional"
-        source="BPS RI — Pertumbuhan Ekonomi Indonesia Menurut Pengeluaran (2020–2026 Triwulan III)"
+        source="BPS RI · Pertumbuhan Ekonomi Indonesia Menurut Pengeluaran (2020–2026 Triwulan III)"
         decimals={2}
         unit="%"
         labels={idGdpLabels}
@@ -77,7 +77,7 @@
         title="2. Ruang Fiskal Nasional: Tax Ratio vs Defisit APBN (% PDB)"
         subtitle="Aturan main UU 17/2003 mengunci defisit di bawah 3% PDB (sejak 2022), sementara tax ratio stagnan di ~10,0%–10,4% PDB."
         scope="Indonesia · APBN"
-        source="Kemenkeu RI — LKPP & Nota Keuangan APBN (2020–2025)"
+        source="Kemenkeu RI · LKPP & Nota Keuangan APBN (2020–2025)"
         decimals={2}
         unit="%"
         referenceLines={[{ value: 3, label: "Batas Defisit UU 3%", color: "var(--accent-clay)" }]}
@@ -92,7 +92,7 @@
         title="3. Titik Bocor APBN: Belanja Perpajakan & Beban Bunga Utang (Rp Triliun)"
         subtitle="Belanja perpajakan (insentif/tax holiday/PPN) melonjak 2× ke Rp572,9 T (2026*), sementara bunga utang menyentuh Rp599,4 T."
         scope="Indonesia · BKF & DJPPR"
-        source="Kemenkeu RI — Laporan Belanja Perpajakan BKF (2021–2026*) & Nota Keuangan RAPBN 2026"
+        source="Kemenkeu RI · Laporan Belanja Perpajakan BKF (2021–2026*) & Nota Keuangan RAPBN 2026"
         decimals={1}
         unit=" T"
         labels={idLeakLabels}
@@ -108,7 +108,7 @@
         title="4. Saluran Pasar Nasional: Pekerja Informal vs Kemiskinan P0 (2020–2026)"
         subtitle="Kemiskinan P0 turun konsisten ke 8,07% (Mar 2026), tetapi 57,93% pekerja Indonesia masih berada di sektor informal (Ags 2026)."
         scope="Indonesia · Sakernas & Susenas"
-        source="BPS RI — Sakernas Agustus (2020–2026) & Susenas Maret Kemiskinan (2020–2026)"
+        source="BPS RI · Sakernas Agustus (2020–2026) & Susenas Maret Kemiskinan (2020–2026)"
         decimals={2}
         unit="%"
         labels={idLaborLabels}
@@ -122,7 +122,7 @@
         title={`1. Ekonomi Mempawah vs Belanja Warga (${mpGdpSpan}, ${mpGdpLabels.length} Titik)`}
         subtitle="Seri panjang 16 tahun: PDRB tahunan 2024–2025 (+6,62% → +8,24%) & berjalan TW III 2026 (+7,67% YoY), tetapi belanja warga (PK-RT) tertahan di 4,65%–5,49% (porsi turun dari 62,2% ke 52,74%)."
         scope={`Kab. Mempawah · ${mpGdpSpan}`}
-        source="BPS Kab. Mempawah — PDRB Pengeluaran ADHK 2010 Tahunan & Triwulanan (2011–2026 Q3, PostgreSQL Live)"
+        source="BPS Kab. Mempawah · PDRB Pengeluaran ADHK 2010 Tahunan & Triwulanan (2011–2026 Q3, PostgreSQL Live)"
         decimals={2}
         unit="%"
         labels={mpGdpLabels}
@@ -138,7 +138,7 @@
         title={`2. Bukti Titik Bocor HKPD: Ketergantungan TKDD Pusat vs Kemandirian PAD (${mpApbdSpan})`}
         subtitle="PPh Badan & PPN masuk 100% APBN (UU 1/2022 HKPD); saat PDRB rekor 2025, TKDD tetap 77,04% dan PAD hanya 16,66% (2026* realisasi berjalan DJPK)."
         scope={`APBD Mempawah · ${mpApbdSpan}`}
-        source="DJPK Kemenkeu SIKD — Realisasi APBD Kab. Mempawah (kode 14/05, 2020–2026* PostgreSQL Live)"
+        source="DJPK Kemenkeu SIKD · Realisasi APBD Kab. Mempawah (kode 14/05, 2020–2026* PostgreSQL Live)"
         decimals={2}
         unit="%"
         labels={mpApbdLabels}
@@ -154,7 +154,7 @@
         title={`3. Titik Bocor Belanja Daerah: Belanja Pegawai vs Belanja Modal Produktif (${mpApbdSpan})`}
         subtitle="Belanja Pegawai naik ke 46,82% (2025) & 55,52% (2026* berjalan), sedangkan Belanja Modal anjlok dari 23,05% (2024) ke 7,91% (2025) & 2,62% (2026*)."
         scope={`Belanja APBD · ${mpApbdSpan}`}
-        source="DJPK Kemenkeu SIKD — Realisasi Belanja APBD Kab. Mempawah (2020–2026* PostgreSQL Live)"
+        source="DJPK Kemenkeu SIKD · Realisasi Belanja APBD Kab. Mempawah (2020–2026* PostgreSQL Live)"
         decimals={2}
         unit="%"
         labels={mpApbdLabels}
@@ -170,7 +170,7 @@
         title={`4. Saluran Pasar Mempawah: Pekerja Informal vs Kemiskinan P0 (${mpLaborSpan})`}
         subtitle="Seri 12 tahun: Kemiskinan P0 turun dari 5,94% (2017) ke 4,01% (2026), tetapi pekerja informal kembali naik ke 57,39% (Ags 2025; 2016 tdk rilis Sakernas)."
         scope={`Kab. Mempawah · ${mpLaborSpan}`}
-        source="BPS Kab. Mempawah & Prov. Kalbar — Sakernas (2015–2025) & Susenas (2015–2026, PostgreSQL Live)"
+        source="BPS Kab. Mempawah & Prov. Kalbar · Sakernas (2015–2025) & Susenas (2015–2026, PostgreSQL Live)"
         decimals={2}
         unit="%"
         labels={mpLaborLabels}

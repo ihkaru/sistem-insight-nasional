@@ -728,7 +728,7 @@ pub fn query_calendar(repo_root: &Path, query: &CalendarQuery) -> SinResult<Cale
     let mut next_actions = Vec::new();
     if let Some(first) = matched.first() {
         next_actions.push(format!(
-            "Jadwal terdekat ({}): {} — {}",
+            "Jadwal terdekat ({}): {} · {}",
             first.schedule_label, first.id, first.title
         ));
     }

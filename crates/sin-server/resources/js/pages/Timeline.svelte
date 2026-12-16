@@ -175,7 +175,7 @@
       <details class="team-drawer tl-unscheduled">
         <summary>
           <span><strong>Menunggu Penetapan Tanggal / Terkunci Gerbang A1–A3</strong> ({unscheduled.length} item)</span>
-          <Badge tone="neutral">Tanpa tanggal pasti — jujur tanpa proyeksi fiktif</Badge>
+          <Badge tone="neutral">Tanpa tanggal pasti · jujur tanpa proyeksi fiktif</Badge>
         </summary>
         <div class="team-drawer-body">
           <div class="mini-cal-grid">

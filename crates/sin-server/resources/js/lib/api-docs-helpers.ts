@@ -133,7 +133,7 @@ export function buildCodeSnippet(
     const hdr = authHeader ? `,\n  headers: { "X-API-Key": "${key}" }` : "";
     return `const res = await fetch("${url}", {\n  method: "${ep.method}"${hdr}\n});\nconst data = res.headers.get("content-type")?.includes("csv") ? await res.text() : await res.json();\nconsole.log(data);`;
   }
-  // R (httr2) — populer di kalangan statistisi BPS & akademisi
+  // R (httr2) · populer di kalangan statistisi BPS & akademisi
   const hdr = authHeader ? ` |>\n  req_headers("X-API-Key" = "${key}")` : "";
   return `library(httr2)\n\nresp <- request("${url}") |>\n  req_method("${ep.method}")${hdr} |>\n  req_perform()\nresp_body_json(resp)`;
 }

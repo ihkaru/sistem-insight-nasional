@@ -1,7 +1,5 @@
 <script lang="ts">
-  import HelpCircle from "lucide-svelte/icons/help-circle";
   import Presentation from "lucide-svelte/icons/presentation";
-  import Badge from "@/components/ui/Badge.svelte";
   import { buildExecutiveFaqItems } from "@/lib/executive-faq";
   import type { WelfareDashboardReport } from "@/lib/welfare-types";
 
@@ -39,10 +37,9 @@
         <summary class="efaq-summary">
           <div class="efaq-summary-main">
             <div class="efaq-meta-row">
-              <Badge tone={idx < 2 ? "warn" : "neutral"}>
-                <HelpCircle size={12} />
-                <span>{item.badge}</span>
-              </Badge>
+              <span class="mono" style="font-size: 0.73rem; font-weight: 700; color: {idx < 2 ? 'var(--accent-clay)' : 'var(--brand-teal)'}">
+                0{idx + 1} · {item.badge}
+              </span>
             </div>
             <strong class="efaq-q">{item.question}</strong>
             <p class="efaq-lead">{item.headline_answer}</p>
@@ -89,7 +86,7 @@
   .efaq-lead { margin: 0; font-size: 0.87rem; line-height: 1.48; color: var(--ink-secondary); }
   .efaq-chevron {
     flex-shrink: 0; font-size: 0.74rem; font-family: var(--font-mono); font-weight: 700;
-    color: var(--brand-teal); padding: 0.2rem 0.5rem; border-radius: 999px;
+    color: var(--brand-teal); padding: 0.24rem 0.56rem; border-radius: var(--radius-sm);
     border: 1px solid var(--border-rule); background: var(--bg-subtle);
   }
   .efaq-body {
@@ -102,8 +99,8 @@
     font-size: 0.86rem; line-height: 1.5; color: var(--ink-primary);
   }
   .efaq-action {
-    margin: 0.6rem 0 0; padding: 0.45rem 0.65rem; border-radius: var(--radius-sm);
-    border-left: 3px solid var(--brand-teal); background: var(--bg-sheet);
+    margin: 0.65rem 0 0; padding-top: 0.55rem;
+    border-top: 1px solid var(--border-rule);
     font-size: 0.83rem; line-height: 1.45; color: var(--ink-primary);
   }
 </style>

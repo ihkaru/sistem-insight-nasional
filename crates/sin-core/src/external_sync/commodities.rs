@@ -333,7 +333,7 @@ pub async fn sync_commodities_live(
         }),
         watermark_key: "external:commodities:wb_pink_sheet",
         watermark_family: "wb_pink_sheet",
-        watermark_name: "World Bank Pink Sheet — CPO, Aluminium, Brent, Karet, Beras, Urea, Batu Bara, Nikel, Emas",
+        watermark_name: "World Bank Pink Sheet · CPO, Aluminium, Brent, Karet, Beras, Urea, Batu Bara, Nikel, Emas",
         check_method: "xlsx_sha256_monthly",
         lifecycle_class: "live_periodic",
         max_stale_days: 40,

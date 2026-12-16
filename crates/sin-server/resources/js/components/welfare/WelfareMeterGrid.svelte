@@ -1,7 +1,5 @@
 <script lang="ts">
   import AlertTriangle from "lucide-svelte/icons/alert-triangle";
-  import CheckCircle2 from "lucide-svelte/icons/check-circle-2";
-  import Clock3 from "lucide-svelte/icons/clock-3";
   import Badge from "@/components/ui/Badge.svelte";
   import type { WelfareMeterCard } from "@/lib/welfare-types";
 
@@ -10,12 +8,6 @@
   }
 
   let { meters }: Props = $props();
-
-  function toneFor(status: string): "warn" | "ok" | "neutral" {
-    if (status === "alert") return "warn";
-    if (status === "ok") return "ok";
-    return "neutral";
-  }
 </script>
 
 <section class="welfare-meter-grid" aria-label="Enam Meteran Dashboard 5+1">
@@ -24,16 +16,16 @@
       <div class="welfare-meter-head">
         <div class="welfare-meter-eyebrow">
           <div class="welfare-meter-code">{meter.code}</div>
-          <Badge tone={toneFor(meter.status)}>
-            {#if meter.status === "alert"}
-              <AlertTriangle size={12} />
-            {:else if meter.status === "ok"}
-              <CheckCircle2 size={12} />
-            {:else}
-              <Clock3 size={12} />
-            {/if}
-            <span>{meter.status_label}</span>
-          </Badge>
+          {#if meter.status === "alert"}
+            <Badge tone="warn">
+              <AlertTriangle size={12} aria-hidden="true" />
+              <span>{meter.status_label}</span>
+            </Badge>
+          {:else}
+            <span class="mono" style="font-size: 0.74rem; font-weight: 600; color: {meter.status === 'ok' ? 'var(--status-ok)' : 'var(--ink-muted)'}">
+              {meter.status_label}
+            </span>
+          {/if}
         </div>
         <div style="min-width: 0">
           <h2 style="margin: 0.1rem 0 0.25rem; font-size: 1.08rem; line-height: 1.3">{meter.title}</h2>
@@ -53,10 +45,10 @@
               <span class="welfare-metric-val">{metric.value}</span>
             </div>
             <div class="welfare-metric-meta">
-              <Badge tone={metric.scope_badge.includes("Provinsi") ? "warn" : "neutral"}>
+              <span style={metric.scope_badge.includes("Provinsi") ? "color: var(--status-warn); font-weight: 600" : "font-weight: 600"}>
                 {metric.scope_badge}
-              </Badge>
-              <span>Periode: {metric.period}</span>
+              </span>
+              <span>· Periode: {metric.period}</span>
               <span>· {metric.source_label}</span>
             </div>
             <p style="margin: 0.3rem 0 0; font-size: 0.78rem; color: var(--ink-secondary)">

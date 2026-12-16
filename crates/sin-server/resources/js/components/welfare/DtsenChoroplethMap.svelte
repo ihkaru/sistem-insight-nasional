@@ -75,7 +75,7 @@
       >
         <option value="">Langsung ke Desa/Kelurahan...</option>
         {#each sortedVillageOpts as v (v.bps_code)}
-          <option value={v.bps_code}>{v.kecamatan} — {v.desa} ({fmtInt(v.keluarga)} KK)</option>
+          <option value={v.bps_code}>{v.kecamatan} · {v.desa} ({fmtInt(v.keluarga)} KK)</option>
         {/each}
       </select>
       {#if selectedDesaCode}
@@ -187,14 +187,14 @@
       <p class="dm-method-note">
         <Info size={14} style="flex-shrink: 0; margin-top: 2px" />
         <span>
-          <strong>Batas Metodologi:</strong> Warna desa adalah agregat resmi Desil 1 tingkat <em>Desa/Kelurahan</em> (DTSEN). Garis putus biru di dalam desa menampilkan batas RT/SLS &amp; jumlah KK/usaha Wilkerstat BPS 2026 sebagai panduan lokasi permukiman lapangan — angka Desil 1 tidak dibagi rata ke tingkat RT.
+          <strong>Batas Metodologi:</strong> Warna desa adalah agregat resmi Desil 1 tingkat <em>Desa/Kelurahan</em> (DTSEN). Garis putus biru di dalam desa menampilkan batas RT/SLS &amp; jumlah KK/usaha Wilkerstat BPS 2026 sebagai panduan lokasi permukiman lapangan · angka Desil 1 tidak dibagi rata ke tingkat RT.
         </span>
       </p>
     </div>
   {/if}
 
   <p class="dm-source">
-    Sumber: Kemenko Pemberdayaan Masyarakat — Dashboard DTSEN Desil 1 (Versi {dtsen.versi_data}, {dtsen.updated_date}) &amp; BPS Kab. Mempawah — Peta Wilkerstat 2026_1 (67 Desa, 9 Kec, 1.333 SLS) · Basemap OpenFreeMap (BSD)
+    Sumber: Kemenko Pemberdayaan Masyarakat · Dashboard DTSEN Desil 1 (Versi {dtsen.versi_data}, {dtsen.updated_date}) &amp; BPS Kab. Mempawah · Peta Wilkerstat 2026_1 (67 Desa, 9 Kec, 1.333 SLS) · Basemap OpenFreeMap (BSD)
   </p>
 </article>
 

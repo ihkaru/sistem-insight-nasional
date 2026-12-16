@@ -7,9 +7,10 @@
   --bg-clay-soft: #FBECE6;
   --border-rule: #E2DACB;
   --border-strong: #C9BFA9;
+  --border-control: #8A8170;
   --ink-primary: #171A1C;
   --ink-secondary: #4E565E;
-  --ink-muted: #666F77;
+  --ink-muted: #576068;
   --brand-teal: #0E4D58;
   --brand-teal-hover: #093942;
   --brand-fill: #0E4D58;
@@ -47,6 +48,7 @@
   --bg-clay-soft: #351E17;
   --border-rule: #2C343B;
   --border-strong: #434E58;
+  --border-control: #6C7884;
   --ink-primary: #F2EDE3;
   --ink-secondary: #B4BDC5;
   --ink-muted: #8E98A2;

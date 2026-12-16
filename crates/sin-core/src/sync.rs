@@ -3217,7 +3217,7 @@ pub async fn check_sources_last_update(
         })
     };
 
-    // 2. Core Documents Manifest (22 regulatory PDFs/OCR/EPSS/transcripts — manifest SHA-256)
+    // 2. Core Documents Manifest (22 regulatory PDFs/OCR/EPSS/transcripts · manifest SHA-256)
     let f_docs = async {
         if !run_docs {
             return None;
@@ -3573,7 +3573,7 @@ pub async fn check_sources_last_update(
         }
     };
 
-    // 6 & 7. BPS WebAPI 6104 & 6100 — O(1) polite probe (1 page-1 catalog total + 2 strategic anchors per domain = 6 calls total, zero rate-limit!)
+    // 6 & 7. BPS WebAPI 6104 & 6100 · O(1) polite probe (1 page-1 catalog total + 2 strategic anchors per domain = 6 calls total, zero rate-limit!)
     let bps_client = client.clone();
     let f_bps = async move {
         let mut out: Vec<SourceCheckItem> = Vec::new();
@@ -3746,7 +3746,7 @@ pub async fn check_sources_last_update(
     }
     for ef in &error_families {
         next_actions.push(format!(
-            "Sumber `{ef}` tidak terjangkau sementara dari server (upstream error/rate-limit); data yang sudah ter-ingesti di PostgreSQL tetap aman — ulangi `sin sources check --family {ef}` nanti."
+            "Sumber `{ef}` tidak terjangkau sementara dari server (upstream error/rate-limit); data yang sudah ter-ingesti di PostgreSQL tetap aman · ulangi `sin sources check --family {ef}` nanti."
         ));
     }
     if next_actions.is_empty() {

@@ -199,7 +199,7 @@
           title="PDB vs Belanja Warga Indonesia (2020–2026 Q3*)"
           subtitle="Titik 2026 Q3 (+5,47% YoY) sementara; tahunan 2026 rilis Feb 2027."
           scope="Indonesia · Nasional"
-          source="BPS RI — Pertumbuhan Ekonomi 2020–2026 Q3"
+          source="BPS RI · Pertumbuhan Ekonomi 2020–2026 Q3"
           decimals={2} unit="%"
           labels={idGdpLabels}
           provisionalIndices={findProvisionalIndices(idGdpLabels)}
@@ -212,7 +212,7 @@
           title="Ruang Fiskal Nasional: Tax Ratio vs Defisit (% PDB)"
           subtitle="UU 17/2003 mengunci defisit <3% PDB, sementara tax ratio bertahan ~10% PDB."
           scope="Indonesia · APBN"
-          source="Kemenkeu RI — LKPP & Nota Keuangan APBN 2020–2025"
+          source="Kemenkeu RI · LKPP & Nota Keuangan APBN 2020–2025"
           decimals={2} unit="%"
           referenceLines={[{ value: 3, label: "Batas UU 3%", color: "var(--accent-clay)" }]}
           labels={idFiscLabels}

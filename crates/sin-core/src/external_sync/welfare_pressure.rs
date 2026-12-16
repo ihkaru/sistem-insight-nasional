@@ -148,7 +148,7 @@ pub async fn query_welfare_external_pressure_live(
             period: tp.clone(),
             tone: if *val >= 16_500.0 { "warn" } else { "neutral" }.into(),
             impact_on_warga: "Pelemahan Rupiah menaikkan harga pangan impor (kedelai, gandum, pakan ternak) dan biaya logistik pasar di Mempawah.".into(),
-            source: "ECB via Frankfurter API — PostgreSQL Live".into(),
+            source: "ECB via Frankfurter API · PostgreSQL Live".into(),
         });
     }
     if let Some((tp, val, _)) = latest.get("comm.rice_thai_5pct_usd_mt") {
@@ -160,7 +160,7 @@ pub async fn query_welfare_external_pressure_live(
             period: tp.clone(),
             tone: if *val >= 550.0 { "warn" } else { "neutral" }.into(),
             impact_on_warga: "Acuan harga beras regional yang menekan harga pasar lokal ketika pasokan beras daerah menyusut.".into(),
-            source: "World Bank Pink Sheet — PostgreSQL Live".into(),
+            source: "World Bank Pink Sheet · PostgreSQL Live".into(),
         });
     }
     if let Some((tp, val, _)) = latest.get("comm.urea_usd_mt") {
@@ -172,7 +172,7 @@ pub async fn query_welfare_external_pressure_live(
             period: tp.clone(),
             tone: if *val >= 380.0 { "warn" } else { "neutral" }.into(),
             impact_on_warga: "Menentukan biaya produksi petani padi dan pekebun rakyat di Mempawah serta beban subsidi pupuk.".into(),
-            source: "World Bank Pink Sheet — PostgreSQL Live".into(),
+            source: "World Bank Pink Sheet · PostgreSQL Live".into(),
         });
     }
     if let Some((tp, val, _)) = latest.get("comm.brent_crude_usd_bbl") {
@@ -184,7 +184,7 @@ pub async fn query_welfare_external_pressure_live(
             period: tp.clone(),
             tone: if *val >= 90.0 { "warn" } else { "neutral" }.into(),
             impact_on_warga: "Minyak di atas $90/barel menekan biaya solar nelayan, angkutan sayur/ikan, dan ruang subsidi energi.".into(),
-            source: "World Bank Pink Sheet — PostgreSQL Live".into(),
+            source: "World Bank Pink Sheet · PostgreSQL Live".into(),
         });
     }
     if let Some((tp, val, _)) = latest.get("mon.bi_rate_pct") {
@@ -196,7 +196,7 @@ pub async fn query_welfare_external_pressure_live(
             period: tp.clone(),
             tone: if *val >= 6.0 { "warn" } else { "neutral" }.into(),
             impact_on_warga: "Bunga tinggi menahan cicilan KPR, kredit kendaraan, dan modal kerja UMKM di luar skema KUR bersubsidi.".into(),
-            source: "Bank Indonesia via BIS SDMX — PostgreSQL Live".into(),
+            source: "Bank Indonesia via BIS SDMX · PostgreSQL Live".into(),
         });
     }
 
@@ -210,7 +210,7 @@ pub async fn query_welfare_external_pressure_live(
             period: tp.clone(),
             tone: "ok".into(),
             impact_on_warga: "Harga CPO kuat menopang harga TBS petani sawit Kalbar & Mempawah, namun perlu dijaga agar minyak goreng lokal tetap terjangkau.".into(),
-            source: "World Bank Pink Sheet — PostgreSQL Live".into(),
+            source: "World Bank Pink Sheet · PostgreSQL Live".into(),
         });
     }
     if let Some((tp, val, _)) = latest.get("comm.rubber_tsr20_usd_kg") {
@@ -222,7 +222,7 @@ pub async fn query_welfare_external_pressure_live(
             period: tp.clone(),
             tone: "neutral".into(),
             impact_on_warga: "Menentukan daya beli langsung pekebun karet rakyat di kecamatan pedalaman seperti Toho, Sadaniang, dan Anjongan.".into(),
-            source: "World Bank Pink Sheet — PostgreSQL Live".into(),
+            source: "World Bank Pink Sheet · PostgreSQL Live".into(),
         });
     }
 
@@ -243,7 +243,7 @@ pub async fn query_welfare_external_pressure_live(
             period: tp.clone(),
             tone: if val.abs() >= 1.5 { "alert" } else if val.abs() >= 0.5 { "warn" } else { "neutral" }.into(),
             impact_on_warga: "Anomali kuat meningkatkan risiko kekeringan lahan gambut, gagal panen padi, dan lonjakan harga beras serta cabai di pasar lokal.".into(),
-            source: "NOAA Climate Prediction Center (ONI) — PostgreSQL Live".into(),
+            source: "NOAA Climate Prediction Center (ONI) · PostgreSQL Live".into(),
         });
     }
     if let Some((tp, val, _)) = latest.get("climate.mempawah_rain_mm_monthly") {
@@ -255,7 +255,7 @@ pub async fn query_welfare_external_pressure_live(
             period: tp.clone(),
             tone: if *val >= 300.0 || *val <= 60.0 { "warn" } else { "neutral" }.into(),
             impact_on_warga: "Rekam hujan bulanan ERA5 untuk memantau risiko banjir rob pesisir serta jadwal tanam petani.".into(),
-            source: "Open-Meteo ERA5 Historical Archive — PostgreSQL Live".into(),
+            source: "Open-Meteo ERA5 Historical Archive · PostgreSQL Live".into(),
         });
     }
     if let Some((tp, val, _)) = latest.get("climate.mempawah_temp_max_c_monthly") {
@@ -267,7 +267,7 @@ pub async fn query_welfare_external_pressure_live(
             period: tp.clone(),
             tone: if *val >= 34.0 { "warn" } else { "neutral" }.into(),
             impact_on_warga: "Suhu puncak tinggi mengeringkan lahan pertanian tadah hujan dan mempercepat pembusukan pascapanen hortikultura.".into(),
-            source: "Open-Meteo ERA5 Historical Archive — PostgreSQL Live".into(),
+            source: "Open-Meteo ERA5 Historical Archive · PostgreSQL Live".into(),
         });
     }
 
@@ -374,7 +374,7 @@ pub async fn query_welfare_external_pressure_live(
                 enso_short.as_ref().map(|(_, p)| p.clone()).unwrap_or_else(|| "Terkini".into())
             };
             let note = format!(
-                "Live PostgreSQL ({} kecamatan BMKG): puncak hujan {} mm/hari & angin {} km/jam — acuan dini nelayan pesisir dan petani padi.",
+                "Live PostgreSQL ({} kecamatan BMKG): puncak hujan {} mm/hari & angin {} km/jam · acuan dini nelayan pesisir dan petani padi.",
                 bmkg_kecamatan_forecasts.len(),
                 fmt_id_dec(peak_rain, 1),
                 fmt_id_dec(peak_wind, 1),

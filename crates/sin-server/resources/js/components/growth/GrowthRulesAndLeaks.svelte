@@ -1,8 +1,4 @@
 <script lang="ts">
-  import AlertTriangle from "lucide-svelte/icons/alert-triangle";
-  import ArrowRightLeft from "lucide-svelte/icons/arrow-right-left";
-  import Scale from "lucide-svelte/icons/scale";
-  import ShieldCheck from "lucide-svelte/icons/shield-check";
   import Badge from "@/components/ui/Badge.svelte";
   import type {
     FiscalLeakStage,
@@ -22,7 +18,6 @@
 
 <section class="gq-section" aria-label="Dua Jalur Manfaat Ekonomi ke Warga">
   <div class="gq-head">
-    <ArrowRightLeft size={16} />
     <h2>Dua Jalur Manfaat Ekonomi ke Warga: Mengapa Kualitas Pertumbuhan Lebih Menentukan</h2>
   </div>
   <div class="gq-grid-2">
@@ -47,7 +42,6 @@
 
 <section class="gq-section" aria-label="Empat Titik Kebocoran Rantai Fiskal">
   <div class="gq-head">
-    <AlertTriangle size={16} />
     <h2>Bedah 4 Titik Kebocoran: Usaha Besar → Pajak → APBN/APBD → Rakyat Kecil</h2>
   </div>
   <div class="gq-grid-2">
@@ -75,7 +69,6 @@
 
 <section class="gq-section" aria-label="Empat Aturan Main Struktural">
   <div class="gq-head">
-    <Scale size={16} />
     <h2>4 Aturan Main Struktural yang Mengunci Pemerintah pada Target Pertumbuhan</h2>
   </div>
   <div class="gq-grid-2">
@@ -83,7 +76,7 @@
       <article class="card gq-card">
         <div class="gq-card-top">
           <h3>{rule.title}</h3>
-          <Badge tone="neutral"><ShieldCheck size={12} /> <span>{rule.code}</span></Badge>
+          <span class="mono" style="font-size: 0.75rem; color: var(--ink-muted); font-weight: 600">{rule.code}</span>
         </div>
         <p class="gq-body">{rule.mechanism}</p>
         <div class="gq-proof-box">
@@ -147,10 +140,8 @@
     color: var(--ink-muted);
   }
   .gq-proof-box {
-    background: var(--bg-subtle);
-    border-left: 3px solid var(--brand-teal);
-    padding: 0.55rem 0.75rem;
-    border-radius: 6px;
+    border-top: 1px solid var(--border-rule);
+    padding-top: 0.55rem;
   }
   .gq-proof-box p {
     margin: 0.2rem 0 0;
@@ -158,10 +149,8 @@
     line-height: 1.45;
   }
   .gq-proof-label {
-    font-size: 0.74rem;
+    font-size: 0.76rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
     color: var(--brand-teal);
   }
   .gq-source {

@@ -2,15 +2,8 @@
   import { onMount, tick } from "svelte";
   import { Link } from "@inertiajs/svelte";
   import AlertTriangle from "lucide-svelte/icons/alert-triangle";
-  import ArrowRight from "lucide-svelte/icons/arrow-right";
   import BarChart3 from "lucide-svelte/icons/bar-chart-3";
   import Compass from "lucide-svelte/icons/compass";
-  import Database from "lucide-svelte/icons/database";
-  import HeartPulse from "lucide-svelte/icons/heart-pulse";
-  import HelpCircle from "lucide-svelte/icons/help-circle";
-  import MapPin from "lucide-svelte/icons/map-pin";
-  import Presentation from "lucide-svelte/icons/presentation";
-  import Target from "lucide-svelte/icons/target";
   import AppShell from "@/components/layout/AppShell.svelte";
   import Badge from "@/components/ui/Badge.svelte";
   import ViewModeToggle from "@/components/ui/ViewModeToggle.svelte";
@@ -166,40 +159,33 @@
             activeMode="read"
             onEnterPaparan={() => enterPresentation(0)}
           />
-          <div class="calm-meta-bar" style="margin-top: 0">
-            <Badge tone="ok"><HeartPulse size={12} /> <span>{report.available_count} Data Resmi Aktif</span></Badge>
-            <Badge tone="warn"><Database size={12} /> <span>{report.gap_count} Celah Peta Jalan</span></Badge>
+          <div class="editorial-meta-line">
+            <span>{report.available_count} Data Resmi Aktif</span>
+            <span aria-hidden="true">·</span>
+            <span>{report.gap_count} Celah Peta Jalan</span>
           </div>
         </div>
       </div>
     </section>
 
     <nav class="quick-jump-bar" aria-label="Lompat cepat bagian halaman">
-      <a href="#tanya-jawab-rapat" class="quick-jump-link"><HelpCircle size={13} /><span>TPAK &amp; DTSEN</span></a>
+      <a href="#tanya-jawab-rapat" class="quick-jump-link">TPAK &amp; DTSEN</a>
       {#if report.dtsen_live}
-        <a href="#peta-dtsen" class="quick-jump-link"><MapPin size={13} /><span>Peta Desil 1 ({report.dtsen_live.villages_covered} Desa)</span></a>
+        <a href="#peta-dtsen" class="quick-jump-link">Peta Desil 1 ({report.dtsen_live.villages_covered} Desa)</a>
       {/if}
       {#if report.macro_targets_2030}
-        <a href="#target-2030" class="quick-jump-link"><Target size={13} /><span>Target 2030</span></a>
+        <a href="#target-2030" class="quick-jump-link">Target 2030</a>
       {/if}
-      <a href="#enam-meteran" class="quick-jump-link"><HeartPulse size={13} /><span>6 Meteran</span></a>
+      <a href="#enam-meteran" class="quick-jump-link">6 Meteran</a>
       <a href="#grafik-lengkap" class="quick-jump-link" onclick={() => (chartsOpen = true)}>
-        <BarChart3 size={13} /><span>26 Grafik</span>
+        26 Grafik
       </a>
-      <Link href="/kebijakan" class="quick-jump-link"><Compass size={13} /><span>5 Resep Kebijakan</span></Link>
-      <button type="button" class="quick-jump-link is-primary" onclick={() => enterPresentation(0)}>
-        <Presentation size={13} /><span>Paparan ({slideCount})</span>
-      </button>
+      <Link href="/kebijakan" class="quick-jump-link">5 Resep Kebijakan</Link>
     </nav>
 
     <section class="welfare-verdict" aria-label="Vonis Keterkaitan PDRB dan Kesejahteraan">
-      <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem; flex-wrap: wrap">
-        <Badge tone="warn">
-          <AlertTriangle size={12} />
-          <span>{report.headline_verdict.status_label}</span>
-        </Badge>
-        <h2 style="margin: 0; font-size: 1.16rem">{report.headline_verdict.title}</h2>
-      </div>
+      <div class="kicker" style="color: var(--accent-clay); margin-bottom: 0.25rem">{report.headline_verdict.status_label}</div>
+      <h2 style="margin: 0 0 0.35rem; font-size: 1.16rem">{report.headline_verdict.title}</h2>
       <p style="margin: 0; line-height: 1.52; color: var(--ink-primary)">{report.headline_verdict.summary}</p>
       <div class="welfare-verdict-rule"><strong>{report.headline_verdict.decision_rule}</strong></div>
     </section>
@@ -243,9 +229,9 @@
     <details id="grafik-lengkap" class="team-drawer scroll-anchor" bind:open={chartsOpen}>
       <summary>
         <span>
-          <strong>Eksplorasi 26 Grafik Historis Lengkap &amp; Analisis Mendalam</strong> — dibuka bila peserta rapat ingin memeriksa seri 15–18 tahun
+          <strong>Eksplorasi 26 Grafik Historis Lengkap &amp; Analisis Mendalam</strong> (seri 15–18 tahun)
         </span>
-        <Badge tone="neutral"><BarChart3 size={12} /> <span>{chartsOpen ? "Tutup" : "Buka 26 Grafik"}</span></Badge>
+        <Badge tone="neutral"><BarChart3 size={12} aria-hidden="true" /> <span>{chartsOpen ? "Tutup" : "Buka 26 Grafik"}</span></Badge>
       </summary>
       <div class="team-drawer-body">
         <div class="welfare-topic-bar" role="group" aria-label="Saring grafik menurut topik">
@@ -275,7 +261,7 @@
         </p>
       </div>
       <Link href="/kebijakan" class="btn btn-primary btn-compact" style="flex-shrink: 0">
-        <Compass size={14} /><span>Buka 5 Resep Kebijakan</span><ArrowRight size={14} />
+        <Compass size={14} aria-hidden="true" /><span>Buka 5 Resep Kebijakan</span>
       </Link>
     </section>
 

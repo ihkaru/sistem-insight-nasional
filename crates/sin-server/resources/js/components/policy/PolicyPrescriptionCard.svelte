@@ -1,6 +1,5 @@
 <script lang="ts">
   import { Link } from "@inertiajs/svelte";
-  import ArrowUpRight from "lucide-svelte/icons/arrow-up-right";
   import Building2 from "lucide-svelte/icons/building-2";
   import CheckCircle2 from "lucide-svelte/icons/check-circle-2";
   import ShieldAlert from "lucide-svelte/icons/shield-alert";
@@ -18,9 +17,13 @@
   <header class="policy-card-head">
     <div>
       <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 0.35rem">
-        <Badge tone={policy.priority_rank <= 2 ? "warn" : "neutral"}>{policy.urgency_label}</Badge>
-        <Badge tone="neutral">{policy.id}</Badge>
-        <span style="font-size: 0.78rem; color: var(--ink-muted)">{policy.fiscal_intensity}</span>
+        {#if policy.priority_rank <= 2}
+          <Badge tone="warn">{policy.urgency_label}</Badge>
+        {:else}
+          <span style="font-size: 0.76rem; font-weight: 700; color: var(--brand-teal)">{policy.urgency_label}</span>
+        {/if}
+        <span class="mono" style="font-size: 0.76rem; color: var(--ink-muted)">{policy.id}</span>
+        <span style="font-size: 0.78rem; color: var(--ink-muted)">· {policy.fiscal_intensity}</span>
       </div>
       <h2 style="margin: 0; font-size: 1.24rem; font-family: var(--font-serif)">{policy.title}</h2>
     </div>
@@ -91,7 +94,6 @@
     {#each policy.evidence_charts as ch (ch.chart_number)}
       <Link href={`/kesejahteraan?tampilan=grafik&topik=${ch.topic}`} class="policy-chip-link">
         <span>Grafik #{ch.chart_number} · {ch.label}</span>
-        <ArrowUpRight size={13} />
       </Link>
     {/each}
   </div>

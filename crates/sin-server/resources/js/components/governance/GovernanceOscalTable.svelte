@@ -63,13 +63,14 @@
     source={`NIST OSCAL Catalog (architecture/governance/epss-uu28-oscal-catalog.json), UU No. 28/2026, & ${report.official_letter}`}
   >
     {#snippet headerAction()}
-      <label style="display: flex; align-items: center; gap: 0.4rem; min-width: 220px">
-        <Search size={15} />
+      <label style="display: flex; align-items: center; gap: 0.4rem; min-width: 240px">
+        <span class="sr-only">Cari kode, indikator, pasal, atau peran</span>
+        <Search size={15} aria-hidden="true" />
         <input
           type="search"
           placeholder="Cari kode, indikator, pasal, atau peran..."
           bind:value={query}
-          style="width: 100%; padding: 0.36rem 0.6rem; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg-page); color: var(--ink-primary); font-size: 0.82rem"
+          style="width: 100%; min-height: 44px; padding: 0.45rem 0.65rem; border-radius: var(--radius-sm); border: 1px solid var(--border-control); background: var(--bg-page); color: var(--ink-primary); font-size: 0.84rem"
         />
       </label>
     {/snippet}
@@ -96,18 +97,26 @@
             </div>
           </td>
           <td>
-            <Badge tone={c.assessment_object === "penyelenggara" ? "brand" : "neutral"}>
+            <span style="font-size: 0.8rem; font-weight: 600; color: {c.assessment_object === 'penyelenggara' ? 'var(--brand-teal)' : 'var(--ink-secondary)'}">
               {c.assessment_object === "penyelenggara" ? "Penyelenggara" : "Kegiatan"}
-            </Badge>
+            </span>
           </td>
           <td style="text-align: right">
-            <Badge tone={c.is_gap_below_l3 ? "warn" : "ok"}>{c.baseline_score_2026}</Badge>
+            {#if c.is_gap_below_l3}
+              <Badge tone="warn">{c.baseline_score_2026}</Badge>
+            {:else}
+              <span class="mono" style="font-weight: 700; color: var(--status-ok)">{c.baseline_score_2026}</span>
+            {/if}
           </td>
           <td style="font-size: 0.8rem">{c.uu28_articles}</td>
           <td>
-            <Badge tone={c.ewalidata_coverage === "tertutup_penuh" ? "ok" : c.ewalidata_coverage === "parsial" ? "neutral" : "warn"}>
-              {covLabel(c.ewalidata_coverage)}
-            </Badge>
+            {#if c.ewalidata_coverage === "belum_tertutup"}
+              <Badge tone="warn">{covLabel(c.ewalidata_coverage)}</Badge>
+            {:else}
+              <span style="font-size: 0.8rem; font-weight: 600; color: {c.ewalidata_coverage === 'tertutup_penuh' ? 'var(--status-ok)' : 'var(--ink-secondary)'}">
+                {covLabel(c.ewalidata_coverage)}
+              </span>
+            {/if}
           </td>
           <td style="font-size: 0.8rem; max-width: 32ch">
             <div><strong>{c.lead_role}</strong></div>
@@ -147,13 +156,31 @@
               <div style="font-size: 0.75rem; color: var(--ink-muted)">{opd.pembinaan_role}</div>
             </td>
             <td>
-              <Badge tone={opd.lk01_filled ? "ok" : "warn"}>{opd.lk01_filled ? "Ya" : "Belum"}</Badge>
+              {#if opd.lk01_filled}
+                <span style="font-size: 0.8rem; font-weight: 600; color: var(--status-ok)">Ya</span>
+              {:else}
+                <Badge tone="warn">Belum</Badge>
+              {/if}
             </td>
-            <td style="text-align: right">{opd.dssd_fill_pct.toFixed(1)}%</td>
-            <td style="text-align: right">{opd.ckan_datasets}</td>
-            <td><Badge tone={opd.renja_gate_status === "Siap" ? "ok" : "warn"}>{opd.renja_gate_status}</Badge></td>
-            <td><Badge tone={opd.rka_gate_status === "Selaras" ? "ok" : "neutral"}>{opd.rka_gate_status}</Badge></td>
-            <td><Badge tone={opd.lppd_gate_status === "Terpenuhi" ? "ok" : "neutral"}>{opd.lppd_gate_status}</Badge></td>
+            <td style="text-align: right" class="mono">{opd.dssd_fill_pct.toFixed(1)}%</td>
+            <td style="text-align: right" class="mono">{opd.ckan_datasets}</td>
+            <td>
+              {#if opd.renja_gate_status === "Siap"}
+                <span style="font-size: 0.8rem; font-weight: 600; color: var(--status-ok)">Siap</span>
+              {:else}
+                <Badge tone="warn">{opd.renja_gate_status}</Badge>
+              {/if}
+            </td>
+            <td>
+              <span style="font-size: 0.8rem; font-weight: 600; color: {opd.rka_gate_status === 'Selaras' ? 'var(--status-ok)' : 'var(--ink-secondary)'}">
+                {opd.rka_gate_status}
+              </span>
+            </td>
+            <td>
+              <span style="font-size: 0.8rem; font-weight: 600; color: {opd.lppd_gate_status === 'Terpenuhi' ? 'var(--status-ok)' : 'var(--ink-secondary)'}">
+                {opd.lppd_gate_status}
+              </span>
+            </td>
             <td style="font-size: 0.8rem">{opd.priority_actions[0]}</td>
           </tr>
         {/each}

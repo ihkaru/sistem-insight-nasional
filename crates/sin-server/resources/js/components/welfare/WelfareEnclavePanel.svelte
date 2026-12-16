@@ -51,7 +51,7 @@
     subtitle="Menguji apakah laju output ekonomi (LPE) langsung menggerakkan konsumsi rumah tangga atau terserap ke proyek modal (PMTB) & sektor ekspor."
     scope="Kab. Mempawah"
     caption="Perbandingan laju PDRB, PK-RT riil, porsi PK-RT, porsi PMTB, dan kemiskinan P0 tahun 2011–2025"
-    source="BPS Kab. Mempawah — WebAPI PDRB Pengeluaran (Seri 2010) & Susenas Kemiskinan (2011–2025)"
+    source="BPS Kab. Mempawah · WebAPI PDRB Pengeluaran (Seri 2010) & Susenas Kemiskinan (2011–2025)"
   >
     {#snippet icon()}
       <TrendingUp size={17} />
@@ -92,7 +92,7 @@
     title="Kesenjangan IDM 60 Desa per Kecamatan (2023)"
     subtitle="Baseline sebelum transisi ke Indeks Desa 6 dimensi. Terlihat jarak tajam koridor pesisir/kota dengan pedalaman."
     scope="Kecamatan / Desa Mempawah"
-    source="Kemendesa PDTT — Indeks Desa Membangun (IDM) 2023 · 60 Desa Kab. Mempawah"
+    source="Kemendesa PDTT · Indeks Desa Membangun (IDM) 2023 · 60 Desa Kab. Mempawah"
     items={idmBars}
     maxOverride={1}
   />
@@ -104,7 +104,7 @@
     subtitle="Rekap 12 bulan realisasi Pajak Barang & Jasa Tertentu sebagai gambaran terdekat perputaran uang riil UMKM kuliner, hotel, listrik, & jasa lokal."
     scope="Kab. Mempawah · 2024–2025"
     caption="Perbandingan realisasi PBJT per jenis tahun anggaran 2024 dan 2025 beserta pertumbuhan YoY"
-    source="Bapenda Kab. Mempawah & Portal Satu Data Mempawah — Realisasi PBJT Bulanan 2024–2025"
+    source="Bapenda Kab. Mempawah & Portal Satu Data Mempawah · Realisasi PBJT Bulanan 2024–2025"
   >
     {#snippet icon()}
       <Receipt size={17} />

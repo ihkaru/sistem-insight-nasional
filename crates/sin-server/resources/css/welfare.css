@@ -1,9 +1,9 @@
 .welfare-verdict {
   background: var(--bg-clay-soft);
-  border: 1px solid var(--border-strong);
-  border-left: 4px solid var(--accent-clay);
+  border: 1px solid var(--border-rule);
+  border-top: 2px solid var(--accent-clay);
   border-radius: var(--radius-md);
-  padding: 1.15rem 1.25rem;
+  padding: 1.1rem 1.25rem;
   margin-bottom: 1.25rem;
   min-width: 0;
   overflow-wrap: break-word;
@@ -54,23 +54,24 @@
 }
 
 .welfare-meter-code {
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--brand-teal);
 }
 
 .welfare-metric-list {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0;
 }
 
 .welfare-metric-row {
-  background: var(--bg-subtle);
-  border-radius: var(--radius-sm);
-  padding: 0.6rem 0.75rem;
+  border-top: 1px solid var(--border-rule);
+  padding: 0.65rem 0;
+}
+.welfare-metric-row:first-child {
+  border-top: 0;
+  padding-top: 0.25rem;
 }
 
 .welfare-metric-top {
@@ -99,10 +100,8 @@
 
 .welfare-missing-box {
   margin-top: auto;
-  padding: 0.6rem 0.75rem;
-  border-radius: var(--radius-sm);
-  background: var(--bg-page);
-  border: 1px dashed var(--border-strong);
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border-rule);
   font-size: 0.8rem;
   color: var(--ink-secondary);
 }
@@ -138,14 +137,14 @@
 
 .welfare-bar-track {
   height: 10px;
-  border-radius: 999px;
+  border-radius: 3px;
   background: var(--bg-subtle);
   overflow: hidden;
 }
 
 .welfare-bar-fill {
   height: 100%;
-  border-radius: 999px;
+  border-radius: 3px;
   background: var(--brand-teal);
 }
 
@@ -184,8 +183,7 @@
 }
 
 .welfare-table th {
-  font-size: 0.76rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--ink-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
 }

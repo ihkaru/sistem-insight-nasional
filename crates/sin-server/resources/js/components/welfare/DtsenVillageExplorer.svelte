@@ -57,7 +57,7 @@
       subtitle="Urutan jumlah keluarga Desil 1 beserta keluarga yang belum menerima 1 pun program, rumah kurang layak huni (RTLH), dan keluarga tanpa air minum layak."
       scope="9 Kecamatan · Mempawah"
       caption="Sebaran keluarga, penduduk, belum terima program, RTLH, dan tanpa air minum layak Desil 1 per kecamatan di Kabupaten Mempawah"
-      source={`Kemenko Pemberdayaan Masyarakat — Dashboard DTSEN Desil 1 (Versi ${dtsen.versi_data}, ${dtsen.updated_date})`}
+      source={`Kemenko Pemberdayaan Masyarakat · Dashboard DTSEN Desil 1 (Versi ${dtsen.versi_data}, ${dtsen.updated_date})`}
     >
       {#snippet icon()}
         <MapPin size={17} />
@@ -117,7 +117,7 @@
       subtitle="Saring berdasarkan kecamatan, peringkat prioritas, atau nama desa untuk melihat celah bantuan pangan, 0-program, RTLH, usaha mikro, dan usia produktif tidak bekerja."
       scope={`Menampilkan ${displayedVillages.length} dari ${filteredVillages.length} Desa/Kel`}
       caption="Daftar lengkap desa dan kelurahan Desil 1 di Kabupaten Mempawah beserta celah layanan dan potensi usaha"
-      source={`Kemenko Pemberdayaan Masyarakat — Dashboard DTSEN Desil 1 (Versi ${dtsen.versi_data}, ${dtsen.updated_date})`}
+      source={`Kemenko Pemberdayaan Masyarakat · Dashboard DTSEN Desil 1 (Versi ${dtsen.versi_data}, ${dtsen.updated_date})`}
     >
       {#snippet icon()}
         <Home size={17} />

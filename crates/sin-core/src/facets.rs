@@ -73,7 +73,7 @@ pub fn extract_canonical_facets(
     };
     facets.insert("frequency".into(), Value::String(freq.into()));
 
-    // 2. Price basis (ADHB | ADHK) — unified across turvar_label, indicator_name, and indicator_id
+    // 2. Price basis (ADHB | ADHK) · unified across turvar_label, indicator_name, and indicator_id
     let has_adhb = combined.contains("harga berlaku")
         || combined.contains("adhb")
         || id_low.ends_with("_adhb");

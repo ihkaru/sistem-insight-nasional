@@ -612,7 +612,7 @@ pub fn analyze_data_diversity(
             dimension: "dssd".into(),
             severity: "tinggi".into(),
             title: format!(
-                "Keterisian DSSD SIPD non-nol baru {:.1}% ({}/{}) — beberapa urusan vital < 20%",
+                "Keterisian DSSD SIPD non-nol baru {:.1}% ({}/{}) · beberapa urusan vital < 20%",
                 dssd_summary.overall_fill_pct, total_filled_non_zero, dssd_denom
             ),
             detail: format!("Urusan aktif dengan keterisian terendah: {}.", top_low.join("; ")),

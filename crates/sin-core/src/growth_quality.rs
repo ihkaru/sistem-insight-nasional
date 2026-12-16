@@ -498,7 +498,7 @@ async fn load_external_signals_from_pg(
             period: tp.clone(),
             tone: if *val >= 16500.0 { "alert" } else { "neutral" }.into(),
             relevance: "Pelemahan Rupiah langsung menaikkan biaya pangan impor, bahan baku pabrik, dan beban utang valas.".into(),
-            source: "ECB Reference Rates (Frankfurter API) — PostgreSQL Live".into(),
+            source: "ECB Reference Rates (Frankfurter API) · PostgreSQL Live".into(),
         });
     }
     if let Some((tp, val, _)) = latest_map.get("mon.bi_rate_pct") {
@@ -510,7 +510,7 @@ async fn load_external_signals_from_pg(
             period: tp.clone(),
             tone: if *val >= 5.75 { "warn" } else { "neutral" }.into(),
             relevance: "Suku bunga tinggi menjaga Rupiah, tetapi menahan kredit usaha lokal dan cicilan rumah tangga.".into(),
-            source: "Bank Indonesia via BIS SDMX (WS_CBPOL) — PostgreSQL Live".into(),
+            source: "Bank Indonesia via BIS SDMX (WS_CBPOL) · PostgreSQL Live".into(),
         });
     }
     if let Some((tp, val, _)) = latest_map.get("fx.sgdidr_ecb_daily") {
@@ -522,7 +522,7 @@ async fn load_external_signals_from_pg(
             period: tp.clone(),
             tone: "neutral".into(),
             relevance: "Acuan biaya perdagangan dan logistik pelabuhan lintas batas Kalimantan Barat–Singapura.".into(),
-            source: "ECB Reference Rates (Frankfurter API) — PostgreSQL Live".into(),
+            source: "ECB Reference Rates (Frankfurter API) · PostgreSQL Live".into(),
         });
     }
     if let Some((tp, val, _)) = latest_map.get("mon.reer_indonesia_index") {
@@ -534,7 +534,7 @@ async fn load_external_signals_from_pg(
             period: tp.clone(),
             tone: "neutral".into(),
             relevance: "Mengukur daya saing harga ekspor Indonesia terhadap 64 negara mitra dagang utama.".into(),
-            source: "BIS SDMX (WS_EER Indonesia) — PostgreSQL Live".into(),
+            source: "BIS SDMX (WS_EER Indonesia) · PostgreSQL Live".into(),
         });
     }
 
@@ -558,7 +558,7 @@ async fn load_external_signals_from_pg(
                 period: tp.clone(),
                 tone: if ind_id == "comm.brent_crude_usd_bbl" && *val >= 90.0 { "alert" } else { "neutral" }.into(),
                 relevance: rel.into(),
-                source: "World Bank Commodity Markets (Pink Sheet) — PostgreSQL Live".into(),
+                source: "World Bank Commodity Markets (Pink Sheet) · PostgreSQL Live".into(),
             });
         }
     }
@@ -576,8 +576,8 @@ async fn load_external_signals_from_pg(
             value: format!("{}{} °C", if *val >= 0.0 { "+" } else { "" }, fmt_id_num(*val, 2)),
             period: tp.clone(),
             tone: if val.abs() >= 1.5 { "alert" } else if val.abs() >= 0.5 { "warn" } else { "neutral" }.into(),
-            relevance: "Anomali El Nino/La Nina memicu kekeringan atau banjir sawah — berkorelasi langsung dengan turunnya panen beras Mempawah.".into(),
-            source: "NOAA Climate Prediction Center (ONI) — PostgreSQL Live".into(),
+            relevance: "Anomali El Nino/La Nina memicu kekeringan atau banjir sawah · berkorelasi langsung dengan turunnya panen beras Mempawah.".into(),
+            source: "NOAA Climate Prediction Center (ONI) · PostgreSQL Live".into(),
         });
     }
     if let Some((tp, val, _)) = latest_map.get("climate.mempawah_rain_mm_monthly") {
@@ -589,7 +589,7 @@ async fn load_external_signals_from_pg(
             period: tp.clone(),
             tone: "neutral".into(),
             relevance: "Rekam hujan bulanan ERA5 untuk memantau risiko banjir pesisir, kekeringan gambut, & jadwal tanam padi.".into(),
-            source: "Open-Meteo ERA5 Historical Archive (Mempawah) — PostgreSQL Live".into(),
+            source: "Open-Meteo ERA5 Historical Archive (Mempawah) · PostgreSQL Live".into(),
         });
     }
 
@@ -621,8 +621,8 @@ async fn load_external_signals_from_pg(
                 value: format!("Maks {}°C · Angin {} km/jam", fmt_id_num(max_temp, 0), fmt_id_num(max_wind, 1)),
                 period: format!("s.d. {latest_day}"),
                 tone: if max_wind >= 25.0 || avg_rain >= 35.0 { "warn" } else { "neutral" }.into(),
-                relevance: format!("Rata-rata prakiraan hujan {} mm/hari di 9 kecamatan — acuan dini nelayan pesisir & operasional Pelabuhan Kijing.", fmt_id_num(avg_rain, 1)),
-                source: "BMKG Open Data Prakiraan Cuaca Desa (api.bmkg.go.id) — PostgreSQL Live".into(),
+                relevance: format!("Rata-rata prakiraan hujan {} mm/hari di 9 kecamatan · acuan dini nelayan pesisir & operasional Pelabuhan Kijing.", fmt_id_num(avg_rain, 1)),
+                source: "BMKG Open Data Prakiraan Cuaca Desa (api.bmkg.go.id) · PostgreSQL Live".into(),
             });
         }
     }

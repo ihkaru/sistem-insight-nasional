@@ -99,7 +99,7 @@
   ]);
 
   function onLogProgress(item: RoadmapItem) {
-    prefill = `[${item.id}] ${item.title} — Pembaruan progres: `;
+    prefill = `[${item.id}] ${item.title} · Pembaruan progres: `;
     document.getElementById("konfirmasi")?.scrollIntoView({ behavior: "smooth" });
   }
 </script>
@@ -108,7 +108,7 @@
   <main class="container">
     <section class="hero">
       <div class="hero-kicker">Ruang Kendali Tim · Sumber Tunggal Terverifikasi ({updated})</div>
-      <h1>Peta Jalan Eksekusi — Tugas Manusia, Kolaborasi, &amp; Sistem</h1>
+      <h1>Peta Jalan Eksekusi · Tugas Manusia, Kolaborasi, &amp; Sistem</h1>
       <p class="hero-lead">
         Membaca langsung berkas tunggal <strong>roadmap</strong> yang sama dengan CLI <code>sin todo</code>, agar progres menjelang <strong>31 Desember 2026</strong> selalu sinkron di ponsel maupun laptop.
       </p>

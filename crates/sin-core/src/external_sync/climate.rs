@@ -109,7 +109,7 @@ pub fn parse_noaa_oni_ascii(text: &str, min_year: i32) -> Vec<ObservationInput> 
             }),
             attributes: json!({
                 "verification": "data-publik",
-                "sumber_resmi": "NOAA Climate Prediction Center — Oceanic Nino Index (ONI)",
+                "sumber_resmi": "NOAA Climate Prediction Center · Oceanic Nino Index (ONI)",
                 "enso_phase": phase,
                 "sst_total_c": cols[2].parse::<f64>().ok(),
             }),

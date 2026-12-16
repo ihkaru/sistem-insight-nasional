@@ -112,10 +112,10 @@
         slug={item.source_kind === "calendar" ? "kalender-tenggat" : "peta-jalan"}
         surface={item.source_kind === "calendar" ? "calendar" : "roadmap"}
         heading={item.source_kind === "calendar" ? "Konfirmasi Tanggal Lokal" : "Catat Progres Lapangan"}
-        intro="Koreksi tanggal rapat lokal atau catat progres lapangan untuk item ini — tersimpan permanen."
+        intro="Koreksi tanggal rapat lokal atau catat progres lapangan untuk item ini · tersimpan permanen."
         showVerdict={false}
         defaultVerdict="tambah_konteks"
-        prefillComment={`[${item.id}] ${item.title} — `}
+        prefillComment={`[${item.id}] ${item.title} · `}
         submitLabel="Simpan Catatan"
       />
     </div>

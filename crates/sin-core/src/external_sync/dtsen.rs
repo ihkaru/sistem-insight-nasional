@@ -425,7 +425,7 @@ pub fn parse_dtsen_mempawah_xlsx(
                 }),
                 attributes: json!({
                     "verification": "data-publik",
-                    "sumber_resmi": "Kemenko Pemberdayaan Masyarakat — Dashboard DTSEN Desil 1 (Agregat Desa)",
+                    "sumber_resmi": "Kemenko Pemberdayaan Masyarakat · Dashboard DTSEN Desil 1 (Agregat Desa)",
                     "dtsen_versi_data": versi_data,
                     "dtsen_updated_at": updated_at,
                 }),
@@ -461,7 +461,7 @@ pub fn parse_dtsen_mempawah_xlsx(
             }),
             attributes: json!({
                 "verification": "data-publik",
-                "sumber_resmi": "Kemenko Pemberdayaan Masyarakat — Dashboard DTSEN Desil 1 (Agregat Kecamatan)",
+                "sumber_resmi": "Kemenko Pemberdayaan Masyarakat · Dashboard DTSEN Desil 1 (Agregat Kecamatan)",
                 "dtsen_versi_data": versi_data,
                 "dtsen_updated_at": updated_at,
             }),
@@ -491,7 +491,7 @@ pub fn parse_dtsen_mempawah_xlsx(
             }),
             attributes: json!({
                 "verification": "data-publik",
-                "sumber_resmi": "Kemenko Pemberdayaan Masyarakat — Dashboard DTSEN Desil 1 (Agregat Kabupaten)",
+                "sumber_resmi": "Kemenko Pemberdayaan Masyarakat · Dashboard DTSEN Desil 1 (Agregat Kabupaten)",
                 "dtsen_versi_data": versi_data,
                 "dtsen_updated_at": updated_at,
             }),
@@ -543,7 +543,7 @@ fn push_desil1_summary_obs(
         }),
         attributes: json!({
             "verification": "data-publik",
-            "sumber_resmi": "Kemenko Pemberdayaan Masyarakat — Dashboard DTSEN Desil 1",
+            "sumber_resmi": "Kemenko Pemberdayaan Masyarakat · Dashboard DTSEN Desil 1",
             "dtsen_versi_data": versi_data,
             "dtsen_updated_at": updated_at,
         }),
@@ -734,7 +734,7 @@ pub async fn sync_dtsen_live(
                             }),
                             attributes: json!({
                                 "verification": "data-publik",
-                                "sumber_resmi": "Kemenko Pemberdayaan Masyarakat — Dashboard DTSEN Desil 1 (Filter Kerentanan)",
+                                "sumber_resmi": "Kemenko Pemberdayaan Masyarakat · Dashboard DTSEN Desil 1 (Filter Kerentanan)",
                                 "dtsen_versi_data": versi_data,
                                 "dtsen_updated_at": updated_at,
                             }),
@@ -784,7 +784,7 @@ pub async fn sync_dtsen_live(
                             }),
                             attributes: json!({
                                 "verification": "data-publik",
-                                "sumber_resmi": "Kemenko Pemberdayaan Masyarakat — Dashboard DTSEN Desil 1 (Filter Kerentanan Kecamatan)",
+                                "sumber_resmi": "Kemenko Pemberdayaan Masyarakat · Dashboard DTSEN Desil 1 (Filter Kerentanan Kecamatan)",
                                 "dtsen_versi_data": versi_data,
                                 "dtsen_updated_at": updated_at,
                             }),
@@ -901,7 +901,7 @@ pub async fn sync_dtsen_live(
         }),
         watermark_key: DTSEN_WATERMARK_KEY,
         watermark_family: "dtsen_pemberdayaan",
-        watermark_name: "Dashboard DTSEN Desil 1 — 67 Desa/Kel Mempawah, 11 Kerentanan, & 14 Kab/Kota Kalbar",
+        watermark_name: "Dashboard DTSEN Desil 1 · 67 Desa/Kel Mempawah, 11 Kerentanan, & 14 Kab/Kota Kalbar",
         check_method: "dtsen_versi_data_timestamp",
         lifecycle_class: "live_periodic",
         max_stale_days: 45,

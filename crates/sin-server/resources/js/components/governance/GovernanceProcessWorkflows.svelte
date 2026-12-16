@@ -21,12 +21,12 @@
   );
 </script>
 
-<section class="growth-section" id="proses-bisnis">
+<section class="gov-section" id="proses-bisnis">
   {#if !compact}
     <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.75rem">
       <div>
         <h2 style="display: flex; align-items: center; gap: 0.45rem; margin-bottom: 0.25rem">
-          <GitBranch size={18} />
+          <GitBranch size={18} aria-hidden="true" />
           Peta Proses Bisnis Hulu–Hilir (Business Process as Code · BP-01–BP-05)
         </h2>
         <p class="section-sub" style="margin: 0">
@@ -36,8 +36,8 @@
       <div style="display: flex; flex-wrap: wrap; gap: 0.35rem" role="tablist" aria-label="Filter proses bisnis">
         <button
           type="button"
-          class={`calm-code-chip ${selectedId === "ALL" ? "active" : ""}`}
-          style={selectedId === "ALL" ? "background: var(--brand-600); color: #fff; border-color: var(--brand-600)" : ""}
+          class={`calm-tab ${selectedId === "ALL" ? "is-active" : ""}`}
+          style="min-height: 44px; padding: 0.32rem 0.72rem; font-size: 0.8rem"
           onclick={() => (selectedId = "ALL")}
         >
           Semua ({workflows.length})
@@ -45,8 +45,8 @@
         {#each workflows as wf (wf.id)}
           <button
             type="button"
-            class={`calm-code-chip ${selectedId === wf.id ? "active" : ""}`}
-            style={selectedId === wf.id ? "background: var(--brand-600); color: #fff; border-color: var(--brand-600)" : ""}
+            class={`calm-tab ${selectedId === wf.id ? "is-active" : ""}`}
+            style="min-height: 44px; padding: 0.32rem 0.72rem; font-size: 0.8rem"
             onclick={() => (selectedId = wf.id)}
           >
             {wf.id}
@@ -56,9 +56,9 @@
     </div>
   {/if}
 
-  <div class="growth-kpi-grid" style="margin-top: 0.9rem">
+  <div class="gov-kpi-grid" style="margin-top: 0.9rem">
     {#each visibleWorkflows as wf (wf.id)}
-      <article class="growth-kpi-card" style="display: flex; flex-direction: column; gap: 0.55rem">
+      <article class="gov-kpi-card" style="display: flex; flex-direction: column; gap: 0.55rem">
         <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.4rem">
           <div style="display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap">
             <code>{wf.id}</code>
@@ -87,7 +87,7 @@
             Titik Keputusan ({wf.decision_points.length}):
           </div>
           {#each wf.decision_points as dp (dp.id)}
-            <div style="padding: 0.45rem 0.6rem; border-left: 3px solid var(--brand-600); background: var(--surface-subtle, rgba(15,23,42,0.03)); border-radius: 0.35rem; font-size: 0.77rem">
+            <div class="gov-dp-item">
               <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem">
                 <strong>{dp.id} · {dp.title}</strong>
                 <span style="color: var(--ink-muted)">{dp.window}</span>
@@ -97,16 +97,16 @@
               </div>
               {#if !compact && dp.actionable_levers.length > 0}
                 <div style="color: var(--ink-secondary); margin-top: 0.2rem">
-                  <ArrowRight size={11} style="display: inline; vertical-align: middle" /> {dp.actionable_levers[0]}
+                  <ArrowRight size={11} style="display: inline; vertical-align: middle" aria-hidden="true" /> {dp.actionable_levers[0]}
                 </div>
               {/if}
             </div>
           {/each}
         </div>
 
-        <div style="padding: 0.45rem 0.6rem; border: 1px solid var(--border); border-radius: 0.35rem; font-size: 0.75rem; color: var(--ink-secondary)">
-          <div style="display: flex; align-items: center; gap: 0.3rem; font-weight: 600; color: var(--warn-fg, #9a6700); margin-bottom: 0.2rem">
-            <AlertTriangle size={13} /> Celah Konteks Terbuka ({wf.known_context_gaps.length})
+        <div class="gov-gap-box">
+          <div style="display: flex; align-items: center; gap: 0.3rem; font-weight: 600; color: var(--status-warn); margin-bottom: 0.2rem">
+            <AlertTriangle size={13} aria-hidden="true" /> Celah Konteks Terbuka ({wf.known_context_gaps.length})
           </div>
           <ul style="margin: 0; padding-left: 1.05rem">
             {#each (compact ? wf.known_context_gaps.slice(0, 1) : wf.known_context_gaps) as gap}

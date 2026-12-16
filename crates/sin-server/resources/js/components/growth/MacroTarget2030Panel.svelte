@@ -43,7 +43,7 @@
 
   function targetCell(ind: MacroTargetIndicator, yr: string): string {
     const pt = ind.points.find((p) => p.year === yr || p.year === `${yr}*`);
-    if (!pt || pt.target === null) return "—";
+    if (!pt || pt.target === null) return ", ";
     if (pt.target_low != null && pt.target_high != null) {
       return `${pt.target_low.toFixed(ind.decimals).replace(".", ",")}–${pt.target_high.toFixed(ind.decimals).replace(".", ",")}${ind.unit}`;
     }

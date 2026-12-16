@@ -170,7 +170,7 @@ fn load_calendar_lookup(repo_root: &Path) -> HashMap<String, String> {
             let date = ev
                 .get("date")
                 .and_then(Value::as_str)
-                .map(|d| format!("{d} — {title}"))
+                .map(|d| format!("{d} · {title}"))
                 .unwrap_or_else(|| title.to_string());
             map.insert(id.to_string(), format!("{id}: {date}"));
         }
@@ -394,7 +394,7 @@ pub fn query_todos(repo_root: &Path, query: &TodoQuery) -> SinResult<TodoReport>
     let mut next_actions = Vec::new();
     if let Some(first) = enriched.first() {
         next_actions.push(format!(
-            "Prioritas teratas ({:?}): {} — {}",
+            "Prioritas teratas ({:?}): {} · {}",
             first.executor, first.id, first.title
         ));
     }

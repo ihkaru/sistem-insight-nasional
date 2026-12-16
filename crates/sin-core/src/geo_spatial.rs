@@ -334,7 +334,7 @@ pub fn build_mempawah_spatial_index(repo_root: &Path) -> SinResult<MempawahSpati
     let desa_fc = json!({
         "type": "FeatureCollection",
         "metadata": {
-            "source": "BPS Kab. Mempawah — Wilkerstat 2026_1 (Final_Desa_202616104 + 6104_muatan)",
+            "source": "BPS Kab. Mempawah · Wilkerstat 2026_1 (Final_Desa_202616104 + 6104_muatan)",
             "count": desa_features.len(),
             "bbox": [108.59969, 0.00803, 109.37141, 0.69013],
         },
@@ -382,7 +382,7 @@ pub fn build_mempawah_spatial_index(repo_root: &Path) -> SinResult<MempawahSpati
     let kec_fc = json!({
         "type": "FeatureCollection",
         "metadata": {
-            "source": "BPS Kab. Mempawah — Wilkerstat 2026_1 (Final_Kec_202616104)",
+            "source": "BPS Kab. Mempawah · Wilkerstat 2026_1 (Final_Kec_202616104)",
             "count": kec_features.len(),
         },
         "features": kec_features,
@@ -476,7 +476,7 @@ pub fn build_mempawah_spatial_index(repo_root: &Path) -> SinResult<MempawahSpati
                     "sls_count": count,
                     "total_kk_wilkerstat": sum_kk,
                     "total_usaha_wilkerstat": sum_usaha,
-                    "source": "BPS Kab. Mempawah — Wilkerstat 2026_1 (Final_SLS_202616104 + 6104_muatan)",
+                    "source": "BPS Kab. Mempawah · Wilkerstat 2026_1 (Final_SLS_202616104 + 6104_muatan)",
                     "methodological_note": "Batas SLS/RT menampilkan kepadatan KK & usaha Wilkerstat 2026 sebagai panduan lokasi permukiman; angka Desil 1 DTSEN adalah agregat tingkat Desa/Kelurahan dan tidak dibagi rata ke tingkat RT.",
                 },
                 "features": feats,

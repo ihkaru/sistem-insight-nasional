@@ -11,40 +11,40 @@
   let { report, compact = false }: Props = $props();
 </script>
 
-<section class="growth-kpi-grid" aria-label="Ringkasan Tata Kelola EPSS dan UU 28/2026">
-  <article class="growth-kpi-card">
+<section class="gov-kpi-grid" aria-label="Ringkasan Tata Kelola EPSS dan UU 28/2026">
+  <article class="gov-kpi-card">
     <span class="kicker">Baseline Resmi {report.official_letter}</span>
-    <div class="growth-kpi-value">{report.baseline_ips_2026.toFixed(2).replace(".", ",")}</div>
-    <p class="growth-kpi-note">
+    <div class="gov-kpi-value">{report.baseline_ips_2026.toFixed(2).replace(".", ",")}</div>
+    <p class="gov-kpi-note">
       Predikat <strong>{report.baseline_predicate_2026}</strong> ({report.total_controls - report.gap_count}
       indikator L3 + {report.gap_count} indikator gap).
     </p>
   </article>
 
-  <article class="growth-kpi-card">
+  <article class="gov-kpi-card">
     <span class="kicker">Pemisahan Objek Penilaian</span>
-    <div class="growth-kpi-value">{report.penyelenggara_count} vs {report.kegiatan_count}</div>
-    <p class="growth-kpi-note">
+    <div class="gov-kpi-value">{report.penyelenggara_count} vs {report.kegiatan_count}</div>
+    <p class="gov-kpi-note">
       {report.penyelenggara_count} indikator <strong>Penyelenggara</strong> (lintas-instansi) &amp;
       {report.kegiatan_count} <strong>Kegiatan Statistik</strong>.
     </p>
   </article>
 
-  <article class="growth-kpi-card">
+  <article class="gov-kpi-card">
     <span class="kicker">Cakupan SIPD e-Walidata</span>
-    <div class="growth-kpi-value">
+    <div class="gov-kpi-value">
       {report.ewalidata_full_count} + {report.ewalidata_partial_count}
     </div>
-    <p class="growth-kpi-note">
+    <p class="gov-kpi-note">
       {report.ewalidata_full_count} penuh, {report.ewalidata_partial_count} parsial, &amp;
       {report.ewalidata_none_count} di luar e-Walidata (butuh Walidata/Forum SDI).
     </p>
   </article>
 
-  <article class="growth-kpi-card">
+  <article class="gov-kpi-card">
     <span class="kicker">Tenggat UU No. 28/2026 SDI</span>
-    <div class="growth-kpi-value">3 Nov 2027</div>
-    <p class="growth-kpi-note">
+    <div class="gov-kpi-value">3 Nov 2027</div>
+    <p class="gov-kpi-note">
       Berlaku sejak {report.uu28_effective_date}; batas 1 tahun penyesuaian data daerah &amp; klasifikasi
       (Ps. 137–138).
     </p>
@@ -97,12 +97,12 @@
   <h2 style="margin: 0 0 0.6rem; font-size: 1.05rem">
     4 Gerbang Resmi Perencanaan, Penganggaran, &amp; Akuntabilitas Daerah
   </h2>
-  <div class="growth-kpi-grid">
+  <div class="gov-kpi-grid">
     {#each report.budget_gates as gate (gate.gate_id)}
-      <article class="growth-kpi-card">
+      <article class="gov-kpi-card">
         <div style="display: flex; justify-content: space-between; gap: 0.4rem; align-items: flex-start; flex-wrap: wrap">
           <span class="kicker">{gate.legal_basis}</span>
-          <Badge tone="brand">{gate.mapped_indicator_count} indikator</Badge>
+          <span class="mono" style="font-size: 0.74rem; color: var(--brand-teal); font-weight: 700">{gate.mapped_indicator_count} indikator</span>
         </div>
         <h3 style="margin: 0.25rem 0 0.3rem; font-size: 0.96rem">{gate.label}</h3>
         <p style="margin: 0 0 0.45rem; font-size: 0.82rem; color: var(--ink-secondary); line-height: 1.45">

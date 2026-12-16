@@ -134,7 +134,7 @@ fn table_role(name: &str) -> &'static str {
         "entity_links" => "Graf relasi lintas entitas (RPJMD<->OPD<->DSSD<->Desa<->EPSS)",
         "insight_citations" => "Graf sitasi publikasi nyata ke obs_id & context_id",
         "insight_feedback" => "Konfirmasi & masukan tulisan bebas manusia per artikel/deck portal editorial (NO DUMMY)",
-        "deck_reactions" => "Umpan balik manusia Slide 14 (0 baris bila belum ada interaksi nyata — NO DUMMY)",
+        "deck_reactions" => "Umpan balik manusia Slide 14 (0 baris bila belum ada interaksi nyata · NO DUMMY)",
         _ => "Tabel database sentral",
     }
 }
@@ -732,7 +732,7 @@ impl CentralStore {
         human_input_tables_status.insert(
             "deck_reactions".into(),
             if reactions_count == 0 {
-                "0 baris (normal — menunggu umpan balik manusia nyata di Slide 14; prinsip NO DUMMY)".into()
+                "0 baris (normal · menunggu umpan balik manusia nyata di Slide 14; prinsip NO DUMMY)".into()
             } else {
                 format!("{reactions_count} baris umpan balik nyata terekam")
             },

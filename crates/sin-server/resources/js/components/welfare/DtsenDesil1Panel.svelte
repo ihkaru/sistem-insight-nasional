@@ -1,11 +1,8 @@
 <script lang="ts">
   import Briefcase from "lucide-svelte/icons/briefcase";
   import Layers from "lucide-svelte/icons/layers";
-  import MapPin from "lucide-svelte/icons/map-pin";
   import ShieldAlert from "lucide-svelte/icons/shield-alert";
   import Trophy from "lucide-svelte/icons/trophy";
-  import Users from "lucide-svelte/icons/users";
-  import Badge from "@/components/ui/Badge.svelte";
   import DtsenChoroplethMap from "@/components/welfare/DtsenChoroplethMap.svelte";
   import DtsenVillageExplorer from "@/components/welfare/DtsenVillageExplorer.svelte";
   import type { DtsenMempawahLive } from "@/lib/welfare-types";
@@ -49,13 +46,16 @@
         Seluruh angka agregat publik (nol data pribadi/NIK) ditarik otomatis dari Dashboard DTSEN Versi {dtsen.versi_data} (pembaruan {dtsen.updated_date}) untuk menajamkan sasaran bantuan sosial, air minum, rumah layak huni, pendidikan, dan pemberdayaan ekonomi.
       </p>
     </div>
-    <div class="dtsen-badges">
-      <Badge tone="ok"><Users size={12} /> <span>{fmtInt(dtsen.total_keluarga_mempawah)} KK · {fmtInt(dtsen.total_penduduk_mempawah)} Jiwa</span></Badge>
-      <Badge tone="neutral"><MapPin size={12} /> <span>{dtsen.villages_covered} Desa/Kel</span></Badge>
+    <div class="editorial-meta-line">
+      <strong class="mono">{fmtInt(dtsen.total_keluarga_mempawah)} KK · {fmtInt(dtsen.total_penduduk_mempawah)} Jiwa</strong>
+      <span aria-hidden="true">·</span>
+      <span>{dtsen.villages_covered} Desa/Kel</span>
       {#if dtsen.mempawah_kalbar_rank}
-        <Badge tone="neutral"><Trophy size={12} /> <span>#{dtsen.mempawah_kalbar_rank}/{kalbarRank.length} Kalbar</span></Badge>
+        <span aria-hidden="true">·</span>
+        <span>#{dtsen.mempawah_kalbar_rank}/{kalbarRank.length} Kalbar</span>
       {/if}
-      <Badge tone="warn"><span>Cut-off {dtsen.updated_date}</span></Badge>
+      <span aria-hidden="true">·</span>
+      <span style="color: var(--status-warn); font-weight: 600">Cut-off {dtsen.updated_date}</span>
     </div>
   </div>
 
@@ -130,7 +130,7 @@
             {/each}
           </div>
           <p class="dtsen-src">
-            Sumber: Kemenko PM — Dashboard DTSEN Desil 1 (Versi {dtsen.versi_data}, {dtsen.updated_date})
+            Sumber: Kemenko PM · Dashboard DTSEN Desil 1 (Versi {dtsen.versi_data}, {dtsen.updated_date})
           </p>
         </article>
       {/if}
@@ -141,7 +141,7 @@
             <Trophy size={15} /> <span>Perbandingan 14 Kab/Kota se-Kalbar (Keluarga Desil 1)</span>
           </div>
           <p class="dtsen-panel-sub">
-            Kab. Mempawah berada di peringkat #{dtsen.mempawah_kalbar_rank ?? "-"} dari {kalbarRank.length} daerah — skala yang terukur untuk penuntasan cepat.
+            Kab. Mempawah berada di peringkat #{dtsen.mempawah_kalbar_rank ?? "-"} dari {kalbarRank.length} daerah · skala yang terukur untuk penuntasan cepat.
           </p>
           <div class="dtsen-bars is-compact">
             {#each kalbarRank as row (row.bps_code)}
@@ -161,7 +161,7 @@
             {/each}
           </div>
           <p class="dtsen-src">
-            Sumber: Kemenko PM — Dashboard DTSEN Desil 1 Prov. Kalimantan Barat (Versi {dtsen.versi_data})
+            Sumber: Kemenko PM · Dashboard DTSEN Desil 1 Prov. Kalimantan Barat (Versi {dtsen.versi_data})
           </p>
         </article>
       {/if}
@@ -176,7 +176,9 @@
           <div class="dtsen-card-top">
             <span class="dtsen-cat">{item.category}</span>
             {#if item.share_pct !== null}
-              <Badge tone={item.share_pct >= 40 ? "warn" : "neutral"}>{item.share_pct.toFixed(1).replace(".", ",")}%</Badge>
+              <span class="mono" style={item.share_pct >= 40 ? "color: var(--accent-clay); font-weight: 700; font-size: 0.78rem" : "color: var(--ink-muted); font-size: 0.78rem"}>
+                {item.share_pct.toFixed(1).replace(".", ",")}%
+              </span>
             {/if}
           </div>
           <strong class="dtsen-card-val">{fmtInt(item.value)} {item.unit}</strong>
@@ -194,7 +196,9 @@
           <div class="dtsen-card-top">
             <span class="dtsen-cat">{item.category}</span>
             {#if item.share_pct !== null}
-              <Badge tone="neutral">{item.share_pct.toFixed(1).replace(".", ",")}%</Badge>
+              <span class="mono" style="color: var(--ink-muted); font-size: 0.78rem">
+                {item.share_pct.toFixed(1).replace(".", ",")}%
+              </span>
             {/if}
           </div>
           <strong class="dtsen-card-val">{fmtInt(item.value)} {item.unit}</strong>
@@ -203,7 +207,7 @@
       {/each}
     </div>
     <p class="dtsen-src">
-      Sumber: Kemenko Pemberdayaan Masyarakat — Dashboard DTSEN Desil 1 (versi {dtsen.versi_data}, diperbarui {dtsen.updated_date}) · PostgreSQL Live
+      Sumber: Kemenko Pemberdayaan Masyarakat, Dashboard DTSEN Desil 1 (versi {dtsen.versi_data}, diperbarui {dtsen.updated_date}) · PostgreSQL Live
     </p>
   {/if}
 
@@ -214,7 +218,6 @@
 <style>
   .dtsen-section { margin: 1.35rem 0 1.25rem; }
   .dtsen-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.85rem; flex-wrap: wrap; margin-bottom: 0.85rem; }
-  .dtsen-badges { display: flex; gap: 0.45rem; flex-wrap: wrap; }
   .dtsen-kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 0.75rem; margin-bottom: 0.9rem; }
   .dtsen-kpi { padding: 0.85rem 1rem; display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
   .dtsen-kpi-lbl { font-size: 0.76rem; font-weight: 700; color: var(--ink-muted); }
@@ -227,21 +230,21 @@
   .dtsen-bars.is-compact { gap: 0.34rem; }
   .dtsen-bar-meta { display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; font-size: 0.81rem; margin-bottom: 0.16rem; }
   .dtsen-bar-row.is-highlight .dtsen-bar-meta { color: var(--accent-clay); font-weight: 700; }
-  .dtsen-track { height: 7px; border-radius: 999px; background: var(--bg-subtle); overflow: hidden; }
-  .dtsen-fill { height: 100%; border-radius: 999px; background: var(--brand-teal); }
+  .dtsen-track { height: 7px; border-radius: 3px; background: var(--bg-subtle); overflow: hidden; }
+  .dtsen-fill { height: 100%; border-radius: 3px; background: var(--brand-teal); }
   .dtsen-fill.is-warn { background: var(--status-warn); }
   .dtsen-fill.is-alert { background: var(--accent-clay); }
   .dtsen-subhead { display: flex; align-items: center; gap: 0.45rem; font-size: 0.92rem; font-weight: 700; color: var(--ink-primary); margin: 0.9rem 0 0.55rem; }
   .dtsen-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 0.7rem; }
   .dtsen-card { padding: 0.8rem 0.9rem; display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
   .dtsen-card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
-  .dtsen-cat { font-size: 0.72rem; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+  .dtsen-cat { font-size: 0.76rem; font-weight: 600; color: var(--ink-muted); }
   .dtsen-card-val { font-size: 1.08rem; color: var(--ink-primary); }
   .dtsen-card-lbl { margin: 0; font-size: 0.82rem; line-height: 1.38; color: var(--ink-secondary); }
   .dtsen-src { margin: 0.6rem 0 0; font-size: 0.74rem; color: var(--ink-muted); }
   .dtsen-update-note {
-    margin: 0 0 0.85rem; padding: 0.6rem 0.85rem; border-radius: var(--radius-sm);
-    border: 1px solid var(--border-rule); border-left: 3px solid var(--status-warn);
+    margin: 0 0 0.85rem; padding: 0.65rem 0.9rem; border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
     background: var(--bg-clay-soft); font-size: 0.83rem; line-height: 1.48;
   }
   .dtsen-update-note summary {

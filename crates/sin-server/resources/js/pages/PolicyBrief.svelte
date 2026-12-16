@@ -5,7 +5,6 @@
   import Compass from "lucide-svelte/icons/compass";
   import Scale from "lucide-svelte/icons/scale";
   import AppShell from "@/components/layout/AppShell.svelte";
-  import Badge from "@/components/ui/Badge.svelte";
   import ViewModeToggle from "@/components/ui/ViewModeToggle.svelte";
   import PolicyPrescriptionCard from "@/components/policy/PolicyPrescriptionCard.svelte";
   import PolicyPlainGlossary from "@/components/policy/PolicyPlainGlossary.svelte";
@@ -109,9 +108,11 @@
 
     <section class="policy-role-panel" aria-label="Filter Kewenangan Pengambil Keputusan">
       <div style="display: flex; align-items: center; gap: 0.45rem; margin-bottom: 0.5rem; flex-wrap: wrap">
-        <Compass size={16} style="color: var(--brand-teal)" />
+        <Compass size={16} style="color: var(--brand-teal)" aria-hidden="true" />
         <strong style="font-size: 0.94rem">Pilih Peran Kewenangan Anda agar Fokus pada 1–3 Aksi Nyata:</strong>
-        <Badge tone="ok">{visiblePolicies.length} dari {brief.prescriptions.length} resep ditampilkan</Badge>
+        <span class="mono" style="font-size: 0.78rem; color: var(--status-ok); font-weight: 700">
+          {visiblePolicies.length} dari {brief.prescriptions.length} resep ditampilkan
+        </span>
       </div>
       <div class="calm-tabs" role="tablist" aria-label="Saring resep berdasarkan peran OPD">
         {#each brief.decision_roles as role (role.id)}

@@ -832,7 +832,7 @@ mod tests {
             (Some(1.0), None)
         );
 
-        // Case 2: Dinsos Klasifikasi Desa — `kode_kabupaten_kota = 6104` leaked, real value is text `Swadaya`
+        // Case 2: Dinsos Klasifikasi Desa · `kode_kabupaten_kota = 6104` leaked, real value is text `Swadaya`
         let dims_desa = json!({
             "Klasifikasi": "Swadaya",
             "kode_provinsi": "61",

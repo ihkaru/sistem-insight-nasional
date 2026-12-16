@@ -117,12 +117,14 @@
           </div>
         </div>
 
-        <div class="calm-meta-bar">
+        <div class="editorial-meta-line" style="margin-top: 0.75rem">
           <Badge tone="ok">IPS 2026: {report.baseline_ips_2026.toFixed(2).replace(".", ",")} ({report.baseline_predicate_2026})</Badge>
-          <Badge tone="brand">NIST OSCAL {report.oscal_version}</Badge>
-          <Badge tone="neutral">{report.total_controls} Kontrol · 23 OPD</Badge>
+          <span class="mono">NIST OSCAL {report.oscal_version}</span>
+          <span aria-hidden="true">·</span>
+          <span>{report.total_controls} Kontrol · 23 OPD</span>
+          <span aria-hidden="true">·</span>
           <a href="/api/v1/governance" class="calm-code-chip" style="text-decoration: none">
-            <Scale size={12} /> JSON API /api/v1/governance
+            <Scale size={12} aria-hidden="true" /> JSON API /api/v1/governance
           </a>
         </div>
       </section>

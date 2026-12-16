@@ -46,7 +46,7 @@
     if (aseanMetric === "ppp") {
       return {
         title: "PDB per Kapita PPP ASEAN-5 (2015–2025, USD Internasional)",
-        subtitle: "Daya beli per penduduk lintas 11 tahun — bandingkan lompatan Indonesia terhadap Malaysia, Thailand, Vietnam, & Filipina.",
+        subtitle: "Daya beli per penduduk lintas 11 tahun · bandingkan lompatan Indonesia terhadap Malaysia, Thailand, Vietnam, & Filipina.",
         unit: "",
         prefix: "$",
         decimals: 0,
@@ -64,7 +64,7 @@
     if (aseanMetric === "unemp") {
       return {
         title: "Tingkat Pengangguran ASEAN-5 (2015–2025, % ILO)",
-        subtitle: "Tren pengangguran standar ILO lintas 11 tahun — garis oranye tegas menandai posisi Indonesia.",
+        subtitle: "Tren pengangguran standar ILO lintas 11 tahun · garis oranye tegas menandai posisi Indonesia.",
         unit: "%",
         prefix: "",
         decimals: 2,
@@ -72,7 +72,7 @@
     }
     return {
       title: "Pertumbuhan Ekonomi (PDB) ASEAN-5 (2015–2025, %)",
-      subtitle: "Laju pertumbuhan riil 11 tahun (termasuk guncangan 2020 & pemulihan) — Indonesia vs Malaysia, Thailand, Vietnam, & Filipina.",
+      subtitle: "Laju pertumbuhan riil 11 tahun (termasuk guncangan 2020 & pemulihan) · Indonesia vs Malaysia, Thailand, Vietnam, & Filipina.",
       unit: "%",
       prefix: "",
       decimals: 2,
@@ -104,9 +104,9 @@
     {#if show("moneter") && history.fx_monetary.fx_labels.length > 0}
       <WelfareLineChart
         title={`Kurs Rupiah Bulanan: USD/IDR & SGD/IDR (${history.fx_monetary.fx_labels[0]?.slice(0, 4)}–${history.fx_monetary.fx_labels.at(-1)?.slice(0, 4)})`}
-        subtitle={`Rata-rata bulanan (${history.fx_monetary.fx_labels.length} bulan) dari catatan harian ECB — gerakkan kursor/sentuh grafik untuk membaca kurs tiap bulan.`}
+        subtitle={`Rata-rata bulanan (${history.fx_monetary.fx_labels.length} bulan) dari catatan harian ECB · gerakkan kursor/sentuh grafik untuk membaca kurs tiap bulan.`}
         scope="7 Tahun · Bulanan"
-        source="ECB Reference Rates (Frankfurter API) — Agregasi Bulanan PostgreSQL Live"
+        source="ECB Reference Rates (Frankfurter API) · Agregasi Bulanan PostgreSQL Live"
         prefix="Rp"
         decimals={0}
         labels={history.fx_monetary.fx_labels}
@@ -125,10 +125,10 @@
         </div>
         {#if monMetric === "birate"}
           <WelfareLineChart
-            title="Suku Bunga Acuan Bank Indonesia — BI-Rate (2015–2026)"
+            title="Suku Bunga Acuan Bank Indonesia · BI-Rate (2015–2026)"
             subtitle={`Seri 12 tahun (${history.fx_monetary.mon_labels.length} bulan): siklus penurunan era pandemi (3,50%) hingga pengetatan kembali menjaga Rupiah.`}
             scope="12 Tahun · BIS SDMX"
-            source="Bank Indonesia via BIS SDMX (WS_CBPOL) — PostgreSQL Live"
+            source="Bank Indonesia via BIS SDMX (WS_CBPOL) · PostgreSQL Live"
             unit="%"
             decimals={2}
             labels={history.fx_monetary.mon_labels}
@@ -136,10 +136,10 @@
           />
         {:else}
           <WelfareLineChart
-            title="Indeks Daya Saing Riil Rupiah — REER Indonesia (2015–2026)"
+            title="Indeks Daya Saing Riil Rupiah · REER Indonesia (2015–2026)"
             subtitle="Nilai di atas 100 menandakan Rupiah riil lebih kuat terhadap 64 mitra dagang utama (berpengaruh pada daya saing ekspor)."
             scope="12 Tahun · BIS SDMX"
-            source="BIS SDMX (WS_EER Indonesia, Indeks 2020=100) — PostgreSQL Live"
+            source="BIS SDMX (WS_EER Indonesia, Indeks 2020=100) · PostgreSQL Live"
             decimals={1}
             referenceLines={[{ value: 100, label: "Basis 100", color: "var(--ink-muted)" }]}
             labels={history.fx_monetary.mon_labels}
@@ -160,7 +160,7 @@
             title="Komoditas Penggerak Mempawah: Sawit CPO & Aluminium (2015–2026)"
             subtitle={`Seri 12 tahun (${history.commodities.labels.length} bulan): langsung memengaruhi pendapatan kebun sawit Kalbar & ekonomi smelter alumina SGAR.`}
             scope="12 Tahun · USD/ton"
-            source="World Bank Commodity Markets (Pink Sheet) — PostgreSQL Live"
+            source="World Bank Commodity Markets (Pink Sheet) · PostgreSQL Live"
             prefix="$"
             decimals={0}
             labels={history.commodities.labels}
@@ -171,10 +171,10 @@
           />
         {:else}
           <WelfareLineChart
-            title="Harga Karet Alam Global — TSR20 (2015–2026)"
+            title="Harga Karet Alam Global · TSR20 (2015–2026)"
             subtitle="Seri 12 tahun: cerminan langsung tekanan atau perbaikan harga getah petani karet rakyat pedalaman."
             scope="12 Tahun · USD/kg"
-            source="World Bank Commodity Markets (Pink Sheet) — PostgreSQL Live"
+            source="World Bank Commodity Markets (Pink Sheet) · PostgreSQL Live"
             prefix="$"
             unit="/kg"
             decimals={2}
@@ -194,7 +194,7 @@
             title="Tekanan Biaya Pangan & Tani: Beras Thai 5% & Pupuk Urea (2015–2026)"
             subtitle="Seri 12 tahun: lonjakan harga pupuk dunia & beras acuan global menjadi sinyal dini 1–3 bulan bagi belanja dapur dan biaya tanam."
             scope="12 Tahun · USD/ton"
-            source="World Bank Commodity Markets (Pink Sheet) — PostgreSQL Live"
+            source="World Bank Commodity Markets (Pink Sheet) · PostgreSQL Live"
             prefix="$"
             decimals={0}
             labels={history.commodities.labels}
@@ -205,10 +205,10 @@
           />
         {:else}
           <WelfareLineChart
-            title="Harga Minyak Mentah Global — Brent (2015–2026)"
+            title="Harga Minyak Mentah Global · Brent (2015–2026)"
             subtitle="Seri 12 tahun: setiap kenaikan tajam menekan subsidi energi APBN dan ongkos solar melaut nelayan pesisir."
             scope="12 Tahun · USD/barel"
-            source="World Bank Commodity Markets (Pink Sheet) — PostgreSQL Live"
+            source="World Bank Commodity Markets (Pink Sheet) · PostgreSQL Live"
             prefix="$"
             unit="/bbl"
             decimals={1}
@@ -225,7 +225,7 @@
         title={`Sinyal Iklim Global NOAA ENSO ONI (${history.climate.enso_labels[0]?.slice(0, 4)}–${history.climate.enso_labels.at(-1)?.slice(0, 4)})`}
         subtitle={`Seri 17 tahun (${history.climate.enso_labels.length} bulan): di atas +0,5°C memicu El Nino (kering/karhutla) dan di bawah -0,5°C memicu La Nina (hujan tinggi/banjir).`}
         scope="17 Tahun · NOAA CPC"
-        source="NOAA Climate Prediction Center (Oceanic Nino Index) — PostgreSQL Live"
+        source="NOAA Climate Prediction Center (Oceanic Nino Index) · PostgreSQL Live"
         unit=" °C"
         decimals={2}
         referenceLines={[
@@ -242,7 +242,7 @@
         title={`Rekam Curah Hujan Bulanan Kab. Mempawah (${history.climate.rain_labels[0]?.slice(0, 4)}–${history.climate.rain_labels.at(-1)?.slice(0, 4)})`}
         subtitle={`Seri 9 tahun (${history.climate.rain_labels.length} bulan): pola musim basah & puncak hujan ekstrem untuk mitigasi banjir pesisir dan kalender tanam padi.`}
         scope="9 Tahun · ERA5"
-        source="Open-Meteo ERA5 Historical Archive (Koordinat Kab. Mempawah) — PostgreSQL Live"
+        source="Open-Meteo ERA5 Historical Archive (Koordinat Kab. Mempawah) · PostgreSQL Live"
         unit=" mm"
         decimals={0}
         labels={history.climate.rain_labels}
@@ -262,7 +262,7 @@
           title={aseanMeta.title}
           subtitle={aseanMeta.subtitle}
           scope="11 Tahun · 5 Negara ASEAN"
-          source="World Bank Open Data WDI (IDN, MYS, THA, VNM, PHL; 2015–2025) — PostgreSQL Live"
+          source="World Bank Open Data WDI (IDN, MYS, THA, VNM, PHL; 2015–2025) · PostgreSQL Live"
           prefix={aseanMeta.prefix}
           unit={aseanMeta.unit}
           decimals={aseanMeta.decimals}

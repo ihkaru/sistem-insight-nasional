@@ -74,7 +74,7 @@
         subtitle="Ringkasan puncak curah hujan, suhu maksimum, dan kecepatan angin 3 hari ke depan untuk acuan harian petani padi, pekebun, dan nelayan pesisir."
         scope="9 Kecamatan · Auto-Sync 07:15 WIB"
         caption="Prakiraan cuaca BMKG 3 hari per kecamatan di Kabupaten Mempawah (hujan maksimum, suhu maksimum, dan angin maksimum)"
-        source="BMKG Open Data Prakiraan Cuaca Desa (api.bmkg.go.id) — PostgreSQL Live"
+        source="BMKG Open Data Prakiraan Cuaca Desa (api.bmkg.go.id) · PostgreSQL Live"
       >
         {#snippet icon()}
           <CloudRain size={17} />

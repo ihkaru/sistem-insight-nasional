@@ -30,7 +30,7 @@
   <div class="hero-kicker">Kabupaten Mempawah · Data Resmi Terverifikasi · {macro.doctor_badge}</div>
   <h1 id="gateway-heading">Anda membuka portal ini sebagai siapa?</h1>
   <p class="hero-lead">
-    Pilih peran Anda agar bahan bacaan, grafik resmi, timeline, dan jadwal langsung menyesuaikan fokus Anda — tanpa perlu menyaring seluruh daftar dokumen. Dapat diganti kapan saja.
+    Pilih peran Anda agar bahan bacaan, grafik resmi, timeline, dan jadwal langsung menyesuaikan fokus Anda · tanpa perlu menyaring seluruh daftar dokumen. Dapat diganti kapan saja.
   </p>
 
   <div class="role-grid" aria-label="Pilihan Peran Pengguna">

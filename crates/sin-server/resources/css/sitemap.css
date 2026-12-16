@@ -7,7 +7,7 @@
 .scope-ribbon-inner {
   max-width: var(--max-page);
   margin: 0 auto;
-  padding: 0.45rem 1.25rem;
+  padding: 0.15rem 1.25rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -22,45 +22,30 @@
 .scope-crumbs {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.45rem;
   flex-wrap: wrap;
   color: var(--ink-secondary);
 }
 
-.scope-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.14rem 0.5rem;
-  border-radius: 999px;
-  background: var(--bg-sheet);
-  border: 1px solid var(--border-rule);
+.scope-crumb {
+  color: var(--ink-secondary);
 }
 
-.scope-pill.is-national {
+.scope-crumb.is-active-locus {
   color: var(--brand-teal);
   font-weight: 600;
 }
 
-.scope-pill.is-active-locus {
-  background: var(--bg-teal-soft);
-  border-color: var(--brand-teal);
-  color: var(--ink-primary);
-}
-
 .scope-sep {
-  opacity: 0.55;
-  flex-shrink: 0;
-}
-
-.scope-meta {
   color: var(--ink-muted);
+  flex-shrink: 0;
 }
 
 .scope-link {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  min-height: 44px;
   font-weight: 600;
   color: var(--brand-teal);
   text-decoration: none;

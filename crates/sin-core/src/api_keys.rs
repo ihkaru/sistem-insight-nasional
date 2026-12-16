@@ -35,7 +35,7 @@ pub struct ApiKeyRegisterInput {
     pub scopes: Vec<String>,
     #[serde(default)]
     pub expires_in_days: Option<i64>,
-    /// Anti-bot honeypot field — must stay empty for legitimate requests.
+    /// Anti-bot honeypot field · must stay empty for legitimate requests.
     #[serde(default)]
     pub website: Option<String>,
 }
@@ -59,7 +59,7 @@ pub struct ApiKeyMetadata {
 
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
 pub struct ApiKeyIssuedResponse {
-    /// Plaintext secret key — displayed ONCE ONLY upon creation or rotation.
+    /// Plaintext secret key · displayed ONCE ONLY upon creation or rotation.
     pub api_key: String,
     pub warning: String,
     pub metadata: ApiKeyMetadata,
@@ -227,7 +227,7 @@ impl CentralStore {
 
         Ok(ApiKeyIssuedResponse {
             api_key: raw_key,
-            warning: "Simpan API key ini sekarang juga — server hanya menyimpan hash SHA-256 dan tidak dapat menampilkan ulang kunci mentah ini.".into(),
+            warning: "Simpan API key ini sekarang juga · server hanya menyimpan hash SHA-256 dan tidak dapat menampilkan ulang kunci mentah ini.".into(),
             metadata: ApiKeyMetadata {
                 key_id,
                 key_prefix,

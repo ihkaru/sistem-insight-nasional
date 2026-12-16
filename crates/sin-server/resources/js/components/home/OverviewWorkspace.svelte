@@ -1,10 +1,7 @@
 <script lang="ts">
   import { Link } from "@inertiajs/svelte";
   import { fly } from "svelte/transition";
-  import Activity from "lucide-svelte/icons/activity";
-  import HelpCircle from "lucide-svelte/icons/help-circle";
   import Presentation from "lucide-svelte/icons/presentation";
-  import Badge from "@/components/ui/Badge.svelte";
   import KpiStrip from "@/components/ui/KpiStrip.svelte";
   import ChartFigure from "@/components/ui/ChartFigure.svelte";
   import ArticleCard from "@/components/ui/ArticleCard.svelte";
@@ -38,7 +35,7 @@
     { label: `Ekonomi ${macro.pdrb_quarter_label ?? "TW III 2026*"}`, value: macro.pdrb_q1_yoy, note: `Sementara (tahunan 2026 blm rilis) · #2 Kalbar · ${macro.pdrb_q1_adhb}` },
     { label: "Pengangguran (2026)", value: macro.tpt_2026, note: "Target RPJMD 2026: 6,42% · rilis parsial" },
     { label: `Kemiskinan (${macro.kemiskinan_year ?? "2026"})`, value: macro.kemiskinan_2025, note: "Target RPJMD 2026: 4,77%" },
-    { label: "IPM Mempawah (2026)", value: macro.ipm_2026, note: `Harapan hidup 75,13 th · ${macro.doctor_badge}` },
+    { label: "IPM Mempawah (2026)", value: macro.ipm_2026, note: "Harapan hidup 75,13 th · Susenas & IPM BPS" },
   ]);
 
   const overviewCharts = $derived(charts.filter((c) => c.show_in_overview));
@@ -66,26 +63,23 @@
 
 <section aria-label="Gambaran Besar Keseluruhan Portal" in:fly={{ y: 10, duration: 220 }}>
   <section class="hero">
-    <div class="hero-kicker">Gambaran Besar · Kabupaten Mempawah · {macro.doctor_badge}</div>
-    <h1>Bahan Insight Kebijakan &amp; Tata Kelola Data Mempawah — Nyaman Dibaca di Ponsel, Siap Dipaparkan.</h1>
+    <div class="hero-kicker">Kabupaten Mempawah · Data Resmi Terverifikasi</div>
+    <h1>Bahan Insight Kebijakan &amp; Tata Kelola Data Mempawah: Nyaman Dibaca di Ponsel, Siap Dipaparkan.</h1>
     <p class="hero-lead">
       Disarikan dari <strong>{macro.total_observations} catatan data resmi terverifikasi</strong> untuk mendukung rapat Pimpinan Daerah, pembinaan 23 OPD, Walidata Diskominfo, TPID, dan 4 Desa Cantik menjelang batas tahun anggaran <strong>31 Desember 2026</strong>.
     </p>
     <div class="masthead-actions">
       <Link href="/kesejahteraan?mode=paparan" class="btn btn-primary">
-        <Presentation size={15} />
+        <Presentation size={15} aria-hidden="true" />
         <span>1-Klik Paparan Kesejahteraan &amp; DTSEN</span>
       </Link>
       <Link href="/kesejahteraan#tanya-jawab-rapat" class="btn btn-teal">
-        <HelpCircle size={15} />
         <span>Tanya Jawab TPAK &amp; DTSEN</span>
       </Link>
       <Link href="/kebijakan/paparan" class="btn btn-quiet">
-        <Presentation size={15} />
         <span>Paparan 5 Kebijakan (15 Mnt)</span>
       </Link>
       <Link href="/kualitas-pertumbuhan" class="btn btn-quiet">
-        <Activity size={15} />
         <span>Kualitas Pertumbuhan</span>
       </Link>
     </div>
@@ -94,9 +88,9 @@
 
   <section class="spotlight" aria-label="Paparan Terpadu Artikel & Slide">
     <div>
-      <Badge tone="warn">Artikel &amp; Paparan Satu Sumber · Tanpa Duplikasi</Badge>
-      <h2>Ringkasan Eksekutif Pimpinan — Bisa Dibaca Utuh &amp; Langsung Dipaparkan</h2>
-      <p>Gunakan komponen artikel dan grafik resmi yang sama persis untuk rapat pimpinan — cukup alihkan tombol <strong>Mode Artikel ↔ Mode Paparan</strong> lengkap dengan transisi halus, catatan pembicara, dan layar audiens.</p>
+      <div class="kicker" style="color: var(--accent-clay)">Artikel &amp; Paparan Satu Sumber</div>
+      <h2>Ringkasan Eksekutif Pimpinan: Bisa Dibaca Utuh &amp; Langsung Dipaparkan</h2>
+      <p>Gunakan komponen artikel dan grafik resmi yang sama persis untuk rapat pimpinan. Alihkan tombol <strong>Gulir Halaman ↔ Mode Paparan</strong> untuk membuka slide horizontal, catatan pembicara, dan layar audiens.</p>
     </div>
     <div style="display:flex; gap:0.5rem; flex-wrap:wrap; flex-shrink:0">
       <Link href="/insight/ringkasan-eksekutif-pimpinan?mode=paparan" class="btn btn-primary">Mulai Mode Paparan</Link>
@@ -159,8 +153,8 @@
 
   <details class="team-drawer">
     <summary>
-      <span><strong>Ruang Tim Pembina &amp; Pakar</strong> — {expertCards.length} Draf Pengisian Konteks Indikator &amp; Peta Sponsor</span>
-      <Badge tone="warn">Khusus Tim BPS &amp; Pengampu</Badge>
+      <span><strong>Ruang Tim Pembina &amp; Pakar</strong> ({expertCards.length} draf pengisian konteks indikator &amp; peta sponsor)</span>
+      <span class="mono" style="font-size: 0.74rem; color: var(--status-warn); font-weight: 700">Khusus Tim BPS &amp; Pengampu</span>
     </summary>
     <div class="team-drawer-body">
       <p class="wave-sub" style="margin: 0 0 1rem;">

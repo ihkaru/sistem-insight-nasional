@@ -162,7 +162,7 @@
       title="16. Distribusi Pengeluaran & Gizi 40%-40%-20% (2026)"
       subtitle="Rasio pengeluaran per kapita 20% Teratas (Rp2,23 jt) vs 40% Terbawah (Rp821 rb) = 2,72× (semua RSE <= 4,3%)."
       scope="Kab. Mempawah"
-      source="BPS Kab. Mempawah — Statistik Kesra 2026 Tabel 7.1, 7.2, 7.3 & Lampiran 32–34 (RSE < 3%)"
+      source="BPS Kab. Mempawah · Statistik Kesra 2026 Tabel 7.1, 7.2, 7.3 & Lampiran 32–34 (RSE < 3%)"
       items={distBars}
     />
     {/if}
@@ -189,7 +189,7 @@
       title="18. Disparitas Infrastruktur & Keuangan Desa (Podes 2025)"
       subtitle="4/6 desa di Sadaniang masih blankspot internet & 3/6 jalan diperkeras non-aspal; 60/67 desa/kel tanpa bank fisik."
       scope="67 Desa/Kel Mempawah"
-      source="BPS Kab. Mempawah — Statistik Potensi Desa (Podes) 2025 Tabel 4.4, 4.7, 5.2, 5.3, & 6.1"
+      source="BPS Kab. Mempawah · Statistik Potensi Desa (Podes) 2025 Tabel 4.4, 4.7, 5.2, 5.3, & 6.1"
       items={podesBars}
       maxOverride={67}
     />
@@ -202,7 +202,7 @@
           ? `16 tahun informal Kalbar (70,20% pada 2011 -> 58,19% pada 2026); setengah pengangguran memuncak 10,42% (2020) lalu 7,95% (2026).`
           : "Sakernas Prov. Kalbar 2011–2026."}
         scope="Konteks Provinsi (6100)"
-        source="BPS Prov. Kalbar — WebAPI Var 289 (2011–2018), Keadaan Angkatan Kerja Ags 2019–2023, & BRS 71/11/61 (2024–2026)"
+        source="BPS Prov. Kalbar · WebAPI Var 289 (2011–2018), Keadaan Angkatan Kerja Ags 2019–2023, & BRS 71/11/61 (2024–2026)"
         unit="%"
         labels={provLabels}
         series={[
@@ -217,7 +217,7 @@
         title="20. Postur Keuangan Pemerintah Desa (APBDesa 2025 · 60 Desa)"
         subtitle="Rilis perdana 26 Nov 2026: PADes baru Rp130,6 jt vs transfer Rp136,03 M; belanja pemberdayaan Rp18,41 M (RSE <= 2,01%)."
         scope="60 Desa Kab. Mempawah"
-        source="BPS Prov. Kalbar — Statistik Keuangan Pemerintah Desa 2024 & 2025 Tabel 12 & Tabel 21 (26 Nov 2026)"
+        source="BPS Prov. Kalbar · Statistik Keuangan Pemerintah Desa 2024 & 2025 Tabel 12 & Tabel 21 (26 Nov 2026)"
         items={apbdesBars}
       />
     {/if}
@@ -230,7 +230,7 @@
         subtitle="Seluruh estimasi kelompok pengeluaran memiliki RSE 1,14%–2,84% (jauh di bawah ambang 25% laik publikasi BPS)."
         scope="Kab. Mempawah · 2026"
         caption="Tabel distribusi pengeluaran 40%-40%-20%, konsumsi kalori/protein, dan Relative Standard Error (RSE) Susenas 2026"
-        source="BPS Kab. Mempawah — Statistik Kesejahteraan Rakyat 2026 Tabel 7.1–7.3 & Lampiran 32–34"
+        source="BPS Kab. Mempawah · Statistik Kesejahteraan Rakyat 2026 Tabel 7.1–7.3 & Lampiran 32–34"
       >
         {#snippet icon()}
           <Layers size={17} />

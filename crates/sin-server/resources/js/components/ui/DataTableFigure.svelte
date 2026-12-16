@@ -1,6 +1,5 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
-  import Badge from "@/components/ui/Badge.svelte";
 
   interface Props {
     title: string;
@@ -32,9 +31,9 @@
     {#if scope || headerAction}
       <div class="welfare-chart-eyebrow">
         {#if scope}
-          <Badge tone={scope.includes("Kalbar") || scope.includes("Provinsi") ? "warn" : "neutral"}>
+          <span class="chart-scope-label" class:is-proxy={scope.includes("Kalbar") || scope.includes("Provinsi")}>
             {scope}
-          </Badge>
+          </span>
         {:else}
           <span></span>
         {/if}

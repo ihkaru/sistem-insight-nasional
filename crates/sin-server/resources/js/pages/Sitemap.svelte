@@ -101,39 +101,39 @@
       <div class="welfare-panel">
         <h2 style="margin: 0 0 0.55rem; font-size: 1.05rem">A. Halaman Publik &amp; Analitik</h2>
         <ul class="sitemap-list">
-          <li><Link href="/"><strong>/</strong> — Beranda Portal Berbasis Peran ({total_articles} bahan terkurasi)</Link></li>
-          <li><Link href="/kualitas-pertumbuhan"><strong>/kualitas-pertumbuhan</strong> — Pemantau Kualitas Pertumbuhan Ekonomi (tersedia Mode Paparan via <code>?mode=paparan</code>)</Link></li>
-          <li><Link href="/kesejahteraan"><strong>/kesejahteraan</strong> — Dashboard 5+1 Kesejahteraan Warga &amp; Peta Desil 1 (tersedia Mode Paparan via <code>?mode=paparan</code>)</Link></li>
-          <li><Link href="/kebijakan"><strong>/kebijakan</strong> — 5 Resep Kebijakan Kesejahteraan (tersedia Mode Paparan 9 Slide)</Link></li>
-          <li><Link href="/insight/ringkasan-eksekutif-pimpinan"><strong>/insight/&#123;slug&#125;</strong> — 22 Artikel Analitik (masing-masing mendukung <code>Mode Artikel ↔ Mode Paparan</code>)</Link></li>
-          <li><Link href="/api-docs"><strong>/api-docs</strong> — Portal Dokumentasi OpenAPI 3.1 &amp; Registrasi Mandiri API Key</Link></li>
-          <li><Link href="/peta-situs"><strong>/peta-situs</strong> — Peta Situs &amp; Hierarki Cakupan Nasional → Daerah</Link></li>
+          <li><Link href="/"><strong>/</strong> · Beranda Portal Berbasis Peran ({total_articles} bahan terkurasi)</Link></li>
+          <li><Link href="/kualitas-pertumbuhan"><strong>/kualitas-pertumbuhan</strong> · Pemantau Kualitas Pertumbuhan Ekonomi (tersedia Mode Paparan via <code>?mode=paparan</code>)</Link></li>
+          <li><Link href="/kesejahteraan"><strong>/kesejahteraan</strong> · Dashboard 5+1 Kesejahteraan Warga &amp; Peta Desil 1 (tersedia Mode Paparan via <code>?mode=paparan</code>)</Link></li>
+          <li><Link href="/kebijakan"><strong>/kebijakan</strong> · 5 Resep Kebijakan Kesejahteraan (tersedia Mode Paparan 9 Slide)</Link></li>
+          <li><Link href="/insight/ringkasan-eksekutif-pimpinan"><strong>/insight/&#123;slug&#125;</strong> · 22 Artikel Analitik (masing-masing mendukung <code>Mode Artikel ↔ Mode Paparan</code>)</Link></li>
+          <li><Link href="/api-docs"><strong>/api-docs</strong> · Portal Dokumentasi OpenAPI 3.1 &amp; Registrasi Mandiri API Key</Link></li>
+          <li><Link href="/peta-situs"><strong>/peta-situs</strong> · Peta Situs &amp; Hierarki Cakupan Nasional → Daerah</Link></li>
         </ul>
       </div>
 
       <div class="welfare-panel">
         <h2 style="margin: 0 0 0.55rem; font-size: 1.05rem">B. Jadwal, Tata Kelola, &amp; Operasi</h2>
         <ul class="sitemap-list">
-          <li><Link href="/timeline"><strong>/timeline</strong> — Timeline &amp; Jadwal Terpadu (Kalender + Peta Jalan)</Link></li>
-          <li><Link href="/timeline?sumber=calendar&tampilan=agenda"><strong>/timeline?sumber=calendar</strong> — Agenda Jadwal Resmi ({total_events} peristiwa · alias 301 dari <code>/kalender</code>)</Link></li>
-          <li><Link href="/peta-jalan"><strong>/peta-jalan</strong> — Ruang Kendali Peta Jalan ({roadmap_done}/{roadmap_total} selesai)</Link></li>
-          <li><Link href="/arsitektur"><strong>/arsitektur</strong> — Visualisasi Arsitektur FINOS CALM ({calm_models} model + SVG)</Link></li>
-          <li><Link href="/tata-kelola"><strong>/tata-kelola</strong> — Governance-as-Code NIST OSCAL: 38 Indikator EPSS × UU 28/2026 × Gerbang Anggaran</Link></li>
+          <li><Link href="/timeline"><strong>/timeline</strong> · Timeline &amp; Jadwal Terpadu (Kalender + Peta Jalan)</Link></li>
+          <li><Link href="/timeline?sumber=calendar&tampilan=agenda"><strong>/timeline?sumber=calendar</strong> · Agenda Jadwal Resmi ({total_events} peristiwa · alias 301 dari <code>/kalender</code>)</Link></li>
+          <li><Link href="/peta-jalan"><strong>/peta-jalan</strong> · Ruang Kendali Peta Jalan ({roadmap_done}/{roadmap_total} selesai)</Link></li>
+          <li><Link href="/arsitektur"><strong>/arsitektur</strong> · Visualisasi Arsitektur FINOS CALM ({calm_models} model + SVG)</Link></li>
+          <li><Link href="/tata-kelola"><strong>/tata-kelola</strong> · Governance-as-Code NIST OSCAL: 38 Indikator EPSS × UU 28/2026 × Gerbang Anggaran</Link></li>
         </ul>
       </div>
 
       <div class="welfare-panel">
         <h2 style="margin: 0 0 0.55rem; font-size: 1.05rem">C. Antarmuka JSON Terbuka (Agent-Ready API)</h2>
         <ul class="sitemap-list">
-          <li><a href="/api/v1/openapi.json"><strong>GET /api/v1/openapi.json</strong> — Spesifikasi OpenAPI 3.1.0 seluruh endpoint publik &amp; data PostgreSQL</a></li>
-          <li><a href="/api/v1/growth-quality"><strong>GET /api/v1/growth-quality</strong> — Kualitas Pertumbuhan Ekonomi (Indonesia &amp; Mempawah)</a></li>
-          <li><a href="/api/v1/welfare"><strong>GET /api/v1/welfare</strong> — Data terstruktur Dashboard 5+1 &amp; 26 grafik visual</a></li>
-          <li><a href="/api/v1/policy-brief"><strong>GET /api/v1/policy-brief</strong> — 5 resep kebijakan terstruktur &amp; 9 slide paparan</a></li>
-          <li><a href="/api/v1/architecture"><strong>GET /api/v1/architecture</strong> — Katalog model, alur, kontrol, &amp; SVG CALM</a></li>
-          <li><a href="/api/v1/calendar"><strong>GET /api/v1/calendar</strong> — Kalender tenggat resmi lintas peran</a></li>
-          <li><a href="/api/v1/timeline"><strong>GET /api/v1/timeline</strong> — Gabungan jadwal kalender &amp; fase roadmap</a></li>
-          <li><a href="/api/v1/taxonomy"><strong>GET /api/v1/taxonomy</strong> — Taksonomi resmi peran, status, &amp; kategori portal</a></li>
-          <li><strong>GET /api/v1/indicators, /observations, /documents</strong> — Akses penuh seluruh data PostgreSQL dengan paginasi kursor (memerlukan API Key)</li>
+          <li><a href="/api/v1/openapi.json"><strong>GET /api/v1/openapi.json</strong> · Spesifikasi OpenAPI 3.1.0 seluruh endpoint publik &amp; data PostgreSQL</a></li>
+          <li><a href="/api/v1/growth-quality"><strong>GET /api/v1/growth-quality</strong> · Kualitas Pertumbuhan Ekonomi (Indonesia &amp; Mempawah)</a></li>
+          <li><a href="/api/v1/welfare"><strong>GET /api/v1/welfare</strong> · Data terstruktur Dashboard 5+1 &amp; 26 grafik visual</a></li>
+          <li><a href="/api/v1/policy-brief"><strong>GET /api/v1/policy-brief</strong> · 5 resep kebijakan terstruktur &amp; 9 slide paparan</a></li>
+          <li><a href="/api/v1/architecture"><strong>GET /api/v1/architecture</strong> · Katalog model, alur, kontrol, &amp; SVG CALM</a></li>
+          <li><a href="/api/v1/calendar"><strong>GET /api/v1/calendar</strong> · Kalender tenggat resmi lintas peran</a></li>
+          <li><a href="/api/v1/timeline"><strong>GET /api/v1/timeline</strong> · Gabungan jadwal kalender &amp; fase roadmap</a></li>
+          <li><a href="/api/v1/taxonomy"><strong>GET /api/v1/taxonomy</strong> · Taksonomi resmi peran, status, &amp; kategori portal</a></li>
+          <li><strong>GET /api/v1/indicators, /observations, /documents</strong> · Akses penuh seluruh data PostgreSQL dengan paginasi kursor (memerlukan API Key)</li>
         </ul>
       </div>
 

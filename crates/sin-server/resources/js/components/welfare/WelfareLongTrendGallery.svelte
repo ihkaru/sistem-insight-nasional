@@ -56,7 +56,7 @@
         title="21. Evolusi Ketimpangan Pengeluaran: Rasio Gini (2011–2025)"
         subtitle="Seri 15 tahun: memuncak ke 0,351 (2016) lalu melandai ke 0,257 (2025); konteks Kalbar Mar 2026 tercatat 0,311."
         scope="Kab. Mempawah"
-        source="BPS Kab. Mempawah — WebAPI Tabel Rasio Gini (2011–2025) & BRS Kemiskinan Kalbar Mar 2026"
+        source="BPS Kab. Mempawah · WebAPI Tabel Rasio Gini (2011–2025) & BRS Kemiskinan Kalbar Mar 2026"
         decimals={3}
         labels={giniLabels}
         series={[
@@ -70,7 +70,7 @@
         title="22. Kecukupan Gizi: Konsumsi Kalori Harian (2009–2026)"
         subtitle="Seri 17 titik (2021 tdk tersedia): seluruh tahun berada di bawah AKG 2.100 kkal/kap/hr (2026: 1.912 kkal; B40: 1.619 kkal)."
         scope="Kab. Mempawah"
-        source="BPS Kab. Mempawah — WebAPI Var 364 (2009–2020), Konsumsi Kalbar (2022–2025), & Kesra Mempawah 2026 Tabel 7.2"
+        source="BPS Kab. Mempawah · WebAPI Var 364 (2009–2020), Konsumsi Kalbar (2022–2025), & Kesra Mempawah 2026 Tabel 7.2"
         decimals={0}
         unit=" kkal"
         labels={nutritionLabels}
@@ -85,7 +85,7 @@
         title="23. Trajektori UMK Kab. Mempawah (2019–2026)"
         subtitle="Naik dari Rp2,23 jt (2019) menjadi Rp3,22 jt (2026, SK Gub 1355/NAKERTRAN/2025); UMP Kalbar 2027 tercatat Rp3,32 jt."
         scope="Kab. Mempawah · 2019–2026"
-        source="Disnakertrans Prov. Kalbar (sudahinakertrans.kalbarprov.go.id) — SK Gubernur Kalbar 2018–2025"
+        source="Disnakertrans Prov. Kalbar (sudahinakertrans.kalbarprov.go.id) · SK Gubernur Kalbar 2018–2025"
         decimals={2}
         unit=" jt"
         labels={umkHistLabels}
@@ -100,7 +100,7 @@
         title="24. Tren Keuangan Pemerintah Desa (APBDesa 2022–2025*)"
         subtitle="60 desa Mempawah: realisasi pendapatan naik Rp127,20 M (2022) ke Rp137,83 M (2024); 2025* angka anggaran (Rp146,76 M belanja)."
         scope="60 Desa Kab. Mempawah"
-        source="BPS Prov. Kalbar — Statistik Keuangan Pemerintah Desa 2022–2023 Tabel 14 & 2023–2025 Tabel 12"
+        source="BPS Prov. Kalbar · Statistik Keuangan Pemerintah Desa 2022–2023 Tabel 14 & 2023–2025 Tabel 12"
         decimals={2}
         unit=" M"
         labels={apbdesLabels}
@@ -118,7 +118,7 @@
         title="25. Harga Beras Pasar Sebukit Rama (36 Bulan, 2024–2026)"
         subtitle="Rata-rata bulanan dari 32.983 catatan harian SP2KP (707 hari pasar): Medium Rp13,0–15,8 rb/kg & Premium Rp15,4–17,5 rb/kg (7 Des 2026 di atas HET)."
         scope="Pasar Sebukit Rama · 36 Bln"
-        source="SP2KP Kemendag RI — API Publik /trx/harga-harian pasar_id=517 (2024-01-02 s.d. 2026-12-07)"
+        source="SP2KP Kemendag RI · API Publik /trx/harga-harian pasar_id=517 (2024-01-02 s.d. 2026-12-07)"
         decimals={2}
         unit=" rb"
         labels={sp2kpLabels}
@@ -132,7 +132,7 @@
         title="26. Volatilitas Cabai Pasar Sebukit Rama (36 Bulan, 2024–2026)"
         subtitle="Lonjakan musiman ekstrem menjelang Ramadan & akhir tahun: Cabai Rawit memuncak Rp115,8 rb/kg (Mar 2025) & Rp95,5 rb/kg (Okt 2026)."
         scope="Pasar Sebukit Rama · 36 Bln"
-        source="SP2KP Kemendag RI — API Publik /trx/harga-harian pasar_id=517 (2024-01-02 s.d. 2026-12-07)"
+        source="SP2KP Kemendag RI · API Publik /trx/harga-harian pasar_id=517 (2024-01-02 s.d. 2026-12-07)"
         decimals={1}
         unit=" rb"
         labels={sp2kpLabels}
