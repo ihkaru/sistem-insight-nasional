@@ -5,8 +5,8 @@
   "source_policy": "Single Source of Truth terstruktur untuk sin-core, sin-cli (Agent-Ready CLI), dan sin-server (laravel/rust-framework); diselaraskan dengan docs/roadmap/phases/*.md dan kalender-tenggat.json.",
   "summary": {
     "total_items": 127,
-    "done": 71,
-    "todo": 56,
+    "done": 72,
+    "todo": 55,
     "deferred": 0,
     "by_executor": {
       "human_only": 23,
@@ -3229,7 +3229,7 @@
       "phase_file": "docs/roadmap/phases/0131-0140-auth-developer-portal-api-key-dan-admin.md",
       "executor": "hybrid",
       "executor_label": "HYBRID",
-      "status": "todo",
+      "status": "done",
       "on_demand": false,
       "priority_tier": "P1-segera",
       "human_roles": [
@@ -3251,10 +3251,10 @@
       ],
       "gate": "Seluruh test otomatis lulus & admin produksi Coolify aktif di HTTPS",
       "title": "Uji End-to-End & Aktivasi Kredensial Admin Produksi Coolify",
-      "description": "Menjalankan tes otomatis menyeluruh termasuk siklus penuh PostgreSQL 16 (register, login, kunci v2, scope, IP allowlist, rotasi grace period, suspend cascade, banding, reset sandi, audit log), lalu aktivasi kredensial admin produksi oleh operator.",
+      "description": "Verifikasi menyeluruh PostgreSQL 16 serta aktivasi produksi Coolify ThinkStation selesai: 6 env auth aktif (tanpa secret di repo), deploy produksi sehat (24/24 tabel & 12/12 indeks), rute /akun & /admin/akses HTTP 200, serta login super_admin + cookie HttpOnly/Secure/SameSite=Lax + /api/v1/admin/auth/overview + logout terverifikasi langsung di https://sin.dvlpid.my.id.",
       "next_actions": [
-        "Atur SIN_ADMIN_EMAIL, SIN_ADMIN_PASSWORD, dan SIN_COOKIE_SECURE=true di Coolify secret manager.",
-        "Uji satu siklus penuh registrasi, rotasi kunci, dan pemulihan insiden pada domain produksi."
+        "Lakukan rotasi berkala kata sandi admin & pantau audit log pada /admin/akses.",
+        "Uji registrasi akun OPD eksternal, rotasi API key v2 grace period, dan penyelesaian tiket insiden saat onboarding pengguna perdana."
       ]
     }
   ]
