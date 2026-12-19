@@ -22,7 +22,7 @@ title: "Portal Web Inertia.js Svelte 5 dan Vite 8"
         </tr>
         <tr>
             <th>Description</th>
-            <td>Antarmuka SPA modular berbasiskan @inertiajs/svelte, Svelte 5, Vite 8, dan Bun dengan komponen &lt;&#x3D; 300 baris per berkas (UI-01): halaman Beranda lintas 6 peran, Jira Timeline (/timeline), Kalender, Peta Jalan, Arsitektur CALM SSoT (/arsitektur), Artikel SVG Dinamis, dan Deck.</td>
+            <td>Antarmuka SPA modular berbasiskan @inertiajs/svelte, Svelte 5, Vite 8, dan Bun dengan komponen &lt;&#x3D; 300 baris per berkas (UI-01): halaman Beranda lintas 6 peran, Jira Timeline (/timeline), Kalender, Peta Jalan, Arsitektur CALM SSoT (/arsitektur), Portal Pengembang (/akun), Konsol Admin Akses (/admin/akses), Artikel SVG Dinamis, dan Deck.</td>
         </tr>
         <tr>
             <th>Node Type</th>

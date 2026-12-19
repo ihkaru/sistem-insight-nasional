@@ -3,12 +3,14 @@ use laravel::container::Inject;
 use laravel::http::{Next, Request, Response, middleware};
 use laravel::prelude::*;
 use serde_json::json;
-use sin_core::{ApiKeyVerification, constant_time_eq};
+use sin_core::{
+    ApiKeyVerification, TieredRateLimiter, constant_time_eq, ip_matches_allowlist,
+    scope_allows_request,
+};
 
 use crate::services::SinRuntime;
 
 /// Configuration section for API key authentication (`SIN_API_KEY`, `SIN_API_KEYS`, and `SIN_REVOKED_API_KEYS` killswitch).
-/// Automatically read from environment variables (or test overrides via `.with_envs(...)`).
 #[derive(Clone, Debug, Section)]
 pub struct SinAuthConfig {
     #[env("SIN_API_KEY")]
@@ -75,6 +77,15 @@ pub fn extract_presented_api_key(request: &Request) -> Option<String> {
         .map(ToString::to_string)
 }
 
+fn caller_ip(request: &Request) -> String {
+    let ip = request.ip();
+    if ip.is_unspecified() {
+        "unknown".to_string()
+    } else {
+        ip.to_string()
+    }
+}
+
 fn problem_response(
     status: StatusCode,
     error_code: &str,
@@ -99,9 +110,14 @@ fn problem_response(
 }
 
 /// Protect `/api/v1/*` endpoints with `Authorization: Bearer <KEY>` or `X-API-Key: <KEY>`.
-/// Accepts both administrator env keys (`SIN_API_KEY` / `SIN_API_KEYS`) and self-service
-/// PostgreSQL-registered read-only keys (`sin_live_...`, SHA-256 hashed in `api_keys`).
-/// Enforces RFC 9457 Problem Details errors and least-privilege write separation.
+/// Enforcement pipeline:
+///   1. Env killswitch (`SIN_REVOKED_API_KEYS`)
+///   2. Env admin key (`SIN_API_KEY` / `SIN_API_KEYS`)
+///   3. PostgreSQL key v2/v1 verification (CRC32 checksum -> prefix -> constant-time SHA-256 -> cascade suspend -> expiry/grace)
+///   4. Optional IP/CIDR allowlist
+///   5. Per-key tiered rate limit (`rate_limit_per_min`)
+///   6. Granular least-privilege scope evaluation
+///   7. Warning header for rotating keys + non-PII telemetry update
 #[middleware]
 pub async fn require_api_key(
     auth: Section<SinAuthConfig>,
@@ -110,20 +126,21 @@ pub async fn require_api_key(
     next: Next,
 ) -> Response {
     let allowed = auth.allowed_keys();
-    if allowed.is_empty() {
-        return next.run(request).await;
-    }
-
     let path = request.path().to_string();
     let method = request.method().as_str().to_string();
+    let ip = caller_ip(&request);
     let provided = extract_presented_api_key(&request);
+
+    if allowed.is_empty() && provided.is_none() {
+        return next.run(request).await;
+    }
 
     let Some(candidate) = provided else {
         return problem_response(
             StatusCode::UNAUTHORIZED,
             "UNAUTHORIZED",
             "API Key Diperlukan",
-            "Kirim kunci lewat header `X-API-Key: sin_live_...` atau `Authorization: Bearer ...`. Belum punya kunci? Daftar mandiri gratis di /api-docs.",
+            "Kirim kunci lewat header `X-API-Key: sin_live_...` atau `Authorization: Bearer ...`. Daftar akun & kelola kunci di /akun.",
             &path,
         );
     };
@@ -133,17 +150,15 @@ pub async fn require_api_key(
             StatusCode::FORBIDDEN,
             "REVOKED_API_KEY",
             "API Key Dicabut",
-            "API key telah dicabut oleh administrator; buat atau gunakan kunci baru yang aktif di /api-docs.",
+            "API key telah dicabut oleh administrator; buat kunci baru yang aktif di /akun atau /api-docs.",
             &path,
         );
     }
 
-    // 1. Admin / service env keys have full read + write access
     if auth.is_admin_key(&candidate) {
         return next.run(request).await;
     }
 
-    // 2. Self-service PostgreSQL-registered API keys (`sin_live_...`)
     if let Ok(store) = runtime.store().await
         && let Ok(ver) = store.verify_api_key(&candidate).await
     {
@@ -151,37 +166,106 @@ pub async fn require_api_key(
             ApiKeyVerification::Active {
                 key_id,
                 scopes,
+                allowed_ips,
+                rate_limit_per_min,
+                status,
+                grace_until,
                 ..
             } => {
-                let is_write = !matches!(method.as_str(), "GET" | "HEAD" | "OPTIONS");
-                let is_self_key_mgmt = path.ends_with("/auth/keys/rotate")
-                    || path.ends_with("/auth/keys/revoke");
-                let is_admin_only_path = path.ends_with("/auth/keys")
-                    || (path.contains("/auth/keys/") && path.ends_with("/revoke") && !path.ends_with("/auth/keys/revoke"));
-                let has_admin_scope = scopes.iter().any(|s| s == "write:admin");
-
-                if (is_write && !is_self_key_mgmt && !has_admin_scope)
-                    || (is_admin_only_path && !has_admin_scope)
-                {
+                if !ip_matches_allowlist(&ip, &allowed_ips) {
+                    store
+                        .record_api_key_event(&key_id, Some(&ip), Some("IP_NOT_ALLOWED"), false)
+                        .await;
                     return problem_response(
                         StatusCode::FORBIDDEN,
-                        "INSUFFICIENT_SCOPE",
-                        "Izin Cakupan Tidak Mencukupi",
-                        "Kunci registrasi mandiri bersifat baca-saja (read-only) untuk seluruh data statistik, progres, dokumen, & peta. Operasi tulis/ingesti hanya untuk kunci administrator.",
+                        "IP_NOT_ALLOWED",
+                        "Alamat IP Tidak Diizinkan",
+                        "Alamat IP pemanggil tidak berada dalam daftar allowlist kunci ini.",
                         &path,
                     );
                 }
 
-                let resp = next.run(request).await;
-                store.touch_api_key_usage(&key_id).await;
+                let rl = TieredRateLimiter::global()
+                    .check(&format!("apikey:{key_id}"), rate_limit_per_min);
+                if !rl.allowed {
+                    store
+                        .record_api_key_event(&key_id, Some(&ip), Some("KEY_RATE_LIMITED"), true)
+                        .await;
+                    return problem_response(
+                        StatusCode::TOO_MANY_REQUESTS,
+                        "KEY_RATE_LIMITED",
+                        "Kuota Kunci Terlampaui",
+                        &format!(
+                            "Batas laju kunci ({rate_limit_per_min}/menit) terlampaui. Coba lagi dalam {} detik.",
+                            rl.retry_after_secs
+                        ),
+                        &path,
+                    )
+                    .with_header("x-ratelimit-limit", rl.limit.to_string())
+                    .with_header("x-ratelimit-remaining", "0")
+                    .with_header("x-ratelimit-reset", rl.reset_epoch_secs.to_string())
+                    .with_header("retry-after", rl.retry_after_secs.to_string());
+                }
+
+                if !scope_allows_request(&scopes, &method, &path) {
+                    store
+                        .record_api_key_event(&key_id, Some(&ip), Some("INSUFFICIENT_SCOPE"), false)
+                        .await;
+                    return problem_response(
+                        StatusCode::FORBIDDEN,
+                        "INSUFFICIENT_SCOPE",
+                        "Izin Cakupan Tidak Mencukupi",
+                        "Cakupan (scope) API key Anda tidak mengizinkan operasi/endpoint ini. Atur atau buat kunci dengan cakupan yang sesuai di /akun.",
+                        &path,
+                    );
+                }
+
+                let mut resp = next.run(request).await;
+                if status == "rotating" {
+                    let warn_val = format!(
+                        "rotating; grace_until={}",
+                        grace_until.unwrap_or_else(|| "unknown".into())
+                    );
+                    resp = resp.with_header("x-sin-key-warning", warn_val);
+                }
+                resp = resp
+                    .with_header("x-ratelimit-limit", rl.limit.to_string())
+                    .with_header("x-ratelimit-remaining", rl.remaining.to_string())
+                    .with_header("x-ratelimit-reset", rl.reset_epoch_secs.to_string());
+                let err_code = if resp.status().is_client_error() || resp.status().is_server_error() {
+                    Some(format!("HTTP_{}", resp.status().as_u16()))
+                } else {
+                    None
+                };
+                store
+                    .record_api_key_event(&key_id, Some(&ip), err_code.as_deref(), false)
+                    .await;
                 return resp;
+            }
+            ApiKeyVerification::InvalidChecksum => {
+                return problem_response(
+                    StatusCode::UNAUTHORIZED,
+                    "INVALID_KEY_CHECKSUM",
+                    "Checksum API Key Tidak Valid",
+                    "Struktur API key rusak atau salah ketik (checksum CRC32 gagal). Periksa di panel Diagnostik pada /akun.",
+                    &path,
+                );
+            }
+            ApiKeyVerification::AccountSuspended => {
+                return problem_response(
+                    StatusCode::FORBIDDEN,
+                    "ACCOUNT_SUSPENDED",
+                    "Akun Pemilik Ditangguhkan",
+                    "Akun pemilik API key ini sedang ditangguhkan atau tidak aktif. Ajukan banding di /akun.",
+                    &path,
+                );
             }
             ApiKeyVerification::Revoked => {
                 return problem_response(
                     StatusCode::FORBIDDEN,
                     "REVOKED_API_KEY",
                     "API Key Dicabut",
-                    "API key ini sudah dicabut; silakan registrasi kunci baru di /api-docs.",
+                    "API key ini sudah dicabut; buat kunci baru melalui /akun atau /api-docs.",
                     &path,
                 );
             }
@@ -190,7 +274,7 @@ pub async fn require_api_key(
                     StatusCode::UNAUTHORIZED,
                     "EXPIRED_API_KEY",
                     "API Key Kedaluwarsa",
-                    "Masa berlaku API key telah habis; silakan daftar ulang atau rotasi kunci di /api-docs.",
+                    "Masa berlaku API key atau jendela rotasi telah berakhir; rotasi atau buat kunci baru di /akun.",
                     &path,
                 );
             }
@@ -202,7 +286,7 @@ pub async fn require_api_key(
         StatusCode::UNAUTHORIZED,
         "UNAUTHORIZED",
         "API Key Tidak Valid",
-        "API key tidak dikenali; periksa header `X-API-Key` atau `Authorization: Bearer`, atau buat kunci baru di /api-docs.",
+        "API key tidak dikenali; periksa header `X-API-Key` atau `Authorization: Bearer`, atau buat kunci baru di /akun.",
         &path,
     )
 }

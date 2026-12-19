@@ -769,6 +769,53 @@ pub async fn api_docs() -> Response {
     .into_response()
 }
 
+#[derive(Serialize)]
+struct AccountPortalProps {
+    initial_tab: &'static str,
+    allowed_scopes: Vec<&'static str>,
+    registration_mode: &'static str,
+}
+
+fn render_account_portal(initial_tab: &'static str) -> Response {
+    let registration_mode = if std::env::var("SIN_AUTH_REGISTRATION_MODE")
+        .map(|s| s.trim().eq_ignore_ascii_case("approval_required"))
+        .unwrap_or(false)
+    {
+        "approval_required"
+    } else {
+        "open"
+    };
+    inertia::render(
+        "AccountPortal",
+        AccountPortalProps {
+            initial_tab,
+            allowed_scopes: sin_core::ALLOWED_SELF_SERVICE_SCOPES.to_vec(),
+            registration_mode,
+        },
+    )
+    .into_response()
+}
+
+/// GET /akun — Developer Account Portal (multi-key v2, grace rotation, sessions, diagnostics, incidents)
+pub async fn account_portal() -> Response {
+    render_account_portal("login")
+}
+
+/// GET /masuk — Direct login tab on Developer Account Portal
+pub async fn login_page() -> Response {
+    render_account_portal("login")
+}
+
+/// GET /daftar — Direct registration tab on Developer Account Portal
+pub async fn register_page() -> Response {
+    render_account_portal("register")
+}
+
+/// GET /admin/akses — Admin Console for user management, API key controls, incidents, & audit logs
+pub async fn admin_auth_console() -> Response {
+    inertia::render("AdminAuthConsole", serde_json::json!({})).into_response()
+}
+
 /// GET /api-docs/scalar — Official MIT-licensed Scalar OpenAPI 3.1 Interactive Reference
 pub async fn api_docs_scalar() -> Response {
     const HTML: &str = r#"<!doctype html>

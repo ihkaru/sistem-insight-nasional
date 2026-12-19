@@ -51,6 +51,12 @@
         <button type="button" class="calm-tab" class:is-active={activeTab === "explorer"} onclick={() => (activeTab = "explorer")}>
           <Code2 size={14} /><span>Eksplorasi &amp; Coba Endpoint</span>
         </button>
+        <a href="/akun" class="calm-tab">
+          <KeyRound size={14} /><span>Portal Akun (Multi-Kunci &amp; Grace Rotation)</span>
+        </a>
+        <a href="/admin/akses" class="calm-tab">
+          <ShieldCheck size={14} /><span>Konsol Admin</span>
+        </a>
         <a href="/api-docs/scalar" target="_blank" rel="noopener" class="calm-tab">
           <ExternalLink size={14} /><span>Buka Scalar OpenAPI 3.1</span>
         </a>

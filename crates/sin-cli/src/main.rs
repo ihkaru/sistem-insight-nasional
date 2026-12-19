@@ -1,3 +1,4 @@
+mod auth_cmds;
 mod config;
 mod data_cmds;
 mod remote;
@@ -418,6 +419,12 @@ enum Commands {
     Feedback {
         #[command(subcommand)]
         action: FeedbackCommands,
+    },
+
+    /// Administrasi akun pengembang, pemulihan sandi, audit log keamanan, & diagnostik API key v2 (`ADR-0006`).
+    Auth {
+        #[command(subcommand)]
+        action: auth_cmds::AuthCommands,
     },
 
     /// Introspeksi JSON Schema offline untuk agen AI (todo | ingest | query | trace | quality | diversity | db | doctor | anomalies | sources | search | graph | geo).
@@ -2343,6 +2350,10 @@ async fn run(cli: Cli, json_mode: bool) -> SinResult<()> {
                 }
             };
             emit_output(&report, json_mode, print_anomalies_human)?;
+        }
+
+        Commands::Auth { action } => {
+            auth_cmds::run_auth_command(action, &eff.raw_database_url, json_mode).await?;
         }
 
         Commands::Feedback { action } => match action {

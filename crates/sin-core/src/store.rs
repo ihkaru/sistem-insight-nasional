@@ -314,6 +314,89 @@ const POSTGRES_DDL: &[&str] = &[
         revoke_reason TEXT,
         created_at TEXT NOT NULL
     )"#,
+    // 20. Developer & admin accounts (Argon2id hashes, NIST SP 800-63B policy, progressive lockout)
+    r#"CREATE TABLE IF NOT EXISTS auth_users (
+        user_id TEXT PRIMARY KEY,
+        email TEXT NOT NULL UNIQUE,
+        full_name TEXT NOT NULL,
+        organization TEXT NOT NULL,
+        role TEXT NOT NULL DEFAULT 'developer',
+        status TEXT NOT NULL DEFAULT 'active',
+        password_hash TEXT NOT NULL,
+        email_verified BOOLEAN NOT NULL DEFAULT FALSE,
+        max_api_keys INTEGER NOT NULL DEFAULT 5,
+        failed_login_attempts INTEGER NOT NULL DEFAULT 0,
+        locked_until TEXT,
+        last_login_at TEXT,
+        password_changed_at TEXT NOT NULL,
+        suspend_reason TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+    )"#,
+    // 21. Stateful server-side sessions (stores ONLY SHA-256 token hash + CSRF token, never raw token)
+    r#"CREATE TABLE IF NOT EXISTS auth_sessions (
+        session_id TEXT PRIMARY KEY,
+        user_id TEXT NOT NULL REFERENCES auth_users(user_id) ON DELETE CASCADE,
+        token_hash TEXT NOT NULL UNIQUE,
+        csrf_token TEXT NOT NULL,
+        user_agent TEXT,
+        ip_masked TEXT,
+        created_at TEXT NOT NULL,
+        last_seen_at TEXT NOT NULL,
+        expires_at TEXT NOT NULL,
+        revoked_at TEXT
+    )"#,
+    // 22. Single-use password reset & admin-assisted recovery tokens (SHA-256 hashed, short TTL)
+    r#"CREATE TABLE IF NOT EXISTS auth_recovery_tokens (
+        token_id TEXT PRIMARY KEY,
+        user_id TEXT NOT NULL REFERENCES auth_users(user_id) ON DELETE CASCADE,
+        token_hash TEXT NOT NULL UNIQUE,
+        purpose TEXT NOT NULL,
+        issued_by TEXT,
+        expires_at TEXT NOT NULL,
+        used_at TEXT,
+        created_at TEXT NOT NULL
+    )"#,
+    // 23. Immutable security audit trail (EA-02: masked IP only, zero raw secrets/passwords/PII)
+    r#"CREATE TABLE IF NOT EXISTS auth_audit_logs (
+        audit_id TEXT PRIMARY KEY,
+        actor_user_id TEXT,
+        actor_role TEXT NOT NULL,
+        action TEXT NOT NULL,
+        target_type TEXT NOT NULL,
+        target_id TEXT,
+        outcome TEXT NOT NULL,
+        ip_masked TEXT,
+        detail JSONB NOT NULL DEFAULT '{}'::jsonb,
+        created_at TEXT NOT NULL
+    )"#,
+    // 24. Security incident reports, quota requests, suspension appeals, & recovery tickets
+    r#"CREATE TABLE IF NOT EXISTS auth_incidents (
+        incident_id TEXT PRIMARY KEY,
+        user_id TEXT REFERENCES auth_users(user_id) ON DELETE SET NULL,
+        reporter_email TEXT,
+        key_id TEXT,
+        category TEXT NOT NULL,
+        severity TEXT NOT NULL DEFAULT 'normal',
+        title TEXT NOT NULL,
+        description TEXT NOT NULL,
+        status TEXT NOT NULL DEFAULT 'open',
+        resolution_note TEXT,
+        resolved_by TEXT,
+        resolved_at TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+    )"#,
+    // Safe idempotent upgrades for api_keys lifecycle v2 (CRC32 checksum, grace period, IP allowlist, telemetry)
+    r#"ALTER TABLE api_keys ADD COLUMN IF NOT EXISTS user_id TEXT REFERENCES auth_users(user_id) ON DELETE SET NULL"#,
+    r#"ALTER TABLE api_keys ADD COLUMN IF NOT EXISTS key_checksum TEXT"#,
+    r#"ALTER TABLE api_keys ADD COLUMN IF NOT EXISTS grace_until TEXT"#,
+    r#"ALTER TABLE api_keys ADD COLUMN IF NOT EXISTS rotated_from_key_id TEXT"#,
+    r#"ALTER TABLE api_keys ADD COLUMN IF NOT EXISTS allowed_ips JSONB NOT NULL DEFAULT '[]'::jsonb"#,
+    r#"ALTER TABLE api_keys ADD COLUMN IF NOT EXISTS error_count BIGINT NOT NULL DEFAULT 0"#,
+    r#"ALTER TABLE api_keys ADD COLUMN IF NOT EXISTS rate_limit_hits BIGINT NOT NULL DEFAULT 0"#,
+    r#"ALTER TABLE api_keys ADD COLUMN IF NOT EXISTS last_used_ip TEXT"#,
+    r#"ALTER TABLE api_keys ADD COLUMN IF NOT EXISTS last_error_code TEXT"#,
     // Safe idempotent upgrades if an existing v1 database connects to v2
     r#"ALTER TABLE observations ADD COLUMN IF NOT EXISTS series_key TEXT NOT NULL DEFAULT ''"#,
     r#"ALTER TABLE observations ADD COLUMN IF NOT EXISTS obs_status TEXT NOT NULL DEFAULT 'final'"#,
@@ -361,6 +444,13 @@ const POSTGRES_DDL: &[&str] = &[
     r#"CREATE INDEX IF NOT EXISTS idx_auth_jurisdictions_area ON authority_jurisdictions (ref_area_code, satker_entity_id, valid_from)"#,
     r#"CREATE INDEX IF NOT EXISTS idx_insight_feedback_slug_status ON insight_feedback (article_slug, status, created_at DESC)"#,
     r#"CREATE INDEX IF NOT EXISTS idx_api_keys_prefix_status ON api_keys (key_prefix, status)"#,
+    r#"CREATE INDEX IF NOT EXISTS idx_api_keys_user_status ON api_keys (user_id, status)"#,
+    r#"CREATE INDEX IF NOT EXISTS idx_auth_users_email_status ON auth_users (email, status)"#,
+    r#"CREATE INDEX IF NOT EXISTS idx_auth_sessions_token_active ON auth_sessions (token_hash, revoked_at)"#,
+    r#"CREATE INDEX IF NOT EXISTS idx_auth_sessions_user ON auth_sessions (user_id, revoked_at)"#,
+    r#"CREATE INDEX IF NOT EXISTS idx_auth_recovery_user ON auth_recovery_tokens (user_id, used_at)"#,
+    r#"CREATE INDEX IF NOT EXISTS idx_auth_audit_created_action ON auth_audit_logs (created_at DESC, action)"#,
+    r#"CREATE INDEX IF NOT EXISTS idx_auth_incidents_status_created ON auth_incidents (status, created_at DESC)"#,
     // Invarian Provenans 100%: tolak string kosong, NULL (entity_links/legal_basis), atau placeholder generik di layer database persisten
     r#"DO $$
     BEGIN

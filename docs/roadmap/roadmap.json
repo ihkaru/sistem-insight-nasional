@@ -1,17 +1,17 @@
 {
   "$schema": "./roadmap.schema.json",
   "schema_version": "1.0.0",
-  "updated": "2026-12-07",
+  "updated": "2026-12-19",
   "source_policy": "Single Source of Truth terstruktur untuk sin-core, sin-cli (Agent-Ready CLI), dan sin-server (laravel/rust-framework); diselaraskan dengan docs/roadmap/phases/*.md dan kalender-tenggat.json.",
   "summary": {
-    "total_items": 117,
-    "done": 61,
+    "total_items": 127,
+    "done": 71,
     "todo": 56,
     "deferred": 0,
     "by_executor": {
       "human_only": 23,
-      "agent_only": 64,
-      "hybrid": 30
+      "agent_only": 73,
+      "hybrid": 31
     }
   },
   "items": [
@@ -2952,6 +2952,309 @@
       "next_actions": [
         "Ujikan ringkasan eksekutif /kesejahteraan bersama Bapperida dan tim penyusun LKPJ/RKPD 2027.",
         "Catat umpan balik pemakaian nyata dan tindak lanjut kebijakan daerah ke log portal."
+      ]
+    },
+    {
+      "id": "PH-0131",
+      "wave": "Wave 8: Autentikasi End-to-End, Portal Pengembang API Key v2, & Konsol Admin",
+      "phase_file": "docs/roadmap/phases/0131-0140-auth-developer-portal-api-key-dan-admin.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [],
+      "deadline_refs": [],
+      "goals": [
+        "T0",
+        "T4"
+      ],
+      "pain_points": [
+        "P6",
+        "P7"
+      ],
+      "gate": "calm:validate:all lulus 0 error & ADR-0006 terarsip",
+      "title": "Riset Standar Industri, ADR-0006, & Pemodelan CALM-First",
+      "description": "Merangkum standar industri OWASP API Top 10, NIST SP 800-63B, RFC 9457, dan pola Stripe/GitHub/OpenAI, menulis ADR-0006, serta memperbarui subsistem CALM l2-03 dengan 24 tabel PostgreSQL dan kontrol api-auth-and-key-lifecycle-control.",
+      "next_actions": [
+        "Arsipkan dokumen standar autentikasi & ADR-0006.",
+        "Perbarui l2-03-hub-agent-dan-backend.architecture.json lalu jalankan bun run calm:validate:all."
+      ]
+    },
+    {
+      "id": "PH-0132",
+      "wave": "Wave 8: Autentikasi End-to-End, Portal Pengembang API Key v2, & Konsol Admin",
+      "phase_file": "docs/roadmap/phases/0131-0140-auth-developer-portal-api-key-dan-admin.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [
+        "PH-0131"
+      ],
+      "deadline_refs": [],
+      "goals": [
+        "T0",
+        "T4"
+      ],
+      "pain_points": [
+        "P6",
+        "P7"
+      ],
+      "gate": "EXPECTED_V2_TABLES 24 tabel & DDL idempoten lulus uji DB",
+      "title": "Skema PostgreSQL 16 v2.2 & Dependensi Kriptografi",
+      "description": "Menambahkan crate argon2 dan crc32fast serta memperbarui DDL idempoten untuk 5 tabel auth baru (auth_users, auth_sessions, auth_recovery_tokens, auth_audit_logs, auth_incidents) dan kolom siklus hidup baru pada api_keys.",
+      "next_actions": [
+        "Tambahkan argon2 & crc32fast ke Cargo.toml dan crates/sin-core/Cargo.toml.",
+        "Perbarui store.rs & db_health.rs untuk 24 tabel dan indeks baru."
+      ]
+    },
+    {
+      "id": "PH-0133",
+      "wave": "Wave 8: Autentikasi End-to-End, Portal Pengembang API Key v2, & Konsol Admin",
+      "phase_file": "docs/roadmap/phases/0131-0140-auth-developer-portal-api-key-dan-admin.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [
+        "PH-0132"
+      ],
+      "deadline_refs": [],
+      "goals": [
+        "T0",
+        "T4"
+      ],
+      "pain_points": [
+        "P6",
+        "P7"
+      ],
+      "gate": "Unit test Argon2id, NIST password policy, lockout, & IP masking lulus",
+      "title": "Engine Identitas, Sesi, & Audit Trail di sin-core",
+      "description": "Membangun modul auth.rs mencakup registrasi, login Argon2id, anti-enumeration, lockout progresif, sesi server-side SHA-256, token pemulihan satu kali, tiket insiden/banding, dan audit log imutabel ber-IP masking (EA-02).",
+      "next_actions": [
+        "Implementasikan crates/sin-core/src/auth.rs dan ekspor dari lib.rs.",
+        "Tambahkan unit test deterministik untuk seluruh validasi dan kriptografi."
+      ]
+    },
+    {
+      "id": "PH-0134",
+      "wave": "Wave 8: Autentikasi End-to-End, Portal Pengembang API Key v2, & Konsol Admin",
+      "phase_file": "docs/roadmap/phases/0131-0140-auth-developer-portal-api-key-dan-admin.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [
+        "PH-0132"
+      ],
+      "deadline_refs": [],
+      "goals": [
+        "T0",
+        "T4"
+      ],
+      "pain_points": [
+        "P6",
+        "P7"
+      ],
+      "gate": "Unit test CRC32 v2, kompatibilitas v1, scope, & IP allowlist lulus",
+      "title": "API Key Lifecycle v2 (CRC32, Grace Period, Scope, & IP Allowlist)",
+      "description": "Memutakhirkan api_keys.rs ke format sin_live_<8hex>_<48hex>_<8hex_crc32> yang kompatibel mundur v1, rotasi zero-downtime grace period 0-168 jam, kuota per akun, cascade suspend, evaluasi scope granular, IP/CIDR allowlist, dan diagnosis kunci.",
+      "next_actions": [
+        "Perbarui crates/sin-core/src/api_keys.rs beserta method manajemen akun & admin.",
+        "Tambahkan unit test format v2/v1, scope_allows_request, dan ip_matches_allowlist."
+      ]
+    },
+    {
+      "id": "PH-0135",
+      "wave": "Wave 8: Autentikasi End-to-End, Portal Pengembang API Key v2, & Konsol Admin",
+      "phase_file": "docs/roadmap/phases/0131-0140-auth-developer-portal-api-key-dan-admin.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [
+        "PH-0133",
+        "PH-0134"
+      ],
+      "deadline_refs": [],
+      "goals": [
+        "T0",
+        "T4"
+      ],
+      "pain_points": [
+        "P6",
+        "P7"
+      ],
+      "gate": "Middleware cookie/CSRF & penegakan scope/IP/rate-limit teruji",
+      "title": "Middleware Sesi/CSRF & Peningkatan require_api_key",
+      "description": "Membuat session_auth.rs (HttpOnly cookie + CSRF double-submit server-matched) dan memperkuat api_key_auth.rs agar menegakkan CRC32, cascade suspend, IP allowlist, rate limit per-kunci, cakupan rute, dan header X-SIN-Key-Warning.",
+      "next_actions": [
+        "Buat crates/sin-server/src/http/middleware/session_auth.rs.",
+        "Perbarui api_key_auth.rs dengan urutan pemeriksaan lengkap & telemetri error."
+      ]
+    },
+    {
+      "id": "PH-0136",
+      "wave": "Wave 8: Autentikasi End-to-End, Portal Pengembang API Key v2, & Konsol Admin",
+      "phase_file": "docs/roadmap/phases/0131-0140-auth-developer-portal-api-key-dan-admin.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [
+        "PH-0135"
+      ],
+      "deadline_refs": [],
+      "goals": [
+        "T0",
+        "T4"
+      ],
+      "pain_points": [
+        "P6",
+        "P7"
+      ],
+      "gate": "Seluruh endpoint /auth/* & /admin/auth/* terdokumentasi di OpenAPI 3.1",
+      "title": "Endpoint API Pengembang & Konsol Admin + OpenAPI 3.1",
+      "description": "Menambahkan handler auth.rs & admin_auth.rs, rute lengkap di routes/api.rs (kompatibel mundur dengan /auth/keys/*), bootstrap admin lewat env di SinRuntime, dokumentasi .env.example & docker-compose, serta pembaruan OpenAPI 3.1.",
+      "next_actions": [
+        "Implementasikan handlers/auth.rs & handlers/admin_auth.rs.",
+        "Daftarkan rute & skema cookieAuth di openapi.rs."
+      ]
+    },
+    {
+      "id": "PH-0137",
+      "wave": "Wave 8: Autentikasi End-to-End, Portal Pengembang API Key v2, & Konsol Admin",
+      "phase_file": "docs/roadmap/phases/0131-0140-auth-developer-portal-api-key-dan-admin.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [
+        "PH-0133",
+        "PH-0134"
+      ],
+      "deadline_refs": [],
+      "goals": [
+        "T0",
+        "T4"
+      ],
+      "pain_points": [
+        "P6",
+        "P7"
+      ],
+      "gate": "sin auth --help & diagnosa CLI terkompilasi dan berfungsi",
+      "title": "Operasi CLI Administrator (sin auth)",
+      "description": "Menambahkan subcommand sin auth di sin-cli untuk bootstrap-admin, list-users, suspend-user, unsuspend-user, recovery-code, audit, dan diagnose guna operasional pemulihan cepat dari terminal.",
+      "next_actions": [
+        "Tambahkan modul auth_cmds pada crates/sin-cli/src/ dan sambungkan ke main.rs."
+      ]
+    },
+    {
+      "id": "PH-0138",
+      "wave": "Wave 8: Autentikasi End-to-End, Portal Pengembang API Key v2, & Konsol Admin",
+      "phase_file": "docs/roadmap/phases/0131-0140-auth-developer-portal-api-key-dan-admin.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [
+        "PH-0136"
+      ],
+      "deadline_refs": [],
+      "goals": [
+        "T0",
+        "T4"
+      ],
+      "pain_points": [
+        "P6",
+        "P7"
+      ],
+      "gate": "Seluruh komponen <= 300 baris & vite build lulus",
+      "title": "Portal Web Pengembang (/akun, /masuk, /daftar)",
+      "description": "Membangun UI Inertia + Svelte 5 modular sesuai DESIGN.md untuk autentikasi pengguna, manajemen multi-kunci, rotasi grace period, panic revoke, kontrol sesi aktif, ganti/reset sandi, diagnostik kunci, dan tiket insiden.",
+      "next_actions": [
+        "Buat AccountPortal.svelte, 5 komponen components/auth/, helper auth-api.ts, dan auth.css."
+      ]
+    },
+    {
+      "id": "PH-0139",
+      "wave": "Wave 8: Autentikasi End-to-End, Portal Pengembang API Key v2, & Konsol Admin",
+      "phase_file": "docs/roadmap/phases/0131-0140-auth-developer-portal-api-key-dan-admin.md",
+      "executor": "agent_only",
+      "executor_label": "AGENT",
+      "status": "done",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [],
+      "depends_on": [
+        "PH-0136",
+        "PH-0138"
+      ],
+      "deadline_refs": [],
+      "goals": [
+        "T0",
+        "T4"
+      ],
+      "pain_points": [
+        "P6",
+        "P7"
+      ],
+      "gate": "UI-01 <= 300 baris, attribution audit 0 error, & navigasi AppShell terhubung",
+      "title": "Konsol Web Administrator (/admin/akses) & Navigasi Terpadu",
+      "description": "Membangun UI Inertia + Svelte 5 modular untuk administrasi pengguna, kendali kuota/IP allowlist/pencabutan kunci, penyelesaian tiket insiden, dan penelusuran audit log, serta menautkannya pada AppShell dan ApiDocs.",
+      "next_actions": [
+        "Buat AdminAuthConsole.svelte dan 4 komponen components/admin/.",
+        "Perbarui AppShell.svelte, ApiDocs.svelte, routes/web.rs, dan handlers/web.rs."
+      ]
+    },
+    {
+      "id": "PH-0140",
+      "wave": "Wave 8: Autentikasi End-to-End, Portal Pengembang API Key v2, & Konsol Admin",
+      "phase_file": "docs/roadmap/phases/0131-0140-auth-developer-portal-api-key-dan-admin.md",
+      "executor": "hybrid",
+      "executor_label": "HYBRID",
+      "status": "todo",
+      "on_demand": false,
+      "priority_tier": "P1-segera",
+      "human_roles": [
+        "Operator Hub / Diskominfo / BPS Mempawah"
+      ],
+      "depends_on": [
+        "PH-0137",
+        "PH-0138",
+        "PH-0139"
+      ],
+      "deadline_refs": [],
+      "goals": [
+        "T0",
+        "T4"
+      ],
+      "pain_points": [
+        "P6",
+        "P7"
+      ],
+      "gate": "Seluruh test otomatis lulus & admin produksi Coolify aktif di HTTPS",
+      "title": "Uji End-to-End & Aktivasi Kredensial Admin Produksi Coolify",
+      "description": "Menjalankan tes otomatis menyeluruh termasuk siklus penuh PostgreSQL 16 (register, login, kunci v2, scope, IP allowlist, rotasi grace period, suspend cascade, banding, reset sandi, audit log), lalu aktivasi kredensial admin produksi oleh operator.",
+      "next_actions": [
+        "Atur SIN_ADMIN_EMAIL, SIN_ADMIN_PASSWORD, dan SIN_COOKIE_SECURE=true di Coolify secret manager.",
+        "Uji satu siklus penuh registrasi, rotasi kunci, dan pemulihan insiden pada domain produksi."
       ]
     }
   ]

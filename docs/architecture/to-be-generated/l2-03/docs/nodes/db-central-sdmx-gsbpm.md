@@ -22,7 +22,7 @@ title: "Database Sentral SDMX Plus Konteks GSBPM dan Provenance"
         </tr>
         <tr>
             <th>Description</th>
-            <td>Persisten sentral Unified Multi-Model PostgreSQL 16 v2.1 (16 tabel FK ketat) menyimpan observasi SDMX+ bitemporal JSONB+GIN + RSE/CI, registri watermark last_update tiap sumber (source_watermarks), hierarki wilayah temporal geo_units, dokumen PDF full-text tsvector, graf relasi entity_links, validasi GSBPM/EPSS, konfirmasi publik EA-02, dan provenance W3C PROV-O.</td>
+            <td>Persisten sentral Unified Multi-Model PostgreSQL 16 v2.2 (24 tabel FK ketat) menyimpan observasi SDMX+ bitemporal JSONB+GIN + RSE/CI, registri watermark last_update tiap sumber (source_watermarks), hierarki wilayah temporal geo_units, dokumen PDF full-text tsvector, graf relasi entity_links, validasi GSBPM/EPSS, konfirmasi publik EA-02, autentikasi pengembang &amp; sesi (auth_users, auth_sessions, auth_recovery_tokens), siklus API key v2 (api_keys), tiket insiden (auth_incidents), audit log imutabel (auth_audit_logs), dan provenance W3C PROV-O.</td>
         </tr>
         <tr>
             <th>Node Type</th>

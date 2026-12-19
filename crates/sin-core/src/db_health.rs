@@ -12,6 +12,11 @@ use crate::store::CentralStore;
 pub const EXPECTED_V2_TABLES: &[&str] = &[
     "actors",
     "api_keys",
+    "auth_audit_logs",
+    "auth_incidents",
+    "auth_recovery_tokens",
+    "auth_sessions",
+    "auth_users",
     "authority_jurisdictions",
     "codelists",
     "deck_reactions",
@@ -38,6 +43,10 @@ pub const REQUIRED_V2_INDEXES: &[&str] = &[
     "idx_geo_aliases_gin",
     "idx_doc_chunks_tsv_gin",
     "idx_source_watermarks_family_status",
+    "idx_auth_users_email_status",
+    "idx_auth_sessions_token_active",
+    "idx_auth_audit_created_action",
+    "idx_auth_incidents_status_created",
     "idx_auth_jurisdictions_area",
     "idx_api_keys_prefix_status",
 ];
@@ -117,7 +126,12 @@ pub struct DbTablesPreviewReport {
 fn table_role(name: &str) -> &'static str {
     match name {
         "actors" => "Registri pemeran kanonis (W3C PROV-O Agent)",
-        "api_keys" => "Registri API key ter-hash SHA-256 (registrasi mandiri & audit akses Open Data)",
+        "api_keys" => "Registri API key v2 ber-checksum CRC32 ter-hash SHA-256 (rotasi grace period, IP allowlist, & telemetri)",
+        "auth_audit_logs" => "Audit log keamanan imutabel autentikasi & siklus API key (IP tersamarkan, bebas rahasia/PII)",
+        "auth_incidents" => "Antrean tiket insiden keamanan, kenaikan kuota, banding penangguhan, & pemulihan akun",
+        "auth_recovery_tokens" => "Token pemulihan kata sandi satu kali ter-hash SHA-256 dengan TTL singkat",
+        "auth_sessions" => "Sesi login server-side stateful (token SHA-256 + CSRF) untuk pencabutan instan",
+        "auth_users" => "Akun pengembang & administrator portal (hash Argon2id, kuota kunci, & lockout progresif)",
         "authority_jurisdictions" => "Pemetaan bitemporal many-to-many Satker (DATA_PROVIDER) <-> Wilayah (REF_AREA) untuk pemekaran/DOB",
         "geo_units" => "Hierarki wilayah temporal 10-digit + aliases JSONB",
         "statistical_activities" => "Registri kegiatan statistik (GSBPM/ROMANTIK/ARC)",

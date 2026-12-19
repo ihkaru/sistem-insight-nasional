@@ -139,6 +139,8 @@ pub async fn my_key(
         },
         Ok(ApiKeyVerification::Revoked) => problem_json(StatusCode::FORBIDDEN, "REVOKED_API_KEY", "API key sudah dicabut."),
         Ok(ApiKeyVerification::Expired) => problem_json(StatusCode::UNAUTHORIZED, "EXPIRED_API_KEY", "API key sudah kedaluwarsa."),
+        Ok(ApiKeyVerification::AccountSuspended) => problem_json(StatusCode::FORBIDDEN, "ACCOUNT_SUSPENDED", "Akun pemilik API key sedang ditangguhkan atau tidak aktif."),
+        Ok(ApiKeyVerification::InvalidChecksum) => problem_json(StatusCode::UNAUTHORIZED, "INVALID_KEY_CHECKSUM", "Checksum CRC32 API key tidak valid."),
         Ok(ApiKeyVerification::NotFound) => problem_json(StatusCode::UNAUTHORIZED, "UNAUTHORIZED", "API key tidak dikenali."),
         Err(err) => map_err(err),
     }

@@ -26,8 +26,9 @@ const OPENAPI_RAW_JSON: &str = r#"{
   ],
   "components": {
     "securitySchemes": {
-      "apiKeyHeader": { "type": "apiKey", "in": "header", "name": "X-API-Key", "description": "Kunci registrasi mandiri (sin_live_...) atau kunci administrator." },
-      "bearerAuth": { "type": "http", "scheme": "bearer", "description": "Alternatif pengiriman kunci lewat Authorization: Bearer <API_KEY>." }
+      "apiKeyHeader": { "type": "apiKey", "in": "header", "name": "X-API-Key", "description": "Kunci API v2 ber-checksum CRC32 (sin_live_...) atau kunci administrator." },
+      "bearerAuth": { "type": "http", "scheme": "bearer", "description": "Alternatif pengiriman kunci lewat Authorization: Bearer <API_KEY>." },
+      "cookieAuth": { "type": "apiKey", "in": "cookie", "name": "sin_session", "description": "Sesi login HttpOnly untuk Portal Pengembang (/akun) dan Konsol Admin (/admin/akses). Operasi mutasi wajib header X-SIN-CSRF." }
     },
     "schemas": {
       "ProblemDetails": {
@@ -112,6 +113,245 @@ const OPENAPI_RAW_JSON: &str = r#"{
         "security": [{ "apiKeyHeader": [] }, { "bearerAuth": [] }],
         "parameters": [{ "name": "key_id", "in": "path", "required": true, "schema": { "type": "string" } }],
         "responses": { "200": { "description": "Kunci dicabut" } }
+      }
+    },
+    "/auth/register": {
+      "post": {
+        "tags": ["Otentikasi & API Key"],
+        "summary": "Daftar akun pengembang (Argon2id + kebijakan sandi NIST SP 800-63B)",
+        "responses": { "201": { "description": "Akun terdaftar (dan sesi aktif bila mode open)" }, "400": { "description": "Validasi gagal" } }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "tags": ["Otentikasi & API Key"],
+        "summary": "Masuk dengan email & sandi (cookie HttpOnly sin_session + sin_csrf)",
+        "responses": { "200": { "description": "Berhasil masuk" }, "401": { "description": "Kredensial tidak valid atau akun terkunci" } }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "tags": ["Otentikasi & API Key"],
+        "summary": "Keluar dan cabut sesi aktif di PostgreSQL",
+        "responses": { "200": { "description": "Sesi dicabut" } }
+      }
+    },
+    "/auth/me": {
+      "get": {
+        "tags": ["Otentikasi & API Key"],
+        "summary": "Status sesi pengguna aktif beserta csrf_token",
+        "security": [{ "cookieAuth": [] }],
+        "responses": { "200": { "description": "Status autentikasi" } }
+      }
+    },
+    "/auth/sessions": {
+      "get": {
+        "tags": ["Otentikasi & API Key"],
+        "summary": "Daftar sesi perangkat aktif milik akun saat ini",
+        "security": [{ "cookieAuth": [] }],
+        "responses": { "200": { "description": "Daftar sesi" } }
+      }
+    },
+    "/auth/sessions/{session_id}": {
+      "delete": {
+        "tags": ["Otentikasi & API Key"],
+        "summary": "Cabut satu sesi perangkat aktif (wajib X-SIN-CSRF)",
+        "security": [{ "cookieAuth": [] }],
+        "parameters": [{ "name": "session_id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Sesi dicabut" } }
+      }
+    },
+    "/auth/sessions/revoke-all": {
+      "post": {
+        "tags": ["Otentikasi & API Key"],
+        "summary": "Keluar dari seluruh perangkat (wajib X-SIN-CSRF)",
+        "security": [{ "cookieAuth": [] }],
+        "responses": { "200": { "description": "Semua sesi dicabut" } }
+      }
+    },
+    "/auth/password/change": {
+      "post": {
+        "tags": ["Otentikasi & API Key"],
+        "summary": "Ganti kata sandi dan cabut seluruh sesi perangkat lain",
+        "security": [{ "cookieAuth": [] }],
+        "responses": { "200": { "description": "Sandi diperbarui" } }
+      }
+    },
+    "/auth/password-reset/request": {
+      "post": {
+        "tags": ["Otentikasi & API Key"],
+        "summary": "Minta kode pemulihan sandi satu kali (anti-enumeration, membuat tiket admin)",
+        "responses": { "200": { "description": "Permintaan dicatat" } }
+      }
+    },
+    "/auth/password-reset/confirm": {
+      "post": {
+        "tags": ["Otentikasi & API Key"],
+        "summary": "Gunakan kode pemulihan satu kali (sinrec_...) untuk menyetel sandi baru",
+        "responses": { "200": { "description": "Sandi berhasil direset" } }
+      }
+    },
+    "/auth/diagnose": {
+      "post": {
+        "tags": ["Otentikasi & API Key"],
+        "summary": "Diagnosis struktur, checksum CRC32, dan status hidup API key",
+        "responses": { "200": { "description": "Laporan diagnosis kunci" } }
+      }
+    },
+    "/auth/account/keys": {
+      "get": {
+        "tags": ["Otentikasi & API Key"],
+        "summary": "Daftar API key milik akun aktif",
+        "security": [{ "cookieAuth": [] }],
+        "responses": { "200": { "description": "Daftar kunci pengguna" } }
+      },
+      "post": {
+        "tags": ["Otentikasi & API Key"],
+        "summary": "Terbitkan API key v2 baru terikat akun (kuota, scope, IP allowlist)",
+        "security": [{ "cookieAuth": [] }],
+        "responses": { "201": { "description": "Kunci diterbitkan (tampil sekali)" } }
+      }
+    },
+    "/auth/account/keys/{key_id}/rotate": {
+      "post": {
+        "tags": ["Otentikasi & API Key"],
+        "summary": "Rotasi kunci berbasis key_id dengan grace period 0–168 jam",
+        "security": [{ "cookieAuth": [] }],
+        "parameters": [{ "name": "key_id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "201": { "description": "Kunci baru diterbitkan" } }
+      }
+    },
+    "/auth/account/keys/{key_id}/revoke": {
+      "post": {
+        "tags": ["Otentikasi & API Key"],
+        "summary": "Cabut satu kunci milik akun aktif",
+        "security": [{ "cookieAuth": [] }],
+        "parameters": [{ "name": "key_id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Kunci dicabut" } }
+      }
+    },
+    "/auth/account/panic-revoke": {
+      "post": {
+        "tags": ["Otentikasi & API Key"],
+        "summary": "Tombol panik: cabut seluruh kunci & sesi aktif akun seketika",
+        "security": [{ "cookieAuth": [] }],
+        "responses": { "200": { "description": "Semua kunci & sesi dicabut" } }
+      }
+    },
+    "/auth/incidents": {
+      "get": {
+        "tags": ["Otentikasi & API Key"],
+        "summary": "Daftar tiket insiden/banding milik akun aktif",
+        "security": [{ "cookieAuth": [] }],
+        "responses": { "200": { "description": "Daftar tiket" } }
+      },
+      "post": {
+        "tags": ["Otentikasi & API Key"],
+        "summary": "Kirim laporan kunci bocor, kenaikan kuota, banding suspensi, atau kendala teknis",
+        "responses": { "201": { "description": "Tiket dibuat" } }
+      }
+    },
+    "/admin/auth/overview": {
+      "get": {
+        "tags": ["Operasi & Administrasi"],
+        "summary": "Ringkasan KPI akun, sesi, API key, insiden, dan audit log (admin/operator)",
+        "security": [{ "cookieAuth": [] }, { "apiKeyHeader": [] }],
+        "responses": { "200": { "description": "Ringkasan KPI admin" } }
+      }
+    },
+    "/admin/auth/users": {
+      "get": {
+        "tags": ["Operasi & Administrasi"],
+        "summary": "Daftar pengguna terdaftar (filter status & pencarian)",
+        "security": [{ "cookieAuth": [] }, { "apiKeyHeader": [] }],
+        "responses": { "200": { "description": "Daftar pengguna" } }
+      }
+    },
+    "/admin/auth/users/{user_id}": {
+      "patch": {
+        "tags": ["Operasi & Administrasi"],
+        "summary": "Ubah status (active/suspended/deactivated), peran, atau kuota kunci pengguna",
+        "security": [{ "cookieAuth": [] }, { "apiKeyHeader": [] }],
+        "parameters": [{ "name": "user_id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Pengguna diperbarui" } }
+      }
+    },
+    "/admin/auth/users/{user_id}/unlock": {
+      "post": {
+        "tags": ["Operasi & Administrasi"],
+        "summary": "Buka kunci lockout login akun pengguna",
+        "security": [{ "cookieAuth": [] }, { "apiKeyHeader": [] }],
+        "parameters": [{ "name": "user_id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Akun dibuka" } }
+      }
+    },
+    "/admin/auth/users/{user_id}/recovery-token": {
+      "post": {
+        "tags": ["Operasi & Administrasi"],
+        "summary": "Terbitkan kode pemulihan sandi satu kali (TTL 30 menit)",
+        "security": [{ "cookieAuth": [] }, { "apiKeyHeader": [] }],
+        "parameters": [{ "name": "user_id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "201": { "description": "Kode pemulihan diterbitkan" } }
+      }
+    },
+    "/admin/auth/users/{user_id}/revoke-all": {
+      "post": {
+        "tags": ["Operasi & Administrasi"],
+        "summary": "Cabut paksa seluruh API key dan sesi pengguna",
+        "security": [{ "cookieAuth": [] }, { "apiKeyHeader": [] }],
+        "parameters": [{ "name": "user_id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Seluruh kunci & sesi dicabut" } }
+      }
+    },
+    "/admin/auth/keys": {
+      "get": {
+        "tags": ["Operasi & Administrasi"],
+        "summary": "Daftar seluruh API key dengan filter status, pemilik, & pencarian",
+        "security": [{ "cookieAuth": [] }, { "apiKeyHeader": [] }],
+        "responses": { "200": { "description": "Daftar kunci" } }
+      }
+    },
+    "/admin/auth/keys/{key_id}": {
+      "patch": {
+        "tags": ["Operasi & Administrasi"],
+        "summary": "Ubah batas laju, scope, IP allowlist, atau masa berlaku kunci",
+        "security": [{ "cookieAuth": [] }, { "apiKeyHeader": [] }],
+        "parameters": [{ "name": "key_id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Kunci diperbarui" } }
+      }
+    },
+    "/admin/auth/keys/{key_id}/revoke": {
+      "post": {
+        "tags": ["Operasi & Administrasi"],
+        "summary": "Cabut darurat API key oleh administrator",
+        "security": [{ "cookieAuth": [] }, { "apiKeyHeader": [] }],
+        "parameters": [{ "name": "key_id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Kunci dicabut" } }
+      }
+    },
+    "/admin/auth/incidents": {
+      "get": {
+        "tags": ["Operasi & Administrasi"],
+        "summary": "Daftar seluruh tiket insiden/banding/pemulihan",
+        "security": [{ "cookieAuth": [] }, { "apiKeyHeader": [] }],
+        "responses": { "200": { "description": "Daftar tiket" } }
+      }
+    },
+    "/admin/auth/incidents/{incident_id}": {
+      "patch": {
+        "tags": ["Operasi & Administrasi"],
+        "summary": "Perbarui status dan catatan resolusi tiket insiden",
+        "security": [{ "cookieAuth": [] }, { "apiKeyHeader": [] }],
+        "parameters": [{ "name": "incident_id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Tiket diperbarui" } }
+      }
+    },
+    "/admin/auth/audit-logs": {
+      "get": {
+        "tags": ["Operasi & Administrasi"],
+        "summary": "Jejak audit keamanan imutabel (IP disamarkan, bebas rahasia/PII)",
+        "security": [{ "cookieAuth": [] }, { "apiKeyHeader": [] }],
+        "responses": { "200": { "description": "Daftar audit log" } }
       }
     },
     "/health": {

@@ -1,5 +1,7 @@
+pub mod admin_auth;
 pub mod api;
 pub mod api_keys;
+pub mod auth;
 pub mod data_api;
 pub mod feedback;
 pub mod geo_map;

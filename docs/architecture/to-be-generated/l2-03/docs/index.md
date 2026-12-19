@@ -60,11 +60,11 @@ This documentation is generated from the **CALM Architecture-as-Code** model.
         <tbody>
         <tr>
             <th>Version</th>
-            <td>1.2.0</td>
+            <td>1.3.0</td>
         </tr>
         <tr>
             <th>Verified Date</th>
-            <td>2026-12-07</td>
+            <td>2026-12-19</td>
         </tr>
         <tr>
             <th>Implementation Status</th>
@@ -80,7 +80,7 @@ This documentation is generated from the **CALM Architecture-as-Code** model.
         </tr>
         <tr>
             <th>Adrs</th>
-            <td>docs/architecture/adr/ADR-0002-roadmap-terstruktur-json-dan-agent-ready-cli.md, docs/architecture/adr/ADR-0003-rust-workspace-core-cli-dan-laravel-rust-server.md, docs/architecture/adr/ADR-0004-database-sentral-sdmx-gsbpm-provenance-dan-worker.md</td>
+            <td>docs/architecture/adr/ADR-0002-roadmap-terstruktur-json-dan-agent-ready-cli.md, docs/architecture/adr/ADR-0003-rust-workspace-core-cli-dan-laravel-rust-server.md, docs/architecture/adr/ADR-0004-database-sentral-sdmx-gsbpm-provenance-dan-worker.md, docs/architecture/adr/ADR-0006-autentikasi-developer-portal-siklus-api-key-dan-konsol-admin.md</td>
         </tr>
         <tr>
             <th>Cognitive Budget Max Nodes</th>

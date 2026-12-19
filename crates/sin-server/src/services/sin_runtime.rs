@@ -60,6 +60,23 @@ impl SinRuntime {
                 if registry_path.is_file() {
                     let _ = store.seed_actors_from_registry(&self.repo_root).await;
                 }
+                if let (Ok(email), Ok(password)) = (
+                    std::env::var("SIN_ADMIN_EMAIL"),
+                    std::env::var("SIN_ADMIN_PASSWORD"),
+                ) && !email.trim().is_empty()
+                    && !password.is_empty()
+                {
+                    let name = std::env::var("SIN_ADMIN_NAME")
+                        .unwrap_or_else(|_| "Administrator Sistem Insight Nasional".into());
+                    let org = std::env::var("SIN_ADMIN_ORG")
+                        .unwrap_or_else(|_| "Hub BPS / Diskominfo".into());
+                    if let Err(err) = store
+                        .bootstrap_admin_user(&email, &password, &name, &org)
+                        .await
+                    {
+                        tracing::warn!("Bootstrap admin dari env dilewati: {err}");
+                    }
+                }
                 Ok(store)
             })
             .await

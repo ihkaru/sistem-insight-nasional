@@ -36,7 +36,7 @@
 
   const effectiveRole = $derived(activeRole || loadSavedRole());
   const secondaryActive = $derived(
-    ["/timeline", "/peta-jalan", "/api-docs", "/arsitektur"].includes(activePath)
+    ["/timeline", "/peta-jalan", "/api-docs", "/arsitektur", "/akun", "/masuk", "/daftar", "/admin/akses"].includes(activePath)
   );
 
   function onToggleTheme() {
@@ -109,6 +109,20 @@
           >
             <KeyRound size={15} aria-hidden="true" />
             <span>API &amp; Kunci</span>
+          </Link>
+          <Link
+            href="/akun"
+            class="btn btn-quiet btn-compact {['/akun', '/masuk', '/daftar'].includes(activePath) ? 'is-active' : ''}"
+          >
+            <KeyRound size={15} aria-hidden="true" />
+            <span>Akun Pengembang</span>
+          </Link>
+          <Link
+            href="/admin/akses"
+            class="btn btn-quiet btn-compact {activePath === '/admin/akses' ? 'is-active' : ''}"
+          >
+            <Layers size={15} aria-hidden="true" />
+            <span>Admin Akses</span>
           </Link>
           <Link
             href="/arsitektur"

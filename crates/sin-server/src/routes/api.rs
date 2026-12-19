@@ -1,7 +1,7 @@
 use laravel::prelude::*;
 use serde_json::json;
 
-use crate::http::handlers::{api, api_keys, data_api, feedback, geo_map, openapi};
+use crate::http::handlers::{admin_auth, api, api_keys, auth, data_api, feedback, geo_map, openapi};
 use crate::http::middleware::{enforce_rate_limit, require_api_key};
 
 pub fn routes(route: &mut Router) {
@@ -24,8 +24,40 @@ pub fn routes(route: &mut Router) {
         route.get("/geo/mempawah/desa", geo_map::mempawah_desa);
         route.get("/geo/mempawah/kec", geo_map::mempawah_kec);
         route.get("/geo/mempawah/sls", geo_map::mempawah_sls);
-        // Public self-service API key registration (show-once plaintext, SHA-256 stored, read-only scoped)
+        // Public self-service API key registration (legacy fast path, show-once plaintext, SHA-256 stored)
         route.post("/auth/keys/register", api_keys::register_key);
+        // Public & session-managed developer identity, session, key lifecycle v2, diagnostics, & incident tickets
+        route.post("/auth/register", auth::register);
+        route.post("/auth/login", auth::login);
+        route.post("/auth/logout", auth::logout);
+        route.get("/auth/me", auth::me);
+        route.get("/auth/sessions", auth::list_sessions);
+        route.delete("/auth/sessions/{session_id}", auth::revoke_one_session);
+        route.post("/auth/sessions/revoke-all", auth::revoke_all_sessions);
+        route.post("/auth/password/change", auth::change_password);
+        route.post("/auth/password-reset/request", auth::request_password_reset);
+        route.post("/auth/password-reset/confirm", auth::confirm_password_reset);
+        route.post("/auth/diagnose", auth::diagnose_key);
+        route.get("/auth/account/keys", auth::list_account_keys);
+        route.post("/auth/account/keys", auth::create_account_key);
+        route.post("/auth/account/keys/{key_id}/rotate", auth::rotate_account_key);
+        route.post("/auth/account/keys/{key_id}/revoke", auth::revoke_account_key);
+        route.post("/auth/account/panic-revoke", auth::panic_revoke);
+        route.get("/auth/incidents", auth::list_my_incidents);
+        route.post("/auth/incidents", auth::create_incident);
+        // Admin console API (accepts super_admin/operator session+CSRF OR env SIN_API_KEY)
+        route.get("/admin/auth/overview", admin_auth::overview);
+        route.get("/admin/auth/users", admin_auth::list_users);
+        route.patch("/admin/auth/users/{user_id}", admin_auth::update_user);
+        route.post("/admin/auth/users/{user_id}/unlock", admin_auth::unlock_user);
+        route.post("/admin/auth/users/{user_id}/recovery-token", admin_auth::issue_recovery_token);
+        route.post("/admin/auth/users/{user_id}/revoke-all", admin_auth::revoke_all_for_user);
+        route.get("/admin/auth/keys", admin_auth::list_keys);
+        route.patch("/admin/auth/keys/{key_id}", admin_auth::update_key);
+        route.post("/admin/auth/keys/{key_id}/revoke", admin_auth::revoke_key);
+        route.get("/admin/auth/incidents", admin_auth::list_incidents);
+        route.patch("/admin/auth/incidents/{incident_id}", admin_auth::resolve_incident);
+        route.get("/admin/auth/audit-logs", admin_auth::list_audit_logs);
         // Public rate-limited & EA-02 PII-guarded human confirmation/feedback endpoint
         route.post("/public/feedback", feedback::store_public_feedback);
 

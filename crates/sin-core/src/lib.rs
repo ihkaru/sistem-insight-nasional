@@ -1,6 +1,7 @@
 pub mod anomalies;
 pub mod api_guard;
 pub mod api_keys;
+pub mod auth;
 pub mod bps_national_sync;
 pub mod calendar;
 pub mod calm;
@@ -88,9 +89,20 @@ pub use api_guard::{
     sha256_hex,
 };
 pub use api_keys::{
-    ALLOWED_SELF_SERVICE_SCOPES, API_KEY_PREFIX, ApiKeyIssuedResponse, ApiKeyMetadata,
-    ApiKeyRegisterInput, ApiKeyVerification, generate_prefixed_api_key,
-    normalize_self_service_scopes, validate_registration_input,
+    ALLOWED_SELF_SERVICE_SCOPES, API_KEY_PREFIX, AdminUpdateApiKeyInput, ApiKeyFormatCheck,
+    ApiKeyIssuedResponse, ApiKeyMetadata, ApiKeyRegisterInput, ApiKeyVerification,
+    KeyDiagnosisReport, MAX_GRACE_HOURS, generate_prefixed_api_key, ip_matches_allowlist,
+    normalize_allowed_ips, normalize_self_service_scopes, scope_allows_request,
+    validate_key_format, validate_registration_input,
+};
+pub use auth::{
+    ALLOWED_INCIDENT_CATEGORIES, ALLOWED_INCIDENT_SEVERITIES, ALLOWED_INCIDENT_STATUSES,
+    ALLOWED_USER_ROLES, ALLOWED_USER_STATUSES, AdminAuthOverview, AdminUpdateUserInput,
+    AuditLogEntry, AuditLogInput, AuthSessionInfo, AuthUserPublic, ChangePasswordInput,
+    CreateIncidentInput, IncidentRecord, IssuedSession, LoginInput, RecoveryTokenIssued,
+    RegisterUserInput, ResolveIncidentInput, VerifiedSession, dummy_password_verify,
+    generate_opaque_token, hash_password, mask_ip_for_audit, normalize_email,
+    session_ttl_for_role, validate_password_policy, verify_password,
 };
 pub use bps_national_sync::{BPS_NATIONAL_ACTIVITY_ID, sync_bps_national_live};
 pub use external_sync::{

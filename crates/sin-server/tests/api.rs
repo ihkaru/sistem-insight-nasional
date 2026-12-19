@@ -354,3 +354,277 @@ async fn public_feedback_blocks_pii_and_honeypot_deterministically(app: Applicat
         .await;
     bot_resp.assert_status(400);
 }
+
+#[laravel::test]
+async fn auth_portal_pages_openapi_and_offline_diagnose_work(app: Application) {
+    for route in ["/akun", "/masuk", "/daftar", "/admin/akses"] {
+        let resp = app.get(route).await;
+        resp.assert_ok();
+    }
+
+    let me = app.get("/api/v1/auth/me").await;
+    me.assert_ok();
+    let me_json: Value = me.json();
+    assert_eq!(me_json["authenticated"].as_bool(), Some(false));
+
+    let spec_resp = app.get("/api/v1/openapi.json").await;
+    spec_resp.assert_ok();
+    let spec: Value = spec_resp.json();
+    assert!(spec["components"]["securitySchemes"]["cookieAuth"].is_object());
+    assert!(spec["paths"]["/auth/register"].is_object());
+    assert!(spec["paths"]["/auth/account/keys/{key_id}/rotate"].is_object());
+    assert!(spec["paths"]["/admin/auth/overview"].is_object());
+    assert!(spec["paths"]["/admin/auth/audit-logs"].is_object());
+
+    // Offline CRC32 diagnostic must catch corrupted v2 key without requiring DB
+    let (valid_key, _, _) = sin_core::generate_prefixed_api_key();
+    let bad_last = if valid_key.ends_with('0') { '1' } else { '0' };
+    let corrupted = format!("{}{bad_last}", &valid_key[..valid_key.len() - 1]);
+    let diag_bad = app
+        .post("/api/v1/auth/diagnose")
+        .json(json!({ "api_key": corrupted }))
+        .await;
+    diag_bad.assert_ok();
+    let diag_bad_json: Value = diag_bad.json();
+    assert_eq!(diag_bad_json["checksum_ok"].as_bool(), Some(false));
+    assert_eq!(diag_bad_json["status"].as_str(), Some("invalid_checksum"));
+
+    let diag_prefix = app
+        .post("/api/v1/auth/diagnose")
+        .json(json!({ "api_key": "bukan_kunci_valid" }))
+        .await;
+    diag_prefix.assert_ok();
+    assert_eq!(
+        diag_prefix.json()["status"].as_str(),
+        Some("invalid_prefix")
+    );
+}
+
+#[laravel::test]
+async fn full_auth_api_key_lifecycle_admin_suspend_recovery_and_audit_on_postgres(
+    app: Application,
+) {
+    let Ok(url) = std::env::var("TEST_DATABASE_URL").or_else(|_| std::env::var("DATABASE_URL"))
+    else {
+        eprintln!("SKIP full_auth_api_key_lifecycle: set TEST_DATABASE_URL or DATABASE_URL");
+        return;
+    };
+    if !(url.starts_with("postgres://") || url.starts_with("postgresql://")) {
+        return;
+    }
+
+    let store = sin_core::CentralStore::connect(&url).await.unwrap();
+    let suffix = uuid::Uuid::new_v4().simple().to_string();
+    let admin_email = format!("admin-{suffix}@mempawah.test");
+    let admin_pass = "kopi kalimantan aman 2026";
+    let _ = store
+        .bootstrap_admin_user(&admin_email, admin_pass, "Admin Uji", "BPS Hub")
+        .await
+        .unwrap();
+
+    // 1. Admin login -> receives BOTH sin_session and sin_csrf cookies
+    let admin_login = app
+        .post("/api/v1/auth/login")
+        .json(json!({ "email": admin_email, "password": admin_pass }))
+        .await;
+    admin_login.assert_ok();
+    let admin_ses = admin_login.cookie("sin_session").expect("admin sin_session cookie");
+    let admin_csrf = admin_login.cookie("sin_csrf").expect("admin sin_csrf cookie");
+
+    // 2. Developer registration (open mode -> active session immediately)
+    let dev_email = format!("dev-{suffix}@untan.test");
+    let dev_pass = "riset ekonomi mempawah 2026";
+    let reg = app
+        .post("/api/v1/auth/register")
+        .json(json!({
+            "email": dev_email,
+            "full_name": "Peneliti Untan",
+            "organization": "Fakultas Ekonomi Untan",
+            "password": dev_pass
+        }))
+        .await;
+    reg.assert_status(201);
+    let dev_ses = reg.cookie("sin_session").expect("dev sin_session cookie");
+    let dev_csrf = reg.cookie("sin_csrf").expect("dev sin_csrf cookie");
+    let reg_json: Value = reg.json();
+    let dev_user_id = reg_json["user"]["user_id"].as_str().unwrap().to_string();
+
+    // 3. CSRF enforcement on mutating session request
+    let no_csrf = app
+        .post("/api/v1/auth/account/keys")
+        .cookie("sin_session", &dev_ses)
+        .json(json!({
+            "app_name": "App Tanpa CSRF",
+            "organization": "Untan",
+            "purpose": "Menguji proteksi CSRF"
+        }))
+        .await;
+    no_csrf.assert_status(403);
+
+    // 4. Developer issues scoped v2 API key (read:progress only, with IP allowlist)
+    let key_resp = app
+        .post("/api/v1/auth/account/keys")
+        .cookie("sin_session", &dev_ses)
+        .header("X-SIN-CSRF", &dev_csrf)
+        .json(json!({
+            "app_name": "Dashboard Progres Uji",
+            "organization": "Untan",
+            "purpose": "Memantau timeline dan peta jalan",
+            "scopes": ["read:progress"],
+            "allowed_ips": ["10.20.0.0/16"]
+        }))
+        .await;
+    key_resp.assert_status(201);
+    let key_json: Value = key_resp.json();
+    let key_v1 = key_json["api_key"].as_str().unwrap().to_string();
+    let key_id_v1 = key_json["metadata"]["key_id"].as_str().unwrap().to_string();
+    assert!(key_v1.starts_with("sin_live_"));
+
+    // 5. Anti-spoofing IP allowlist check: untrusted X-Forwarded-For cannot bypass CIDR allowlist
+    let spoofed_ip = app
+        .get("/api/v1/todos")
+        .header("X-API-Key", &key_v1)
+        .header("X-Forwarded-For", "10.20.5.9")
+        .await;
+    spoofed_ip.assert_status(403);
+
+    // Admin relaxes IP allowlist so test client (unspecified IP) can proceed to scope & grace tests
+    app.patch(&format!("/api/v1/admin/auth/keys/{key_id_v1}"))
+        .cookie("sin_session", &admin_ses)
+        .header("X-SIN-CSRF", &admin_csrf)
+        .json(json!({ "allowed_ips": [] }))
+        .await
+        .assert_ok();
+
+    let ok_scope = app
+        .get("/api/v1/todos")
+        .header("X-API-Key", &key_v1)
+        .await;
+    ok_scope.assert_ok();
+
+    // 6. Granular scope check (read:progress must be denied on /observations)
+    let bad_scope = app
+        .get("/api/v1/observations")
+        .header("X-API-Key", &key_v1)
+        .await;
+    bad_scope.assert_status(403);
+
+    // 7. Zero-downtime rotation with 24h grace period -> old & new BOTH work, old emits warning header
+    let rot_resp = app
+        .post(&format!("/api/v1/auth/account/keys/{key_id_v1}/rotate"))
+        .cookie("sin_session", &dev_ses)
+        .header("X-SIN-CSRF", &dev_csrf)
+        .json(json!({ "grace_hours": 24 }))
+        .await;
+    rot_resp.assert_status(201);
+    let key_v2 = rot_resp.json()["api_key"].as_str().unwrap().to_string();
+
+    let old_during_grace = app
+        .get("/api/v1/todos")
+        .header("X-API-Key", &key_v1)
+        .await;
+    old_during_grace.assert_ok();
+    assert!(
+        old_during_grace
+            .header("x-sin-key-warning")
+            .unwrap_or("")
+            .contains("rotating")
+    );
+
+    app.get("/api/v1/todos")
+        .header("X-API-Key", &key_v2)
+        .await
+        .assert_ok();
+
+    // 8. Admin suspends developer -> cascades immediately to session AND both API keys!
+    let suspend = app
+        .patch(&format!("/api/v1/admin/auth/users/{dev_user_id}"))
+        .cookie("sin_session", &admin_ses)
+        .header("X-SIN-CSRF", &admin_csrf)
+        .json(json!({ "status": "suspended", "suspend_reason": "Uji penangguhan otomatis" }))
+        .await;
+    suspend.assert_ok();
+
+    let blocked_key = app
+        .get("/api/v1/todos")
+        .header("X-API-Key", &key_v2)
+        .await;
+    blocked_key.assert_status(403);
+
+    let dev_me_after = app
+        .get("/api/v1/auth/me")
+        .cookie("sin_session", &dev_ses)
+        .await;
+    assert_eq!(dev_me_after.json()["authenticated"].as_bool(), Some(false));
+
+    // 9. Suspended developer files appeal ticket & admin resolves + restores + issues recovery code
+    let inc = app
+        .post("/api/v1/auth/incidents")
+        .json(json!({
+            "category": "suspension_appeal",
+            "severity": "normal",
+            "reporter_email": dev_email,
+            "title": "Banding penangguhan akun peneliti",
+            "description": "Penggunaan kuota berasal dari uji integrasi resmi Untan."
+        }))
+        .await;
+    inc.assert_status(201);
+    let inc_id = inc.json()["incident_id"].as_str().unwrap().to_string();
+
+    app.patch(&format!("/api/v1/admin/auth/incidents/{inc_id}"))
+        .cookie("sin_session", &admin_ses)
+        .header("X-SIN-CSRF", &admin_csrf)
+        .json(json!({ "status": "resolved", "resolution_note": "Diverifikasi dan dipulihkan." }))
+        .await
+        .assert_ok();
+
+    app.patch(&format!("/api/v1/admin/auth/users/{dev_user_id}"))
+        .cookie("sin_session", &admin_ses)
+        .header("X-SIN-CSRF", &admin_csrf)
+        .json(json!({ "status": "active" }))
+        .await
+        .assert_ok();
+
+    let rec_tok_resp = app
+        .post(&format!("/api/v1/admin/auth/users/{dev_user_id}/recovery-token"))
+        .cookie("sin_session", &admin_ses)
+        .header("X-SIN-CSRF", &admin_csrf)
+        .await;
+    rec_tok_resp.assert_status(201);
+    let rec_token = rec_tok_resp.json()["raw_token"]
+        .as_str()
+        .unwrap()
+        .to_string();
+
+    // 10. Developer consumes single-use recovery token -> sets new password -> old password rejected
+    let new_pass = "sandi pemulihan baru 2027";
+    app.post("/api/v1/auth/password-reset/confirm")
+        .json(json!({ "token": rec_token, "new_password": new_pass }))
+        .await
+        .assert_ok();
+
+    app.post("/api/v1/auth/login")
+        .json(json!({ "email": dev_email, "password": dev_pass }))
+        .await
+        .assert_status(401);
+
+    app.post("/api/v1/auth/login")
+        .json(json!({ "email": dev_email, "password": new_pass }))
+        .await
+        .assert_ok();
+
+    // 11. Admin audit trail & overview confirm immutable events were recorded
+    let ov = app
+        .get("/api/v1/admin/auth/overview")
+        .cookie("sin_session", &admin_ses)
+        .await;
+    ov.assert_ok();
+    assert!(ov.json()["total_users"].as_i64().unwrap_or(0) >= 2);
+
+    let audit = app
+        .get("/api/v1/admin/auth/audit-logs?limit=50")
+        .cookie("sin_session", &admin_ses)
+        .await;
+    audit.assert_ok();
+    assert!(audit.json()["count"].as_u64().unwrap_or(0) >= 5);
+}

@@ -22,7 +22,7 @@ title: "Rust Backend sin-server laravel-rust 0.2.0"
         </tr>
         <tr>
             <th>Description</th>
-            <td>Server web dan API REST berbasis laravel-rust 0.2.0 + inertia-laravel-rust 0.1.2 (endpoints publik /api/v1/taxonomy, /api/v1/architecture, /api/v1/public/feedback, endpoints terautentikasi /api/v1/timeline, /sources/*, Queue Worker, dan Scheduler inkremental) live di Coolify ThinkStation.</td>
+            <td>Server web dan API REST berbasis laravel-rust 0.2.0 + inertia-laravel-rust 0.1.2 (endpoints publik /api/v1/taxonomy, /api/v1/architecture, /api/v1/public/feedback, /api/v1/auth/* untuk identitas/sesi/API key v2/diagnostik/insiden, endpoints admin /api/v1/admin/auth/*, endpoints terautentikasi /api/v1/timeline, /sources/*, Queue Worker, dan Scheduler inkremental) live di Coolify ThinkStation.</td>
         </tr>
         <tr>
             <th>Node Type</th>
