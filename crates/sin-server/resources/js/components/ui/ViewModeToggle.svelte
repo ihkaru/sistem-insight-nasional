@@ -66,28 +66,33 @@
 <style>
   .vmt-segmented {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: stretch;
+    max-width: 100%;
     border: 1px solid var(--border-control);
     border-radius: var(--radius-sm, 6px);
     overflow: hidden;
     background: var(--bg-sheet);
-    flex-shrink: 0;
   }
   .vmt-segmented :global(.vmt-btn) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.4rem;
-    padding: 0.48rem 0.88rem;
+    padding: 0.48rem 0.85rem;
     min-height: 44px;
+    min-width: 0;
+    flex: 1 1 auto;
     border: 0;
     background: transparent;
     color: var(--ink-secondary);
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
     cursor: pointer;
     text-decoration: none;
-    white-space: nowrap;
+    white-space: normal;
     transition: background-color 140ms ease, color 140ms ease;
   }
   .vmt-segmented :global(.vmt-btn:hover:not(.is-active)) {

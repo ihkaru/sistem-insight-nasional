@@ -30,7 +30,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Inisialisasi repositori, `@finos/calm-cli`, dan skill AI (`claude` & `codex`)",
+      "title": "Inisialisasi repositori, @finos/calm-cli, dan skill AI (claude & codex)",
       "description": "Inisialisasi repositori, `@finos/calm-cli`, dan skill AI (`claude` & `codex`).",
       "next_actions": []
     },
@@ -87,7 +87,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Bangun struktur folder 6 tingkatan (`docs/references/`) dan `actor-registry.json` berbasis",
+      "title": "Bangun struktur folder 6 tingkatan (docs/references/) dan actor-registry.json",
       "description": "Bangun struktur folder 6 tingkatan (`docs/references/`) dan `actor-registry.json` berbasis `entity_id` kanonis.",
       "next_actions": []
     },
@@ -242,7 +242,7 @@
       ],
       "pain_points": [],
       "gate": null,
-      "title": "Tarik transkrip/subtitle video dari `PH-0010`, ringkas poin operasional & kutipan pakar",
+      "title": "Tarik transkrip/subtitle video dari PH-0010 & ringkas poin operasional",
       "description": "Tarik transkrip/subtitle video dari `PH-0010`, ringkas poin operasional & kutipan pakar.",
       "next_actions": [
         "Ekstrak subtitle video yang dicatat pada PH-0010"
@@ -284,7 +284,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Audit penuh CKAN `satudata.mempawahkab.go.id` (426 dataset, 3.915 resource, 23 organisasi)",
+      "title": "Audit penuh CKAN satudata.mempawahkab.go.id (426 dataset, 3.915 resource, 23 organisasi)",
       "description": "Audit penuh CKAN `satudata.mempawahkab.go.id` (426 dataset, 3.915 resource, 23 organisasi), `data.kalbarprov.go.id` (15.204 dataset, 332 kecocokan Mempawah), serta audit API SP2KP Kemendag (`api-sp2kp.kemendag.go.id`, `pasar_id 517`) dan repositori TPID `ihkaru/harga` & `harga-front` (`sp2kp-kemendag-dan-harga-api.md`).",
       "next_actions": []
     },
@@ -359,7 +359,7 @@
       ],
       "gate": null,
       "title": "Ingesti konteks fiskal daerah (DJPK Kemenkeu / APBD, Prioritas P7 & BPKAD)",
-      "description": "Ingesti Konteks Fiskal Daerah (`DJPK Kemenkeu / APBD` — Prioritas Tinggi untuk `P7` & `BPKAD`): Tarik data realisasi/postur APBD, PAD, dan TKDD/Dana Desa terbaru Kabupaten Mempawah (`djpk.kemenkeu.go.id`) sebagai pasangan analitik bagi `BPKAD` (Lokus Emas 2028) sekaligus konteks deskriptif tekanan efisiensi fiskal vs lintasan target RPJMD (`RISK-19`), tanpa menunggu BPKAD mengunggah data 2023–2025 ke Bank Oneda.",
+      "description": "Ingesti Konteks Fiskal Daerah (`DJPK Kemenkeu / APBD` · Prioritas Tinggi untuk `P7` & `BPKAD`): Tarik data realisasi/postur APBD, PAD, dan TKDD/Dana Desa terbaru Kabupaten Mempawah (`djpk.kemenkeu.go.id`) sebagai pasangan analitik bagi `BPKAD` (Lokus Emas 2028) sekaligus konteks deskriptif tekanan efisiensi fiskal vs lintasan target RPJMD (`RISK-19`), tanpa menunggu BPKAD mengunggah data 2023–2025 ke Bank Oneda.",
       "next_actions": [
         "Jalankan `sin ingest snapshot` untuk memuat 77 observasi fiskal DJPK 2020-2026 ke PostgreSQL 16 & sandingkan bersama BPKAD pada pembinaan 2027"
       ]
@@ -587,7 +587,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Tetapkan prinsip Sekali Dayung (`EA-09`, `RISK-13`, `RISK-14`, `GEMINI.md` §7), Ride Score",
+      "title": "Tetapkan prinsip Sekali Dayung (EA-09, RISK-13/14, GEMINI.md §7) & Ride Score",
       "description": "Tetapkan prinsip Sekali Dayung (`EA-09`, `RISK-13`, `RISK-14`, `GEMINI.md` §7), Ride Score, dan peta `7` kegiatan rutin Mempawah; modelkan di CALM As-Is (`3` aktor baru, kontrol, `2` flow) (selesai `2026-12-04`).",
       "next_actions": []
     },
@@ -778,8 +778,8 @@
         "P3"
       ],
       "gate": null,
-      "title": "Rekonsiliasi penamaan indikator EPSS `20201`, `20501`, `20502`, `30302`, `20302` yang saat",
-      "description": "Rekonsiliasi penamaan indikator EPSS `20201`, `20501`, `20502`, `30302`, `20302` yang saat ini berbeda antar dokumen repo, dari sumber primer (daftar resmi 38 indikator Simbatik/Juknis EPSS dan paparan interviu), lalu seragamkan seluruh dokumen (progres parsial `2026-12-05`: 4 nama terverifikasi dari `2026-07-03-Paparan-Persiapan-Interviu-EPSS.txt` — `20201` Penilaian Akurasi Data, `20301` Penjaminan Aktualitas Data, `20302` Pemantauan Ketepatan Waktu Diseminasi, `20502` Konsistensi Statistik; sisanya termasuk `20501` & `30302` menunggu daftar resmi 38 indikator dari `PH-0008`/`PH-0019T`).",
+      "title": "Rekonsiliasi penamaan indikator EPSS 20201, 20501, 20502, 30302, dan 20302",
+      "description": "Rekonsiliasi penamaan indikator EPSS `20201`, `20501`, `20502`, `30302`, `20302` yang saat ini berbeda antar dokumen repo, dari sumber primer (daftar resmi 38 indikator Simbatik/Juknis EPSS dan paparan interviu), lalu seragamkan seluruh dokumen (progres parsial `2026-12-05`: 4 nama terverifikasi dari `2026-07-03-Paparan-Persiapan-Interviu-EPSS.txt` · `20201` Penilaian Akurasi Data, `20301` Penjaminan Aktualitas Data, `20302` Pemantauan Ketepatan Waktu Diseminasi, `20502` Konsistensi Statistik; sisanya termasuk `20501` & `30302` menunggu daftar resmi 38 indikator dari `PH-0008`/`PH-0019T`).",
       "next_actions": []
     },
     {
@@ -1232,7 +1232,7 @@
       ],
       "gate": null,
       "title": "Paket Quick-Win Bukti Dukung 2026 untuk EPSS 2028 (5 Indikator Non-Analitik)",
-      "description": "Paket Quick-Win Bukti Dukung 2026 untuk EPSS 2028 (5 Indikator Non-Analitik): Sebelum batas 31 Desember 2026**, bangkitkan draf siap koreksi (`<= 1` jam review) untuk 5 indikator EPSS berbasis dokumen/SOP: draf Rencana Aksi SDI 2027–2029 (`50301`), templat klausul aktualitas KAK (`20301`), templat Advance Release Calendar (`20302`), pakta netralitas metodologi (`40102`), dan SOP Quality Gate Walidata (`40103`), diprioritaskan bagi BPKAD, DPMPTSP-UKM, dan Diskominfo — sebagai bukti nyata low-cost, high-impact Coding Agent. Tunggangan: Forum SDI & persiapan pembinaan 2027.",
+      "description": "Paket Quick-Win Bukti Dukung 2026 untuk EPSS 2028 (5 Indikator Non-Analitik): Sebelum batas 31 Desember 2026, bangkitkan draf siap koreksi (`<= 1` jam review) untuk 5 indikator EPSS berbasis dokumen/SOP: draf Rencana Aksi SDI 2027–2029 (`50301`), templat klausul aktualitas KAK (`20301`), templat Advance Release Calendar (`20302`), pakta netralitas metodologi (`40102`), dan SOP Quality Gate Walidata (`40103`), diprioritaskan bagi BPKAD, DPMPTSP-UKM, dan Diskominfo · sebagai bukti nyata low-cost, high-impact Coding Agent. Tunggangan: Forum SDI & persiapan pembinaan 2027.",
       "next_actions": [
         "Selesai 2026-12-05 (`paket-quick-win-2026/`); serahkan ke manusia (BPS/Bapperida/Diskominfo/BPKAD/DPMPTSP-UKM) untuk koreksi <= 1 jam sebelum 31 Des 2026"
       ]
@@ -1264,7 +1264,7 @@
         "P7"
       ],
       "gate": "SG-01",
-      "title": "Review Arsitek Sistem (`SG-01`)",
+      "title": "Review Arsitek Sistem (SG-01)",
       "description": "Review Arsitek Sistem (`SG-01`): Verifikasi ulang model CALM As-Is terhadap temuan `PH-0013C`–`PH-0019`, catat deviasi aktual (mis. ketimpangan skema Bank Oneda vs DSSD SIPD & celah data fiskal), dan sahkan kesiapan merancang arsitektur To-Be (`PH-0021`), termasuk memeriksa reaksi pemakai terhadap MVI (`PH-0019G`) dan hasil validasi peta (`PH-0019D`).",
       "next_actions": [
         "Sahkan SG-01 setelah reaksi pemakai deck (PH-0019V) dan MVI awal tercatat"
@@ -1285,7 +1285,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "CALM Patterns & Guardrail Controls (`architecture/patterns/`)",
+      "title": "CALM Patterns & Guardrail Controls (architecture/patterns/)",
       "description": "CALM Patterns & Guardrail Controls (`architecture/patterns/`): Definisikan pola arsitektur baku perusahaan (Context-Paired Ingestion Pattern, Privacy & UU PDP Disclosure Control, Cross-Level Registry Adapter berdasar `entity_id`, serta Human-in-the-Loop Sign-off).",
       "next_actions": []
     },
@@ -1310,7 +1310,7 @@
         "P7"
       ],
       "gate": null,
-      "title": "Model Arsitektur Target To-Be (`architecture/to-be/`)",
+      "title": "Model Arsitektur Target To-Be (architecture/to-be/)",
       "description": "Model Arsitektur Target To-Be (`architecture/to-be/`): Susun model bertingkat anti-cognitive-debt (`L1` 10 node + 4 subsistem `L2` di `architecture/to-be/subsystems/`) beserta `architecture/timelines/ssn-sdi-mempawah.timeline.json`, `ADR-0001..0004`, dan diagram visual [`09-to-be-layered-visual-diagrams.md`](../../architecture/09-to-be-layered-visual-diagrams.md); lulus `bun run calm:validate:all` (selesai `2026-12-05`).",
       "next_actions": [
         "Selesai 2026-12-05; pertahankan lulus bun run calm:validate:all pada setiap perubahan"
@@ -1352,8 +1352,8 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Skema Kontrak Konteks Pakar (`expert-context.schema.json`) & GitHub Actions CI Gate",
-      "description": "Skema Kontrak Konteks Pakar (`expert-context.schema.json`) & GitHub Actions CI Gate: (progres parsial `2026-12-05`: `.github/workflows/governance.yml` sudah aktif menjalankan `calm:validate`, uji anti-leak portabilitas, dan uji governance pada setiap PR) — tersisa penyusunan `expert-context.schema.json` untuk validasi berkas wawancara pakar lapangan.",
+      "title": "Skema Kontrak Konteks Pakar (expert-context.schema.json) & GitHub Actions CI Gate",
+      "description": "Skema Kontrak Konteks Pakar (`expert-context.schema.json`) & GitHub Actions CI Gate: (progres parsial `2026-12-05`: `.github/workflows/governance.yml` sudah aktif menjalankan `calm:validate`, uji anti-leak portabilitas, dan uji governance pada setiap PR) · tersisa penyusunan `expert-context.schema.json` untuk validasi berkas wawancara pakar lapangan.",
       "next_actions": [
         "Selesai 2026-12-05 (`expert-context.schema.json`, validator `agentskills.io`, CI aktif di `.github/workflows/governance.yml`, & templat job Rust+PostgreSQL 16 di `docs/architecture/ci-rust-postgres-workflow.example.yml`)"
       ]
@@ -1423,7 +1423,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Bangun slice `ckan-mempawah-connector`",
+      "title": "Bangun slice ckan-mempawah-connector",
       "description": "Terpenuhi & digantikan secara otonom oleh sin-core sync_ckan_live (PH-0031C): 426 dataset/23 OPD Bank Oneda, deteksi perubahan ETag/created, magic-byte sniffing, & blokir PII/BNBA EA-02.",
       "next_actions": []
     },
@@ -1442,7 +1442,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Bangun slice `ckan-kalbar-connector`",
+      "title": "Bangun slice ckan-kalbar-connector",
       "description": "Terpenuhi & digantikan secara otonom oleh crates/sin-core/src/kalbar_ckan.rs (sin sync ckan-kalbar, PH-0031E): keluarga sumber ke-8 ckan_kalbar_prov.",
       "next_actions": []
     },
@@ -1480,7 +1480,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Bangun slice `sdmx-and-sdsn-adapter`",
+      "title": "Bangun slice sdmx-and-sdsn-adapter",
       "description": "Terpenuhi & terlampaui secara otonom oleh skema bitemporal SDMX+ sin-core store.rs, faset SDMX 3.0 facets.rs, pemeta SDSN Kepka BPS 996/2025, & ingester DSSD (PH-0031/PH-0031C/PH-0031E).",
       "next_actions": []
     },
@@ -1499,7 +1499,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Bangun slice `tabular-normalizer`",
+      "title": "Bangun slice tabular-normalizer",
       "description": "Terpenuhi & digantikan secara otonom oleh sin-core ingest.rs parse_tabular_bytes_smart, parse_flexible_number, FIX-LOCALE-01 titik ribuan, & crosswalk kecamatan Siantan->Jongkat.",
       "next_actions": []
     },
@@ -1518,7 +1518,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Bangun slice `data-quality-profiler`",
+      "title": "Bangun slice data-quality-profiler",
       "description": "Terpenuhi & terlampaui secara otonom oleh 29-gate Eurostat Level 0-4 & IMF DQAF sin doctor + sin anomalies + shift-left ingest_guard (PH-0031C/PH-0031E).",
       "next_actions": []
     },
@@ -1656,7 +1656,7 @@
         "P7"
       ],
       "gate": null,
-      "title": "Live-DB-to-Products Bridge (`src/features/live-db-bridge/`)",
+      "title": "Live-DB-to-Products Bridge (src/features/live-db-bridge/)",
       "description": "Jembatan deterministik yang menghubungkan database sentral live (https://sin.dvlpid.my.id, 269.047 observasi) langsung ke produk hilir (target-trajectory-tracker 26 RPJMD, indicator-dossier, & insight-deck termasuk PDRB TW I 2026 + peringatan data_quality_flags).",
       "next_actions": []
     },
@@ -1685,7 +1685,7 @@
         "P6"
       ],
       "gate": null,
-      "title": "SDMX 3.0 Canonical Semantic Facets, Shift-Left Ingest Guard, Portal CKAN Kalbar, & 29-Gate Eurostat/IMF DQAF Forensics (`DOC-01..DOC-29`)",
+      "title": "SDMX 3.0 Canonical Semantic Facets, Shift-Left Ingest Guard, Portal CKAN Kalbar, & 29-Gate Eurostat/IMF DQAF Forensics (DOC-01..DOC-29)",
       "description": "Selesai 2026-12-06: facets.rs + idx_obs_facets_gin + --facet, kalbar_ckan.rs, ingest_guard.rs, forensics.rs, eurostat_forensics.rs (Hidiroglou-Berthelot, convex-hull, revision asymmetry, panel attrition), & sin anomalies (19 flag). Terverifikasi live HTTPS 29/29 PASS (100% agent_ready).",
       "next_actions": []
     },
@@ -1723,7 +1723,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Bangun slice `expert-context-resolver`",
+      "title": "Bangun slice expert-context-resolver",
       "description": "Bangun slice `expert-context-resolver`: pengindeks otomatis `docs/references/` + `pakar-lapangan/` (`expert-context.schema.json`) yang mengikat konteks pakar & regulasi sebelum kueri analitik dijalankan.",
       "next_actions": []
     },
@@ -1742,7 +1742,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Bangun slice `statistical-guardrails` + Golden Eval Suite",
+      "title": "Bangun slice statistical-guardrails + Golden Eval Suite",
       "description": "Bangun slice `statistical-guardrails` + Golden Eval Suite: penegak deterministik aturan `RSE <= 25%` / `25–50%` / `>50% NA`, batas `CI`, larangan agregasi lintas definisi, peringatan break-in-series, serta blokir klaim kausal tanpa desain kausal.",
       "next_actions": []
     },
@@ -1761,7 +1761,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Bangun slice `insight-synthesizer`",
+      "title": "Bangun slice insight-synthesizer",
       "description": "Bangun slice `insight-synthesizer`: generator Paket Insight Actionable terstruktur (temuan + selisih vs target RPJMD 2025–2029, bukti tabel/angka ber-citation, catatan RSE/keterbatasan, dan rekomendasi aksi OPD/Bupati).",
       "next_actions": []
     },
@@ -1792,7 +1792,7 @@
         "P7"
       ],
       "gate": null,
-      "title": "Bangun slice `target-trajectory-tracker`",
+      "title": "Bangun slice target-trajectory-tracker",
       "description": "Bangun slice `target-trajectory-tracker`: untuk tiap indikator RPJMD, hitung selisih nilai terakhir terhadap target tahun berjalan, kenaikan per tahun yang dibutuhkan hingga 2029/2030, dan sandingkan secara deskriptif dengan tren kapasitas fiskal (`PH-0013D`, `P7` efisiensi anggaran). Hanya deskriptif, tanpa klaim sebab (`RISK-07`, `RISK-15`, `RISK-19`). Tunggangan: LKPJ/EPPD dan rapat evaluasi RPJMD.",
       "next_actions": [
         "Jalankan `bun run trajectory:report` setiap kali snapshot BPS/OPD diperbarui menjelang RKPD 2027 (<=14 Feb) & LPPD/LKPJ (<=31 Mar)"
@@ -1825,7 +1825,7 @@
         "P7"
       ],
       "gate": null,
-      "title": "Spatial Micro-Targeting & Privacy-Safe Enclave Aggregator (`src/features/spatial-micro-targeting/`)",
+      "title": "Spatial Micro-Targeting & Privacy-Safe Enclave Aggregator (src/features/spatial-micro-targeting/)",
       "description": "Profil prioritas intervensi lintas 9 Kecamatan & 67 Desa berbasis Wilkerstat 2026_1 (90.915 bangunan, 40.363 usaha) + indikator sub-kabupaten live, dilengkapi validator k-anonymity / small-cell suppression (k>=5, blokir PII/BNBA EA-02) siap menerima agregat enklave SE2026 & DTSEN.",
       "next_actions": []
     },
@@ -1857,7 +1857,7 @@
         "P7"
       ],
       "gate": null,
-      "title": "Fiscal-to-Outcome Alignment Analyzer (`src/features/fiscal-outcome-analyzer/`)",
+      "title": "Fiscal-to-Outcome Alignment Analyzer (src/features/fiscal-outcome-analyzer/)",
       "description": "Sandingkan realisasi APBD DJPK per urusan terhadap 26 target RPJMD dan keterisian DSSD 38 urusan secara deskriptif tanpa klaim sebab (RISK-07), menjawab tekanan efisiensi anggaran (P7) sebagai bahan inti Pilot Lokus Emas #1 BPKAD (PH-0037).",
       "next_actions": []
     },
@@ -1876,7 +1876,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Bangun slice `gsbpm-epss-feedback-generator`",
+      "title": "Bangun slice gsbpm-epss-feedback-generator",
       "description": "Bangun slice `gsbpm-epss-feedback-generator`: setiap analisis otomatis menghasilkan lampiran draf bukti EPSS yang sebelumnya lemah (`20501` kepatuhan konsep/klasifikasi, `20502` uji konsistensi logis antarvariabel, `30302` narasi analisis deskriptif) beserta temuan celah GSBPM OPD.",
       "next_actions": []
     },
@@ -1895,7 +1895,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Bangun slice `routine-cycle-calendar`",
+      "title": "Bangun slice routine-cycle-calendar",
       "description": "Bangun slice `routine-cycle-calendar`: membaca peta kegiatan rutin, menghitung T-minus tenggat siklus (RKPD, KUA-PPAS, LPPD/LKPJ, rapat TPID), dan menerbitkan kerangka Paket Insight per kegiatan sebagai pengingat bagi `[AGENT]` dan `[HUMAN]` (`EA-09`, `RISK-14`).",
       "next_actions": []
     },
@@ -1958,7 +1958,7 @@
         "P6"
       ],
       "gate": null,
-      "title": "Closed-Loop Anomaly Remediation & Decision-Usage Ledger (`src/features/closed-loop-ledger/`)",
+      "title": "Closed-Loop Anomaly Remediation & Decision-Usage Ledger (src/features/closed-loop-ledger/)",
       "description": "Lacak siklus hidup temuan anomali sin anomalies per OPD (terdeteksi -> dilaporkan -> diperbaiki -> MTTR untuk bukti EPSS 20201/20502) serta catatan pemakaian insight di forum nyata (menguji asumsi A1-A5).",
       "next_actions": []
     },
@@ -1980,7 +1980,7 @@
       "pain_points": [],
       "gate": null,
       "title": "Pilot Insight #1: BPKAD (Lokus Emas 2028)",
-      "description": "Pilot Insight #1 (`BPKAD` — Lokus Emas 2028): Gabungkan dataset BPKAD + APBD/DJPK (`PH-0013D`) + target RPJMD `IPKD` -> tunjukkan celah publikasi, konteks efisiensi anggaran (`P7`), & arah ketepatan belanja daerah agar terasa di warga (Makro → Mikro); validasi bersama pakar BPKAD & BPS.",
+      "description": "Pilot Insight #1 (`BPKAD` · Lokus Emas 2028): Gabungkan dataset BPKAD + APBD/DJPK (`PH-0013D`) + target RPJMD `IPKD` -> tunjukkan celah publikasi, konteks efisiensi anggaran (`P7`), & arah ketepatan belanja daerah agar terasa di warga (Makro → Mikro); validasi bersama pakar BPKAD & BPS.",
       "next_actions": [
         "Eksekusi PH-0037 sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
       ]
@@ -2003,7 +2003,7 @@
       "pain_points": [],
       "gate": null,
       "title": "Pilot Insight #2: DPMPTSPKUKM (Lokus Emas 2028)",
-      "description": "Pilot Insight #2 (`DPMPTSPKUKM` — Lokus Emas 2028): Gabungkan 25 dataset perizinan/NIB + target RPJMD `Realisasi Investasi PMA/PMDN` (`4,88–5,02 T`) + PDRB BPS -> validasi bersama DPMPTSPKUKM & BPS.",
+      "description": "Pilot Insight #2 (`DPMPTSPKUKM` · Lokus Emas 2028): Gabungkan 25 dataset perizinan/NIB + target RPJMD `Realisasi Investasi PMA/PMDN` (`4,88–5,02 T`) + PDRB BPS -> validasi bersama DPMPTSPKUKM & BPS.",
       "next_actions": [
         "Eksekusi PH-0038 sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
       ]
@@ -2025,7 +2025,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Pilot Insight #3 (`Dinkes-PPKB` & `RSUD dr. Rubini`)",
+      "title": "Pilot Insight #3 (Dinkes-PPKB & RSUD dr. Rubini)",
       "description": "Pilot Insight #3 (`Dinkes-PPKB` & `RSUD dr. Rubini`): Konsolidasi 160 dataset kesehatan + target RPJMD `Stunting` (`18,8% → 14,0%`) & `UHH` + uji konsistensi `K1/K4` & `BOR/BTO`.",
       "next_actions": [
         "Eksekusi PH-0039 sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
@@ -2048,7 +2048,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Pilot Insight #4 (`Disperindagnaker` & `DINSOSPPPAPMPEMDES`)",
+      "title": "Pilot Insight #4 (Disperindagnaker & DINSOSPPPAPMPEMDES)",
       "description": "Pilot Insight #4 (`Disperindagnaker` & `DINSOSPPPAPMPEMDES`): Sandingkan data pencari kerja AK-1 + `Sakernas` untuk indikator RPJMD yang disorot (Tingkat Pengangguran Terbuka `6,57% → 6,16%`) serta profil kemiskinan/DTSEN.",
       "next_actions": [
         "Eksekusi PH-0040 sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
@@ -2071,7 +2071,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Pilot Insight #5 (`Distan KPKP`, `DPUPR`, `Disperkimtan`)",
+      "title": "Pilot Insight #5 (Distan KPKP, DPUPR, Disperkimtan)",
       "description": "Pilot Insight #5 (`Distan KPKP`, `DPUPR`, `Disperkimtan`): Pangan/padi vs inflasi/PDRB, jalan mantap (`41,9% → 48,32%`), dan RTLH.",
       "next_actions": [
         "Eksekusi PH-0041 sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
@@ -2095,7 +2095,7 @@
       "pain_points": [],
       "gate": null,
       "title": "Pilot Insight #6: TPID Mempawah (Disperindagnaker, Distan, Bapperida, BI, BPS)",
-      "description": "Pilot Insight #6 (TPID Mempawah — Disperindagnaker, Distan KPKP, Bapperida, BI, BPS): jalankan Lembar Bahan TPID Mingguan (SP2KP + HET/HAP + volatilitas + cuaca) di rapat TPID yang sudah berjalan, dengan memakai ulang `ihkaru/harga` atau slice `sp2kp-connector`; ukur jam-orang dan jumlah rapat baru (`PH-0019H`).",
+      "description": "Pilot Insight #6 (TPID Mempawah · Disperindagnaker, Distan KPKP, Bapperida, BI, BPS): jalankan Lembar Bahan TPID Mingguan (SP2KP + HET/HAP + volatilitas + cuaca) di rapat TPID yang sudah berjalan, dengan memakai ulang `ihkaru/harga` atau slice `sp2kp-connector`; ukur jam-orang dan jumlah rapat baru (`PH-0019H`).",
       "next_actions": [
         "Eksekusi PH-0041B sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
       ]
@@ -2225,8 +2225,8 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Bangun modul EPSS Readiness & Evidence Mapper (38 Indikator) yang menelusuri kelengkapan b",
-      "description": "Bangun modul EPSS Readiness & Evidence Mapper (38 Indikator) yang menelusuri kelengkapan bukti dukung 2026–2027 tiap OPD pada 5 Domain (`Perban BPS No. 3/2022`), dengan fokus memulihkan 10 indikator skor 1 tahap pleno EPSS 2026 (`20201`, `20301`, `20302`, `20501`, `20502`, `30302`, `40102`, `40103`, `50103`, `50301`) serta penguatan Forum SDI (`40302`) — daftar prioritasnya diselaraskan ulang setelah rincian skor final EPSS 2026 (`2,90`, peringkat 8) diarsipkan lewat `PH-0019T`.",
+      "title": "Bangun modul EPSS Readiness & Evidence Mapper (38 Indikator)",
+      "description": "Bangun modul EPSS Readiness & Evidence Mapper (38 Indikator) yang menelusuri kelengkapan bukti dukung 2026–2027 tiap OPD pada 5 Domain (`Perban BPS No. 3/2022`), dengan fokus memulihkan 10 indikator skor 1 tahap pleno EPSS 2026 (`20201`, `20301`, `20302`, `20501`, `20502`, `30302`, `40102`, `40103`, `50103`, `50301`) serta penguatan Forum SDI (`40302`) · daftar prioritasnya diselaraskan ulang setelah rincian skor final EPSS 2026 (`2,90`, peringkat 8) diarsipkan lewat `PH-0019T`.",
       "next_actions": []
     },
     {
@@ -2489,7 +2489,7 @@
       "goals": [],
       "pain_points": [],
       "gate": "Gerbang A1–A3 (bahan terbukti dipakai di rapat nyata)",
-      "title": "Konektor SDMX Nasional Penuh & Sinkronisasi Gate 3 (`SG-03`)",
+      "title": "Konektor SDMX Nasional Penuh & Sinkronisasi Gate 3 (SG-03)",
       "description": "Konektor SDMX Nasional Penuh & Sinkronisasi Gate 3 (`SG-03`): Saat layanan SDMX BPS RI dibuka/distabilkan lintas domain, aktifkan penarikan Data Structure Definition (DSD) dan Dataflow otomatis; lakukan audit dampak bersama BPS Prov. Kalbar dan Bapperida/Diskominfo Mempawah sebagai pembuktian portabilitas sebelum skala nasional (`Wave 6`).",
       "next_actions": [
         "Eksekusi PH-0091..PH-0100 sesuai spesifikasi pada docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md"
@@ -2556,7 +2556,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Perbarui FINOS CALM Controls & Security Classification Engine pada `architecture/to-be/` a",
+      "title": "Perbarui FINOS CALM Controls & Security Classification Engine (architecture/to-be/)",
       "description": "Perbarui FINOS CALM Controls & Security Classification Engine pada `architecture/to-be/` agar setiap dataset dan insight output diberi label akses deterministik (`TERBUKA`, `TERBATAS`, `TERTUTUP`) sesuai UU SDI & UU PDP 27/2022.",
       "next_actions": []
     },
@@ -2686,7 +2686,7 @@
       "goals": [],
       "pain_points": [],
       "gate": "Gerbang A1–A3 (bahan terbukti dipakai di rapat nyata)",
-      "title": "Audit Maturitas Akhir & Evaluasi Dampak Multi-Tahun (`2028+`)",
+      "title": "Audit Maturitas Akhir & Evaluasi Dampak Multi-Tahun (2028+)",
       "description": "Audit Maturitas Akhir & Evaluasi Dampak Multi-Tahun (`2028+`): Evaluasi menyeluruh efektivitas Sistem Insight Nasional berdasarkan tren kenaikan skor IPS EPSS, capaian TPSS, keterukuran dampak kebijakan daerah pada RPJMD 2025–2029, serta adopsi di kabupaten/kota mitra.",
       "next_actions": [
         "Eksekusi PH-0116..PH-0120 sesuai spesifikasi pada docs/roadmap/phases/0101-0120-evolusi-hukum-sdi-ruu-statistik-dan-institusionalisasi.md"

@@ -92,7 +92,7 @@
       <h2>Ringkasan Eksekutif Pimpinan: Bisa Dibaca Utuh &amp; Langsung Dipaparkan</h2>
       <p>Gunakan komponen artikel dan grafik resmi yang sama persis untuk rapat pimpinan. Alihkan tombol <strong>Gulir Halaman ↔ Mode Paparan</strong> untuk membuka slide horizontal, catatan pembicara, dan layar audiens.</p>
     </div>
-    <div style="display:flex; gap:0.5rem; flex-wrap:wrap; flex-shrink:0">
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap; min-width:0; max-width:100%">
       <Link href="/insight/ringkasan-eksekutif-pimpinan?mode=paparan" class="btn btn-primary">Mulai Mode Paparan</Link>
       <Link href="/insight/ringkasan-eksekutif-pimpinan" class="btn btn-quiet">Baca Artikel</Link>
     </div>

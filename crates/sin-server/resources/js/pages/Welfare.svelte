@@ -152,7 +152,7 @@
             Tinggal gulir ke bawah untuk alur lengkap (Jawaban TPAK &amp; DTSEN → Peta Desil 1 → Target 2030 → 6 Meteran), atau klik <strong>Mode Paparan</strong> untuk slide horizontal penuh di layar rapat.
           </p>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-end; flex-shrink: 0">
+        <div style="display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; min-width: 0; max-width: 100%">
           <ViewModeToggle
             readLabel="Gulir Halaman"
             {slideCount}
@@ -260,7 +260,7 @@
           Seluruh bukti di atas sudah diringkas menjadi 5 resep kebijakan berbahasa warga lengkap dengan OPD pengampu dan paparan 15 menit.
         </p>
       </div>
-      <Link href="/kebijakan" class="btn btn-primary btn-compact" style="flex-shrink: 0">
+      <Link href="/kebijakan" class="btn btn-primary btn-compact" style="max-width: 100%">
         <Compass size={14} aria-hidden="true" /><span>Buka 5 Resep Kebijakan</span>
       </Link>
     </section>

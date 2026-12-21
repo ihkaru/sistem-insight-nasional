@@ -103,7 +103,7 @@
               Pembina Data (BPS), Sekda/TAPD, Inspektorat, dan 23 OPD tanpa menambah beban rapat atau aplikasi baru.
             </p>
           </div>
-          <div style="display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-end; flex-shrink: 0">
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; min-width: 0; max-width: 100%">
             <ViewModeToggle
               readLabel="Gulir Halaman"
               slideCount={6}
