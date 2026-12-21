@@ -68,7 +68,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Probe teknis API `satudata.mempawahkab.go.id`, `data.kalbarprov.go.id`, `jdih.mempawahkab",
+      "title": "Probe teknis API satudata.mempawahkab.go.id, data.kalbarprov.go.id, dan jdih.mempawahkab.go.id",
       "description": "Probe teknis API `satudata.mempawahkab.go.id`, `data.kalbarprov.go.id`, `jdih.mempawahkab.go.id`, dan portal BPS.",
       "next_actions": []
     },
@@ -106,7 +106,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Tetapkan 8 Prinsip EA, 12 Risiko, model FINOS CALM As-Is (`25` pemeran, `36` sistem/aset t",
+      "title": "Tetapkan 8 Prinsip EA, 12 Risiko, dan model FINOS CALM As-Is (25 pemeran, 36 sistem)",
       "description": "Tetapkan 8 Prinsip EA, 12 Risiko, model FINOS CALM As-Is (`25` pemeran, `36` sistem/aset termasuk `SP2KP`, `SISP`, `INATRADE-OSS`, `harga-api`, `SE2026 FASIH/IPAS`, & `Wilkerstat 2026_1`, `8` flow, `6` kontrol) lulus `calm validate --strict`, plus diagram Mermaid kurasi & SVG `calm docify --export-diagrams svg`.",
       "next_actions": []
     },
@@ -125,7 +125,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Unduh & ekstrak `35+` PDF regulasi resmi nasional, provinsi Kalbar, dan Kab. Mempawah (`UU",
+      "title": "Unduh & ekstrak 35+ PDF regulasi resmi nasional, Kalbar, dan Kab. Mempawah",
       "description": "Unduh & ekstrak `35+` PDF regulasi resmi nasional, provinsi Kalbar, dan Kab. Mempawah (`UU 16/1997`, `PP 51/1999`, `Perpres 39/2019`, `UU 27/2022 PDP`, `Inpres 4/2025 DTSEN`, `Permendagri 70/2019 & 5/2024`, `Kepmendagri 050-5889`, `Perban BPS 4/2019, 4/2020, 5/2020, 3/2022, 10/2023`, `Kepka 846/2024 & 996/2025 Batang Tubuh`, `RUU Statistik Draft I Baleg 2025`, payung SP2KP/Bapokting/TPID: `UU 7/2014`, `UU 18/2012`, `PP 5/2020`, `PP 29/2021`, `Perpres 71/2015`, `Perpres 59/2020`, `Perpres 66/2021`, `Keppres 23/2017`, `Permendag 3/2023, 18/2024, 41/2025`, `Perbadan 12/2024`, `Pergub Kalbar 119/2019`, `SK Bupati 391/2019`, `Perbup 53/2020`, `Perda 3/2024 RPJPD`, `Perda 3/2025 RPJMD`, `Draft Rencana Aksi SDI 2024–2026`).",
       "next_actions": []
     },
@@ -194,7 +194,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Kurasi materi inti ke `01-nasional/materi-pelatihan/` (`2026-bps-ri-pss-kurasi-11-modul.md",
+      "title": "Kurasi materi inti pelatihan PSS (11 modul) & ROMANTIK v3 ke arsip nasional",
       "description": "Kurasi materi inti ke `01-nasional/materi-pelatihan/` (`2026-bps-ri-pss-kurasi-11-modul.md` & `2026-bps-romantik-v3-kurasi.md`; akan diperkaya kembali begitu dokumen teknis INDAH/SDMX dari `PH-0008` tersedia).",
       "next_actions": []
     },
@@ -217,7 +217,7 @@
       ],
       "pain_points": [],
       "gate": null,
-      "title": "Kumpulkan tautan video YouTube bimtek resmi BPS RI/SDI/SDMX/EPSS pilihan ke `01-nasional/t",
+      "title": "Kumpulkan tautan video YouTube bimtek resmi BPS RI, SDI, SDMX, dan EPSS",
       "description": "Kumpulkan tautan video YouTube bimtek resmi BPS RI/SDI/SDMX/EPSS pilihan ke `01-nasional/transkrip-video/`.",
       "next_actions": [
         "Catat tautan video bimtek BPS RI/SDMX/EPSS pilihan ke docs/references/01-nasional/transkrip-video/README.md"
@@ -265,7 +265,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Daftarkan & simpan `BPS_WEBAPI_KEY` ke Infisical environment `dev` (`https",
+      "title": "Daftarkan & simpan BPS_WEBAPI_KEY ke Infisical environment dev",
       "description": "Daftarkan & simpan `BPS_WEBAPI_KEY` ke Infisical environment `dev` (`https://secrets.dvlpid.my.id/api`) serta verifikasi injeksi `infisical run` terhadap domain `6104` & `6100` (selesai `2026-12-04`: akses aktif ke 434 var Mempawah & 314 var Kalbar).",
       "next_actions": []
     },
@@ -303,7 +303,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Arsipkan & petakan 26 Target Indikator Tujuan & Sasaran RPJMD Mempawah 2025–2029 (Tabel 3",
+      "title": "Arsipkan & petakan 26 Target Indikator RPJMD Mempawah 2025-2029 (Tabel 3.3 KEM-PPKF)",
       "description": "Arsipkan & petakan 26 Target Indikator Tujuan & Sasaran RPJMD Mempawah 2025–2029 (Tabel 3.3 KEM-PPKF) langsung ke 23 organisasi CKAN dan kode SDSN (`rpjmd-2025-2029-target-indikator-kem-ppkf.md`).",
       "next_actions": []
     },
@@ -358,7 +358,7 @@
         "P7"
       ],
       "gate": null,
-      "title": "Ingesti Konteks Fiskal Daerah (`DJPK Kemenkeu / APBD` — Prioritas Tinggi untuk `P7` & `BPKAD`)",
+      "title": "Ingesti konteks fiskal daerah (DJPK Kemenkeu / APBD, Prioritas P7 & BPKAD)",
       "description": "Ingesti Konteks Fiskal Daerah (`DJPK Kemenkeu / APBD` — Prioritas Tinggi untuk `P7` & `BPKAD`): Tarik data realisasi/postur APBD, PAD, dan TKDD/Dana Desa terbaru Kabupaten Mempawah (`djpk.kemenkeu.go.id`) sebagai pasangan analitik bagi `BPKAD` (Lokus Emas 2028) sekaligus konteks deskriptif tekanan efisiensi fiskal vs lintasan target RPJMD (`RISK-19`), tanpa menunggu BPKAD mengunggah data 2023–2025 ke Bank Oneda.",
       "next_actions": [
         "Jalankan `sin ingest snapshot` untuk memuat 77 observasi fiskal DJPK 2020-2026 ke PostgreSQL 16 & sandingkan bersama BPKAD pada pembinaan 2027"
@@ -405,7 +405,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "(Unblocked oleh `PH-0012`) Tarik & indeks katalog `webapi.bps.go.id` via `infisical run` (",
+      "title": "Tarik & indeks katalog webapi.bps.go.id (domain 6104 & 6100) via Infisical",
       "description": "(Unblocked oleh `PH-0012`) Tarik & indeks katalog `webapi.bps.go.id` via `infisical run` (selesai `2026-12-04`: domain `6104` memuat `434` variabel, `13` tabel statis, `33` subjek, dan domain `6100` memuat `314` variabel, `114` tabel statis, `37` subjek, di `webapi-bps-katalog-6104.json` dan `webapi-bps-katalog-6100.json`. Dibangun sebagai slice `bps-webapi-catalog` dengan backoff saat HTTP 429 dan penjaga yang menolak menulis keluaran bila memuat kunci. URL unduhan bertoken sengaja dibuang).",
       "next_actions": []
     },
@@ -424,7 +424,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Lengkapi 3 kode BPS desa hilang (`Bum-bun` `6104121003`, `Pentek` `6104121001`, `Semudun`",
+      "title": "Lengkapi 3 kode BPS desa hilang (67/67) & integrasikan poligon Wilkerstat 2026_1",
       "description": "Lengkapi 3 kode BPS desa hilang (`Bum-bun` `6104121003`, `Pentek` `6104121001`, `Semudun` `6104110001` -> `67/67 matched`) di `master-kode-wilayah-10digit.md` dan integrasikan poligon GeoJSON resmi 9 Kecamatan, 67 Desa, & 1.333 SLS/Sub-SLS + `6104_muatan.csv` + rekap landmark teranonimisasi ke `wilkerstat-2026/` (selesai `2026-12-04` dari arsip Wilkerstat ter-approve provinsi; ditambah skema non-PII `SE2026`/`DTSEN` di `skema-mikro-se2026-dan-dtsen.md`).",
       "next_actions": []
     },
@@ -456,8 +456,8 @@
         "P4"
       ],
       "gate": null,
-      "title": "(Progres parsial `2026-12-04`",
-      "description": "(Progres parsial `2026-12-04`: `5.338` indikator DSSD Kab. Mempawah + `7.532` tautan `subkegiatan` APBD (`2017–2026`) berhasil diekstrak & diaudit dari portal publik `public_dssd_tabel` ke `audit-dssd-sipd-ewalidata-6102.md`) — Tersisa pertemuan koordinasi resmi dengan Diskominfo (Walidata) dan Bapperida (Koordinator Forum SDI) Mempawah untuk: (1) memperoleh lampiran kesepakatan data e-Walidata (`https://drive.google.com/drive/folders/1yN8e22Uk8whD8cbUHbCiEJc1DBjklVl`), (2) menyinkronkan data privat/draft SIPD-RI yang belum terpublikasi, dan (3) menyepakati daftar data prioritas analitik daerah.",
+      "title": "Koordinasi e-Walidata Diskominfo & Bapperida (SIPD-RI & daftar data prioritas)",
+      "description": "Progres parsial 2026-12-04: 5.338 indikator DSSD Kab. Mempawah dan 7.532 tautan subkegiatan APBD (2017-2026) berhasil diekstrak & diaudit dari portal publik public_dssd_tabel ke audit-dssd-sipd-ewalidata-6102.md. Tersisa pertemuan koordinasi resmi dengan Diskominfo (Walidata) dan Bapperida (Koordinator Forum SDI) Mempawah untuk: (1) memperoleh lampiran kesepakatan data e-Walidata (https://drive.google.com/drive/folders/1yN8e22Uk8whD8cbUHbCiEJc1DBjklVl), (2) menyinkronkan data privat/draft SIPD-RI yang belum terpublikasi, dan (3) menyepakati daftar data prioritas analitik daerah.",
       "next_actions": [
         "Minta lampiran kesepakatan data e-Walidata Forum SDI di pertemuan koordinasi resmi Diskominfo & Bapperida"
       ]
@@ -489,7 +489,7 @@
         "P7"
       ],
       "gate": null,
-      "title": "Lengkapi profil operasional 23 OPD secara bertahap (prioritas Gelombang Awal",
+      "title": "Lengkapi profil operasional 23 OPD secara bertahap (prioritas Gelombang Awal)",
       "description": "Lengkapi profil operasional 23 OPD secara bertahap (prioritas Gelombang Awal: 2 Lokus Emas 2028 `BPKAD` & `DPMPTSPKUKM`, ditambah `Dinkes-PPKB`, `Disperindagnaker`, `Distan KPKP`, `DINSOSPPPAPMPEMDES`) serta pendampingan 4 OPD yang belum mengisi LK-01 (`dinsospppapmpemdes`, `dinas-perpustakaan-dan-kearsipan`, `badan-perencanaan-pembangunan-daerah`, `sekretariat-daerah`).",
       "next_actions": [
         "Mulai profil operasional dari 2 Lokus Emas 2028 (BPKAD & DPMPTSP-UKM) dan 4 OPD belum isi LK-01"
@@ -547,7 +547,7 @@
         "P1"
       ],
       "gate": null,
-      "title": "Dokumentasikan hasil wawancara `PH-0018` ke `docs/references/03-kabupaten-kota/61.02-mempa",
+      "title": "Dokumentasikan hasil wawancara PH-0018 ke arsip pakar-lapangan",
       "description": "Dokumentasikan hasil wawancara `PH-0018` ke `docs/references/03-kabupaten-kota/61.02-mempawah/pakar-lapangan/` sesuai `expert-context.schema.json`.",
       "next_actions": [
         "Dokumentasikan catatan wawancara PH-0018 ke pakar-lapangan/"
@@ -568,7 +568,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Unduh, verifikasi judul, dan ekstrak 5 regulasi siklus rutin (`Permendagri 86/2017`, `PP 1",
+      "title": "Unduh, verifikasi judul, dan ekstrak 5 regulasi siklus rutin perencanaan daerah",
       "description": "Unduh, verifikasi judul, dan ekstrak 5 regulasi siklus rutin (`Permendagri 86/2017`, `PP 12/2019`, `PP 13/2019`, `Permendagri 14/2026`, `Perpres 12/2025`) serta kutip tenggat langsung dari teks pasal ke `siklus-perencanaan-penganggaran-dan-pelaporan-daerah.md` (selesai `2026-12-04`; `Permendagri 17/2026` tidak ditemukan di BPK sehingga dicatat sebagai celah).",
       "next_actions": []
     },
@@ -1404,7 +1404,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Siapkan kerangka kode VSA di `src/features/`, boundary linter deterministik (melarang impo",
+      "title": "Siapkan kerangka VSA src/features/ dan boundary linter deterministik",
       "description": "Selesai 2026-12-06: VSA src/features/, bun test paralel, & boundary linter deterministik scripts/check-vsa-boundaries.ts (bun run check:vsa terintegrasi di check:all).",
       "next_actions": []
     },
@@ -1461,7 +1461,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Lengkapi slice `bps-webapi-connector` (klien katalog sudah ada di `src/features/bps-webapi",
+      "title": "Lengkapi konektor BPS WebAPI, DJPK, dan SP2KP ber-projection whitelist",
       "description": "Terpenuhi & digantikan secara otonom oleh sin-core sync_bps_with_options + sync_djpk_all_years (PH-0031C) & klien SP2KP ber-projection whitelist pada src/features/tpid-weekly-brief (PH-0019J).",
       "next_actions": []
     },
@@ -1547,7 +1547,7 @@
         "P7"
       ],
       "gate": null,
-      "title": "Database Sentral PostgreSQL 16 (SDMX+ JSONB + GIN), Multi-Format Ingestor, CLI `sin`, &...",
+      "title": "Bangun PostgreSQL 16 (SDMX+ JSONB), multi-format ingestor, CLI sin, & backend Rust",
       "description": "Database Sentral PostgreSQL 16 (SDMX+ JSONB + GIN), Multi-Format Ingestor, CLI `sin`, & Backend/Worker/Scheduler `laravel-rust`: Bangun workspace Rust 3-crate ([`crates/sin-core`](../../../crates/sin-core/Cargo.toml), [`crates/sin-cli`](../../../crates/sin-cli/Cargo.toml), [`crates/sin-server`](../../../crates/sin-server/Cargo.toml)) di atas PostgreSQL 16 (`JSONB` + GIN index, 11 tabel SDMX+/GSBPM/W3C PROV-O, pagar privasi BNBA/rahasia, parser CSV/Excel/PDF/API/Snapshot lintas 6 tingkatan desa–nasional, queue worker `queue:work`, scheduler `schedule:work`), Agent Skills Open Standard (`.agents/skills/sin-cli` & `data-ingestor`), serta paket `Dockerfile` + `docker-compose.coolify.yml` (`ADR-0003`, `ADR-0004`, selesai `2026-12-05`).",
       "next_actions": [
         "Selesai 2026-12-05; lanjutkan deploy Coolify ThinkStation pada PH-0031B"
@@ -1704,7 +1704,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Uji integrasi end-to-end Wave 2B lintas sumber nyata (nol mock pada jalur inti; uji teriso",
+      "title": "Uji integrasi end-to-end Wave 2B lintas 8 keluarga sumber nyata",
       "description": "Terpenuhi oleh verifikasi produksi live 8 keluarga sumber nyata https://sin.dvlpid.my.id: 29/29 sin doctor --strict, 15/15 NO DUMMY, 35/35 Rust nextest, & 119/119 Bun test (2026-12-06).",
       "next_actions": []
     },
@@ -1979,7 +1979,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Pilot Insight #1 (`BPKAD` — Lokus Emas 2028)",
+      "title": "Pilot Insight #1: BPKAD (Lokus Emas 2028)",
       "description": "Pilot Insight #1 (`BPKAD` — Lokus Emas 2028): Gabungkan dataset BPKAD + APBD/DJPK (`PH-0013D`) + target RPJMD `IPKD` -> tunjukkan celah publikasi, konteks efisiensi anggaran (`P7`), & arah ketepatan belanja daerah agar terasa di warga (Makro → Mikro); validasi bersama pakar BPKAD & BPS.",
       "next_actions": [
         "Eksekusi PH-0037 sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
@@ -2002,7 +2002,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Pilot Insight #2 (`DPMPTSPKUKM` — Lokus Emas 2028)",
+      "title": "Pilot Insight #2: DPMPTSPKUKM (Lokus Emas 2028)",
       "description": "Pilot Insight #2 (`DPMPTSPKUKM` — Lokus Emas 2028): Gabungkan 25 dataset perizinan/NIB + target RPJMD `Realisasi Investasi PMA/PMDN` (`4,88–5,02 T`) + PDRB BPS -> validasi bersama DPMPTSPKUKM & BPS.",
       "next_actions": [
         "Eksekusi PH-0038 sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
@@ -2094,7 +2094,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Pilot Insight #6 (TPID Mempawah — Disperindagnaker, Distan KPKP, Bapperida, BI, BPS)",
+      "title": "Pilot Insight #6: TPID Mempawah (Disperindagnaker, Distan, Bapperida, BI, BPS)",
       "description": "Pilot Insight #6 (TPID Mempawah — Disperindagnaker, Distan KPKP, Bapperida, BI, BPS): jalankan Lembar Bahan TPID Mingguan (SP2KP + HET/HAP + volatilitas + cuaca) di rapat TPID yang sudah berjalan, dengan memakai ulang `ihkaru/harga` atau slice `sp2kp-connector`; ukur jam-orang dan jumlah rapat baru (`PH-0019H`).",
       "next_actions": [
         "Eksekusi PH-0041B sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
@@ -2181,7 +2181,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Sajikan Pilot Insight #1–#6 pada kegiatan rutin yang sudah terjadwal (Forum PD/Musrenbang,",
+      "title": "Sajikan Pilot Insight #1-#6 pada kegiatan rutin terjadwal daerah",
       "description": "Sajikan Pilot Insight #1–#6 pada kegiatan rutin yang sudah terjadwal (Forum PD/Musrenbang, rapat TPID, Forum Satu Data, sesi pembinaan PSS), bukan rapat khusus baru, untuk membuktikan nilai guna nyata dari data OPD dan mengikat komitmen perbaikan bisnis proses.",
       "next_actions": [
         "Eksekusi PH-0042 sesuai spesifikasi pada docs/roadmap/phases/0021-0050-sdmx-ckan-expert-insight-engine.md"
@@ -2244,7 +2244,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Bangun generator OPD Data Quality, Metadata & IPS/TPSS Scorecard otomatis di atas metrik...",
+      "title": "Bangun generator OPD Data Quality, Metadata & IPS/TPSS Scorecard otomatis",
       "description": "Bangun generator OPD Data Quality, Metadata & IPS/TPSS Scorecard otomatis di atas metrik validasi PostgreSQL (`sin quality` / `/api/v1/quality`, menggabungkan kesehatan file CKAN Bank Oneda + ketepatan rilis ROMANTIK + keterisian INDAH + skor LK-01 SDSN).",
       "next_actions": []
     },
@@ -2288,7 +2288,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Gelar pembinaan tematik per klaster OPD (Pemerintahan, Sosial, Infrastruktur/Lingkungan, E",
+      "title": "Gelar pembinaan tematik per klaster OPD dengan pendekatan Dampak Mikro Dulu",
       "description": "Gelar pembinaan tematik per klaster OPD (Pemerintahan, Sosial, Infrastruktur/Lingkungan, Ekonomi) dengan framing Dampak Mikro Dulu, EPSS sebagai Bonus menggunakan Prototipe Deck / Scorecard + Contoh Insight Nyata masing-masing OPD (didukung dapur produksi Hub-and-Spoke Coding Agent BPS + Prakom/Statistisi Diskominfo agar beban kerja OPD rendah dan manfaat anggaran terbatas lebih terasa di warga).",
       "next_actions": [
         "Eksekusi PH-0054 sesuai spesifikasi pada docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md"
@@ -2353,7 +2353,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Susun Paket Eviden Dampak untuk siklus KUA-PPAS 2028 (Jul–Agu 2027) dan RKPD 2029 (Jan–Jun",
+      "title": "Susun Paket Eviden Dampak untuk siklus KUA-PPAS 2028 & RKPD 2029",
       "description": "Susun Paket Eviden Dampak untuk siklus KUA-PPAS 2028 (Jul–Agu 2027) dan RKPD 2029 (Jan–Jun 2028): skor IPS/EPSS, ketepatan rilis, dan jam-orang yang dihemat (`PH-0019H`), sebagai dasar menjustifikasi program Penyelenggaraan Statistik Sektoral di RKPD/APBD (IPS adalah indikator RKPD pada `Permendagri 14/2026`).",
       "next_actions": [
         "Eksekusi PH-0056B sesuai spesifikasi pada docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md"
@@ -2376,7 +2376,7 @@
       "goals": [],
       "pain_points": [],
       "gate": "Gerbang A1–A3 (bahan terbukti dipakai di rapat nyata)",
-      "title": "Eksekusi pendampingan triwulanan 2027 hingga persiapan Pleno & Interviu EPSS 2028 (simulas",
+      "title": "Pendampingan triwulanan 2027 hingga persiapan Pleno & Interviu EPSS 2028",
       "description": "Eksekusi pendampingan triwulanan 2027 hingga persiapan Pleno & Interviu EPSS 2028 (simulasi IPS menuju predikat optimal, kurasi paket bukti Lokus Emas `BPKAD` & `DPMPTSPKUKM`, verifikasi lembar checklist Walidata `40103`, serta dokumentasi hasil di Forum SDI).",
       "next_actions": [
         "Eksekusi PH-0057..PH-0070 sesuai spesifikasi pada docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md"
@@ -2399,7 +2399,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Koordinasikan pelibatan 9 Kecamatan (sebagai Walidata Pendukung per Perbup 70/2020 Pasal 7",
+      "title": "Koordinasikan pelibatan 9 Kecamatan & 67 Desa/Kelurahan (Desa Cantik)",
       "description": "Koordinasikan pelibatan 9 Kecamatan (sebagai Walidata Pendukung per Perbup 70/2020 Pasal 7 ayat 2) dan 67 Pemerintah Desa/Kelurahan dalam ekosistem Desa Cantik serta pemutakhiran Kecamatan Dalam Angka.",
       "next_actions": [
         "Eksekusi PH-0071 sesuai spesifikasi pada docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md"
@@ -2420,7 +2420,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Rancang skema paket data akar rumput terstandar pada...",
+      "title": "Rancang skema paket data akar rumput terstandar 10-digit",
       "description": "Rancang skema paket data akar rumput terstandar pada `04-desa-kelurahan/61.02-mempawah/<kode-kec>/<kode-desa>/` bertumpu pada `master-kode-wilayah-10digit.json` dan ingest langsung via `sin ingest file --tier desa` ke PostgreSQL 16 (termasuk integrasi profil Prodeskel / SDGs Desa / agregat DTSEN dengan kontrol ketat anonimitas `UU PDP 27/2022`).",
       "next_actions": [
         "Eksekusi PH-0072 sesuai spesifikasi pada docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md"
@@ -2443,7 +2443,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Uji coba sintesis insight tingkat desa pada desa binaan Desa Cantik (`Sejegi`, `Pasir Pale",
+      "title": "Uji coba sintesis insight tingkat desa pada desa binaan Desa Cantik",
       "description": "Uji coba sintesis insight tingkat desa pada desa binaan Desa Cantik (`Sejegi`, `Pasir Palembang`, `Pasir Wan Salim`, `Sungai Bakau Kecil`, dan perluasan 2027): analisis layanan dasar, ketepatan sasaran bansos/kemiskinan ekstrem, serta komoditas/potensi desa.",
       "next_actions": [
         "Eksekusi PH-0073..PH-0078 sesuai spesifikasi pada docs/roadmap/phases/0051-0100-pembinaan-2027-desa-cantik-dan-skala-nasional.md"
@@ -2535,7 +2535,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Kumpulkan Peraturan Pemerintah / Peraturan Pelaksana UU SDI (khususnya ketentuan operasion",
+      "title": "Kumpulkan PP/peraturan pelaksana UU 28/2026 SDI (DDN, kelembagaan, akses data)",
       "description": "Kumpulkan Peraturan Pemerintah / Peraturan Pelaksana UU SDI (khususnya ketentuan operasional Data Dasar Nasional [DDN], struktur lembaga penyelenggara SDI yang baru, serta mekanisme akses data Terbuka / Terbatas / Tertutup).",
       "next_actions": [
         "Eksekusi PH-0103 sesuai spesifikasi pada docs/roadmap/phases/0101-0120-evolusi-hukum-sdi-ruu-statistik-dan-institusionalisasi.md"
@@ -2619,7 +2619,7 @@
       "goals": [],
       "pain_points": [],
       "gate": null,
-      "title": "Bangun modul SRN Compliance & 2-Month Release Watcher selaras amanat RUU Statistik (memant",
+      "title": "Bangun modul SRN Compliance & 2-Month Release Watcher (RUU Statistik)",
       "description": "Bangun modul SRN Compliance & 2-Month Release Watcher selaras amanat RUU Statistik (memantau kesiapan metadata/sinopsis kegiatan untuk status SRN dan tenggat diseminasi).",
       "next_actions": []
     },

@@ -3,11 +3,9 @@
   import { flip } from "svelte/animate";
   import { fade } from "svelte/transition";
   import GanttChartSquare from "lucide-svelte/icons/gantt-chart-square";
-  import PenLine from "lucide-svelte/icons/pen-line";
   import AppShell from "@/components/layout/AppShell.svelte";
-  import Badge from "@/components/ui/Badge.svelte";
-  import KpiStrip from "@/components/ui/KpiStrip.svelte";
-  import FeedbackForm from "@/components/ui/FeedbackForm.svelte";
+  import { Badge, EmptyState, FeedbackForm, KpiStrip } from "@/components/ui";
+  import { RoadmapCard, RoadmapFilterBar } from "@/components/roadmap";
   import { currentTaxonomy, normalizeRole } from "@/lib/roles";
   import type { RoadmapItem, RoleOption } from "@/lib/types";
 
@@ -102,6 +100,14 @@
     prefill = `[${item.id}] ${item.title} · Pembaruan progres: `;
     document.getElementById("konfirmasi")?.scrollIntoView({ behavior: "smooth" });
   }
+
+  function resetFilters() {
+    execFilter = "todo_all";
+    tierFilter = "all";
+    roleFilter = "semua";
+    search = "";
+    onlyReady = false;
+  }
 </script>
 
 <AppShell title="Ruang Kendali Peta Jalan · Kabupaten Mempawah" activePath="/peta-jalan" activeRole={roleFilter}>
@@ -120,7 +126,7 @@
       </div>
 
       <div class="progress-banner">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+        <div class="rm-progress-head">
           <strong>Kemajuan Keseluruhan: {done_count} dari {total_items} fase selesai ({done_pct}%)</strong>
           <Badge tone="warn">{p0_count} Fokus Kritis Des 2026</Badge>
         </div>
@@ -132,103 +138,37 @@
       <KpiStrip items={kpis} />
     </section>
 
-    <section class="control-panel" aria-label="Saringan Peta Jalan">
-      <div class="control-group">
-        <div class="control-label">Pelaksana &amp; Status</div>
-        <div class="filter-bar">
-          {#each execOptions as ex (ex.key)}
-            <button type="button" class="filter-chip" aria-pressed={execFilter === ex.key} onclick={() => { execFilter = ex.key; }}>
-              {ex.label} ({execCountMap[ex.key] ?? 0})
-            </button>
-          {/each}
-        </div>
-      </div>
-
-      <div class="control-row">
-        <div class="control-group">
-          <label class="control-label" for="rm-tier">Prioritas</label>
-          <select id="rm-tier" class="control-select" bind:value={tierFilter}>
-            <option value="all">Semua Prioritas</option>
-            {#each tierOptions as tr (tr.key)}
-              <option value={tr.key}>
-                {tr.label}{tierCountMap[tr.key] !== undefined ? ` (${tierCountMap[tr.key]})` : ""}
-              </option>
-            {/each}
-          </select>
-        </div>
-        <div class="control-group">
-          <label class="control-label" for="rm-role">Peran Terlibat</label>
-          <select id="rm-role" class="control-select" bind:value={roleFilter}>
-            <option value="semua">Semua Peran</option>
-            {#each roles as r (r.id)}<option value={r.id}>{r.short_label}</option>{/each}
-          </select>
-        </div>
-        <div class="control-group control-group-grow">
-          <label class="control-label" for="rm-q">Cari ID / Judul Fase</label>
-          <input id="rm-q" type="search" class="control-input" bind:value={search} placeholder="Mis. PH-0019V, EPSS, Diskominfo, laporan..." />
-        </div>
-      </div>
-
-      <div class="control-toggles">
-        <label class="checkbox-pill">
-          <input type="checkbox" bind:checked={onlyReady} />
-          <span>Hanya tampilkan tugas yang siap dikerjakan (tidak terblokir prasyarat)</span>
-        </label>
-        <span class="wave-sub"><strong>{filtered.length}</strong> item ditampilkan</span>
-      </div>
-    </section>
+    <RoadmapFilterBar
+      {execOptions}
+      {tierOptions}
+      {execCountMap}
+      {tierCountMap}
+      {roles}
+      {execFilter}
+      {tierFilter}
+      {roleFilter}
+      {search}
+      {onlyReady}
+      matchedCount={filtered.length}
+      onExecChange={(v) => { execFilter = v; }}
+      onTierChange={(v) => { tierFilter = v; }}
+      onRoleChange={(v) => { roleFilter = v; }}
+      onSearchChange={(v) => { search = v; }}
+      onOnlyReadyChange={(v) => { onlyReady = v; }}
+    />
 
     <section class="cal-list" aria-live="polite">
       {#each filtered as item (item.id)}
-        <article
-          class="cal-card"
-          class:is-urgent={item.priority_group === "p0" && item.status !== "done"}
-          class:is-done={item.status === "done"}
-          animate:flip={{ duration: 220 }}
-          transition:fade={{ duration: 120 }}
-        >
-          <div class="cal-card-head">
-            <div class="card-meta" style="margin:0;">
-              <Badge tone={item.status === "done" ? "ok" : item.priority_group === "p0" ? "warn" : "neutral"}>{item.id} · {item.priority_tier}</Badge>
-              <Badge tone={item.executor_key === "human" ? "warn" : item.executor_key === "hybrid" ? "ok" : "neutral"}>{item.executor_human_label}</Badge>
-              <Badge tone={item.status === "done" || item.is_ready ? "ok" : "neutral"}>
-                {item.status === "done" ? "Selesai" : item.is_ready ? "Siap dikerjakan" : "Menunggu prasyarat"}
-              </Badge>
-            </div>
-            {#if item.gate}<span class="mono" style="font-size:0.74rem; color:var(--ink-muted);">Gerbang: {item.gate}</span>{/if}
-          </div>
-          <h2 class="cal-card-title">{item.title}</h2>
-          <p class="cal-note">{item.description}</p>
-          {#if item.unmet_dependencies.length > 0}
-            <div style="font-size:0.86rem; color:var(--ink-secondary); margin-bottom:0.55rem;">
-              <strong>Menunggu penyelesaian:</strong> {item.unmet_dependencies.join(", ")}
-            </div>
-          {/if}
-          {#if item.next_actions.length > 0}
-            <ul style="margin:0 0 0.7rem; padding-left:1.2rem; font-size:0.86rem; color:var(--ink-secondary);">
-              {#each item.next_actions as act}<li>{act}</li>{/each}
-            </ul>
-          {/if}
-          <div class="cal-card-foot">
-            <div style="display:flex; gap:0.4rem; flex-wrap:wrap; align-items:center;">
-              {#if item.related_url}
-                {#if item.related_url.startsWith("/deck/")}
-                  <a href={item.related_url} class="btn btn-teal btn-compact">{item.related_label}</a>
-                {:else}
-                  <Link href={item.related_url} class="btn btn-teal btn-compact">{item.related_label}</Link>
-                {/if}
-              {/if}
-              {#each item.role_labels as rl}<Badge tone="neutral">{rl}</Badge>{/each}
-            </div>
-            {#if item.status !== "done"}
-              <button type="button" class="btn btn-compact" onclick={() => onLogProgress(item)}>
-                <PenLine size={14} /><span>Catat Progres</span>
-              </button>
-            {/if}
-          </div>
-        </article>
+        <div animate:flip={{ duration: 220 }} transition:fade={{ duration: 120 }}>
+          <RoadmapCard {item} {onLogProgress} />
+        </div>
       {:else}
-        <p class="empty-state">Tidak ada item peta jalan yang cocok dengan saringan saat ini.</p>
+        <EmptyState
+          title="Tidak ada item peta jalan yang cocok dengan saringan saat ini."
+          description="Ubah kata kunci pencarian, pelaksana, atau reset saringan untuk melihat seluruh fase."
+          actionLabel="Reset Saringan"
+          onAction={resetFilters}
+        />
       {/each}
     </section>
 
@@ -240,9 +180,19 @@
       showVerdict={false}
       defaultVerdict="tambah_konteks"
       prefillComment={prefill}
-      placeholder="Contoh: [PH-0019V] Paparan 14 slide sudah diuji dengan Kepala BPS pada 10 Des 2026."
+      placeholder="Contoh: [PH-0016] Lampiran kesepakatan data e-Walidata sudah diterima pada pertemuan Diskominfo."
       submitLabel="Simpan Catatan Progres"
       feedbackCount={roadmap_feedback_count}
     />
   </main>
 </AppShell>
+
+<style>
+  .rm-progress-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+</style>

@@ -185,13 +185,20 @@ code, pre, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-
 .checkbox-pill input { width: 17px; height: 17px; accent-color: var(--brand-teal); }
 
 .cal-list { display: flex; flex-direction: column; gap: 0.9rem; margin-bottom: 2rem; }
-.cal-card { background: var(--bg-sheet); border: 1px solid var(--border-rule); border-radius: var(--radius-md); padding: 1.1rem 1.25rem; }
+.cal-card {
+  background: var(--bg-sheet); border: 1px solid var(--border-rule); border-radius: var(--radius-md);
+  padding: 1.1rem 1.25rem; min-width: 0; max-width: 100%; overflow-wrap: anywhere;
+}
 .cal-card.is-urgent { border-left: 4px solid var(--accent-clay); }
 .cal-card.is-done { opacity: 0.82; }
-.cal-card-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.45rem; }
-.cal-card-title { font-family: var(--font-serif); font-size: 1.22rem; line-height: 1.28; margin: 0 0 0.45rem; }
-.cal-note { margin: 0 0 0.7rem; font-size: 0.9rem; color: var(--ink-secondary); }
-.cal-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.55rem; flex-wrap: wrap; padding-top: 0.7rem; border-top: 1px solid var(--border-rule); }
+.cal-card-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.45rem; min-width: 0; }
+.cal-card-title { font-family: var(--font-serif); font-size: 1.22rem; line-height: 1.28; margin: 0 0 0.45rem; overflow-wrap: anywhere; }
+.cal-note { margin: 0 0 0.7rem; font-size: 0.9rem; color: var(--ink-secondary); overflow-wrap: anywhere; }
+.cal-note code, .cal-card li code { font-size: 0.82em; padding: 0.08rem 0.3rem; border-radius: 3px; background: var(--bg-subtle); color: var(--ink-primary); overflow-wrap: anywhere; word-break: break-word; }
+.cal-note a, .cal-card li a { overflow-wrap: anywhere; word-break: break-word; }
+.cal-card ul { margin: 0 0 0.7rem; padding-left: 1.2rem; font-size: 0.86rem; color: var(--ink-secondary); min-width: 0; }
+.cal-card li { overflow-wrap: anywhere; }
+.cal-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.55rem; flex-wrap: wrap; padding-top: 0.7rem; border-top: 1px solid var(--border-rule); min-width: 0; }
 .mini-cal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 0.9rem; }
 .team-drawer { background: var(--bg-sheet); border: 1px solid var(--border-strong); border-radius: var(--radius-md); margin-top: 1.75rem; }
 .team-drawer > summary { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; padding: 1rem 1.2rem; cursor: pointer; list-style: none; }
