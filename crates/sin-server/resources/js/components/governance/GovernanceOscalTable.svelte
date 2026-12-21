@@ -2,6 +2,8 @@
   import Search from "lucide-svelte/icons/search";
   import Badge from "@/components/ui/Badge.svelte";
   import DataTableFigure from "@/components/ui/DataTableFigure.svelte";
+  import EmptyState from "@/components/ui/EmptyState.svelte";
+  import { safeDec, safeText } from "@/lib/format";
   import type { EpssGovernanceReport } from "@/lib/governance-types";
 
   interface Props {
@@ -87,43 +89,57 @@
       </tr>
     </thead>
     <tbody>
-      {#each filteredControls as c (c.code)}
+      {#if filteredControls.length === 0}
         <tr>
-          <td><code>{c.code}</code></td>
-          <td>
-            <strong>{c.title}</strong>
-            <div style="font-size: 0.76rem; color: var(--ink-muted)">
-              {c.domain_title} · Bobot {c.ips_weight_pct.toFixed(2)}%
-            </div>
-          </td>
-          <td>
-            <span style="font-size: 0.8rem; font-weight: 600; color: {c.assessment_object === 'penyelenggara' ? 'var(--brand-teal)' : 'var(--ink-secondary)'}">
-              {c.assessment_object === "penyelenggara" ? "Penyelenggara" : "Kegiatan"}
-            </span>
-          </td>
-          <td style="text-align: right">
-            {#if c.is_gap_below_l3}
-              <Badge tone="warn">{c.baseline_score_2026}</Badge>
-            {:else}
-              <span class="mono" style="font-weight: 700; color: var(--status-ok)">{c.baseline_score_2026}</span>
-            {/if}
-          </td>
-          <td style="font-size: 0.8rem">{c.uu28_articles}</td>
-          <td>
-            {#if c.ewalidata_coverage === "belum_tertutup"}
-              <Badge tone="warn">{covLabel(c.ewalidata_coverage)}</Badge>
-            {:else}
-              <span style="font-size: 0.8rem; font-weight: 600; color: {c.ewalidata_coverage === 'tertutup_penuh' ? 'var(--status-ok)' : 'var(--ink-secondary)'}">
-                {covLabel(c.ewalidata_coverage)}
-              </span>
-            {/if}
-          </td>
-          <td style="font-size: 0.8rem; max-width: 32ch">
-            <div><strong>{c.lead_role}</strong></div>
-            <div style="color: var(--ink-muted)">{c.shared_evidence}</div>
+          <td colspan="7" style="padding: 0.75rem">
+            <EmptyState
+              compact={true}
+              title="Tidak ada indikator EPSS yang cocok"
+              description="Coba ubah filter kategori atau kata kunci pencarian."
+              actionLabel="Reset Filter"
+              onAction={() => { filterMode = "all"; query = ""; }}
+            />
           </td>
         </tr>
-      {/each}
+      {:else}
+        {#each filteredControls as c (c.code)}
+          <tr>
+            <td><code>{c.code}</code></td>
+            <td style="overflow-wrap: anywhere">
+              <strong>{c.title}</strong>
+              <div style="font-size: 0.76rem; color: var(--ink-muted)">
+                {c.domain_title} · Bobot {safeDec(c.ips_weight_pct, 2)}%
+              </div>
+            </td>
+            <td>
+              <span style="font-size: 0.8rem; font-weight: 600; color: {c.assessment_object === 'penyelenggara' ? 'var(--brand-teal)' : 'var(--ink-secondary)'}">
+                {c.assessment_object === "penyelenggara" ? "Penyelenggara" : "Kegiatan"}
+              </span>
+            </td>
+            <td style="text-align: right">
+              {#if c.is_gap_below_l3}
+                <Badge tone="warn">{c.baseline_score_2026}</Badge>
+              {:else}
+                <span class="mono" style="font-weight: 700; color: var(--status-ok)">{c.baseline_score_2026}</span>
+              {/if}
+            </td>
+            <td style="font-size: 0.8rem; overflow-wrap: anywhere">{c.uu28_articles}</td>
+            <td>
+              {#if c.ewalidata_coverage === "belum_tertutup"}
+                <Badge tone="warn">{covLabel(c.ewalidata_coverage)}</Badge>
+              {:else}
+                <span style="font-size: 0.8rem; font-weight: 600; color: {c.ewalidata_coverage === 'tertutup_penuh' ? 'var(--status-ok)' : 'var(--ink-secondary)'}">
+                  {covLabel(c.ewalidata_coverage)}
+                </span>
+              {/if}
+            </td>
+            <td style="font-size: 0.8rem; max-width: 32ch; overflow-wrap: anywhere">
+              <div><strong>{c.lead_role}</strong></div>
+              <div style="color: var(--ink-muted)">{c.shared_evidence}</div>
+            </td>
+          </tr>
+        {/each}
+      {/if}
     </tbody>
   </DataTableFigure>
 </div>
@@ -162,7 +178,7 @@
                 <Badge tone="warn">Belum</Badge>
               {/if}
             </td>
-            <td style="text-align: right" class="mono">{opd.dssd_fill_pct.toFixed(1)}%</td>
+            <td style="text-align: right" class="mono">{safeDec(opd.dssd_fill_pct, 1)}%</td>
             <td style="text-align: right" class="mono">{opd.ckan_datasets}</td>
             <td>
               {#if opd.renja_gate_status === "Siap"}
@@ -181,7 +197,7 @@
                 {opd.lppd_gate_status}
               </span>
             </td>
-            <td style="font-size: 0.8rem">{opd.priority_actions[0]}</td>
+            <td style="font-size: 0.8rem; overflow-wrap: anywhere">{safeText(opd.priority_actions?.[0])}</td>
           </tr>
         {/each}
       </tbody>

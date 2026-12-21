@@ -6,6 +6,7 @@
   import Target from "lucide-svelte/icons/target";
   import Badge from "@/components/ui/Badge.svelte";
   import DataTableFigure from "@/components/ui/DataTableFigure.svelte";
+  import EmptyState from "@/components/ui/EmptyState.svelte";
   import WelfareLineChart from "@/components/welfare/WelfareLineChart.svelte";
   import { findProvisionalIndices } from "@/lib/line-chart-geometry";
   import type {
@@ -43,7 +44,7 @@
 
   function targetCell(ind: MacroTargetIndicator, yr: string): string {
     const pt = ind.points.find((p) => p.year === yr || p.year === `${yr}*`);
-    if (!pt || pt.target === null) return ", ";
+    if (!pt || pt.target === null) return "-";
     if (pt.target_low != null && pt.target_high != null) {
       return `${pt.target_low.toFixed(ind.decimals).replace(".", ",")}–${pt.target_high.toFixed(ind.decimals).replace(".", ",")}${ind.unit}`;
     }
@@ -107,7 +108,14 @@
     </div>
   </div>
 
-  {#if viewMode === "charts"}
+  {#if visibleIndicators.length === 0}
+    <EmptyState
+      title="Tidak ada indikator makro yang cocok dengan saringan ini"
+      description="Seluruh indikator saat ini berada pada kategori lain."
+      actionLabel="Tampilkan Semua 6 Indikator"
+      onAction={() => (statusFilter = "semua")}
+    />
+  {:else if viewMode === "charts"}
     <div class="welfare-gallery-grid">
       {#each visibleIndicators as ind (ind.id)}
         <div class="mt2030-card-wrap">

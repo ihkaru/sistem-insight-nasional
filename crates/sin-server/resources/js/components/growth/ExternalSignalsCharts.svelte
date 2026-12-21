@@ -285,9 +285,9 @@
   .ext-span-full { grid-column: 1 / -1; }
   .ext-mini-tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
   .ext-pill {
-    border: 1px solid var(--border-strong); background: var(--bg-sheet);
-    color: var(--ink-primary); border-radius: 999px; padding: 0.28rem 0.7rem;
-    font-size: 0.76rem; font-weight: 600; cursor: pointer; min-height: 32px;
+    border: 1px solid var(--border-control); background: var(--bg-sheet);
+    color: var(--ink-primary); border-radius: var(--radius-sm); padding: 0.36rem 0.72rem;
+    font-size: 0.78rem; font-weight: 600; cursor: pointer; min-height: 44px;
   }
   .ext-pill:focus-visible { outline: 2px solid var(--brand-teal); outline-offset: 2px; }
   .ext-pill.is-on {

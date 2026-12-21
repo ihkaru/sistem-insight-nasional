@@ -52,7 +52,7 @@
         </div>
 
         <div class="card-meta" style="margin: 0.55rem 0 0;">
-          {#each item.labels.slice(0, 3) as lbl}
+          {#each (item.labels ?? []).slice(0, 3) as lbl}
             <Badge tone="neutral">{lbl}</Badge>
           {/each}
         </div>

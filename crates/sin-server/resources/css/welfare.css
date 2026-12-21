@@ -128,12 +128,15 @@
 
 .welfare-bar-row {
   display: grid;
-  grid-template-columns: 112px 1fr 56px;
+  grid-template-columns: minmax(84px, 120px) minmax(0, 1fr) auto;
   gap: 0.55rem;
   align-items: center;
   font-size: 0.81rem;
   margin-top: 0.45rem;
+  min-width: 0;
 }
+.welfare-bar-row > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.welfare-bar-row > span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; text-align: right; }
 
 .welfare-bar-track {
   height: 10px;

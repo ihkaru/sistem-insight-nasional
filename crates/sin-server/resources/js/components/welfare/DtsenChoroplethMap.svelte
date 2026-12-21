@@ -208,22 +208,22 @@
   .dm-sub { margin: 0.22rem 0 0; font-size: 0.82rem; color: var(--ink-muted); max-width: 72ch; }
   .dm-actions { display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; min-width: 0; max-width: 100%; }
   .dm-select {
-    min-height: 44px; padding: 0.4rem 0.65rem; border-radius: 9px; font-size: 0.82rem;
-    border: 1px solid var(--border-strong); min-width: 0; width: min(100%, 320px); max-width: 100%;
+    min-height: 44px; padding: 0.4rem 0.65rem; border-radius: var(--radius-sm); font-size: 0.82rem;
+    border: 1px solid var(--border-control); min-width: 0; width: min(100%, 320px); max-width: 100%;
     text-overflow: ellipsis; overflow: hidden;
     background: var(--bg-sheet); color: var(--ink-primary);
   }
   .dm-btn {
-    min-height: 44px; padding: 0.42rem 0.75rem; border-radius: 9px; font-size: 0.8rem; font-weight: 600;
+    min-height: 44px; padding: 0.42rem 0.75rem; border-radius: var(--radius-sm); font-size: 0.8rem; font-weight: 600;
     display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer;
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--border-control);
     background: var(--bg-sheet); color: var(--ink-primary);
   }
   .dm-btn.is-on { border-color: var(--brand-teal); background: var(--bg-teal-soft); color: var(--brand-teal); }
   .dm-metrics { display: flex; gap: 0.4rem; flex-wrap: wrap; }
   .dm-pill {
-    min-height: 44px; padding: 0.38rem 0.72rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
-    cursor: pointer; border: 1px solid var(--border-strong);
+    min-height: 44px; padding: 0.38rem 0.72rem; border-radius: var(--radius-sm); font-size: 0.8rem; font-weight: 600;
+    cursor: pointer; border: 1px solid var(--border-control);
     background: var(--bg-subtle); color: var(--ink-primary);
   }
   .dm-pill.is-active { background: var(--brand-fill); color: var(--on-brand-fill); border-color: var(--brand-fill); }
@@ -239,7 +239,8 @@
     border: 1px solid var(--border-rule);
     display: flex; flex-direction: column; gap: 0.65rem;
   }
-  .dm-insp-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+  .dm-insp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; flex-wrap: wrap; }
+  .dm-insp-head > div { min-width: 0; overflow-wrap: anywhere; }
   .dm-insp-kec { font-size: 0.83rem; color: var(--ink-muted); }
   .dm-insp-badges { display: flex; gap: 0.4rem; flex-wrap: wrap; }
   .dm-insp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr)); gap: 0.55rem; }

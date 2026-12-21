@@ -249,23 +249,24 @@
 
 <style>
   .ak-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:1rem; margin:1rem 0 1.25rem; }
-  .ak-card { padding:1.05rem 1.15rem; position:relative; }
-  .ak-fields { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:0.65rem; }
+  .ak-card { padding:1.05rem 1.15rem; position:relative; min-width:0; }
+  .ak-fields { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap:0.65rem; }
   .ak-span { grid-column:1 / -1; }
-  .ak-field { display:flex; flex-direction:column; gap:0.25rem; font-size:0.8rem; font-weight:600; color:var(--ink-secondary); }
+  .ak-field { display:flex; flex-direction:column; gap:0.25rem; font-size:0.8rem; font-weight:600; color:var(--ink-secondary); min-width:0; }
   .ak-field input {
-    padding:0.5rem 0.65rem; border:1px solid var(--border-strong); border-radius:var(--radius-sm, 6px);
+    min-height:44px; width:100%; min-width:0; padding:0.5rem 0.65rem; border:1px solid var(--border-control); border-radius:var(--radius-sm, 6px);
     background:var(--bg-page); color:var(--ink-primary); font-size:0.86rem;
   }
   .ak-scope {
-    border:1px solid var(--border-rule); background:var(--bg-page); color:var(--ink-secondary);
-    border-radius:999px; padding:0.22rem 0.65rem; font-size:0.75rem; font-family:var(--font-mono); cursor:pointer;
+    border:1px solid var(--border-control); background:var(--bg-page); color:var(--ink-secondary);
+    border-radius:var(--radius-sm); padding:0.34rem 0.68rem; min-height:44px; font-size:0.76rem; font-family:var(--font-mono); cursor:pointer;
   }
   .ak-scope.is-on { background:var(--brand-fill); color:var(--on-brand-fill); border-color:var(--brand-fill); }
-  .ak-alert { display:flex; align-items:center; gap:0.45rem; padding:0.55rem 0.75rem; border-radius:6px; font-size:0.82rem; margin:0.6rem 0; }
-  .ak-alert.is-err { background:rgba(185, 28, 28, 0.1); color:#b91c1c; border:1px solid rgba(185, 28, 28, 0.3); }
-  .ak-issued { margin-top:0.85rem; padding:0.75rem; border-radius:8px; border:1.5px solid var(--status-ok); background:rgba(21, 128, 61, 0.06); }
-  .ak-key-row { display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-top:0.4rem; flex-wrap:wrap; }
-  .ak-key-row code { font-family:var(--font-mono); font-size:0.78rem; word-break:break-all; color:var(--ink-primary); }
+  .ak-alert { display:flex; align-items:flex-start; gap:0.45rem; padding:0.55rem 0.75rem; border-radius:6px; font-size:0.82rem; margin:0.6rem 0; overflow-wrap:anywhere; }
+  .ak-alert.is-err { background:var(--bg-clay-soft); color:var(--status-err); border:1px solid var(--status-err); }
+  .ak-issued { margin-top:0.85rem; padding:0.75rem; border-radius:8px; border:1.5px solid var(--status-ok); background:var(--bg-teal-soft); }
+  .ak-key-row { display:flex; align-items:flex-start; justify-content:space-between; gap:0.5rem; margin-top:0.4rem; flex-wrap:wrap; }
+  .ak-key-row code { font-family:var(--font-mono); font-size:0.78rem; overflow-wrap:anywhere; min-width:0; flex:1 1 180px; color:var(--ink-primary); }
+  .ak-key-row :global(.btn) { flex-shrink:0; }
   .ak-pre { margin:0.5rem 0 0; padding:0.65rem; border-radius:6px; background:var(--bg-page); border:1px solid var(--border-rule); font-family:var(--font-mono); font-size:0.75rem; overflow-x:auto; max-height:220px; }
 </style>

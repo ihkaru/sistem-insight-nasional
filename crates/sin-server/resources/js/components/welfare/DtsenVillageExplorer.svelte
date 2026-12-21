@@ -4,6 +4,7 @@
   import Search from "lucide-svelte/icons/search";
   import Badge from "@/components/ui/Badge.svelte";
   import DataTableFigure from "@/components/ui/DataTableFigure.svelte";
+  import EmptyState from "@/components/ui/EmptyState.svelte";
   import type { DtsenMempawahLive } from "@/lib/welfare-types";
 
   interface Props {
@@ -137,24 +138,38 @@
         </tr>
       </thead>
       <tbody>
-        {#each displayedVillages as v (v.bps_code)}
+        {#if displayedVillages.length === 0}
           <tr>
-            <td><strong>{v.desa}</strong></td>
-            <td>{v.kecamatan}</td>
-            <td>
-              <Badge tone={v.prioritas.includes("1") || v.prioritas.includes("2") ? "warn" : "neutral"}>
-                {v.prioritas}
-              </Badge>
+            <td colspan="10" style="padding: 0.75rem">
+              <EmptyState
+                compact={true}
+                title="Tidak ada desa/kelurahan yang cocok"
+                description="Ubah kata kunci pencarian atau pilih ulang kecamatan/prioritas."
+                actionLabel="Reset Filter"
+                onAction={() => { selectedKec = "SEMUA"; prioFilter = "semua"; searchQuery = ""; }}
+              />
             </td>
-            <td class="mono">{fmtInt(v.keluarga)}</td>
-            <td class="mono">{v.desil1_rate_pct != null ? `${v.desil1_rate_pct.toFixed(1).replace(".", ",")}%` : "-"}</td>
-            <td class="mono">{fmtInt(v.belum_program)}</td>
-            <td class="mono">{fmtInt(v.rtlh)}</td>
-            <td class="mono">{fmtInt(v.belum_pangan ?? 0)}</td>
-            <td class="mono">{fmtInt(v.memiliki_usaha ?? 0)}</td>
-            <td class="mono">{fmtInt(v.usia_produktif_nganggur ?? 0)}</td>
           </tr>
-        {/each}
+        {:else}
+          {#each displayedVillages as v (v.bps_code)}
+            <tr>
+              <td><strong>{v.desa}</strong></td>
+              <td>{v.kecamatan}</td>
+              <td>
+                <Badge tone={v.prioritas.includes("1") || v.prioritas.includes("2") ? "warn" : "neutral"}>
+                  {v.prioritas}
+                </Badge>
+              </td>
+              <td class="mono">{fmtInt(v.keluarga)}</td>
+              <td class="mono">{v.desil1_rate_pct != null ? `${v.desil1_rate_pct.toFixed(1).replace(".", ",")}%` : "-"}</td>
+              <td class="mono">{fmtInt(v.belum_program)}</td>
+              <td class="mono">{fmtInt(v.rtlh)}</td>
+              <td class="mono">{fmtInt(v.belum_pangan ?? 0)}</td>
+              <td class="mono">{fmtInt(v.memiliki_usaha ?? 0)}</td>
+              <td class="mono">{fmtInt(v.usia_produktif_nganggur ?? 0)}</td>
+            </tr>
+          {/each}
+        {/if}
       </tbody>
     </DataTableFigure>
 
@@ -178,15 +193,15 @@
   }
   .dtsen-filter-item { display: flex; align-items: center; gap: 0.45rem; font-size: 0.82rem; font-weight: 600; color: var(--ink-muted); max-width: 100%; }
   .dtsen-select {
-    padding: 0.36rem 0.6rem; border-radius: 8px; font-size: 0.82rem; max-width: 100%;
-    border: 1px solid var(--border-strong);
+    min-height: 44px; padding: 0.42rem 0.65rem; border-radius: var(--radius-sm); font-size: 0.84rem; max-width: 100%;
+    border: 1px solid var(--border-control);
     background: var(--bg-sheet); color: var(--ink-primary);
   }
   .dtsen-prio-btns { display: flex; gap: 0.35rem; flex-wrap: wrap; }
   .dtsen-search {
-    margin-left: auto; display: flex; align-items: center; gap: 0.4rem; max-width: 100%;
-    padding: 0.32rem 0.6rem; border-radius: 8px;
-    border: 1px solid var(--border-strong);
+    margin-left: auto; display: flex; align-items: center; gap: 0.4rem; flex: 1 1 200px; min-width: 0; max-width: 100%;
+    min-height: 44px; padding: 0.36rem 0.65rem; border-radius: var(--radius-sm);
+    border: 1px solid var(--border-control);
     background: var(--bg-sheet); color: var(--ink-muted);
   }
   .dtsen-search input { border: none; outline: none; background: transparent; font-size: 0.82rem; color: var(--ink-primary); min-width: 0; width: 100%; }

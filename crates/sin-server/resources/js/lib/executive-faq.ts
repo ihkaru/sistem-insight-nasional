@@ -11,7 +11,7 @@ export interface ExecutiveFaqItem {
 }
 
 function fmtId(v: number | null | undefined, decimals = 2): string {
-  if (typeof v !== "number" || !Number.isFinite(v)) return ", ";
+  if (typeof v !== "number" || !Number.isFinite(v)) return "-";
   return v.toLocaleString("id-ID", {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
@@ -19,7 +19,7 @@ function fmtId(v: number | null | undefined, decimals = 2): string {
 }
 
 function fmtInt(v: number | null | undefined): string {
-  if (typeof v !== "number" || !Number.isFinite(v)) return ", ";
+  if (typeof v !== "number" || !Number.isFinite(v)) return "-";
   return Math.round(v).toLocaleString("id-ID");
 }
 

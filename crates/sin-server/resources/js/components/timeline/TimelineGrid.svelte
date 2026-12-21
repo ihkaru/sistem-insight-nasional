@@ -90,9 +90,9 @@
               onclick={() => onSelect(item)}
               title="{item.title} ({item.start_date} s.d. {item.end_date})"
             >
-              <span style="overflow:hidden; text-overflow:ellipsis;">{item.source_label}</span>
+              <span style="min-width:0; overflow:hidden; text-overflow:ellipsis;">{item.source_label}</span>
               {#if geom.widthPct >= 11}
-                <span class="mono" style="opacity: 0.9; font-size: 0.68rem;">{formatShortIdDate(item.end_date)}</span>
+                <span class="mono" style="flex-shrink:0; opacity: 0.9; font-size: 0.68rem;">{formatShortIdDate(item.end_date)}</span>
               {/if}
             </button>
           {:else}
